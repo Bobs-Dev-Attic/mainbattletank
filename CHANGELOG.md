@@ -1,6 +1,7 @@
 # Changelog
 
 ## 0.4.10
+- "Driver, back up." is spoken now (four takes), so all three orders to the driver have voices.
 - Four more takes each of "Driver, move out." and "Driver, stop." (nine of each), so the
   commander's orders to the driver vary more.
 
