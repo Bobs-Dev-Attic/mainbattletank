@@ -157,7 +157,9 @@ export class Game {
       if (c.loadT <= 0) {
         c.loaded = c.next; c.stock[c.next]--; c.loadT = 0;
         play('load', { vol: 0.7 });
-        this.voice('vo_up');
+        // the loader calls the round: "HE up!" (a recording for the type, else the plain "Up!")
+        const typed = `vo_up_${c.loaded}`;
+        this.say(`${AMMO[c.loaded].name} UP!`, hasRecording(typed) ? typed : 'vo_up');
       }
     }
     P.reload = c.loaded ? 0 : Math.max(0.1, c.loadT);

@@ -36,3 +36,7 @@ vo_fire_01…10.mp3          vo_fire_00001…10: the commander's "Fire!" (each w
                            it). Prepared as vo_driver_move.
 vo_gunner_sabot_01…05.mp3  vo_gunner_sabot_00001…5: "Gunner, sabot, tank!" Prepared as vo_driver_move
                            (take 3 lost a second of silence at its start).
+vo_up_he_01…03.mp3         vo_up_00001, _00003, _00004: the loader's "HE up!" Prepared as
+                           vo_driver_move. Played when an HE round is loaded.
+vo_up_sabot_01…04.mp3      vo_up_00009…12: the loader's "Sabot up!" Prepared as vo_driver_move.
+                           Played when a sabot round is loaded.
