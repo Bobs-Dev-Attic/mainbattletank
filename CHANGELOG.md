@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.3.0
+- A minimap on the HUD: 400 m round your tank, turned so the way you're looking is up. It shows
+  the ground, roads and buildings, your platoon, enemies spotted in the last few seconds, mission
+  objectives and the next practice gate, and your turret's line and field of view. Switch it off
+  in Options → Minimap.
+
 ## 0.2.2
 - The menu shows the version and build next to the title, and a What's New panel lists the
   changes in the version you have.

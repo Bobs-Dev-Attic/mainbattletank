@@ -131,6 +131,7 @@ const OPT = [
   ['o-diff', 'difficulty', String, String],
   ['o-fcs', 'fcs', String, String],
   ['o-markers', 'markers', ...bool],
+  ['o-minimap', 'minimap', ...bool],
   ['o-stickmode', 'stickMode', String, String],
   ['o-invert', 'invert', ...bool],
   ['o-sens', 'sensitivity', Number, String],

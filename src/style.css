@@ -32,6 +32,7 @@ body.menu #ver-tag { display: none; } /* the menu shows the version by the title
 #hud[data-station="squad"] .nsq { display: none; }
 #hud[data-station="driver"] .sight, #hud[data-station="loader"] .sight { display: none; }
 
+#minimap { position: absolute; left: calc(12px + env(safe-area-inset-left)); top: 142px; width: 112px; height: 112px; border-radius: 50%; pointer-events: none; }
 #status { position: absolute; left: calc(12px + env(safe-area-inset-left)); top: 10px; text-shadow: 0 1px 3px #000c; font: 11px monospace; letter-spacing: 1px; }
 #status .spd { font: bold 24px/1.1 monospace; }
 #status .spd small { font-size: 10px; color: #cfcbb0; }
