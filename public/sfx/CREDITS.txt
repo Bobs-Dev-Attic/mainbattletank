@@ -59,3 +59,5 @@ vo_heat_low_01…04.mp3      vo_heat_low_00001…4: the loader's "HEAT low!", sa
                            rounds are left. Prepared as vo_driver_move.
 vo_he_low_01…04.mp3        vo_he_low_00001…4: the loader's "HE low!", said when three HE rounds are
                            left. Prepared as vo_driver_move.
+vo_he_out_01…04.mp3        vo_he_out_00001…4: the loader's "HE out!", said when the last HE round goes
+                           into the breech. Prepared as vo_driver_move.

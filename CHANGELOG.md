@@ -5,7 +5,7 @@
   has its own call; and four more takes of "Sabot up!" (eight in all).
 - The loader warns when a round type runs low: "Sabot low!" / "HEAT low!" / "HE low!" (four takes each) when
   three of that round are left, with SABOT LOW: 3 LEFT on screen (HEAT and HE show the warning too), and
-  "Sabot out!" / "HEAT out!" (four takes each) when the last round of that type goes into the
+  "Sabot out!" / "HEAT out!" / "HE out!" (four takes each) when the last round of that type goes into the
   breech, with SABOT OUT: LAST ROUND UP on screen.
 
 ## 0.4.10
