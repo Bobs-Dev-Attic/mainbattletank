@@ -130,22 +130,28 @@ function clang0(t, f1, f2, dec) { return (Math.sin(TAU * f1 * t) * 0.5 + Math.si
 
 // ---- recordings --------------------------------------------------------------------------------
 async function loadRecordings() {
-  for (const [id, files] of Object.entries(RECS)) {
-    const got = [];
-    for (const f of files) {
+  // first one take of every sound (the loops and the main gun before the rest), then the other
+  // takes; four at a time. A sound switches from its placeholder as soon as one take is in.
+  const first = (id) => (META[id] && META[id].loop ? 0 : id === 'main_gun' ? 1 : 2);
+  const ids = Object.keys(RECS).sort((x, y) => first(x) - first(y));
+  const queue = [];
+  for (const id of ids) queue.push([id, RECS[id][0]]);
+  for (const id of ids) for (const f of RECS[id].slice(1)) queue.push([id, f]);
+  const worker = async () => {
+    while (queue.length) {
+      const [id, f] = queue.shift();
       try {
         const res = await fetch(`sfx/${f}`);
         if (!res.ok) continue;
         let buf = await ctx.decodeAudioData(await res.arrayBuffer());
         if (META[id] && META[id].loop) buf = seamless(buf);
-        got.push(buf);
+        const had = !!recs[id];
+        (recs[id] ||= []).push(buf);
+        if (!had && loops[id]) restartLoop(id); // swap the placeholder loop for the recording
       } catch { /* a file that won't decode: keep the placeholder */ }
     }
-    if (got.length) {
-      recs[id] = got;
-      if (loops[id]) restartLoop(id); // swap the placeholder loop for the recording
-    }
-  }
+  };
+  await Promise.all([worker(), worker(), worker(), worker()]);
 }
 
 /** Crossfade a loop's tail into its head so it runs round without a click. */
@@ -262,7 +268,13 @@ export function play(id, o = {}) {
   if (cut < 19000) { const f = ctx.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = cut; node.connect(f); node = f; }
   node.connect(g).connect(master);
   s.start(ctx.currentTime + delay);
+  // one intercom: a new crew or radio line cuts off the one before
+  if (META[id] && META[id].voice && !o.at) {
+    if (voiceSrc) { try { voiceSrc.stop(ctx.currentTime + 0.05); } catch { /* already over */ } }
+    voiceSrc = s;
+  }
 }
+let voiceSrc = null;
 
 // ---- set-up ------------------------------------------------------------------------------------
 export function initAudio() {

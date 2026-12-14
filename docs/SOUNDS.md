@@ -64,7 +64,7 @@ status column after adding files).
 | `vo_target` | voice | 1 s | placeholder | male tank commander over intercom: "Target! Cease fire." |
 | `vo_contact` | voice | 1.5 s | placeholder | male soldier on radio: "Contact front!", military radio filter, urgent |
 | `vo_hit` | voice | 1.2 s | placeholder | male tank crewman shouting "We're hit!" over intercom, urgent |
-| `vo_driver_move` | voice | 1.2 s | placeholder | male tank commander over intercom: "Driver, move out." |
+| `vo_driver_move` | voice | 1.2 s | ✅ vo_driver_move_01.mp3, vo_driver_move_02.mp3, vo_driver_move_03.mp3, vo_driver_move_04.mp3, vo_driver_move_05.mp3 | male tank commander over intercom: "Driver, move out." |
 | `vo_driver_stop` | voice | 1 s | placeholder | male tank commander over intercom: "Driver, stop." |
 | `vo_driver_back` | voice | 1.2 s | placeholder | male tank commander over intercom: "Driver, back up." |
 | `vo_roger` | voice | 1.2 s | placeholder | male soldier on military radio: "Roger, wilco.", radio static filter |

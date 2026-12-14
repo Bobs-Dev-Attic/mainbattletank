@@ -29,3 +29,5 @@ m2_burst_01…06.mp3         50CaliberShot_00001…4: six events (five short bur
                            single shot), each cut from its first report to where its echo dies
                            (≤ 1.5 s), faded and peak-normalised. Chained while the commander's CROWS
                            .50 fires; without them, single synthesized shots.
+vo_driver_move_01…05.mp3   vo_driver_move_00001…5: "Driver, move out." The click at the start of each
+                           take removed, dead air trimmed, levelled to -16 LUFS.
