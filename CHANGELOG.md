@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.4.10
+- Four more takes of "Driver, stop." (nine in all), so it varies more.
+
 ## 0.4.9
 - The gunner calls "On the way!" (five takes) with every main gun shot, and sabot and HE shots
   get their own calls (four takes each). The screen names the round fired (SABOT, ON THE WAY!).
