@@ -9,6 +9,20 @@ const pkg = JSON.parse(readFileSync(new URL('./package.json', import.meta.url), 
 const sfxDir = new URL('./public/sfx/', import.meta.url);
 const SFX = existsSync(sfxDir) ? readdirSync(sfxDir).filter((f) => /\.(mp3|ogg|wav|flac|m4a)$/i.test(f)).sort() : [];
 
+// What's new: this version's section of CHANGELOG.md, shown on the menu.
+function changes(version) {
+  const md = readFileSync(new URL('./CHANGELOG.md', import.meta.url), 'utf8');
+  const out = [];
+  let on = false;
+  for (const line of md.split('\n')) {
+    if (line.startsWith('## ')) { if (on) break; on = line.slice(3).trim().split(' ')[0] === version; continue; }
+    if (!on) continue;
+    if (line.startsWith('- ')) out.push(line.slice(2).trim());
+    else if (line.trim() && out.length) out[out.length - 1] += ` ${line.trim()}`;
+  }
+  return out;
+}
+
 export default defineConfig({
   base: './', // relative asset paths so the bundle works inside the Android WebView
   define: {
@@ -17,6 +31,7 @@ export default defineConfig({
     // Version from package.json (see CHANGELOG.md).
     __VERSION__: JSON.stringify(pkg.version),
     __SFX_FILES__: JSON.stringify(SFX),
+    __CHANGES__: JSON.stringify(changes(pkg.version)),
   },
   build: {
     outDir: 'dist',

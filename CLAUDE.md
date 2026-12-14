@@ -4,7 +4,8 @@
 1. Bump `version` in `package.json` (patch for fixes and small additions, minor for new features
    or missions).
 2. Add a section for that version at the top of `CHANGELOG.md`, written for players. CI makes it
-   the release notes, and the game shows the version on screen.
+   the release notes, and the menu shows it as WHAT'S NEW (read from the changelog at build time),
+   with the version and build next to the title.
 3. Run `npm run lint` and `npm test`, then commit and push. Every change gets its own commit.
 4. Open a pull request to `main` and merge it once its checks pass, so the update is published.
 

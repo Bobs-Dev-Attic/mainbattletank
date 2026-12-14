@@ -3,6 +3,11 @@ html, body { margin: 0; height: 100%; overflow: hidden; background: #1c1f17; col
 canvas#game { position: fixed; inset: 0; width: 100%; height: 100%; display: block; }
 .hidden { display: none !important; }
 
+body.menu #ver-tag { display: none; } /* the menu shows the version by the title */
+#title-ver { font: bold 13px monospace; letter-spacing: 1px; color: #cfc9ad; vertical-align: middle; margin-left: 10px; text-shadow: none; }
+#whatsnew h3 { margin: 0 0 6px; font-size: 11px; letter-spacing: 2px; color: #e8c45a; font-weight: bold; }
+#whatsnew ul { margin: 0; padding-left: 16px; font-size: 11px; line-height: 1.4; color: #d8d4c0; max-height: 120px; overflow-y: auto; }
+#whatsnew li { margin-bottom: 3px; }
 #ver-tag { position: fixed; left: calc(8px + env(safe-area-inset-left)); bottom: 4px; z-index: 70; font: 10px monospace; color: #ffffff88; text-shadow: 0 1px 2px #000; pointer-events: none; letter-spacing: 1px; }
 #rotate { display: none; position: fixed; inset: 0; z-index: 80; background: #1c1f17; color: #ecebdc; flex-direction: column; align-items: center; justify-content: center; gap: 10px; font: bold 16px "Trebuchet MS", sans-serif; letter-spacing: 3px; text-align: center; }
 #rotate b { font-size: 54px; color: #e8c45a; }

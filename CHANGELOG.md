@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.2
+- The menu shows the version and build next to the title, and a What's New panel lists the
+  changes in the version you have.
+
 ## 0.2.1
 - Fixed: in battle, tanks and other vehicles were drawn where they started instead of where they
   are, and their tracks didn't turn. Every vehicle now moves on screen, with its tracks and road
