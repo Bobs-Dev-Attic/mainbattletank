@@ -47,3 +47,4 @@ vo_on_the_way_sabot_01…04.mp3  vo_on_the_way_00006…9: the gunner's call when
 vo_on_the_way_he_01…04.mp3  vo_on_the_way_00011…14: the gunner's call when firing HE. Prepared as
                            vo_driver_move.
 vo_driver_back_01…04.mp3   vo_driver_back_00001…4: "Driver, back up." Prepared as vo_driver_move.
+vo_up_heat_01…04.mp3       vo_up_heat_00001…4: the loader's "HEAT up!" Prepared as vo_driver_move.
