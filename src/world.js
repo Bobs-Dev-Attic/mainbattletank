@@ -97,13 +97,20 @@ export function createWorld(renderer, quality) {
   ground.receiveShadow = shadows;
   scene.add(ground);
 
-  // ---- scrub, rocks and palms (instanced; tanks flatten the scrub and palms) ----
-  const crushables = []; // { mesh, i, x, z, r, alive, h }
-  const solids = []; // rocks, as spheres, for the chase camera to keep out of: { x, y, z, r }
+  // ---- scrub, rocks and palms (instanced) ----
+  // Every one is a prop that can be damaged: tanks flatten scrub and palms and crush small rocks;
+  // blasts scorch and flatten scrub and blow palms over; rounds chip and shatter rocks and fell
+  // palms. { kind, mesh, i, x, y, z, s, rot, r (crush radius), hp, state, solid }
+  const props = [];
+  const crushables = []; // the scrub and palms (props)
+  const solids = []; // rocks, as spheres, for the chase camera and for rounds: { x, y, z, r, prop }
+  const PCELL = 40, grid = new Map(); // props by 40 m square, to find the ones near a point quickly
+  const gkey = (gx, gz) => gx * 1000 + gz;
   const mtx = new THREE.Matrix4(), q = new THREE.Quaternion(), sv = new THREE.Vector3(), pv = new THREE.Vector3(), up = new THREE.Vector3(0, 1, 0);
   const inTown = (x, z) => Math.hypot(x, z) < 240;
-  function scatter(geo, count, place, crush, solid = 0) {
+  function scatter(kind, geo, count, place, crush, solid = 0) {
     const m = new THREE.InstancedMesh(geo, PAINT, count);
+    m.instanceColor = new THREE.InstancedBufferAttribute(new Float32Array(count * 3).fill(1), 3);
     let n = 0;
     for (let tries = 0; n < count && tries < count * 20; tries++) {
       const r = place();
@@ -113,8 +120,14 @@ export function createWorld(renderer, quality) {
       sv.setScalar(r.s); pv.set(r.x, y - 0.05, r.z);
       mtx.compose(pv, q, sv);
       m.setMatrixAt(n, mtx);
-      if (crush) crushables.push({ mesh: m, i: n, x: r.x, z: r.z, r: r.s * crush, alive: true, s: r.s, y, rot: q.clone() });
-      if (solid) solids.push({ x: r.x, y, z: r.z, r: r.s * solid });
+      const pr = { kind, mesh: m, i: n, x: r.x, z: r.z, y, s: r.s, rot: q.clone(), r: r.s * (crush || 1), alive: true, state: 'ok', hp: 0, burnt: false };
+      pr.hp = pr.hp0 = kind === 'rock' ? 260 * r.s * r.s : kind === 'palm' ? 120 : 30;
+      props.push(pr);
+      const k = gkey(Math.floor(r.x / PCELL), Math.floor(r.z / PCELL));
+      if (!grid.has(k)) grid.set(k, []);
+      grid.get(k).push(pr);
+      if (crush) crushables.push(pr);
+      if (solid) { pr.solid = { x: r.x, y, z: r.z, r: r.s * solid, r0: r.s * solid, prop: pr }; solids.push(pr.solid); }
       n++;
     }
     m.count = n;
@@ -125,14 +138,14 @@ export function createWorld(renderer, quality) {
   const bushG = new Parts();
   bushG.add(new THREE.IcosahedronGeometry(0.9, 0).scale(1, 0.6, 1).translate(0, 0.4, 0), '#7d7a46');
   bushG.add(new THREE.IcosahedronGeometry(0.6, 0).scale(1, 0.7, 1).translate(0.5, 0.35, 0.3), '#8b8550');
-  scatter(bushG.geometry(), quality === 'low' ? 350 : 700, () => {
+  scatter('bush', bushG.geometry(), quality === 'low' ? 350 : 700, () => {
     const x = (rnd() - 0.5) * WORLD.size * 0.85, z = (rnd() - 0.5) * WORLD.size * 0.85;
     if (roadDist(x, z) < 10) return null;
     return { x, z, s: 0.6 + rnd() * 1.1 };
   }, 0.9);
   const rockG = new Parts();
   rockG.add(new THREE.DodecahedronGeometry(1, 0).scale(1.3, 0.7, 1), '#8f7c62');
-  scatter(rockG.geometry(), quality === 'low' ? 150 : 300, () => {
+  scatter('rock', rockG.geometry(), quality === 'low' ? 150 : 300, () => {
     const x = (rnd() - 0.5) * WORLD.size * 0.85, z = (rnd() - 0.5) * WORLD.size * 0.85;
     if (roadDist(x, z) < 12 || inTown(x, z)) return null;
     return { x, z, s: 0.5 + rnd() * 1.6 };
@@ -140,26 +153,63 @@ export function createWorld(renderer, quality) {
   const palmG = new Parts();
   palmG.add(cyl(0.16, 0.24, 7, 6, 'y', { y: 3.5, rz: 0.06 }), '#7a6448');
   for (let k = 0; k < 7; k++) { const a = (k / 7) * Math.PI * 2; palmG.add(box(0.5, 0.06, 2.8, { x: Math.sin(a) * 1.2, y: 6.9, z: Math.cos(a) * 1.2, ry: a, rx: 0.35 }), '#5e7038'); }
-  scatter(palmG.geometry(), 80, () => {
+  scatter('palm', palmG.geometry(), 80, () => {
     const a = rnd() * Math.PI * 2, d = 60 + rnd() * 220;
     const x = Math.cos(a) * d, z = Math.sin(a) * d * 0.9;
     if (roadDist(x, z) < 9) return null;
     return { x, z, s: 0.8 + rnd() * 0.4 };
   }, 0.5);
 
-  /** Flatten scrub and palms under a vehicle. */
-  function crush(x, z, r) {
-    for (const c of crushables) {
-      if (!c.alive || Math.abs(c.x - x) > r + 4 || Math.abs(c.z - z) > r + 4) continue;
-      if (Math.hypot(c.x - x, c.z - z) < r + c.r) {
-        c.alive = false;
-        q.copy(c.rot).multiply(new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(1, 0, 0), Math.PI / 2 * 0.95));
-        sv.set(c.s, c.s * 0.35, c.s); pv.set(c.x, c.y, c.z);
-        mtx.compose(pv, q, sv);
-        c.mesh.setMatrixAt(c.i, mtx);
-        c.mesh.instanceMatrix.needsUpdate = true;
+  /** The props within r of (x, z). */
+  function propsNear(x, z, r) {
+    const out = [];
+    for (let gx = Math.floor((x - r) / PCELL); gx <= Math.floor((x + r) / PCELL); gx++) {
+      for (let gz = Math.floor((z - r) / PCELL); gz <= Math.floor((z + r) / PCELL); gz++) {
+        const cell = grid.get(gkey(gx, gz));
+        if (cell) for (const p of cell) if ((p.x - x) ** 2 + (p.z - z) ** 2 < (r + p.s * 2) ** 2) out.push(p);
       }
     }
+    return out;
+  }
+
+  const xAxis = new THREE.Vector3(1, 0, 0), tipAxis = new THREE.Vector3(), tipQ = new THREE.Quaternion();
+  /** Show a prop in its state: 'ok', 'flat' (crushed), 'fallen' (a palm toppled toward `dir`),
+   *  'broken' (a shattered rock, now a low heap of rubble). Burnt ones are charred. */
+  function setProp(p, state, dir) {
+    p.state = state;
+    pv.set(p.x, p.y - 0.05, p.z);
+    if (state === 'ok') { q.copy(p.rot); sv.setScalar(p.s); }
+    else if (state === 'flat') { q.copy(p.rot).multiply(tipQ.setFromAxisAngle(xAxis, Math.PI / 2 * 0.95)); sv.set(p.s, p.s * 0.35, p.s); pv.y = p.y; }
+    else if (state === 'fallen') {
+      // tip over about a level axis at right angles to the push, pivoting on the foot
+      const a = dir ?? rnd() * Math.PI * 2;
+      tipAxis.set(Math.cos(a), 0, -Math.sin(a));
+      q.copy(p.rot).premultiply(tipQ.setFromAxisAngle(tipAxis, Math.PI / 2 * (0.86 + rnd() * 0.08)));
+      sv.setScalar(p.s);
+    } else if (state === 'broken') { q.copy(p.rot); sv.set(p.s * 1.25, p.s * 0.32, p.s * 1.25); pv.y = p.y - 0.1; }
+    mtx.compose(pv, q, sv);
+    p.mesh.setMatrixAt(p.i, mtx);
+    p.mesh.instanceMatrix.needsUpdate = true;
+    p.alive = state === 'ok';
+    if (p.solid) p.solid.r = state === 'broken' ? p.solid.r0 * 0.35 : p.solid.r0;
+  }
+  function burn(p) {
+    if (p.burnt) return;
+    p.burnt = true;
+    p.mesh.setColorAt(p.i, new THREE.Color(0.22, 0.19, 0.16));
+    p.mesh.instanceColor.needsUpdate = true;
+  }
+
+  /** Flatten scrub and palms under a vehicle, and crush the small rocks; returns what it crushed. */
+  function crush(x, z, r) {
+    const hit = [];
+    for (const c of propsNear(x, z, r + 2)) {
+      if (c.state !== 'ok' || Math.hypot(c.x - x, c.z - z) > r + c.r) continue;
+      if (c.kind === 'rock') { if (c.s < 1.05) { setProp(c, 'broken'); hit.push(c); } continue; }
+      setProp(c, c.kind === 'palm' ? 'fallen' : 'flat', Math.atan2(c.x - x, c.z - z));
+      hit.push(c);
+    }
+    return hit;
   }
 
   // ---- the town: mud-brick houses, walls, a water tower ----
@@ -184,7 +234,7 @@ export function createWorld(renderer, quality) {
     m.rotation.y = rot;
     m.receiveShadow = shadows;
     scene.add(m);
-    buildings.push({ x, z, hw: w / 2, hd: d / 2, rot, h, hp: w * d * h * 1.2, mesh: m, alive: true, y, color: c });
+    buildings.push({ x, z, hw: w / 2, hd: d / 2, rot, h, hp: 900 + w * d * h * 2.2, mesh: m, alive: true, y, color: c });
   }
   for (let gx = -4; gx <= 4; gx++) for (let gz = -4; gz <= 4; gz++) {
     if (rnd() < 0.3) continue;
@@ -232,19 +282,17 @@ export function createWorld(renderer, quality) {
       if (b.rubble) { scene.remove(b.rubble); b.rubble = null; }
       b.alive = true; b.mesh.visible = true; b.hp = b.hp0;
     }
-    for (const c of crushables) {
-      if (c.alive) continue;
-      c.alive = true;
-      sv.setScalar(c.s); pv.set(c.x, c.y - 0.05, c.z);
-      mtx.compose(pv, c.rot, sv);
-      c.mesh.setMatrixAt(c.i, mtx);
-      c.mesh.instanceMatrix.needsUpdate = true;
+    for (const p of props) {
+      p.hp = p.hp0;
+      if (p.state !== 'ok') setProp(p, 'ok');
+      if (p.burnt) { p.burnt = false; p.mesh.setColorAt(p.i, new THREE.Color(1, 1, 1)); p.mesh.instanceColor.needsUpdate = true; }
     }
+    for (const b of buildings) resetDamage(scene, b);
   }
   for (const b of buildings) b.hp0 = b.hp;
 
   const world = {
-    scene, sun, hemi, ground, crush, buildings, shadows, reset, sky, fogCol, solids,
+    scene, sun, hemi, ground, crush, buildings, shadows, reset, sky, fogCol, solids, props, propsNear, setProp, burn,
     /** Called each frame: keep the sky and shadow camera with the viewer. */
     update(cam, focus) {
       sky.position.copy(cam.position);
@@ -268,6 +316,80 @@ export function hitBuilding(buildings, x, z, r = 0) {
     if (Math.abs(lx) < b.hw + r && Math.abs(lz) < b.hd + r) return b;
   }
   return null;
+}
+
+// ---- damage to buildings: shell holes, scorching, a partial collapse, then the heap ----------
+
+let holeGeo = null;
+const HOLE_MAT = new THREE.MeshBasicMaterial({ color: '#1e1812', side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 });
+function holeGeometry() {
+  if (holeGeo) return holeGeo;
+  // a ragged hole: a jagged outline, darkest inside a lighter broken rim
+  const sh = new THREE.Shape();
+  const n = 11;
+  for (let k = 0; k < n; k++) {
+    const a = (k / n) * Math.PI * 2, r = 0.35 + rnd() * 0.25;
+    if (k) sh.lineTo(Math.cos(a) * r, Math.sin(a) * r); else sh.moveTo(Math.cos(a) * r, Math.sin(a) * r);
+  }
+  holeGeo = new THREE.ShapeGeometry(sh);
+  return holeGeo;
+}
+
+/** Punch a shell hole in a building where P struck it (size in metres). */
+export function holeIn(b, P, size) {
+  const c = Math.cos(b.rot), s = Math.sin(b.rot);
+  const dx = P.x - b.x, dz = P.z - b.z;
+  let lx = dx * c - dz * s, lz = dx * s + dz * c;
+  const sy = b.mesh.scale.y;
+  let ly = (P.y - b.y) / sy;
+  const h = b.h;
+  const m = new THREE.Mesh(holeGeometry(), HOLE_MAT);
+  if (ly > h - 0.3) { m.position.set(lx, h + 0.46, lz); m.rotation.set(-Math.PI / 2, 0, rnd() * 6); }
+  else {
+    ly = Math.max(0.6, Math.min(h - 0.5, ly));
+    lx = Math.max(-b.hw, Math.min(b.hw, lx)); lz = Math.max(-b.hd, Math.min(b.hd, lz));
+    // the nearest wall
+    if (b.hw - Math.abs(lx) < b.hd - Math.abs(lz)) m.position.set(Math.sign(lx || 1) * (b.hw + 0.03), ly, lz), m.rotation.set(0, Math.sign(lx || 1) * Math.PI / 2, rnd() * 6);
+    else m.position.set(lx, ly, Math.sign(lz || 1) * (b.hd + 0.03)), m.rotation.set(0, lz < 0 ? Math.PI : 0, rnd() * 6);
+  }
+  m.scale.set(size * (0.8 + rnd() * 0.4), size * (0.8 + rnd() * 0.4) / sy, 1);
+  b.mesh.add(m);
+  (b.holes ||= []).push(m);
+  if (b.holes.length > 16) b.mesh.remove(b.holes.shift());
+}
+
+/** Darken a building with its damage (frac 0..1: how far it is toward falling). */
+export function scorch(b, frac) {
+  if (b.mesh.material === PAINT) b.mesh.material = PAINT.clone();
+  b.mesh.material.color.setScalar(1 - 0.5 * Math.min(1, frac));
+}
+
+/** Badly damaged: the upper part crumbles off and lies in a heap beside it. */
+export function crumble(scene, b) {
+  if (b.crumbled) return;
+  b.crumbled = true;
+  b.mesh.scale.y = b.tower ? 0.85 : 0.72;
+  const p = new Parts();
+  const side = rnd() < 0.5 ? 1 : -1;
+  for (let k = 0; k < 4; k++) {
+    p.add(new THREE.DodecahedronGeometry(1, 0).scale(1 + rnd() * b.hw * 0.4, 0.5 + rnd() * 0.8, 1 + rnd()).translate((rnd() - 0.5) * b.hw * 1.6, 0.2, side * (b.hd + 0.8 + rnd())), new THREE.Color(b.color).offsetHSL(0, 0, -0.06 - rnd() * 0.08));
+  }
+  const m = p.mesh(PAINT);
+  m.position.set(b.x, b.y + 0.3, b.z);
+  m.rotation.y = b.rot;
+  scene.add(m);
+  (b.debris ||= []).push(m);
+}
+
+/** A building as built: no holes, no scorch, standing whole. */
+function resetDamage(scene, b) {
+  for (const h of b.holes || []) b.mesh.remove(h);
+  b.holes = [];
+  for (const d of b.debris || []) scene.remove(d);
+  b.debris = [];
+  if (b.mesh.material !== PAINT) b.mesh.material = PAINT;
+  b.mesh.scale.y = 1;
+  b.crumbled = false;
 }
 
 /** Knock a building down: it slumps into a rubble heap. */

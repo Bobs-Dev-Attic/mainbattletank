@@ -15,12 +15,13 @@ import { Hud } from './hud.js';
 import { MISSIONS } from './missions.js';
 import { AMMO, superElevation, flightTime, armourDamage } from './ballistics.js';
 import { groundHeight } from './terrain.js';
-import { hitBuilding, collapse, clearAlong, liftClear } from './world.js';
+import { hitBuilding, collapse, clearAlong, liftClear, holeIn, scorch, crumble } from './world.js';
 import { gunWorld } from './vehicle.js';
 import { play, mixLoops, setListener, freshLoops } from './audio.js';
 import { settings, recordScore } from './storage.js';
 
 const wrap = (a) => Math.atan2(Math.sin(a), Math.cos(a));
+const ROCK = new THREE.Color('#8f7c62'), WOOD = new THREE.Color('#7a6448'), BRUSH = new THREE.Color('#7d7a46');
 const clamp = (v, a, b) => (v < a ? a : v > b ? b : v);
 const STATIONS = ['driver', 'gunner', 'commander', 'loader', 'squad'];
 export const STATION_NAMES = { driver: 'DRIVER', gunner: 'GUNNER', commander: 'COMMANDER', loader: 'LOADER', squad: 'PLATOON' };
@@ -568,6 +569,15 @@ export class Game {
       const d = Math.hypot(s.x - P.x, s.y + 1 - P.y, s.z - P.z);
       if (d < r) this.hurtSoldier(s, dmg * (1 - d / r) * 0.6, by);
     }
+    // buildings: the blast's share, by how close the nearest wall is
+    for (const b of this.world.buildings) {
+      if (!b.alive) continue;
+      const c = Math.cos(b.rot), s = Math.sin(b.rot), dx = P.x - b.x, dz = P.z - b.z;
+      const lx = dx * c - dz * s, lz = dx * s + dz * c;
+      const d = Math.hypot(Math.max(0, Math.abs(lx) - b.hw), Math.max(0, Math.abs(lz) - b.hd));
+      if (d < r) this.damageBuilding(b, dmg * 0.8 * (1 - d / r), P, d < r * 0.5 && d > 0.05 ? 1.6 : 0);
+    }
+    this.damageProps(P, r, dmg);
     for (const u of this.units) {
       if (!u.alive || u === exclude || (by && u.side === by.side)) continue;
       const d = Math.hypot(u.st.x - P.x, u.st.z - P.z);
@@ -579,16 +589,84 @@ export class Game {
     }
   }
 
-  damageBuilding(b, dmg, P) {
+  /** Damage a building: a hole where a shell struck (hole: its size), chips of masonry, the walls
+   *  darkening; past 60 % the top crumbles off; at nothing left it falls into a heap. */
+  damageBuilding(b, dmg, P, hole = 0) {
+    if (!b.alive) return;
     b.hp -= dmg;
-    if (b.hp <= 0 && b.alive) this.knockDown(b, P);
+    const frac = 1 - Math.max(0, b.hp) / b.hp0;
+    if (hole) holeIn(b, P, hole);
+    scorch(b, frac);
+    if (dmg > 20) this.chips(P, new THREE.Color(b.color), Math.min(14, 3 + dmg / 40), 0.12 + Math.min(0.25, dmg / 2000));
+    if (b.hp <= 0) this.knockDown(b, P);
+    else if (frac > 0.6 && !b.crumbled) {
+      crumble(this.world.scene, b);
+      for (let i = 0; i < 10; i++) this.effects.dust(b.x + (Math.random() - 0.5) * b.hw * 2, b.y + b.h * 0.8, b.z + (Math.random() - 0.5) * b.hd * 2, 0, 0, 1.8);
+      play('collapse', { at: P, ref: 40, vol: 0.6 });
+    }
   }
 
   knockDown(b, P) {
     collapse(this.world.scene, b);
     const at = P || new THREE.Vector3(b.x, b.y + 2, b.z);
-    for (let i = 0; i < 18; i++) this.effects.dust(b.x + (Math.random() - 0.5) * b.hw * 2, b.y + Math.random() * b.h, b.z + (Math.random() - 0.5) * b.hd * 2, (Math.random() - 0.5) * 3, (Math.random() - 0.5) * 3, 2.2);
+    for (let i = 0; i < 24; i++) this.effects.dust(b.x + (Math.random() - 0.5) * b.hw * 2, b.y + Math.random() * b.h, b.z + (Math.random() - 0.5) * b.hd * 2, (Math.random() - 0.5) * 3, (Math.random() - 0.5) * 3, 2.4);
+    this.chips(new THREE.Vector3(b.x, b.y + b.h * 0.6, b.z), new THREE.Color(b.color), 24, 0.35, 10);
+    this.effects.smoulder(b.x, b.z, 25, 0.8);
     play('collapse', { at, ref: 50 });
+  }
+
+  /** Chunks flung from something hit: masonry, rock, wood. */
+  chips(P, color, n, size, speed = 6) {
+    const fx = this.effects;
+    for (let i = 0; i < n * fx.q; i++) {
+      fx.debris.spawn({ x: P.x, y: P.y, z: P.z, vx: (Math.random() - 0.5) * speed * 1.6, vy: 2 + Math.random() * speed, vz: (Math.random() - 0.5) * speed * 1.6,
+        life: 3 + Math.random() * 3, s0: size * (0.4 + Math.random()), color, drag: 0.2, grav: 14, spin: 6 + Math.random() * 8, bounce: true, shard: true });
+    }
+    fx.puffAt(P.x, P.y, P.z, 1 + size * 4);
+  }
+
+  /** A round strikes a rock or a palm (dir: the round's heading). */
+  hitProp(p, ammo, P, dir) {
+    const heavy = ammo.size >= 85;
+    if (p.kind === 'rock') {
+      this.chips(P, ROCK, heavy ? 10 : 2, heavy ? 0.25 : 0.07, heavy ? 8 : 4);
+      if (heavy) play('impact_ground', { at: P, ref: 30 });
+      p.hp -= heavy ? ammo.dmg : ammo.dmg * 0.4;
+      if (p.hp <= 0 && p.state !== 'broken') this.breakRock(p);
+    } else if (p.kind === 'palm') {
+      this.chips(P, WOOD, heavy ? 8 : 2, heavy ? 0.2 : 0.06);
+      p.hp -= heavy ? ammo.dmg : ammo.dmg;
+      if (p.hp <= 0 && p.state === 'ok') { this.world.setProp(p, 'fallen', dir); play('crush', { at: P, ref: 30, vol: 0.7 }); }
+    }
+  }
+
+  breakRock(p) {
+    this.world.setProp(p, 'broken');
+    const P = new THREE.Vector3(p.x, p.y + p.s * 0.5, p.z);
+    this.chips(P, ROCK, 10 + p.s * 8, 0.15 + p.s * 0.15, 7);
+    for (let i = 0; i < 6 + p.s * 4; i++) this.effects.dust(p.x + (Math.random() - 0.5) * p.s * 2, p.y, p.z + (Math.random() - 0.5) * p.s * 2, (Math.random() - 0.5) * 4, (Math.random() - 0.5) * 4, 0.8 + p.s * 0.6);
+    play('impact_ground', { at: P, ref: 30 });
+  }
+
+  /** A blast among the scrub, palms and rocks: scrub scorched, flattened and smouldering, palms
+   *  blown over, rocks cracked and shattered. */
+  damageProps(P, r, dmg) {
+    for (const p of this.world.propsNear(P.x, P.z, r * 1.3)) {
+      const d = Math.hypot(p.x - P.x, p.z - P.z);
+      if (p.kind === 'bush') {
+        if (d < r * 1.2 && !p.burnt) {
+          this.world.burn(p);
+          if (Math.random() < 0.5) this.effects.smoulder(p.x, p.z, 8 + Math.random() * 12, 0.3 + p.s * 0.2);
+        }
+        if (d < r * 0.7 && p.state === 'ok') this.world.setProp(p, 'flat');
+      } else if (p.kind === 'palm') {
+        if (d < r * 1.3) this.world.burn(p);
+        if (d < r * 0.9 && p.state === 'ok') this.world.setProp(p, 'fallen', Math.atan2(p.x - P.x, p.z - P.z));
+      } else if (p.kind === 'rock' && p.state !== 'broken') {
+        p.hp -= dmg * Math.max(0, 1 - d / (r * 1.3));
+        if (p.hp <= 0) this.breakRock(p);
+      }
+    }
   }
 
   updateTossed(dt) {
@@ -628,7 +706,13 @@ export class Game {
           A.speed *= -0.2;
         }
       }
-      if (a.alive && Math.abs(A.speed) > 0.5) this.world.crush(A.x, A.z, a.spec.width * 0.6);
+      if (a.alive && Math.abs(A.speed) > 0.5) {
+        for (const p of this.world.crush(A.x, A.z, a.spec.width * 0.6)) {
+          if (p.kind === 'rock') this.chips(new THREE.Vector3(p.x, p.y + 0.3, p.z), ROCK, 6, 0.12, 4);
+          else this.chips(new THREE.Vector3(p.x, p.y + 0.8, p.z), p.kind === 'palm' ? WOOD : BRUSH, 4, 0.1, 3);
+          if (a === this.player) play('crush', { vol: p.kind === 'bush' ? 0.3 : 0.7 });
+        }
+      }
       for (let j = i + 1; j < us.length; j++) {
         const B = us[j].st;
         const ra = a.spec.length * 0.42, rb = us[j].spec.length * 0.42;

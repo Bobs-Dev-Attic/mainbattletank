@@ -84,6 +84,18 @@ export class Combat {
       const h = hitBuildingSeg(bd, a, b);
       if (h !== null) consider({ kind: 'building', building: bd, t: h });
     }
+    // rocks (round chunks) and palm trunks
+    const mx = (a.x + b.x) / 2, mz = (a.z + b.z) / 2, half = Math.hypot(b.x - a.x, b.z - a.z) / 2;
+    for (const p of g.world.propsNear(mx, mz, half + 3)) {
+      if (p.kind === 'rock') {
+        const rad = p.s * (p.state === 'broken' ? 0.45 : 1.15);
+        const t = segSphere(a, b, p.x, p.y, p.z, rad);
+        if (t !== null) consider({ kind: 'prop', prop: p, t });
+      } else if (p.kind === 'palm' && p.state === 'ok' && r.ammo.size >= 12) {
+        const t = segCylinder(a, b, p.x, p.z, 0.3 * p.s, p.y, p.y + 7 * p.s);
+        if (t !== null) consider({ kind: 'prop', prop: p, t });
+      }
+    }
     // the ground (checked at the end of the step, then narrowed down)
     const gb = groundHeight(b.x, b.z);
     if (b.y < gb) {
@@ -107,7 +119,11 @@ export class Combat {
       if (a.splash > 2) { fx.explosion(P, a.splash > 8 ? 1 : 0.6); play('explosion_small', { at: P, ref: 40 }); g.nearby(P, 60, 40); }
       else if (heavy) { fx.impact(P, 'ground', 1.4); play('impact_ground', { at: P, ref: 30 }); }
       else fx.impact(P, 'small');
-      if (hit.kind === 'building') g.damageBuilding(hit.building, heavy ? a.dmg : a.dmg * 0.3, P);
+      // a dart (sabot) punches a clean hole through mud brick; explosive rounds blow walls apart
+      if (hit.kind === 'building') g.damageBuilding(hit.building, heavy ? a.dmg * (a.splash > 2 ? 1 : 0.4) : a.dmg * 0.3, P, heavy ? (a.splash > 2 ? 2.2 : 1.0) : 0);
+    } else if (hit.kind === 'prop') {
+      g.hitProp(hit.prop, a, P, Math.atan2(r.v.x, r.v.z));
+      if (a.splash > 2) { fx.explosion(P, a.splash > 8 ? 1 : 0.6); play('explosion_small', { at: P, ref: 40 }); }
     } else if (hit.kind === 'soldier') {
       g.hurtSoldier(hit.soldier, a.dmg, r.owner);
       if (a.splash > 2) { fx.explosion(P, 0.6); play('explosion_small', { at: P, ref: 40 }); }
@@ -131,6 +147,29 @@ export class Combat {
     // blast against everything round it (infantry and thin-skinned vehicles)
     if (a.splash > 0) g.blast(P, a.splash, a.dmg * 0.5, r.owner, hit.kind === 'vehicle' ? hit.unit : null);
   }
+}
+
+/** Where a segment first enters a sphere (0..1), or null. */
+function segSphere(a, b, cx, cy, cz, r) {
+  const dx = b.x - a.x, dy = b.y - a.y, dz = b.z - a.z;
+  const fx = a.x - cx, fy = a.y - cy, fz = a.z - cz;
+  const A = dx * dx + dy * dy + dz * dz, B = 2 * (fx * dx + fy * dy + fz * dz), C = fx * fx + fy * fy + fz * fz - r * r;
+  const disc = B * B - 4 * A * C;
+  if (disc < 0 || A < 1e-9) return null;
+  const t = (-B - Math.sqrt(disc)) / (2 * A);
+  return t >= 0 && t <= 1 ? t : null;
+}
+
+/** Where a segment first enters an upright cylinder (0..1), or null. */
+function segCylinder(a, b, cx, cz, r, y0, y1) {
+  const dx = b.x - a.x, dz = b.z - a.z, fx = a.x - cx, fz = a.z - cz;
+  const A = dx * dx + dz * dz, B = 2 * (fx * dx + fz * dz), C = fx * fx + fz * fz - r * r;
+  const disc = B * B - 4 * A * C;
+  if (disc < 0 || A < 1e-9) return null;
+  const t = (-B - Math.sqrt(disc)) / (2 * A);
+  if (t < 0 || t > 1) return null;
+  const y = a.y + (b.y - a.y) * t;
+  return y >= y0 && y <= y1 ? t : null;
 }
 
 function gauss() { return (Math.random() + Math.random() + Math.random() - 1.5) * 1.15; }
