@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.4.9
+- The gunner calls "On the way!" (five takes) with every main gun shot.
+
 ## 0.4.8
 - The loader calls the round he has loaded: "Sabot up!" (four takes) and "HE up!" (three) are
   spoken when those rounds are ready, and the screen says which round is up (SABOT UP!, HEAT UP!, HE UP!).
