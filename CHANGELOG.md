@@ -1,7 +1,8 @@
 # Changelog
 
 ## 0.4.10
-- Four more takes of "Driver, stop." (nine in all), so it varies more.
+- Four more takes each of "Driver, move out." and "Driver, stop." (nine of each), so the
+  commander's orders to the driver vary more.
 
 ## 0.4.9
 - The gunner calls "On the way!" (five takes) with every main gun shot, and sabot and HE shots
