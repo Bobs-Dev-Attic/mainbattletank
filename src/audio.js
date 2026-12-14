@@ -83,6 +83,15 @@ function makeSynth() {
   synth.hit_armor = clang(180, 287, 3, 1.2);
   synth.ricochet = render(1.2, (t) => (Math.sin(TAU * (2400 - t * 1400) * t) * 0.35 + Math.sin(TAU * 900 * t) * 0.2 * Math.exp(-t * 10)) * Math.exp(-t * 3) + noise() * Math.exp(-t * 60) * 0.8);
   synth.bullet_ping = clang(1900, 2650, 30, 0.5);
+  synth.bullet_ricochet = render(0.7, (t) => Math.sin(TAU * (3600 - t * 2600) * t) * 0.4 * Math.exp(-t * 4.5) + noise() * Math.exp(-t * 90) * 0.9);
+  let bl = 0;
+  synth.body_hit = render(0.35, (t) => { bl = bl * 0.8 + noise() * 0.2; return bl * 3 * Math.exp(-t * 30) + Math.sin(TAU * 110 * t) * Math.exp(-t * 28) * 0.8; });
+  let fl = 0;
+  synth.body_fall = render(0.9, (t) => {
+    fl = fl * 0.85 + noise() * 0.15;
+    const thud = (u) => (u > 0 ? Math.sin(TAU * 65 * u) * Math.exp(-u * 16) : 0);
+    return thud(t) * 0.9 + thud(t - 0.14) * 0.5 + fl * 2.2 * Math.exp(-t * 6) + (t > 0.1 ? Math.sin(TAU * 2300 * t) * 0.06 * Math.exp(-(t - 0.1) * 14) : 0);
+  });
   synth.breech_open = render(0.8, (t) => clang0(t, 260, 420, 9) + (t > 0.3 ? clang0(t - 0.3, 900, 1300, 18) * 0.6 : 0));
   synth.load = render(1.4, (t) => (noise() * 0.15 * (t < 0.5 ? t * 2 : 0)) + (t > 0.55 ? clang0(t - 0.55, 210, 330, 8) * 1.2 : 0));
   const shot = (sec, k, low, crackD) => {

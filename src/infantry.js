@@ -11,6 +11,7 @@ import { makeSoldier, limbGeom } from './models.js';
 import { PAINT } from './geom.js';
 import { groundHeight, lineOfSight } from './terrain.js';
 import { hitBuilding } from './world.js';
+import { play } from './audio.js';
 
 const rnd = Math.random;
 const TAU = Math.PI * 2, HALF_PI = Math.PI / 2;
@@ -562,7 +563,7 @@ export class Soldier {
     this.hp -= dmg * { leg: 0.6, arm: 0.5, torso: 1.15, head: 4 }[part];
     const dir = info.dir || { x: Math.sin(this.heading + Math.PI), y: 0, z: Math.cos(this.heading + Math.PI) };
     const heavy = info.ammo && info.ammo.size >= 12;
-    if (info.p) g.effects.blood(info.p, dir, heavy ? 2 : 1);
+    if (info.p) { g.effects.blood(info.p, dir, heavy ? 2 : 1); play('body_hit', { at: info.p, ref: 12, vol: heavy ? 0.9 : 0.6 }); }
     this.flinch = 1;
     this.supp = Math.min(8, this.supp + 2);
     if (this.hp <= 0) {
@@ -621,6 +622,7 @@ export class Soldier {
   die(dir, push) {
     this.alive = false; this.diedAt = this.game.time; this.target = null; this.dest = null;
     this.deadT = 0;
+    this.thudded = false;
     if (push > 0 && !this.air && !LYING.has(this.state)) {
       this.launch('thrown', dir.x * push, 1 + push * 0.3, dir.z * push, (dir.x * Math.sin(this.heading) + dir.z * Math.cos(this.heading) > 0 ? 1 : -1) * 4, (rnd() - 0.5) * 2);
       return;
@@ -710,6 +712,8 @@ export class Soldier {
     this.x = a.cx - c.x; this.z = a.cz - c.z; this.y = groundHeight(this.x, this.z);
     this.pose[K.pitch] = p; this.pose[K.roll] = wrap(a.roll);
     g.effects.puffAt(a.cx, groundHeight(a.cx, a.cz), a.cz, a.kind === 'thrown' ? 1.4 : 0.8);
+    play('body_fall', { at: { x: a.cx, y: a.cy, z: a.cz }, ref: 12, vol: a.kind === 'dive' ? 0.6 : 0.9 });
+    this.thudded = true;
     for (let i = 0; i < 3; i++) g.effects.dust(a.cx, groundHeight(a.cx, a.cz), a.cz, a.vx * 0.3, a.vz * 0.3, 0.5);
     if (!this.alive) { this.deadT = 0; this.setState('dead', 0.22); return; }
     if (a.kind === 'dive') { this.setState(this.wound === 'leg' ? 'woundedLie' : 'prone', 0.2); return; }
@@ -726,6 +730,7 @@ export class Soldier {
       this.falling = false;
       if (!this.stained) {
         this.stained = true;
+        if (!this.thudded) play('body_fall', { at: { x: this.cx, y: this.cy, z: this.cz }, ref: 12, vol: 0.8 });
         const c = bodyPoint(this.x, this.y, this.z, this.heading, this.lie, 0, 0.9);
         g.effects.mark({ x: c.x, y: groundHeight(c.x, c.z), z: c.z }, null, 0.35 + rnd() * 0.3, BLOOD);
       }

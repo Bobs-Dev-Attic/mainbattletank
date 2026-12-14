@@ -27,6 +27,7 @@ const clamp = (v, a, b) => (v < a ? a : v > b ? b : v);
 const STATIONS = ['driver', 'gunner', 'commander', 'loader', 'squad'];
 export const STATION_NAMES = { driver: 'DRIVER', gunner: 'GUNNER', commander: 'COMMANDER', loader: 'LOADER', squad: 'PLATOON' };
 const ZOOMS = { gunner: [18, 5.5, 2.2], commander: [32, 9], loader: [62], driver: [72] };
+const FRAG = { name: 'fragment', size: 8 }; // broken masonry, as it strikes a soldier
 const VALUE = { abrams: 0, enemyTank: 500, ifv: 300, truck: 150, soldier: 25 };
 const VOICE = {
   vo_gunner_sabot: 'GUNNER, SABOT, TANK!', vo_enemy_armor_north: 'CONTACT! ENEMY ARMOUR, NORTH!', vo_gunner_heat_pc: 'GUNNER, HEAT, PC!', vo_gunner_coax_troops: 'GUNNER, COAX, TROOPS!', vo_no_target: 'GUNNER: NO TARGET', vo_identified: 'IDENTIFIED!', vo_up: 'UP!', vo_fire: 'FIRE!',
@@ -689,6 +690,40 @@ export class Game {
     this.chips(new THREE.Vector3(b.x, b.y + b.h * 0.6, b.z), new THREE.Color(b.color), 24, 0.35, 10);
     this.effects.smoulder(b.x, b.z, 25, 0.8);
     play('collapse', { at, ref: 50 });
+  }
+
+  /** A heavy round striking masonry: a spray of broken brick out of the wall, which wounds and kills
+   *  troops close by, in cover or not. At a corner it sweeps round both walls, carries farther and
+   *  knocks the corner out. Returns true if it struck a corner. */
+  masonryBurst(b, P, ammo, by) {
+    if (b.tower) return false;
+    const c = Math.cos(b.rot), s = Math.sin(b.rot), dx = P.x - b.x, dz = P.z - b.z;
+    const lx = dx * c - dz * s, lz = dx * s + dz * c;
+    const corner = Math.abs(lx) > b.hw - 1.6 && Math.abs(lz) > b.hd - 1.6;
+    const R = (ammo.splash > 2 ? 10 : 7.5) * (corner ? 1.35 : 1);
+    const base = (ammo.splash > 2 ? 16 : 13) * (corner ? 1.5 : 1);
+    const col = new THREE.Color(b.color);
+    this.chips(P, col, corner ? 30 : 18, corner ? 0.3 : 0.22, corner ? 14 : 10);
+    for (let i = 0; i < (corner ? 10 : 5); i++) this.effects.dust(P.x + (Math.random() - 0.5) * 2, P.y - 1 + Math.random(), P.z + (Math.random() - 0.5) * 2, (Math.random() - 0.5) * 6, (Math.random() - 0.5) * 6, 1.4);
+    play('impact_ground', { at: P, ref: 30 });
+    if (corner) play('crush', { at: P, ref: 30, vol: 0.8 });
+    for (const sd of this.soldiers) {
+      if (!sd.alive) continue;
+      const d = Math.hypot(sd.cx - P.x, sd.cy - P.y, sd.cz - P.z);
+      if (d > R) continue;
+      const k = 1 - d / R, l = d || 1;
+      const dir = { x: (sd.cx - P.x) / l, y: 0.15, z: (sd.cz - P.z) / l };
+      // a few fragments find him; the nearer, the more and the harder
+      const n = 1 + Math.floor(k * 2 + Math.random() * k * 2);
+      for (let i = 0; i < n && sd.alive; i++) {
+        this.hurtSoldier(sd, base * k * (0.5 + Math.random()), by, { dir, loc: 0.15 + Math.random() * 0.8, ammo: FRAG, p: { x: sd.cx, y: sd.cy, z: sd.cz } });
+      }
+      if (sd.alive) {
+        sd.suppress(1 + 3 * k, P.x, P.z);
+        if (k > 0.55 && !sd.lying && !sd.air) sd.knockDown(dir.x * 3.5 * k, 1.4, dir.z * 3.5 * k);
+      }
+    }
+    return corner;
   }
 
   /** Chunks flung from something hit: masonry, rock, wood. */
