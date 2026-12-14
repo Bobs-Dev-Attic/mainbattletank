@@ -192,7 +192,24 @@ function scarGeom() {
   return g;
 }
 
+/** A small ragged spot, opaque in the middle and fading at the edge (tinted per instance). */
+function markGeom() {
+  const n = 9, pos = [], col = [];
+  const ring = [];
+  for (let k = 0; k < n; k++) { const a = (k / n) * Math.PI * 2, r = 0.7 + rnd() * 0.5; ring.push([Math.cos(a) * r, Math.sin(a) * r]); }
+  for (let k = 0; k < n; k++) {
+    const j = (k + 1) % n;
+    pos.push(0, 0, 0, ring[j][0], 0, ring[j][1], ring[k][0], 0, ring[k][1]);
+    col.push(1, 1, 1, 0.95, 1, 1, 1, 0.1, 1, 1, 1, 0.1);
+  }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+  g.setAttribute('color', new THREE.Float32BufferAttribute(col, 4));
+  return g;
+}
+
 const col = (h) => new THREE.Color(h);
+const BLOOD_C = new THREE.Color('#4a0e0a');
 const WHITE = new THREE.Color(1, 1, 1);
 const DUST = col('#c7ad80'), DUST2 = col('#b39a70'), SMOKE = col('#6e6a64'), BLACK = col('#2a2826'), GREY = col('#d8d4cc');
 const METAL = [col('#3a3a36'), col('#55524a'), col('#2a2824'), col('#6d6a5e')];
@@ -216,6 +233,13 @@ export class Effects {
     this.scars.count = 0; this.scars.frustumCulled = false; this.scars.renderOrder = 1;
     scene.add(this.scars);
     this.scarN = 0;
+    // small marks: bullet pocks on the ground and on walls, blood on the sand
+    const MARKS = 600;
+    this.marks = new THREE.InstancedMesh(markGeom(), new THREE.MeshBasicMaterial({ vertexColors: true, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -3, polygonOffsetUnits: -3 }), MARKS);
+    this.marks.instanceColor = new THREE.InstancedBufferAttribute(new Float32Array(MARKS * 3), 3);
+    this.marks.count = 0; this.marks.frustumCulled = false; this.marks.renderOrder = 1;
+    scene.add(this.marks);
+    this.markN = 0; this.markOwner = new Array(MARKS).fill(null);
     this.smoulders = []; // { x, y, z, t, life, size, acc, eacc }
     this.pending = []; // delayed secondary blasts { t, p, size }
     // tracers: stretched glowing boxes, rebuilt every frame from the live rounds
@@ -324,6 +348,68 @@ export class Effects {
     } else if (kind === 'small') {
       this.smoke.spawn({ x: p.x, y: p.y, z: p.z, vy: 1.5, life: 0.5, s0: 0.1, s1: 0.35, color: DUST, drag: 2 });
     }
+  }
+
+  /** A small round striking: 'ground' (a spurt of dirt), 'wall' (dust and chips the colour of
+   *  the wall), 'rock' (chips and sparks). n: the surface's normal. */
+  bulletHit(p, n, kind, color) {
+    const q = this.q;
+    if (kind === 'ground') {
+      for (let i = 0; i < 2 + 2 * q; i++) {
+        this.smoke.spawn({ x: p.x, y: p.y + 0.05, z: p.z, vx: n.x * 2 + (rnd() - 0.5) * 1.2, vy: 2 + rnd() * 3, vz: n.z * 2 + (rnd() - 0.5) * 1.2, life: 0.6 + rnd() * 0.7, s0: 0.08, s1: 0.35 + rnd() * 0.3, color: rnd() < 0.5 ? DUST : DUST2, drag: 2.2, grav: 2, spin: 0.6 });
+      }
+      for (let i = 0; i < 3 * q; i++) this.debris.spawn({ x: p.x, y: p.y + 0.05, z: p.z, vx: (rnd() - 0.5) * 3, vy: 2 + rnd() * 3.5, vz: (rnd() - 0.5) * 3, life: 1.5, s0: 0.025 + rnd() * 0.03, color: DUST2, drag: 0.3, grav: 14, spin: 10, bounce: true, shard: true });
+    } else {
+      const c = color || DUST;
+      this.smoke.spawn({ x: p.x + n.x * 0.1, y: p.y, z: p.z + n.z * 0.1, vx: n.x * 2.5, vy: 0.4, vz: n.z * 2.5, life: 0.35 + rnd() * 0.3, s0: 0.04, s1: 0.22, color: c, drag: 4, spin: 0.5 });
+      for (let i = 0; i < 2 + 2 * q; i++) this.debris.spawn({ x: p.x + n.x * 0.05, y: p.y, z: p.z + n.z * 0.05, vx: n.x * (2 + rnd() * 3) + (rnd() - 0.5) * 2, vy: n.y * 3 + 1 + rnd() * 2, vz: n.z * (2 + rnd() * 3) + (rnd() - 0.5) * 2, life: 1.8, s0: 0.03 + rnd() * 0.04, color: c, drag: 0.3, grav: 14, spin: 10, bounce: true, shard: true });
+      if (kind === 'rock') this.sparks(p, n, 4);
+    }
+  }
+
+  /** Sparks off metal or stone, thrown out along dir. */
+  sparks(p, dir, n = 6) {
+    const l = Math.hypot(dir.x, dir.y, dir.z) || 1;
+    for (let i = 0; i < n * this.q + 1; i++) {
+      const sp = 4 + rnd() * 9;
+      this.embers.spawn({ x: p.x, y: p.y, z: p.z, vx: dir.x / l * sp + (rnd() - 0.5) * 5, vy: dir.y / l * sp + rnd() * 3, vz: dir.z / l * sp + (rnd() - 0.5) * 5, life: 0.12 + rnd() * 0.25, s0: 0.025 + rnd() * 0.02, ramp: 'ember', drag: 0.6, grav: 10, spin: 14, shard: true });
+    }
+  }
+
+  /** A soldier hit: a dark spray, more of it (and bits) for heavier hits. */
+  blood(p, dir, amount = 1) {
+    const l = Math.hypot(dir.x, dir.y || 0, dir.z) || 1, dx = dir.x / l, dy = (dir.y || 0) / l, dz = dir.z / l;
+    for (let i = 0; i < 1 + amount * 2 * this.q; i++) {
+      this.smoke.spawn({ x: p.x, y: p.y, z: p.z, vx: dx * 2.5 + (rnd() - 0.5) * 1.5, vy: dy * 2.5 + rnd(), vz: dz * 2.5 + (rnd() - 0.5) * 1.5, life: 0.35 + rnd() * 0.35, s0: 0.06, s1: 0.22 + amount * 0.08, color: BLOOD_C, drag: 3, grav: 3, spin: 1 });
+    }
+    if (amount >= 1.5) {
+      for (let i = 0; i < amount * 2 * this.q; i++) this.debris.spawn({ x: p.x, y: p.y, z: p.z, vx: dx * 3 + (rnd() - 0.5) * 3, vy: 1 + rnd() * 3, vz: dz * 3 + (rnd() - 0.5) * 3, life: 2 + rnd() * 2, s0: 0.03 + rnd() * 0.04, color: BLOOD_C, drag: 0.4, grav: 13, spin: 8, bounce: true, shard: true });
+    }
+  }
+
+  /** A small mark on a surface: a bullet pock or a stain. n: the surface's normal (null: the
+   *  ground's); owner: what it is on (a building), so it can go when that falls. */
+  mark(p, n, size, color, owner = null) {
+    const i = this.markN++ % this.marks.instanceMatrix.count;
+    if (!n) { const g = groundNormal(p.x, p.z); this.v1.set(g[0], g[1], g[2]); } else this.v1.set(n.x, n.y, n.z).normalize();
+    this.qq.setFromUnitVectors(this.up, this.v1);
+    this.qq.multiply(new THREE.Quaternion().setFromAxisAngle(this.up, rnd() * 6.28));
+    this.v2.set(p.x + this.v1.x * 0.03, (n ? p.y : groundHeight(p.x, p.z)) + this.v1.y * 0.04, p.z + this.v1.z * 0.03);
+    this.m.compose(this.v2, this.qq, new THREE.Vector3(size, 1, size));
+    this.marks.setMatrixAt(i, this.m);
+    this.marks.setColorAt(i, color);
+    this.markOwner[i] = owner;
+    this.marks.count = Math.min(this.marks.instanceMatrix.count, Math.max(this.marks.count, i + 1));
+    this.marks.instanceMatrix.needsUpdate = true;
+    this.marks.instanceColor.needsUpdate = true;
+  }
+
+  /** Take away the marks on something (a building that has come down). */
+  clearMarks(owner) {
+    const zero = new THREE.Matrix4().makeScale(0, 0, 0);
+    let any = false;
+    for (let i = 0; i < this.marks.count; i++) if (this.markOwner[i] === owner) { this.marks.setMatrixAt(i, zero); this.markOwner[i] = null; any = true; }
+    if (any) this.marks.instanceMatrix.needsUpdate = true;
   }
 
   // ---- explosions ---------------------------------------------------------------------------------
@@ -503,6 +589,7 @@ export class Effects {
     this.smoke.clear(); this.fire.clear(); this.debris.clear(); this.embers.clear();
     this.fires.length = 0; this.smoulders.length = 0; this.pending.length = 0;
     this.tracers.count = 0; this.scars.count = 0; this.scarN = 0;
+    this.marks.count = 0; this.markN = 0; this.markOwner.fill(null);
     for (const L of this.lights) L.l.intensity = 0;
   }
 }

@@ -1,0 +1,80 @@
+import { describe, it, expect } from 'vitest';
+import { poseFor, POSE_KEYS, bodyPoint, coverBehindBox, coverBehindRound, segSeg } from '../src/infantry.js';
+
+const STATES = ['stand', 'aim', 'kneelAim', 'crouch', 'walk', 'run', 'crouchRun', 'prone', 'proneHide', 'crawl',
+  'woundedCrawl', 'woundedLie', 'jump', 'dive', 'flail', 'buckle', 'down', 'dead'];
+const at = (out, k) => out[POSE_KEYS.indexOf(k)];
+
+describe('soldier poses', () => {
+  it('gives finite joint angles for every state through a gait cycle', () => {
+    const out = new Float32Array(POSE_KEYS.length);
+    for (const st of STATES) {
+      for (let ph = 0; ph < 7; ph += 0.7) {
+        poseFor(st, { ph, t: ph * 3, aim: 0.1, seed: [0.1, 0.9, 0.4, 0.6], lie: -Math.PI / 2 }, out);
+        for (const v of out) expect(Number.isFinite(v)).toBe(true);
+      }
+    }
+  });
+  it('lies face down when prone or crawling, and kneels low', () => {
+    const out = new Float32Array(POSE_KEYS.length);
+    poseFor('prone', {}, out);
+    expect(at(out, 'pitch')).toBeCloseTo(Math.PI / 2);
+    poseFor('crawl', { ph: 1 }, out);
+    expect(at(out, 'pitch')).toBeCloseTo(Math.PI / 2);
+    poseFor('kneelAim', {}, out);
+    expect(at(out, 'lift')).toBeLessThan(-0.3);
+    poseFor('dead', { lie: -Math.PI / 2 }, out);
+    expect(at(out, 'pitch')).toBeCloseTo(-Math.PI / 2); // on his back
+  });
+  it('swings the legs in opposition when running', () => {
+    const out = new Float32Array(POSE_KEYS.length);
+    poseFor('run', { ph: Math.PI / 2 }, out);
+    expect(at(out, 'thLX')).toBeLessThan(-0.5);
+    expect(at(out, 'thRX')).toBeGreaterThan(0.5);
+  });
+});
+
+describe('body points', () => {
+  it('stands up the y axis, and lies along the heading when pitched forward', () => {
+    const up = bodyPoint(10, 2, 5, 0.7, 0, 0, 1.5);
+    expect(up.x).toBeCloseTo(10); expect(up.y).toBeCloseTo(3.5); expect(up.z).toBeCloseTo(5);
+    const h = Math.PI / 2; // facing +x
+    const lying = bodyPoint(0, 0, 0, h, Math.PI / 2, 0, 1.5);
+    expect(lying.x).toBeCloseTo(1.5); expect(lying.y).toBeCloseTo(0); expect(lying.z).toBeCloseTo(0);
+  });
+});
+
+describe('cover', () => {
+  const b = { x: 0, z: 0, hw: 5, hd: 4, rot: 0 };
+  it('puts the soldier against the far wall of a building, by a corner he can step out from', () => {
+    const c = coverBehindBox(b, 0, 100, 8, -10); // threat to the north, soldier to the south-east
+    expect(c.z).toBeLessThan(-4); // behind the south wall
+    expect(Math.abs(c.x)).toBeLessThan(5);
+    expect(c.x).toBeGreaterThan(0); // the corner nearest him
+    expect(Math.abs(c.peekX) + Math.abs(c.peekZ)).toBeGreaterThan(1); // a step out past the corner
+    expect(c.peekX).toBeGreaterThan(0);
+  });
+  it('works for a turned building too', () => {
+    const r = { ...b, rot: 0.6 };
+    const c = coverBehindBox(r, 0, 100, 0, -20);
+    // the spot is farther from the threat than the building's centre
+    expect(Math.hypot(c.x, c.z - 100)).toBeGreaterThan(100);
+  });
+  it('hides behind a rock on the side away from the threat', () => {
+    const c = coverBehindRound(10, 10, 1.2, 10, 60);
+    expect(c.z).toBeLessThan(10 - 1.2);
+    expect(c.x).toBeCloseTo(10);
+  });
+});
+
+describe('segment distance', () => {
+  it('finds where two crossing segments come closest', () => {
+    const h = segSeg({ x: -1, y: 0, z: 0 }, { x: 1, y: 0, z: 0 }, { x: 0, y: -1, z: 0.3 }, { x: 0, y: 1, z: 0.3 });
+    expect(h.d).toBeCloseTo(0.3);
+    expect(h.s).toBeCloseTo(0.5); expect(h.t).toBeCloseTo(0.5);
+  });
+  it('handles parallel segments and the ends', () => {
+    const h = segSeg({ x: 0, y: 0, z: 0 }, { x: 1, y: 0, z: 0 }, { x: 2, y: 0, z: 1 }, { x: 3, y: 0, z: 1 });
+    expect(h.d).toBeCloseTo(Math.hypot(1, 1));
+  });
+});
