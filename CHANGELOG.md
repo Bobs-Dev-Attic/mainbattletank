@@ -3,6 +3,8 @@
 ## 0.4.6
 - "Driver, stop." is spoken now too (five takes) when you stop the driver from the weapon
   stations.
+- The commander's "Fire!" is spoken (five takes) when you hand the gunner a vehicle or troops
+  with DESIG.
 
 ## 0.4.5
 - The first crew voice: "Driver, move out." is spoken when you send the driver off from the

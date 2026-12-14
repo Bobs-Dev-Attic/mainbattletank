@@ -59,7 +59,7 @@ status column after adding files).
 | `vo_gunner_sabot` | voice | 2 s | placeholder | male US Army tank commander shouting over intercom: "Gunner, sabot, tank!", radio intercom filter |
 | `vo_identified` | voice | 1 s | placeholder | male soldier over tank intercom: "Identified!" |
 | `vo_up` | voice | 1 s | placeholder | male tank loader shouting: "Up!" over intercom |
-| `vo_fire` | voice | 1 s | placeholder | male tank commander shouting "Fire!" over intercom |
+| `vo_fire` | voice | 1 s | ✅ vo_fire_01.mp3, vo_fire_02.mp3, vo_fire_03.mp3, vo_fire_04.mp3, vo_fire_05.mp3 | male tank commander shouting "Fire!" over intercom |
 | `vo_on_the_way` | voice | 1.2 s | placeholder | male tank gunner shouting "On the way!" over intercom |
 | `vo_target` | voice | 1 s | placeholder | male tank commander over intercom: "Target! Cease fire." |
 | `vo_contact` | voice | 1.5 s | placeholder | male soldier on radio: "Contact front!", military radio filter, urgent |
