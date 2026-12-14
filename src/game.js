@@ -1,0 +1,716 @@
+// One battle: the player's tank and its crew, the platoon, the enemy, rounds in flight, damage,
+// the cameras for each crew station, and the mission's progress.
+//
+// The player can take any seat in the tank: DRIVER, GUNNER (the 120 mm and the coax),
+// COMMANDER (the CROWS remote .50 and hunter-killer designation), LOADER (the M240 on the hatch)
+// or the PLATOON command map. The computer crew mans every other seat: the driver follows the
+// commander's orders or the platoon's, the gunner engages designated targets (and anything else
+// when the platoon's weapons are free), and the loader keeps the gun loaded.
+import * as THREE from 'three';
+import { Effects } from './effects.js';
+import { Combat } from './combat.js';
+import { Unit, Soldier } from './units.js';
+import { Squad } from './squad.js';
+import { Hud } from './hud.js';
+import { MISSIONS } from './missions.js';
+import { AMMO, superElevation, flightTime, armourDamage } from './ballistics.js';
+import { groundHeight } from './terrain.js';
+import { hitBuilding, collapse } from './world.js';
+import { gunWorld } from './vehicle.js';
+import { play, mixLoops, setListener } from './audio.js';
+import { settings, recordScore } from './storage.js';
+
+const wrap = (a) => Math.atan2(Math.sin(a), Math.cos(a));
+const clamp = (v, a, b) => (v < a ? a : v > b ? b : v);
+const STATIONS = ['driver', 'gunner', 'commander', 'loader', 'squad'];
+export const STATION_NAMES = { driver: 'DRIVER', gunner: 'GUNNER', commander: 'COMMANDER', loader: 'LOADER', squad: 'PLATOON' };
+const ZOOMS = { gunner: [18, 5.5, 2.2], commander: [32, 9], loader: [62], driver: [72] };
+const VALUE = { abrams: 0, enemyTank: 500, ifv: 300, truck: 150, soldier: 25 };
+const VOICE = {
+  vo_gunner_sabot: 'GUNNER, SABOT, TANK!', vo_identified: 'IDENTIFIED!', vo_up: 'UP!', vo_fire: 'FIRE!',
+  vo_on_the_way: 'ON THE WAY!', vo_target: 'TARGET! CEASE FIRE.', vo_contact: 'CONTACT FRONT!', vo_hit: "WE'RE HIT!",
+  vo_driver_move: 'DRIVER, MOVE OUT.', vo_driver_stop: 'DRIVER, STOP.', vo_driver_back: 'DRIVER, BACK UP.',
+  vo_roger: 'ROGER, WILCO.', vo_moving: 'MOVING NOW.',
+};
+
+export class Game {
+  constructor(renderer, world, controls) {
+    this.renderer = renderer;
+    this.world = world;
+    this.controls = controls;
+    this.camera = new THREE.PerspectiveCamera(60, innerWidth / innerHeight, 0.25, 5000);
+    window.addEventListener('resize', () => { this.camera.aspect = innerWidth / innerHeight; this.camera.updateProjectionMatrix(); });
+    this.effects = new Effects(world.scene, settings().quality);
+    this.combat = new Combat(this);
+    this.units = []; this.soldiers = []; this.tossed = [];
+    this.squad = new Squad(this);
+    this.hud = new Hud(this);
+    this.running = false; this.paused = false; this.ended = false;
+    this.onEnd = null; this.onPause = null;
+    this.player = null;
+    this.HOT = new THREE.MeshBasicMaterial({ color: '#f4f4f4' });
+    this.WARM = new THREE.MeshBasicMaterial({ color: '#8c8c8c' });
+    this.camPos = new THREE.Vector3(); this.camLook = new THREE.Vector3();
+    this.v = new THREE.Vector3(); this.v2 = new THREE.Vector3();
+  }
+
+  // ---------------------------------------------------------------------------------------------
+  // Set-up
+
+  clear() {
+    for (const u of this.units) this.world.scene.remove(u.model.root);
+    for (const s of this.soldiers) this.world.scene.remove(s.model);
+    for (const t of this.tossed) this.world.scene.remove(t.obj);
+    for (const m of this.extra || []) this.world.scene.remove(m);
+    this.units = []; this.soldiers = []; this.tossed = []; this.extra = [];
+    this.combat.clear();
+    this.effects.clear();
+    this.world.reset();
+    this.player = null;
+    this.renderer.domElement.style.filter = '';
+  }
+
+  addUnit(kind, side, x, z, heading, name) {
+    const u = new Unit(this, kind, side, x, z, heading, name);
+    this.units.push(u);
+    return u;
+  }
+  addSoldier(x, z, rpg) { const s = new Soldier(this, x, z, rpg); this.soldiers.push(s); return s; }
+
+  start(key) {
+    this.clear();
+    const S = settings();
+    this.mission = MISSIONS[key];
+    this.missionKey = key;
+    this.score = 0; this.kills = { enemyTank: 0, ifv: 0, truck: 0, soldier: 0 }; this.shots = 0; this.hits = 0;
+    this.time = 0; this.ended = false; this.paused = false; this.running = true;
+    this.msgs = [];
+    this.crew = {
+      station: 'gunner', view: 'inside',
+      stock: { sabot: 18, heat: 14, he: 10 }, loaded: 'sabot', next: 'sabot', loadT: 0,
+      range: 0, rangeAge: 99, trackRate: 0, lastAimYaw: 0,
+      coax: 3600, cal50: 900, m240: 1400,
+      zoom: { gunner: 0, commander: 0, loader: 0, driver: 0 }, thermal: false,
+      crowsYaw: 0, crowsPitch: 0, loaderYaw: 0.3, loaderPitch: 0,
+      drv: 'stop', drvSpeed: 0.5, drvTurn: 0,
+      lookYaw: 0, lookPitch: 0, orbitYaw: 0, orbitPitch: 0.28, orbitDist: 17,
+      shake: 0, hurt: 0, designated: null, fcs: S.fcs,
+    };
+    this.assistDmg = S.difficulty === 'easy' ? 0.5 : S.difficulty === 'hard' ? 1.25 : 1;
+    this.mission.setup(this);
+    if (!this.player) throw new Error('mission made no player');
+    const st = this.player.st;
+    this.crew.crowsYaw = st.heading; this.crew.lastAimYaw = st.aimYaw;
+    this.player.ammoStock = this.crew.stock;
+    this.player.aiGuns = false; this.player.aiDrives = false;
+    this.squad.reset();
+    this.setStation(this.mission.station || 'gunner');
+    play('engine_start', { vol: 0.8 });
+    this.say(this.mission.brief.split('.')[0].toUpperCase() + '.', 'radio');
+  }
+
+  setStation(s) {
+    if (!STATIONS.includes(s)) return;
+    const c = this.crew;
+    c.station = s;
+    document.getElementById('hud').dataset.station = s;
+    if (s === 'squad') c.view = 'inside';
+    c.lookYaw = 0; c.lookPitch = 0; c.orbitYaw = 0;
+    // a station's guns start where its sight is pointing
+    this.hud.station(s);
+    play('ui_click', { vol: 0.5 });
+  }
+
+  // ---------------------------------------------------------------------------------------------
+  // The crew's words (spoken if recorded, always shown)
+
+  say(text, sound) {
+    this.msgs.push({ text, t: 0 });
+    if (this.msgs.length > 4) this.msgs.shift();
+    if (sound === 'radio') play('radio', { vol: 0.6 });
+    else if (sound) play(sound, { vol: 0.9 });
+  }
+  voice(id) { this.say(VOICE[id] || id, id); }
+
+  // ---------------------------------------------------------------------------------------------
+  // The frame
+
+  update(dt) {
+    if (!this.running || this.paused) { this.render(); return; }
+    this.time += dt;
+    const c = this.crew, P = this.player, st = P.st;
+    const inp = this.controls.read(dt);
+    for (const e of this.controls.takeEvents()) this.event(e);
+
+    if (P.alive) this.crewStations(dt, inp);
+    for (const u of this.units) u.update(dt);
+    for (const s of this.soldiers) s.update(dt);
+    this.squad.update();
+    this.collisions(dt);
+    this.combat.update(dt);
+    this.updateTossed(dt);
+    // the loader
+    if (c.loadT > 0 && P.alive) {
+      c.loadT -= dt;
+      if (c.loadT <= 0) {
+        c.loaded = c.next; c.stock[c.next]--; c.loadT = 0;
+        play('load', { vol: 0.7 });
+        this.voice('vo_up');
+      }
+    }
+    P.reload = c.loaded ? 0 : Math.max(0.1, c.loadT);
+    c.rangeAge += dt;
+    c.shake = Math.max(0, c.shake - dt * 3);
+    c.hurt = Math.max(0, c.hurt - dt);
+    st.recoil = Math.max(0, (st.recoil || 0) - dt * 2.2);
+    for (const m of this.msgs) m.t += dt;
+    this.msgs = this.msgs.filter((m) => m.t < 4);
+    // the mission
+    const r = this.ended ? null : this.mission.update(this, dt);
+    if (r) this.finish(r);
+    this.effects.drawTracers(this.combat.rounds, this.camera.position);
+    this.effects.update(dt);
+    this.cameraUpdate(dt);
+    // sound
+    const inside = c.view === 'inside' && c.station !== 'squad' && c.station !== 'loader';
+    setListener(this.camera.position.x, this.camera.position.y, this.camera.position.z, inside);
+    mixLoops({ running: P.alive, rpm: st.rpm, speed: st.speed, slew: st.turretSlew, inside, open: c.station === 'loader' || c.view === 'outside' });
+    this.hud.update(dt, inp);
+    this.render();
+  }
+
+  event(e) {
+    const c = this.crew, P = this.player;
+    if (e === 'pause') { if (this.onPause) this.onPause(); return; }
+    if (e.startsWith('st:')) { this.setStation(e.slice(3)); return; }
+    if (!P.alive) return;
+    switch (e) {
+      case 'view': if (c.station !== 'squad') { c.view = c.view === 'inside' ? 'outside' : 'inside'; play('ui_click', { vol: 0.4 }); } break;
+      case 'zoom': { const z = ZOOMS[c.station]; if (z) { c.zoom[c.station] = (c.zoom[c.station] + 1) % z.length; play('ui_click', { vol: 0.4 }); } break; }
+      case 'thermal': c.thermal = !c.thermal; play('ui_click', { vol: 0.4 }); break;
+      case 'lase': this.lase(); break;
+      case 'ammo': this.cycleAmmo(); break;
+      case 'fire': if (c.station === 'gunner') this.gunnerFire(); break;
+      case 'designate': this.designate(); break;
+      case 'drv:fwd': c.drvSpeed = c.drv === 'fwd' ? Math.min(1, c.drvSpeed + 0.25) : 0.5; c.drv = 'fwd'; this.voice('vo_driver_move'); break;
+      case 'drv:stop': c.drv = 'stop'; this.voice('vo_driver_stop'); break;
+      case 'drv:back': c.drv = 'back'; this.voice('vo_driver_back'); break;
+      default: if (e.startsWith('sq:')) this.squad.command(e.slice(3));
+    }
+  }
+
+  // ---------------------------------------------------------------------------------------------
+  // The crew at their stations
+
+  crewStations(dt, inp) {
+    const c = this.crew, P = this.player, st = P.st;
+    const station = c.station;
+    // --- driver ---
+    if (station === 'driver') {
+      P.aiDrives = false;
+      P.input.throttle = -inp.sy;
+      P.input.steer = inp.sx;
+      P.input.brake = Math.abs(inp.sy) < 0.05 && Math.abs(st.speed) < 0.5;
+      c.drv = 'stop'; // leaving the seat, the driver stops unless told otherwise
+    } else if (c.drv === 'squad') {
+      P.aiDrives = true;
+    } else {
+      P.aiDrives = false;
+      c.drvTurn = inp.turn;
+      P.input.steer = c.drvTurn;
+      P.input.throttle = c.drv === 'fwd' ? c.drvSpeed : c.drv === 'back' ? -0.6 : 0;
+      P.input.brake = c.drv === 'stop' && !c.drvTurn;
+    }
+    // --- gunner ---
+    const zoomG = ZOOMS.gunner[c.zoom.gunner];
+    if (station === 'gunner') {
+      P.aiGuns = false;
+      const k = zoomG / 18;
+      const rate = (v) => Math.sign(v) * (Math.abs(v) ** 2) * 0.7 * k + v * 0.08 * k;
+      st.aimYaw -= rate(inp.sx) * dt + inp.lookDX * (zoomG * Math.PI / 180) * 0.9;
+      st.aimPitch = clamp(st.aimPitch - rate(inp.sy) * 0.6 * dt - inp.lookDY * (zoomG * Math.PI / 180) * 0.6, -0.2, 0.36);
+      if (inp.mg) this.fireMg(P, 'coax', dt);
+      // with automatic fire control the laser follows the sight
+      if (c.fcs === 'auto' && c.rangeAge > 0.35) this.lase(true);
+    } else {
+      // the computer gunner: designated targets, and anything when weapons are free
+      P.aiGuns = !!(P.ai.forced && P.ai.forced.alive) || this.squad.weaponsFree;
+      P.holdFire = !P.aiGuns;
+      if (P.ai.forced && !P.ai.forced.alive) { P.ai.forced = null; this.voice('vo_target'); }
+      if (P.aiGuns) { st.fcsElev = 0; st.fcsLead = 0; }
+    }
+    // the stabilizer's tracking rate, which the fire control leads with
+    const yr = wrap(st.aimYaw - c.lastAimYaw) / Math.max(dt, 1e-3);
+    c.trackRate += (yr - c.trackRate) * Math.min(1, dt * 4);
+    c.lastAimYaw = st.aimYaw;
+    // --- commander: the CROWS, stabilized in the world ---
+    const turretWorld = st.heading + st.turretYaw;
+    if (station === 'commander') {
+      const z = ZOOMS.commander[c.zoom.commander], k = z / 32;
+      const rate = (v) => Math.sign(v) * (Math.abs(v) ** 2) * 1.1 * k + v * 0.1 * k;
+      c.crowsYaw -= rate(inp.sx) * dt + inp.lookDX * (z * Math.PI / 180) * 0.9;
+      c.crowsPitch = clamp(c.crowsPitch - rate(inp.sy) * 0.6 * dt - inp.lookDY * (z * Math.PI / 180) * 0.6, -0.3, 1.0);
+      if (inp.fire) this.fireMg(P, 'cal50', dt);
+    } else {
+      // stowed over the gun
+      c.crowsYaw += wrap(turretWorld - c.crowsYaw) * Math.min(1, dt * 2);
+      c.crowsPitch += (0 - c.crowsPitch) * Math.min(1, dt * 2);
+    }
+    const tilt = st.pitch * Math.cos(st.turretYaw) + st.roll * Math.sin(st.turretYaw);
+    st.crowsYaw = wrap(c.crowsYaw - turretWorld);
+    st.crowsPitch = c.crowsPitch - tilt;
+    // --- loader: the M240 on its skate mount (relative to the turret, within its arc) ---
+    if (station === 'loader') {
+      const rate = (v) => Math.sign(v) * (Math.abs(v) ** 2) * 1.6 + v * 0.2;
+      c.loaderYaw = clamp(c.loaderYaw - rate(inp.sx) * dt - inp.lookDX * 1.0, -0.6, 2.2);
+      c.loaderPitch = clamp(c.loaderPitch - rate(inp.sy) * 0.6 * dt - inp.lookDY * 0.7, -0.25, 0.8);
+      if (inp.fire) this.fireMg(P, 'loader', dt);
+    }
+    st.loaderYaw = c.loaderYaw; st.loaderPitch = c.loaderPitch;
+    // --- free look (driver and outside views) ---
+    if ((station === 'driver' && c.view === 'inside') || c.view === 'outside') {
+      if (c.view === 'outside') {
+        c.orbitYaw -= inp.lookDX * 3; c.orbitPitch = clamp(c.orbitPitch + inp.lookDY * 1.5, 0.02, 1.2);
+        if (!inp.looking) c.orbitYaw *= Math.exp(-dt * 0.6);
+      } else {
+        c.lookYaw = clamp(c.lookYaw - inp.lookDX * 2, -1.4, 1.4); c.lookPitch = clamp(c.lookPitch - inp.lookDY, -0.4, 0.5);
+        if (!inp.looking) { c.lookYaw *= Math.exp(-dt * 2); c.lookPitch *= Math.exp(-dt * 2); }
+      }
+    }
+  }
+
+  // ---------------------------------------------------------------------------------------------
+  // Fire control
+
+  /** What the sight's line hits: range in metres (0: nothing within 5 km). */
+  rangeAlong(o, d) {
+    let t, hit = 0;
+    for (let s = 4; s < 5000; s += Math.max(4, s * 0.01)) {
+      if (o.y + d.y * s < groundHeight(o.x + d.x * s, o.z + d.z * s)) {
+        let lo = s - Math.max(4, s * 0.01), hi = s;
+        for (let k = 0; k < 8; k++) { const m = (lo + hi) / 2; if (o.y + d.y * m < groundHeight(o.x + d.x * m, o.z + d.z * m)) hi = m; else lo = m; }
+        hit = hi; break;
+      }
+    }
+    const far = hit || 5000;
+    const b = { x: o.x + d.x * far, y: o.y + d.y * far, z: o.z + d.z * far };
+    const h = this.combat.trace({ owner: this.player, side: 'blue', ammo: AMMO.sabot }, o, b);
+    if (h && h.kind !== 'ground') t = h.t * far;
+    else t = hit;
+    return { range: t, target: h && h.kind === 'vehicle' ? h.unit : null };
+  }
+
+  sightRay() {
+    const st = this.player.st;
+    const e = this.player.model.gunnerEye;
+    e.updateWorldMatrix(true, false);
+    const o = new THREE.Vector3().setFromMatrixPosition(e.matrixWorld);
+    const d = new THREE.Vector3(Math.sin(st.aimYaw) * Math.cos(st.aimPitch), Math.sin(st.aimPitch), Math.cos(st.aimYaw) * Math.cos(st.aimPitch));
+    return { o, d };
+  }
+
+  lase(quiet = false) {
+    const c = this.crew, st = this.player.st;
+    const { o, d } = this.sightRay();
+    const r = this.rangeAlong(o, d);
+    c.rangeAge = 0;
+    if (!quiet) play('laser', { vol: 0.5 });
+    if (!r.range) { c.range = 0; st.fcsElev = 0; st.fcsLead = 0; return; }
+    c.range = Math.round(r.range);
+    this.applyFcs();
+  }
+
+  /** Superelevation for the range and the round, and lead from how fast the sight is tracking. */
+  applyFcs() {
+    const c = this.crew, st = this.player.st;
+    if (!c.range) return;
+    const a = AMMO[c.loaded || c.next];
+    st.fcsElev = superElevation(a, c.range);
+    const tof = flightTime(a, c.range);
+    st.fcsLead = clamp(c.trackRate * tof, -0.05, 0.05);
+  }
+
+  cycleAmmo() {
+    const c = this.crew;
+    const order = ['sabot', 'heat', 'he'];
+    for (let k = 1; k <= 3; k++) {
+      const n = order[(order.indexOf(c.next) + k) % 3];
+      if (c.stock[n] > 0) { c.next = n; break; }
+    }
+    // the loader swaps the round in the breech for the new choice
+    if (c.loaded && c.loaded !== c.next) { c.stock[c.loaded]++; c.loaded = null; c.loadT = 4; play('breech_open', { vol: 0.6 }); }
+    else if (!c.loaded && c.loadT > 0) c.loadT = Math.max(c.loadT, 3);
+    play('ui_click', { vol: 0.5 });
+    this.say(`${AMMO[c.next].name} INDEXED`);
+  }
+
+  gunnerFire() {
+    const c = this.crew;
+    if (!c.loaded) { play('ui_click', { vol: 0.3, rate: 0.6 }); return; }
+    if (c.fcs === 'auto') this.lase(true);
+    this.fireGun(this.player, c.loaded);
+  }
+
+  designate() {
+    const c = this.crew, P = this.player;
+    // hunter-killer: the gun slews onto the commander's line of sight
+    P.st.aimYaw = c.crowsYaw; P.st.aimPitch = c.crowsPitch;
+    const e = P.model.crowsEye; e.updateWorldMatrix(true, false);
+    const o = new THREE.Vector3().setFromMatrixPosition(e.matrixWorld);
+    const d = new THREE.Vector3(Math.sin(c.crowsYaw) * Math.cos(c.crowsPitch), Math.sin(c.crowsPitch), Math.cos(c.crowsYaw) * Math.cos(c.crowsPitch));
+    let best = null, ba = 0.035;
+    for (const u of [...this.units, ...this.soldiers]) {
+      if (!u.alive || u.side === 'blue') continue;
+      const x = u.st ? u.st.x : u.x, y = u.st ? u.st.y + 1.4 : u.y + 1, z = u.st ? u.st.z : u.z;
+      this.v.set(x - o.x, y - o.y, z - o.z);
+      const dist = this.v.length();
+      const ang = Math.acos(clamp(this.v.dot(d) / dist, -1, 1));
+      if (ang < ba && P.canSee(x, y, z)) { best = u; ba = ang; }
+    }
+    play('ui_click', { vol: 0.6 });
+    if (best) {
+      P.ai.forced = best; P.ai.target = best; P.ai.fireDelay = 1.6;
+      c.designated = best;
+      const tank = best.kind === 'enemyTank';
+      if (best.st) { this.crew.next = tank ? 'sabot' : 'heat'; }
+      this.voice(tank ? 'vo_gunner_sabot' : 'vo_fire');
+      setTimeout(() => { if (this.running && P.alive) this.voice('vo_identified'); }, 1100);
+    } else this.say('GUNNER: NO TARGET');
+  }
+
+  // ---------------------------------------------------------------------------------------------
+  // Weapons
+
+  /** Fire a vehicle's main gun (or one round of its burst weapon). */
+  fireGun(u, key) {
+    const c = this.crew;
+    const mine = u === this.player;
+    if (mine) {
+      if (!c.loaded) return false;
+      key = c.loaded;
+      c.loaded = null;
+      if (c.stock[c.next] <= 0) { for (const k of ['sabot', 'heat', 'he']) if (c.stock[k] > 0) { c.next = k; break; } }
+      if (c.stock[c.next] > 0) c.loadT = 5.2 * (settings().difficulty === 'easy' ? 0.7 : 1);
+      this.shots++;
+      c.shake = 1;
+      this.voice('vo_on_the_way');
+      setTimeout(() => play('breech_open', { vol: 0.6 }), 450);
+    }
+    const a = AMMO[key];
+    const { p, d } = u.muzzle();
+    const big = a.size >= 85;
+    const spread = big ? (mine ? 0.00012 : 0.0003) : 0.002;
+    const r = this.combat.fire(u, key, p, d, spread);
+    if (mine) r.counts = true;
+    if (big) {
+      this.effects.mainGunBlast(p, d, groundHeight(p.x, p.z));
+      u.st.recoil = 1;
+      // the hull rocks back from the recoil
+      u.st.pitchVel -= 0.35 * Math.cos(u.st.turretYaw);
+      u.st.rollVel -= 0.35 * Math.sin(u.st.turretYaw);
+      const inside = mine && this.crew.view === 'inside' && this.crew.station !== 'loader' && this.crew.station !== 'squad';
+      if (inside) play('main_gun_interior', { vol: 1 });
+      else play(u.kind === 'abrams' ? (mine ? 'main_gun' : 'main_gun_distant') : 'enemy_cannon', { at: p, ref: mine ? 1000 : 60, near: mine });
+    } else {
+      this.effects.smallFlash(p, d);
+      play(u.kind === 'ifv' ? 'autocannon' : 'enemy_mg', { at: p, ref: 50, vol: 0.8 });
+    }
+    return true;
+  }
+
+  /** Machine guns at their rate of fire: 'coax', 'cal50' (CROWS) or 'loader'. */
+  fireMg(u, which, dt) {
+    u.mgAcc ||= {};
+    const key = which === 'cal50' ? 'cal50' : 'mg762';
+    const a = AMMO[key];
+    const mine = u === this.player;
+    const stockKey = which === 'cal50' ? 'cal50' : which === 'coax' ? 'coax' : 'm240';
+    u.mgAcc[which] = (u.mgAcc[which] || 0) + dt * a.rof;
+    u.mgN ||= 0;
+    while (u.mgAcc[which] >= 1) {
+      u.mgAcc[which] -= 1;
+      if (mine) { if (this.crew[stockKey] <= 0) return; this.crew[stockKey]--; }
+      const m = u.model;
+      const anc = which === 'cal50' ? m.crowsMuzzle : which === 'loader' ? m.loaderMuzzle : m.coax;
+      anc.updateWorldMatrix(true, false);
+      const p = new THREE.Vector3().setFromMatrixPosition(anc.matrixWorld);
+      const d = new THREE.Vector3(0, 0, 1).transformDirection(anc.matrixWorld);
+      if (which === 'coax') {
+        // the coax is boresighted with the main gun: it shoots where the gun points, with its own drop
+        const gw = gunWorld(u.st);
+        const range = mine && this.crew.range ? this.crew.range : 600;
+        const pitch = gw.pitch - (u.st.fcsElev || 0) + superElevation(a, range);
+        d.set(Math.sin(gw.yaw) * Math.cos(pitch), Math.sin(pitch), Math.cos(gw.yaw) * Math.cos(pitch));
+      }
+      u.mgN++;
+      this.combat.fire(u, key, p, d, which === 'loader' ? 0.004 : 0.0025, u.mgN % 4 === 0);
+      if (u.mgN % 2 === 0) this.effects.smallFlash(p, d);
+      play(which === 'cal50' ? 'm2_shot' : 'm240_shot', mine ? { vol: 0.55 } : { at: p, ref: 40, vol: 0.6 });
+      if (mine && u.mgN % 20 === 0) play('brass', { vol: 0.3 });
+    }
+  }
+
+  fireRpg(s, t) {
+    const p = new THREE.Vector3(s.x, s.y + 1.5, s.z);
+    const tx = t.st.x, ty = t.st.y + 1.3, tz = t.st.z;
+    const d = Math.hypot(tx - s.x, tz - s.z);
+    const pitch = Math.atan2(ty - p.y, d) + superElevation(AMMO.rpg, d) * 0.9;
+    const yaw = Math.atan2(tx - s.x, tz - s.z);
+    const dir = new THREE.Vector3(Math.sin(yaw) * Math.cos(pitch), Math.sin(pitch), Math.cos(yaw) * Math.cos(pitch));
+    this.combat.fire({ side: s.side, st: null }, 'rpg', p, dir, 0.012);
+    this.effects.smallFlash(p, dir);
+    for (let i = 0; i < 6; i++) this.effects.dust(s.x - dir.x * 2, s.y, s.z - dir.z * 2, -dir.x * 4, -dir.z * 4, 0.7);
+    play('rpg_launch', { at: p, ref: 40 });
+  }
+
+  fireRifle(s, t) {
+    const p = new THREE.Vector3(s.x, s.y + 1.4, s.z);
+    const dir = new THREE.Vector3(t.st.x - s.x, t.st.y + 1.5 - p.y, t.st.z - s.z).normalize();
+    this.combat.fire({ side: s.side, st: null }, 'rifle', p, dir, 0.01, false);
+    play('rifle', { at: p, ref: 30, vol: 0.5 });
+  }
+
+  // ---------------------------------------------------------------------------------------------
+  // Damage
+
+  damageUnit(u, dmg, by, info) {
+    if (!u.alive) return;
+    if (u === this.player) dmg *= this.assistDmg;
+    if (u.side === 'blue' && u !== this.player) dmg *= 0.7;
+    u.hp -= dmg;
+    if (by === this.player) this.hits++;
+    if (u === this.player && dmg > 2) {
+      const c = this.crew;
+      c.hurt = Math.min(1, dmg / 120); c.shake = Math.max(c.shake, Math.min(1.2, dmg / 100));
+      if (dmg > 40) {
+        this.voice('vo_hit');
+        play('hit_armor', { vol: 1 });
+        // something inside may break
+        if (info.through && Math.random() < 0.5) {
+          if (Math.random() < 0.5 && u.st.mobility > 0.5) { u.st.mobility = 0.45; this.say('DRIVER: TRACK DAMAGED!', 'warning'); }
+          else if (u.spec.turretRate > 0.4) { u.spec = { ...u.spec, turretRate: 0.3 }; this.say('GUNNER: TURRET DRIVE DAMAGED!', 'warning'); }
+        }
+      } else if (dmg > 2 && info.ammo.size >= 85) play('ricochet', { vol: 0.8 });
+    }
+    if (u.hp <= 0) this.destroy(u, by, info);
+  }
+
+  destroy(u, by, info = {}) {
+    u.alive = false; u.hp = 0; u.wreckHittable = true;
+    u.model.wreck();
+    const p = u.model.turret.getWorldPosition(new THREE.Vector3());
+    this.effects.explosion(p, u.kind === 'truck' ? 0.8 : 1.4);
+    this.effects.burn(u.model.turret, u.kind === 'truck' ? 40 : 90, u.kind === 'truck' ? 0.7 : 1.2);
+    play('explosion_big', { at: p, ref: 80 });
+    u.st.mobility = 0;
+    // a tank's ammunition may go up and throw the turret
+    if (u.kind === 'enemyTank' && (info.through ? Math.random() < 0.45 : false)) {
+      const t = u.model.turret;
+      t.updateWorldMatrix(true, false);
+      const obj = t; const wp = new THREE.Vector3(), wq = new THREE.Quaternion();
+      t.matrixWorld.decompose(wp, wq, new THREE.Vector3());
+      t.parent.remove(t);
+      obj.position.copy(wp); obj.quaternion.copy(wq);
+      this.world.scene.add(obj);
+      this.tossed.push({ obj, v: new THREE.Vector3((Math.random() - 0.5) * 6, 12 + Math.random() * 8, (Math.random() - 0.5) * 6), w: new THREE.Vector3(Math.random() * 3, Math.random() * 2, Math.random() * 3) });
+      this.effects.explosion(p, 2);
+    }
+    if (u === this.player) { this.say('THE TANK IS KNOCKED OUT!'); return; }
+    if (u.side === 'red') {
+      this.kills[u.kind] = (this.kills[u.kind] || 0) + 1;
+      this.score += VALUE[u.kind];
+      if (by === this.player) { this.score += 50; if (this.crew.designated === u) this.crew.designated = null; this.voice('vo_target'); }
+      else if (by && by.side === 'blue') this.say(`${by.name}: TARGET DESTROYED`, 'radio');
+    } else if (u.side === 'blue') this.say(`${u.name} IS HIT AND OUT OF ACTION!`, 'radio');
+  }
+
+  hurtSoldier(s, dmg, by) {
+    if (!s.alive) return;
+    s.hp -= dmg;
+    if (s.hp <= 0) {
+      s.alive = false;
+      this.kills.soldier++;
+      this.score += VALUE.soldier;
+      if (by === this.player) this.score += 5;
+    }
+  }
+
+  blast(P, r, dmg, by, exclude) {
+    for (const s of this.soldiers) {
+      if (!s.alive) continue;
+      const d = Math.hypot(s.x - P.x, s.y + 1 - P.y, s.z - P.z);
+      if (d < r) this.hurtSoldier(s, dmg * (1 - d / r) * 0.6, by);
+    }
+    for (const u of this.units) {
+      if (!u.alive || u === exclude || (by && u.side === by.side)) continue;
+      const d = Math.hypot(u.st.x - P.x, u.st.z - P.z);
+      if (d < r + 2) {
+        const top = u.spec.armor.top;
+        const k = armourDamage({ pen: 0.25, dmg: dmg * 0.6 }, top) * (1 - d / (r + 2));
+        if (k > 0.5) this.damageUnit(u, k, by, { through: false, face: 'top', ammo: AMMO.he, p: P });
+      }
+    }
+  }
+
+  damageBuilding(b, dmg, P) {
+    b.hp -= dmg;
+    if (b.hp <= 0 && b.alive) this.knockDown(b, P);
+  }
+
+  knockDown(b, P) {
+    collapse(this.world.scene, b);
+    const at = P || new THREE.Vector3(b.x, b.y + 2, b.z);
+    for (let i = 0; i < 18; i++) this.effects.dust(b.x + (Math.random() - 0.5) * b.hw * 2, b.y + Math.random() * b.h, b.z + (Math.random() - 0.5) * b.hd * 2, (Math.random() - 0.5) * 3, (Math.random() - 0.5) * 3, 2.2);
+    play('collapse', { at, ref: 50 });
+  }
+
+  updateTossed(dt) {
+    for (const t of this.tossed) {
+      if (!t.v) continue;
+      t.v.y -= 9.81 * dt;
+      t.obj.position.addScaledVector(t.v, dt);
+      t.obj.rotation.x += t.w.x * dt; t.obj.rotation.y += t.w.y * dt; t.obj.rotation.z += t.w.z * dt;
+      const gy = groundHeight(t.obj.position.x, t.obj.position.z);
+      if (t.obj.position.y < gy + 0.4 && t.v.y < 0) {
+        t.obj.position.y = gy + 0.4; t.v = null;
+        this.effects.impact(t.obj.position, 'ground', 2);
+        play('impact_ground', { at: t.obj.position, ref: 40 });
+      }
+    }
+  }
+
+  // ---------------------------------------------------------------------------------------------
+  // Collisions: vehicles against each other and buildings; scrub flattened
+
+  collisions(dt) {
+    const us = this.units;
+    for (let i = 0; i < us.length; i++) {
+      const a = us[i], A = a.st;
+      // buildings: tanks drive through them, the rest are stopped
+      const b = hitBuilding(this.world.buildings, A.x, A.z, a.spec.width * 0.5);
+      if (b) {
+        if ((a.kind === 'abrams' || a.kind === 'enemyTank') && Math.abs(A.speed) > 2.2 && !b.tower) {
+          this.knockDown(b, new THREE.Vector3(A.x, A.y + 2, A.z));
+          A.speed *= 0.6;
+          if (a === this.player) { this.crew.shake = 0.8; play('crush', { vol: 0.9 }); }
+        } else {
+          // push back out along the way it came
+          const back = Math.sign(A.speed) || 1;
+          A.x -= Math.sin(A.heading) * back * Math.max(0.3, Math.abs(A.speed) * dt * 1.5);
+          A.z -= Math.cos(A.heading) * back * Math.max(0.3, Math.abs(A.speed) * dt * 1.5);
+          A.speed *= -0.2;
+        }
+      }
+      if (a.alive && Math.abs(A.speed) > 0.5) this.world.crush(A.x, A.z, a.spec.width * 0.6);
+      for (let j = i + 1; j < us.length; j++) {
+        const B = us[j].st;
+        const ra = a.spec.length * 0.42, rb = us[j].spec.length * 0.42;
+        const dx = B.x - A.x, dz = B.z - A.z, d = Math.hypot(dx, dz);
+        if (d < ra + rb && d > 0.01) {
+          // two circles each, fore and aft, would be truer; one each is enough to keep them apart
+          const push = (ra + rb - d) * 0.5;
+          const ma = a.spec.mass, mb = us[j].spec.mass, k = mb / (ma + mb);
+          A.x -= dx / d * push * 2 * k; A.z -= dz / d * push * 2 * k;
+          B.x += dx / d * push * 2 * (1 - k); B.z += dz / d * push * 2 * (1 - k);
+        }
+      }
+      // the map's edge
+      A.x = clamp(A.x, -1450, 1450); A.z = clamp(A.z, -1450, 1450);
+    }
+  }
+
+  // ---------------------------------------------------------------------------------------------
+  // Cameras
+
+  cameraUpdate(dt) {
+    const c = this.crew, P = this.player, st = P.st, m = P.model, cam = this.camera;
+    m.root.updateMatrixWorld(true);
+    const inside = c.view === 'inside';
+    let fov = 60;
+    const at = (o) => o.getWorldPosition(this.v);
+    const dirOf = (yaw, pitch) => this.v2.set(Math.sin(yaw) * Math.cos(pitch), Math.sin(pitch), Math.cos(yaw) * Math.cos(pitch));
+    cam.up.set(0, 1, 0);
+    if (c.station === 'squad') {
+      // over the platoon, looking down: the command map is drawn over it
+      const cx = st.x, cz = st.z;
+      cam.position.lerp(this.v.set(cx - 90, st.y + 240, cz - 160), Math.min(1, dt * 2));
+      cam.lookAt(cx, st.y, cz + 40);
+      fov = 50;
+    } else if (!inside) {
+      const base = c.station === 'driver' ? st.heading : c.station === 'commander' ? c.crowsYaw : c.station === 'loader' ? st.heading + st.turretYaw + c.loaderYaw : st.aimYaw;
+      const yaw = base + Math.PI + c.orbitYaw;
+      const dist = c.orbitDist;
+      const tgt = this.v.set(st.x, st.y + 2.4, st.z);
+      const pos = this.v2.set(st.x + Math.sin(yaw) * Math.cos(c.orbitPitch) * dist, st.y + 2.4 + Math.sin(c.orbitPitch) * dist, st.z + Math.cos(yaw) * Math.cos(c.orbitPitch) * dist);
+      const gy = groundHeight(pos.x, pos.z) + 1.2;
+      if (pos.y < gy) pos.y = gy;
+      if (this.camSnap) { cam.position.copy(pos); this.camSnap = false; } else cam.position.lerp(pos, Math.min(1, dt * 8));
+      cam.lookAt(tgt);
+      fov = 58;
+    } else if (c.station === 'driver') {
+      cam.position.copy(at(m.driverEye));
+      cam.lookAt(this.v.copy(cam.position).add(dirOf(st.heading + c.lookYaw, st.pitch + c.lookPitch - 0.05)));
+      fov = ZOOMS.driver[0];
+    } else if (c.station === 'gunner') {
+      cam.position.copy(at(m.gunnerEye));
+      cam.lookAt(this.v.copy(cam.position).add(dirOf(st.aimYaw, st.aimPitch)));
+      fov = ZOOMS.gunner[c.zoom.gunner];
+    } else if (c.station === 'commander') {
+      cam.position.copy(at(m.crowsEye));
+      cam.lookAt(this.v.copy(cam.position).add(dirOf(c.crowsYaw, c.crowsPitch)));
+      fov = ZOOMS.commander[c.zoom.commander];
+    } else if (c.station === 'loader') {
+      cam.position.copy(at(m.loaderEye));
+      const yaw = st.heading + st.turretYaw + c.loaderYaw;
+      const tilt = st.pitch * Math.cos(st.turretYaw + c.loaderYaw) + st.roll * Math.sin(st.turretYaw + c.loaderYaw);
+      cam.lookAt(this.v.copy(cam.position).add(dirOf(yaw, c.loaderPitch + tilt - 0.1)));
+      fov = ZOOMS.loader[0];
+    }
+    if (c.shake > 0) {
+      const s = c.shake * c.shake * (inside ? 0.012 : 0.02) * (fov / 40);
+      cam.rotateX((Math.random() - 0.5) * s); cam.rotateY((Math.random() - 0.5) * s);
+    }
+    // through a sight the tank's own gun and roof are not in view: start drawing beyond them
+    const near = inside && (c.station === 'gunner' || c.station === 'commander') ? 7 : 0.25;
+    if (Math.abs(cam.fov - fov) > 0.01 || cam.near !== near) { cam.fov = fov; cam.near = near; cam.updateProjectionMatrix(); }
+    this.world.update(cam, st);
+  }
+
+  // ---------------------------------------------------------------------------------------------
+
+  render() {
+    const c = this.crew;
+    const sight = c && c.thermal && c.view === 'inside' && (c.station === 'gunner' || c.station === 'commander');
+    const el = this.renderer.domElement;
+    const want = sight ? 'grayscale(1) contrast(1.25)' : '';
+    if (el.style.filter !== want) el.style.filter = want;
+    if (sight) {
+      // thermal: anything warm glows white; the cold desert stays dark grey
+      const saved = [];
+      const swap = (mesh, mat) => { saved.push([mesh, mesh.material]); mesh.material = mat; };
+      for (const u of this.units) {
+        if (u === this.player) continue;
+        const mat = u.alive ? this.HOT : this.WARM;
+        for (const m of u.model.meshes) swap(m, mat);
+        if (u.model.gear) for (const g of [u.model.gear.wheels, u.model.gear.links, u.model.gear.sprockets]) swap(g, mat);
+      }
+      for (const s of this.soldiers) if (s.alive) swap(s.model.userData.body, this.HOT);
+      // the cold ground and sky go dark; only the warm things glow
+      const W = this.world, sc = W.scene;
+      const keep = [W.hemi.intensity, W.sun.intensity, sc.background, sc.fog.color.getHex()];
+      W.hemi.intensity *= 0.28; W.sun.intensity *= 0.12; W.sky.visible = false;
+      sc.background = this.THERMAL_SKY ||= new THREE.Color('#202020'); sc.fog.color.set('#262626');
+      this.renderer.render(sc, this.camera);
+      W.hemi.intensity = keep[0]; W.sun.intensity = keep[1]; W.sky.visible = true; sc.background = keep[2]; sc.fog.color.setHex(keep[3]);
+      for (const [m, mat] of saved) m.material = mat;
+    } else this.renderer.render(this.world.scene, this.camera);
+  }
+
+  finish(r) {
+    this.ended = true; // the battle goes on behind the debrief
+    const best = recordScore(this.missionKey, this.score);
+    setTimeout(() => this.onEnd && this.onEnd({ ...r, score: this.score, kills: this.kills, best, mission: this.mission.name, shots: this.shots, hits: this.hits, time: this.time }), 1600);
+  }
+}
+
+export { STATIONS };

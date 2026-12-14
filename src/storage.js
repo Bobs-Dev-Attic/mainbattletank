@@ -1,0 +1,48 @@
+// Settings and records, kept in localStorage.
+const KEY = 'mbt.settings.v1';
+const REC = 'mbt.records.v1';
+
+export const DEFAULTS = {
+  stickMode: 'fixed', // 'fixed': the stick stays put; 'floating': it centres under the thumb
+  invert: false, // stick up = aim up (unless inverted)
+  sensitivity: 1, // dragging to aim or look
+  difficulty: 'normal', // 'easy' | 'normal' | 'hard': damage taken, the loader's speed
+  fcs: 'auto', // 'auto': the laser ranges as you aim and when you fire; 'manual': press LASE
+  markers: true, // brackets on spotted enemies
+  quality: 'medium',
+  volume: 0.8,
+  haptics: true,
+  autoUpdate: true, // download new builds in the background and offer to install
+};
+
+let cache = null;
+
+export function settings() {
+  if (cache) return cache;
+  let s;
+  try { s = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch { s = {}; }
+  cache = { ...DEFAULTS, ...s };
+  return cache;
+}
+
+export function saveSettings(patch) {
+  cache = { ...settings(), ...patch };
+  try { localStorage.setItem(KEY, JSON.stringify(cache)); } catch { /* storage full or blocked */ }
+  return cache;
+}
+
+export function records() {
+  try { return JSON.parse(localStorage.getItem(REC) || '{}'); } catch { return {}; }
+}
+
+/** Record a mission score; returns true if it beats the best. */
+export function recordScore(mission, score) {
+  const r = records();
+  const best = r[mission] || 0;
+  if (score > best) {
+    r[mission] = score;
+    try { localStorage.setItem(REC, JSON.stringify(r)); } catch { /* ignore */ }
+    return true;
+  }
+  return false;
+}

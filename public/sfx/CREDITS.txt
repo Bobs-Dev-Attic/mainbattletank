@@ -1,0 +1,5 @@
+Sound recordings used by the game go in this folder, named after the sound's id in
+src/sounds.js (see docs/SOUNDS.md): main_gun.mp3, tracks.ogg, turbine_idle.wav, or several takes
+as main_gun_01.mp3, main_gun_02.mp3… Any sound without a recording is synthesized in
+src/audio.js. List each recording here with where it came from (e.g. "made in ComfyUI with
+Stable Audio Open, prompt as in docs/SOUNDS.md").

@@ -1,0 +1,317 @@
+// The missions. Each sets out the platoon and the enemy, says what's to be done, and decides
+// when it is won or lost.
+import { lineOfSight, groundHeight, FLATS } from './terrain.js';
+import { hitBuilding } from './world.js';
+import { Parts, PAINT, box } from './geom.js';
+import { play } from './audio.js';
+
+const rnd = Math.random;
+
+/** The platoon: the player's tank and three wingmen in a wedge behind it. */
+function platoon(g, x, z, h, count = 4) {
+  const slots = [[0, 0], [-40, -35], [40, -35], [0, -70]];
+  const names = ['SABRE 1', 'SABRE 2', 'SABRE 3', 'SABRE 4'];
+  for (let i = 0; i < count; i++) {
+    const [r, f] = slots[i];
+    const ux = x + Math.sin(h) * f - Math.cos(h) * r, uz = z + Math.cos(h) * f + Math.sin(h) * r;
+    const u = g.addUnit('abrams', 'blue', ux, uz, h, names[i]);
+    u.ammoStock = { sabot: 30, heat: 20, he: 10 };
+    if (i === 0) g.player = u;
+  }
+}
+
+/** Somewhere clear of the town's buildings near (x, z). */
+function clear(g, x, z, r = 30) {
+  for (let k = 0; k < 30; k++) {
+    const px = x + (rnd() - 0.5) * r * 2, pz = z + (rnd() - 0.5) * r * 2;
+    if (!hitBuilding(g.world.buildings, px, pz, 6)) return [px, pz];
+  }
+  return [x, z];
+}
+
+function enemy(g, kind, x, z, route, h) {
+  const [px, pz] = clear(g, x, z, 20);
+  const head = h ?? (route && route.length ? Math.atan2(route[0].x - px, route[0].z - pz) : Math.PI);
+  const u = g.addUnit(kind, 'red', px, pz, head);
+  if (route) u.route = route.map((w) => ({ x: w.x + (rnd() - 0.5) * 60, z: w.z + (rnd() - 0.5) * 60, speed: w.speed }));
+  return u;
+}
+
+function squadOf(g, x, z, n, rpgs) {
+  for (let i = 0; i < n; i++) {
+    const [px, pz] = clear(g, x, z, 18);
+    g.addSoldier(px, pz, i < rpgs);
+  }
+}
+
+const aliveRed = (g, f = () => true) => g.units.filter((u) => u.side === 'red' && u.alive && f(u)).length + g.soldiers.filter((s) => s.alive && f(s)).length;
+const playerDead = (g) => !g.player.alive && { win: false, text: 'Your tank was knocked out. The crew bailed out under fire.' };
+const mmss = (t) => `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, '0')}`;
+
+
+// ---- the practice range: a driving course through gates, with two firing points ----------
+function gateMesh(x, z, h) {
+  const p = new Parts();
+  for (const s of [1, -1]) p.add(box(0.35, 5, 0.35, { x: s * 7, y: 2.5 }), '#f07a1a');
+  for (let k = 0; k < 7; k++) p.add(box(2, 0.9, 0.1, { x: -6 + k * 2, y: 4.6 }), k % 2 ? '#f4f0e6' : '#e0461a');
+  const m = p.mesh(PAINT);
+  m.position.set(x, groundHeight(x, z), z);
+  m.rotation.y = h;
+  return m;
+}
+
+const PRACTICE_COURSE = [[0, 90], [-45, 180], [35, 270], [0, 350, 'A'], [70, 450], [-10, 545], [45, 630, 'B'], [0, 720]];
+
+function practiceSetup(g) {
+  const f = FLATS[2];
+  platoon(g, f.x, f.z - 60, 0, 1);
+  const P = g.player.st;
+  const pr = g.pr = { gate: 0, gates: [], fire: null, t0: 0, fired: 0 };
+  let px = P.x, pz = P.z;
+  for (const [dx, dz, fp] of PRACTICE_COURSE) {
+    const x = f.x + dx, z = f.z - 60 + dz;
+    const h = Math.atan2(x - px, z - pz);
+    const m = gateMesh(x, z, h);
+    m.visible = false;
+    g.world.scene.add(m); g.extra.push(m);
+    pr.gates.push({ x, z, fp, m });
+    px = x; pz = z;
+  }
+  pr.gates[0].m.visible = true; pr.gates[1].m.visible = true;
+  g.say('DRIVE THROUGH THE ORANGE GATES.');
+}
+
+/** Targets for a firing point: hulks out in the desert, one moving, and pop-up infantry. */
+function practiceTargets(g, gate, second) {
+  const P = g.player.st;
+  const eye = (x, z) => lineOfSight(P.x, groundHeight(P.x, P.z) + 3, P.z, x, groundHeight(x, z) + 1.5, z);
+  const out = [];
+  const kinds = second ? ['enemyTank', 'truck', 'ifv'] : ['truck', 'enemyTank', 'ifv'];
+  for (let i = 0; i < 3; i++) {
+    let x = 0, z = 0;
+    for (let tries = 0; tries < 60; tries++) {
+      const d = (second ? 900 : 600) + i * 350 + rnd() * 100, a = (rnd() - 0.5) * 0.8;
+      x = gate.x + Math.sin(a) * d; z = gate.z + Math.cos(a) * d;
+      if (Math.hypot(x, z) > 300 && eye(x, z)) break;
+    }
+    const u = g.addUnit(kinds[i], 'red', x, z, rnd() * 6.28);
+    u.inert = true;
+    if (second && i === 1) {
+      // a mover, crossing left to right and back
+      u.inert = false; u.aiGuns = false;
+      u.route = [];
+      for (let k = 0; k < 16; k++) u.route.push({ x: x + (k % 2 ? 220 : -220), z, speed: 0.3 });
+    }
+    out.push(u);
+  }
+  // pop-up infantry targets for the machine guns, 250–400 m out
+  for (let i = 0; i < (second ? 5 : 3); i++) {
+    const a = (rnd() - 0.5) * 0.7, d = 250 + rnd() * 150;
+    const s = g.addSoldier(gate.x + Math.sin(a) * d, gate.z + Math.cos(a) * d, false);
+    s.inert = true;
+    out.push(s);
+  }
+  return out;
+}
+
+function practiceUpdate(g) {
+  const pr = g.pr, P = g.player.st;
+  if (pr.fire) {
+    if (pr.fire.some((t) => t.alive)) return null;
+    pr.fire = null;
+    g.say('TARGETS DOWN. TAKE THE DRIVER\'S SEAT AND DRIVE ON.', 'radio');
+    pr.gates[pr.gate].m.visible = true;
+    if (pr.gates[pr.gate + 1]) pr.gates[pr.gate + 1].m.visible = true;
+    return null;
+  }
+  const gt = pr.gates[pr.gate];
+  if (!gt) return null;
+  if (Math.hypot(P.x - gt.x, P.z - gt.z) < 11) {
+    gt.m.visible = false;
+    play('radio', { vol: 0.4 });
+    pr.gate++;
+    if (gt.fp) {
+      pr.fire = practiceTargets(g, gt, gt.fp === 'B');
+      g.crew.drv = 'stop';
+      g.say(`FIRING POINT ${gt.fp}: STOP. GUNNER'S SEAT (GNR): MAIN GUN ON THE VEHICLES, COAX ON THE INFANTRY.`, 'radio');
+      return null;
+    }
+    if (pr.gate >= pr.gates.length) {
+      const acc = g.shots ? g.hits / g.shots : 0;
+      g.score += Math.round(Math.max(0, 600 - g.time) * 4 + acc * 800);
+      return { win: true, text: `Course complete in ${mmss(g.time)}: ${g.shots} main gun rounds, ${g.hits} hits. Ready for the gunnery range.` };
+    }
+    pr.gates[pr.gate].m.visible = true;
+    if (pr.gates[pr.gate + 1]) pr.gates[pr.gate + 1].m.visible = true;
+  }
+  return null;
+}
+
+export const MISSIONS = {
+  practice: {
+    name: 'PRACTICE RANGE',
+    brief: 'Start here. Drive the course through the orange gates, and at the two firing points shoot the targets: vehicles with the main gun, infantry with the coax. Nobody shoots back.',
+    station: 'driver',
+    setup: practiceSetup,
+    update: practiceUpdate,
+    objective: (g) => g.pr.fire ? `FIRING POINT: ${g.pr.fire.filter((t) => t.alive).length} TARGETS LEFT  ·  ${mmss(g.time)}` : `GATE ${Math.min(g.pr.gate + 1, g.pr.gates.length)} OF ${g.pr.gates.length}  ·  ${mmss(g.time)}`,
+    marks: (g) => g.pr.gates.slice(g.pr.gate, g.pr.gate + 1).map((gt) => ({ x: gt.x, z: gt.z, r: 25, label: gt.fp ? `FIRING POINT ${gt.fp}` : 'NEXT GATE' })),
+    cue: (g) => { if (g.pr.fire) return null; const gt = g.pr.gates[g.pr.gate]; return gt && { x: gt.x, y: groundHeight(gt.x, gt.z) + 3, z: gt.z, label: gt.fp ? `FIRING POINT ${gt.fp}` : `GATE ${g.pr.gate + 1}` }; },
+  },
+
+  range: {
+    name: 'GUNNERY RANGE',
+    brief: 'Qualify on the range. Ten targets from 700 to 2,400 metres, some of them moving. Lase, fire, and watch the fall of shot.',
+    station: 'gunner',
+    setup(g) {
+      const f = FLATS[2];
+      platoon(g, f.x, f.z, 0, 1);
+      const P = g.player.st;
+      g.rangeStart = { x: P.x, z: P.z };
+      g.targets = [];
+      const eye = (x, z) => lineOfSight(P.x, groundHeight(P.x, P.z) + 3, P.z, x, groundHeight(x, z) + 1.5, z);
+      const spots = [];
+      for (let tries = 0; spots.length < 10 && tries < 400; tries++) {
+        const d = 700 + (spots.length / 9) * 1700 + rnd() * 120;
+        const a = (rnd() - 0.5) * 0.9;
+        const x = P.x + Math.sin(a) * d, z = P.z + Math.cos(a) * d;
+        if (Math.hypot(x, z) < 300 || !eye(x, z)) continue;
+        spots.push([x, z]);
+      }
+      spots.forEach(([x, z], i) => {
+        const kind = i % 3 === 0 ? 'truck' : i % 3 === 1 ? 'enemyTank' : 'ifv';
+        const u = g.addUnit(kind, 'red', x, z, rnd() * 6.28);
+        u.inert = true;
+        if (i === 4 || i === 7) {
+          // movers: they drive back and forth across the range
+          u.inert = false; u.aiGuns = false;
+          const h = Math.PI / 2;
+          u.route = [];
+          for (let k = 0; k < 12; k++) u.route.push({ x: x + Math.sin(h) * (k % 2 ? 250 : -250), z: z + Math.cos(h) * (k % 2 ? 250 : -250), speed: 0.35 });
+        }
+        g.targets.push(u);
+      });
+      g.timeLimit = 300;
+    },
+    update(g) {
+      if (g.time > g.timeLimit) return { win: aliveRed(g) <= 3, text: aliveRed(g) <= 3 ? 'Time. Qualified, but slowly.' : 'Time is up. Unqualified: back to the simulator.' };
+      if (aliveRed(g) === 0) {
+        const acc = g.shots ? g.hits / g.shots : 0;
+        g.score += Math.round(Math.max(0, g.timeLimit - g.time) * 5 + acc * 1000);
+        return { win: true, text: `All targets destroyed in ${mmss(g.time)}, ${g.shots} rounds. ${acc > 0.8 ? 'Distinguished!' : acc > 0.6 ? 'Superior.' : 'Qualified.'}` };
+      }
+      return null;
+    },
+    objective: (g) => `TARGETS ${aliveRed(g)} LEFT  ·  TIME ${mmss(Math.max(0, g.timeLimit - g.time))}`,
+    marks: (g) => [{ x: g.rangeStart.x, z: g.rangeStart.z, r: 60, label: 'FIRING LINE' }],
+  },
+
+  battle: {
+    name: 'TANK BATTLE',
+    brief: 'Enemy armour is coming down the valley from the north in three waves. Meet it with the platoon and destroy it.',
+    station: 'gunner',
+    setup(g) {
+      platoon(g, 0, -760, 0);
+      g.wave = 0; g.waveT = 6;
+      g.squad.formation = 'line';
+    },
+    update(g, dt) {
+      const dead = playerDead(g);
+      if (dead) return dead;
+      g.waveT -= dt;
+      if (g.wave < 3 && (g.waveT <= 0 || (aliveRed(g) === 0 && g.waveT > 4))) {
+        g.wave++;
+        g.waveT = 120;
+        const n = 2 + g.wave;
+        const cx = (rnd() - 0.5) * 900;
+        const route = [{ x: cx * 0.6, z: 500 }, { x: cx * 0.3, z: 0, speed: 0.5 }, { x: 0, z: -600 }, { x: 0, z: -1000 }];
+        for (let i = 0; i < n; i++) enemy(g, 'enemyTank', cx + (i - n / 2) * 70, 1250 + rnd() * 100, route);
+        for (let i = 0; i < g.wave; i++) enemy(g, 'ifv', cx + (i - 1) * 90, 1400, route);
+        g.say(`WAVE ${g.wave}: ${n} TANKS AND ${g.wave} IFVS, NORTH!`, 'radio');
+        setTimeout(() => g.running && g.voice('vo_contact'), 1500);
+      }
+      if (g.wave >= 3 && aliveRed(g) === 0) return { win: true, text: 'The enemy armour is destroyed. The valley is ours.' };
+      return null;
+    },
+    objective: (g) => `WAVE ${g.wave}/3  ·  ENEMY ${aliveRed(g)}`,
+    marks: () => [{ x: 0, z: 1250, r: 300, label: 'ENEMY ASSEMBLY', color: '#ff6a50' }],
+  },
+
+  town: {
+    name: 'TOWN ASSAULT',
+    brief: 'Clear the town. Infantry with RPGs, technicals and fighting vehicles hold it, and there may be a tank. Use HE and the machine guns on the infantry.',
+    station: 'commander',
+    setup(g) {
+      platoon(g, 0, -620, 0);
+      g.squad.formation = 'wedge';
+      for (const [x, z] of [[-60, -150], [80, -120], [0, 60], [-150, 40], [140, 90], [-40, 180], [60, -40]]) squadOf(g, x, z, 4, 1 + (rnd() < 0.5 ? 1 : 0));
+      for (const [x, z] of [[-30, -200], [120, 20], [-120, 140]]) enemy(g, 'truck', x, z, [{ x: x + 40, z: z - 60, speed: 0.3 }], 0);
+      for (const [x, z] of [[40, 160], [-170, -60]]) enemy(g, 'ifv', x, z, null, Math.PI);
+      enemy(g, 'enemyTank', 10, 260, null, Math.PI);
+    },
+    update(g) {
+      const dead = playerDead(g);
+      if (dead) return dead;
+      const left = aliveRed(g);
+      if (left <= 2) return { win: true, text: 'The town is cleared. The infantry can move in.' };
+      return null;
+    },
+    objective: (g) => `ENEMY IN TOWN: ${aliveRed(g)}`,
+    marks: () => [{ x: 0, z: 0, r: 240, label: 'OBJECTIVE: THE TOWN' }],
+  },
+
+  defend: {
+    name: 'HOLD THE LINE',
+    brief: 'Hold the ridge south of the town for five minutes. Do not let the enemy reach the base behind you.',
+    station: 'gunner',
+    setup(g) {
+      platoon(g, 0, -600, 0);
+      g.squad.mode = 'hold';
+      g.squad.formation = 'line';
+      for (const u of g.units) { u.dest = null; }
+      g.waveT = 3; g.timeLimit = 300; g.breach = 0;
+    },
+    update(g, dt) {
+      const dead = playerDead(g);
+      if (dead) return dead;
+      g.waveT -= dt;
+      if (g.waveT <= 0 && g.time < g.timeLimit - 20) {
+        g.waveT = 38;
+        const side = [-700, 0, 700][Math.floor(rnd() * 3)];
+        const route = [{ x: side * 0.6, z: 300 }, { x: side * 0.2, z: -400, speed: 0.6 }, { x: 0, z: -1050 }];
+        const k = rnd();
+        for (let i = 0; i < 2 + Math.floor(g.time / 100); i++) enemy(g, k < 0.4 ? 'enemyTank' : k < 0.75 ? 'ifv' : 'truck', side + (i - 1) * 60, 1300, route);
+        g.say(`ENEMY ADVANCING, ${side < 0 ? 'EAST' : side > 0 ? 'WEST' : 'CENTRE'}!`, 'radio');
+      }
+      // an enemy that reaches the base is through the line: it counts against you and leaves the field
+      for (const u of g.units) {
+        if (u.side === 'red' && u.alive && Math.hypot(u.st.x, u.st.z + 1050) < 160) {
+          g.breach++; u.alive = false; g.world.scene.remove(u.model.root);
+          g.say('ENEMY VEHICLE THROUGH THE LINE!', 'warning');
+        }
+      }
+      g.units = g.units.filter((u) => u.alive || u.model.root.parent);
+      if (g.breach >= 3) return { win: false, text: 'The enemy broke through to the base.' };
+      if (g.time >= g.timeLimit) return { win: true, text: 'Relief has arrived. The line held.' };
+      return null;
+    },
+    objective: (g) => `HOLD ${mmss(Math.max(0, g.timeLimit - g.time))}  ·  BREACHES ${g.breach}/3`,
+    marks: () => [{ x: 0, z: -1050, r: 160, label: 'BASE' }, { x: 0, z: -600, r: 120, label: 'HOLD HERE' }],
+  },
+
+  free: {
+    name: 'FREE DRIVE',
+    brief: 'No enemy, no clock. Drive the Abrams anywhere, try every crew station, knock down a few walls.',
+    station: 'driver',
+    setup(g) {
+      platoon(g, 0, -1000, 0);
+      g.squad.mode = 'follow';
+      for (const [x, z] of [[300, -400], [-350, -200], [500, 300]]) { const u = g.addUnit('enemyTank', 'red', x, z, rnd() * 6); u.inert = true; }
+    },
+    update(g) { return playerDead(g) || null; },
+    objective: () => 'FREE DRIVE  ·  THREE OLD HULKS TO SHOOT',
+    marks: () => [],
+  },
+};
+
+export const MISSION_ORDER = ['practice', 'range', 'battle', 'town', 'defend', 'free'];

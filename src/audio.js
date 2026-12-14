@@ -1,0 +1,249 @@
+// Sound, with WebAudio. Every sound listed in sounds.js plays a recording from public/sfx/ when
+// one is there (made in ComfyUI: docs/SOUNDS.md), and otherwise a placeholder synthesized here,
+// so the game is complete without any files. Loops (the turbine, the tracks, the turret drive,
+// the wind, the crew compartment's hum) run all the time and are mixed by the tank's state;
+// one-shots are placed in the world: they fall off with distance, lose their top end far away,
+// and arrive late (sound travels 343 m/s, so a distant tank's shot is seen before it's heard).
+import { SOUNDS, recordingsFor } from './sounds.js';
+
+/* global __SFX_FILES__ */
+const FILES = typeof __SFX_FILES__ !== 'undefined' ? __SFX_FILES__ : [];
+const RECS = recordingsFor(FILES);
+
+let ctx = null, master = null, volume = 0.8;
+const synth = {}; // id → AudioBuffer (placeholder)
+const recs = {}; // id → [AudioBuffer] (recordings, once decoded)
+const loops = {}; // id → { src, gain, filt, buf }
+const lis = { x: 0, y: 0, z: 0, inside: false };
+const META = Object.fromEntries(SOUNDS.map((s) => [s.id, s]));
+
+// ---- placeholder synthesis ---------------------------------------------------------------------
+function render(sec, fn, ch = 1) {
+  const n = Math.floor(ctx.sampleRate * sec);
+  const b = ctx.createBuffer(ch, n, ctx.sampleRate);
+  for (let c = 0; c < ch; c++) { const d = b.getChannelData(c); for (let i = 0; i < n; i++) d[i] = fn(i / ctx.sampleRate, i, c); }
+  return b;
+}
+const TAU = Math.PI * 2;
+const noise = () => Math.random() * 2 - 1;
+
+function makeSynth() {
+  const sr = ctx.sampleRate;
+  // loops: frequencies are whole cycles of the buffer's length, so they loop without a click
+  const L = 2;
+  const cyc = (f) => Math.round(f * L) / L;
+  let a = 0, b = 0, c2 = 0;
+  synth.turbine_idle = render(L, (t) => {
+    a = a * 0.995 + noise() * 0.005; b = b * 0.9 + noise() * 0.1;
+    return Math.sin(TAU * cyc(1950) * t) * 0.07 + Math.sin(TAU * cyc(3900) * t) * 0.025 + Math.sin(TAU * cyc(55) * t) * 0.18 + a * 2.6 + b * 0.08;
+  });
+  a = 0; b = 0;
+  synth.turbine_drive = render(L, (t) => {
+    a = a * 0.99 + noise() * 0.01; b = b * 0.75 + noise() * 0.25; c2 = c2 * 0.97 + noise() * 0.03;
+    return Math.sin(TAU * cyc(2300) * t) * 0.06 + Math.sin(TAU * cyc(4600) * t) * 0.02 + Math.sin(TAU * cyc(72) * t + Math.sin(TAU * 3 * t)) * 0.22 + a * 2.2 + b * 0.16 + c2 * 1.1;
+  });
+  // the tracks: a link striking the sprocket 12 times a second, with ring and grit
+  a = 0;
+  synth.tracks = render(1, (t) => {
+    const ph = (t * 12) % 1;
+    a = a * 0.8 + noise() * 0.2;
+    const clank = Math.exp(-ph * 30) * (Math.sin(TAU * 820 * ph) * 0.5 + Math.sin(TAU * 1340 * ph) * 0.3 + noise() * 0.5);
+    const squeal = Math.sin(TAU * 2600 * t + Math.sin(TAU * 4 * t) * 2) * 0.03;
+    return clank * 0.6 + a * 0.35 + squeal;
+  });
+  synth.turret_traverse = render(L, (t) => Math.sin(TAU * cyc(410) * t) * 0.18 + Math.sin(TAU * cyc(820) * t) * 0.08 + Math.sin(TAU * cyc(1230) * t) * 0.04 + noise() * 0.05);
+  a = 0;
+  synth.interior_hum = render(L, (t) => { a = a * 0.97 + noise() * 0.03; return Math.sin(TAU * 120 * t) * 0.12 + Math.sin(TAU * 240 * t) * 0.05 + a * 1.4; });
+  a = 0; b = 0;
+  synth.wind = render(L, (t) => { a = a * 0.985 + noise() * 0.015; b = b * 0.9 + noise() * 0.1; return (a * 3 + b * 0.2) * (0.7 + 0.3 * Math.sin(TAU * 0.5 * t)); });
+  synth.engine_start = render(5, (t) => {
+    const f = 300 + Math.min(1, t / 3.5) ** 1.5 * 1650;
+    a = a * 0.99 + noise() * 0.01;
+    return (Math.sin(TAU * f * t) * 0.08 + a * 2 * Math.min(1, t / 2)) * Math.min(1, t * 4) * Math.min(1, (5 - t) * 2);
+  });
+
+  // one-shots
+  const boom = (sec, k1, k2, low, crack) => {
+    let l1 = 0, l2 = 0;
+    return render(sec, (t) => {
+      const w = noise();
+      l1 = l1 * k1 + w * (1 - k1); l2 = l2 * k2 + w * (1 - k2);
+      return l1 * 10 * Math.exp(-t * 1.8) + l2 * Math.exp(-t * 9) * crack + Math.sin(TAU * low * t * (1 - t * 0.15)) * Math.exp(-t * 3.5) * 0.7;
+    });
+  };
+  synth.main_gun = boom(3.2, 0.975, 0.6, 34, 1.6);
+  synth.main_gun_interior = boom(2.4, 0.985, 0.85, 40, 0.4);
+  synth.main_gun_distant = boom(3.2, 0.99, 0.9, 28, 0.2);
+  synth.enemy_cannon = boom(2.6, 0.98, 0.8, 38, 0.7);
+  synth.explosion_big = boom(4, 0.985, 0.7, 30, 1);
+  synth.explosion_small = boom(2.2, 0.97, 0.6, 50, 1);
+  let l = 0;
+  synth.impact_ground = render(1, (t) => { l = l * 0.9 + noise() * 0.1; return l * 5 * Math.exp(-t * 7) + Math.sin(TAU * 60 * t) * Math.exp(-t * 12) * 0.5; });
+  const clang = (f1, f2, dec, nz) => render(1.6, (t) => (Math.sin(TAU * f1 * t) * 0.5 + Math.sin(TAU * f2 * t) * 0.35 + Math.sin(TAU * f1 * 2.76 * t) * 0.15) * Math.exp(-t * dec) + noise() * Math.exp(-t * 40) * nz);
+  synth.hit_armor = clang(180, 287, 3, 1.2);
+  synth.ricochet = render(1.2, (t) => (Math.sin(TAU * (2400 - t * 1400) * t) * 0.35 + Math.sin(TAU * 900 * t) * 0.2 * Math.exp(-t * 10)) * Math.exp(-t * 3) + noise() * Math.exp(-t * 60) * 0.8);
+  synth.bullet_ping = clang(1900, 2650, 30, 0.5);
+  synth.breech_open = render(0.8, (t) => clang0(t, 260, 420, 9) + (t > 0.3 ? clang0(t - 0.3, 900, 1300, 18) * 0.6 : 0));
+  synth.load = render(1.4, (t) => (noise() * 0.15 * (t < 0.5 ? t * 2 : 0)) + (t > 0.55 ? clang0(t - 0.55, 210, 330, 8) * 1.2 : 0));
+  const shot = (sec, k, low, crackD) => {
+    let q1 = 0, q2 = 0;
+    return render(sec, (t) => {
+      const w = noise();
+      q1 = q1 * k + w * (1 - k); q2 = q2 * 0.92 + w * 0.08;
+      return q1 * Math.exp(-t * crackD) * 0.9 + Math.sin(TAU * low * t * (1 - t * 2)) * Math.exp(-t * 35) * 0.8 + q2 * Math.exp(-t * 16) * 1.4;
+    });
+  };
+  synth.m2_shot = shot(0.25, 0.5, 85, 70);
+  synth.m240_shot = shot(0.16, 0.45, 120, 100);
+  synth.autocannon = shot(0.35, 0.7, 70, 40);
+  synth.enemy_mg = shot(0.2, 0.7, 110, 60);
+  synth.rifle = shot(0.15, 0.6, 160, 90);
+  synth.brass = render(0.8, (t) => { let s = 0; for (let k = 0; k < 4; k++) { const tk = t - k * 0.13; if (tk > 0) s += Math.sin(TAU * (3200 + k * 410) * tk) * Math.exp(-tk * 40) * 0.25; } return s; });
+  l = 0;
+  synth.rpg_launch = render(1.6, (t) => { l = l * 0.7 + noise() * 0.3; return Math.exp(-t * 30) * noise() + l * 0.6 * Math.exp(-t * 1.5) * Math.min(1, t * 10); });
+  l = 0;
+  synth.round_pass = render(0.6, (t) => { l = l * 0.5 + noise() * 0.5; return l * Math.exp(-((t - 0.15) ** 2) * 200) + noise() * Math.exp(-t * 80) * 0.6; });
+  l = 0;
+  synth.collapse = render(3, (t) => { l = l * 0.95 + noise() * 0.05; return l * 6 * Math.exp(-t * 1.2) * (0.6 + 0.4 * Math.abs(Math.sin(t * 17))); });
+  synth.crush = render(0.8, (t) => noise() * Math.exp(-t * 6) * 0.6 * (Math.random() < 0.05 ? 2 : 1));
+  synth.laser = render(0.35, (t) => Math.sin(TAU * 2200 * t) * 0.25 * (t < 0.12 || (t > 0.18 && t < 0.3) ? 1 : 0));
+  synth.radio = render(0.45, (t) => (noise() * 0.3 + Math.sin(TAU * 1400 * t) * 0.1) * (t < 0.06 || t > 0.32 ? 1 : 0.5) * Math.min(1, (0.45 - t) * 30));
+  synth.ui_click = render(0.06, (t) => noise() * Math.exp(-t * 150) * 0.6);
+  synth.warning = render(0.8, (t) => Math.sign(Math.sin(TAU * 750 * t)) * 0.12 * ((t * 6) % 1 < 0.5 ? 1 : 0));
+  void sr;
+}
+function clang0(t, f1, f2, dec) { return (Math.sin(TAU * f1 * t) * 0.5 + Math.sin(TAU * f2 * t) * 0.3) * Math.exp(-t * dec) + noise() * Math.exp(-t * 60) * 0.5; }
+
+// ---- recordings --------------------------------------------------------------------------------
+async function loadRecordings() {
+  for (const [id, files] of Object.entries(RECS)) {
+    const got = [];
+    for (const f of files) {
+      try {
+        const res = await fetch(`sfx/${f}`);
+        if (!res.ok) continue;
+        let buf = await ctx.decodeAudioData(await res.arrayBuffer());
+        if (META[id] && META[id].loop) buf = seamless(buf);
+        got.push(buf);
+      } catch { /* a file that won't decode: keep the placeholder */ }
+    }
+    if (got.length) {
+      recs[id] = got;
+      if (loops[id]) restartLoop(id); // swap the placeholder loop for the recording
+    }
+  }
+}
+
+/** Crossfade a loop's tail into its head so it runs round without a click. */
+function seamless(buf) {
+  const fade = Math.min(Math.floor(buf.sampleRate * 0.15), Math.floor(buf.length / 4));
+  const n = buf.length - fade;
+  const out = ctx.createBuffer(buf.numberOfChannels, n, buf.sampleRate);
+  for (let c = 0; c < buf.numberOfChannels; c++) {
+    const s = buf.getChannelData(c), o = out.getChannelData(c);
+    for (let i = 0; i < n; i++) o[i] = s[i];
+    for (let i = 0; i < fade; i++) { const k = i / fade; o[i] = s[i] * k + s[n + i] * (1 - k); }
+  }
+  return out;
+}
+
+const pick = (id) => { const r = recs[id]; return r ? r[Math.floor(Math.random() * r.length)] : synth[id]; };
+export const hasRecording = (id) => !!recs[id];
+
+// ---- loops -------------------------------------------------------------------------------------
+const LOOP_IDS = ['turbine_idle', 'turbine_drive', 'tracks', 'turret_traverse', 'interior_hum', 'wind'];
+function startLoop(id) {
+  const gain = ctx.createGain(); gain.gain.value = 0;
+  const filt = ctx.createBiquadFilter(); filt.type = 'lowpass'; filt.frequency.value = 18000;
+  gain.connect(filt).connect(master);
+  loops[id] = { gain, filt, src: null };
+  restartLoop(id);
+}
+function restartLoop(id) {
+  const L = loops[id];
+  if (L.src) { try { L.src.stop(); } catch { /* already stopped */ } }
+  const s = ctx.createBufferSource();
+  s.buffer = pick(id); s.loop = true;
+  s.connect(L.gain);
+  s.start(0, Math.random() * s.buffer.duration * 0.5);
+  L.src = s;
+}
+
+/**
+ * Mix the loops from the tank's state (call every frame):
+ * { rpm 0..1, speed m/s, slew rad/s, inside (a crew view), open (hatch open: wind), running }
+ */
+export function mixLoops(m) {
+  if (!ctx) return;
+  const t = ctx.currentTime, k = 0.08;
+  const run = m.running ? 1 : 0;
+  const inside = m.inside ? 1 : 0;
+  // the turbine: idle and load crossfaded, rising in pitch with the load
+  set('turbine_idle', run * (1 - m.rpm * 0.7) * (inside ? 0.35 : 0.7), 0.9 + m.rpm * 0.25);
+  set('turbine_drive', run * m.rpm * (inside ? 0.5 : 0.9), 0.85 + m.rpm * 0.3);
+  // tracks: louder and faster with speed
+  const sp = Math.min(1, Math.abs(m.speed) / 15);
+  set('tracks', Math.min(1, sp * 3) * (0.35 + sp * 0.5) * (inside ? 0.7 : 1), 0.4 + sp * 1.3);
+  set('turret_traverse', Math.min(1, m.slew / 0.5) * (inside ? 0.45 : 0.1), 0.8 + Math.min(1, m.slew) * 0.4);
+  set('interior_hum', inside * 0.22, 1);
+  set('wind', (m.open ? 0.25 : 0.05) * (1 - inside * 0.7) + sp * 0.1, 1);
+  // the hull muffles the outside
+  for (const id of ['turbine_idle', 'turbine_drive', 'tracks']) loops[id].filt.frequency.setTargetAtTime(inside ? 2200 : 16000, t, 0.1);
+  function set(id, g, rate) {
+    const L = loops[id];
+    L.gain.gain.setTargetAtTime(g, t, k);
+    if (L.src) L.src.playbackRate.setTargetAtTime(rate, t, k);
+  }
+}
+
+// ---- one-shots ---------------------------------------------------------------------------------
+export function setListener(x, y, z, inside) { lis.x = x; lis.y = y; lis.z = z; lis.inside = inside; }
+
+/**
+ * Play a sound. o: { vol, rate, at: {x,y,z} (a place in the world), ref (m at which it's at full
+ * volume), near (no travel delay) }.
+ */
+export function play(id, o = {}) {
+  if (!ctx || ctx.state !== 'running') return;
+  const buf = pick(id);
+  if (!buf) return;
+  let vol = o.vol ?? 1, delay = 0, cut = 20000;
+  if (o.at) {
+    const d = Math.hypot(o.at.x - lis.x, o.at.y - lis.y, o.at.z - lis.z);
+    const ref = o.ref ?? 30;
+    vol *= 1 / (1 + Math.max(0, d - ref) / ref);
+    if (vol < 0.01) return;
+    if (!o.near && d > 80) delay = d / 343;
+    cut = d > 200 ? Math.max(900, 14000 - d * 9) : 20000;
+    if (lis.inside) cut = Math.min(cut, 3500);
+  }
+  const s = ctx.createBufferSource();
+  s.buffer = buf;
+  s.playbackRate.value = (o.rate ?? 1) * (0.96 + Math.random() * 0.08);
+  const g = ctx.createGain(); g.gain.value = vol;
+  let node = s;
+  if (cut < 19000) { const f = ctx.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = cut; node.connect(f); node = f; }
+  node.connect(g).connect(master);
+  s.start(ctx.currentTime + delay);
+}
+
+// ---- set-up ------------------------------------------------------------------------------------
+export function initAudio() {
+  if (ctx) { if (ctx.state === 'suspended') ctx.resume(); return; }
+  const AC = window.AudioContext || window.webkitAudioContext;
+  if (!AC) return;
+  try { ctx = new AC({ latencyHint: 'interactive' }); } catch { return; }
+  master = ctx.createGain();
+  master.gain.value = volume;
+  const comp = ctx.createDynamicsCompressor();
+  comp.threshold.value = -12; comp.ratio.value = 4; comp.attack.value = 0.003; comp.release.value = 0.25;
+  master.connect(comp).connect(ctx.destination);
+  makeSynth();
+  for (const id of LOOP_IDS) startLoop(id);
+  loadRecordings();
+}
+export function setVolume(v) { volume = v; if (master) master.gain.value = v; }
+export function suspendAudio() { if (ctx && ctx.state === 'running') ctx.suspend(); }
+export function resumeAudio() { if (ctx && ctx.state === 'suspended') ctx.resume(); }
+/** How many of the game's sounds have recordings (for the options screen). */
+export const recordingCount = () => ({ have: Object.keys(RECS).length, of: SOUNDS.length });

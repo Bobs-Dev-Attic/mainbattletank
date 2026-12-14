@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#1c1f17" />
+  <title>Abrams MBT</title>
+  <link rel="icon" type="image/png" href="/icon-192.png">
+  <link rel="stylesheet" href="/src/style.css" />
+</head>
+<body>
+  <div id="ver-tag"></div>
+  <div id="rotate"><b>⟳</b>TURN YOUR PHONE SIDEWAYS<span>Abrams MBT plays in landscape</span></div>
+  <div id="loading"><b>ABRAMS MBT</b><span id="loading-msg">LOADING…</span></div>
+  <canvas id="game"></canvas>
+  <div id="hurt"></div>
+
+  <div id="hud" class="hidden" data-station="gunner">
+    <canvas id="overlay"></canvas>
+    <div id="map-wrap" class="hidden">
+      <canvas id="map"></canvas>
+      <div id="sq-btns">
+        <button data-sq="formation">FORMATION<small>WEDGE</small></button>
+        <button data-sq="follow">FOLLOW ME<small>ON MY TANK</small></button>
+        <button data-sq="hold">HOLD<small>HALT HERE</small></button>
+        <button data-sq="weapons">WEAPONS<small>FREE</small></button>
+        <button data-sq="speed">SPEED<small>NORMAL</small></button>
+        <button data-sq="self">OUR TANK<small>STAYS</small></button>
+      </div>
+    </div>
+
+    <div id="status">
+      <div class="spd" id="spd">0</div>
+      <div class="bar"><div id="hp"></div></div>
+      <div class="score">SCORE <b id="score">0</b></div>
+      <div id="ammo-panel" class="nsq">
+        <div id="ammo"></div>
+        <div id="gun-state"></div>
+        <div id="mg-state"></div>
+      </div>
+    </div>
+    <div id="objective"></div>
+    <div id="msgs"></div>
+    <div id="warn"></div>
+
+    <div id="stations">
+      <button data-st="driver">DRV<small>DRIVER</small></button>
+      <button data-st="gunner">GNR<small>GUNNER</small></button>
+      <button data-st="commander">CDR<small>COMMANDER</small></button>
+      <button data-st="loader">LDR<small>LOADER</small></button>
+      <button data-st="squad">PLT<small>PLATOON</small></button>
+      <button id="pause-btn" aria-label="Pause">II</button>
+    </div>
+    <div id="sight-btns" class="nsq">
+      <button id="view-btn">VIEW<small>IN / OUT</small></button>
+      <button id="zoom-btn" class="sight">ZOOM<small>3X</small></button>
+      <button id="thermal-btn" class="sight">THERMAL<small>WHT</small></button>
+    </div>
+
+    <!-- touch controls -->
+    <div id="stick-zone" class="nsq"><div id="stick-base"><div id="stick-knob"></div></div><span class="hint" id="stick-hint"></span></div>
+    <div id="look-zone" class="nsq"></div>
+    <div id="weapon-btns" class="wpn">
+      <button id="fire-btn">FIRE</button>
+      <button id="mg-btn" class="gnr">COAX</button>
+      <button id="lase-btn" class="gnr">LASE</button>
+      <button id="ammo-btn" class="gnr">AMMO</button>
+      <button id="desig-btn" class="cdr">DESIG<small>HUNTER-KILLER</small></button>
+    </div>
+    <div id="drv-pad" class="wpn">
+      <small>DRIVER: <b id="drv-state">STOPPED</b></small>
+      <div>
+        <button id="drv-left">◀</button>
+        <button id="drv-back">▼<small>BACK</small></button>
+        <button id="drv-stop">■<small>STOP</small></button>
+        <button id="drv-fwd">▲<small>MOVE</small></button>
+        <button id="drv-right">▶</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="menu" class="screen hidden">
+    <div class="title"><h1>ABRAMS MBT</h1><h2>M1A2 MAIN BATTLE TANK SIMULATOR</h2></div>
+    <div class="cols">
+      <div class="col">
+        <div id="missions"></div>
+      </div>
+      <div class="col narrow">
+        <div class="row">
+          <button id="options-btn" class="ghost">OPTIONS</button>
+          <button id="help-btn" class="ghost">HOW TO PLAY</button>
+        </div>
+        <div id="update" class="panel">
+          <div id="version"></div>
+          <div id="update-msg"></div>
+          <div id="update-bar" class="hidden"><i></i></div>
+          <div class="row">
+            <button id="update-btn" class="hidden">INSTALL UPDATE</button>
+            <button id="update-check" class="ghost small">CHECK FOR UPDATES</button>
+          </div>
+        </div>
+        <div class="panel small-note" id="sfx-note"></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="options" class="screen hidden">
+    <h1>OPTIONS</h1>
+    <div class="opts">
+      <label>Difficulty <select id="o-diff"><option value="easy">Easy: tougher tank, quicker loader</option><option value="normal">Normal</option><option value="hard">Hard: the enemy hurts</option></select></label>
+      <label>Fire control <select id="o-fcs"><option value="auto">Automatic: ranges as you aim</option><option value="manual">Manual: press LASE</option></select></label>
+      <label>Target markers <select id="o-markers"><option value="1">Bracket spotted enemies</option><option value="0">Off (find them yourself)</option></select></label>
+      <label>Stick position <select id="o-stickmode"><option value="fixed">Fixed in place</option><option value="floating">Floats to where you touch</option></select></label>
+      <label>Aim <select id="o-invert"><option value="0">Stick up = aim up</option><option value="1">Stick up = aim down</option></select></label>
+      <label>Drag sensitivity <input id="o-sens" type="range" min="0.4" max="2" step="0.05" /></label>
+      <label>Graphics <select id="o-quality"><option value="low">Low (faster)</option><option value="medium">Medium</option><option value="high">High (shadows)</option></select></label>
+      <label>Volume <input id="o-vol" type="range" min="0" max="1" step="0.05" /></label>
+      <label>Updates <select id="o-auto"><option value="1">Download new versions automatically</option><option value="0">Only when I check</option></select></label>
+    </div>
+    <p id="o-note" class="note"></p>
+    <div class="row"><button id="options-back">DONE</button></div>
+  </div>
+
+  <div id="help" class="screen hidden">
+    <h1>HOW TO PLAY</h1>
+    <div class="helptext">
+      <p><b>Crew stations</b> (tabs, top right): you can take any seat; the computer crew mans the others. <b>DRV</b> drives. <b>GNR</b> lays and fires the 120 mm gun and the coaxial machine gun. <b>CDR</b> works the CROWS remote .50 and hands targets to the gunner (<b>DESIG</b>: hunter-killer). <b>LDR</b> mans the M240 on the loader's hatch. <b>PLT</b> opens the platoon map.</p>
+      <p><b>Driving</b>: at the DRV station the stick is the throttle and steering (push up to go forward, sideways to turn; with no throttle the tank pivots on the spot). At the other stations the pad at the bottom gives orders to the driver: <b>MOVE</b> (tap again for faster), <b>STOP</b>, <b>BACK</b>, and ◀ ▶ to turn while you hold them.</p>
+      <p><b>Gunnery</b>: the stick lays the gun (gently for fine moves), or drag the right side of the screen. With automatic fire control the laser ranges as you aim; on Manual press <b>LASE</b> on the target first. Track a moving target smoothly for a second before firing and the computer leads it. <b>AMMO</b> chooses the next round: SABOT for tanks, HEAT for fighting vehicles and trucks, HE for infantry and buildings. The loader needs about five seconds: wait for <b>UP</b>.</p>
+      <p><b>Platoon</b>: tap the map to send the platoon there in formation; <b>OUR TANK</b> decides whether your own driver goes too. FOLLOW ME, HOLD, WEAPONS FREE or HOLD FIRE, FORMATION and SPEED.</p>
+      <p><b>VIEW</b> switches between the station's sight and the outside view (drag to look round). <b>THERMAL</b> shows warm vehicles and men white-hot. Keyboard: WASD or arrows, Space fire, C coax, L lase, R ammo, E designate, Z zoom, T thermal, V view, 1–5 stations, F/G/H driver move/stop/back, &lt; &gt; turn, P pause.</p>
+    </div>
+    <div class="row"><button id="help-back">BACK</button></div>
+  </div>
+
+  <div id="pause" class="screen hidden">
+    <h1>PAUSED</h1>
+    <div class="col center">
+      <button id="resume-btn">RESUME</button>
+      <button id="restart-btn" class="ghost">RESTART MISSION</button>
+      <button id="pause-options" class="ghost">OPTIONS</button>
+      <button id="quit-btn" class="ghost">QUIT TO MENU</button>
+    </div>
+  </div>
+
+  <div id="debrief" class="screen hidden">
+    <h1 id="db-title">MISSION COMPLETE</h1>
+    <p id="db-text"></p>
+    <div id="db-stats"></div>
+    <div class="row"><button id="db-retry">FIGHT AGAIN</button><button id="db-menu" class="ghost">MENU</button></div>
+  </div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

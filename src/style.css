@@ -1,0 +1,122 @@
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; user-select: none; -webkit-user-select: none; }
+html, body { margin: 0; height: 100%; overflow: hidden; background: #1c1f17; color: #ecebdc; font-family: "Trebuchet MS", "Segoe UI", sans-serif; touch-action: none; }
+canvas#game { position: fixed; inset: 0; width: 100%; height: 100%; display: block; }
+.hidden { display: none !important; }
+
+#ver-tag { position: fixed; left: calc(8px + env(safe-area-inset-left)); bottom: 4px; z-index: 70; font: 10px monospace; color: #ffffff88; text-shadow: 0 1px 2px #000; pointer-events: none; letter-spacing: 1px; }
+#rotate { display: none; position: fixed; inset: 0; z-index: 80; background: #1c1f17; color: #ecebdc; flex-direction: column; align-items: center; justify-content: center; gap: 10px; font: bold 16px "Trebuchet MS", sans-serif; letter-spacing: 3px; text-align: center; }
+#rotate b { font-size: 54px; color: #e8c45a; }
+#rotate span { font-size: 11px; color: #b8b4a0; font-weight: normal; }
+@media (orientation: portrait) and (max-width: 900px) { #rotate { display: flex; } }
+#loading { position: fixed; inset: 0; z-index: 60; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; background: #1c1f17; }
+#loading b { font: bold 30px/1 "Trebuchet MS", sans-serif; letter-spacing: 8px; color: #e8c45a; }
+#loading span { font-size: 12px; letter-spacing: 4px; color: #b8b4a0; }
+
+#hurt { position: fixed; inset: 0; pointer-events: none; z-index: 3; box-shadow: inset 0 0 120px rgba(200, 30, 20, 0); }
+#hurt.flash { animation: hurt 0.5s ease-out; }
+@keyframes hurt { from { box-shadow: inset 0 0 160px rgba(220, 40, 20, 0.8); } to { box-shadow: inset 0 0 120px rgba(200, 30, 20, 0); } }
+
+#hud { position: fixed; inset: 0; z-index: 5; pointer-events: none; }
+#overlay { position: absolute; inset: 0; width: 100%; height: 100%; }
+#hud button, #stick-zone, #look-zone, #map { pointer-events: auto; }
+
+/* which controls each crew station shows */
+#hud:not([data-station="gunner"]) .gnr { display: none; }
+#hud:not([data-station="commander"]) .cdr { display: none; }
+#hud[data-station="driver"] .wpn, #hud[data-station="squad"] .wpn { display: none; }
+#hud[data-station="squad"] .nsq { display: none; }
+#hud[data-station="driver"] .sight, #hud[data-station="loader"] .sight { display: none; }
+
+#status { position: absolute; left: calc(12px + env(safe-area-inset-left)); top: 10px; text-shadow: 0 1px 3px #000c; font: 11px monospace; letter-spacing: 1px; }
+#status .spd { font: bold 24px/1.1 monospace; }
+#status .spd small { font-size: 10px; color: #cfcbb0; }
+#status .bar { margin: 4px 0; width: 130px; height: 7px; background: #0007; border: 1px solid #fff5; }
+#hp { height: 100%; width: 100%; background: #8fd06a; transition: width 0.2s; }
+#hp.low { background: #e0523a; }
+#status .score b { font-size: 14px; }
+#ammo-panel { margin-top: 8px; background: #0005; border: 1px solid #ffffff22; border-radius: 6px; padding: 5px 7px; }
+#ammo span { display: inline-block; margin-right: 7px; color: #b9b6a2; }
+#ammo span.sel { color: #ffe08a; text-decoration: underline; }
+#ammo span.ld { color: #8fe06a; }
+#gun-state { margin-top: 3px; }
+#gun-state .up { color: #8fe06a; }
+#gun-state .ldg { color: #ffb050; }
+#mg-state { color: #cfcbb0; margin-top: 2px; }
+
+#objective { position: absolute; top: 46px; left: 50%; transform: translateX(-50%); font: 12px monospace; letter-spacing: 1px; color: #ecebdc; text-shadow: 0 1px 3px #000c; white-space: nowrap; }
+#msgs { position: absolute; top: 64px; left: 50%; transform: translateX(-50%); font: bold 12px monospace; letter-spacing: 1px; color: #ffe08a; text-shadow: 0 1px 3px #000; text-align: center; white-space: nowrap; }
+#warn { position: absolute; top: 34%; left: 50%; transform: translateX(-50%); font: bold 18px monospace; color: #ff5a3c; letter-spacing: 3px; text-shadow: 0 0 6px #000; animation: blink 0.6s steps(2) infinite; white-space: nowrap; }
+@keyframes blink { 50% { opacity: 0.35; } }
+
+#hud button { background: #00000066; color: #ecebdc; border: 1px solid #ffffff55; border-radius: 8px; font: bold 12px "Trebuchet MS", sans-serif; letter-spacing: 1px; padding: 7px 9px; min-width: 50px; }
+#hud button small { display: block; font-size: 8px; color: #cfcbb0; font-weight: normal; letter-spacing: 0.5px; }
+#hud button.on { border-color: #e8c45a; color: #ffe08a; background: #e8c45a33; }
+#hud button.down { background: #ffffff33; }
+
+#stations { position: absolute; top: 8px; right: calc(10px + env(safe-area-inset-right)); display: flex; gap: 5px; }
+#stations button { min-width: 46px; padding: 6px 6px; }
+#sight-btns { position: absolute; top: 56px; right: calc(10px + env(safe-area-inset-right)); display: flex; flex-direction: column; gap: 6px; align-items: flex-end; }
+#sight-btns button { min-width: 74px; }
+
+#stick-zone { position: absolute; left: 0; top: 150px; bottom: 0; width: 38%; }
+#stick-zone .hint { position: absolute; left: 12%; bottom: 8%; font: 10px monospace; letter-spacing: 2px; color: #fff6; }
+#stick-base { position: absolute; width: 120px; height: 120px; margin: -60px 0 0 -60px; border-radius: 50%; border: 2px solid #fff4; background: #0003; left: calc(90px + env(safe-area-inset-left)); top: 62%; opacity: 0.55; }
+#stick-base.on { opacity: 1; }
+#stick-knob { position: absolute; left: 36px; top: 36px; width: 48px; height: 48px; border-radius: 50%; background: #ffffff55; border: 2px solid #fff9; }
+#look-zone { position: absolute; left: 38%; right: 100px; top: 90px; bottom: 90px; }
+
+#weapon-btns { position: absolute; right: calc(14px + env(safe-area-inset-right)); bottom: 18px; width: 210px; height: 180px; }
+#fire-btn { position: absolute; right: 0; bottom: 0; width: 92px; height: 92px; border-radius: 50% !important; background: #a0201866 !important; border: 2px solid #ff8a6a !important; font-size: 16px !important; }
+#fire-btn.down { background: #e0402aaa !important; }
+#mg-btn { position: absolute; right: 100px; bottom: 4px; width: 62px; height: 62px; border-radius: 50% !important; border-color: #ffb08a !important; }
+#lase-btn { position: absolute; right: 100px; bottom: 76px; width: 62px; border-color: #ff6a50 !important; }
+#ammo-btn { position: absolute; right: 18px; bottom: 104px; width: 62px; border-color: #e8c45a !important; }
+#desig-btn { position: absolute; right: 100px; bottom: 10px; width: 92px; border-color: #e8c45a !important; }
+
+#drv-pad { position: absolute; left: 50%; bottom: 8px; transform: translateX(-50%); text-align: center; }
+#drv-pad > small { font: 10px monospace; letter-spacing: 1px; color: #cfcbb0; text-shadow: 0 1px 2px #000; }
+#drv-pad > small b { color: #ffe08a; }
+#drv-pad div { display: flex; gap: 4px; margin-top: 3px; }
+#drv-pad button { min-width: 42px; padding: 5px 6px; font-size: 13px; }
+
+#map-wrap { position: absolute; inset: 58px calc(120px + env(safe-area-inset-right)) 10px calc(150px + env(safe-area-inset-left)); pointer-events: auto; }
+#map { width: 100%; height: 100%; display: block; border-radius: 8px; border: 1px solid #ffffff33; }
+#sq-btns { position: absolute; top: 0; right: -112px; width: 104px; display: flex; flex-direction: column; gap: 6px; }
+#sq-btns button { width: 100%; text-align: left; }
+
+.screen { position: fixed; inset: 0; z-index: 20; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 18px calc(20px + env(safe-area-inset-right)) 18px calc(20px + env(safe-area-inset-left)); background: linear-gradient(90deg, #12140ee6, #12140e99 60%, #12140e22); overflow-y: auto; }
+#menu { align-items: stretch; justify-content: flex-start; }
+.screen h1 { margin: 0 0 6px; font: bold 30px/1.1 "Trebuchet MS", sans-serif; letter-spacing: 7px; color: #e8c45a; text-shadow: 0 2px 10px #000; }
+.screen h2 { margin: 0; font-size: 12px; letter-spacing: 5px; color: #b8b4a0; font-weight: normal; }
+.title { margin-bottom: 12px; }
+.cols { display: flex; gap: 18px; min-height: 0; }
+.col { flex: 1; display: flex; flex-direction: column; gap: 8px; max-width: 520px; }
+.col.narrow { max-width: 300px; }
+.col.center { align-items: center; flex: none; }
+.row { display: flex; gap: 10px; margin-top: 8px; }
+.panel { background: #00000045; border: 1px solid #ffffff22; border-radius: 10px; padding: 10px 12px; }
+.small-note { font-size: 11px; line-height: 1.4; color: #b8b4a0; }
+.screen button { background: #e8c45a; color: #1a1a14; border: none; border-radius: 8px; font: bold 14px "Trebuchet MS", sans-serif; letter-spacing: 2px; padding: 11px 18px; min-width: 120px; }
+.screen button.ghost { background: #ffffff14; color: #ecebdc; border: 1px solid #ffffff44; }
+.screen button.small { font-size: 11px; padding: 8px 10px; min-width: 0; }
+.mission { display: flex; text-align: left; align-items: center; gap: 12px; width: 100%; background: #00000050 !important; color: #ecebdc !important; border: 1px solid #ffffff2a !important; padding: 10px 14px !important; }
+.mission:active { background: #e8c45a33 !important; }
+.mission b { display: block; font-size: 15px; letter-spacing: 3px; color: #ffe08a; }
+.mission span { display: block; font: 12px/1.35 "Trebuchet MS", sans-serif; letter-spacing: 0; color: #cdc9b6; margin-top: 3px; }
+.mission em { margin-left: auto; font: 11px monospace; color: #a8b09a; font-style: normal; white-space: nowrap; }
+#version { font: 11px monospace; color: #a8a490; }
+#update-msg { font-size: 12px; margin: 4px 0; color: #cfe0b0; min-height: 14px; }
+#update-msg.new { color: #ffe08a; }
+#update-bar { height: 6px; background: #ffffff22; border-radius: 3px; overflow: hidden; margin: 4px 0; }
+#update-bar i { display: block; height: 100%; width: 0; background: #e8c45a; transition: width 0.2s; }
+
+.opts { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 24px; width: min(760px, 100%); }
+.opts label { display: flex; flex-direction: column; gap: 4px; font-size: 11px; letter-spacing: 2px; color: #b8b4a0; text-transform: uppercase; }
+.opts select, .opts input { font: 14px "Trebuchet MS", sans-serif; padding: 7px; background: #00000066; color: #ecebdc; border: 1px solid #ffffff44; border-radius: 6px; }
+.note { font-size: 12px; color: #ffd890; min-height: 14px; }
+.helptext { max-width: 780px; font-size: 13px; line-height: 1.45; color: #e2dfd0; }
+.helptext b { color: #ffe08a; }
+#debrief p { max-width: 520px; text-align: center; color: #e2dfd0; }
+#db-stats { font: 14px monospace; letter-spacing: 2px; line-height: 1.8; text-align: center; }
+#pause .col button { width: 240px; }
+.mission em.new { color: #ffe08a; border: 1px solid #e8c45a; border-radius: 4px; padding: 2px 6px; }
