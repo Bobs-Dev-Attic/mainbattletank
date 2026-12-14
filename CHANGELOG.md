@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.4.0
+- Buildings take damage before they fall: shells punch holes in the walls (sabot clean holes,
+  HE and HEAT big ragged ones), masonry chunks fly, the walls blacken as the damage mounts, the
+  top floor crumbles into a heap beside a badly hit house, and finally it comes down in a cloud
+  of dust. Blasts close by damage them too. Houses are tougher: HE takes several shots.
+- Rocks stop rounds (cover for infantry behind them), chip and throw dust when hit, and shatter
+  into rubble after enough hits or a big blast. Tanks crush the small ones.
+- Scrub and palms: blasts scorch the scrub black, flatten it and leave it smouldering, and burn
+  and blow over palms; heavy rounds and the .50 cut palms down; tanks flatten both.
+
 ## 0.3.1
 - Real sounds: the M1's turbine at idle and under load, the turret drive, the tracks and the
   120 mm main gun are now recordings instead of synthesized placeholders, with several takes of
