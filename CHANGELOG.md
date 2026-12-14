@@ -2,7 +2,7 @@
 
 ## 0.4.11
 - The loader calls "HEAT up!" (four takes) when a HEAT round is ready, so every round type now
-  has its own call.
+  has its own call; and four more takes of "Sabot up!" (eight in all).
 
 ## 0.4.10
 - "Driver, back up." is spoken now (four takes), so all three orders to the driver have voices.
