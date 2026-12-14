@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.4.3
+- Twelve different shell ejections now: each shot picks one, from a single heavy clank to a
+  spent stub clattering and bouncing across the turret floor.
+
 ## 0.4.2
 - After each main gun shot you hear the breech drop open and the spent stub clang out: a
   recording now, two takes, instead of the synthesized clank. The same when the loader swaps a

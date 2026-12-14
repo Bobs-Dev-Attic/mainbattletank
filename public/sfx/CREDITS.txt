@@ -22,3 +22,6 @@ m240_burst_01…05.mp3       MachineGunFiring_00002 and _00003: short bursts of 
 breech_open_01…02.mp3      MainGunShellEjected_00006: the two clanks in it (1.42 s and 4.22 s in),
                            each ~1 s with its ring, faded and peak-normalised. Played as the
                            breech drops open after a shot and when the loader swaps a round.
+breech_open_03…12.mp3      MainGunShellEjected_00011, _00013, _00015, _00016, _00018: each clank
+                           (with any bounces after it) cut by hand, 0.5–2 s; _11 is the whole run of
+                           clanks in _00018, a stub clattering across the floor.
