@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.4.5
+- The first crew voice: "Driver, move out." is spoken when you send the driver off from the
+  weapon stations (five takes). A new crew line now cuts off the one before, as on one intercom.
+- Recordings load much faster at start-up: every sound has its first recording ready in under a
+  second (the engine and tracks first), so you no longer hear placeholders at the start.
+
 ## 0.4.4
 - The commander's .50 cal on the CROWS sounds real: recorded bursts, chained while you hold
   the trigger, the deep thud of each one echoing out when you let go.
