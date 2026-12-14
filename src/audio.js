@@ -148,6 +148,28 @@ function seamless(buf) {
 }
 
 const pick = (id) => { const r = recs[id]; return r ? r[Math.floor(Math.random() * r.length)] : synth[id]; };
+
+// Sounds that borrow another's recordings until they have their own: the main gun heard from
+// inside the turret, far away, or the enemy's cannon are the main gun's recordings, muffled,
+// pitched and filtered. (A recording of their own, when added, takes over.)
+const BORROW = {
+  main_gun_interior: { id: 'main_gun', cut: 700, rate: 0.85, vol: 1.2 },
+  main_gun_distant: { id: 'main_gun', cut: 2200, rate: 0.92, vol: 1 },
+  enemy_cannon: { id: 'main_gun', cut: 3800, rate: 1.1, vol: 0.9 },
+};
+/** The buffer to play for an id, and any muffling it needs: { buf, cut, rate, vol }. */
+function resolve(id) {
+  if (recs[id]) return { buf: pick(id), cut: 20000, rate: 1, vol: 1 };
+  const b = BORROW[id];
+  if (b && recs[b.id]) return { buf: pick(b.id), cut: b.cut, rate: b.rate, vol: b.vol };
+  return { buf: synth[id], cut: 20000, rate: 1, vol: 1 };
+}
+
+/** A new battle: every loop picks a fresh take from its recordings, for variety. */
+export function freshLoops() {
+  if (!ctx) return;
+  for (const id of LOOP_IDS) if (recs[id] && recs[id].length > 1) restartLoop(id);
+}
 export const hasRecording = (id) => !!recs[id];
 
 // ---- loops -------------------------------------------------------------------------------------
@@ -205,21 +227,22 @@ export function setListener(x, y, z, inside) { lis.x = x; lis.y = y; lis.z = z; 
  */
 export function play(id, o = {}) {
   if (!ctx || ctx.state !== 'running') return;
-  const buf = pick(id);
+  const R = resolve(id);
+  const buf = R.buf;
   if (!buf) return;
-  let vol = o.vol ?? 1, delay = 0, cut = 20000;
+  let vol = (o.vol ?? 1) * R.vol, delay = 0, cut = R.cut;
   if (o.at) {
     const d = Math.hypot(o.at.x - lis.x, o.at.y - lis.y, o.at.z - lis.z);
     const ref = o.ref ?? 30;
     vol *= 1 / (1 + Math.max(0, d - ref) / ref);
     if (vol < 0.01) return;
     if (!o.near && d > 80) delay = d / 343;
-    cut = d > 200 ? Math.max(900, 14000 - d * 9) : 20000;
+    cut = Math.min(cut, d > 200 ? Math.max(900, 14000 - d * 9) : 20000);
     if (lis.inside) cut = Math.min(cut, 3500);
   }
   const s = ctx.createBufferSource();
   s.buffer = buf;
-  s.playbackRate.value = (o.rate ?? 1) * (0.96 + Math.random() * 0.08);
+  s.playbackRate.value = (o.rate ?? 1) * R.rate * (0.96 + Math.random() * 0.08);
   const g = ctx.createGain(); g.gain.value = vol;
   let node = s;
   if (cut < 19000) { const f = ctx.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = cut; node.connect(f); node = f; }

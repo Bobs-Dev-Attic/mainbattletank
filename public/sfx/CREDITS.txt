@@ -1,5 +1,17 @@
 Sound recordings used by the game go in this folder, named after the sound's id in
 src/sounds.js (see docs/SOUNDS.md): main_gun.mp3, tracks.ogg, turbine_idle.wav, or several takes
 as main_gun_01.mp3, main_gun_02.mp3… Any sound without a recording is synthesized in
-src/audio.js. List each recording here with where it came from (e.g. "made in ComfyUI with
-Stable Audio Open, prompt as in docs/SOUNDS.md").
+src/audio.js. List each recording here with where it came from.
+
+All the recordings below were made by the project owner in ComfyUI (32 kHz stereo) and prepared
+for the game: loops trimmed to 4.5 s from 0.4 s in (past the generator's fade-in) and levelled
+with loudnorm; gun shots cut to a single blast (before any second blast in the take), faded out
+and peak-normalised.
+
+turbine_idle_01…05.mp3     AbramsEngineIdle_00001…5: the AGT1500 turbine idling (loops, -19 LUFS).
+turbine_drive_01…05.mp3    AbramsEngine_00001…5: the turbine under load, driving (loops, -15 LUFS).
+turret_traverse_01…05.mp3  AbramsTurretTurning_00001…5: the turret drive (loops, -18 LUFS).
+tracks_01…05.mp3           AbramsTrack_00001…5: the tracks running (loops, -16 LUFS).
+main_gun_01…10.mp3         AbramsMainGunFire_00001…10: the 120 mm firing. Until they have their
+                           own recordings, main_gun_interior, main_gun_distant and enemy_cannon
+                           play these, filtered (BORROW in src/audio.js).

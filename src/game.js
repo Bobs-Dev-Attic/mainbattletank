@@ -17,7 +17,7 @@ import { AMMO, superElevation, flightTime, armourDamage } from './ballistics.js'
 import { groundHeight } from './terrain.js';
 import { hitBuilding, collapse, clearAlong, liftClear } from './world.js';
 import { gunWorld } from './vehicle.js';
-import { play, mixLoops, setListener } from './audio.js';
+import { play, mixLoops, setListener, freshLoops } from './audio.js';
 import { settings, recordScore } from './storage.js';
 
 const wrap = (a) => Math.atan2(Math.sin(a), Math.cos(a));
@@ -105,6 +105,7 @@ export class Game {
     this.player.aiGuns = false; this.player.aiDrives = false;
     this.squad.reset();
     this.setStation(this.mission.station || 'gunner');
+    freshLoops();
     play('engine_start', { vol: 0.8 });
     this.say(this.mission.brief.split('.')[0].toUpperCase() + '.', 'radio');
   }

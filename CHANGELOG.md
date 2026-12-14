@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.3.1
+- Real sounds: the M1's turbine at idle and under load, the turret drive, the tracks and the
+  120 mm main gun are now recordings instead of synthesized placeholders, with several takes of
+  each: ten different gun shots, and each battle picks a fresh take of the engine, turret and
+  track loops.
+- The gun heard from inside the turret, from far away, and the enemy's cannon use the main gun
+  recordings, muffled and pitched to suit, until they get recordings of their own.
+
 ## 0.3.0
 - A minimap on the HUD: 400 m round your tank, turned so the way you're looking is up. It shows
   the ground, roads and buildings, your platoon, enemies spotted in the last few seconds, mission
