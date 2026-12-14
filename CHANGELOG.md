@@ -3,7 +3,7 @@
 ## 0.4.6
 - "Driver, stop." is spoken now too (five takes) when you stop the driver from the weapon
   stations.
-- The commander's "Fire!" is spoken (five takes) when you hand the gunner a vehicle or troops
+- The commander's "Fire!" is spoken (ten takes) when you hand the gunner a vehicle or troops
   with DESIG.
 
 ## 0.4.5
