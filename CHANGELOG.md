@@ -1,5 +1,25 @@
 # Changelog
 
+## 0.5.0
+- The infantry come alive. Soldiers are jointed figures now, and they walk, run, crouch-run, kneel,
+  go prone and crawl, with their weapons shouldered, carried at the port or laid along the ground.
+- Under fire they act like soldiers. On contact most dash for cover (round the corner of a house,
+  behind a big rock or a wreck) and lean out to shoot, then duck back. Rounds cracking past or
+  kicking up the dirt beside them pin them down: they go to ground, shoot less often and less
+  well, and stay down until it's quiet. RPG gunners fire and move.
+- They hurdle low rocks and scrub at a run, dive into the dirt when pinned, and throw themselves
+  aside out of a vehicle's path (the slow ones get run over).
+- Wounds: a leg hit puts a soldier down, crawling for cover and still shooting from where he lies;
+  an arm hit slows his shooting. The dead fall the way the shot pushed them, forward or on their
+  backs, and lie there.
+- Blasts throw soldiers through the air, tumbling, to land hurt, stunned or dead; close to a shell
+  arms and legs are torn off and fly. Heavy machine-gun hits can take a limb off too, and knock a
+  man back. A tank's muzzle blast knocks down anyone in front of the gun.
+- Machine-gun fire hits harder on everything: bullets kick up spurts of dirt and pock the ground,
+  chip and pock walls (the marks go when the wall comes down), spark off rock and armour, and glance
+  off at a shallow angle, tracers and all.
+- In the thermal sight the dead cool off over a minute or so.
+
 ## 0.4.12
 - The commander's hand-off is a proper fire command now: "Gunner, sabot, tank!" for a tank,
   "Gunner, HEAT, PC!" (four takes) for a fighting vehicle or truck, "Gunner, coax, troops!" (four

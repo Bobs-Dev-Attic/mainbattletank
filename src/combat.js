@@ -1,10 +1,13 @@
 // Rounds in flight, and what they hit: vehicles (through the face they strike: front, side, rear
 // or top armour), infantry, buildings and the ground. High explosive and HEAT also blast what's
-// round them. Rounds passing close to the player's tank crack overhead.
+// round them. Rounds passing close to the player's tank crack overhead; rounds cracking past
+// soldiers, or striking near them, pin them down. Bullets kick up the dirt, pock walls and the
+// ground, spark off rock and armour, and glance off at a shallow angle (their tracers too).
 import * as THREE from 'three';
 import { AMMO, stepRound, armourDamage } from './ballistics.js';
-import { groundHeight } from './terrain.js';
+import { groundHeight, groundNormal } from './terrain.js';
 import { play } from './audio.js';
+import { segSeg } from './infantry.js';
 
 const tracerColors = {};
 const tcol = (h) => (tracerColors[h] ||= new THREE.Color(h));
@@ -30,7 +33,7 @@ export class Combat {
       v: { x: dx * v0 + (owner?.st?.speed || 0) * Math.sin(owner?.st?.heading || 0), y: dy * v0, z: dz * v0 + (owner?.st?.speed || 0) * Math.cos(owner?.st?.heading || 0) },
       key, ammo: a, owner, side: owner ? owner.side : null, age: 0,
       tracer: tracer && !!a.tracer, tracerCol: a.tracer ? tcol(a.tracer) : null, big: a.size >= 85,
-      passed: false,
+      passed: false, o: { x: pos.x, z: pos.z }, bounced: 0,
     };
     this.rounds.push(r);
     return r;
@@ -47,7 +50,9 @@ export class Combat {
       for (let s = 0; s < sub; s++) stepRound(r.p, r.v, r.ammo, dt / sub);
       r.age += dt;
       const hit = this.trace(r, p0, r.p);
-      if (hit) { this.arrive(r, hit); this.rounds.splice(i, 1); continue; }
+      if (hit) { this.rounds.splice(i, 1); this.arrive(r, hit); continue; }
+      // cracking past soldiers pins them down
+      if (r.side) this.nearMiss(r, p0);
       if (r.age > 7 || r.p.y < -200) { this.rounds.splice(i, 1); continue; }
       // a near miss on the player's tank
       if (lp && r.side !== 'blue' && !r.passed && r.ammo.size >= 12) {
@@ -72,11 +77,15 @@ export class Combat {
       if (dxm * dxm + dzm * dzm > (seg / 2 + 8) ** 2) continue;
       consider(hitBox(u, a, b));
     }
-    // infantry
+    // infantry: a capsule from the feet to the head, standing, kneeling or lying
+    const halfS = Math.hypot(b.x - a.x, b.z - a.z) / 2 + 2.5, mx0 = (a.x + b.x) / 2, mz0 = (a.z + b.z) / 2;
     for (const s of g.soldiers) {
       if (!s.alive || s.side === r.side) continue;
-      const d = segPointDist(a, b, s.x, s.y + 0.9, s.z);
-      if (d < 0.5) consider({ kind: 'soldier', soldier: s, t: segT(a, b, s.x, s.y + 0.9, s.z) });
+      if (Math.abs(s.cx - mx0) > halfS || Math.abs(s.cz - mz0) > halfS) continue;
+      const c = s.cap;
+      CA.x = c.ax; CA.y = c.ay; CA.z = c.az; CB.x = c.bx; CB.y = c.by; CB.z = c.bz;
+      const h = segSeg(a, b, CA, CB);
+      if (h.d < c.r) consider({ kind: 'soldier', soldier: s, t: h.s, loc: h.t });
     }
     // buildings
     for (const bd of g.world.buildings) {
@@ -111,10 +120,97 @@ export class Combat {
     return best;
   }
 
+  /** Rounds cracking past soldiers within a few metres. */
+  nearMiss(r, p0) {
+    const g = this.game, p1 = r.p;
+    const half = Math.hypot(p1.x - p0.x, p1.z - p0.z) / 2 + 4, mx = (p0.x + p1.x) / 2, mz = (p0.z + p1.z) / 2;
+    const reach = r.ammo.size >= 85 ? 7 : 3.5;
+    for (const s of g.soldiers) {
+      if (!s.alive || s.side === r.side || Math.abs(s.cx - mx) > half || Math.abs(s.cz - mz) > half) continue;
+      const d = segPointDist(p0, p1, s.cx, s.cy, s.cz);
+      if (d < reach) s.suppress((r.ammo.size >= 85 ? 1.5 : 0.35) * (1 - d / reach) + 0.1, r.o.x, r.o.z);
+    }
+  }
+
+  /** The surface's normal where a round struck. */
+  normalAt(hit, P) {
+    if (hit.kind === 'ground') { const n = groundNormal(P.x, P.z); return { x: n[0], y: n[1], z: n[2] }; }
+    if (hit.kind === 'building') {
+      const b = hit.building;
+      if (P.y > b.y + b.h - 0.05) return { x: 0, y: 1, z: 0 };
+      const c = Math.cos(b.rot), s = Math.sin(b.rot), dx = P.x - b.x, dz = P.z - b.z;
+      const lx = dx * c - dz * s, lz = dx * s + dz * c;
+      const [nx, nz] = Math.abs(lx) / b.hw > Math.abs(lz) / b.hd ? [Math.sign(lx), 0] : [0, Math.sign(lz)];
+      return { x: nx * c + nz * s, y: 0, z: -nx * s + nz * c };
+    }
+    if (hit.kind === 'prop') { const p = hit.prop, dx = P.x - p.x, dy = P.y - p.y, dz = P.z - p.z, l = Math.hypot(dx, dy, dz) || 1; return { x: dx / l, y: dy / l, z: dz / l }; }
+    if (hit.kind === 'vehicle') {
+      const st = hit.unit.st, fx = Math.sin(st.heading), fz = Math.cos(st.heading);
+      if (hit.face === 'top') return { x: 0, y: 1, z: 0 };
+      const dx = P.x - st.x, dz = P.z - st.z;
+      if (hit.face === 'side') { const sg = Math.sign(dx * fz - dz * fx) || 1; return { x: fz * sg, y: 0, z: -fx * sg }; }
+      const sg = Math.sign(dx * fx + dz * fz) || 1;
+      return { x: fx * sg, y: 0, z: fz * sg };
+    }
+    return { x: 0, y: 1, z: 0 };
+  }
+
+  /** A bullet glancing off: a new, slower round leaving the surface at a shallow angle. */
+  ricochet(r, P, n) {
+    const v = r.v, sp = Math.hypot(v.x, v.y, v.z) || 1;
+    const dot = v.x * n.x + v.y * n.y + v.z * n.z;
+    const k = 0.3 + Math.random() * 0.3;
+    let vx = (v.x - 2 * dot * n.x) * k, vy = (v.y - 2 * dot * n.y) * k, vz = (v.z - 2 * dot * n.z) * k;
+    const j = sp * k * 0.18;
+    vx += gauss() * j; vy += Math.abs(gauss()) * j; vz += gauss() * j;
+    if (vx * n.x + vy * n.y + vz * n.z < 0.05 * sp * k) { vx += n.x * sp * k * 0.2; vy += n.y * sp * k * 0.2; vz += n.z * sp * k * 0.2; }
+    this.rounds.push({ ...r, p: { x: P.x + n.x * 0.06, y: P.y + n.y * 0.06, z: P.z + n.z * 0.06 }, v: { x: vx, y: vy, z: vz }, bounced: r.bounced + 1, passed: true, counts: false, age: r.age + 3 });
+    this.game.effects.sparks(P, { x: vx, y: vy, z: vz }, 5);
+  }
+
+  /** A machine-gun or rifle round striking something. */
+  smallArrive(r, hit, P) {
+    const g = this.game, fx = g.effects, a = r.ammo;
+    const n = this.normalAt(hit, P);
+    const sp = Math.hypot(r.v.x, r.v.y, r.v.z) || 1;
+    const graze = 1 + (r.v.x * n.x + r.v.y * n.y + r.v.z * n.z) / sp; // 0 head on … 1 skimming
+    let glance = 0;
+    if (hit.kind === 'ground') {
+      fx.bulletHit(P, n, 'ground');
+      fx.mark(P, null, 0.1 + Math.random() * 0.08, POCK);
+      glance = graze > 0.75 ? 0.6 : 0.12;
+    } else if (hit.kind === 'building') {
+      const b = hit.building;
+      fx.bulletHit(P, n, 'wall', wallColor(b));
+      fx.mark(P, n, 0.1 + Math.random() * 0.07, POCK_WALL, b);
+      g.damageBuilding(b, a.dmg * 0.3, P, 0);
+      glance = graze > 0.8 ? 0.3 : 0.05;
+    } else if (hit.kind === 'prop') {
+      g.hitProp(hit.prop, a, P, Math.atan2(r.v.x, r.v.z));
+      if (hit.prop.kind === 'rock') { fx.bulletHit(P, n, 'rock', ROCK_C); glance = 0.55; }
+    } else if (hit.kind === 'vehicle') {
+      const u = hit.unit;
+      fx.impact(P, 'armor', 0.6);
+      fx.sparks(P, n, 6);
+      if (u === g.player) play('bullet_ping', { vol: 0.4 });
+      else if (Math.random() < 0.3) play('bullet_ping', { at: P, ref: 15, vol: 0.3, rate: 1.2 + Math.random() * 0.6 });
+      const armour = u.spec.armor[hit.face] ?? 0.5;
+      g.damageUnit(u, armourDamage(a, armour), r.owner, { through: a.pen >= armour, face: hit.face, ammo: a, p: P });
+      glance = a.pen >= armour ? 0.1 : 0.6;
+    } else if (hit.kind === 'soldier') {
+      const l = sp;
+      g.hurtSoldier(hit.soldier, a.dmg * (r.bounced ? 0.5 : 1), r.owner, { dir: { x: r.v.x / l, y: r.v.y / l, z: r.v.z / l }, loc: hit.loc, ammo: a, p: P });
+    }
+    if (glance && r.bounced < 1 && Math.random() < glance) this.ricochet(r, P, n);
+    if (r.side && hit.kind !== 'soldier') g.suppress(P, 3.5, 0.6, r.side, r.o);
+  }
+
   arrive(r, hit) {
     const g = this.game, fx = g.effects, a = r.ammo;
     const P = new THREE.Vector3(hit.p.x, hit.p.y, hit.p.z);
     const heavy = a.size >= 85;
+    if (a.size < 20 && a.splash <= 0) { this.smallArrive(r, hit, P); return; }
+    if (r.side) g.suppress(P, Math.max(10, a.splash * 2.5), heavy ? 3 : 1, r.side, r.o);
     if (hit.kind === 'ground' || hit.kind === 'building') {
       if (a.splash > 2) { fx.explosion(P, a.splash > 8 ? 1 : 0.6); play('explosion_small', { at: P, ref: 40 }); g.nearby(P, 60, 40); }
       else if (heavy) { fx.impact(P, 'ground', 1.4); play('impact_ground', { at: P, ref: 30 }); }
@@ -125,7 +221,8 @@ export class Combat {
       g.hitProp(hit.prop, a, P, Math.atan2(r.v.x, r.v.z));
       if (a.splash > 2) { fx.explosion(P, a.splash > 8 ? 1 : 0.6); play('explosion_small', { at: P, ref: 40 }); }
     } else if (hit.kind === 'soldier') {
-      g.hurtSoldier(hit.soldier, a.dmg, r.owner);
+      const l = Math.hypot(r.v.x, r.v.y, r.v.z) || 1;
+      g.hurtSoldier(hit.soldier, a.dmg, r.owner, { dir: { x: r.v.x / l, y: r.v.y / l, z: r.v.z / l }, loc: hit.loc, ammo: a, p: P });
       if (a.splash > 2) { fx.explosion(P, 0.6); play('explosion_small', { at: P, ref: 40 }); }
       else fx.impact(P, 'small');
     } else if (hit.kind === 'vehicle') {
@@ -171,6 +268,11 @@ function segCylinder(a, b, cx, cz, r, y0, y1) {
   const y = a.y + (b.y - a.y) * t;
   return y >= y0 && y <= y1 ? t : null;
 }
+
+const CA = { x: 0, y: 0, z: 0 }, CB = { x: 0, y: 0, z: 0 };
+const POCK = new THREE.Color('#3a2e20'), POCK_WALL = new THREE.Color('#2a2016'), ROCK_C = new THREE.Color('#8f7c62');
+const wallCols = new Map();
+const wallColor = (b) => { let c = wallCols.get(b.color); if (!c) wallCols.set(b.color, (c = new THREE.Color(b.color))); return c; };
 
 function gauss() { return (Math.random() + Math.random() + Math.random() - 1.5) * 1.15; }
 

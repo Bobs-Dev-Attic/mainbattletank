@@ -9,7 +9,8 @@
 import * as THREE from 'three';
 import { Effects } from './effects.js';
 import { Combat } from './combat.js';
-import { Unit, Soldier } from './units.js';
+import { Unit } from './units.js';
+import { Soldier, Gibs } from './infantry.js';
 import { Squad } from './squad.js';
 import { Hud } from './hud.js';
 import { MISSIONS } from './missions.js';
@@ -44,6 +45,7 @@ export class Game {
     this.effects = new Effects(world.scene, settings().quality);
     this.combat = new Combat(this);
     this.units = []; this.soldiers = []; this.tossed = [];
+    this.gibs = new Gibs(world.scene, this.effects);
     this.squad = new Squad(this);
     this.hud = new Hud(this);
     this.running = false; this.paused = false; this.ended = false;
@@ -64,6 +66,7 @@ export class Game {
     for (const t of this.tossed) this.world.scene.remove(t.obj);
     for (const m of this.extra || []) this.world.scene.remove(m);
     this.units = []; this.soldiers = []; this.tossed = []; this.extra = [];
+    this.gibs.clear();
     this.combat.clear();
     this.effects.clear();
     this.world.reset();
@@ -155,6 +158,7 @@ export class Game {
     if (P.alive) this.crewStations(dt, inp);
     for (const u of this.units) u.update(dt);
     for (const s of this.soldiers) s.update(dt);
+    this.gibs.update(dt);
     this.squad.update();
     this.collisions(dt);
     this.combat.update(dt);
@@ -445,6 +449,8 @@ export class Game {
       u.st.rollVel -= 0.7 * Math.sin(u.st.turretYaw);
       if (mine) this.vibrate([70, 30, 45]);
       else this.nearby(p, 80, 25);
+      // the muzzle blast knocks down anyone standing in front of the gun
+      this.shockwave({ x: p.x + d.x * 5, y: p.y + d.y * 5 - 1, z: p.z + d.z * 5 }, 7, 0, u);
       const inside = mine && this.crew.view === 'inside' && this.crew.station !== 'loader' && this.crew.station !== 'squad';
       if (inside) play('main_gun_interior', { vol: 1 });
       else play(u.kind === 'abrams' ? (mine ? 'main_gun' : 'main_gun_distant') : 'enemy_cannon', { at: p, ref: mine ? 1000 : 60, near: mine });
@@ -502,7 +508,7 @@ export class Game {
   }
 
   fireRpg(s, t) {
-    const p = new THREE.Vector3(s.x, s.y + 1.5, s.z);
+    const p = new THREE.Vector3(s.ex, s.ey - 0.05, s.ez);
     const tx = t.st.x, ty = t.st.y + 1.3, tz = t.st.z;
     const d = Math.hypot(tx - s.x, tz - s.z);
     const pitch = Math.atan2(ty - p.y, d) + superElevation(AMMO.rpg, d) * 0.9;
@@ -514,10 +520,10 @@ export class Game {
     play('rpg_launch', { at: p, ref: 40 });
   }
 
-  fireRifle(s, t) {
-    const p = new THREE.Vector3(s.x, s.y + 1.4, s.z);
-    const dir = new THREE.Vector3(t.st.x - s.x, t.st.y + 1.5 - p.y, t.st.z - s.z).normalize();
-    this.combat.fire({ side: s.side, st: null }, 'rifle', p, dir, 0.01, false);
+  fireRifle(s, t, spread = 0.01) {
+    const p = new THREE.Vector3(s.ex + Math.sin(s.heading) * 0.6, s.ey - 0.1, s.ez + Math.cos(s.heading) * 0.6);
+    const dir = new THREE.Vector3(t.st.x - p.x, t.st.y + 1.5 - p.y, t.st.z - p.z).normalize();
+    this.combat.fire({ side: s.side, st: null }, 'rifle', p, dir, spread, false);
     play('rifle', { at: p, ref: 30, vol: 0.5 });
   }
 
@@ -573,6 +579,7 @@ export class Game {
     const tint = u.kind === 'abrams' ? '#b49c6c' : u.kind === 'truck' ? '#d9d2bf' : '#56603f';
     this.effects.explosion(p, u.kind === 'truck' ? 0.8 : 1.4, { color: new THREE.Color(tint), smoulder: 60 });
     this.nearby(p, 150, 90);
+    this.shockwave(p, 11, 120, by); // the infantry round it
     this.effects.burn(u.model.turret, u.kind === 'truck' ? 40 : 90, u.kind === 'truck' ? 0.7 : 1.2);
     play('explosion_big', { at: p, ref: 80 });
     u.st.mobility = 0;
@@ -597,23 +604,45 @@ export class Game {
     } else if (u.side === 'blue') this.say(`${u.name} IS HIT AND OUT OF ACTION!`, 'radio');
   }
 
-  hurtSoldier(s, dmg, by) {
+  /** A round strikes a soldier. info: { dir, loc (where on him, 0 feet … 1 head), ammo, p }. */
+  hurtSoldier(s, dmg, by, info) {
     if (!s.alive) return;
-    s.hp -= dmg;
-    if (s.hp <= 0) {
-      s.alive = false;
-      this.kills.soldier++;
-      this.score += VALUE.soldier;
-      if (by === this.player) this.score += 5;
+    if (s.takeHit(dmg, info)) this.soldierKilled(s, by);
+  }
+
+  soldierKilled(s, by) {
+    this.kills.soldier++;
+    this.score += VALUE.soldier;
+    if (by === this.player) this.score += 5;
+  }
+
+  /** A blast's shock against the infantry: hurts, throws, knocks flat, pins down. */
+  shockwave(P, r, dmg, by) {
+    for (const s of this.soldiers) {
+      if (!s.model.visible) continue;
+      const d = Math.hypot(s.cx - P.x, s.cy - P.y, s.cz - P.z);
+      if (d < r * 1.7) { const was = s.alive; if (s.blast(P, r, d, dmg) && was) this.soldierKilled(s, by); }
     }
   }
 
-  blast(P, r, dmg, by, exclude) {
+  /** Rounds striking near soldiers of the other side (side: the shooter's) pin them down. */
+  suppress(P, rad, amt, side, from) {
     for (const s of this.soldiers) {
-      if (!s.alive) continue;
-      const d = Math.hypot(s.x - P.x, s.y + 1 - P.y, s.z - P.z);
-      if (d < r) this.hurtSoldier(s, dmg * (1 - d / r) * 0.6, by);
+      if (!s.alive || s.side === side) continue;
+      const d = Math.hypot(s.cx - P.x, s.cy - P.y, s.cz - P.z);
+      if (d < rad) s.suppress(amt * (1 - d / rad), from && from.x, from && from.z);
     }
+  }
+
+  /** A vehicle drives over a soldier. */
+  runOver(s, u) {
+    if (!s.alive) return;
+    s.crushed();
+    this.soldierKilled(s, u);
+  }
+
+  blast(P, r, dmg, by, exclude) {
+    this.shockwave(P, r, dmg, by);
     // buildings: the blast's share, by how close the nearest wall is
     for (const b of this.world.buildings) {
       if (!b.alive) continue;
@@ -646,6 +675,7 @@ export class Game {
     if (b.hp <= 0) this.knockDown(b, P);
     else if (frac > 0.6 && !b.crumbled) {
       crumble(this.world.scene, b);
+      this.effects.clearMarks(b);
       for (let i = 0; i < 10; i++) this.effects.dust(b.x + (Math.random() - 0.5) * b.hw * 2, b.y + b.h * 0.8, b.z + (Math.random() - 0.5) * b.hd * 2, 0, 0, 1.8);
       play('collapse', { at: P, ref: 40, vol: 0.6 });
     }
@@ -653,6 +683,7 @@ export class Game {
 
   knockDown(b, P) {
     collapse(this.world.scene, b);
+    this.effects.clearMarks(b);
     const at = P || new THREE.Vector3(b.x, b.y + 2, b.z);
     for (let i = 0; i < 24; i++) this.effects.dust(b.x + (Math.random() - 0.5) * b.hw * 2, b.y + Math.random() * b.h, b.z + (Math.random() - 0.5) * b.hd * 2, (Math.random() - 0.5) * 3, (Math.random() - 0.5) * 3, 2.4);
     this.chips(new THREE.Vector3(b.x, b.y + b.h * 0.6, b.z), new THREE.Color(b.color), 24, 0.35, 10);
@@ -858,7 +889,8 @@ export class Game {
         for (const m of u.model.meshes) swap(m, mat);
         if (u.model.gear) for (const g of [u.model.gear.wheels, u.model.gear.links, u.model.gear.sprockets]) swap(g, mat);
       }
-      for (const s of this.soldiers) if (s.alive) swap(s.model.userData.body, this.HOT);
+      // soldiers glow; the dead cool over a minute or so
+      for (const s of this.soldiers) if (s.model.visible && (s.alive || this.time - s.diedAt < 70)) swap(s.model.userData.body, s.alive || this.time - s.diedAt < 25 ? this.HOT : this.WARM);
       // the cold ground and sky go dark; only the warm things glow. Long-wave infrared passes
       // through smoke, dust and haze, so the sight sees through them: fire, embers and hot
       // fragments still show, the smoke itself doesn't

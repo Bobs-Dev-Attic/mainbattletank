@@ -5,7 +5,7 @@
 // with range and with movement.
 import * as THREE from 'three';
 import { SPECS, createVehicle, drive, aimTurret, gunWorld, hullToWorld } from './vehicle.js';
-import { AbramsModel, EnemyTankModel, IfvModel, TruckModel, makeSoldier } from './models.js';
+import { AbramsModel, EnemyTankModel, IfvModel, TruckModel } from './models.js';
 import { groundHeight, lineOfSight } from './terrain.js';
 import { AMMO, superElevation, flightTime } from './ballistics.js';
 import { hitBuilding } from './world.js';
@@ -125,7 +125,7 @@ export class Unit {
       const d = Math.hypot(s.x - st.x, s.z - st.z);
       if (d > Math.min(range, 1100)) continue;
       const score = d * (s.rpg ? 1.1 : 2.2);
-      if (score < bestScore && this.canSee(s.x, s.y + 1.2, s.z)) { best = s; bestScore = score; }
+      if (score < bestScore && this.canSee(s.cx, s.cy + 0.35, s.cz)) { best = s; bestScore = score; }
     }
     if (this.ai.forced && this.ai.forced.alive) best = this.ai.forced; // a designated target
     if (best !== this.ai.target) { this.ai.target = best; this.ai.fireDelay = this.side === 'blue' ? 2.5 + Math.random() * 1.5 : 2 + Math.random() * 2.5; }
@@ -235,8 +235,8 @@ export class Unit {
       return;
     }
     const isSoldier = !t.st;
-    const tx = isSoldier ? t.x : t.st.x, tz = isSoldier ? t.z : t.st.z;
-    const ty = isSoldier ? t.y + 1 : t.st.y + t.spec.height * 0.55;
+    const tx = isSoldier ? t.cx : t.st.x, tz = isSoldier ? t.cz : t.st.z;
+    const ty = isSoldier ? t.cy : t.st.y + t.spec.height * 0.55;
     const tvx = isSoldier ? 0 : Math.sin(t.st.heading) * t.st.speed, tvz = isSoldier ? 0 : Math.cos(t.st.heading) * t.st.speed;
     const key = this.pickAmmo(t);
     const sol = this.solve(tx, ty, tz, tvx, tvz, key);
@@ -284,94 +284,5 @@ export class Unit {
     }
     if (this.kind === 'enemyTank') return !t.st || t.kind === 'truck' ? 'e125he' : 'e125';
     return this.arms.main;
-  }
-}
-
-// ------------------------------------------------------------------------------------------------
-// Infantry
-
-export class Soldier {
-  constructor(game, x, z, rpg, side = 'red') {
-    this.game = game;
-    this.x = x; this.z = z; this.y = groundHeight(x, z);
-    this.heading = Math.random() * Math.PI * 2;
-    this.rpg = rpg; this.side = side;
-    this.hp = rpg ? 12 : 10; this.alive = true;
-    this.model = makeSoldier(rpg);
-    this.model.position.set(x, this.y, z);
-    game.world.scene.add(this.model);
-    this.fireT = 2 + Math.random() * 4;
-    this.moveT = 4 + Math.random() * 8;
-    this.dest = null;
-    this.target = null;
-    this.scanT = Math.random();
-    this.deadT = 0;
-    this.kneel = Math.random() < 0.5;
-    this.home = { x, z };
-    this.inert = false;
-  }
-
-  update(dt) {
-    const g = this.game;
-    if (!this.alive) {
-      // fall, lie a while, then sink away
-      this.deadT += dt;
-      const m = this.model;
-      m.rotation.x = Math.min(Math.PI / 2, this.deadT * 4) * -1;
-      if (this.deadT > 20) m.position.y -= dt * 0.1;
-      if (this.deadT > 30) m.visible = false;
-      return;
-    }
-    if (this.inert) { this.model.position.set(this.x, this.y, this.z); return; } // a practice target
-    this.scanT -= dt;
-    if (this.scanT <= 0) {
-      this.scanT = 0.7;
-      let best = null, bd = this.rpg ? 450 : 600;
-      for (const u of g.units) {
-        if (!u.alive || u.side === this.side || u.inert) continue;
-        const d = Math.hypot(u.st.x - this.x, u.st.z - this.z);
-        if (d < bd && lineOfSight(this.x, this.y + 1.5, this.z, u.st.x, u.st.y + 1.5, u.st.z)) { best = u; bd = d; }
-      }
-      this.target = best;
-    }
-    // move about between cover now and then; run from a tank bearing down
-    this.moveT -= dt;
-    if (this.moveT <= 0) {
-      this.moveT = 6 + Math.random() * 10;
-      const a = Math.random() * Math.PI * 2, r = 6 + Math.random() * 14;
-      this.dest = { x: this.home.x + Math.cos(a) * r, z: this.home.z + Math.sin(a) * r };
-    }
-    for (const u of g.units) {
-      if (!u.alive) continue;
-      const dx = this.x - u.st.x, dz = this.z - u.st.z, d = Math.hypot(dx, dz);
-      if (d < 9 && Math.abs(u.st.speed) > 0.5) this.dest = { x: this.x + dx / d * 12, z: this.z + dz / d * 12 };
-    }
-    let moving = false;
-    if (this.dest) {
-      const dx = this.dest.x - this.x, dz = this.dest.z - this.z, d = Math.hypot(dx, dz);
-      if (d < 0.6) this.dest = null;
-      else {
-        const sp = 3.2;
-        this.x += dx / d * sp * dt; this.z += dz / d * sp * dt;
-        this.heading = Math.atan2(dx, dz);
-        moving = true;
-        if (hitBuilding(g.world.buildings, this.x, this.z, 0.3)) { this.x -= dx / d * sp * dt; this.z -= dz / d * sp * dt; this.dest = null; }
-      }
-    }
-    this.y = groundHeight(this.x, this.z);
-    const t = this.target;
-    if (t && !moving) {
-      this.heading = Math.atan2(t.st.x - this.x, t.st.z - this.z);
-      this.fireT -= dt;
-      if (this.fireT <= 0) {
-        const d = Math.hypot(t.st.x - this.x, t.st.z - this.z);
-        if (this.rpg) {
-          if (d < 380) { g.fireRpg(this, t); this.fireT = 14 + Math.random() * 8; } else this.fireT = 2;
-        } else { g.fireRifle(this, t); this.fireT = 0.25 + (Math.random() < 0.2 ? 2.5 : 0); }
-      }
-    }
-    const m = this.model;
-    m.position.set(this.x, this.y - (this.kneel && !moving ? 0.45 : 0) + (moving ? Math.abs(Math.sin(performance.now() / 90)) * 0.08 : 0), this.z);
-    m.rotation.y = this.heading;
   }
 }

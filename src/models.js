@@ -530,28 +530,106 @@ export class TruckModel extends VehicleModel {
 }
 
 // ------------------------------------------------------------------------------------------------
-// Infantry: one merged figure each.
+// Infantry: a jointed figure, skinned to a small skeleton so it can walk, run, kneel, crawl, fall
+// and be thrown, and still be one draw call. Every part rides one bone rigidly. The bones' pivots
+// are in the figure's own space (feet at the origin, facing +z, its left at +x).
 
-let soldierGeom = null, rpgGeom = null;
-function soldier(rpg) {
-  const p = new Parts();
-  p.add(box(0.14, 0.82, 0.16, { x: 0.11, y: 0.41 }), C.khaki); // legs
-  p.add(box(0.14, 0.82, 0.16, { x: -0.11, y: 0.41 }), C.khaki);
-  p.add(box(0.44, 0.6, 0.26, { y: 1.12 }), '#7c6f4e'); // torso and vest
-  p.add(box(0.2, 0.22, 0.22, { y: 1.55 }), '#a07a5a'); // head
-  p.add(box(0.26, 0.1, 0.28, { y: 1.68 }), C.green2); // helmet
-  p.add(box(0.12, 0.5, 0.12, { x: 0.27, y: 1.15, rx: -0.9 }), '#7c6f4e'); // arms forward
-  p.add(box(0.12, 0.5, 0.12, { x: -0.27, y: 1.15, rx: -0.9 }), '#7c6f4e');
-  if (rpg) p.add(cyl(0.05, 0.05, 1.1, 6, 'z', { x: 0.18, y: 1.5, z: 0.1 }), C.green3), p.add(cyl(0.1, 0.04, 0.3, 6, 'z', { x: 0.18, y: 1.5, z: 0.72 }), C.green2);
-  else p.add(box(0.05, 0.08, 0.8, { x: 0.05, y: 1.25, z: 0.35 }), C.black);
-  return p.geometry();
+export const SOLDIER_BONES = {
+  hips: { at: [0, 0.93, 0] },
+  spine: { at: [0, 1.02, 0], parent: 'hips' },
+  head: { at: [0, 1.46, 0], parent: 'spine' },
+  gun: { at: [-0.1, 1.33, 0.06], parent: 'spine' },
+  uaL: { at: [0.25, 1.4, 0], parent: 'spine' }, faL: { at: [0.25, 1.11, 0], parent: 'uaL' },
+  uaR: { at: [-0.25, 1.4, 0], parent: 'spine' }, faR: { at: [-0.25, 1.11, 0], parent: 'uaR' },
+  thL: { at: [0.1, 0.9, 0], parent: 'hips' }, shL: { at: [0.1, 0.48, 0], parent: 'thL' },
+  thR: { at: [-0.1, 0.9, 0], parent: 'hips' }, shR: { at: [-0.1, 0.48, 0], parent: 'thR' },
+};
+const BONE_NAMES = Object.keys(SOLDIER_BONES);
+const SKIN = '#a07a5a', CLOTH = '#7c6f4e', TROUSER = C.khaki, BOOT = '#3a3226', VEST = '#62573c';
+
+/** The figure's parts, each with the bone it rides: [geometry, colour, bone]. */
+function soldierParts(rpg) {
+  const out = [];
+  const add = (g, c, b) => out.push([g, c, b]);
+  add(box(0.36, 0.2, 0.22, { y: 0.93 }), TROUSER, 'hips');
+  add(box(0.42, 0.46, 0.25, { y: 1.24 }), CLOTH, 'spine');
+  add(box(0.45, 0.22, 0.3, { y: 1.13 }), VEST, 'spine'); // the vest and its pouches
+  add(box(0.3, 0.3, 0.12, { y: 1.22, z: -0.18 }), VEST, 'spine'); // a small pack
+  add(box(0.19, 0.22, 0.21, { y: 1.58, z: 0.01 }), SKIN, 'head');
+  add(box(0.27, 0.11, 0.29, { y: 1.71 }), C.green2, 'head'); // helmet
+  for (const [sx, s] of [[0.25, 'L'], [-0.25, 'R']]) {
+    add(box(0.11, 0.3, 0.12, { x: sx, y: 1.26 }), CLOTH, 'ua' + s);
+    add(box(0.1, 0.27, 0.1, { x: sx, y: 0.98 }), CLOTH, 'fa' + s);
+    add(box(0.09, 0.09, 0.09, { x: sx, y: 0.8 }), SKIN, 'fa' + s);
+    const lx = sx * 0.4;
+    add(box(0.15, 0.44, 0.17, { x: lx, y: 0.69 }), TROUSER, 'th' + s);
+    add(box(0.13, 0.4, 0.15, { x: lx, y: 0.29 }), TROUSER, 'sh' + s);
+    add(box(0.15, 0.11, 0.27, { x: lx, y: 0.055, z: 0.04 }), BOOT, 'sh' + s);
+  }
+  // the weapon rides its own bone, so it can be shouldered, carried or laid along the ground
+  if (rpg) {
+    add(cyl(0.05, 0.05, 1.1, 6, 'z', { x: -0.1, y: 1.45, z: 0.08 }), C.green3, 'gun');
+    add(cyl(0.1, 0.04, 0.3, 6, 'z', { x: -0.1, y: 1.45, z: 0.75 }), C.green2, 'gun');
+    add(box(0.04, 0.12, 0.05, { x: -0.1, y: 1.36, z: 0.2 }), C.black, 'gun');
+  } else {
+    add(box(0.05, 0.09, 0.82, { x: -0.1, y: 1.3, z: 0.38 }), C.black, 'gun');
+    add(box(0.045, 0.15, 0.06, { x: -0.1, y: 1.2, z: 0.42 }), C.black, 'gun'); // magazine
+  }
+  return out;
 }
+
+const soldierGeoms = {};
+function soldierGeom(rpg) {
+  const k = rpg ? 'rpg' : 'rifle';
+  if (soldierGeoms[k]) return soldierGeoms[k];
+  const p = new Parts();
+  for (const [g, c, b] of soldierParts(rpg)) {
+    p.add(g, c);
+    const n = p.list[p.list.length - 1].attributes.position.count, bi = BONE_NAMES.indexOf(b);
+    const idx = new Uint16Array(n * 4), w = new Float32Array(n * 4);
+    for (let i = 0; i < n; i++) { idx[i * 4] = bi; w[i * 4] = 1; }
+    p.list[p.list.length - 1].setAttribute('skinIndex', new THREE.Uint16BufferAttribute(idx, 4));
+    p.list[p.list.length - 1].setAttribute('skinWeight', new THREE.Float32BufferAttribute(w, 4));
+  }
+  return (soldierGeoms[k] = p.geometry());
+}
+
+/** A soldier: { root (Group: place and turn it), mesh (SkinnedMesh), bones: { name: Bone } }. */
 export function makeSoldier(rpg) {
-  if (!soldierGeom) { soldierGeom = soldier(false); rpgGeom = soldier(true); }
-  const g = new THREE.Group();
-  const m = new THREE.Mesh(rpg ? rpgGeom : soldierGeom, PAINT);
-  m.castShadow = true;
-  g.add(m);
-  g.userData.body = m;
-  return g;
+  const bones = {};
+  for (const n of BONE_NAMES) {
+    const d = SOLDIER_BONES[n], b = new THREE.Bone();
+    const pa = d.parent ? SOLDIER_BONES[d.parent].at : [0, 0, 0];
+    b.position.set(d.at[0] - pa[0], d.at[1] - pa[1], d.at[2] - pa[2]);
+    b.name = n;
+    bones[n] = b;
+    if (d.parent) bones[d.parent].add(b);
+  }
+  const mesh = new THREE.SkinnedMesh(soldierGeom(rpg), PAINT);
+  mesh.add(bones.hips);
+  mesh.updateMatrixWorld(true);
+  mesh.bind(new THREE.Skeleton(BONE_NAMES.map((n) => bones[n])));
+  mesh.castShadow = true;
+  // a fixed bound that holds every pose (the figure moves with its group)
+  mesh.boundingSphere = new THREE.Sphere(new THREE.Vector3(0, 0.6, 0.4), 2.2);
+  const root = new THREE.Group();
+  root.rotation.order = 'YXZ';
+  root.add(mesh);
+  root.userData.body = mesh;
+  return { root, mesh, bones };
+}
+
+/** A severed limb, built about its joint (the shoulder or the hip), for flying off on its own:
+ *  'armL', 'armR', 'legL', 'legR'. */
+const limbGeoms = {};
+export function limbGeom(limb) {
+  if (limbGeoms[limb]) return limbGeoms[limb];
+  const s = limb.endsWith('L') ? 'L' : 'R', arm = limb.startsWith('arm');
+  const bones = arm ? ['ua' + s, 'fa' + s] : ['th' + s, 'sh' + s];
+  const at = SOLDIER_BONES[bones[0]].at;
+  const p = new Parts();
+  for (const [g, c, b] of soldierParts(false)) if (bones.includes(b)) p.add(g.clone().translate(-at[0], -at[1], -at[2]), c);
+  // the torn end
+  p.add(box(arm ? 0.12 : 0.16, 0.04, arm ? 0.13 : 0.18, { y: -0.01 }), '#5a1410');
+  return (limbGeoms[limb] = p.geometry());
 }
