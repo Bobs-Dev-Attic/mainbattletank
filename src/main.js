@@ -47,6 +47,7 @@ const screens = ['menu', 'options', 'help', 'pause', 'debrief'];
 let optionsFrom = 'menu';
 function show(name) {
   for (const s of screens) $(s).classList.toggle('hidden', s !== name);
+  document.body.classList.toggle('menu', name === 'menu');
   $('hud').classList.toggle('hidden', name !== null);
 }
 
@@ -234,6 +235,7 @@ function showVersion() {
   const t = verText(appVersion, myBuild || 'dev');
   $('version').textContent = t;
   $('ver-tag').textContent = t;
+  $('title-ver').textContent = t;
 }
 function updMsg(t, isNew = false) { $('update-msg').textContent = t; $('update-msg').classList.toggle('new', isNew); }
 
@@ -327,6 +329,15 @@ if (updatesOffered) {
   currentBuild().then((b) => { myBuild = b; showVersion(); });
 }
 showVersion();
+
+// --- what's new: this version's notes from CHANGELOG.md -----------------------------------------
+/* global __CHANGES__ */
+{
+  const notes = typeof __CHANGES__ !== 'undefined' ? __CHANGES__ : [];
+  $('whatsnew-title').textContent = `WHAT'S NEW IN v${appVersion}`;
+  if (notes.length) for (const n of notes) { const li = document.createElement('li'); li.textContent = n.replace(/\*\*/g, ''); $('whatsnew-list').appendChild(li); }
+  else $('whatsnew').remove();
+}
 
 // --- main loop -----------------------------------------------------------------------------
 buildMenu();
