@@ -77,6 +77,10 @@ export class Unit {
     drive(st, this.input, dt, groundHeight);
     aimTurret(st, dt);
     st.shake = Math.max(0, (st.shake || 0) - dt * 1.8);
+    // the model follows the simulation; the running gear (tracks link by link) only near the camera
+    this.model.pose(st);
+    const cam = g.camera.position;
+    this.model.animate(st, (st.x - cam.x) ** 2 + (st.z - cam.z) ** 2 < 400 * 400);
     this.reload = Math.max(0, this.reload - dt);
     // dust behind the tracks
     const sp = Math.abs(st.speed);

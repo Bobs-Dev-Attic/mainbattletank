@@ -99,9 +99,10 @@ export function createWorld(renderer, quality) {
 
   // ---- scrub, rocks and palms (instanced; tanks flatten the scrub and palms) ----
   const crushables = []; // { mesh, i, x, z, r, alive, h }
+  const solids = []; // rocks, as spheres, for the chase camera to keep out of: { x, y, z, r }
   const mtx = new THREE.Matrix4(), q = new THREE.Quaternion(), sv = new THREE.Vector3(), pv = new THREE.Vector3(), up = new THREE.Vector3(0, 1, 0);
   const inTown = (x, z) => Math.hypot(x, z) < 240;
-  function scatter(geo, count, place, crush) {
+  function scatter(geo, count, place, crush, solid = 0) {
     const m = new THREE.InstancedMesh(geo, PAINT, count);
     let n = 0;
     for (let tries = 0; n < count && tries < count * 20; tries++) {
@@ -113,6 +114,7 @@ export function createWorld(renderer, quality) {
       mtx.compose(pv, q, sv);
       m.setMatrixAt(n, mtx);
       if (crush) crushables.push({ mesh: m, i: n, x: r.x, z: r.z, r: r.s * crush, alive: true, s: r.s, y, rot: q.clone() });
+      if (solid) solids.push({ x: r.x, y, z: r.z, r: r.s * solid });
       n++;
     }
     m.count = n;
@@ -134,7 +136,7 @@ export function createWorld(renderer, quality) {
     const x = (rnd() - 0.5) * WORLD.size * 0.85, z = (rnd() - 0.5) * WORLD.size * 0.85;
     if (roadDist(x, z) < 12 || inTown(x, z)) return null;
     return { x, z, s: 0.5 + rnd() * 1.6 };
-  }, 0);
+  }, 0, 1.4);
   const palmG = new Parts();
   palmG.add(cyl(0.16, 0.24, 7, 6, 'y', { y: 3.5, rz: 0.06 }), '#7a6448');
   for (let k = 0; k < 7; k++) { const a = (k / 7) * Math.PI * 2; palmG.add(box(0.5, 0.06, 2.8, { x: Math.sin(a) * 1.2, y: 6.9, z: Math.cos(a) * 1.2, ry: a, rx: 0.35 }), '#5e7038'); }
@@ -242,7 +244,7 @@ export function createWorld(renderer, quality) {
   for (const b of buildings) b.hp0 = b.hp;
 
   const world = {
-    scene, sun, hemi, ground, crush, buildings, shadows, reset, sky, fogCol,
+    scene, sun, hemi, ground, crush, buildings, shadows, reset, sky, fogCol, solids,
     /** Called each frame: keep the sky and shadow camera with the viewer. */
     update(cam, focus) {
       sky.position.copy(cam.position);
@@ -283,4 +285,47 @@ export function collapse(scene, b) {
   m.rotation.y = b.rot;
   scene.add(m);
   b.rubble = m;
+}
+
+/**
+ * How far along the line from a (what the camera looks at) to b (where it wants to be) the view
+ * is clear of the ground, rocks and buildings: 0..1. The chase camera stops short of the first
+ * thing in the way, so it never ends up inside a rock or a wall.
+ */
+export function clearAlong(world, a, b, pad = 0.6) {
+  const dx = b.x - a.x, dy = b.y - a.y, dz = b.z - a.z;
+  const len = Math.hypot(dx, dy, dz) || 1;
+  // the rocks near the line (a cheap box test first)
+  const near = [];
+  const minx = Math.min(a.x, b.x) - 6, maxx = Math.max(a.x, b.x) + 6, minz = Math.min(a.z, b.z) - 6, maxz = Math.max(a.z, b.z) + 6;
+  for (const s of world.solids) {
+    if (s.x < minx || s.x > maxx || s.z < minz || s.z > maxz) continue;
+    // a rock the tank itself is in (tanks roll over the small ones) doesn't count
+    if ((a.x - s.x) ** 2 + (a.y - s.y) ** 2 + (a.z - s.z) ** 2 < (s.r + pad) ** 2) continue;
+    near.push(s);
+  }
+  const steps = Math.ceil(len / 0.5);
+  for (let k = 1; k <= steps; k++) {
+    const t = k / steps;
+    const x = a.x + dx * t, y = a.y + dy * t, z = a.z + dz * t;
+    let hit = y < groundHeight(x, z) + pad;
+    for (const s of near) if (!hit && (x - s.x) ** 2 + (y - s.y) ** 2 + (z - s.z) ** 2 < (s.r + pad) ** 2) hit = true;
+    if (!hit) { const bd = hitBuilding(world.buildings, x, z, pad); if (bd && y < bd.y + bd.h + 0.8) hit = true; }
+    if (hit) return Math.max(0, (k - 1) / steps);
+  }
+  return 1;
+}
+
+/** Lift a camera point up and over any rock it's right next to, so none fills the view. */
+export function liftClear(world, p, gap = 1.2) {
+  for (const s of world.solids) {
+    const dx = p.x - s.x, dz = p.z - s.z;
+    if (Math.abs(dx) > s.r + gap || Math.abs(dz) > s.r + gap) continue;
+    const d = Math.hypot(dx, dz);
+    if (d < s.r + gap) {
+      // the rocks are flattened domes: taller near the middle
+      const top = s.y + s.r * 0.55 * Math.sqrt(Math.max(0, 1 - (d / (s.r + gap)) ** 2)) + gap;
+      if (p.y < top) p.y = top;
+    }
+  }
 }
