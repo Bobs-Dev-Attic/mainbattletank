@@ -39,6 +39,7 @@ vo_gunner_sabot_01…05.mp3  vo_gunner_sabot_00001…5: "Gunner, sabot, tank!" P
 vo_up_he_01…03.mp3         vo_up_00001, _00003, _00004: the loader's "HE up!" Prepared as
                            vo_driver_move. Played when an HE round is loaded.
 vo_up_sabot_01…04.mp3      vo_up_00009…12: the loader's "Sabot up!" Prepared as vo_driver_move.
+vo_up_sabot_05…08.mp3      vo_up_sabot_00001…4: four more "Sabot up!" takes.
                            Played when a sabot round is loaded.
 vo_on_the_way_01…05.mp3    vo_on_the_way_00001…5: the gunner's "On the way!" Prepared as vo_driver_move.
                            Played with every main gun shot.
@@ -47,3 +48,16 @@ vo_on_the_way_sabot_01…04.mp3  vo_on_the_way_00006…9: the gunner's call when
 vo_on_the_way_he_01…04.mp3  vo_on_the_way_00011…14: the gunner's call when firing HE. Prepared as
                            vo_driver_move.
 vo_driver_back_01…04.mp3   vo_driver_back_00001…4: "Driver, back up." Prepared as vo_driver_move.
+vo_up_heat_01…04.mp3       vo_up_heat_00001…4: the loader's "HEAT up!" Prepared as vo_driver_move.
+vo_sabot_low_01…04.mp3     vo_sabot_low_00001…4: the loader's "Sabot low!", said when three sabot
+                           rounds are left. Prepared as vo_driver_move (take 2 lost 1.2 s of silence).
+vo_sabot_out_01…04.mp3     vo_sabot_out_00001…4: the loader's "Sabot out!", said when the last sabot
+                           round goes into the breech. Prepared as vo_driver_move.
+vo_heat_out_01…04.mp3      vo_heat_out_00001…4: the loader's "HEAT out!", said when the last HEAT
+                           round goes into the breech. Prepared as vo_driver_move.
+vo_heat_low_01…04.mp3      vo_heat_low_00001…4: the loader's "HEAT low!", said when three HEAT
+                           rounds are left. Prepared as vo_driver_move.
+vo_he_low_01…04.mp3        vo_he_low_00001…4: the loader's "HE low!", said when three HE rounds are
+                           left. Prepared as vo_driver_move.
+vo_he_out_01…04.mp3        vo_he_out_00001…4: the loader's "HE out!", said when the last HE round goes
+                           into the breech. Prepared as vo_driver_move.

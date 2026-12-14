@@ -160,6 +160,15 @@ export class Game {
         // the loader calls the round: "HE up!" (a recording for the type, else the plain "Up!")
         const typed = `vo_up_${c.loaded}`;
         this.say(`${AMMO[c.loaded].name} UP!`, hasRecording(typed) ? typed : 'vo_up');
+        // and warns when that round is running low (once, at three left), or has run out
+        const left = c.stock[c.loaded], kind = c.loaded, name = AMMO[kind].name;
+        if (left === 3 || left === 0) {
+          setTimeout(() => {
+            if (!this.running || !this.player.alive) return;
+            const id = `vo_${kind}_${left === 3 ? 'low' : 'out'}`;
+            this.say(left === 3 ? `${name} LOW: 3 LEFT` : `${name} OUT: LAST ROUND UP`, hasRecording(id) ? id : null);
+          }, 2800);
+        }
       }
     }
     P.reload = c.loaded ? 0 : Math.max(0.1, c.loadT);
