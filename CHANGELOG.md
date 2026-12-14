@@ -1,7 +1,8 @@
 # Changelog
 
 ## 0.4.9
-- The gunner calls "On the way!" (five takes) with every main gun shot.
+- The gunner calls "On the way!" (five takes) with every main gun shot, and a sabot shot gets its
+  own call (four takes). The screen names the round fired (SABOT, ON THE WAY!).
 
 ## 0.4.8
 - The loader calls the round he has loaded: "Sabot up!" (four takes) and "HE up!" (three) are

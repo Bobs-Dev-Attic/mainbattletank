@@ -42,3 +42,5 @@ vo_up_sabot_01…04.mp3      vo_up_00009…12: the loader's "Sabot up!" Prepared
                            Played when a sabot round is loaded.
 vo_on_the_way_01…05.mp3    vo_on_the_way_00001…5: the gunner's "On the way!" Prepared as vo_driver_move.
                            Played with every main gun shot.
+vo_on_the_way_sabot_01…04.mp3  vo_on_the_way_00006…9: the gunner's call when firing sabot. Prepared as
+                           vo_driver_move.
