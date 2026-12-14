@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.4.7
+- "Gunner, sabot, tank!" is spoken (five takes) when you hand an enemy tank to the gunner with
+  DESIG.
+
 ## 0.4.6
 - "Driver, stop." is spoken now too (five takes) when you stop the driver from the weapon
   stations.
