@@ -4,7 +4,7 @@ Every sound in the game is synthesized as a placeholder until a recording replac
 one, put a file named after its id in `public/sfx/`: `main_gun.mp3` (or `.ogg`, `.wav`, `.flac`,
 `.m4a`). For variety, give several takes as `main_gun_01.mp3`, `main_gun_02.mp3`…: each time the
 sound plays, one is picked at random. Rebuild (or restart `npm run dev`) and the game uses them;
-the menu says how many of the 47 sounds are recordings.
+the menu says how many of the 48 sounds are recordings.
 
 Making them in ComfyUI: the prompts below are starting points for a text-to-audio model (Stable
 Audio Open, for instance). Tips:
@@ -31,9 +31,10 @@ status column after adding files).
 | `main_gun` | one-shot | 4 s | ✅ main_gun_01.mp3, main_gun_02.mp3, main_gun_03.mp3, main_gun_04.mp3, main_gun_05.mp3, main_gun_06.mp3, main_gun_07.mp3, main_gun_08.mp3, main_gun_09.mp3, main_gun_10.mp3 | 120mm tank cannon firing, enormous sharp blast and concussion, deep boom with long rolling echo across open desert, close |
 | `main_gun_interior` | one-shot | 3 s | placeholder | tank main gun firing heard from inside the turret, heavy muffled thump, recoil clank of the breech, rattling equipment |
 | `main_gun_distant` | one-shot | 4 s | placeholder | distant tank cannon shot across a desert valley, deep boom with long echo, far away |
-| `breech_open` | one-shot | 1 s | ✅ breech_open_01.mp3, breech_open_02.mp3 | tank gun breech block dropping open, heavy steel clank, spent cartridge stub ejecting onto metal floor |
+| `breech_open` | one-shot | 1 s | ✅ breech_open_01.mp3, breech_open_02.mp3, breech_open_03.mp3, breech_open_04.mp3, breech_open_05.mp3, breech_open_06.mp3, breech_open_07.mp3, breech_open_08.mp3, breech_open_09.mp3, breech_open_10.mp3, breech_open_11.mp3, breech_open_12.mp3 | tank gun breech block dropping open, heavy steel clank, spent cartridge stub ejecting onto metal floor |
 | `load` | one-shot | 2.5 s | placeholder | tank loader ramming a 120mm round into the breech, heavy metal slide, breech block slamming shut with a loud clack |
 | `m2_shot` | one-shot | 0.6 s | placeholder | single shot of a .50 caliber M2 heavy machine gun, deep powerful bang, outdoors, close |
+| `m2_burst` | one-shot | 1.4 s | ✅ m2_burst_01.mp3, m2_burst_02.mp3, m2_burst_03.mp3, m2_burst_04.mp3, m2_burst_05.mp3, m2_burst_06.mp3 | short burst of .50 caliber M2 heavy machine gun fire, 3 to 6 deep heavy rounds, with long echo, outdoors, close (chained while the commander's CROWS gun fires) |
 | `m240_shot` | one-shot | 0.4 s | placeholder | single shot of a 7.62mm M240 machine gun, sharp crack, outdoors, close |
 | `m240_burst` | one-shot | 1.2 s | ✅ m240_burst_01.mp3, m240_burst_02.mp3, m240_burst_03.mp3, m240_burst_04.mp3, m240_burst_05.mp3 | short burst of 7.62mm M240 machine gun fire, 6 to 10 rounds, with echo tail, outdoors, close (chained while the trigger is held: the coax and the loader's gun) |
 | `brass` | one-shot | 1.5 s | placeholder | spent brass shell casings and links tinkling onto a steel tank roof |
