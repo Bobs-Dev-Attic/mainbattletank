@@ -31,3 +31,4 @@ m2_burst_01…06.mp3         50CaliberShot_00001…4: six events (five short bur
                            .50 fires; without them, single synthesized shots.
 vo_driver_move_01…05.mp3   vo_driver_move_00001…5: "Driver, move out." The click at the start of each
                            take removed, dead air trimmed, levelled to -16 LUFS.
+vo_driver_stop_01…05.mp3   vo_driver_stop_00001…5: "Driver, stop." Prepared as vo_driver_move.

@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.4.6
+- "Driver, stop." is spoken now too (five takes) when you stop the driver from the weapon
+  stations.
+
 ## 0.4.5
 - The first crew voice: "Driver, move out." is spoken when you send the driver off from the
   weapon stations (five takes). A new crew line now cuts off the one before, as on one intercom.
