@@ -15,7 +15,7 @@ import { Hud } from './hud.js';
 import { MISSIONS } from './missions.js';
 import { AMMO, superElevation, flightTime, armourDamage } from './ballistics.js';
 import { groundHeight } from './terrain.js';
-import { hitBuilding, collapse } from './world.js';
+import { hitBuilding, collapse, clearAlong, liftClear } from './world.js';
 import { gunWorld } from './vehicle.js';
 import { play, mixLoops, setListener } from './audio.js';
 import { settings, recordScore } from './storage.js';
@@ -169,7 +169,7 @@ export class Game {
     const r = this.ended ? null : this.mission.update(this, dt);
     if (r) this.finish(r);
     this.effects.drawTracers(this.combat.rounds, this.camera.position);
-    this.effects.update(dt);
+    this.effects.update(dt, this.camera.position);
     this.cameraUpdate(dt);
     // sound
     const inside = c.view === 'inside' && c.station !== 'squad' && c.station !== 'loader';
@@ -520,7 +520,7 @@ export class Game {
   }
 
   destroy(u, by, info = {}) {
-    u.alive = false; u.hp = 0; u.wreckHittable = true;
+    u.alive = false; u.hp = 0; u.wreckHittable = true; u.deadAt = this.time;
     u.model.wreck();
     const p = u.model.turret.getWorldPosition(new THREE.Vector3());
     const tint = u.kind === 'abrams' ? '#b49c6c' : u.kind === 'truck' ? '#d9d2bf' : '#56603f';
@@ -670,7 +670,14 @@ export class Game {
       const pos = this.v2.set(st.x + Math.sin(yaw) * Math.cos(c.orbitPitch) * dist, st.y + 2.4 + Math.sin(c.orbitPitch) * dist, st.z + Math.cos(yaw) * Math.cos(c.orbitPitch) * dist);
       const gy = groundHeight(pos.x, pos.z) + 1.2;
       if (pos.y < gy) pos.y = gy;
+      // pull in in front of any rock, wall or rise between the tank and the camera
+      const f = clearAlong(this.world, tgt, pos);
+      if (f < 1) pos.lerpVectors(tgt, pos, Math.max(0.12, f));
       if (this.camSnap) { cam.position.copy(pos); this.camSnap = false; } else cam.position.lerp(pos, Math.min(1, dt * 8));
+      // the smoothing mustn't carry it through one either
+      const f2 = clearAlong(this.world, tgt, cam.position);
+      if (f2 < 1) cam.position.lerpVectors(tgt, cam.position, Math.max(0.12, f2));
+      liftClear(this.world, cam.position);
       cam.lookAt(tgt);
       fov = 58;
     } else if (c.station === 'driver') {
@@ -716,18 +723,25 @@ export class Game {
       const swap = (mesh, mat) => { saved.push([mesh, mesh.material]); mesh.material = mat; };
       for (const u of this.units) {
         if (u === this.player) continue;
-        const mat = u.alive ? this.HOT : this.WARM;
+        // a wreck stays hot while it burns, then cools
+        const mat = u.alive || this.time - (u.deadAt ?? -1e9) < 90 ? this.HOT : this.WARM;
         for (const m of u.model.meshes) swap(m, mat);
         if (u.model.gear) for (const g of [u.model.gear.wheels, u.model.gear.links, u.model.gear.sprockets]) swap(g, mat);
       }
       for (const s of this.soldiers) if (s.alive) swap(s.model.userData.body, this.HOT);
-      // the cold ground and sky go dark; only the warm things glow
+      // the cold ground and sky go dark; only the warm things glow. Long-wave infrared passes
+      // through smoke, dust and haze, so the sight sees through them: fire, embers and hot
+      // fragments still show, the smoke itself doesn't
       const W = this.world, sc = W.scene;
-      const keep = [W.hemi.intensity, W.sun.intensity, sc.background, sc.fog.color.getHex()];
+      const keep = [W.hemi.intensity, W.sun.intensity, sc.background, sc.fog.color.getHex(), sc.fog.near, sc.fog.far];
       W.hemi.intensity *= 0.28; W.sun.intensity *= 0.12; W.sky.visible = false;
       sc.background = this.THERMAL_SKY ||= new THREE.Color('#202020'); sc.fog.color.set('#262626');
+      sc.fog.near *= 2; sc.fog.far *= 1.8;
+      this.effects.smoke.mesh.visible = false;
       this.renderer.render(sc, this.camera);
+      this.effects.smoke.mesh.visible = true;
       W.hemi.intensity = keep[0]; W.sun.intensity = keep[1]; W.sky.visible = true; sc.background = keep[2]; sc.fog.color.setHex(keep[3]);
+      sc.fog.near = keep[4]; sc.fog.far = keep[5];
       for (const [m, mat] of saved) m.material = mat;
     } else this.renderer.render(this.world.scene, this.camera);
   }

@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.2.1
+- Fixed: in battle, tanks and other vehicles were drawn where they started instead of where they
+  are, and their tracks didn't turn. Every vehicle now moves on screen, with its tracks and road
+  wheels animated when it's near you.
+- The outside camera no longer goes through rocks, walls or rises: it stops in front of them and
+  lifts over a rock it's beside.
+- Dust and smoke are see-through, and fade away right in front of the camera, so the dust behind a
+  moving tank no longer looks like boulders.
+- The thermal sight sees through smoke, dust and haze, as a real one does: only fire, embers and
+  hot fragments show through. Burning wrecks stay white-hot until they cool.
+
 ## 0.2.0
 - Explosions are bigger and alive: a fireball of polygons that burns white-hot, orange, red and
   then to soot; secondary blasts; a shockwave of dust along the ground; tumbling shards of metal

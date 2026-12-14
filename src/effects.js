@@ -131,6 +131,13 @@ class Pool {
         const grow = Math.min(1, t * 5);
         s = (this.s0[i] + (this.s1[i] - this.s0[i]) * Math.sqrt(t)) * (t < 0.6 ? grow : 1 - (t - 0.6) / 0.4 * 0.95);
       }
+      // a puff right in front of the camera would fill the view: it shrinks away as the camera
+      // nears it (the chase camera drives through the tracks' dust)
+      if (this.fadeNear && fx && fx.cam) {
+        const dx = p[i * 3] - fx.cam.x, dy = p[i * 3 + 1] - fx.cam.y, dz = p[i * 3 + 2] - fx.cam.z;
+        const d = Math.sqrt(dx * dx + dy * dy + dz * dz) - s;
+        if (d < this.fadeNear) s *= Math.max(0, d / this.fadeNear);
+      }
       this.q.setFromAxisAngle(AXES[this.axis[i]], this.rot[i]);
       this.sv.setScalar(Math.max(0.001, s));
       this.pv.set(p[i * 3], p[i * 3 + 1], p[i * 3 + 2]);
@@ -194,9 +201,12 @@ export class Effects {
   constructor(scene, quality) {
     this.scene = scene;
     this.q = quality === 'low' ? 0.5 : quality === 'high' ? 1 : 0.75;
-    const lambert = new THREE.MeshLambertMaterial({ flatShading: true, vertexColors: true });
     // smoke and dust: lighter at the crown, darker underneath
-    this.smoke = new Pool(scene, gradientPuff([0.62, 0.62, 0.62], [1.1, 1.1, 1.1]), lambert, 1000);
+    // smoke and dust are see-through: solid puffs of sand-coloured dust look like boulders
+    const haze = new THREE.MeshLambertMaterial({ flatShading: true, vertexColors: true, transparent: true, opacity: 0.52, depthWrite: false });
+    this.smoke = new Pool(scene, gradientPuff([0.62, 0.62, 0.62], [1.1, 1.1, 1.1]), haze, 1000);
+    this.smoke.fadeNear = 6;
+    this.cam = null; // the camera's position, for fading puffs right in front of it
     // fire: a hot core low down, redder at the top
     this.fire = new Pool(scene, gradientPuff([1, 1, 0.9], [1, 0.55, 0.35]), new THREE.MeshBasicMaterial({ vertexColors: true, toneMapped: false }), 500);
     this.debris = new Pool(scene, shardGeom(), new THREE.MeshLambertMaterial({ flatShading: true, vertexColors: true }), 400);
@@ -240,7 +250,7 @@ export class Effects {
 
   dust(x, y, z, vx, vz, size = 1) {
     if (rnd() > this.q) return;
-    this.smoke.spawn({ x, y: y + 0.3, z, vx: vx + (rnd() - 0.5) * 1.5, vy: 0.6 + rnd(), vz: vz + (rnd() - 0.5) * 1.5, life: 1.6 + rnd() * 1.6, s0: 0.4 * size, s1: 1.8 * size, color: rnd() < 0.5 ? DUST : DUST2, drag: 1.2, rise: 0.3, spin: 0.4 });
+    this.smoke.spawn({ x, y: y + 0.3, z, vx: vx + (rnd() - 0.5) * 1.5, vy: 0.5 + rnd() * 0.8, vz: vz + (rnd() - 0.5) * 1.5, life: 1.4 + rnd() * 1.4, s0: 0.35 * size, s1: 1.4 * size, color: rnd() < 0.5 ? DUST : DUST2, drag: 1.2, rise: 0.25, spin: 0.4 });
   }
 
   /** A puff of dust where a shard lands. */
@@ -428,7 +438,8 @@ export class Effects {
     this.tracers.instanceColor.needsUpdate = true;
   }
 
-  update(dt) {
+  update(dt, camPos) {
+    if (camPos) this.cam = camPos;
     // secondary blasts that are due
     for (let i = this.pending.length - 1; i >= 0; i--) {
       const b = this.pending[i];
