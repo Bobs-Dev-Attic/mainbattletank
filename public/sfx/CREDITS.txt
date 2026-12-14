@@ -44,3 +44,5 @@ vo_on_the_way_01…05.mp3    vo_on_the_way_00001…5: the gunner's "On the way!"
                            Played with every main gun shot.
 vo_on_the_way_sabot_01…04.mp3  vo_on_the_way_00006…9: the gunner's call when firing sabot. Prepared as
                            vo_driver_move.
+vo_on_the_way_he_01…04.mp3  vo_on_the_way_00011…14: the gunner's call when firing HE. Prepared as
+                           vo_driver_move.

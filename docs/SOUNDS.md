@@ -66,7 +66,7 @@ status column after adding files).
 | `vo_on_the_way` | voice | 1.2 s | ✅ vo_on_the_way_01.mp3, vo_on_the_way_02.mp3, vo_on_the_way_03.mp3, vo_on_the_way_04.mp3, vo_on_the_way_05.mp3 | male tank gunner shouting "On the way!" over intercom |
 | `vo_on_the_way_sabot` | voice | 1.5 s | ✅ vo_on_the_way_sabot_01.mp3, vo_on_the_way_sabot_02.mp3, vo_on_the_way_sabot_03.mp3, vo_on_the_way_sabot_04.mp3 | male tank gunner shouting "Sabot, on the way!" over intercom (used instead of "On the way!" when firing sabot) |
 | `vo_on_the_way_heat` | voice | 1.5 s | placeholder | male tank gunner shouting "HEAT, on the way!" over intercom (used instead of "On the way!" when firing HEAT) |
-| `vo_on_the_way_he` | voice | 1.5 s | placeholder | male tank gunner shouting "HE, on the way!" over intercom (used instead of "On the way!" when firing HE) |
+| `vo_on_the_way_he` | voice | 1.5 s | ✅ vo_on_the_way_he_01.mp3, vo_on_the_way_he_02.mp3, vo_on_the_way_he_03.mp3, vo_on_the_way_he_04.mp3 | male tank gunner shouting "HE, on the way!" over intercom (used instead of "On the way!" when firing HE) |
 | `vo_target` | voice | 1 s | placeholder | male tank commander over intercom: "Target! Cease fire." |
 | `vo_contact` | voice | 1.5 s | placeholder | male soldier on radio: "Contact front!", military radio filter, urgent |
 | `vo_hit` | voice | 1.2 s | placeholder | male tank crewman shouting "We're hit!" over intercom, urgent |
