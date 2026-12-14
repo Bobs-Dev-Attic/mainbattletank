@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.4.8
+- The loader calls the round he has loaded: "HE up!" is spoken (three takes) when an HE round
+  is ready, and the screen says which round is up (SABOT UP!, HEAT UP!, HE UP!).
+
 ## 0.4.7
 - "Gunner, sabot, tank!" is spoken (five takes) when you hand an enemy tank to the gunner with
   DESIG.
