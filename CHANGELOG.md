@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.4.4
+- The commander's .50 cal on the CROWS sounds real: recorded bursts, chained while you hold
+  the trigger, the deep thud of each one echoing out when you let go.
+
 ## 0.4.3
 - Twelve different shell ejections now: each shot picks one, from a single heavy clank to a
   spent stub clattering and bouncing across the turret floor.

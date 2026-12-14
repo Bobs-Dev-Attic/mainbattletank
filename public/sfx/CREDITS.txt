@@ -25,3 +25,7 @@ breech_open_01…02.mp3      MainGunShellEjected_00006: the two clanks in it (1.
 breech_open_03…12.mp3      MainGunShellEjected_00011, _00013, _00015, _00016, _00018: each clank
                            (with any bounces after it) cut by hand, 0.5–2 s; _11 is the whole run of
                            clanks in _00018, a stub clattering across the floor.
+m2_burst_01…06.mp3         50CaliberShot_00001…4: six events (five short bursts of 3–7 rounds and one
+                           single shot), each cut from its first report to where its echo dies
+                           (≤ 1.5 s), faded and peak-normalised. Chained while the commander's CROWS
+                           .50 fires; without them, single synthesized shots.
