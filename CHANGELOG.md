@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.4.10
+- "Driver, back up." is spoken now (four takes), so all three orders to the driver have voices.
+- Four more takes each of "Driver, move out." and "Driver, stop." (nine of each), so the
+  commander's orders to the driver vary more.
+
 ## 0.4.9
 - The gunner calls "On the way!" (five takes) with every main gun shot, and sabot and HE shots
   get their own calls (four takes each). The screen names the round fired (SABOT, ON THE WAY!).
