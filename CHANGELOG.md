@@ -3,6 +3,10 @@
 ## 0.4.11
 - The loader calls "HEAT up!" (four takes) when a HEAT round is ready, so every round type now
   has its own call; and four more takes of "Sabot up!" (eight in all).
+- The loader warns when a round type runs low: "Sabot low!" (four takes) when three sabot rounds
+  are left, with SABOT LOW: 3 LEFT on screen (HEAT and HE show the warning too), and
+  "Sabot out!" / "HEAT out!" (four takes each) when the last round of that type goes into the
+  breech, with SABOT OUT: LAST ROUND UP on screen.
 
 ## 0.4.10
 - "Driver, back up." is spoken now (four takes), so all three orders to the driver have voices.
