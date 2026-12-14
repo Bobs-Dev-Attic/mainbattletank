@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.4.2
+- After each main gun shot you hear the breech drop open and the spent stub clang out: a
+  recording now, two takes, instead of the synthesized clank. The same when the loader swaps a
+  round for a different type.
+
 ## 0.4.1
 - The coaxial machine gun and the loader's M240 sound real: recorded bursts, one after another
   while you hold the trigger, with the last ringing out and echoing when you let go.
