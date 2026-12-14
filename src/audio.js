@@ -95,6 +95,13 @@ function makeSynth() {
   };
   synth.m2_shot = shot(0.25, 0.5, 85, 70);
   synth.m240_shot = shot(0.16, 0.45, 120, 100);
+  // a burst: eight rounds at the M240's rate, then the echo
+  const one = synth.m240_shot.getChannelData(0);
+  synth.m240_burst = render(1.2, (t, i) => {
+    let v = 0;
+    for (let k = 0; k < 8; k++) { const j = i - Math.floor(k * sr / 12); if (j >= 0 && j < one.length) v += one[j]; }
+    return v * 0.8 + (t > 0.6 ? noise() * 0.04 * Math.exp(-(t - 0.6) * 6) : 0);
+  });
   synth.autocannon = shot(0.35, 0.7, 70, 40);
   synth.enemy_mg = shot(0.2, 0.7, 110, 60);
   synth.rifle = shot(0.15, 0.6, 160, 90);

@@ -15,3 +15,7 @@ tracks_01…05.mp3           AbramsTrack_00001…5: the tracks running (loops, -
 main_gun_01…10.mp3         AbramsMainGunFire_00001…10: the 120 mm firing. Until they have their
                            own recordings, main_gun_interior, main_gun_distant and enemy_cannon
                            play these, filtered (BORROW in src/audio.js).
+m240_burst_01…05.mp3       MachineGunFiring_00002 and _00003: short bursts of M240 fire, each cut
+                           from its onset to just before the next burst (0.9–1.5 s, echo tail kept),
+                           faded and peak-normalised. Chained while the coax or the loader's M240
+                           fires (fireMg in src/game.js); without them, single synthesized shots.
