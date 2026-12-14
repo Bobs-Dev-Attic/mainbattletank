@@ -22,13 +22,13 @@ status column after adding files).
 | id | kind | length | status | prompt |
 | --- | --- | --- | --- | --- |
 | `engine_start` | one-shot | 6 s | placeholder | M1 Abrams AGT1500 gas turbine engine starting up, rising jet turbine whine spooling up, starter motor, then settling to idle, outdoors, close |
-| `turbine_idle` | loop | 8 s | placeholder | M1 Abrams tank gas turbine idling, steady high-pitched jet whine over a low rumble, stationary, outdoors, close, seamless loop |
-| `turbine_drive` | loop | 8 s | placeholder | M1 Abrams tank gas turbine under heavy load while driving, loud rising jet whine and deep roar, exhaust blast, close, seamless loop |
-| `tracks` | loop | 6 s | placeholder | heavy steel tank tracks clanking and squealing at moderate speed, rhythmic track links over drive sprocket, gravel and dirt, no engine, seamless loop |
-| `turret_traverse` | loop | 4 s | placeholder | tank turret traversing, electric hydraulic drive whine, servo motor hum, steady, interior, seamless loop |
+| `turbine_idle` | loop | 8 s | ✅ turbine_idle_01.mp3, turbine_idle_02.mp3, turbine_idle_03.mp3, turbine_idle_04.mp3, turbine_idle_05.mp3 | M1 Abrams tank gas turbine idling, steady high-pitched jet whine over a low rumble, stationary, outdoors, close, seamless loop |
+| `turbine_drive` | loop | 8 s | ✅ turbine_drive_01.mp3, turbine_drive_02.mp3, turbine_drive_03.mp3, turbine_drive_04.mp3, turbine_drive_05.mp3 | M1 Abrams tank gas turbine under heavy load while driving, loud rising jet whine and deep roar, exhaust blast, close, seamless loop |
+| `tracks` | loop | 6 s | ✅ tracks_01.mp3, tracks_02.mp3, tracks_03.mp3, tracks_04.mp3, tracks_05.mp3 | heavy steel tank tracks clanking and squealing at moderate speed, rhythmic track links over drive sprocket, gravel and dirt, no engine, seamless loop |
+| `turret_traverse` | loop | 4 s | ✅ turret_traverse_01.mp3, turret_traverse_02.mp3, turret_traverse_03.mp3, turret_traverse_04.mp3, turret_traverse_05.mp3 | tank turret traversing, electric hydraulic drive whine, servo motor hum, steady, interior, seamless loop |
 | `interior_hum` | loop | 8 s | placeholder | inside a tank crew compartment, electronics hum, ventilation fans, muffled engine rumble through the hull, seamless loop |
 | `wind` | loop | 8 s | placeholder | desert wind blowing past an open tank hatch, gusts, sand hiss, seamless loop |
-| `main_gun` | one-shot | 4 s | placeholder | 120mm tank cannon firing, enormous sharp blast and concussion, deep boom with long rolling echo across open desert, close |
+| `main_gun` | one-shot | 4 s | ✅ main_gun_01.mp3, main_gun_02.mp3, main_gun_03.mp3, main_gun_04.mp3, main_gun_05.mp3, main_gun_06.mp3, main_gun_07.mp3, main_gun_08.mp3, main_gun_09.mp3, main_gun_10.mp3 | 120mm tank cannon firing, enormous sharp blast and concussion, deep boom with long rolling echo across open desert, close |
 | `main_gun_interior` | one-shot | 3 s | placeholder | tank main gun firing heard from inside the turret, heavy muffled thump, recoil clank of the breech, rattling equipment |
 | `main_gun_distant` | one-shot | 4 s | placeholder | distant tank cannon shot across a desert valley, deep boom with long echo, far away |
 | `breech_open` | one-shot | 1 s | placeholder | tank gun breech block dropping open, heavy steel clank, spent cartridge stub ejecting onto metal floor |
