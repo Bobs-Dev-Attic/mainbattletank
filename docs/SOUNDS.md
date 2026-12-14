@@ -63,7 +63,7 @@ status column after adding files).
 | `vo_up_heat` | voice | 1.2 s | ✅ vo_up_heat_01.mp3, vo_up_heat_02.mp3, vo_up_heat_03.mp3, vo_up_heat_04.mp3 | male tank loader shouting: "HEAT up!" over intercom (used instead of "Up!" when a HEAT round is loaded) |
 | `vo_up_he` | voice | 1.2 s | ✅ vo_up_he_01.mp3, vo_up_he_02.mp3, vo_up_he_03.mp3 | male tank loader shouting: "HE up!" over intercom (used instead of "Up!" when an HE round is loaded) |
 | `vo_sabot_low` | voice | 1.5 s | ✅ vo_sabot_low_01.mp3, vo_sabot_low_02.mp3, vo_sabot_low_03.mp3, vo_sabot_low_04.mp3 | male tank loader over intercom: "Sabot low!" (said when only three sabot rounds are left) |
-| `vo_heat_low` | voice | 1.5 s | placeholder | male tank loader over intercom: "HEAT low!" (said when only three HEAT rounds are left) |
+| `vo_heat_low` | voice | 1.5 s | ✅ vo_heat_low_01.mp3, vo_heat_low_02.mp3, vo_heat_low_03.mp3, vo_heat_low_04.mp3 | male tank loader over intercom: "HEAT low!" (said when only three HEAT rounds are left) |
 | `vo_he_low` | voice | 1.5 s | placeholder | male tank loader over intercom: "HE low!" (said when only three HE rounds are left) |
 | `vo_sabot_out` | voice | 1.5 s | ✅ vo_sabot_out_01.mp3, vo_sabot_out_02.mp3, vo_sabot_out_03.mp3, vo_sabot_out_04.mp3 | male tank loader over intercom: "Sabot out!" (the last sabot round is in the breech; the racks are empty) |
 | `vo_heat_out` | voice | 1.5 s | ✅ vo_heat_out_01.mp3, vo_heat_out_02.mp3, vo_heat_out_03.mp3, vo_heat_out_04.mp3 | male tank loader over intercom: "HEAT out!" (the last HEAT round is in the breech) |

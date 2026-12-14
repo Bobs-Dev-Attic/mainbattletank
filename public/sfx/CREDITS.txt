@@ -55,3 +55,5 @@ vo_sabot_out_01…04.mp3     vo_sabot_out_00001…4: the loader's "Sabot out!", 
                            round goes into the breech. Prepared as vo_driver_move.
 vo_heat_out_01…04.mp3      vo_heat_out_00001…4: the loader's "HEAT out!", said when the last HEAT
                            round goes into the breech. Prepared as vo_driver_move.
+vo_heat_low_01…04.mp3      vo_heat_low_00001…4: the loader's "HEAT low!", said when three HEAT
+                           rounds are left. Prepared as vo_driver_move.
