@@ -272,9 +272,12 @@ export function play(id, o = {}) {
   if (META[id] && META[id].voice && !o.at) {
     if (voiceSrc) { try { voiceSrc.stop(ctx.currentTime + 0.05); } catch { /* already over */ } }
     voiceSrc = s;
+    voiceEnd = ctx.currentTime + delay + buf.duration / s.playbackRate.value;
   }
 }
-let voiceSrc = null;
+let voiceSrc = null, voiceEnd = 0;
+/** Seconds until the crew line now playing has finished (0 if none). */
+export function voiceRemaining() { return ctx ? Math.max(0, voiceEnd - ctx.currentTime) : 0; }
 
 // ---- set-up ------------------------------------------------------------------------------------
 export function initAudio() {
