@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.5.1
+- A main gun round into a house throws out a spray of broken brick that wounds and kills troops
+  close by, in cover or not. Put one into the corner they're hiding behind: it sweeps round both
+  walls, carries farther and knocks the corner out.
+- Three new sounds to record (placeholders for now): a bullet striking a body (`body_hit`), a body
+  hitting the ground (`body_fall`, when a soldier falls dead, is thrown down or dives) and a
+  bullet's ricochet whine (`bullet_ricochet`, when rounds glance off the ground, rock or armour).
+
 ## 0.5.0
 - The infantry come alive. Soldiers are jointed figures now, and they walk, run, crouch-run, kneel,
   go prone and crawl, with their weapons shouldered, carried at the port or laid along the ground.

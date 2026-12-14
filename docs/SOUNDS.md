@@ -4,7 +4,7 @@ Every sound in the game is synthesized as a placeholder until a recording replac
 one, put a file named after its id in `public/sfx/`: `main_gun.mp3` (or `.ogg`, `.wav`, `.flac`,
 `.m4a`). For variety, give several takes as `main_gun_01.mp3`, `main_gun_02.mp3`…: each time the
 sound plays, one is picked at random. Rebuild (or restart `npm run dev`) and the game uses them;
-the menu says how many of the 74 sounds are recordings.
+the menu says how many of the 77 sounds are recordings.
 
 Making them in ComfyUI: the prompts below are starting points for a text-to-audio model (Stable
 Audio Open, for instance). Tips:
@@ -48,6 +48,9 @@ status column after adding files).
 | `impact_ground` | one-shot | 1.5 s | placeholder | kinetic tank round hitting sand and rock, heavy thud, dirt spray |
 | `hit_armor` | one-shot | 2 s | placeholder | tank shell striking thick steel armour, enormous metallic clang and ring, heard from inside the tank |
 | `ricochet` | one-shot | 1.5 s | placeholder | tank round ricocheting off sloped armour, loud metallic ping and whine flying away |
+| `bullet_ricochet` | one-shot | 0.8 s | placeholder | single bullet ricochet off rock, sharp ping then a falling whine zipping away, outdoors, close |
+| `body_hit` | one-shot | 0.4 s | placeholder | bullet striking a human body, dull heavy thwack through cloth and gear, short, close, no voice |
+| `body_fall` | one-shot | 1 s | placeholder | soldier collapsing onto sand and gravel, heavy body thud, rifle and equipment rattling, short, close, no voice |
 | `bullet_ping` | one-shot | 0.5 s | placeholder | bullets hitting steel armour plate, sharp metallic pings and sparks |
 | `round_pass` | one-shot | 1 s | placeholder | supersonic tank round passing close overhead, sharp crack and whoosh |
 | `collapse` | one-shot | 4 s | placeholder | mud brick building collapsing, rubble crumbling, dust, wooden beams breaking |

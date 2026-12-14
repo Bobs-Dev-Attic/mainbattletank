@@ -166,6 +166,8 @@ export class Combat {
     if (vx * n.x + vy * n.y + vz * n.z < 0.05 * sp * k) { vx += n.x * sp * k * 0.2; vy += n.y * sp * k * 0.2; vz += n.z * sp * k * 0.2; }
     this.rounds.push({ ...r, p: { x: P.x + n.x * 0.06, y: P.y + n.y * 0.06, z: P.z + n.z * 0.06 }, v: { x: vx, y: vy, z: vz }, bounced: r.bounced + 1, passed: true, counts: false, age: r.age + 3 });
     this.game.effects.sparks(P, { x: vx, y: vy, z: vz }, 5);
+    const now = this.game.time;
+    if (now - (this.lastWhine ?? -1) > 0.07) { this.lastWhine = now; play('bullet_ricochet', { at: P, ref: 18, vol: 0.55, rate: 0.85 + Math.random() * 0.35 }); }
   }
 
   /** A machine-gun or rifle round striking something. */
@@ -216,7 +218,11 @@ export class Combat {
       else if (heavy) { fx.impact(P, 'ground', 1.4); play('impact_ground', { at: P, ref: 30 }); }
       else fx.impact(P, 'small');
       // a dart (sabot) punches a clean hole through mud brick; explosive rounds blow walls apart
-      if (hit.kind === 'building') g.damageBuilding(hit.building, heavy ? a.dmg * (a.splash > 2 ? 1 : 0.4) : a.dmg * 0.3, P, heavy ? (a.splash > 2 ? 2.2 : 1.0) : 0);
+      if (hit.kind === 'building') {
+        // a heavy round throws out broken brick that cuts down troops close by; worst at a corner
+        const corner = heavy && g.masonryBurst(hit.building, P, a, r.owner);
+        g.damageBuilding(hit.building, heavy ? a.dmg * (a.splash > 2 ? 1 : 0.4) : a.dmg * 0.3, P, heavy ? (a.splash > 2 ? 2.2 : 1.0) * (corner ? 1.5 : 1) : 0);
+      }
     } else if (hit.kind === 'prop') {
       g.hitProp(hit.prop, a, P, Math.atan2(r.v.x, r.v.z));
       if (a.splash > 2) { fx.explosion(P, a.splash > 8 ? 1 : 0.6); play('explosion_small', { at: P, ref: 40 }); }
