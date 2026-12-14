@@ -4,7 +4,7 @@ Every sound in the game is synthesized as a placeholder until a recording replac
 one, put a file named after its id in `public/sfx/`: `main_gun.mp3` (or `.ogg`, `.wav`, `.flac`,
 `.m4a`). For variety, give several takes as `main_gun_01.mp3`, `main_gun_02.mp3`…: each time the
 sound plays, one is picked at random. Rebuild (or restart `npm run dev`) and the game uses them;
-the menu says how many of the 46 sounds are recordings.
+the menu says how many of the 47 sounds are recordings.
 
 Making them in ComfyUI: the prompts below are starting points for a text-to-audio model (Stable
 Audio Open, for instance). Tips:
@@ -35,6 +35,7 @@ status column after adding files).
 | `load` | one-shot | 2.5 s | placeholder | tank loader ramming a 120mm round into the breech, heavy metal slide, breech block slamming shut with a loud clack |
 | `m2_shot` | one-shot | 0.6 s | placeholder | single shot of a .50 caliber M2 heavy machine gun, deep powerful bang, outdoors, close |
 | `m240_shot` | one-shot | 0.4 s | placeholder | single shot of a 7.62mm M240 machine gun, sharp crack, outdoors, close |
+| `m240_burst` | one-shot | 1.2 s | ✅ m240_burst_01.mp3, m240_burst_02.mp3, m240_burst_03.mp3, m240_burst_04.mp3, m240_burst_05.mp3 | short burst of 7.62mm M240 machine gun fire, 6 to 10 rounds, with echo tail, outdoors, close (chained while the trigger is held: the coax and the loader's gun) |
 | `brass` | one-shot | 1.5 s | placeholder | spent brass shell casings and links tinkling onto a steel tank roof |
 | `enemy_cannon` | one-shot | 3 s | placeholder | 125mm tank cannon firing at medium distance, heavy boom, echo across open terrain |
 | `autocannon` | one-shot | 0.6 s | placeholder | single shot of a 30mm autocannon at medium distance, punchy thud |

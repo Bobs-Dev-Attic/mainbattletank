@@ -17,7 +17,7 @@ import { AMMO, superElevation, flightTime, armourDamage } from './ballistics.js'
 import { groundHeight } from './terrain.js';
 import { hitBuilding, collapse, clearAlong, liftClear, holeIn, scorch, crumble } from './world.js';
 import { gunWorld } from './vehicle.js';
-import { play, mixLoops, setListener, freshLoops } from './audio.js';
+import { play, mixLoops, setListener, freshLoops, hasRecording } from './audio.js';
 import { settings, recordScore } from './storage.js';
 
 const wrap = (a) => Math.atan2(Math.sin(a), Math.cos(a));
@@ -451,7 +451,18 @@ export class Game {
       this.combat.fire(u, key, p, d, which === 'loader' ? 0.004 : 0.0025, u.mgN % 4 === 0);
       if (u.mgN % 2 === 0) this.effects.smallFlash(p, d);
       if (mine) { u.st.shake = Math.max(u.st.shake || 0, which === 'cal50' ? 0.3 : 0.18); if (u.mgN % 3 === 0) this.vibrate(12); }
-      play(which === 'cal50' ? 'm2_shot' : 'm240_shot', mine ? { vol: 0.55 } : { at: p, ref: 40, vol: 0.6 });
+      const where = mine ? { vol: 0.55 } : { at: p, ref: 40, vol: 0.6 };
+      if (which !== 'cal50' && hasRecording('m240_burst')) {
+        // recorded bursts, one after another while the trigger is held; a released trigger lets
+        // the last one ring out with its echo, and a new press starts a burst at once
+        u.mgSound ||= {};
+        const s = u.mgSound[which] ||= { next: 0, last: -1 };
+        if (this.time - s.last > 0.12 || this.time >= s.next) {
+          play('m240_burst', where);
+          s.next = this.time + 0.4 + Math.random() * 0.08;
+        }
+        s.last = this.time;
+      } else play(which === 'cal50' ? 'm2_shot' : 'm240_shot', where);
       if (mine && u.mgN % 20 === 0) play('brass', { vol: 0.3 });
     }
   }

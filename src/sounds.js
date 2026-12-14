@@ -23,6 +23,7 @@ export const SOUNDS = [
   { id: 'load', sec: 2.5, prompt: 'tank loader ramming a 120mm round into the breech, heavy metal slide, breech block slamming shut with a loud clack' },
   { id: 'm2_shot', sec: 0.6, prompt: 'single shot of a .50 caliber M2 heavy machine gun, deep powerful bang, outdoors, close' },
   { id: 'm240_shot', sec: 0.4, prompt: 'single shot of a 7.62mm M240 machine gun, sharp crack, outdoors, close' },
+  { id: 'm240_burst', sec: 1.2, prompt: 'short burst of 7.62mm M240 machine gun fire, 6 to 10 rounds, with echo tail, outdoors, close (chained while the trigger is held: the coax and the loader\'s gun)' },
   { id: 'brass', sec: 1.5, prompt: 'spent brass shell casings and links tinkling onto a steel tank roof' },
   // ---- the enemy's weapons ----
   { id: 'enemy_cannon', sec: 3, prompt: '125mm tank cannon firing at medium distance, heavy boom, echo across open terrain' },
