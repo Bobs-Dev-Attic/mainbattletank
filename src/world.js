@@ -1,0 +1,286 @@
+// The battlefield: sky, sun, haze, the faceted desert ground (from terrain.js), dirt roads, a
+// mud-brick town whose houses fall down when shot or driven into, scrub and palms that tanks
+// flatten, rocks, the assembly area and the gunnery range.
+import * as THREE from 'three';
+import { WORLD, GRID, groundHeight, vertexHeight, FLATS } from './terrain.js';
+import { Parts, PAINT, box, cyl, loft } from './geom.js';
+
+const rnd = (() => { let s = 12345; return () => ((s = Math.imul(s ^ (s >>> 15), 2246822507) + 0x9e3779b9 | 0) >>> 0) / 4294967296; })();
+
+export const ROADS = [
+  [[0, -1080], [0, -600], [60, -300], [0, 0], [-40, 400], [0, 1200]],
+  [[-1300, 60], [-600, 20], [0, 0], [700, -80], [1300, -40]],
+  [[0, -600], [400, -650], [650, -700]],
+];
+function roadDist(x, z) {
+  let best = 1e9;
+  for (const r of ROADS) for (let i = 0; i < r.length - 1; i++) {
+    const [ax, az] = r[i], [bx, bz] = r[i + 1];
+    const dx = bx - ax, dz = bz - az;
+    const t = Math.max(0, Math.min(1, ((x - ax) * dx + (z - az) * dz) / (dx * dx + dz * dz)));
+    best = Math.min(best, Math.hypot(x - ax - dx * t, z - az - dz * t));
+  }
+  return best;
+}
+
+export function createWorld(renderer, quality) {
+  const scene = new THREE.Scene();
+  const fogCol = new THREE.Color('#cdbfa2');
+  scene.fog = new THREE.Fog(fogCol, 300, quality === 'low' ? 1500 : 2300);
+  scene.background = fogCol;
+
+  // ---- sky: a dome shaded from the haze at the horizon to blue overhead ----
+  const skyG = new THREE.SphereGeometry(2800, 24, 12);
+  const sc = [], top = new THREE.Color('#5f8cbf'), hor = new THREE.Color('#d8cdb4');
+  const pos = skyG.attributes.position;
+  for (let i = 0; i < pos.count; i++) {
+    const t = Math.max(0, pos.getY(i) / 2800);
+    const c = hor.clone().lerp(top, Math.pow(t, 0.55));
+    sc.push(c.r, c.g, c.b);
+  }
+  skyG.setAttribute('color', new THREE.Float32BufferAttribute(sc, 3));
+  const sky = new THREE.Mesh(skyG, new THREE.MeshBasicMaterial({ vertexColors: true, side: THREE.BackSide, fog: false, depthWrite: false }));
+  sky.renderOrder = -10;
+  scene.add(sky);
+
+  // ---- light ----
+  const hemi = new THREE.HemisphereLight('#e4ecf4', '#8a7450', 1.25);
+  scene.add(hemi);
+  const sun = new THREE.DirectionalLight('#fff0d8', 2.7);
+  sun.position.set(300, 420, 180);
+  scene.add(sun, sun.target);
+  const shadows = quality === 'high';
+  if (shadows) {
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFShadowMap;
+    sun.castShadow = true;
+    sun.shadow.mapSize.set(2048, 2048);
+    const s = sun.shadow.camera;
+    s.left = s.bottom = -60; s.right = s.top = 60; s.near = 10; s.far = 1200;
+    sun.shadow.bias = -0.0008;
+  }
+
+  // ---- the ground ----
+  const N = GRID.N, CELL = GRID.CELL, HALF = GRID.HALF;
+  const P = [], Cc = [];
+  const sand = new THREE.Color('#c9ad78'), sand2 = new THREE.Color('#bda06b'), rock = new THREE.Color('#9b8464'), scrubC = new THREE.Color('#a59a68'), road = new THREE.Color('#a68a62'), crest = new THREE.Color('#d6bd8c');
+  const col = new THREE.Color();
+  const tri = (ax, az, bx, bz, cx, cz) => {
+    const ay = vertexHeightAt(ax, az), by = vertexHeightAt(bx, bz), cy = vertexHeightAt(cx, cz);
+    P.push(ax, ay, az, bx, by, bz, cx, cy, cz);
+    // the facet's colour: slope, height, a little noise, roads
+    const ux = bx - ax, uy = by - ay, uz = bz - az, vx = cx - ax, vy = cy - ay, vz = cz - az;
+    const ny = Math.abs(uz * vx - ux * vz) / Math.hypot(uy * vz - uz * vy, uz * vx - ux * vz, ux * vy - uy * vx);
+    const mx = (ax + bx + cx) / 3, mz = (az + bz + cz) / 3, my = (ay + by + cy) / 3;
+    const n = rnd();
+    col.copy(n < 0.5 ? sand : sand2);
+    if (my < -8) col.lerp(scrubC, Math.min(1, (-8 - my) / 10));
+    if (my > 25) col.lerp(crest, Math.min(1, (my - 25) / 30) * 0.6);
+    if (ny < 0.9) col.lerp(rock, Math.min(1, (0.9 - ny) * 5));
+    const rd = roadDist(mx, mz);
+    if (rd < 14) col.lerp(road, 1 - rd / 14);
+    col.offsetHSL(0, 0, (n - 0.5) * 0.04);
+    for (let k = 0; k < 3; k++) Cc.push(col.r, col.g, col.b);
+  };
+  const vertexHeightAt = (x, z) => vertexHeight(Math.round((x + HALF) / CELL), Math.round((z + HALF) / CELL));
+  for (let j = 0; j < N - 1; j++) for (let i = 0; i < N - 1; i++) {
+    const x0 = i * CELL - HALF, z0 = j * CELL - HALF, x1 = x0 + CELL, z1 = z0 + CELL;
+    // split along (i, j)–(i+1, j+1), as groundHeight() does
+    tri(x0, z0, x1, z1, x1, z0);
+    tri(x0, z0, x0, z1, x1, z1);
+  }
+  const gGeo = new THREE.BufferGeometry();
+  gGeo.setAttribute('position', new THREE.Float32BufferAttribute(P, 3));
+  gGeo.setAttribute('color', new THREE.Float32BufferAttribute(Cc, 3));
+  gGeo.computeVertexNormals();
+  const ground = new THREE.Mesh(gGeo, new THREE.MeshLambertMaterial({ vertexColors: true, flatShading: true }));
+  ground.receiveShadow = shadows;
+  scene.add(ground);
+
+  // ---- scrub, rocks and palms (instanced; tanks flatten the scrub and palms) ----
+  const crushables = []; // { mesh, i, x, z, r, alive, h }
+  const mtx = new THREE.Matrix4(), q = new THREE.Quaternion(), sv = new THREE.Vector3(), pv = new THREE.Vector3(), up = new THREE.Vector3(0, 1, 0);
+  const inTown = (x, z) => Math.hypot(x, z) < 240;
+  function scatter(geo, count, place, crush) {
+    const m = new THREE.InstancedMesh(geo, PAINT, count);
+    let n = 0;
+    for (let tries = 0; n < count && tries < count * 20; tries++) {
+      const r = place();
+      if (!r) continue;
+      const y = groundHeight(r.x, r.z);
+      q.setFromAxisAngle(up, rnd() * Math.PI * 2);
+      sv.setScalar(r.s); pv.set(r.x, y - 0.05, r.z);
+      mtx.compose(pv, q, sv);
+      m.setMatrixAt(n, mtx);
+      if (crush) crushables.push({ mesh: m, i: n, x: r.x, z: r.z, r: r.s * crush, alive: true, s: r.s, y, rot: q.clone() });
+      n++;
+    }
+    m.count = n;
+    m.castShadow = shadows;
+    scene.add(m);
+    return m;
+  }
+  const bushG = new Parts();
+  bushG.add(new THREE.IcosahedronGeometry(0.9, 0).scale(1, 0.6, 1).translate(0, 0.4, 0), '#7d7a46');
+  bushG.add(new THREE.IcosahedronGeometry(0.6, 0).scale(1, 0.7, 1).translate(0.5, 0.35, 0.3), '#8b8550');
+  scatter(bushG.geometry(), quality === 'low' ? 350 : 700, () => {
+    const x = (rnd() - 0.5) * WORLD.size * 0.85, z = (rnd() - 0.5) * WORLD.size * 0.85;
+    if (roadDist(x, z) < 10) return null;
+    return { x, z, s: 0.6 + rnd() * 1.1 };
+  }, 0.9);
+  const rockG = new Parts();
+  rockG.add(new THREE.DodecahedronGeometry(1, 0).scale(1.3, 0.7, 1), '#8f7c62');
+  scatter(rockG.geometry(), quality === 'low' ? 150 : 300, () => {
+    const x = (rnd() - 0.5) * WORLD.size * 0.85, z = (rnd() - 0.5) * WORLD.size * 0.85;
+    if (roadDist(x, z) < 12 || inTown(x, z)) return null;
+    return { x, z, s: 0.5 + rnd() * 1.6 };
+  }, 0);
+  const palmG = new Parts();
+  palmG.add(cyl(0.16, 0.24, 7, 6, 'y', { y: 3.5, rz: 0.06 }), '#7a6448');
+  for (let k = 0; k < 7; k++) { const a = (k / 7) * Math.PI * 2; palmG.add(box(0.5, 0.06, 2.8, { x: Math.sin(a) * 1.2, y: 6.9, z: Math.cos(a) * 1.2, ry: a, rx: 0.35 }), '#5e7038'); }
+  scatter(palmG.geometry(), 80, () => {
+    const a = rnd() * Math.PI * 2, d = 60 + rnd() * 220;
+    const x = Math.cos(a) * d, z = Math.sin(a) * d * 0.9;
+    if (roadDist(x, z) < 9) return null;
+    return { x, z, s: 0.8 + rnd() * 0.4 };
+  }, 0.5);
+
+  /** Flatten scrub and palms under a vehicle. */
+  function crush(x, z, r) {
+    for (const c of crushables) {
+      if (!c.alive || Math.abs(c.x - x) > r + 4 || Math.abs(c.z - z) > r + 4) continue;
+      if (Math.hypot(c.x - x, c.z - z) < r + c.r) {
+        c.alive = false;
+        q.copy(c.rot).multiply(new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(1, 0, 0), Math.PI / 2 * 0.95));
+        sv.set(c.s, c.s * 0.35, c.s); pv.set(c.x, c.y, c.z);
+        mtx.compose(pv, q, sv);
+        c.mesh.setMatrixAt(c.i, mtx);
+        c.mesh.instanceMatrix.needsUpdate = true;
+      }
+    }
+  }
+
+  // ---- the town: mud-brick houses, walls, a water tower ----
+  const buildings = []; // { x, z, hw, hd, rot, h, hp, mesh, rubble, alive }
+  const houseCols = ['#cdb48a', '#c4a77a', '#d8c39d', '#bfa07a', '#d3b892'];
+  function house(x, z, w, d, h, rot) {
+    const p = new Parts();
+    const c = houseCols[Math.floor(rnd() * houseCols.length)];
+    p.add(box(w, h, d, { y: h / 2 }), c);
+    p.add(box(w + 0.3, 0.4, d + 0.3, { y: h + 0.2 }), new THREE.Color(c).offsetHSL(0, 0, -0.05)); // parapet
+    p.add(box(w - 0.4, 0.1, d - 0.4, { y: h + 0.05 }), '#9c8462');
+    const doorZ = d / 2 + 0.02;
+    p.add(box(1.1, 2.1, 0.06, { x: (rnd() - 0.5) * (w - 2), y: 1.05, z: doorZ }), '#4a3a2a');
+    for (let k = 0; k < Math.floor(w / 3); k++) {
+      for (const s of [1, -1]) p.add(box(0.8, 0.8, 0.06, { x: -w / 2 + 1.5 + k * 3, y: h * 0.6, z: s * doorZ }), '#2a2620');
+    }
+    if (h > 5) p.add(box(0.8, 0.8, 0.06, { x: 0, y: h - 1.5, z: doorZ }), '#2a2620');
+    if (rnd() < 0.3) p.add(cyl(0.5, 0.5, 1.2, 8, 'y', { x: w * 0.25, y: h + 0.6, z: 0 }), '#e0e0e0'); // water tank
+    const m = p.mesh(PAINT);
+    const y = groundHeight(x, z) - 0.3;
+    m.position.set(x, y, z);
+    m.rotation.y = rot;
+    m.receiveShadow = shadows;
+    scene.add(m);
+    buildings.push({ x, z, hw: w / 2, hd: d / 2, rot, h, hp: w * d * h * 1.2, mesh: m, alive: true, y, color: c });
+  }
+  for (let gx = -4; gx <= 4; gx++) for (let gz = -4; gz <= 4; gz++) {
+    if (rnd() < 0.3) continue;
+    const x = gx * 48 + (rnd() - 0.5) * 12, z = gz * 46 + (rnd() - 0.5) * 12;
+    if (Math.hypot(x, z) > 225 || roadDist(x, z) < 16) continue;
+    const w = 7 + rnd() * 9, d = 7 + rnd() * 8;
+    house(x, z, w, d, 3.2 + rnd() * (rnd() < 0.2 ? 6 : 2.5), Math.round(rnd() * 3) * Math.PI / 2 + (rnd() - 0.5) * 0.1);
+  }
+  // a water tower
+  {
+    const p = new Parts();
+    for (const [lx, lz] of [[1, 1], [1, -1], [-1, 1], [-1, -1]]) p.add(box(0.3, 14, 0.3, { x: lx * 1.8, y: 7, z: lz * 1.8 }), '#8d8a80');
+    p.add(cyl(3, 3, 4, 10, 'y', { y: 16 }), '#c8c3b4');
+    p.add(cyl(3.2, 0.3, 1.4, 10, 'y', { y: 18.7 }), '#a9a496');
+    const m = p.mesh(PAINT);
+    m.position.set(120, groundHeight(120, 90), 90);
+    scene.add(m);
+    buildings.push({ x: 120, z: 90, hw: 2.2, hd: 2.2, rot: 0, h: 18, hp: 500, mesh: m, alive: true, y: m.position.y, color: '#c8c3b4', tower: true });
+  }
+
+  // ---- the assembly area: HESCO barriers, tents, a flag ----
+  const base = FLATS[1];
+  {
+    const p = new Parts();
+    const by = groundHeight(base.x, base.z);
+    for (let k = 0; k < 36; k++) {
+      const a = (k / 36) * Math.PI * 2;
+      if (Math.abs(Math.sin(a) - 1) < 0.08) continue; // the gate, north
+      if (Math.abs(a - Math.PI / 2) < 0.2) continue;
+      const r = 120;
+      p.add(box(9, 2.2, 1.6, { x: base.x + Math.cos(a) * r, y: by + 1.1, z: base.z + Math.sin(a) * r, ry: -a + Math.PI / 2 }), k % 2 ? '#b79f74' : '#ad9468');
+    }
+    for (let k = 0; k < 4; k++) {
+      p.add(loft([[-3, -5], [3, -5], [3, 5], [-3, 5]], [[-0.3, -5], [0.3, -5], [0.3, 5], [-0.3, 5]], by, by + 3.2, { x: base.x - 55 + k * 12, z: base.z - 60 }), '#8a8460');
+    }
+    p.add(cyl(0.08, 0.08, 10, 5, 'y', { x: base.x + 30, y: by + 5, z: base.z - 50 }), '#999');
+    p.add(box(2.2, 1.3, 0.03, { x: base.x + 31.1, y: by + 9.2, z: base.z - 50 }), '#3d4a7a');
+    const m = p.mesh(PAINT);
+    scene.add(m);
+  }
+
+  /** Put the town and the scrub back as they were, for a new battle. */
+  function reset() {
+    for (const b of buildings) {
+      if (b.rubble) { scene.remove(b.rubble); b.rubble = null; }
+      b.alive = true; b.mesh.visible = true; b.hp = b.hp0;
+    }
+    for (const c of crushables) {
+      if (c.alive) continue;
+      c.alive = true;
+      sv.setScalar(c.s); pv.set(c.x, c.y - 0.05, c.z);
+      mtx.compose(pv, c.rot, sv);
+      c.mesh.setMatrixAt(c.i, mtx);
+      c.mesh.instanceMatrix.needsUpdate = true;
+    }
+  }
+  for (const b of buildings) b.hp0 = b.hp;
+
+  const world = {
+    scene, sun, hemi, ground, crush, buildings, shadows, reset, sky, fogCol,
+    /** Called each frame: keep the sky and shadow camera with the viewer. */
+    update(cam, focus) {
+      sky.position.copy(cam.position);
+      if (shadows && focus) {
+        sun.target.position.set(focus.x, focus.y, focus.z);
+        sun.position.set(focus.x + 300, focus.y + 420, focus.z + 180);
+      }
+    },
+  };
+  return world;
+}
+
+/** Is a point inside a building's footprint (expanded by r)? Returns the building. */
+export function hitBuilding(buildings, x, z, r = 0) {
+  for (const b of buildings) {
+    if (!b.alive) continue;
+    const dx = x - b.x, dz = z - b.z;
+    if (Math.abs(dx) > b.hw + b.hd + r + 1 || Math.abs(dz) > b.hw + b.hd + r + 1) continue;
+    const c = Math.cos(b.rot), s = Math.sin(b.rot);
+    const lx = dx * c - dz * s, lz = dx * s + dz * c;
+    if (Math.abs(lx) < b.hw + r && Math.abs(lz) < b.hd + r) return b;
+  }
+  return null;
+}
+
+/** Knock a building down: it slumps into a rubble heap. */
+export function collapse(scene, b) {
+  if (!b.alive) return;
+  b.alive = false;
+  b.mesh.visible = false;
+  const p = new Parts();
+  const n = b.tower ? 4 : 7;
+  for (let k = 0; k < n; k++) {
+    p.add(new THREE.DodecahedronGeometry(1, 0).scale(b.hw * (0.5 + rnd() * 0.5), 0.6 + rnd() * b.h * 0.18, b.hd * (0.5 + rnd() * 0.5)).translate((rnd() - 0.5) * b.hw, 0.2, (rnd() - 0.5) * b.hd), new THREE.Color(b.color).offsetHSL(0, 0, -0.08 - rnd() * 0.08));
+  }
+  const m = p.mesh(PAINT);
+  m.position.set(b.x, b.y + 0.3, b.z);
+  m.rotation.y = b.rot;
+  scene.add(m);
+  b.rubble = m;
+}

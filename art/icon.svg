@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 108 108" width="108" height="108">
+  <!-- Abrams MBT app icon. A 108x108 canvas in Android adaptive-icon units: the middle 66
+       (21..87) is always shown; the rest may be cropped by the launcher's mask. Two layers:
+       #bg (a hazy desert sky over dunes) and #fg (a low-poly M1 Abrams side-on, gun forward).
+       scripts/make-icons.cjs renders them. -->
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#4f78a8"/>
+      <stop offset="0.6" stop-color="#c9b994"/>
+      <stop offset="1" stop-color="#d8c296"/>
+    </linearGradient>
+  </defs>
+  <g id="bg">
+    <rect width="108" height="108" fill="url(#sky)"/>
+    <circle cx="74" cy="40" r="8" fill="#fff2c8" opacity="0.8"/>
+    <polygon points="0,70 22,63 44,68 70,61 108,67 108,108 0,108" fill="#bf9f68"/>
+    <polygon points="0,78 30,73 60,77 90,72 108,75 108,108 0,108" fill="#a98a58"/>
+  </g>
+  <g id="fg">
+    <!-- tracks and road wheels -->
+    <polygon points="24,66 29,74 76,74 82,66" fill="#2b2a26"/>
+    <g fill="#8a7a55">
+      <circle cx="32" cy="70" r="3"/><circle cx="39" cy="70.5" r="3"/><circle cx="46" cy="70.5" r="3"/>
+      <circle cx="53" cy="70.5" r="3"/><circle cx="60" cy="70.5" r="3"/><circle cx="67" cy="70.5" r="3"/><circle cx="74" cy="70" r="3"/>
+    </g>
+    <!-- hull and skirts -->
+    <polygon points="22,58 84,58 86,61 80,68 26,68 22,62" fill="#b49c6c"/>
+    <polygon points="26,61 80,61 78,67 28,67" fill="#a68f61"/>
+    <!-- turret, bustle rack, CROWS -->
+    <polygon points="32,49 66,49 72,52 72,58 30,58 28,52" fill="#c2a875"/>
+    <polygon points="27,51 32,51 32,57 27,57" fill="#5f5b3b"/>
+    <rect x="50" y="44" width="7" height="5" fill="#a68f61"/>
+    <rect x="56" y="45" width="6" height="1.5" fill="#222"/>
+    <!-- the 120 mm gun -->
+    <polygon points="70,52.5 96,51.5 96,54 70,55.5" fill="#a68f61"/>
+    <rect x="80" y="51.4" width="4" height="3.4" fill="#c2a875"/>
+    <rect x="95" y="51" width="3" height="3.4" fill="#8f7a52"/>
+  </g>
+</svg>

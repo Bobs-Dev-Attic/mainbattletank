@@ -1,0 +1,70 @@
+// Rounds and their flight: muzzle velocity, drag (a = -k·v·|v|), gravity, and what they do on
+// arrival. The fire-control computer's sum: the gun's superelevation for a lased range, and the
+// time of flight it leads a moving target by. Pure (unit-tested).
+
+export const GRAV = 9.81;
+
+/** pen: armour it defeats (see SPECS armour in vehicle.js); dmg: damage when it does;
+ *  splash: blast radius (m) against soft targets. */
+export const AMMO = {
+  sabot: { name: 'SABOT', long: 'M829A4 APFSDS', v0: 1650, k: 2.6e-5, pen: 1.25, dmg: 640, splash: 0, size: 120, tracer: '#ffd27a' },
+  heat: { name: 'HEAT', long: 'M830A1 MPAT', v0: 1410, k: 9e-5, pen: 0.85, dmg: 460, splash: 7, size: 120, tracer: '#ffb060' },
+  he: { name: 'HE', long: 'M1147 AMP', v0: 1150, k: 1.4e-4, pen: 0.3, dmg: 360, splash: 14, size: 120, tracer: '#ff9a50' },
+  cal50: { name: '.50 CAL', long: 'M2HB .50 BMG', v0: 890, k: 6.5e-4, pen: 0.06, dmg: 14, splash: 0, size: 12.7, tracer: '#ff5040', rof: 9.5 },
+  mg762: { name: '7.62', long: 'M240 7.62 mm', v0: 840, k: 9e-4, pen: 0.02, dmg: 7, splash: 0, size: 7.62, tracer: '#ff4a3a', rof: 12 },
+  // the enemy's
+  e125: { name: '125', long: '125 mm APFSDS', v0: 1700, k: 3e-5, pen: 0.9, dmg: 380, splash: 0, size: 125, tracer: '#c8ff9a' },
+  e125he: { name: '125HE', long: '125 mm HE-FRAG', v0: 850, k: 1.6e-4, pen: 0.25, dmg: 260, splash: 12, size: 125, tracer: '#c8ff9a' },
+  e30: { name: '30', long: '30 mm', v0: 970, k: 5e-4, pen: 0.14, dmg: 30, splash: 1.5, size: 30, tracer: '#b4ff7a', rof: 5 },
+  e127: { name: 'DShK', long: '12.7 mm', v0: 840, k: 7e-4, pen: 0.05, dmg: 10, splash: 0, size: 12.7, tracer: '#b4ff7a', rof: 9 },
+  rpg: { name: 'RPG', long: 'RPG', v0: 140, k: 2e-4, pen: 0.7, dmg: 300, splash: 3, size: 85, tracer: '#ffaa66', grav: 0.35 },
+  rifle: { name: 'rifle', long: 'rifle', v0: 715, k: 1e-3, pen: 0.01, dmg: 2, splash: 0, size: 7.62, tracer: null },
+};
+
+/** Advance a round one step: p, v are {x,y,z}. */
+export function stepRound(p, v, ammo, dt) {
+  const s = Math.hypot(v.x, v.y, v.z);
+  const d = ammo.k * s;
+  v.x -= v.x * d * dt;
+  v.y -= (v.y * d + GRAV * (ammo.grav ?? 1)) * dt;
+  v.z -= v.z * d * dt;
+  p.x += v.x * dt; p.y += v.y * dt; p.z += v.z * dt;
+}
+
+/** Fly a round in the vertical plane at elevation `ang` until it has gone `range` metres
+ *  downrange: { drop (metres below the line of sight), time }. */
+export function flyTo(ammo, ang, range, dt = 0.004) {
+  const p = { x: 0, y: 0, z: 0 }, v = { x: 0, y: Math.sin(ang) * ammo.v0, z: Math.cos(ang) * ammo.v0 };
+  let t = 0;
+  while (p.z < range && t < 30) {
+    stepRound(p, v, ammo, dt);
+    t += dt;
+    if (v.z <= 0) break;
+  }
+  return { y: p.y, time: t };
+}
+
+/** The angle above the line of sight that lands the round on a target `range` metres away at
+ *  the same height (the ballistic computer's superelevation). */
+export function superElevation(ammo, range) {
+  if (range <= 0) return 0;
+  let a0 = 0, a1 = 0.01;
+  let f0 = flyTo(ammo, a0, range).y, f1 = flyTo(ammo, a1, range).y;
+  for (let i = 0; i < 12 && Math.abs(f1) > 0.01; i++) {
+    const a2 = a1 - f1 * (a1 - a0) / (f1 - f0 || 1e-9);
+    a0 = a1; f0 = f1; a1 = Math.max(-0.2, Math.min(0.6, a2));
+    f1 = flyTo(ammo, a1, range).y;
+  }
+  return a1;
+}
+
+/** Time of flight to a range (s). */
+export const flightTime = (ammo, range) => flyTo(ammo, superElevation(ammo, range), range).time;
+
+/** What a round does to armour of a given thickness: full damage once through, otherwise only
+ *  spall and shock. */
+export function armourDamage(ammo, armour) {
+  if (ammo.pen >= armour) return ammo.dmg;
+  const r = ammo.pen / armour;
+  return ammo.dmg * r * r * 0.25;
+}

@@ -1,0 +1,69 @@
+# Sounds
+
+Every sound in the game is synthesized as a placeholder until a recording replaces it. To replace
+one, put a file named after its id in `public/sfx/`: `main_gun.mp3` (or `.ogg`, `.wav`, `.flac`,
+`.m4a`). For variety, give several takes as `main_gun_01.mp3`, `main_gun_02.mp3`…: each time the
+sound plays, one is picked at random. Rebuild (or restart `npm run dev`) and the game uses them;
+the menu says how many of the 46 sounds are recordings.
+
+Making them in ComfyUI: the prompts below are starting points for a text-to-audio model (Stable
+Audio Open, for instance). Tips:
+- **Loops** (the turbine, the tracks, the turret drive, the hum, the wind) should be steady, with no
+  start or end to them; the game crossfades each loop's last 0.15 s into its start, and changes the
+  playback rate with speed and load, so record them at a middling pitch.
+- **One-shots** should start right on the sound (trim any silence before it).
+- **Voices** are optional: the words are shown on screen anyway. A text-to-speech node with a
+  radio/intercom filter works well.
+- Mono or stereo, any sample rate. Normalise to about -1 dBFS peak; the game sets the levels.
+
+This table is made from `src/sounds.js` by `npm run sounds:doc` (run it again to update the
+status column after adding files).
+
+| id | kind | length | status | prompt |
+| --- | --- | --- | --- | --- |
+| `engine_start` | one-shot | 6 s | placeholder | M1 Abrams AGT1500 gas turbine engine starting up, rising jet turbine whine spooling up, starter motor, then settling to idle, outdoors, close |
+| `turbine_idle` | loop | 8 s | placeholder | M1 Abrams tank gas turbine idling, steady high-pitched jet whine over a low rumble, stationary, outdoors, close, seamless loop |
+| `turbine_drive` | loop | 8 s | placeholder | M1 Abrams tank gas turbine under heavy load while driving, loud rising jet whine and deep roar, exhaust blast, close, seamless loop |
+| `tracks` | loop | 6 s | placeholder | heavy steel tank tracks clanking and squealing at moderate speed, rhythmic track links over drive sprocket, gravel and dirt, no engine, seamless loop |
+| `turret_traverse` | loop | 4 s | placeholder | tank turret traversing, electric hydraulic drive whine, servo motor hum, steady, interior, seamless loop |
+| `interior_hum` | loop | 8 s | placeholder | inside a tank crew compartment, electronics hum, ventilation fans, muffled engine rumble through the hull, seamless loop |
+| `wind` | loop | 8 s | placeholder | desert wind blowing past an open tank hatch, gusts, sand hiss, seamless loop |
+| `main_gun` | one-shot | 4 s | placeholder | 120mm tank cannon firing, enormous sharp blast and concussion, deep boom with long rolling echo across open desert, close |
+| `main_gun_interior` | one-shot | 3 s | placeholder | tank main gun firing heard from inside the turret, heavy muffled thump, recoil clank of the breech, rattling equipment |
+| `main_gun_distant` | one-shot | 4 s | placeholder | distant tank cannon shot across a desert valley, deep boom with long echo, far away |
+| `breech_open` | one-shot | 1 s | placeholder | tank gun breech block dropping open, heavy steel clank, spent cartridge stub ejecting onto metal floor |
+| `load` | one-shot | 2.5 s | placeholder | tank loader ramming a 120mm round into the breech, heavy metal slide, breech block slamming shut with a loud clack |
+| `m2_shot` | one-shot | 0.6 s | placeholder | single shot of a .50 caliber M2 heavy machine gun, deep powerful bang, outdoors, close |
+| `m240_shot` | one-shot | 0.4 s | placeholder | single shot of a 7.62mm M240 machine gun, sharp crack, outdoors, close |
+| `brass` | one-shot | 1.5 s | placeholder | spent brass shell casings and links tinkling onto a steel tank roof |
+| `enemy_cannon` | one-shot | 3 s | placeholder | 125mm tank cannon firing at medium distance, heavy boom, echo across open terrain |
+| `autocannon` | one-shot | 0.6 s | placeholder | single shot of a 30mm autocannon at medium distance, punchy thud |
+| `enemy_mg` | one-shot | 0.4 s | placeholder | single shot of a heavy machine gun at a distance, dull crack |
+| `rifle` | one-shot | 0.4 s | placeholder | single assault rifle shot at a distance, sharp crack |
+| `rpg_launch` | one-shot | 2 s | placeholder | RPG rocket launch, pop then rocket motor whoosh flying away, outdoors |
+| `explosion_big` | one-shot | 5 s | placeholder | huge explosion of an armoured vehicle, ammunition cook-off, deep blast, metal debris falling, fire crackling, close |
+| `explosion_small` | one-shot | 3 s | placeholder | high explosive tank shell impact explosion in desert sand, sharp blast, dirt and debris falling |
+| `impact_ground` | one-shot | 1.5 s | placeholder | kinetic tank round hitting sand and rock, heavy thud, dirt spray |
+| `hit_armor` | one-shot | 2 s | placeholder | tank shell striking thick steel armour, enormous metallic clang and ring, heard from inside the tank |
+| `ricochet` | one-shot | 1.5 s | placeholder | tank round ricocheting off sloped armour, loud metallic ping and whine flying away |
+| `bullet_ping` | one-shot | 0.5 s | placeholder | bullets hitting steel armour plate, sharp metallic pings and sparks |
+| `round_pass` | one-shot | 1 s | placeholder | supersonic tank round passing close overhead, sharp crack and whoosh |
+| `collapse` | one-shot | 4 s | placeholder | mud brick building collapsing, rubble crumbling, dust, wooden beams breaking |
+| `crush` | one-shot | 1.5 s | placeholder | heavy tank crushing a wall and bushes, cracking wood, breaking bricks |
+| `laser` | one-shot | 0.5 s | placeholder | military laser rangefinder beep, short electronic tone, tank fire control computer |
+| `radio` | one-shot | 0.6 s | placeholder | military radio squelch, click and short burst of static |
+| `ui_click` | one-shot | 0.2 s | placeholder | heavy toggle switch click on a military control panel |
+| `warning` | one-shot | 1 s | placeholder | tank cockpit warning buzzer, short repeated electronic alarm tone |
+| `vo_gunner_sabot` | voice | 2 s | placeholder | male US Army tank commander shouting over intercom: "Gunner, sabot, tank!", radio intercom filter |
+| `vo_identified` | voice | 1 s | placeholder | male soldier over tank intercom: "Identified!" |
+| `vo_up` | voice | 1 s | placeholder | male tank loader shouting: "Up!" over intercom |
+| `vo_fire` | voice | 1 s | placeholder | male tank commander shouting "Fire!" over intercom |
+| `vo_on_the_way` | voice | 1.2 s | placeholder | male tank gunner shouting "On the way!" over intercom |
+| `vo_target` | voice | 1 s | placeholder | male tank commander over intercom: "Target! Cease fire." |
+| `vo_contact` | voice | 1.5 s | placeholder | male soldier on radio: "Contact front!", military radio filter, urgent |
+| `vo_hit` | voice | 1.2 s | placeholder | male tank crewman shouting "We're hit!" over intercom, urgent |
+| `vo_driver_move` | voice | 1.2 s | placeholder | male tank commander over intercom: "Driver, move out." |
+| `vo_driver_stop` | voice | 1 s | placeholder | male tank commander over intercom: "Driver, stop." |
+| `vo_driver_back` | voice | 1.2 s | placeholder | male tank commander over intercom: "Driver, back up." |
+| `vo_roger` | voice | 1.2 s | placeholder | male soldier on military radio: "Roger, wilco.", radio static filter |
+| `vo_moving` | voice | 1.2 s | placeholder | male soldier on military radio: "Moving now.", radio filter |

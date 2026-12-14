@@ -1,0 +1,557 @@
+// The vehicles' low-poly models, built in code: the M1A2 Abrams and the enemy's tank, infantry
+// fighting vehicle and technical, plus infantry. Each rigid part is one merged, vertex-coloured
+// mesh; the running gear (road wheels, idlers, return rollers, sprockets and every track link)
+// is instanced and moves each frame: the wheels ride their suspension and turn, and the tracks
+// are laid round them link by link (tracks.js) and circulate as the vehicle drives.
+import * as THREE from 'three';
+import { Parts, PAINT, BURNT, box, cyl, profile, loft, gear } from './geom.js';
+import { beltPath, beltPoint, gearLoop, RUNNING_GEAR } from './tracks.js';
+
+const C = {
+  tan: '#b49c6c', tan2: '#a68f61', tan3: '#c4ad7c', dark: '#3b3a35', black: '#141414', glass: '#1a2733',
+  olive: '#5f5b3b', brown: '#6d5a3a', rubber: '#242422', metal: '#7d7a70', steel: '#4a4944', light: '#fff3c0',
+  red: '#a8281e', green: '#56603f', green2: '#4a5336', green3: '#6a7350', khaki: '#8a7b57', white: '#d9d2bf',
+};
+
+// ------------------------------------------------------------------------------------------------
+// Running gear: wheels, sprockets and track links, instanced, for any tracked vehicle.
+
+function roadWheelGeom(r, w, color, dual = true) {
+  const p = new Parts();
+  const disc = (xo) => {
+    p.add(cyl(r, r, w, 12, 'x', { x: xo }), C.rubber); // rubber tyre
+    p.add(cyl(r * 0.8, r * 0.8, w + 0.02, 12, 'x', { x: xo }), color); // the wheel's face
+    const outer = xo + Math.sign(xo || 1) * (w / 2 + 0.01);
+    p.add(cyl(r * 0.28, r * 0.32, 0.05, 6, 'x', { x: outer }), C.metal); // hub
+    for (let k = 0; k < 5; k++) { // bolts, so the turning shows
+      const a = (k / 5) * Math.PI * 2;
+      p.add(box(0.03, 0.045, 0.045, { x: outer, y: Math.cos(a) * r * 0.52, z: Math.sin(a) * r * 0.52 }), C.dark);
+    }
+  };
+  if (dual) { disc(w / 2 + 0.07); disc(-(w / 2 + 0.07)); } else disc(0);
+  return p.geometry();
+}
+
+function sprocketGeom(r, teeth, color) {
+  const p = new Parts();
+  for (const xo of [0.2, -0.2]) p.add(gear(r, teeth, 0.07, 0.07).translate(xo, 0, 0), color);
+  p.add(cyl(r * 0.55, r * 0.55, 0.42, 9, 'x'), C.steel);
+  p.add(cyl(r * 0.22, r * 0.26, 0.56, 6, 'x'), C.metal);
+  for (let k = 0; k < 6; k++) {
+    const a = (k / 6) * Math.PI * 2;
+    p.add(box(0.58, 0.05, 0.05, { y: Math.cos(a) * r * 0.4, z: Math.sin(a) * r * 0.4 }), C.dark);
+  }
+  return p.geometry();
+}
+
+function linkGeom(w, pitch) {
+  const p = new Parts();
+  const L = pitch * 0.92;
+  p.add(box(w, 0.055, L, { y: 0.03 }), C.steel); // the shoe
+  p.add(box(w * 0.42, 0.03, L * 0.7, { x: w * 0.27, y: 0.07 }), C.rubber); // rubber pads
+  p.add(box(w * 0.42, 0.03, L * 0.7, { x: -w * 0.27, y: 0.07 }), C.rubber);
+  p.add(box(0.07, 0.1, L * 0.5, { y: -0.05 }), C.metal); // centre guide horn, between the dual wheels
+  p.add(box(0.05, 0.06, pitch, { x: w / 2 - 0.02, y: 0.02 }), C.dark); // end connectors
+  p.add(box(0.05, 0.06, pitch, { x: -w / 2 + 0.02, y: 0.02 }), C.dark);
+  return p.geometry();
+}
+
+/** Running-gear layout from a vehicle spec (the Abrams has its own, measured). */
+export function gearFor(spec) {
+  if (spec === 'abrams') return RUNNING_GEAR;
+  const zs = spec.wheelZ;
+  const zmax = Math.max(...zs), zmin = Math.min(...zs);
+  return {
+    sprocket: { z: zmin - spec.wheelR * 2.2, y: spec.rest + spec.wheelR * 0.95, r: 0.3, teeth: 12 },
+    idler: { z: zmax + spec.wheelR * 2.3, y: spec.rest + spec.wheelR * 0.55, r: 0.27 },
+    // rear to front, as the belt runs along the top
+    returns: [0.2, 0.55, 0.85].map((f) => ({ z: zmin + (zmax - zmin) * f, y: spec.rest + spec.wheelR + 0.38, r: 0.09 })),
+    road: zs.map((z) => ({ z, y: spec.rest, r: spec.wheelR })),
+    up: spec.up, down: spec.down, pitch: 0.17, thick: 0.08, width: 0.58,
+  };
+}
+
+export class RunningGear {
+  /** cfg: the layout (tracks.js); x: the track centre's distance from the hull's centre line. */
+  constructor(cfg, x, color, dual = true) {
+    this.cfg = cfg; this.x = x;
+    this.group = new THREE.Group();
+    this.wheels = new THREE.InstancedMesh(roadWheelGeom(cfg.road[0].r, cfg.width * 0.33, color, dual), PAINT, cfg.road.length * 2 + 2);
+    this.returns = new THREE.InstancedMesh(cyl(cfg.returns[0].r, cfg.returns[0].r, cfg.width * 0.8, 8, 'x'), new THREE.MeshStandardMaterial({ color: C.steel, flatShading: true, roughness: 0.8 }), cfg.returns.length * 2);
+    this.sprockets = new THREE.InstancedMesh(sprocketGeom(cfg.sprocket.r, cfg.sprocket.teeth || 11, color), PAINT, 2);
+    const rest = beltPath(gearLoop(cfg, cfg.road.map((w) => w.y)));
+    this.nLinks = Math.round(rest.length / cfg.pitch);
+    this.links = new THREE.InstancedMesh(linkGeom(cfg.width, cfg.pitch), PAINT, this.nLinks * 2);
+    for (const m of [this.wheels, this.returns, this.sprockets, this.links]) {
+      m.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+      m.frustumCulled = false; // their bounds move with the instances; the vehicle culls them
+      m.castShadow = true;
+      this.group.add(m);
+    }
+    this.pt = {};
+    this.mat = new THREE.Matrix4();
+  }
+
+  /** Lay the gear out: road wheel heights (front to rear) and the distance each track has run. */
+  update(wheelL, wheelR, trackL, trackR) {
+    const cfg = this.cfg;
+    let wi = 0, ri = 0;
+    for (let side = 0; side < 2; side++) {
+      const xs = side === 0 ? this.x : -this.x;
+      const wy = side === 0 ? wheelL : wheelR;
+      const dist = side === 0 ? trackL : trackR;
+      // wheels: road wheels, then the idler
+      for (let k = 0; k < cfg.road.length; k++) setRot(this.wheels, wi++, xs, wy[k], cfg.road[k].z, dist / cfg.road[k].r);
+      setRot(this.wheels, wi++, xs, cfg.idler.y, cfg.idler.z, dist / cfg.idler.r, cfg.idler.r / cfg.road[0].r);
+      for (const w of cfg.returns) setRot(this.returns, ri++, xs, w.y, w.z, dist / w.r);
+      setRot(this.sprockets, side, xs, cfg.sprocket.y, cfg.sprocket.z, dist / cfg.sprocket.r);
+      // the belt over the wheels as they are now, and the links along it
+      const path = beltPath(gearLoop(cfg, wy));
+      const sp = path.length / this.nLinks;
+      const arr = this.links.instanceMatrix.array;
+      const pt = this.pt;
+      const base = side * this.nLinks;
+      for (let i = 0; i < this.nLinks; i++) {
+        beltPoint(path, i * sp + dist, pt);
+        // rotation about x turning +z onto the tangent, +y out of the belt
+        const c = pt.tz, s = -pt.ty; // cos, sin of the link's angle
+        const o = (base + i) * 16;
+        arr[o] = 1; arr[o + 1] = 0; arr[o + 2] = 0; arr[o + 3] = 0;
+        arr[o + 4] = 0; arr[o + 5] = c; arr[o + 6] = s; arr[o + 7] = 0;
+        arr[o + 8] = 0; arr[o + 9] = -s; arr[o + 10] = c; arr[o + 11] = 0;
+        arr[o + 12] = xs; arr[o + 13] = pt.y; arr[o + 14] = pt.z; arr[o + 15] = 1;
+      }
+    }
+    this.wheels.instanceMatrix.needsUpdate = true;
+    this.returns.instanceMatrix.needsUpdate = true;
+    this.sprockets.instanceMatrix.needsUpdate = true;
+    this.links.instanceMatrix.needsUpdate = true;
+  }
+
+  setMaterial(m) { for (const x of [this.wheels, this.sprockets, this.links]) x.material = m; }
+}
+
+function setRot(im, i, x, y, z, ang, s = 1) {
+  const a = im.instanceMatrix.array, o = i * 16;
+  const c = Math.cos(ang) * s, sn = Math.sin(ang) * s;
+  a[o] = s; a[o + 1] = 0; a[o + 2] = 0; a[o + 3] = 0;
+  a[o + 4] = 0; a[o + 5] = c; a[o + 6] = sn; a[o + 7] = 0;
+  a[o + 8] = 0; a[o + 9] = -sn; a[o + 10] = c; a[o + 11] = 0;
+  a[o + 12] = x; a[o + 13] = y; a[o + 14] = z; a[o + 15] = 1;
+}
+
+// ------------------------------------------------------------------------------------------------
+// Shared helpers
+
+function anchor(parent, x, y, z) { const o = new THREE.Object3D(); o.position.set(x, y, z); parent.add(o); return o; }
+
+/** A blob shadow under a vehicle (cheap, and it grounds the low-poly look). */
+let blobTex = null;
+function blob(w, l) {
+  if (!blobTex) {
+    const c = document.createElement('canvas'); c.width = c.height = 64;
+    const g = c.getContext('2d');
+    const gr = g.createRadialGradient(32, 32, 4, 32, 32, 32);
+    gr.addColorStop(0, 'rgba(0,0,0,0.55)'); gr.addColorStop(0.6, 'rgba(0,0,0,0.35)'); gr.addColorStop(1, 'rgba(0,0,0,0)');
+    g.fillStyle = gr; g.fillRect(0, 0, 64, 64);
+    blobTex = new THREE.CanvasTexture(c);
+  }
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(w, l).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ map: blobTex, transparent: true, depthWrite: false }));
+  m.position.y = 0.04;
+  m.renderOrder = -1;
+  return m;
+}
+
+/** A vehicle model's common shape: root (hull pose) → hull, gear, turret → gun. */
+class VehicleModel {
+  constructor() {
+    this.root = new THREE.Group();
+    this.root.rotation.order = 'YXZ';
+    this.hull = new THREE.Group();
+    this.root.add(this.hull);
+    this.turret = new THREE.Group();
+    this.gun = new THREE.Group();
+    this.gear = null;
+    this.meshes = [];
+    this.wrecked = false;
+  }
+  addMesh(parent, parts) { const m = parts.mesh(PAINT); parent.add(m); this.meshes.push(m); return m; }
+  /** Pose from a vehicle state (vehicle.js). */
+  pose(st) {
+    this.root.position.set(st.x, st.y, st.z);
+    this.root.rotation.set(-st.pitch, st.heading, st.roll);
+    // firing the gun (or a heavy hit) shakes the whole tank: a sharp jolt that buzzes away
+    const sh = st.shake || 0;
+    if (sh > 0.01) {
+      const k = sh * sh, r = Math.random;
+      this.root.position.x += (r() - 0.5) * 0.09 * k; this.root.position.y += (r() - 0.5) * 0.06 * k; this.root.position.z += (r() - 0.5) * 0.09 * k;
+      this.root.rotation.x += (r() - 0.5) * 0.024 * k; this.root.rotation.z += (r() - 0.5) * 0.024 * k; this.root.rotation.y += (r() - 0.5) * 0.008 * k;
+    }
+    this.turret.rotation.y = st.turretYaw;
+    this.gun.rotation.x = -st.gunPitch;
+  }
+  /** Running gear, only when near the camera (it's the costly part). */
+  animate(st, near) {
+    if (this.gear && near) this.gear.update(st.wheelL, st.wheelR, st.trackL, st.trackR);
+    if (this.gear) this.gear.group.visible = near || this.wrecked;
+  }
+  wreck() {
+    this.wrecked = true;
+    for (const m of this.meshes) m.material = BURNT;
+    if (this.gear) this.gear.setMaterial(BURNT);
+  }
+}
+
+// ------------------------------------------------------------------------------------------------
+// M1A2 SEP Abrams
+
+export class AbramsModel extends VehicleModel {
+  constructor(bumper = '') {
+    super();
+    const hp = new Parts();
+    // centre hull: lower glacis, nose, the long shallow upper glacis, deck, rear plate, belly
+    hp.add(profile([[3.25, 0.48], [3.92, 0.98], [2.4, 1.5], [-3.7, 1.56], [-3.95, 1.46], [-3.95, 0.62], [-3.55, 0.48]], 2.24), C.tan);
+    // sponsons over the tracks
+    for (const s of [1, -1]) {
+      hp.add(profile([[3.88, 1.06], [3.9, 1.14], [2.4, 1.5], [-3.7, 1.56], [-3.92, 1.48], [-3.92, 1.08]], 0.66, { x: s * 1.44 }), C.tan2);
+      // side skirts: the ballistic skirt panels, the front one angled forward
+      hp.add(profile([[3.38, 0.6], [3.78, 1.1], [2.55, 1.1], [2.5, 0.52]], 0.07, { x: s * 1.81 }), C.tan);
+      hp.add(profile([[2.48, 0.52], [2.48, 1.1], [-3.5, 1.1], [-3.5, 0.55]], 0.06, { x: s * 1.8 }), C.tan2);
+      for (let k = 0; k < 6; k++) hp.add(box(0.02, 0.5, 0.025, { x: s * 1.84, y: 0.82, z: 2.4 - k * 0.98 }), C.dark); // panel seams
+      hp.add(box(0.08, 0.06, 6.0, { x: s * 1.8, y: 1.12, z: -0.5 }), C.tan3); // skirt top rail
+      // mudflaps and rear fenders
+      hp.add(box(0.62, 0.4, 0.04, { x: s * 1.44, y: 0.95, z: -3.95 }), C.rubber);
+      // headlight clusters and tail lights
+      hp.add(box(0.22, 0.14, 0.12, { x: s * 1.5, y: 1.2, z: 3.82 }), C.dark);
+      hp.add(box(0.08, 0.06, 0.02, { x: s * 1.45, y: 1.22, z: 3.89 }), C.light);
+      hp.add(box(0.16, 0.1, 0.05, { x: s * 1.45, y: 1.4, z: -3.97 }), C.red);
+      // tow eyes
+      hp.add(box(0.1, 0.18, 0.12, { x: s * 0.7, y: 0.78, z: 3.62 }), C.dark);
+      hp.add(box(0.1, 0.18, 0.12, { x: s * 0.7, y: 0.7, z: -3.98 }), C.dark);
+      // tool stowage boxes along the fenders
+      hp.add(box(0.34, 0.2, 1.6, { x: s * 1.5, y: 1.62, z: -2.2 }), C.tan2);
+    }
+    // driver's hatch and periscopes on the glacis
+    hp.add(cyl(0.36, 0.38, 0.08, 8, 'y', { y: 1.47, z: 2.05 }), C.tan2);
+    for (const x of [-0.24, 0, 0.24]) hp.add(box(0.16, 0.06, 0.06, { x, y: 1.5, z: 2.42, rx: -0.6 }), C.glass);
+    // engine deck: grilles and access doors
+    hp.add(box(1.9, 0.03, 1.5, { y: 1.565, z: -2.6 }), C.dark);
+    for (let k = 0; k < 6; k++) hp.add(box(1.85, 0.02, 0.06, { y: 1.585, z: -2.0 - k * 0.24 }), C.steel);
+    hp.add(box(1.4, 0.02, 0.9, { y: 1.565, z: -1.1 }), C.tan2);
+    // turbine exhaust grille on the rear plate
+    hp.add(box(1.5, 0.42, 0.04, { y: 1.18, z: -3.97 }), C.black);
+    for (let k = 0; k < 4; k++) hp.add(box(1.5, 0.025, 0.05, { y: 1.02 + k * 0.1, z: -3.99 }), C.steel);
+    // the turret ring
+    hp.add(cyl(1.15, 1.2, 0.1, 14, 'y', { y: 1.58, z: -0.15 }), C.tan2);
+    if (bumper) hp.add(box(0.5, 0.08, 0.02, { x: 0.7, y: 0.85, z: 3.6, rx: -0.75 }), C.dark);
+    this.addMesh(this.hull, hp);
+    this.hull.add(blob(4.6, 9));
+
+    // running gear: the tracks' centres at ±1.43 m
+    this.gear = new RunningGear(RUNNING_GEAR, 1.43, C.tan2);
+    this.hull.add(this.gear.group);
+
+    // ---- turret ----
+    this.turret.position.set(0, 1.6, -0.15);
+    this.hull.add(this.turret);
+    const tp = new Parts();
+    const bot = [[0.42, 2.18], [1.74, 1.35], [1.8, -1.1], [1.52, -2.75], [-1.52, -2.75], [-1.8, -1.1], [-1.74, 1.35], [-0.42, 2.18]];
+    const top = [[0.42, 1.98], [1.6, 1.25], [1.66, -1.05], [1.42, -2.62], [-1.42, -2.62], [-1.66, -1.05], [-1.6, 1.25], [-0.42, 1.98]];
+    tp.add(loft(bot, top, 0.08, 0.8), C.tan);
+    // the undercut below the turret's flanks
+    tp.add(loft(bot.map(([x, z]) => [x * 0.82, z * 0.9]), bot, -0.05, 0.08), C.tan2);
+    // gun port recess
+    tp.add(box(0.86, 0.58, 0.3, { y: 0.4, z: 2.08 }), C.tan2);
+    // cheek armour seams
+    for (const s of [1, -1]) {
+      tp.add(box(0.03, 0.6, 1.2, { x: s * 1.2, y: 0.45, z: 1.75, ry: s * -0.55 }), C.tan3);
+      // smoke grenade launchers
+      tp.add(box(0.26, 0.24, 0.3, { x: s * 1.62, y: 0.66, z: 1.0, ry: s * 0.4 }), C.tan2);
+      for (let k = 0; k < 3; k++) for (let r = 0; r < 2; r++) tp.add(cyl(0.035, 0.035, 0.2, 6, 'z', { x: s * (1.58 + k * 0.07), y: 0.6 + r * 0.1, z: 1.18, ry: s * 0.4 }), C.dark);
+      // stowage boxes on the turret sides
+      tp.add(box(0.12, 0.38, 1.2, { x: s * 1.75, y: 0.45, z: -1.6 }), C.tan2);
+    }
+    // GPS (gunner's primary sight) doghouse, right front
+    tp.add(box(0.5, 0.34, 0.62, { x: -0.82, y: 0.96, z: 1.25 }), C.tan2);
+    tp.add(box(0.4, 0.24, 0.04, { x: -0.82, y: 0.97, z: 1.57 }), C.glass);
+    // CITV, left front: a pedestal and the rotating head
+    tp.add(cyl(0.16, 0.2, 0.32, 8, 'y', { x: 0.92, y: 0.94, z: 1.05 }), C.tan2);
+    tp.add(box(0.42, 0.3, 0.42, { x: 0.92, y: 1.24, z: 1.05 }), C.tan);
+    tp.add(box(0.3, 0.18, 0.03, { x: 0.92, y: 1.25, z: 1.27 }), C.glass);
+    // commander's cupola (right) and loader's hatch ring (left)
+    tp.add(cyl(0.44, 0.46, 0.14, 10, 'y', { x: -0.66, y: 0.86, z: -0.5 }), C.tan2);
+    for (let k = 0; k < 6; k++) { const a = -0.8 + k * 0.32; tp.add(box(0.1, 0.06, 0.05, { x: -0.66 + Math.sin(a) * 0.44, y: 0.88, z: -0.5 + Math.cos(a) * 0.44, ry: a }), C.glass); }
+    tp.add(cyl(0.38, 0.4, 0.08, 10, 'y', { x: 0.66, y: 0.84, z: -0.35 }), C.tan2);
+    // bustle: blow-out panels on the roof, wind sensor and antennas
+    for (let k = 0; k < 3; k++) tp.add(box(0.03, 0.01, 1.1, { x: -0.6 + k * 0.6, y: 0.805, z: -1.95 }), C.dark);
+    tp.add(cyl(0.02, 0.02, 0.6, 4, 'y', { x: 0.2, y: 1.1, z: -2.3 }), C.dark);
+    tp.add(box(0.12, 0.06, 0.12, { x: 0.2, y: 1.42, z: -2.3 }), C.dark);
+    for (const s of [1, -1]) tp.add(cyl(0.012, 0.02, 2.6, 4, 'y', { x: s * 1.15, y: 2.1, z: -2.35, rx: -0.12 }), C.black);
+    // bustle rack: posts and rails, with stowage
+    for (const s of [1, -1]) {
+      tp.add(box(0.04, 0.5, 0.04, { x: s * 1.5, y: 0.55, z: -3.35 }), C.steel);
+      tp.add(box(0.04, 0.04, 0.7, { x: s * 1.55, y: 0.8, z: -3.0 }), C.steel);
+    }
+    tp.add(box(3.0, 0.04, 0.04, { y: 0.8, z: -3.36 }), C.steel);
+    tp.add(box(3.0, 0.04, 0.04, { y: 0.32, z: -3.36 }), C.steel);
+    tp.add(box(2.8, 0.04, 0.6, { y: 0.3, z: -3.05 }), C.steel);
+    tp.add(box(0.9, 0.42, 0.5, { x: 0.8, y: 0.54, z: -3.05 }), C.olive);
+    tp.add(box(0.7, 0.34, 0.5, { x: -0.1, y: 0.5, z: -3.05 }), C.brown);
+    tp.add(box(0.8, 0.46, 0.5, { x: -0.95, y: 0.56, z: -3.05 }), C.olive);
+    tp.add(cyl(0.2, 0.2, 0.7, 7, 'x', { x: 0.3, y: 0.85, z: -3.0 }), C.khaki);
+    this.addMesh(this.turret, tp);
+
+    // ---- the 120 mm gun ----
+    this.gun.position.set(0, 0.42, 2.1);
+    this.turret.add(this.gun);
+    const gp = new Parts();
+    gp.add(box(0.74, 0.56, 0.28, { z: 0.12 }), C.tan); // mantlet face
+    gp.add(cyl(0.16, 0.17, 0.5, 10, 'z', { z: 0.45 }), C.tan2);
+    for (let k = 0; k < 4; k++) gp.add(cyl(0.125, 0.125, 1.0, 9, 'z', { z: 1.05 + k * 1.02 }), k % 2 ? C.tan : C.tan2); // thermal sleeve
+    gp.add(cyl(0.165, 0.165, 0.62, 10, 'z', { z: 2.85 }), C.tan3); // bore evacuator
+    gp.add(cyl(0.12, 0.12, 0.6, 9, 'z', { z: 5.05 }), C.tan2);
+    gp.add(cyl(0.065, 0.065, 0.02, 8, 'z', { z: 5.36 }), C.black); // the bore
+    gp.add(box(0.1, 0.08, 0.14, { y: 0.17, z: 5.1 }), C.dark); // muzzle reference sensor
+    gp.add(cyl(0.03, 0.03, 0.42, 6, 'z', { x: -0.27, y: 0.06, z: 0.42 }), C.black); // coax M240
+    this.addMesh(this.gun, gp);
+    this.muzzle = anchor(this.gun, 0, 0, 5.45);
+    this.coax = anchor(this.gun, -0.27, 0.06, 0.7);
+    this.gunnerEye = anchor(this.gun, -0.82, 0.58, -0.35); // the GPS head's window
+
+    // ---- CROWS remote weapon station with the M2 .50, on the commander's hatch ----
+    this.crows = new THREE.Group();
+    this.crows.position.set(-0.66, 0.94, -0.5);
+    this.turret.add(this.crows);
+    const cb = new Parts();
+    cb.add(box(0.5, 0.18, 0.56, { y: 0.09 }), C.tan2);
+    cb.add(box(0.1, 0.42, 0.3, { x: 0.24, y: 0.35 }), C.tan);
+    cb.add(box(0.1, 0.42, 0.3, { x: -0.24, y: 0.35 }), C.tan);
+    this.addMesh(this.crows, cb);
+    this.crowsGun = new THREE.Group();
+    this.crowsGun.position.set(0, 0.48, 0);
+    this.crows.add(this.crowsGun);
+    const cg = new Parts();
+    cg.add(box(0.15, 0.16, 0.72, { z: 0.05 }), C.dark); // receiver
+    cg.add(cyl(0.028, 0.028, 1.15, 6, 'z', { z: 0.95 }), C.black); // barrel
+    cg.add(cyl(0.045, 0.045, 0.14, 6, 'z', { z: 1.46 }), C.black); // flash hider
+    cg.add(box(0.24, 0.22, 0.3, { x: 0.2, y: -0.02, z: -0.05 }), C.olive); // ammunition can
+    cg.add(box(0.2, 0.2, 0.34, { x: -0.2, y: 0.02, z: 0.12 }), C.tan2); // sensor pod
+    cg.add(box(0.14, 0.1, 0.02, { x: -0.2, y: 0.04, z: 0.3 }), C.glass);
+    this.addMesh(this.crowsGun, cg);
+    this.crowsMuzzle = anchor(this.crowsGun, 0, 0, 1.55);
+    this.crowsEye = anchor(this.crowsGun, -0.2, 0.06, 0.2);
+
+    // ---- loader's M240 on its skate mount, behind the shield ----
+    this.loaderMg = new THREE.Group();
+    this.loaderMg.position.set(0.66, 0.88, -0.35);
+    this.turret.add(this.loaderMg);
+    const ls = new Parts();
+    ls.add(box(0.85, 0.42, 0.04, { y: 0.48, z: 0.42 }), C.tan2); // front shield
+    ls.add(box(0.26, 0.12, 0.03, { y: 0.62, z: 0.43 }), C.glass); // its vision block
+    ls.add(box(0.04, 0.38, 0.4, { x: 0.43, y: 0.46, z: 0.24, ry: -0.35 }), C.tan2); // side wings
+    ls.add(box(0.04, 0.38, 0.4, { x: -0.43, y: 0.46, z: 0.24, ry: 0.35 }), C.tan2);
+    ls.add(cyl(0.03, 0.03, 0.4, 5, 'y', { y: 0.2, z: 0.15 }), C.dark); // pintle
+    this.addMesh(this.loaderMg, ls);
+    this.loaderGun = new THREE.Group();
+    this.loaderGun.position.set(0, 0.42, 0.15);
+    this.loaderMg.add(this.loaderGun);
+    const lg = new Parts();
+    lg.add(box(0.08, 0.12, 0.6, { z: 0.02 }), C.black);
+    lg.add(cyl(0.018, 0.018, 0.62, 5, 'z', { z: 0.6 }), C.black);
+    lg.add(box(0.14, 0.12, 0.16, { x: 0.11, y: -0.02, z: 0 }), C.olive);
+    lg.add(box(0.05, 0.12, 0.2, { y: -0.08, z: -0.32 }), C.black); // stock
+    this.addMesh(this.loaderGun, lg);
+    this.loaderMuzzle = anchor(this.loaderGun, 0, 0, 0.93);
+    this.loaderEye = anchor(this.loaderMg, 0.18, 1.08, -0.62); // head out, over the shield
+    this.driverEye = anchor(this.hull, 0, 1.68, 2.25);
+    this.cdrEye = anchor(this.turret, -0.66, 1.75, -0.9);
+  }
+
+  pose(st) {
+    super.pose(st);
+    this.crows.rotation.y = st.crowsYaw || 0;
+    this.crowsGun.rotation.x = -(st.crowsPitch || 0);
+    this.loaderMg.rotation.y = st.loaderYaw || 0;
+    this.loaderGun.rotation.x = -(st.loaderPitch || 0);
+    // the recoil: the gun runs back into the turret and returns
+    this.gun.position.z = 2.1 - (st.recoil || 0) * 0.45;
+  }
+}
+
+// ------------------------------------------------------------------------------------------------
+// The enemy's main battle tank: a generic Soviet-pattern design (low hull, cast dome turret,
+// six large road wheels, a long 125 mm gun, explosive reactive armour bricks).
+
+function camo(base, k) { const c = new THREE.Color(base); c.offsetHSL(0, 0, (Math.sin(k * 12.9898) * 43758.5453 % 1) * 0.04); return c; }
+
+export class EnemyTankModel extends VehicleModel {
+  constructor(spec) {
+    super();
+    const hp = new Parts();
+    hp.add(profile([[2.95, 0.5], [3.45, 0.95], [2.3, 1.45], [-3.25, 1.5], [-3.45, 1.35], [-3.45, 0.6], [-3.1, 0.48]], 2.1), C.green);
+    for (const s of [1, -1]) {
+      hp.add(profile([[3.35, 1.0], [3.4, 1.06], [2.3, 1.45], [-3.25, 1.5], [-3.45, 1.4], [-3.45, 1.02]], 0.68, { x: s * 1.42 }), C.green2);
+      hp.add(profile([[3.0, 0.82], [3.2, 1.03], [-3.2, 1.03], [-3.2, 0.78]], 0.03, { x: s * 1.78 }), C.rubber); // rubber side skirt
+      hp.add(cyl(0.3, 0.3, 0.9, 8, 'x', { x: s * 0.55, y: 1.75, z: -3.25 }), C.green3); // fuel drums
+      hp.add(box(0.5, 0.25, 1.4, { x: s * 1.45, y: 1.58, z: -1.6 }), C.green3); // fender tanks
+    }
+    // reactive armour bricks on the glacis
+    for (let r = 0; r < 3; r++) for (let c = 0; c < 5; c++) {
+      hp.add(box(0.36, 0.08, 0.28, { x: -0.8 + c * 0.4, y: 1.29 - r * 0.1 + 0.08, z: 2.5 + r * 0.3, rx: 0.32 }), camo(C.green3, r * 5 + c));
+    }
+    hp.add(box(1.6, 0.06, 0.06, { y: 0.75, z: 3.3, rx: 0.6 }), C.dark); // dozer blade
+    hp.add(box(1.7, 0.04, 1.2, { y: 1.52, z: -2.4 }), C.dark); // engine deck
+    hp.add(cyl(1.05, 1.1, 0.1, 12, 'y', { y: 1.52, z: -0.2 }), C.green2);
+    this.addMesh(this.hull, hp);
+    this.hull.add(blob(4.2, 8));
+    this.gear = new RunningGear(gearFor(spec), spec.wheelX, C.green2, true);
+    this.hull.add(this.gear.group);
+
+    this.turret.position.set(0, 1.55, -0.2);
+    this.hull.add(this.turret);
+    const tp = new Parts();
+    const ring = (r, n, sx = 1, sz = 1, zo = 0) => Array.from({ length: n }, (_, i) => { const a = (i / n) * Math.PI * 2; return [Math.sin(a) * r * sx, Math.cos(a) * r * sz + zo]; });
+    tp.add(loft(ring(1.25, 12, 1, 1.15, 0.1), ring(1.1, 12, 1, 1.0, 0.05), 0, 0.35), C.green);
+    tp.add(loft(ring(1.1, 12, 1, 1.0, 0.05), ring(0.7, 12, 1, 0.75, -0.05), 0.35, 0.72), C.green);
+    // reactive armour on the turret front
+    for (const s of [1, -1]) for (let k = 0; k < 4; k++) tp.add(box(0.36, 0.3, 0.22, { x: s * (0.35 + k * 0.22), y: 0.42, z: 1.1 - k * 0.18, ry: s * (0.3 + k * 0.15) }), camo(C.green3, k));
+    // commander's cupola with the 12.7 mm machine gun, gunner's sight
+    tp.add(cyl(0.38, 0.42, 0.16, 9, 'y', { x: -0.5, y: 0.8, z: -0.1 }), C.green2);
+    tp.add(box(0.12, 0.12, 0.6, { x: -0.5, y: 1.0, z: 0.15 }), C.dark);
+    tp.add(cyl(0.025, 0.025, 1.0, 5, 'z', { x: -0.5, y: 1.02, z: 0.9 }), C.black);
+    tp.add(box(0.3, 0.26, 0.3, { x: 0.45, y: 0.82, z: 0.55 }), C.green2);
+    tp.add(box(0.22, 0.16, 0.03, { x: 0.45, y: 0.84, z: 0.71 }), C.glass);
+    // snorkel and stowage at the rear
+    tp.add(cyl(0.1, 0.1, 1.5, 6, 'x', { y: 0.4, z: -1.3 }), C.green3);
+    tp.add(box(1.4, 0.4, 0.3, { y: 0.3, z: -1.35 }), C.green2);
+    this.addMesh(this.turret, tp);
+    this.gun.position.set(0, 0.36, 1.15);
+    this.turret.add(this.gun);
+    const gp = new Parts();
+    gp.add(cyl(0.24, 0.26, 0.4, 10, 'z', { z: 0.1 }), C.green2);
+    gp.add(cyl(0.12, 0.105, 5.2, 8, 'z', { z: 2.9 }), C.green);
+    gp.add(cyl(0.155, 0.155, 0.6, 9, 'z', { z: 2.2 }), C.green3); // fume extractor
+    gp.add(cyl(0.065, 0.065, 0.02, 8, 'z', { z: 5.51 }), C.black);
+    this.addMesh(this.gun, gp);
+    this.muzzle = anchor(this.gun, 0, 0, 5.6);
+  }
+}
+
+// ------------------------------------------------------------------------------------------------
+// The enemy's infantry fighting vehicle: a low, sharp-nosed tracked hull and a small turret with
+// a 30 mm cannon and a missile launcher.
+
+export class IfvModel extends VehicleModel {
+  constructor(spec) {
+    super();
+    const hp = new Parts();
+    hp.add(profile([[3.2, 0.42], [3.5, 0.72], [1.6, 1.28], [-3.15, 1.45], [-3.3, 1.38], [-3.3, 0.5], [-3.0, 0.4]], 2.0), C.green);
+    for (const s of [1, -1]) {
+      hp.add(profile([[3.4, 0.9], [1.6, 1.28], [-3.15, 1.45], [-3.3, 1.38], [-3.3, 0.92]], 0.6, { x: s * 1.3 }), C.green2);
+      for (let k = 0; k < 4; k++) hp.add(box(0.06, 0.1, 0.1, { x: s * 1.6, y: 1.3, z: -0.4 - k * 0.6 }), C.glass); // firing ports
+    }
+    for (let k = 0; k < 6; k++) hp.add(box(1.9, 0.03, 0.05, { y: 0.9 + k * 0.06, z: 3.32 - k * 0.32 * 1.1, rx: 0.35 }), C.green3); // ribs on the nose
+    hp.add(box(1.2, 0.5, 0.06, { y: 1.0, z: -3.32 }), C.green3); // rear doors
+    hp.add(cyl(0.95, 1.0, 0.08, 10, 'y', { y: 1.42, z: 0.3 }), C.green2);
+    this.addMesh(this.hull, hp);
+    this.hull.add(blob(3.8, 7.5));
+    this.gear = new RunningGear(gearFor(spec), spec.wheelX, C.green2, false);
+    this.hull.add(this.gear.group);
+    this.turret.position.set(0, 1.45, 0.3);
+    this.hull.add(this.turret);
+    const tp = new Parts();
+    const oct = (r) => Array.from({ length: 8 }, (_, i) => { const a = ((i + 0.5) / 8) * Math.PI * 2; return [Math.sin(a) * r, Math.cos(a) * r]; });
+    tp.add(loft(oct(0.95), oct(0.62), 0, 0.5), C.green);
+    tp.add(cyl(0.09, 0.09, 1.1, 6, 'z', { x: 0.3, y: 0.62, z: -0.1 }), C.green3); // missile tube
+    tp.add(box(0.2, 0.2, 0.2, { x: -0.35, y: 0.55, z: 0.3 }), C.dark);
+    this.addMesh(this.turret, tp);
+    this.gun.position.set(0, 0.3, 0.75);
+    this.turret.add(this.gun);
+    const gp = new Parts();
+    gp.add(box(0.3, 0.26, 0.3, { z: 0.05 }), C.green2);
+    gp.add(cyl(0.04, 0.04, 2.3, 6, 'z', { z: 1.2 }), C.black);
+    gp.add(cyl(0.06, 0.06, 0.2, 6, 'z', { z: 2.3 }), C.black);
+    this.addMesh(this.gun, gp);
+    this.muzzle = anchor(this.gun, 0, 0, 2.45);
+  }
+}
+
+// ------------------------------------------------------------------------------------------------
+// A technical: a pickup with a heavy machine gun in the bed.
+
+export class TruckModel extends VehicleModel {
+  constructor(spec) {
+    super();
+    this.spec = spec;
+    const hp = new Parts();
+    hp.add(box(1.85, 0.5, 5.1, { y: 0.85 }), C.white); // body
+    hp.add(profile([[2.55, 0.95], [2.45, 1.2], [1.4, 1.25], [1.15, 1.85], [-0.1, 1.85], [-0.2, 1.1], [-0.2, 0.95]], 1.8), C.white); // cab
+    hp.add(box(1.7, 0.45, 0.03, { y: 1.55, z: 1.28, rx: 0.5 }), C.glass);
+    hp.add(box(1.82, 0.32, 0.04, { y: 1.55, z: -0.18 }), C.glass);
+    for (const s of [1, -1]) {
+      hp.add(box(0.03, 0.5, 2.4, { x: s * 0.92, y: 1.25, z: -1.4 }), C.white); // bed sides
+      hp.add(box(0.03, 0.32, 1.0, { x: s * 0.92, y: 1.52, z: 0.55 }), C.glass);
+      hp.add(box(0.2, 0.1, 0.05, { x: s * 0.7, y: 1.0, z: 2.56 }), C.light);
+    }
+    hp.add(box(1.85, 0.5, 0.03, { y: 1.25, z: -2.6 }), C.white);
+    hp.add(box(1.86, 0.18, 0.1, { y: 0.72, z: 2.58 }), C.dark); // bumper
+    // the gun's mount in the bed and its gunner
+    hp.add(cyl(0.05, 0.05, 0.9, 5, 'y', { y: 1.5, z: -1.3 }), C.dark);
+    hp.add(box(0.4, 0.55, 0.3, { y: 1.65, z: -1.85 }), C.khaki);
+    hp.add(box(0.22, 0.24, 0.22, { y: 2.06, z: -1.85 }), '#a07a5a');
+    this.addMesh(this.hull, hp);
+    this.hull.add(blob(2.6, 6));
+    this.turret.position.set(0, 1.95, -1.3);
+    this.hull.add(this.turret);
+    this.gun.position.set(0, 0, 0);
+    this.turret.add(this.gun);
+    const gp = new Parts();
+    gp.add(box(0.12, 0.14, 0.7), C.dark);
+    gp.add(cyl(0.025, 0.025, 1.1, 5, 'z', { z: 0.85 }), C.black);
+    gp.add(box(0.5, 0.35, 0.03, { y: 0.05, z: 0.3 }), C.steel);
+    this.addMesh(this.gun, gp);
+    this.muzzle = anchor(this.gun, 0, 0, 1.4);
+    // wheels, instanced
+    this.wheels = new THREE.InstancedMesh(roadWheelGeom(spec.wheelR, 0.3, C.steel, false), PAINT, 4);
+    this.wheels.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+    this.wheels.frustumCulled = false;
+    this.hull.add(this.wheels);
+  }
+  animate(st, near) {
+    if (!near) return;
+    let i = 0;
+    for (let k = 0; k < 2; k++) {
+      setRot(this.wheels, i++, this.spec.wheelX + 0.08, st.wheelL[k], this.spec.wheelZ[k], st.trackL / this.spec.wheelR);
+      setRot(this.wheels, i++, -this.spec.wheelX - 0.08, st.wheelR[k], this.spec.wheelZ[k], st.trackR / this.spec.wheelR);
+    }
+    this.wheels.instanceMatrix.needsUpdate = true;
+  }
+  wreck() { super.wreck(); this.wheels.material = BURNT; }
+}
+
+// ------------------------------------------------------------------------------------------------
+// Infantry: one merged figure each.
+
+let soldierGeom = null, rpgGeom = null;
+function soldier(rpg) {
+  const p = new Parts();
+  p.add(box(0.14, 0.82, 0.16, { x: 0.11, y: 0.41 }), C.khaki); // legs
+  p.add(box(0.14, 0.82, 0.16, { x: -0.11, y: 0.41 }), C.khaki);
+  p.add(box(0.44, 0.6, 0.26, { y: 1.12 }), '#7c6f4e'); // torso and vest
+  p.add(box(0.2, 0.22, 0.22, { y: 1.55 }), '#a07a5a'); // head
+  p.add(box(0.26, 0.1, 0.28, { y: 1.68 }), C.green2); // helmet
+  p.add(box(0.12, 0.5, 0.12, { x: 0.27, y: 1.15, rx: -0.9 }), '#7c6f4e'); // arms forward
+  p.add(box(0.12, 0.5, 0.12, { x: -0.27, y: 1.15, rx: -0.9 }), '#7c6f4e');
+  if (rpg) p.add(cyl(0.05, 0.05, 1.1, 6, 'z', { x: 0.18, y: 1.5, z: 0.1 }), C.green3), p.add(cyl(0.1, 0.04, 0.3, 6, 'z', { x: 0.18, y: 1.5, z: 0.72 }), C.green2);
+  else p.add(box(0.05, 0.08, 0.8, { x: 0.05, y: 1.25, z: 0.35 }), C.black);
+  return p.geometry();
+}
+export function makeSoldier(rpg) {
+  if (!soldierGeom) { soldierGeom = soldier(false); rpgGeom = soldier(true); }
+  const g = new THREE.Group();
+  const m = new THREE.Mesh(rpg ? rpgGeom : soldierGeom, PAINT);
+  m.castShadow = true;
+  g.add(m);
+  g.userData.body = m;
+  return g;
+}
