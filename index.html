@@ -17,6 +17,7 @@
 
   <div id="hud" class="hidden" data-station="gunner">
     <canvas id="overlay"></canvas>
+    <canvas id="minimap" class="nsq"></canvas>
     <div id="map-wrap" class="hidden">
       <canvas id="map"></canvas>
       <div id="sq-btns">
@@ -110,6 +111,7 @@
     <div class="opts">
       <label>Difficulty <select id="o-diff"><option value="easy">Easy: tougher tank, quicker loader</option><option value="normal">Normal</option><option value="hard">Hard: the enemy hurts</option></select></label>
       <label>Fire control <select id="o-fcs"><option value="auto">Automatic: ranges as you aim</option><option value="manual">Manual: press LASE</option></select></label>
+      <label>Minimap <select id="o-minimap"><option value="1">Shown</option><option value="0">Hidden</option></select></label>
       <label>Target markers <select id="o-markers"><option value="1">Bracket spotted enemies</option><option value="0">Off (find them yourself)</option></select></label>
       <label>Stick position <select id="o-stickmode"><option value="fixed">Fixed in place</option><option value="floating">Floats to where you touch</option></select></label>
       <label>Aim <select id="o-invert"><option value="0">Stick up = aim up</option><option value="1">Stick up = aim down</option></select></label>

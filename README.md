@@ -20,6 +20,7 @@ Take any seat with the tabs at the top right; the computer crew mans the others.
 | **LDR** Loader | Head out over the hatch behind the M240 on its skate mount |
 | **PLT** Platoon | Tactical map: tap to send the platoon (in WEDGE, LINE, COLUMN or ECHELON), FOLLOW ME, HOLD, WEAPONS FREE / HOLD FIRE, SPEED, and whether your own tank goes too |
 
+A heading-up minimap (400 m) sits on the left of the HUD at every station but the platoon map.
 At the weapon stations a pad at the bottom gives orders to the driver: MOVE (tap again for faster),
 STOP, BACK, and ◀ ▶ to turn. VIEW switches between the sight and the outside view.
 

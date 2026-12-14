@@ -9,6 +9,7 @@ export const DEFAULTS = {
   difficulty: 'normal', // 'easy' | 'normal' | 'hard': damage taken, the loader's speed
   fcs: 'auto', // 'auto': the laser ranges as you aim and when you fire; 'manual': press LASE
   markers: true, // brackets on spotted enemies
+  minimap: true, // the round map on the HUD
   quality: 'medium',
   volume: 0.8,
   haptics: true,

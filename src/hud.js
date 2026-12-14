@@ -5,6 +5,8 @@
 import * as THREE from 'three';
 import { AMMO } from './ballistics.js';
 import { settings } from './storage.js';
+import { WORLD } from './terrain.js';
+import { ROADS } from './world.js';
 
 const $ = (id) => document.getElementById(id);
 
@@ -46,6 +48,9 @@ export class Hud {
       this.turretIcon(x, 172, 40);
     }
     $('map-wrap').classList.toggle('hidden', s !== 'squad');
+    const mm = s !== 'squad' && settings().minimap;
+    $('minimap').classList.toggle('hidden', !mm);
+    if (mm) this.minimap();
     // the status panel
     const kmh = Math.round(Math.abs(st.speed) * 3.6);
     this.set('spd', `${kmh}<small> KM/H ${st.speed < -0.2 ? 'R' : Math.abs(st.speed) < 0.2 ? 'N' : 'D'}</small>`);
@@ -71,6 +76,102 @@ export class Hud {
     if (!P.alive) warn = 'KNOCKED OUT';
     else if (hp < 0.3) warn = 'ARMOUR CRITICAL';
     this.set('warn', warn);
+  }
+
+  /**
+   * The minimap: 400 m round the tank, turned so the way you're looking is up. The ground's relief
+   * (the platoon map's), roads, buildings, the platoon, enemies the platoon has seen in the last
+   * few seconds, the mission's objectives, and your turret's line and field of view.
+   */
+  minimap() {
+    const g = this.game, c = g.crew, st = g.player.st, cv = $('minimap');
+    const dpr = Math.min(2, devicePixelRatio || 1);
+    const S = cv.clientWidth || 112;
+    if (cv.width !== Math.round(S * dpr)) { cv.width = cv.height = Math.round(S * dpr); }
+    const x = cv.getContext('2d');
+    x.setTransform(dpr, 0, 0, dpr, 0, 0);
+    x.clearRect(0, 0, S, S);
+    const R = S / 2, range = 400, k = (R - 3) / range;
+    const yaw = c.station === 'commander' ? c.crowsYaw : c.station === 'gunner' ? st.aimYaw : c.station === 'driver' ? st.heading : st.heading + st.turretYaw + c.loaderYaw;
+    // world → north-up map round the tank: east (-x) right, north (+z) up
+    const mx = (wx) => -(wx - st.x) * k, my = (wz) => -(wz - st.z) * k;
+    x.save();
+    x.translate(R, R);
+    x.beginPath(); x.arc(0, 0, R - 1, 0, Math.PI * 2); x.clip();
+    x.fillStyle = 'rgba(20,24,16,0.75)'; x.fillRect(-R, -R, S, S);
+    x.rotate(yaw); // the view's direction up
+    const sq = g.squad;
+    if (!sq.bg) sq.background();
+    const span = WORLD.size * 0.9;
+    x.globalAlpha = 0.8;
+    x.drawImage(sq.bg, (st.x - span / 2) * k, (st.z - span / 2) * k, span * k, span * k);
+    x.globalAlpha = 1;
+    // roads
+    x.strokeStyle = 'rgba(105,80,52,0.9)'; x.lineWidth = 2;
+    for (const r of ROADS) { x.beginPath(); r.forEach(([wx, wz], i) => (i ? x.lineTo(mx(wx), my(wz)) : x.moveTo(mx(wx), my(wz)))); x.stroke(); }
+    // buildings
+    x.fillStyle = 'rgba(95,78,60,0.95)';
+    for (const b of g.world.buildings) {
+      if (!b.alive || Math.abs(b.x - st.x) > range + 20 || Math.abs(b.z - st.z) > range + 20) continue;
+      x.save(); x.translate(mx(b.x), my(b.z)); x.rotate(b.rot);
+      x.fillRect(-b.hw * k, -b.hd * k, Math.max(1.5, b.hw * 2 * k), Math.max(1.5, b.hd * 2 * k));
+      x.restore();
+    }
+    // the mission's objectives, and where to go next
+    for (const o of g.mission.marks ? g.mission.marks(g) : []) {
+      x.strokeStyle = o.color || '#ffd24a'; x.lineWidth = 1.5;
+      x.beginPath(); x.arc(mx(o.x), my(o.z), Math.max(4, (o.r || 60) * k), 0, Math.PI * 2); x.stroke();
+    }
+    const q = g.mission.cue && g.mission.cue(g);
+    if (q) {
+      // past the edge, pinned to the rim
+      let px = mx(q.x), py = my(q.z);
+      const d = Math.hypot(px, py), lim = R - 6;
+      if (d > lim) { px *= lim / d; py *= lim / d; }
+      x.fillStyle = '#ffb030'; x.beginPath(); x.arc(px, py, 4, 0, Math.PI * 2); x.fill();
+    }
+    const tri = (wx, wz, h, size, fill) => {
+      x.save(); x.translate(mx(wx), my(wz)); x.rotate(-h);
+      x.fillStyle = fill; x.beginPath(); x.moveTo(0, -size); x.lineTo(size * 0.7, size * 0.8); x.lineTo(-size * 0.7, size * 0.8); x.closePath(); x.fill();
+      x.restore();
+    };
+    // enemies the platoon has seen in the last few seconds
+    for (const e of g.units) {
+      if (e.side !== 'red' || !e.alive) continue;
+      const t = sq.seen.get(e);
+      if (t === undefined || g.time - t > 6) continue;
+      if (Math.hypot(e.st.x - st.x, e.st.z - st.z) > range * 1.1) continue;
+      x.save(); x.translate(mx(e.st.x), my(e.st.z)); x.rotate(Math.PI / 4 - yaw);
+      x.fillStyle = g.crew.designated === e ? '#ffd24a' : '#ff4a3a';
+      const s = e.kind === 'enemyTank' ? 3.6 : 3;
+      x.fillRect(-s, -s, s * 2, s * 2);
+      x.restore();
+    }
+    // the platoon
+    for (const u of sq.members) if (u !== g.player && u.alive) tri(u.st.x, u.st.z, u.st.heading, 4.5, '#3a8ad8');
+    x.restore();
+    // our tank at the centre: the field of view, the turret's line, the hull
+    x.save();
+    x.translate(R, R);
+    const fov = g.camera.fov * Math.PI / 180 * (innerWidth / innerHeight) / 2;
+    x.fillStyle = 'rgba(255,240,200,0.12)';
+    x.beginPath(); x.moveTo(0, 0); x.arc(0, 0, R, -Math.PI / 2 - fov, -Math.PI / 2 + fov); x.closePath(); x.fill();
+    const gunRel = st.heading + st.turretYaw - yaw;
+    x.strokeStyle = '#ffe08a'; x.lineWidth = 1.5;
+    x.beginPath(); x.moveTo(0, 0); x.lineTo(-Math.sin(gunRel) * 13, -Math.cos(gunRel) * 13); x.stroke();
+    x.rotate(-(st.heading - yaw));
+    x.fillStyle = '#7fd0ff'; x.strokeStyle = '#0a1a2a'; x.lineWidth = 1;
+    x.beginPath(); x.moveTo(0, -6); x.lineTo(4.5, 5); x.lineTo(-4.5, 5); x.closePath(); x.fill(); x.stroke();
+    x.restore();
+    // the rim, north, the scale
+    x.strokeStyle = 'rgba(240,235,210,0.6)'; x.lineWidth = 1.5;
+    x.beginPath(); x.arc(R, R, R - 1, 0, Math.PI * 2); x.stroke();
+    const na = yaw - Math.PI / 2; // where north is round the rim
+    x.fillStyle = '#ffd24a'; x.font = 'bold 9px monospace'; x.textAlign = 'center'; x.textBaseline = 'middle';
+    x.fillText('N', R + Math.cos(na) * (R - 8), R + Math.sin(na) * (R - 8));
+    x.fillStyle = 'rgba(240,235,210,0.7)'; x.font = '8px monospace';
+    x.fillText(`${range} m`, R, S - 9);
+    x.textBaseline = 'alphabetic';
   }
 
   /** The gunner's primary sight. */
