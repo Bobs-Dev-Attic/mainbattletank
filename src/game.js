@@ -405,9 +405,12 @@ export class Game {
     if (big) {
       this.effects.mainGunBlast(p, d, groundHeight(p.x, p.z));
       u.st.recoil = 1;
-      // the hull rocks back from the recoil
-      u.st.pitchVel -= 0.35 * Math.cos(u.st.turretYaw);
-      u.st.rollVel -= 0.35 * Math.sin(u.st.turretYaw);
+      // the whole tank jolts and the hull rocks back on its suspension from the recoil
+      u.st.shake = 1;
+      u.st.pitchVel -= 0.7 * Math.cos(u.st.turretYaw);
+      u.st.rollVel -= 0.7 * Math.sin(u.st.turretYaw);
+      if (mine) this.vibrate([70, 30, 45]);
+      else this.nearby(p, 80, 25);
       const inside = mine && this.crew.view === 'inside' && this.crew.station !== 'loader' && this.crew.station !== 'squad';
       if (inside) play('main_gun_interior', { vol: 1 });
       else play(u.kind === 'abrams' ? (mine ? 'main_gun' : 'main_gun_distant') : 'enemy_cannon', { at: p, ref: mine ? 1000 : 60, near: mine });
@@ -445,6 +448,7 @@ export class Game {
       u.mgN++;
       this.combat.fire(u, key, p, d, which === 'loader' ? 0.004 : 0.0025, u.mgN % 4 === 0);
       if (u.mgN % 2 === 0) this.effects.smallFlash(p, d);
+      if (mine) { u.st.shake = Math.max(u.st.shake || 0, which === 'cal50' ? 0.3 : 0.18); if (u.mgN % 3 === 0) this.vibrate(12); }
       play(which === 'cal50' ? 'm2_shot' : 'm240_shot', mine ? { vol: 0.55 } : { at: p, ref: 40, vol: 0.6 });
       if (mine && u.mgN % 20 === 0) play('brass', { vol: 0.3 });
     }
@@ -473,6 +477,24 @@ export class Game {
   // ---------------------------------------------------------------------------------------------
   // Damage
 
+  /** Buzz the phone (Android), if vibration is on. */
+  vibrate(pattern) {
+    if (settings().haptics && navigator.vibrate) { try { navigator.vibrate(pattern); } catch { /* not allowed */ } }
+  }
+
+  /** A blast near the player's tank is felt through the hull. */
+  nearby(p, range, ms) {
+    const st = this.player && this.player.st;
+    if (!st) return;
+    const d = Math.hypot(p.x - st.x, p.z - st.z);
+    if (d < range) {
+      const k = 1 - d / range;
+      this.crew.shake = Math.max(this.crew.shake, k * 0.8);
+      st.shake = Math.max(st.shake || 0, k * 0.5);
+      this.vibrate(Math.round(ms * k) + 10);
+    }
+  }
+
   damageUnit(u, dmg, by, info) {
     if (!u.alive) return;
     if (u === this.player) dmg *= this.assistDmg;
@@ -482,6 +504,8 @@ export class Game {
     if (u === this.player && dmg > 2) {
       const c = this.crew;
       c.hurt = Math.min(1, dmg / 120); c.shake = Math.max(c.shake, Math.min(1.2, dmg / 100));
+      u.st.shake = Math.max(u.st.shake || 0, Math.min(1, dmg / 60));
+      this.vibrate(dmg > 40 ? [160, 40, 90] : 40);
       if (dmg > 40) {
         this.voice('vo_hit');
         play('hit_armor', { vol: 1 });
@@ -499,7 +523,9 @@ export class Game {
     u.alive = false; u.hp = 0; u.wreckHittable = true;
     u.model.wreck();
     const p = u.model.turret.getWorldPosition(new THREE.Vector3());
-    this.effects.explosion(p, u.kind === 'truck' ? 0.8 : 1.4);
+    const tint = u.kind === 'abrams' ? '#b49c6c' : u.kind === 'truck' ? '#d9d2bf' : '#56603f';
+    this.effects.explosion(p, u.kind === 'truck' ? 0.8 : 1.4, { color: new THREE.Color(tint), smoulder: 60 });
+    this.nearby(p, 150, 90);
     this.effects.burn(u.model.turret, u.kind === 'truck' ? 40 : 90, u.kind === 'truck' ? 0.7 : 1.2);
     play('explosion_big', { at: p, ref: 80 });
     u.st.mobility = 0;

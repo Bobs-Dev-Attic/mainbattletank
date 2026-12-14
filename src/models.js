@@ -180,6 +180,13 @@ class VehicleModel {
   pose(st) {
     this.root.position.set(st.x, st.y, st.z);
     this.root.rotation.set(-st.pitch, st.heading, st.roll);
+    // firing the gun (or a heavy hit) shakes the whole tank: a sharp jolt that buzzes away
+    const sh = st.shake || 0;
+    if (sh > 0.01) {
+      const k = sh * sh, r = Math.random;
+      this.root.position.x += (r() - 0.5) * 0.09 * k; this.root.position.y += (r() - 0.5) * 0.06 * k; this.root.position.z += (r() - 0.5) * 0.09 * k;
+      this.root.rotation.x += (r() - 0.5) * 0.024 * k; this.root.rotation.z += (r() - 0.5) * 0.024 * k; this.root.rotation.y += (r() - 0.5) * 0.008 * k;
+    }
     this.turret.rotation.y = st.turretYaw;
     this.gun.rotation.x = -st.gunPitch;
   }

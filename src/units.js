@@ -76,6 +76,7 @@ export class Unit {
     }
     drive(st, this.input, dt, groundHeight);
     aimTurret(st, dt);
+    st.shake = Math.max(0, (st.shake || 0) - dt * 1.8);
     this.reload = Math.max(0, this.reload - dt);
     // dust behind the tracks
     const sp = Math.abs(st.speed);

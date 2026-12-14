@@ -135,6 +135,7 @@ const OPT = [
   ['o-sens', 'sensitivity', Number, String],
   ['o-quality', 'quality', String, String],
   ['o-vol', 'volume', Number, String],
+  ['o-haptics', 'haptics', ...bool],
   ['o-auto', 'autoUpdate', ...bool],
 ];
 function openOptions() {

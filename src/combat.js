@@ -104,7 +104,7 @@ export class Combat {
     const P = new THREE.Vector3(hit.p.x, hit.p.y, hit.p.z);
     const heavy = a.size >= 85;
     if (hit.kind === 'ground' || hit.kind === 'building') {
-      if (a.splash > 2) { fx.explosion(P, a.splash > 8 ? 1 : 0.6, null); play('explosion_small', { at: P, ref: 40 }); }
+      if (a.splash > 2) { fx.explosion(P, a.splash > 8 ? 1 : 0.6); play('explosion_small', { at: P, ref: 40 }); g.nearby(P, 60, 40); }
       else if (heavy) { fx.impact(P, 'ground', 1.4); play('impact_ground', { at: P, ref: 30 }); }
       else fx.impact(P, 'small');
       if (hit.kind === 'building') g.damageBuilding(hit.building, heavy ? a.dmg : a.dmg * 0.3, P);
