@@ -1,5 +1,27 @@
 # Changelog
 
+## 0.4.12
+- The commander's hand-off is a proper fire command now: "Gunner, sabot, tank!" for a tank,
+  "Gunner, HEAT, PC!" (four takes) for a fighting vehicle or truck, "Gunner, coax, troops!" (four
+  takes) for infantry, and the gunner answers
+  "Identified!" (four takes) once the commander has finished, then fires. The lines no longer
+  cut each other off.
+- When DESIG finds nothing under the commander's sight, the gunner says "No target!" (four takes).
+- Damage reports are spoken after the hit call, instead of a buzzer: "Track damaged!" from the
+  driver, "Turret drive's out!" from the gunner (four takes each), and "Bail out!" (four takes)
+  when the tank is knocked out.
+- In the tank battle each wave is called on the radio: "Contact! Enemy armour, north!" (four
+  takes). Holding the line, every wave is called by direction ("Enemy advancing, east / west /
+  centre!") and a breach by "Enemy vehicle through the line!", four takes each.
+- On the practice range the range officer now speaks: "Drive through the orange gates." at the
+  start, "Firing point. Stop and engage." at each firing point and "Targets down. Drive on."
+  once they are cleared.
+- "Target! Cease fire." is spoken on every kill (four takes), and only once per kill: it was
+  shown twice when the gunner's target died.
+- "We're hit!" is spoken when a round strikes the tank (four takes); the damage report follows it.
+- "Contact front!" (four takes) is called when an enemy gun opens fire, at most every 45 seconds
+  and never over another call.
+
 ## 0.4.11
 - The loader calls "HEAT up!" (four takes) when a HEAT round is ready, so every round type now
   has its own call; and four more takes of "Sabot up!" (eight in all).

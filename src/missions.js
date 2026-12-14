@@ -3,7 +3,7 @@
 import { lineOfSight, groundHeight, FLATS } from './terrain.js';
 import { hitBuilding } from './world.js';
 import { Parts, PAINT, box } from './geom.js';
-import { play } from './audio.js';
+import { play, hasRecording } from './audio.js';
 
 const rnd = Math.random;
 
@@ -49,6 +49,12 @@ const playerDead = (g) => !g.player.alive && { win: false, text: 'Your tank was 
 const mmss = (t) => `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, '0')}`;
 
 
+// a radio call: the text and squelch (or buzzer) now, then the recorded voice where there is one
+function radioCall(g, text, id, cue = 'radio') {
+  g.say(text, cue);
+  if (hasRecording(id)) setTimeout(() => g.running && play(id, { vol: 0.9 }), 450);
+}
+
 // ---- the practice range: a driving course through gates, with two firing points ----------
 function gateMesh(x, z, h) {
   const p = new Parts();
@@ -78,7 +84,7 @@ function practiceSetup(g) {
     px = x; pz = z;
   }
   pr.gates[0].m.visible = true; pr.gates[1].m.visible = true;
-  g.say('DRIVE THROUGH THE ORANGE GATES.');
+  radioCall(g, 'DRIVE THROUGH THE ORANGE GATES.', 'vo_range_gates');
 }
 
 /** Targets for a firing point: hulks out in the desert, one moving, and pop-up infantry. */
@@ -119,7 +125,7 @@ function practiceUpdate(g) {
   if (pr.fire) {
     if (pr.fire.some((t) => t.alive)) return null;
     pr.fire = null;
-    g.say('TARGETS DOWN. TAKE THE DRIVER\'S SEAT AND DRIVE ON.', 'radio');
+    radioCall(g, 'TARGETS DOWN. TAKE THE DRIVER\'S SEAT AND DRIVE ON.', 'vo_range_clear');
     pr.gates[pr.gate].m.visible = true;
     if (pr.gates[pr.gate + 1]) pr.gates[pr.gate + 1].m.visible = true;
     return null;
@@ -133,7 +139,7 @@ function practiceUpdate(g) {
     if (gt.fp) {
       pr.fire = practiceTargets(g, gt, gt.fp === 'B');
       g.crew.drv = 'stop';
-      g.say(`FIRING POINT ${gt.fp}: STOP. GUNNER'S SEAT (GNR): MAIN GUN ON THE VEHICLES, COAX ON THE INFANTRY.`, 'radio');
+      radioCall(g, `FIRING POINT ${gt.fp}: STOP. GUNNER'S SEAT (GNR): MAIN GUN ON THE VEHICLES, COAX ON THE INFANTRY.`, 'vo_range_fire');
       return null;
     }
     if (pr.gate >= pr.gates.length) {
@@ -228,7 +234,7 @@ export const MISSIONS = {
         for (let i = 0; i < n; i++) enemy(g, 'enemyTank', cx + (i - n / 2) * 70, 1250 + rnd() * 100, route);
         for (let i = 0; i < g.wave; i++) enemy(g, 'ifv', cx + (i - 1) * 90, 1400, route);
         g.say(`WAVE ${g.wave}: ${n} TANKS AND ${g.wave} IFVS, NORTH!`, 'radio');
-        setTimeout(() => g.running && g.voice('vo_contact'), 1500);
+        setTimeout(() => g.running && g.voice(hasRecording('vo_enemy_armor_north') ? 'vo_enemy_armor_north' : 'vo_contact'), 1500);
       }
       if (g.wave >= 3 && aliveRed(g) === 0) return { win: true, text: 'The enemy armour is destroyed. The valley is ours.' };
       return null;
@@ -281,13 +287,14 @@ export const MISSIONS = {
         const route = [{ x: side * 0.6, z: 300 }, { x: side * 0.2, z: -400, speed: 0.6 }, { x: 0, z: -1050 }];
         const k = rnd();
         for (let i = 0; i < 2 + Math.floor(g.time / 100); i++) enemy(g, k < 0.4 ? 'enemyTank' : k < 0.75 ? 'ifv' : 'truck', side + (i - 1) * 60, 1300, route);
-        g.say(`ENEMY ADVANCING, ${side < 0 ? 'EAST' : side > 0 ? 'WEST' : 'CENTRE'}!`, 'radio');
+        const dir = side < 0 ? 'east' : side > 0 ? 'west' : 'centre';
+        radioCall(g, `ENEMY ADVANCING, ${dir.toUpperCase()}!`, `vo_enemy_${dir}`);
       }
       // an enemy that reaches the base is through the line: it counts against you and leaves the field
       for (const u of g.units) {
         if (u.side === 'red' && u.alive && Math.hypot(u.st.x, u.st.z + 1050) < 160) {
           g.breach++; u.alive = false; g.world.scene.remove(u.model.root);
-          g.say('ENEMY VEHICLE THROUGH THE LINE!', 'warning');
+          radioCall(g, 'ENEMY VEHICLE THROUGH THE LINE!', 'vo_breakthrough', 'warning');
         }
       }
       g.units = g.units.filter((u) => u.alive || u.model.root.parent);

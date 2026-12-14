@@ -61,3 +61,30 @@ vo_he_low_01…04.mp3        vo_he_low_00001…4: the loader's "HE low!", said w
                            left. Prepared as vo_driver_move.
 vo_he_out_01…04.mp3        vo_he_out_00001…4: the loader's "HE out!", said when the last HE round goes
                            into the breech. Prepared as vo_driver_move.
+vo_identified_01…04.mp3    vo_identified_00001…4: the gunner's "Identified!" Prepared as vo_driver_move.
+vo_gunner_heat_pc_01…04.mp3  vo_gunner_heat_pc_00001…4: the commander's "Gunner, HEAT, PC!", for an
+                           IFV or a truck. Prepared as vo_driver_move.
+vo_no_target_01…04.mp3     vo_no_target_00001…4: the gunner's "No target!" Prepared as vo_driver_move.
+vo_gunner_coax_troops_01…04.mp3  vo_gunner_coax_troops_00001…4: the commander's "Gunner, coax, troops!",
+                           for infantry. Prepared as vo_driver_move.
+vo_track_damaged_01…04.mp3  vo_track_damaged_00001…4: the driver's "Track damaged!" Prepared as
+                           vo_driver_move.
+vo_turret_damaged_01…04.mp3  vo_turret_damaged_00001…4: the gunner's "Turret drive's out!" Prepared as
+                           vo_driver_move.
+vo_knocked_out_01…04.mp3   vo_knocked_out_00001…4: "Bail out!", when the tank is knocked out. Prepared
+                           as vo_driver_move.
+vo_enemy_armor_north_01…04.mp3  vo_enemy_armor_north_00001…4: the radio's "Contact! Enemy armour,
+                           north!", as each wave appears in the tank battle. Prepared as
+                           vo_driver_move.
+vo_enemy_east_01…04.mp3    vo_enemy_east_00001…4: the radio's "Enemy advancing, east!" (hold the line).
+                           Prepared as vo_driver_move (takes 1 and 2 lost ~0.9 s of silence).
+vo_enemy_west_01…04.mp3    vo_enemy_west_00001…4: "Enemy advancing, west!" (hold the line).
+vo_enemy_centre_01…04.mp3  vo_enemy_centre_00001…4: "Enemy advancing, centre!" (hold the line).
+vo_breakthrough_01…04.mp3  vo_breakthrough_00001…4: "Enemy vehicle through the line!" (hold the line).
+vo_range_gates_01…04.mp3   vo_range_gates_00001…4: range officer, "Drive through the orange gates."
+vo_range_fire_01…04.mp3    vo_range_fire_00001…4: range officer, "Firing point. Stop and engage."
+vo_range_clear_01…04.mp3   vo_range_clear_00001…4: range officer, "Targets down. Drive on."
+                           All prepared as vo_driver_move.
+vo_contact_01…04.mp3       vo_contact_00001…4: "Contact front!", when an enemy gun opens fire.
+vo_target_01…04.mp3        vo_target_00001…4: "Target! Cease fire." on a kill.
+vo_hit_01…04.mp3           vo_hit_00001…4: "We're hit!" when a round strikes the tank.

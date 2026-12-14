@@ -17,7 +17,7 @@ import { AMMO, superElevation, flightTime, armourDamage } from './ballistics.js'
 import { groundHeight } from './terrain.js';
 import { hitBuilding, collapse, clearAlong, liftClear, holeIn, scorch, crumble } from './world.js';
 import { gunWorld } from './vehicle.js';
-import { play, mixLoops, setListener, freshLoops, hasRecording } from './audio.js';
+import { play, mixLoops, setListener, freshLoops, hasRecording, voiceRemaining } from './audio.js';
 import { settings, recordScore } from './storage.js';
 
 const wrap = (a) => Math.atan2(Math.sin(a), Math.cos(a));
@@ -28,7 +28,7 @@ export const STATION_NAMES = { driver: 'DRIVER', gunner: 'GUNNER', commander: 'C
 const ZOOMS = { gunner: [18, 5.5, 2.2], commander: [32, 9], loader: [62], driver: [72] };
 const VALUE = { abrams: 0, enemyTank: 500, ifv: 300, truck: 150, soldier: 25 };
 const VOICE = {
-  vo_gunner_sabot: 'GUNNER, SABOT, TANK!', vo_identified: 'IDENTIFIED!', vo_up: 'UP!', vo_fire: 'FIRE!',
+  vo_gunner_sabot: 'GUNNER, SABOT, TANK!', vo_enemy_armor_north: 'CONTACT! ENEMY ARMOUR, NORTH!', vo_gunner_heat_pc: 'GUNNER, HEAT, PC!', vo_gunner_coax_troops: 'GUNNER, COAX, TROOPS!', vo_no_target: 'GUNNER: NO TARGET', vo_identified: 'IDENTIFIED!', vo_up: 'UP!', vo_fire: 'FIRE!',
   vo_on_the_way: 'ON THE WAY!', vo_target: 'TARGET! CEASE FIRE.', vo_contact: 'CONTACT FRONT!', vo_hit: "WE'RE HIT!",
   vo_driver_move: 'DRIVER, MOVE OUT.', vo_driver_stop: 'DRIVER, STOP.', vo_driver_back: 'DRIVER, BACK UP.',
   vo_roger: 'ROGER, WILCO.', vo_moving: 'MOVING NOW.',
@@ -133,6 +133,14 @@ export class Game {
     else if (sound) play(sound, { vol: 0.9 });
   }
   voice(id) { this.say(VOICE[id] || id, id); }
+  /** A crew report: shown now, spoken (if recorded, else the warning buzzer) once the line
+   *  playing has finished, so it doesn't cut it off. */
+  report(text, id) {
+    this.msgs.push({ text, t: 0 });
+    if (this.msgs.length > 4) this.msgs.shift();
+    if (!hasRecording(id)) { play('warning', { vol: 0.9 }); return; }
+    setTimeout(() => { if (this.running) play(id, { vol: 0.9 }); }, (voiceRemaining() + 0.1) * 1000);
+  }
 
   // ---------------------------------------------------------------------------------------------
   // The frame
@@ -382,13 +390,19 @@ export class Game {
     }
     play('ui_click', { vol: 0.6 });
     if (best) {
-      P.ai.forced = best; P.ai.target = best; P.ai.fireDelay = 1.6;
+      P.ai.forced = best; P.ai.target = best;
       c.designated = best;
-      const tank = best.kind === 'enemyTank';
+      const tank = best.kind === 'enemyTank', pc = best.kind === 'ifv' || best.kind === 'truck';
       if (best.st) { this.crew.next = tank ? 'sabot' : 'heat'; }
-      this.voice(tank ? 'vo_gunner_sabot' : 'vo_fire');
-      setTimeout(() => { if (this.running && P.alive) this.voice('vo_identified'); }, 1100);
-    } else this.say('GUNNER: NO TARGET');
+      // the fire command: "Gunner, sabot, tank!", "Gunner, HEAT, PC!", "Gunner, coax, troops!"
+      // (each if recorded), else "Fire!"
+      const cmd = tank ? 'vo_gunner_sabot' : pc ? 'vo_gunner_heat_pc' : !best.st ? 'vo_gunner_coax_troops' : 'vo_fire';
+      this.voice(cmd === 'vo_gunner_sabot' || hasRecording(cmd) ? cmd : 'vo_fire');
+      // the gunner answers when the commander has finished, and fires a moment into his answer
+      const answer = Math.max(1.1, voiceRemaining() + 0.15);
+      P.ai.fireDelay = answer + 1.2;
+      setTimeout(() => { if (this.running && P.alive) this.voice('vo_identified'); }, answer * 1000);
+    } else this.voice('vo_no_target');
   }
 
   // ---------------------------------------------------------------------------------------------
@@ -398,6 +412,11 @@ export class Game {
   fireGun(u, key) {
     const c = this.crew;
     const mine = u === this.player;
+    // an enemy gun opening up gets "Contact front!", unless the crew is already talking
+    if (u.side === 'red') {
+      const since = this.time - (this.contactAt ?? -1e9);
+      if (since > 45 || since < 0) { this.contactAt = this.time; if (voiceRemaining() < 0.3) this.voice('vo_contact'); }
+    }
     if (mine) {
       if (!c.loaded) return false;
       key = c.loaded;
@@ -539,8 +558,8 @@ export class Game {
         play('hit_armor', { vol: 1 });
         // something inside may break
         if (info.through && Math.random() < 0.5) {
-          if (Math.random() < 0.5 && u.st.mobility > 0.5) { u.st.mobility = 0.45; this.say('DRIVER: TRACK DAMAGED!', 'warning'); }
-          else if (u.spec.turretRate > 0.4) { u.spec = { ...u.spec, turretRate: 0.3 }; this.say('GUNNER: TURRET DRIVE DAMAGED!', 'warning'); }
+          if (Math.random() < 0.5 && u.st.mobility > 0.5) { u.st.mobility = 0.45; this.report('DRIVER: TRACK DAMAGED!', 'vo_track_damaged'); }
+          else if (u.spec.turretRate > 0.4) { u.spec = { ...u.spec, turretRate: 0.3 }; this.report('GUNNER: TURRET DRIVE DAMAGED!', 'vo_turret_damaged'); }
         }
       } else if (dmg > 2 && info.ammo.size >= 85) play('ricochet', { vol: 0.8 });
     }
@@ -569,11 +588,11 @@ export class Game {
       this.tossed.push({ obj, v: new THREE.Vector3((Math.random() - 0.5) * 6, 12 + Math.random() * 8, (Math.random() - 0.5) * 6), w: new THREE.Vector3(Math.random() * 3, Math.random() * 2, Math.random() * 3) });
       this.effects.explosion(p, 2);
     }
-    if (u === this.player) { this.say('THE TANK IS KNOCKED OUT!'); return; }
+    if (u === this.player) { this.report('THE TANK IS KNOCKED OUT! BAIL OUT!', 'vo_knocked_out'); return; }
     if (u.side === 'red') {
       this.kills[u.kind] = (this.kills[u.kind] || 0) + 1;
       this.score += VALUE[u.kind];
-      if (by === this.player) { this.score += 50; if (this.crew.designated === u) this.crew.designated = null; this.voice('vo_target'); }
+      if (by === this.player) { this.score += 50; if (this.crew.designated === u) this.crew.designated = null; if (this.player.ai.forced === u) this.player.ai.forced = null; this.voice('vo_target'); }
       else if (by && by.side === 'blue') this.say(`${by.name}: TARGET DESTROYED`, 'radio');
     } else if (u.side === 'blue') this.say(`${u.name} IS HIT AND OUT OF ACTION!`, 'radio');
   }
