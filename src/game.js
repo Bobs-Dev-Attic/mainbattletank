@@ -397,7 +397,9 @@ export class Game {
       if (c.stock[c.next] > 0) c.loadT = 5.2 * (settings().difficulty === 'easy' ? 0.7 : 1);
       this.shots++;
       c.shake = 1;
-      this.voice('vo_on_the_way');
+      // the gunner names the round when there's a recording for it ("Sabot, on the way!")
+      const typed = `vo_on_the_way_${key}`;
+      this.say(`${AMMO[key].name}, ON THE WAY!`, hasRecording(typed) ? typed : 'vo_on_the_way');
       setTimeout(() => play('breech_open', { vol: 0.6 }), 450);
     }
     const a = AMMO[key];

@@ -40,3 +40,9 @@ vo_up_he_01…03.mp3         vo_up_00001, _00003, _00004: the loader's "HE up!" 
                            vo_driver_move. Played when an HE round is loaded.
 vo_up_sabot_01…04.mp3      vo_up_00009…12: the loader's "Sabot up!" Prepared as vo_driver_move.
                            Played when a sabot round is loaded.
+vo_on_the_way_01…05.mp3    vo_on_the_way_00001…5: the gunner's "On the way!" Prepared as vo_driver_move.
+                           Played with every main gun shot.
+vo_on_the_way_sabot_01…04.mp3  vo_on_the_way_00006…9: the gunner's call when firing sabot. Prepared as
+                           vo_driver_move.
+vo_on_the_way_he_01…04.mp3  vo_on_the_way_00011…14: the gunner's call when firing HE. Prepared as
+                           vo_driver_move.

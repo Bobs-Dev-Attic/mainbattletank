@@ -4,7 +4,7 @@ Every sound in the game is synthesized as a placeholder until a recording replac
 one, put a file named after its id in `public/sfx/`: `main_gun.mp3` (or `.ogg`, `.wav`, `.flac`,
 `.m4a`). For variety, give several takes as `main_gun_01.mp3`, `main_gun_02.mp3`…: each time the
 sound plays, one is picked at random. Rebuild (or restart `npm run dev`) and the game uses them;
-the menu says how many of the 51 sounds are recordings.
+the menu says how many of the 54 sounds are recordings.
 
 Making them in ComfyUI: the prompts below are starting points for a text-to-audio model (Stable
 Audio Open, for instance). Tips:
@@ -63,7 +63,10 @@ status column after adding files).
 | `vo_up_heat` | voice | 1.2 s | placeholder | male tank loader shouting: "HEAT up!" over intercom (used instead of "Up!" when a HEAT round is loaded) |
 | `vo_up_he` | voice | 1.2 s | ✅ vo_up_he_01.mp3, vo_up_he_02.mp3, vo_up_he_03.mp3 | male tank loader shouting: "HE up!" over intercom (used instead of "Up!" when an HE round is loaded) |
 | `vo_fire` | voice | 1 s | ✅ vo_fire_01.mp3, vo_fire_02.mp3, vo_fire_03.mp3, vo_fire_04.mp3, vo_fire_05.mp3, vo_fire_06.mp3, vo_fire_07.mp3, vo_fire_08.mp3, vo_fire_09.mp3, vo_fire_10.mp3 | male tank commander shouting "Fire!" over intercom |
-| `vo_on_the_way` | voice | 1.2 s | placeholder | male tank gunner shouting "On the way!" over intercom |
+| `vo_on_the_way` | voice | 1.2 s | ✅ vo_on_the_way_01.mp3, vo_on_the_way_02.mp3, vo_on_the_way_03.mp3, vo_on_the_way_04.mp3, vo_on_the_way_05.mp3 | male tank gunner shouting "On the way!" over intercom |
+| `vo_on_the_way_sabot` | voice | 1.5 s | ✅ vo_on_the_way_sabot_01.mp3, vo_on_the_way_sabot_02.mp3, vo_on_the_way_sabot_03.mp3, vo_on_the_way_sabot_04.mp3 | male tank gunner shouting "Sabot, on the way!" over intercom (used instead of "On the way!" when firing sabot) |
+| `vo_on_the_way_heat` | voice | 1.5 s | placeholder | male tank gunner shouting "HEAT, on the way!" over intercom (used instead of "On the way!" when firing HEAT) |
+| `vo_on_the_way_he` | voice | 1.5 s | ✅ vo_on_the_way_he_01.mp3, vo_on_the_way_he_02.mp3, vo_on_the_way_he_03.mp3, vo_on_the_way_he_04.mp3 | male tank gunner shouting "HE, on the way!" over intercom (used instead of "On the way!" when firing HE) |
 | `vo_target` | voice | 1 s | placeholder | male tank commander over intercom: "Target! Cease fire." |
 | `vo_contact` | voice | 1.5 s | placeholder | male soldier on radio: "Contact front!", military radio filter, urgent |
 | `vo_hit` | voice | 1.2 s | placeholder | male tank crewman shouting "We're hit!" over intercom, urgent |
