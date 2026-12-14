@@ -31,7 +31,7 @@ status column after adding files).
 | `main_gun` | one-shot | 4 s | ✅ main_gun_01.mp3, main_gun_02.mp3, main_gun_03.mp3, main_gun_04.mp3, main_gun_05.mp3, main_gun_06.mp3, main_gun_07.mp3, main_gun_08.mp3, main_gun_09.mp3, main_gun_10.mp3 | 120mm tank cannon firing, enormous sharp blast and concussion, deep boom with long rolling echo across open desert, close |
 | `main_gun_interior` | one-shot | 3 s | placeholder | tank main gun firing heard from inside the turret, heavy muffled thump, recoil clank of the breech, rattling equipment |
 | `main_gun_distant` | one-shot | 4 s | placeholder | distant tank cannon shot across a desert valley, deep boom with long echo, far away |
-| `breech_open` | one-shot | 1 s | placeholder | tank gun breech block dropping open, heavy steel clank, spent cartridge stub ejecting onto metal floor |
+| `breech_open` | one-shot | 1 s | ✅ breech_open_01.mp3, breech_open_02.mp3 | tank gun breech block dropping open, heavy steel clank, spent cartridge stub ejecting onto metal floor |
 | `load` | one-shot | 2.5 s | placeholder | tank loader ramming a 120mm round into the breech, heavy metal slide, breech block slamming shut with a loud clack |
 | `m2_shot` | one-shot | 0.6 s | placeholder | single shot of a .50 caliber M2 heavy machine gun, deep powerful bang, outdoors, close |
 | `m240_shot` | one-shot | 0.4 s | placeholder | single shot of a 7.62mm M240 machine gun, sharp crack, outdoors, close |

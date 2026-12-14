@@ -19,3 +19,6 @@ m240_burst_01…05.mp3       MachineGunFiring_00002 and _00003: short bursts of 
                            from its onset to just before the next burst (0.9–1.5 s, echo tail kept),
                            faded and peak-normalised. Chained while the coax or the loader's M240
                            fires (fireMg in src/game.js); without them, single synthesized shots.
+breech_open_01…02.mp3      MainGunShellEjected_00006: the two clanks in it (1.42 s and 4.22 s in),
+                           each ~1 s with its ring, faded and peak-normalised. Played as the
+                           breech drops open after a shot and when the loader swaps a round.
