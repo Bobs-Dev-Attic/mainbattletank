@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.21.0
+- A choice of air support. At the commander's station, AIR now opens a choice of three
+  aircraft (keys: N, then 7, 8 or 9). Each rearms on its own clock, and one is on task at a time:
+  - **A-10 Warthog** ("Hawg"): comes in low and walks a line of 30 mm cannon fire through the
+    laser spot. BRRRT. Keep the laser on the spot as it comes in.
+  - **F-117 Nighthawk** ("Ghost"): you won't see it or hear it. It drops a single 2,000 lb
+    laser-guided bomb with a huge blast. Keep the laser on the spot until the bomb lands, or it
+    goes long. Mind the civilians.
+  - **AH-64 Apache** ("Longbow"): flies up and hovers off the spot for half a minute. It finds
+    its own targets there, killing armour with Hellfire missiles and infantry with its 30 mm
+    chain gun, then heads home when it's out of ammunition.
+- New radio calls for the F-117 and the Apache, the A-10's gun and the Apache's rotors, ready
+  for recordings.
+
 ## 0.20.0
 - More kinds of technicals. Besides the pickup with a 12.7 mm machine gun, you'll now meet
   pickups carrying a twin 23 mm anti-aircraft gun (it reaches out to 1.5 km and chews up light

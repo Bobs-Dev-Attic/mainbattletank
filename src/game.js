@@ -400,11 +400,12 @@ export class Game {
       case 'ammo': this.cycleAmmo(); break;
       case 'fire': if (c.station === 'gunner') this.gunnerFire(); break;
       case 'designate': this.designate(); break;
-      case 'arty': case 'air': this.support.call(e); break;
+      case 'arty': this.support.call('arty'); break;
+      case 'air': this.support.pick(); play('ui_click', { vol: 0.4 }); break;
       case 'drv:fwd': this.driverStep(1); break;
       case 'drv:stop': c.drv = 'stop'; this.voice('vo_driver_stop'); break;
       case 'drv:back': this.driverStep(-1); break;
-      default: if (e.startsWith('sq:')) this.squad.command(e.slice(3));
+      default: if (e.startsWith('sq:')) this.squad.command(e.slice(3)); else if (e.startsWith('air:')) this.support.call('air', e.slice(4));
     }
   }
 

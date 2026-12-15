@@ -4,7 +4,7 @@ Every sound in the game is synthesized as a placeholder until a recording replac
 one, put a file named after its id in `public/sfx/`: `main_gun.mp3` (or `.ogg`, `.wav`, `.flac`,
 `.m4a`). For variety, give several takes as `main_gun_01.mp3`, `main_gun_02.mp3`…: each time the
 sound plays, one is picked at random. Rebuild (or restart `npm run dev`) and the game uses them;
-the menu says how many of the 188 sounds are recordings.
+the menu says how many of the 202 sounds are recordings.
 
 Making them in ComfyUI: the prompts below are starting points for a text-to-audio model (Stable
 Audio Open, for instance). Tips:
@@ -61,6 +61,8 @@ status column after adding files).
 | `throw_whoosh` | one-shot | 0.4 s | placeholder | a stone thrown hard by hand, short swish of the arm and the stone whirring away, close |
 | `glass_break` | one-shot | 1.2 s | placeholder | window pane shattering, sharp crash of breaking glass then shards tinkling onto a hard floor, close, outdoors |
 | `shell_incoming` | one-shot | 1.4 s | ✅ shell_incoming_01.mp3, shell_incoming_02.mp3, shell_incoming_03.mp3, shell_incoming_04.mp3, shell_incoming_05.mp3 | artillery shell incoming, falling whistle rising in pitch and loudness, ends abruptly just before impact, outdoors, no explosion |
+| `gau8` | one-shot | 3 s | placeholder | A-10 Warthog GAU-8 Avenger 30mm rotary cannon firing a two second burst, a deep continuous tearing BRRRT, heard from a distance on the ground, with echo rolling across hills |
+| `heli_rotor` | one-shot | 4 s | placeholder | AH-64 Apache attack helicopter hovering at a distance, deep rhythmic rotor blade thump and turbine whine, steady, outdoors, no doppler |
 | `jet_pass` | one-shot | 8 s | ✅ jet_pass_01.mp3, jet_pass_02.mp3, jet_pass_03.mp3, jet_pass_04.mp3, jet_pass_05.mp3 | A-10 Warthog jet low pass overhead, rising turbofan whine and roar, doppler shift as it passes, fading away, outdoors, desert |
 | `collapse` | one-shot | 4 s | ✅ collapse_01.mp3, collapse_02.mp3, collapse_03.mp3, collapse_04.mp3, collapse_05.mp3 | mud brick building collapsing, rubble crumbling, dust, wooden beams breaking |
 | `crush` | one-shot | 1.5 s | ✅ crush_01.mp3, crush_02.mp3, crush_03.mp3, crush_04.mp3, crush_05.mp3 | heavy tank crushing a wall and bushes, cracking wood, breaking bricks |
@@ -154,6 +156,18 @@ status column after adding files).
 | `vo_air_lost_spot` | voice | 2 s | ✅ vo_air_lost_spot_01.mp3, vo_air_lost_spot_02.mp3, vo_air_lost_spot_03.mp3, vo_air_lost_spot_04.mp3 | fighter pilot on cockpit radio, urgent: "Lost the spot! Keep your laser on!" |
 | `vo_air_off` | voice | 1.5 s | ✅ vo_air_off_01.mp3, vo_air_off_02.mp3, vo_air_off_03.mp3, vo_air_off_04.mp3 | fighter pilot on cockpit radio: "Off target, good hits." |
 | `vo_air_ready` | voice | 2.5 s | ✅ vo_air_ready_01.mp3, vo_air_ready_02.mp3 | operations officer on military radio: "Hawg flight back on station, ready for tasking." |
+| `vo_a10_guns` | voice | 2 s | placeholder | fighter pilot on cockpit radio, calm and clipped: "Rolling in. Guns, guns, guns." |
+| `vo_f117_request` | voice | 3.5 s | placeholder | tank commander on military radio: "Ghost, Red One. Request precision strike, target marked by laser, over." |
+| `vo_f117_ack` | voice | 3 s | placeholder | stealth bomber pilot on cockpit radio, very calm, quiet: "Red One, Ghost One-Seven. Copy. Keep your laser on it." |
+| `vo_f117_away` | voice | 2 s | placeholder | stealth bomber pilot on cockpit radio, very calm: "Bomb away. Nine seconds." |
+| `vo_f117_off` | voice | 2 s | placeholder | stealth bomber pilot on cockpit radio, very calm: "Shack. Good hits. Ghost is off." |
+| `vo_f117_ready` | voice | 2.5 s | placeholder | operations officer on military radio: "Ghost back on station, ready for tasking." |
+| `vo_apache_request` | voice | 3.5 s | placeholder | tank commander on military radio: "Longbow, Red One. Request close air support at my laser spot, over." |
+| `vo_apache_ack` | voice | 2.5 s | placeholder | Apache helicopter pilot on radio, rotor noise behind him: "Red One, Longbow Six. Copy, on our way." |
+| `vo_apache_on_station` | voice | 2 s | placeholder | Apache helicopter pilot on radio, rotor noise behind him: "Longbow on station. Engaging." |
+| `vo_apache_rifle` | voice | 1 s | placeholder | Apache helicopter gunner on radio, rotor noise behind him, short: "Rifle." (a Hellfire missile launched) |
+| `vo_apache_off` | voice | 3 s | placeholder | Apache helicopter pilot on radio, rotor noise behind him: "Longbow is Winchester. Returning to rearm." |
+| `vo_apache_ready` | voice | 2.5 s | placeholder | operations officer on military radio: "Longbow back on station, ready for tasking." |
 | `vo_air_wait` | voice | 2.5 s | ✅ vo_air_wait_01.mp3, vo_air_wait_02.mp3, vo_air_wait_03.mp3, vo_air_wait_04.mp3 | operations officer on military radio: "Negative, no air available. Wait one." |
 | `civ_laugh_m` | one-shot | 1.5 s | placeholder | man laughing heartily at a joke, outdoors in a street, no words |
 | `civ_laugh_f` | one-shot | 1.5 s | placeholder | woman laughing warmly, outdoors in a street, no words |

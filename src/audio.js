@@ -130,6 +130,12 @@ function makeSynth() {
   synth.shell_incoming = render(1.4, (t) => Math.sin(TAU * (1500 * t - 260 * t * t)) * 0.18 * Math.min(1, t * 2) * (t < 1.35 ? 1 : 0));
   l = 0;
   synth.jet_pass = render(7, (t) => { l = l * 0.92 + noise() * 0.08; const k = Math.exp(-((t - 3) ** 2) / 2.2); return (l * 3 + Math.sin(TAU * (900 - 140 * Math.tanh(t - 3)) * t) * 0.04) * k; });
+  // the GAU-8: a continuous tearing roar, a burst of seventy rounds a second; and an Apache's rotor
+  // beat, a thump of the blades over its turbine's hum
+  l = 0;
+  synth.gau8 = render(2.6, (t) => { l = l * 0.6 + noise() * 0.4; const on = t < 1.8 ? Math.min(1, t * 30) : Math.exp(-(t - 1.8) * 4); return (l * 1.6 * (0.7 + 0.3 * Math.sin(TAU * 70 * t)) + Math.sin(TAU * 70 * t) * 0.25) * on; });
+  l = 0;
+  synth.heli_rotor = render(4, (t) => { l = l * 0.85 + noise() * 0.15; const ph = (t * 5) % 1; return l * 2.5 * Math.exp(-ph * 9) + Math.sin(TAU * 520 * t) * 0.015 + l * 0.3; });
   l = 0;
   synth.collapse = render(3, (t) => { l = l * 0.95 + noise() * 0.05; return l * 6 * Math.exp(-t * 1.2) * (0.6 + 0.4 * Math.abs(Math.sin(t * 17))); });
   synth.brick_debris = render(1.4, (t) => { let v = noise() * 0.25 * Math.exp(-t * 3); for (let k = 0; k < 7; k++) { const u = t - k * 0.11 - (k % 3) * 0.03; if (u > 0) v += clang0(u, 300 + k * 90, 520 + k * 70, 30) * 0.5 * Math.exp(-k * 0.25); } return v; });
