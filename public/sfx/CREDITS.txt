@@ -194,3 +194,5 @@ explosion_small_01…05.mp3  explosion_small_00001…5: likewise, from the main 
                            2.7 s (peak -1 dB).
 impact_ground_01…05.mp3    impact_ground_00001…5: from the hardest hit, held 0.15 s, dying away over 1.45 s
                            (peak -1 dB).
+hit_armor_01…05.mp3        hit_armor_00001…5: a shell striking armour, from the hardest hit, held 0.2 s, ringing
+                           away over 2 s (peak -1 dB).

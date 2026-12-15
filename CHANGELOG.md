@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.7.2
+- Shells striking armour recorded (five takes): the clang and ring of a hit on a tank.
+
 ## 0.7.1
 - Spent brass recorded (ten takes): the cases and links tinkling down onto the turret roof as the
   machine guns fire.
