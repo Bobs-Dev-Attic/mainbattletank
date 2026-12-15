@@ -10,6 +10,7 @@ import { groundHeight, lineOfSight } from './terrain.js';
 import { AMMO, superElevation, flightTime } from './ballistics.js';
 import { hitBuilding } from './world.js';
 import { traction, markLife } from './ground.js';
+import { play } from './audio.js';
 
 const wrap = (a) => Math.atan2(Math.sin(a), Math.cos(a));
 const clamp = (v, a, b) => (v < a ? a : v > b ? b : v);
@@ -85,8 +86,13 @@ export class Unit {
       this.surfT = 0.25;
       this.surf = g.world.surface ? g.world.surface(st.x, st.z) : 'packed';
       const t = traction(this.surf, this.spec.wheeled);
-      st.grip = t.grip; st.top = t.top;
+      // in the river: the water drags at the hull, the deeper the more
+      this.wet = g.world.water ? g.world.water(st.x, st.z) : null;
+      const d = this.wet ? this.wet.depth : 0;
+      st.grip = t.grip * (d > 0.3 ? 0.9 : 1); st.top = t.top * Math.max(0.35, 1 - d * 0.3);
+      if (this.wet) this.muddy = 60; // the tracks come out caked: 60 m of muddy prints and clods
     }
+    this.wading(g, st, dt);
     drive(st, this.input, dt, groundHeight);
     this.treads(g, st);
     aimTurret(st, dt);
@@ -112,6 +118,36 @@ export class Unit {
     }
   }
 
+  /** Through the river or a stream: the bow wave and spray off both tracks, the splashing; and
+   *  coming out, mud flung off the tracks until it's worn off. */
+  wading(g, st, dt) {
+    const sp = Math.abs(st.speed) + Math.abs(st.yawRate) * 2;
+    const cam = g.camera.position, d2 = (st.x - cam.x) ** 2 + (st.z - cam.z) ** 2;
+    const vx = Math.sin(st.heading) * st.speed, vz = Math.cos(st.heading) * st.speed;
+    if (this.muddy > 0) this.muddy -= Math.abs(st.speed) * dt;
+    if (d2 > 500 * 500 || sp < 0.4) return;
+    const fwd = st.speed >= 0 ? 1 : -1, half = this.spec.length / 2;
+    if (this.wet) {
+      const W = this.wet, size = Math.min(1.6, 0.3 + W.depth * 0.45 + sp / 8);
+      if ((this.splashT = (this.splashT ?? 0) - dt * (0.6 + sp / 4)) <= 0) {
+        this.splashT = 0.1;
+        for (const sx of [1, -1]) {
+          for (const z of [fwd * half * 0.85, 0]) {
+            const p = this.world(sx * this.spec.wheelX, 0, z);
+            g.effects.splash(p.x, W.level, p.z, vx, vz, z ? size : size * 0.6);
+          }
+        }
+      }
+      if (d2 < 250 * 250 && (this.sloshT = (this.sloshT ?? 0) - dt) <= 0) {
+        this.sloshT = 0.55 + Math.random() * 0.3;
+        play('water_splash', { at: { x: st.x, y: W.level, z: st.z }, ref: 20, vol: Math.min(1, 0.25 + sp / 8) * Math.min(1, W.depth * 2) });
+      }
+    } else if (this.muddy > 0 && Math.abs(st.speed) > 2.5 && Math.random() < dt * Math.abs(st.speed) * 0.5) {
+      const sx = Math.random() < 0.5 ? 1 : -1, p = this.world(sx * this.spec.wheelX, 0, -fwd * half);
+      g.effects.clods(p.x, p.y, p.z, -vx * 0.3, -vz * 0.3, 2);
+    }
+  }
+
   /** Lay the prints of both tracks (or the tyres) behind it, a strip each 1.2 m run. */
   treads(g, st) {
     const T = g.tracks;
@@ -125,7 +161,8 @@ export class Unit {
       if (!l) { this.tread[k] = { x, z }; continue; }
       const d2 = (x - l.x) ** 2 + (z - l.z) ** 2;
       if (d2 < 1.44) continue;
-      if (d2 < 25 && near) T.lay(l.x, l.z, x, z, TREAD[this.kind] || 0.6, this.surf, markLife(this.surf, (g.weather && g.weather.dust) || 0));
+      const kind = this.muddy > 0 ? 'mud' : this.surf;
+      if (d2 < 25 && near && !(this.wet && this.wet.depth > 0.4)) T.lay(l.x, l.z, x, z, TREAD[this.kind] || 0.6, kind, markLife(kind, (g.weather && g.weather.dust) || 0));
       l.x = x; l.z = z;
     }
   }

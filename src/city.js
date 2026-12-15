@@ -329,9 +329,18 @@ export function forest(ctx) {
 }
 
 /** The river down the Balkan valley: a ribbon of water in its channel. */
+/** The river's water level (m) at z: the surface is laid in 20 m reaches, each as high as the
+ *  bed's higher end plus 2.2 m. */
+export function riverLevel(z) {
+  const z0 = Math.floor((z + 1550) / 20) * 20 - 1550;
+  return Math.max(groundHeight(riverX(z0), z0), groundHeight(riverX(z0 + 20), z0 + 20)) + 2.2;
+}
+/** Half the river's width (m). */
+export const RIVER_HALF = 26;
+
 export function river(scene) {
   const pos = [];
-  const STEP = 20, W = 26;
+  const STEP = 20, W = RIVER_HALF;
   for (let z = -1550; z < 1550; z += STEP) {
     const p = (zz) => { const x = riverX(zz), y = groundHeight(x, zz) + 2.2; return [x, y, zz]; };
     const [x0, y0] = p(z), [x1, y1] = p(z + STEP);

@@ -136,6 +136,7 @@ function makeSynth() {
   // breaking glass: a bright crash, then shards ringing as they fall and land
   synth.rock_clank = render(0.8, (t) => (Math.sin(TAU * 1250 * t) * 0.45 + Math.sin(TAU * 1980 * t) * 0.3 + Math.sin(TAU * 3400 * t) * 0.15) * Math.exp(-t * 18) + noise() * Math.exp(-t * 70) * 0.7 + (t > 0.12 ? noise() * 0.25 * Math.exp(-(t - 0.12) * 30) : 0));
   synth.bottle_smash = render(1, (t) => { let v = noise() * 0.8 * Math.exp(-t * 28); for (let k = 0; k < 7; k++) { const u = t - 0.03 - k * 0.055; if (u > 0) v += Math.sin(TAU * (2600 + k * 740) * u) * 0.2 * Math.exp(-u * 45); } return v * (1 - Math.exp(-t * 1200)); });
+  { let lp = 0; synth.water_splash = render(1.2, (t) => { lp += (noise() - lp) * 0.18; const sl = 0.55 + 0.45 * Math.sin(t * 17 + Math.sin(t * 5) * 2); return (lp * 2.2 + noise() * 0.12) * sl * Math.min(1, t * 12) * Math.min(1, (1.2 - t) * 3); }); }
   synth.rock_clatter = render(0.6, (t) => { const b = (u, a) => (u > 0 ? noise() * a * Math.exp(-u * 60) : 0); return b(t, 0.6) + b(t - 0.13, 0.3) + b(t - 0.22, 0.15); });
   let wh = 0;
   synth.throw_whoosh = render(0.4, (t) => { wh = wh * 0.8 + noise() * 0.2; return wh * 2.2 * Math.sin(Math.PI * Math.min(1, t / 0.3)); });
