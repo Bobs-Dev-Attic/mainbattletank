@@ -14,6 +14,7 @@ import { Soldier, Gibs } from './infantry.js';
 import { Dog, Beast } from './dogs.js';
 import { Thrown, throwVelocity } from './thrown.js';
 import { Scavengers } from './scavengers.js';
+import { TrackMarks } from './trackmarks.js';
 import { WEATHER } from './theatres.js';
 import { Physics, physicsReady } from './physics.js';
 import { Squad } from './squad.js';
@@ -54,6 +55,7 @@ export class Game {
     this.combat = new Combat(this);
     this.units = []; this.soldiers = []; this.tossed = []; this.dogs = [];
     this.gibs = world.gibs = new Gibs(world.scene, this.effects);
+    this.tracks = world.tracks = new TrackMarks(world.scene, settings().quality);
     this.thrown = new Thrown(this);
     this.scav = new Scavengers(this);
     this.phys = world.phys = physicsReady() ? new Physics(world.scene, settings().quality) : null;
@@ -80,6 +82,7 @@ export class Game {
     this.world = world;
     this.effects = world.fx ||= new Effects(world.scene, settings().quality, world.buildings.length > 120);
     this.gibs = world.gibs ||= new Gibs(world.scene, this.effects);
+    this.tracks = world.tracks ||= new TrackMarks(world.scene, settings().quality);
     this.phys = world.phys ||= physicsReady() ? new Physics(world.scene, settings().quality) : null;
     if (this.phys) this.phys.host = this;
   }
@@ -97,6 +100,7 @@ export class Game {
     this.combat.clear();
     this.support.clear();
     this.effects.clear();
+    this.tracks.clear();
     if (this.phys) this.phys.clear();
     this.world.reset();
     this.player = null;
@@ -373,6 +377,7 @@ export class Game {
     if (r) this.finish(r);
     this.effects.drawTracers(this.combat.rounds, this.camera.position);
     this.effects.update(dt, this.camera.position);
+    this.tracks.update(dt);
     this.cameraUpdate(dt);
     // sound
     const inside = c.view === 'inside' && c.station !== 'squad' && c.station !== 'loader';
@@ -396,11 +401,26 @@ export class Game {
       case 'fire': if (c.station === 'gunner') this.gunnerFire(); break;
       case 'designate': this.designate(); break;
       case 'arty': case 'air': this.support.call(e); break;
-      case 'drv:fwd': c.drvSpeed = c.drv === 'fwd' ? Math.min(1, c.drvSpeed + 0.25) : 0.5; c.drv = 'fwd'; this.voice('vo_driver_move'); break;
+      case 'drv:fwd': this.driverStep(1); break;
       case 'drv:stop': c.drv = 'stop'; this.voice('vo_driver_stop'); break;
-      case 'drv:back': c.drv = 'back'; this.voice('vo_driver_back'); break;
+      case 'drv:back': this.driverStep(-1); break;
       default: if (e.startsWith('sq:')) this.squad.command(e.slice(3));
     }
+  }
+
+  /** The commander's MOVE (+1) and BACK (−1): a speed lever in 10% notches. From a stop, MOVE
+   *  sets off at 30%, and each tap after adds 10%; BACK takes 10% off, stops the tank at the
+   *  bottom, and from a stop backs up, faster with each tap (MOVE then eases the reverse off). */
+  driverStep(d) {
+    const c = this.crew;
+    const was = c.drv === 'fwd' ? c.drvSpeed : c.drv === 'back' ? -c.drvSpeed : 0;
+    let v = was === 0 ? d * 0.3 : Math.round((was + d * 0.1) * 10) / 10;
+    if (was !== 0 && Math.sign(v) !== Math.sign(was)) v = 0; // passing through zero stops it first
+    v = Math.max(-1, Math.min(1, v));
+    const mode = v > 0 ? 'fwd' : v < 0 ? 'back' : 'stop';
+    if (mode !== c.drv) this.voice(mode === 'fwd' ? 'vo_driver_move' : mode === 'back' ? 'vo_driver_back' : 'vo_driver_stop');
+    else play('ui_click', { vol: 0.4 });
+    c.drv = mode; c.drvSpeed = Math.abs(v);
   }
 
   // ---------------------------------------------------------------------------------------------
@@ -422,7 +442,7 @@ export class Game {
       P.aiDrives = false;
       c.drvTurn = inp.turn;
       P.input.steer = c.drvTurn;
-      P.input.throttle = c.drv === 'fwd' ? c.drvSpeed : c.drv === 'back' ? -0.6 : 0;
+      P.input.throttle = c.drv === 'fwd' ? c.drvSpeed : c.drv === 'back' ? -c.drvSpeed : 0;
       P.input.brake = c.drv === 'stop' && !c.drvTurn;
     }
     // --- gunner ---

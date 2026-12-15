@@ -3,7 +3,8 @@
 // a Balkan village: city.js) whose houses fall down when shot or driven into, scrub and trees that
 // tanks flatten, rocks, the assembly area and the gunnery range.
 import * as THREE from 'three';
-import { WORLD, GRID, groundHeight, vertexHeight, FLATS, setTerrain } from './terrain.js';
+import { WORLD, GRID, groundHeight, groundNormal, vertexHeight, FLATS, setTerrain, riverX } from './terrain.js';
+import { surfaceKind } from './ground.js';
 import { Parts, PAINT, box, cyl, loft } from './geom.js';
 import { THEATRES } from './theatres.js';
 import { buildCity, cityClutter, buildVillage, forest, river, streams, nearStream, sea, wallSet, setWall } from './city.js';
@@ -417,6 +418,17 @@ export function createWorld(renderer, quality, theatre = 'desert') {
       hemi.intensity = T.hemi[2] * ((w && w.hemi) ?? 1);
       if (w && w.sky) paintSky(w.sky[0], w.sky[1]); else paintSky(T.sky.top, T.sky.horizon);
       if (peaks) peaks.paint((w && w.sky && w.sky[1]) || T.sky.horizon, f.far);
+    },
+    /** What the ground is at a spot (ground.js SURFACES' key): road, packed, sand, wetsand, grass,
+     *  mud or rock. */
+    surface(x, z) {
+      const h = groundHeight(x, z), rd = roadDist(x, z);
+      return surfaceKind({
+        flora: T.flora, road: rd, ny: groundNormal(x, z)[1], h,
+        town: rd < 12 || FLATS.some((f) => (x - f.x) ** 2 + (z - f.z) ** 2 < (f.r + 6) ** 2),
+        wet: !!T.sea && h < 1.4,
+        water: !!T.river && (Math.abs(x - riverX(z)) < 40 || nearStream(x, z, 4)),
+      });
     },
     /** Called each frame: keep the sky and shadow camera with the viewer. */
     update(cam, focus) {

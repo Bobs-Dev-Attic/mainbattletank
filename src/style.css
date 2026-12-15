@@ -41,6 +41,7 @@ body.menu #ver-tag { display: none; } /* the menu shows the version by the title
 #status { position: absolute; left: calc(12px + env(safe-area-inset-left)); top: 10px; text-shadow: 0 1px 3px #000c; font: 11px monospace; letter-spacing: 1px; }
 #status .spd { font: bold 24px/1.1 monospace; }
 #status .spd small { font-size: 10px; color: #cfcbb0; }
+#status .spd .gnd { display: block; font-size: 9px; line-height: 1.2; color: #b9b39a; }
 #status .bar { margin: 4px 0; width: 130px; height: 7px; background: #0007; border: 1px solid #fff5; }
 #hp { height: 100%; width: 100%; background: #8fd06a; transition: width 0.2s; }
 #hp.low { background: #e0523a; }
