@@ -196,3 +196,6 @@ impact_ground_01…05.mp3    impact_ground_00001…5: from the hardest hit, held
                            (peak -1 dB).
 hit_armor_01…05.mp3        hit_armor_00001…5: a shell striking armour, from the hardest hit, held 0.2 s, ringing
                            away over 2 s (peak -1 dB).
+ricochet_01…05.mp3         ricochet_00001…5: a tank round glancing off armour, from the strike, held 0.15 s,
+                           whining away over 1.45 s (peak -1 dB).
+bullet_ricochet_01…05.mp3  bullet_ricochet_00001…5: a bullet's ping and whine, from the ping, 0.9 s (peak -1 dB).

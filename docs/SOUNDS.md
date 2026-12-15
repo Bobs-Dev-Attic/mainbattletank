@@ -47,8 +47,8 @@ status column after adding files).
 | `explosion_small` | one-shot | 3 s | ✅ explosion_small_01.mp3, explosion_small_02.mp3, explosion_small_03.mp3, explosion_small_04.mp3, explosion_small_05.mp3 | high explosive tank shell impact explosion in desert sand, sharp blast, dirt and debris falling |
 | `impact_ground` | one-shot | 1.5 s | ✅ impact_ground_01.mp3, impact_ground_02.mp3, impact_ground_03.mp3, impact_ground_04.mp3, impact_ground_05.mp3 | kinetic tank round hitting sand and rock, heavy thud, dirt spray |
 | `hit_armor` | one-shot | 2 s | ✅ hit_armor_01.mp3, hit_armor_02.mp3, hit_armor_03.mp3, hit_armor_04.mp3, hit_armor_05.mp3 | tank shell striking thick steel armour, enormous metallic clang and ring, heard from inside the tank |
-| `ricochet` | one-shot | 1.5 s | placeholder | tank round ricocheting off sloped armour, loud metallic ping and whine flying away |
-| `bullet_ricochet` | one-shot | 0.8 s | placeholder | single bullet ricochet off rock, sharp ping then a falling whine zipping away, outdoors, close |
+| `ricochet` | one-shot | 1.5 s | ✅ ricochet_01.mp3, ricochet_02.mp3, ricochet_03.mp3, ricochet_04.mp3, ricochet_05.mp3 | tank round ricocheting off sloped armour, loud metallic ping and whine flying away |
+| `bullet_ricochet` | one-shot | 0.8 s | ✅ bullet_ricochet_01.mp3, bullet_ricochet_02.mp3, bullet_ricochet_03.mp3, bullet_ricochet_04.mp3, bullet_ricochet_05.mp3 | single bullet ricochet off rock, sharp ping then a falling whine zipping away, outdoors, close |
 | `body_hit` | one-shot | 0.4 s | placeholder | bullet striking a human body, dull heavy thwack through cloth and gear, short, close, no voice |
 | `body_fall` | one-shot | 1 s | placeholder | soldier collapsing onto sand and gravel, heavy body thud, rifle and equipment rattling, short, close, no voice |
 | `bullet_ping` | one-shot | 0.5 s | placeholder | bullets hitting steel armour plate, sharp metallic pings and sparks |
