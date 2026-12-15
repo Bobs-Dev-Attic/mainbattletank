@@ -1231,8 +1231,8 @@ export class Soldier {
         g.effects.mark({ x: c.x, y: groundHeight(c.x, c.z), z: c.z }, null, 0.35 + rnd() * 0.3, BLOOD);
       }
     }
-    if (this.deadT > 22) this.sink += dt * 0.1;
-    if (this.deadT > 32) this.model.visible = false;
+    if (this.deadT > 140) this.sink += dt * 0.1;
+    if (this.deadT > 150) this.model.visible = false;
   }
 
   // ---- the figure ---------------------------------------------------------------------------------

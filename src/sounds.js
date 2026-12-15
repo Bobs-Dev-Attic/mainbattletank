@@ -56,6 +56,10 @@ export const SOUNDS = [
   { id: 'crush', sec: 1.5, prompt: 'heavy tank crushing a wall and bushes, cracking wood, breaking bricks' },
   // ---- the street ----
   { id: 'dog_bark', sec: 1, prompt: 'stray dog barking twice in a city street, medium sized dog, outdoors, slight echo' },
+  { id: 'wings_flap', sec: 1.2, prompt: 'a large bird taking off in alarm, a few heavy wingbeats, feathers whooshing, close, outdoors' },
+  { id: 'vulture_hiss', sec: 1.5, prompt: 'vultures squabbling over a carcass, harsh hisses, grunts and raspy croaks, wings flapping, close, outdoors' },
+  { id: 'crow_caw', sec: 1.2, prompt: 'a carrion crow cawing twice, harsh, outdoors, some distance away' },
+  { id: 'flies_buzz', sec: 2.5, prompt: 'a swarm of flies buzzing close by, droning and darting, outdoors, quiet background' },
   { id: 'dog_yelp', sec: 0.6, prompt: 'dog yelping in pain once, sharp high cry, outdoors' },
   { id: 'crowd_shouting', sec: 4, prompt: 'angry crowd of men shouting and jeering in a city street, many voices, no clear words, outdoors' },
   { id: 'crowd_panic', sec: 3, prompt: 'crowd panicking and scattering, screams and shouts, running feet, city street, outdoors' },

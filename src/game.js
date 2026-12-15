@@ -13,6 +13,7 @@ import { Unit } from './units.js';
 import { Soldier, Gibs } from './infantry.js';
 import { Dog } from './dogs.js';
 import { Thrown, throwVelocity } from './thrown.js';
+import { Scavengers } from './scavengers.js';
 import { WEATHER } from './theatres.js';
 import { Physics, physicsReady } from './physics.js';
 import { Squad } from './squad.js';
@@ -54,6 +55,7 @@ export class Game {
     this.units = []; this.soldiers = []; this.tossed = []; this.dogs = [];
     this.gibs = world.gibs = new Gibs(world.scene, this.effects);
     this.thrown = new Thrown(this);
+    this.scav = new Scavengers(this);
     this.phys = world.phys = physicsReady() ? new Physics(world.scene, settings().quality) : null;
     if (this.phys) this.phys.host = this;
     this.squad = new Squad(this);
@@ -91,6 +93,7 @@ export class Game {
     this.units = []; this.soldiers = []; this.tossed = []; this.extra = []; this.dogs = [];
     this.gibs.clear();
     this.thrown.clear();
+    this.scav.clear();
     this.combat.clear();
     this.support.clear();
     this.effects.clear();
@@ -107,7 +110,39 @@ export class Game {
   }
   addSoldier(x, z, rpg, o) { const s = new Soldier(this, x, z, rpg, 'red', o); this.soldiers.push(s); return s; }
   addCivilian(x, z, o = {}) { const s = new Soldier(this, x, z, false, 'civ', { outfit: 'civ', ...o, civ: true }); this.soldiers.push(s); return s; }
+  /** Wild dogs in every town and village: a pack or two in each cluster of houses the mission
+   *  hasn't already given dogs, none right by the tank at the start. */
+  strays() {
+    const B = this.world.buildings.filter((b) => !b.wall && b.hw * b.hd > 9), P = this.player.st;
+    let packs = Math.min(7, Math.max(2, Math.ceil(B.length / 20)));
+    const near = (x, z, r) => this.dogs.some((d) => (d.x - x) ** 2 + (d.z - z) ** 2 < r * r);
+    for (let k = 0; k < 60 && packs > 0 && B.length; k++) {
+      const b = B[Math.floor(Math.random() * B.length)];
+      const a = Math.random() * Math.PI * 2, r = Math.max(b.hw, b.hd) + 3 + Math.random() * 6;
+      const x = b.x + Math.cos(a) * r, z = b.z + Math.sin(a) * r;
+      if (Math.hypot(x - P.x, z - P.z) < 80 || near(x, z, 130) || this.blocked(x, z, 0.5, { noUnits: true })) continue;
+      const pack = { x, z };
+      for (let i = 0; i < 2 + Math.floor(Math.random() * 3); i++) {
+        const dx = x + (Math.random() - 0.5) * 5, dz = z + (Math.random() - 0.5) * 5;
+        if (!this.blocked(dx, dz, 0.4, { noUnits: true })) this.addDog(dx, dz, pack);
+      }
+      packs--;
+    }
+  }
+
   addDog(x, z, pack) { const d = new Dog(this, x, z, pack); this.dogs.push(d); return d; }
+
+  /** The dead lie a couple of minutes (long enough for the birds), but not too many at once: past
+   *  forty, the longest dead go first. */
+  lay(dt) {
+    this.layT = (this.layT || 0) - dt;
+    if (this.layT > 0) return;
+    this.layT = 2;
+    const dead = this.soldiers.filter((s) => !s.alive && s.model.visible && s.deadT < 140);
+    if (dead.length <= 40) return;
+    dead.sort((a, b) => b.deadT - a.deadT);
+    for (let i = 0; i < dead.length - 40; i++) dead[i].deadT = 140;
+  }
 
   /** A rock or a bottle thrown at vehicle u by civilian s: a lob from the raised hand, roughly
    *  on target (a child's throw is weaker and wilder). */
@@ -185,6 +220,7 @@ export class Game {
     for (const k of ['wave', 'waveI', 'waveT', 'pushed', 'lineAwake', 'halted', 'wps', 'wpI', 'site', 'trucks', 'road', 'timeLimit']) this[k] = undefined;
     this.mission.setup(this);
     if (!this.player) throw new Error('mission made no player');
+    this.strays();
     const st = this.player.st;
     this.crew.crowsYaw = st.heading; this.crew.lastAimYaw = st.aimYaw;
     this.player.ammoStock = this.crew.stock;
@@ -248,6 +284,8 @@ export class Game {
     for (const d of this.dogs) d.update(dt);
     this.gibs.update(dt);
     this.thrown.update(dt);
+    this.scav.update(dt);
+    this.lay(dt);
     if (this.phys) this.phys.update(dt, this.units);
     // a sandstorm: dust streaming past
     if (this.weather && this.weather.dust) {
@@ -757,6 +795,7 @@ export class Game {
    *  enough of it frightens them (a main gun far more than a rifle). */
   gunfire(pos, ammo) {
     const big = ammo.size >= 85, R = big ? 140 : ammo.size >= 12 ? 70 : 45, amt = big ? 2.2 : ammo.size >= 12 ? 0.12 : 0.07;
+    this.scav.scare(pos, R);
     for (const o of this.soldiers) {
       if (!o.civ || !o.alive) continue;
       const dx = o.x - pos.x, dz = o.z - pos.z;
@@ -782,6 +821,7 @@ export class Game {
 
   /** Rounds striking near soldiers of the other side (side: the shooter's) pin them down. */
   suppress(P, rad, amt, side, from) {
+    this.scav.scare(P, rad * 3 + 12);
     for (const d of this.dogs) if (d.alive && Math.abs(d.x - P.x) < rad * 2 && Math.abs(d.z - P.z) < rad * 2) d.scare(amt, from && from.x, from && from.z);
     for (const s of this.soldiers) {
       if (!s.alive || s.side === side) continue;
