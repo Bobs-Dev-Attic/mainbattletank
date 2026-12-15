@@ -23,6 +23,7 @@ export class Dog {
     this.alive = true; this.mode = 'roam'; this.t = rnd() * 10; this.ph = rnd() * TAU;
     this.dest = null; this.speed = 0; this.fear = 0; this.barkT = 3 + rnd() * 10; this.thinkT = 0;
     this.deadT = 0; this.fall = 0;
+    this.dodges = true; this.dodgeT = 0; // watches for vehicles bearing down on it
   }
 
   get cx() { return this.x; }
@@ -65,6 +66,7 @@ export class Dog {
       return;
     }
     this.fear = Math.max(0, this.fear - dt * 0.4);
+    if (this.dodges) { this.dodgeT -= dt; if (this.dodgeT <= 0) this.dodge(); }
     this.thinkT -= dt;
     if (this.thinkT <= 0) { this.thinkT = 0.5 + rnd() * 0.5; this.think(); }
     // moving
@@ -104,6 +106,28 @@ export class Dog {
       this.barkT = 4 + rnd() * 12;
       const P = g.player && g.player.st;
       if (P && Math.hypot(P.x - this.x, P.z - this.z) < 60) play('dog_bark', { at: { x: this.x, y: this.y, z: this.z }, ref: 20, vol: 0.5, rate: 0.9 + rnd() * 0.4 });
+    }
+  }
+
+  /** Watch the vehicles every few frames: one moving that will reach this dog (it's in the strip
+   *  the vehicle sweeps, close enough ahead for its speed) and the dog breaks across its path, the
+   *  way it's already off to, well clear of it, and barks as it goes. */
+  dodge() {
+    this.dodgeT = 0.1;
+    for (const u of this.game.units) {
+      const st = u.st, v = st.speed;
+      if (Math.abs(v) < 0.8) continue;
+      const d = Math.sign(v), fx = Math.sin(st.heading) * d, fz = Math.cos(st.heading) * d;
+      const rx = this.x - st.x, rz = this.z - st.z;
+      if (Math.abs(rx) > 80 || Math.abs(rz) > 80) continue;
+      const along = rx * fx + rz * fz, across = rx * fz - rz * fx;
+      const reach = 8 + Math.abs(v) * 1.8, half = u.spec.width * 0.5 + 3.5 + Math.min(4, Math.abs(v) * 0.15);
+      if (along < -u.spec.length * 0.5 || along > reach || Math.abs(across) > half) continue;
+      const side = across >= 0 ? 1 : -1, run = half - Math.abs(across) + 8 + rnd() * 8;
+      this.dest = { x: this.x + fz * side * run + fx * 2, z: this.z - fx * side * run + fz * 2 };
+      if (this.mode !== 'bolt' && rnd() < 0.35) play('dog_bark', { at: { x: this.x, y: this.y, z: this.z }, ref: 20, vol: 0.6, rate: 1.1 + rnd() * 0.3 });
+      this.mode = 'bolt'; this.fear = Math.max(this.fear, 2.5); this.food = null;
+      return;
     }
   }
 
@@ -148,6 +172,7 @@ export class Dog {
 export class Beast extends Dog {
   constructor(game, x, z, herd, kind) {
     super(game, x, z, herd, () => makeBeast(kind, Math.floor(rnd() * 3), kind === 'deer' && rnd() < 0.35));
+    this.dodges = false; // they go long before a vehicle's near (think)
     this.kind = kind; this.barkT = Infinity; this.mode = 'feed'; this.alertT = 0; this.gruntT = 3 + rnd() * 15;
     this.sp = kind === 'deer' ? { bolt: 11 + rnd() * 2, go: 2.5, roam: 1.1 } : { bolt: 7 + rnd(), go: 2.2, roam: 0.9 };
     this.cry = kind === 'deer' ? 'deer_alarm' : 'boar_grunt';

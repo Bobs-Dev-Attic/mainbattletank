@@ -839,6 +839,7 @@ export class Game {
 
   soldierKilled(s, by) {
     this.witness(s, by);
+    for (const d of this.dogs) if (d.alive && Math.abs(d.x - s.x) < 30 && Math.abs(d.z - s.z) < 30) d.scare(1.5, s.x, s.z); // a death nearby scatters the dogs
     if (s.civ) {
       // the rules of engagement: our own fire killing civilians costs dear
       if (by && by.side === 'blue') {
@@ -870,6 +871,13 @@ export class Game {
   gunfire(pos, ammo) {
     const big = ammo.size >= 85, R = big ? 140 : ammo.size >= 12 ? 70 : 45, amt = big ? 2.2 : ammo.size >= 12 ? 0.12 : 0.07;
     this.scav.scare(pos, R);
+    // dogs (and the wild things) bolt from shooting nearby, the more the louder
+    const da = big ? 2.5 : ammo.size >= 12 ? 0.9 : 0.5;
+    for (const d of this.dogs) {
+      if (!d.alive || Math.abs(d.x - pos.x) > R || Math.abs(d.z - pos.z) > R) continue;
+      const dd = Math.hypot(d.x - pos.x, d.z - pos.z);
+      if (dd < R) d.scare(da * (1 - dd / R), pos.x, pos.z);
+    }
     for (const o of this.soldiers) {
       if (!o.civ || !o.alive) continue;
       const dx = o.x - pos.x, dz = o.z - pos.z;

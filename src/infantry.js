@@ -50,7 +50,8 @@ function gait(out, ph, A, B, bob) {
 }
 
 /** The joint angles for a body state. o: { ph (gait phase), t (time), aim (pitch to the target),
- *  rpg, seed ([0..1) ×4, this soldier's own variation), lie (±π/2: which way up it lies) }. */
+ *  rpg, seed ([0..1) ×4, this soldier's own variation), lie (±π/2: which way up it lies), dead
+ *  (limp in the air) }. */
 export function poseFor(state, o, out) {
   out.fill(0);
   const ph = o.ph || 0, t = o.t || 0, sd = o.seed || ZERO_SEED, aim = o.aim || 0, lie = o.lie ?? HALF_PI;
@@ -140,8 +141,9 @@ export function poseFor(state, o, out) {
       set(PRONE_ARMS);
       out[K.uaRX] = -2.8; out[K.uaLX] = -2.9; out[K.hdX] = -0.9; out[K.thLX] = 0.15; out[K.thRX] = 0.05;
       break;
-    case 'flail': { // thrown through the air
-      const f = (k, a, b, w) => { out[K[k]] = a + b * Math.sin(t * w + sd[(k.length + w) & 3] * 6); };
+    case 'flail': { // thrown through the air (a dead man's limbs hang, and only swing a little)
+      const lim = o.dead ? 0.18 : 1, slow = o.dead ? 0.3 : 1;
+      const f = (k, a, b, w) => { out[K[k]] = (o.dead ? a * 0.5 : a) + b * lim * Math.sin(t * w * slow + sd[(k.length + w) & 3] * 6); };
       f('uaLX', -1.2, 1.4, 9); f('uaLZ', -1.0, 0.7, 7); f('uaRX', -1.0, 1.4, 8); f('uaRZ', 1.0, 0.7, 6);
       f('faLX', -0.8, 0.6, 10); f('faRX', -0.8, 0.6, 11);
       f('thLX', -0.5, 0.8, 7); f('thRX', -0.3, 0.8, 9); f('shLX', 0.8, 0.6, 8); f('shRX', 0.8, 0.6, 10);
@@ -1232,6 +1234,7 @@ export class Soldier {
   deadUpdate(dt) {
     const g = this.game;
     this.deadT += dt;
+    this.flinch = 0; // the dead don't twitch
     if (this.falling && this.state === 'buckle' && this.blend >= 1) { this.setState('dead', 0.55, true); }
     if (this.state === 'dead' && this.blend >= 1) {
       this.falling = false;
@@ -1249,14 +1252,14 @@ export class Soldier {
   // ---- the figure ---------------------------------------------------------------------------------
 
   animate(dt) {
-    const o = { ph: this.ph, t: this.t, throwP: this.throwP, aim: this.aimPitch, rpg: this.rpg, seed: this.seed, lie: this.lie, unarmed: this.civ, elder: this.persona && this.persona.age === 'elder' };
+    const o = { ph: this.ph, t: this.t, throwP: this.throwP, aim: this.aimPitch, rpg: this.rpg, seed: this.seed, lie: this.lie, dead: !this.alive, unarmed: this.civ, elder: this.persona && this.persona.age === 'elder' };
     poseFor(this.state, o, this.goal);
     this.blend = Math.min(1, this.blend + dt / this.blendDur);
     const w = this.curve ? this.blend * this.blend : smooth(this.blend);
     const P = this.pose, F = this.from, G = this.goal;
     for (let i = 0; i < NK; i++) P[i] = F[i] + (G[i] - F[i]) * w;
     if (this.air) { P[K.pitch] = this.air.pitch; P[K.roll] = this.air.roll; P[K.lift] = 0; }
-    if (this.flinch > 0) {
+    if (this.flinch > 0 && this.alive) {
       const f = this.flinch;
       P[K.spX] += f * 0.25 * Math.sin(this.t * 31); P[K.hdX] += f * 0.2; P[K.spZ] += f * 0.12 * Math.sin(this.t * 23);
     }
