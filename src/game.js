@@ -225,7 +225,7 @@ export class Game {
       c.loadT -= dt;
       if (c.loadT <= 0) {
         c.loaded = c.next; c.stock[c.next]--; c.loadT = 0;
-        play('load', { vol: 0.7 });
+        if (!hasRecording('load')) play('load', { vol: 0.7 }); // the placeholder is only the breech closing
         // the loader calls the round: "HE up!" (a recording for the type, else the plain "Up!")
         const typed = `vo_up_${c.loaded}`;
         this.say(`${AMMO[c.loaded].name} UP!`, hasRecording(typed) ? typed : 'vo_up');
@@ -421,7 +421,7 @@ export class Game {
       if (c.stock[n] > 0) { c.next = n; break; }
     }
     // the loader swaps the round in the breech for the new choice
-    if (c.loaded && c.loaded !== c.next) { c.stock[c.loaded]++; c.loaded = null; c.loadT = 4; play('breech_open', { vol: 0.6 }); }
+    if (c.loaded && c.loaded !== c.next) { c.stock[c.loaded]++; c.loaded = null; c.loadT = 4; play('breech_open', { vol: 0.6 }); this.loadSound(4); }
     else if (!c.loaded && c.loadT > 0) c.loadT = Math.max(c.loadT, 3);
     play('ui_click', { vol: 0.5 });
     this.say(`${AMMO[c.next].name} INDEXED`);
@@ -484,7 +484,7 @@ export class Game {
       key = c.loaded;
       c.loaded = null;
       if (c.stock[c.next] <= 0) { for (const k of ['sabot', 'heat', 'he']) if (c.stock[k] > 0) { c.next = k; break; } }
-      if (c.stock[c.next] > 0) c.loadT = 5.2 * (settings().difficulty === 'easy' ? 0.7 : 1);
+      if (c.stock[c.next] > 0) { c.loadT = 5.2 * (settings().difficulty === 'easy' ? 0.7 : 1); this.loadSound(c.loadT); }
       this.shots++;
       c.shake = 1;
       // the gunner names the round when there's a recording for it ("Sabot, on the way!")
@@ -517,6 +517,15 @@ export class Game {
       play(u.kind === 'ifv' ? 'autocannon' : 'enemy_mg', { at: p, ref: 50, vol: 0.8 });
     }
     return true;
+  }
+
+  /** The loader at work, heard through the turret: a recording of the whole drill (the round out of
+   *  the rack, rammed home, the breech slamming shut), timed so it ends as the round is up. */
+  loadSound(t) {
+    if (!hasRecording('load')) return;
+    clearTimeout(this.loadTimer);
+    const dur = 5.1, rate = Math.min(1.4, Math.max(1, dur / t)), wait = Math.max(0, t - dur / rate);
+    this.loadTimer = setTimeout(() => { if (this.running && !this.paused && this.crew.loadT > 0) play('load', { vol: 0.7, rate }); }, wait * 1000);
   }
 
   /** Machine guns at their rate of fire: 'coax', 'cal50' (CROWS) or 'loader'. */

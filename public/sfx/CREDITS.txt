@@ -170,3 +170,5 @@ main_gun_interior_01…08.mp3 main_gun_interior_00001…5: the 120 mm heard from
                            several shots each, cut into single shots (1.2–2.3 s, faded out, -13 LUFS).
 main_gun_distant_01…05.mp3 main_gun_distant_00001…5: a 120 mm shot far off across the valley (from the bang,
                            0.8 s fade out, -15 LUFS).
+load_01…05.mp3             load_00001…5: the loader's drill, round out of the rack to the breech slamming shut
+                           (5.2 s, kept whole: played from the start of loading so the slam lands as the round is up).
