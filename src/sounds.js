@@ -90,6 +90,19 @@ export const SOUNDS = [
   { id: 'vo_driver_back', sec: 1.2, voice: true, prompt: 'male tank commander over intercom: "Driver, back up."' },
   { id: 'vo_roger', sec: 1.2, voice: true, prompt: 'male soldier on military radio: "Roger, wilco.", radio static filter' },
   { id: 'vo_moving', sec: 1.2, voice: true, prompt: 'male soldier on military radio: "Moving now.", radio filter' },
+  // ---- the platoon on the radio: the player's orders, and the wingmen ----
+  { id: 'vo_plt_wedge', sec: 1.5, voice: true, prompt: 'male tank platoon leader on military radio: "Platoon, wedge."' },
+  { id: 'vo_plt_line', sec: 1.5, voice: true, prompt: 'male tank platoon leader on military radio: "Platoon, line."' },
+  { id: 'vo_plt_column', sec: 1.5, voice: true, prompt: 'male tank platoon leader on military radio: "Platoon, form column."' },
+  { id: 'vo_plt_echelon', sec: 1.5, voice: true, prompt: 'male tank platoon leader on military radio: "Platoon, echelon."' },
+  { id: 'vo_plt_follow', sec: 1.5, voice: true, prompt: 'male tank platoon leader on military radio: "Platoon, follow me."' },
+  { id: 'vo_plt_hold', sec: 2, voice: true, prompt: 'male tank platoon leader on military radio: "Platoon, halt. Hold here."' },
+  { id: 'vo_plt_move', sec: 2, voice: true, prompt: 'male tank platoon leader on military radio: "Platoon, move to the marked grid." (sent from the map)' },
+  { id: 'vo_plt_weapons_free', sec: 1.5, voice: true, prompt: 'male tank platoon leader on military radio: "Platoon, weapons free."' },
+  { id: 'vo_plt_hold_fire', sec: 1.5, voice: true, prompt: 'male tank platoon leader on military radio: "Platoon, hold fire."' },
+  { id: 'vo_plt_speed', sec: 1.5, voice: true, prompt: 'male tank platoon leader on military radio: "Platoon, pick up the pace." (when the platoon goes to full speed)' },
+  { id: 'vo_wing_kill', sec: 1.5, voice: true, prompt: 'male tank wingman on military radio, steady: "Sabre, target destroyed." (a wingman\'s kill)' },
+  { id: 'vo_wing_hit', sec: 2, voice: true, prompt: 'male tank wingman on military radio, urgent: "Sabre\'s hit. We\'re out of action." (a wingman knocked out)' },
 ];
 
 export const SOUND_IDS = new Set(SOUNDS.map((s) => s.id));

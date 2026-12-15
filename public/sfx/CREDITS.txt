@@ -29,62 +29,56 @@ m2_burst_01…06.mp3         50CaliberShot_00001…4: six events (five short bur
                            single shot), each cut from its first report to where its echo dies
                            (≤ 1.5 s), faded and peak-normalised. Chained while the commander's CROWS
                            .50 fires; without them, single synthesized shots.
-vo_driver_move_01…09.mp3   vo_driver_move_00001…9: "Driver, move out." The click at the start of each
-                           take removed, dead air trimmed, levelled to -16 LUFS.
-vo_driver_stop_01…09.mp3   vo_driver_stop_00001…9: "Driver, stop." Prepared as vo_driver_move.
-vo_fire_01…10.mp3          vo_fire_00001…10: the commander's "Fire!" (each with a short lead-in before
-                           it). Prepared as vo_driver_move.
-vo_gunner_sabot_01…05.mp3  vo_gunner_sabot_00001…5: "Gunner, sabot, tank!" Prepared as vo_driver_move
-                           (take 3 lost a second of silence at its start).
-vo_up_he_01…03.mp3         vo_up_00001, _00003, _00004: the loader's "HE up!" Prepared as
-                           vo_driver_move. Played when an HE round is loaded.
-vo_up_sabot_01…04.mp3      vo_up_00009…12: the loader's "Sabot up!" Prepared as vo_driver_move.
-vo_up_sabot_05…08.mp3      vo_up_sabot_00001…4: four more "Sabot up!" takes.
-                           Played when a sabot round is loaded.
-vo_on_the_way_01…05.mp3    vo_on_the_way_00001…5: the gunner's "On the way!" Prepared as vo_driver_move.
-                           Played with every main gun shot.
-vo_on_the_way_sabot_01…04.mp3  vo_on_the_way_00006…9: the gunner's call when firing sabot. Prepared as
-                           vo_driver_move.
-vo_on_the_way_he_01…04.mp3  vo_on_the_way_00011…14: the gunner's call when firing HE. Prepared as
-                           vo_driver_move.
-vo_driver_back_01…04.mp3   vo_driver_back_00001…4: "Driver, back up." Prepared as vo_driver_move.
-vo_up_heat_01…04.mp3       vo_up_heat_00001…4: the loader's "HEAT up!" Prepared as vo_driver_move.
-vo_sabot_low_01…04.mp3     vo_sabot_low_00001…4: the loader's "Sabot low!", said when three sabot
-                           rounds are left. Prepared as vo_driver_move (take 2 lost 1.2 s of silence).
-vo_sabot_out_01…04.mp3     vo_sabot_out_00001…4: the loader's "Sabot out!", said when the last sabot
-                           round goes into the breech. Prepared as vo_driver_move.
-vo_heat_out_01…04.mp3      vo_heat_out_00001…4: the loader's "HEAT out!", said when the last HEAT
-                           round goes into the breech. Prepared as vo_driver_move.
-vo_heat_low_01…04.mp3      vo_heat_low_00001…4: the loader's "HEAT low!", said when three HEAT
-                           rounds are left. Prepared as vo_driver_move.
-vo_he_low_01…04.mp3        vo_he_low_00001…4: the loader's "HE low!", said when three HE rounds are
-                           left. Prepared as vo_driver_move.
-vo_he_out_01…04.mp3        vo_he_out_00001…4: the loader's "HE out!", said when the last HE round goes
-                           into the breech. Prepared as vo_driver_move.
-vo_identified_01…04.mp3    vo_identified_00001…4: the gunner's "Identified!" Prepared as vo_driver_move.
-vo_gunner_heat_pc_01…04.mp3  vo_gunner_heat_pc_00001…4: the commander's "Gunner, HEAT, PC!", for an
-                           IFV or a truck. Prepared as vo_driver_move.
-vo_no_target_01…04.mp3     vo_no_target_00001…4: the gunner's "No target!" Prepared as vo_driver_move.
-vo_gunner_coax_troops_01…04.mp3  vo_gunner_coax_troops_00001…4: the commander's "Gunner, coax, troops!",
-                           for infantry. Prepared as vo_driver_move.
-vo_track_damaged_01…04.mp3  vo_track_damaged_00001…4: the driver's "Track damaged!" Prepared as
-                           vo_driver_move.
-vo_turret_damaged_01…04.mp3  vo_turret_damaged_00001…4: the gunner's "Turret drive's out!" Prepared as
-                           vo_driver_move.
-vo_knocked_out_01…04.mp3   vo_knocked_out_00001…4: "Bail out!", when the tank is knocked out. Prepared
-                           as vo_driver_move.
-vo_enemy_armor_north_01…04.mp3  vo_enemy_armor_north_00001…4: the radio's "Contact! Enemy armour,
-                           north!", as each wave appears in the tank battle. Prepared as
-                           vo_driver_move.
-vo_enemy_east_01…04.mp3    vo_enemy_east_00001…4: the radio's "Enemy advancing, east!" (hold the line).
-                           Prepared as vo_driver_move (takes 1 and 2 lost ~0.9 s of silence).
-vo_enemy_west_01…04.mp3    vo_enemy_west_00001…4: "Enemy advancing, west!" (hold the line).
-vo_enemy_centre_01…04.mp3  vo_enemy_centre_00001…4: "Enemy advancing, centre!" (hold the line).
-vo_breakthrough_01…04.mp3  vo_breakthrough_00001…4: "Enemy vehicle through the line!" (hold the line).
-vo_range_gates_01…04.mp3   vo_range_gates_00001…4: range officer, "Drive through the orange gates."
-vo_range_fire_01…04.mp3    vo_range_fire_00001…4: range officer, "Firing point. Stop and engage."
-vo_range_clear_01…04.mp3   vo_range_clear_00001…4: range officer, "Targets down. Drive on."
-                           All prepared as vo_driver_move.
-vo_contact_01…04.mp3       vo_contact_00001…4: "Contact front!", when an enemy gun opens fire.
-vo_target_01…04.mp3        vo_target_00001…4: "Target! Cease fire." on a kill.
-vo_hit_01…04.mp3           vo_hit_00001…4: "We're hit!" when a round strikes the tank.
+Voices: the owner's takes in ComfyUI (MiniMax H3; the radio ones through the War Game Radio Traffic
+workflow). Each take was checked with speech-to-text (Whisper large-v3-turbo): takes that say the
+wrong words were dropped, and made-up words the generator put before or after the line were cut
+off. Then the click at the start removed, dead air trimmed, levelled to -16 LUFS, and each clip
+checked again. Sources are the take numbers in output/audio/m1_radio/.
+
+vo_breakthrough_01…04.mp3      vo_breakthrough 1, 2, 3, 4
+vo_contact_01…03.mp3           vo_contact 1, 2, 3
+vo_driver_back_01…04.mp3       vo_driver_back 1, 2, 3, 4
+vo_driver_move_01…09.mp3       vo_driver_move 1, 2, 3, 4, 5, 6, 7, 8, 9
+vo_driver_stop_01…09.mp3       vo_driver_stop 1, 2, 3, 4, 5, 6, 7, 8, 9
+vo_enemy_armor_north_01…04.mp3 vo_enemy_armor_north 1, 2, 3, 4
+vo_enemy_centre_01…04.mp3      vo_enemy_centre 1, 2, 3, 4
+vo_enemy_east_01…04.mp3        vo_enemy_east 1, 2, 3, 4
+vo_enemy_west_01…04.mp3        vo_enemy_west 1, 2, 3, 4
+vo_fire_01…10.mp3              vo_fire 1, 2, 3, 4, 5, 6, 7, 8, 9, 10
+vo_gunner_coax_troops_01…03.mp3 vo_gunner_coax_troops 2, 3, 4
+vo_gunner_heat_pc_01…02.mp3    vo_gunner_heat_pc 3, 4
+vo_gunner_sabot_01…07.mp3      vo_gunner_sabot 1, 2, 3, 4, 5, 6, 7
+vo_he_low_01…03.mp3            vo_he_low 1, 2, 4
+vo_he_out_01…02.mp3            vo_he_out 1, 3
+vo_heat_low_01…02.mp3          vo_heat_low 2, 4
+vo_heat_out_01…04.mp3          vo_heat_out 1, 2, 3, 4
+vo_hit_01…03.mp3               vo_hit 2, 3, 4
+vo_identified_01.mp3           vo_identified 2
+vo_knocked_out_01…04.mp3       vo_knocked_out 1, 2, 3, 4
+vo_moving_01…04.mp3            vo_moving 1, 2, 3, 4
+vo_no_target_01…04.mp3         vo_no_target 1, 2, 3, 4
+vo_on_the_way_01…04.mp3        vo_on_the_way 1, 2, 3, 5
+vo_on_the_way_he_01…03.mp3     vo_on_the_way 12, 13, 14
+vo_on_the_way_sabot_01…05.mp3  vo_on_the_way 6, 7, 8, 9, 10
+vo_plt_column_01…03.mp3        vo_plt_column 2, 3, 4
+vo_plt_echelon_01…03.mp3       vo_plt_echelon 1, 2, 4
+vo_plt_follow_01…03.mp3        vo_plt_follow 1, 2, 3
+vo_plt_hold_01…04.mp3          vo_plt_hold 1, 2, 3, 4
+vo_plt_hold_fire_01…04.mp3     vo_plt_hold_fire 1, 2, 3, 4
+vo_plt_line_01…02.mp3          vo_plt_line 1, 3
+vo_plt_move_01…04.mp3          vo_plt_move 1, 2, 3, 4
+vo_plt_speed_01…02.mp3         vo_plt_speed 2, 4
+vo_plt_weapons_free_01…03.mp3  vo_plt_weapons_free 1, 2, 3
+vo_plt_wedge_01…02.mp3         vo_plt_wedge 1, 3
+vo_range_clear_01…04.mp3       vo_range_clear 1, 2, 3, 4
+vo_range_fire_01…04.mp3        vo_range_fire 1, 2, 3, 4
+vo_range_gates_01…04.mp3       vo_range_gates 1, 2, 3, 4
+vo_roger_01…04.mp3             vo_roger 1, 2, 3, 4
+vo_sabot_out_01.mp3            vo_sabot_out 2
+vo_target_01…03.mp3            vo_target 1, 2, 4
+vo_track_damaged_01…04.mp3     vo_track_damaged 1, 2, 3, 4
+vo_turret_damaged_01…02.mp3    vo_turret_damaged 1, 3
+vo_up_he_01…06.mp3             vo_gunner_sabot 12, 13; vo_up 1, 2, 3, 4
+vo_up_sabot_01…02.mp3          vo_up 5, 9
+vo_wing_hit_01…04.mp3          vo_wing_hit 1, 2, 3, 4
+vo_wing_kill_01…04.mp3         vo_wing_kill 1, 2, 3, 4
