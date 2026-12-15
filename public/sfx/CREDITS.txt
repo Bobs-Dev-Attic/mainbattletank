@@ -209,3 +209,4 @@ round_pass_01…05.mp3       round_pass_00001…5: a round cracking past overhea
                            whooshing away over 1 s (peak -1 dB).
 shell_incoming_01…05.mp3   shell_incoming_00001…5: the incoming whistle, the loudest 1.4 s of each take, swelling
                            and cut off sharp at the end (played to end as the shell lands; peak -2 dB).
+jet_pass_01…05.mp3         jet_pass_00001…5: an A-10 pass, whole (5.2 s), 0.4 s fade in, 1 s fade out (peak -1 dB).

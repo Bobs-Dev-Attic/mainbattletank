@@ -55,7 +55,7 @@ status column after adding files).
 | `round_pass` | one-shot | 1 s | ✅ round_pass_01.mp3, round_pass_02.mp3, round_pass_03.mp3, round_pass_04.mp3, round_pass_05.mp3 | supersonic tank round passing close overhead, sharp crack and whoosh |
 | `brick_debris` | one-shot | 1.5 s | placeholder | brick wall bursting apart, bricks and chunks of masonry tumbling and clattering onto the ground, dust, close |
 | `shell_incoming` | one-shot | 1.4 s | ✅ shell_incoming_01.mp3, shell_incoming_02.mp3, shell_incoming_03.mp3, shell_incoming_04.mp3, shell_incoming_05.mp3 | artillery shell incoming, falling whistle rising in pitch and loudness, ends abruptly just before impact, outdoors, no explosion |
-| `jet_pass` | one-shot | 8 s | placeholder | A-10 Warthog jet low pass overhead, rising turbofan whine and roar, doppler shift as it passes, fading away, outdoors, desert |
+| `jet_pass` | one-shot | 8 s | ✅ jet_pass_01.mp3, jet_pass_02.mp3, jet_pass_03.mp3, jet_pass_04.mp3, jet_pass_05.mp3 | A-10 Warthog jet low pass overhead, rising turbofan whine and roar, doppler shift as it passes, fading away, outdoors, desert |
 | `collapse` | one-shot | 4 s | placeholder | mud brick building collapsing, rubble crumbling, dust, wooden beams breaking |
 | `crush` | one-shot | 1.5 s | placeholder | heavy tank crushing a wall and bushes, cracking wood, breaking bricks |
 | `dog_bark` | one-shot | 1 s | placeholder | stray dog barking twice in a city street, medium sized dog, outdoors, slight echo |

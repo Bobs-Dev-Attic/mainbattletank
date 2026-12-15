@@ -8,6 +8,7 @@
   takes) recorded.
 - Rounds striking soldiers (9 takes) and soldiers hitting the ground (five takes) recorded.
 - The artillery's shells whistle in (five takes), cut off just as they land.
+- The A-10's pass recorded (five takes): the turbofans' whine and roar as it comes in on its run.
 
 ## 0.7.1
 - Spent brass recorded (ten takes): the cases and links tinkling down onto the turret roof as the
