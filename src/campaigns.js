@@ -144,13 +144,15 @@ export const CAMPAIGN_MISSIONS = {
       platoon(g, 0, -980, 0);
       for (const [x, z] of [[-1100, 900], [900, 1250], [1250, 250], [-1300, -200]]) { const f = g.effects.fireSource(x, groundHeight(x, z) + 2, z, 3.5, 'black'); f.far = true; }
       // the dug-in line: hulls down, turrets south
-      for (const [k, x, z] of [['enemyTank', -260, -230], ['enemyTank', -90, -260], ['ifv', 60, -240], ['enemyTank', 200, -250], ['ifv', 330, -210], ['enemyTank', 450, -180]]) enemy(g, k, x, z, null, Math.PI);
+      // the dug-in line: hulls down, turrets south, holding their fire till we close or they're found
+      for (const [k, x, z] of [['enemyTank', -260, -230], ['enemyTank', -90, -260], ['ifv', 60, -240], ['enemyTank', 200, -250], ['ifv', 330, -210], ['enemyTank', 450, -180]]) enemy(g, k, x, z, null, Math.PI).holdFire = true;
       for (const [x, z] of [[-180, -220], [120, -230], [380, -200]]) squadOf(g, x, z, 5, 2);
       waypoints(g, [{ x: 0, z: 420, r: 70, label: 'OBJECTIVE NORTH' }]);
     },
     update(g) {
       const dead = playerDead(g);
       if (dead) return dead;
+      if (!g.lineAwake && (g.time > 25 || g.player.st.z > -800 || g.shots > 0)) { g.lineAwake = true; for (const u of g.units) if (u.side === 'red') u.holdFire = false; }
       const armour = aliveRed(g, (u) => !!u.st);
       if (armour === 0 && !g.pushed) { g.pushed = true; radioCall(g, 'THE LINE IS BROKEN. PUSH NORTH TO THE OBJECTIVE.', 'vo_ds_push'); }
       if (g.pushed && wpStep(g)) return { win: true, text: 'Through the breach and on the objective by nightfall.' };

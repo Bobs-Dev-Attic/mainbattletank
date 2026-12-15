@@ -137,7 +137,7 @@ export class Game {
     this.world.setWeather(this.weather);
     for (const f of this.world.fires) this.effects.fireSource(f.x, f.y, f.z, f.size, f.smoke);
     // each mission's own state starts afresh
-    for (const k of ['wave', 'waveI', 'waveT', 'pushed', 'halted', 'wps', 'wpI', 'site', 'trucks', 'road', 'timeLimit']) this[k] = undefined;
+    for (const k of ['wave', 'waveI', 'waveT', 'pushed', 'lineAwake', 'halted', 'wps', 'wpI', 'site', 'trucks', 'road', 'timeLimit']) this[k] = undefined;
     this.mission.setup(this);
     if (!this.player) throw new Error('mission made no player');
     const st = this.player.st;
