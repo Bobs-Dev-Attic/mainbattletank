@@ -220,6 +220,7 @@ function markGeom() {
 const col = (h) => new THREE.Color(h);
 const BLOOD_C = new THREE.Color('#4a0e0a');
 const WHITE = new THREE.Color(1, 1, 1);
+const SPRAY = col('#eef3f2'), MUDWATER = col('#a08a66'), MUD = col('#46392a'), MUD2 = col('#5a4a36');
 const DUST = col('#c7ad80'), DUST2 = col('#b39a70'), SMOKE = col('#6e6a64'), BLACK = col('#2a2826'), GREY = col('#d8d4cc');
 const METAL = [col('#3a3a36'), col('#55524a'), col('#2a2824'), col('#6d6a5e')];
 
@@ -288,6 +289,38 @@ export class Effects {
   dust(x, y, z, vx, vz, size = 1) {
     if (rnd() > this.q) return;
     this.smoke.spawn({ x, y: y + 0.3, z, vx: vx + (rnd() - 0.5) * 1.5, vy: 0.5 + rnd() * 0.8, vz: vz + (rnd() - 0.5) * 1.5, life: 1.4 + rnd() * 1.4, s0: 0.35 * size, s1: 1.4 * size, color: rnd() < 0.5 ? DUST : DUST2, drag: 1.2, rise: 0.25, spin: 0.4 });
+  }
+
+  /** Water thrown up by a vehicle in a river or stream: muddy spray and drops off the tracks, a
+   *  white mist over the bow wave. (vx, vz): the vehicle's velocity; size about 0.3 to 1.6. */
+  splash(x, y, z, vx, vz, size = 1) {
+    const n = Math.max(2, Math.round((5 + 8 * size) * this.q));
+    for (let k = 0; k < n; k++) {
+      const a = rnd() * 6.28, out = 0.8 + rnd() * 2.6 * size;
+      this.debris.spawn({ x: x + (rnd() - 0.5) * 0.8, y: y + 0.05, z: z + (rnd() - 0.5) * 0.8,
+        vx: vx * 0.6 + Math.cos(a) * out, vy: 2 + rnd() * 4 * size, vz: vz * 0.6 + Math.sin(a) * out,
+        life: 0.5 + rnd() * 0.5, s0: 0.08 + rnd() * 0.14 * size, color: rnd() < 0.6 ? MUDWATER : SPRAY, grav: 9.8, drag: 0.5, spin: 6, shard: true });
+    }
+    // a little white mist off the bow wave
+    if (rnd() < 0.35 * this.q) {
+      this.smoke.spawn({ x, y: y + 0.4, z, vx: vx * 0.4 + (rnd() - 0.5), vy: 0.8 + rnd() * 0.6, vz: vz * 0.4 + (rnd() - 0.5),
+        life: 0.4 + rnd() * 0.4, s0: 0.2 * size, s1: 0.7 * size, color: SPRAY, drag: 2.5, rise: 0.1, spin: 0.3 });
+    }
+    // the mud stirred up from the bed, a brown cloud spreading on the water behind
+    if (rnd() < 0.5 * this.q) {
+      this.smoke.spawn({ x: x + (rnd() - 0.5), y: y - 1.7 * size, z: z + (rnd() - 0.5), vx: vx * 0.15, vy: 0, vz: vz * 0.15,
+        life: 3 + rnd() * 2.5, s0: 0.7 * size, s1: 2.6 * size, color: rnd() < 0.5 ? MUDWATER : MUD2, drag: 1.5, rise: 0, spin: 0.15 });
+    }
+  }
+
+  /** Clods of mud flung up off a muddy track, landing and lying where they fall. */
+  clods(x, y, z, vx, vz, n = 2) {
+    for (let k = 0; k < n; k++) {
+      if (rnd() > this.q) continue;
+      this.debris.spawn({ x: x + (rnd() - 0.5) * 0.5, y: y + 0.4, z: z + (rnd() - 0.5) * 0.5,
+        vx: vx + (rnd() - 0.5) * 2, vy: 2 + rnd() * 3, vz: vz + (rnd() - 0.5) * 2,
+        life: 2.5 + rnd() * 2, s0: 0.06 + rnd() * 0.09, color: rnd() < 0.5 ? MUD : MUD2, grav: 9.8, drag: 0.4, spin: 5, shard: true, bounce: true });
+    }
   }
 
   /** A puff of dust where a shard lands. */

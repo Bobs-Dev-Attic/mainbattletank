@@ -7,7 +7,7 @@ import { WORLD, GRID, groundHeight, groundNormal, vertexHeight, FLATS, setTerrai
 import { surfaceKind } from './ground.js';
 import { Parts, PAINT, box, cyl, loft } from './geom.js';
 import { THEATRES } from './theatres.js';
-import { buildCity, cityClutter, buildVillage, forest, river, streams, nearStream, sea, wallSet, setWall } from './city.js';
+import { buildCity, cityClutter, buildVillage, forest, river, riverLevel, RIVER_HALF, streams, nearStream, sea, wallSet, setWall } from './city.js';
 
 const seeded = (seed) => { let s = seed; return () => ((s = Math.imul(s ^ (s >>> 15), 2246822507) + 0x9e3779b9 | 0) >>> 0) / 4294967296; };
 let rnd = seeded(12345);
@@ -429,6 +429,18 @@ export function createWorld(renderer, quality, theatre = 'desert') {
         wet: !!T.sea && h < 1.4,
         water: !!T.river && (Math.abs(x - riverX(z)) < 40 || nearStream(x, z, 4)),
       });
+    },
+    /** Water at a spot: its surface's height and how deep it is there, or null if dry. The river
+     *  (and the streams, which are only ankle deep). */
+    water(x, z) {
+      if (!T.river) return null;
+      const h = groundHeight(x, z);
+      if (Math.abs(x - riverX(z)) < RIVER_HALF) {
+        const lv = riverLevel(z);
+        if (lv > h) return { level: lv, depth: lv - h };
+      }
+      if (nearStream(x, z, 1.5)) return { level: h + 0.22, depth: 0.22 };
+      return null;
     },
     /** Called each frame: keep the sky and shadow camera with the viewer. */
     update(cam, focus) {

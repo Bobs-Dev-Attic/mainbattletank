@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.16.1
+- Fording the river: tanks and trucks throw up muddy spray and a bow wave off their tracks, stir
+  a brown cloud of mud up from the bed behind them, and splash and slosh as they go. The deeper
+  the water and the faster you drive, the bigger the splash. Streams make a smaller one.
+- The water drags at the hull: the deeper it is, the slower you go.
+- Coming out, the tracks are caked in mud. They leave dark muddy prints and fling clods of mud
+  for about 60 m until it wears off.
+
 ## 0.16.0
 - Track marks: every tank, armoured carrier and truck leaves prints in the ground that stay for
   the whole battle. They're dark and deep in mud, plain in sand, torn into the grass, and only

@@ -46,6 +46,7 @@ export const SOUNDS = [
   { id: 'brick_debris', sec: 1.5, prompt: 'brick wall bursting apart, bricks and chunks of masonry tumbling and clattering onto the ground, dust, close' },
   { id: 'rock_clank', sec: 0.8, prompt: 'a thrown stone hitting the steel armour of a tank, sharp hollow clank then the stone clattering off, outdoors, close' },
   { id: 'bottle_smash', sec: 1, prompt: 'a thrown glass bottle smashing against steel, bright crash and shards tinkling down, outdoors, close' },
+  { id: 'water_splash', sec: 1.2, prompt: 'heavy tank tracks churning through a shallow muddy river, water splashing and sloshing, mud sucking, outdoors' },
   { id: 'rock_clatter', sec: 0.6, prompt: 'a thrown stone landing on hard dusty ground and bouncing, small dry clatter, outdoors' },
   { id: 'throw_whoosh', sec: 0.4, prompt: 'a stone thrown hard by hand, short swish of the arm and the stone whirring away, close' },
   { id: 'glass_break', sec: 1.2, prompt: 'window pane shattering, sharp crash of breaking glass then shards tinkling onto a hard floor, close, outdoors' },

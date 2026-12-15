@@ -4,7 +4,7 @@ Every sound in the game is synthesized as a placeholder until a recording replac
 one, put a file named after its id in `public/sfx/`: `main_gun.mp3` (or `.ogg`, `.wav`, `.flac`,
 `.m4a`). For variety, give several takes as `main_gun_01.mp3`, `main_gun_02.mp3`…: each time the
 sound plays, one is picked at random. Rebuild (or restart `npm run dev`) and the game uses them;
-the menu says how many of the 187 sounds are recordings.
+the menu says how many of the 188 sounds are recordings.
 
 Making them in ComfyUI: the prompts below are starting points for a text-to-audio model (Stable
 Audio Open, for instance). Tips:
@@ -56,6 +56,7 @@ status column after adding files).
 | `brick_debris` | one-shot | 1.5 s | placeholder | brick wall bursting apart, bricks and chunks of masonry tumbling and clattering onto the ground, dust, close |
 | `rock_clank` | one-shot | 0.8 s | placeholder | a thrown stone hitting the steel armour of a tank, sharp hollow clank then the stone clattering off, outdoors, close |
 | `bottle_smash` | one-shot | 1 s | placeholder | a thrown glass bottle smashing against steel, bright crash and shards tinkling down, outdoors, close |
+| `water_splash` | one-shot | 1.2 s | placeholder | heavy tank tracks churning through a shallow muddy river, water splashing and sloshing, mud sucking, outdoors |
 | `rock_clatter` | one-shot | 0.6 s | placeholder | a thrown stone landing on hard dusty ground and bouncing, small dry clatter, outdoors |
 | `throw_whoosh` | one-shot | 0.4 s | placeholder | a stone thrown hard by hand, short swish of the arm and the stone whirring away, close |
 | `glass_break` | one-shot | 1.2 s | placeholder | window pane shattering, sharp crash of breaking glass then shards tinkling onto a hard floor, close, outdoors |
