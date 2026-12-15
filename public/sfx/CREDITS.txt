@@ -194,3 +194,19 @@ explosion_small_01…05.mp3  explosion_small_00001…5: likewise, from the main 
                            2.7 s (peak -1 dB).
 impact_ground_01…05.mp3    impact_ground_00001…5: from the hardest hit, held 0.15 s, dying away over 1.45 s
                            (peak -1 dB).
+hit_armor_01…05.mp3        hit_armor_00001…5: a shell striking armour, from the hardest hit, held 0.2 s, ringing
+                           away over 2 s (peak -1 dB).
+ricochet_01…05.mp3         ricochet_00001…5: a tank round glancing off armour, from the strike, held 0.15 s,
+                           whining away over 1.45 s (peak -1 dB).
+bullet_ricochet_01…05.mp3  bullet_ricochet_00001…5: a bullet's ping and whine, from the ping, 0.9 s (peak -1 dB).
+body_hit_01…09.mp3        body_hit_00001…5: rounds striking a body, single hits cut from the takes
+                           (0.2–0.45 s, -16 LUFS).
+body_fall_01…05.mp3        body_fall_00001…5: a soldier hitting the ground, from the thud, held 0.3 s, rattling
+                           away over 0.9 s (peak -1 dB).
+bullet_ping_01…16.mp3     bullet_ping_00001…5: bullets striking steel plate, single pings cut from the takes
+                           (0.2–0.5 s, -16 LUFS).
+round_pass_01…05.mp3       round_pass_00001…5: a round cracking past overhead, from the crack, held 0.15 s,
+                           whooshing away over 1 s (peak -1 dB).
+shell_incoming_01…05.mp3   shell_incoming_00001…5: the incoming whistle, the loudest 1.4 s of each take, swelling
+                           and cut off sharp at the end (played to end as the shell lands; peak -2 dB).
+jet_pass_01…05.mp3         jet_pass_00001…5: an A-10 pass, whole (5.2 s), 0.4 s fade in, 1 s fade out (peak -1 dB).

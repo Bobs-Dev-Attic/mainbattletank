@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.7.2
+- Shells striking armour recorded (five takes): the clang and ring of a hit on a tank.
+- Ricochets recorded: tank rounds glancing off armour (five takes), and bullets pinging and
+  whining off the ground, rock and armour (five takes).
+- Bullets pinging off the tank's armour (16 takes) and rounds cracking past overhead (five
+  takes) recorded.
+- Rounds striking soldiers (9 takes) and soldiers hitting the ground (five takes) recorded.
+- The artillery's shells whistle in (five takes), cut off just as they land.
+- The A-10's pass recorded (five takes): the turbofans' whine and roar as it comes in on its run.
+
 ## 0.7.1
 - Spent brass recorded (ten takes): the cases and links tinkling down onto the turret roof as the
   machine guns fire.

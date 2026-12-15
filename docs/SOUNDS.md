@@ -46,16 +46,16 @@ status column after adding files).
 | `explosion_big` | one-shot | 5 s | ✅ explosion_big_01.mp3, explosion_big_02.mp3, explosion_big_03.mp3, explosion_big_04.mp3, explosion_big_05.mp3 | huge explosion of an armoured vehicle, ammunition cook-off, deep blast, metal debris falling, fire crackling, close |
 | `explosion_small` | one-shot | 3 s | ✅ explosion_small_01.mp3, explosion_small_02.mp3, explosion_small_03.mp3, explosion_small_04.mp3, explosion_small_05.mp3 | high explosive tank shell impact explosion in desert sand, sharp blast, dirt and debris falling |
 | `impact_ground` | one-shot | 1.5 s | ✅ impact_ground_01.mp3, impact_ground_02.mp3, impact_ground_03.mp3, impact_ground_04.mp3, impact_ground_05.mp3 | kinetic tank round hitting sand and rock, heavy thud, dirt spray |
-| `hit_armor` | one-shot | 2 s | placeholder | tank shell striking thick steel armour, enormous metallic clang and ring, heard from inside the tank |
-| `ricochet` | one-shot | 1.5 s | placeholder | tank round ricocheting off sloped armour, loud metallic ping and whine flying away |
-| `bullet_ricochet` | one-shot | 0.8 s | placeholder | single bullet ricochet off rock, sharp ping then a falling whine zipping away, outdoors, close |
-| `body_hit` | one-shot | 0.4 s | placeholder | bullet striking a human body, dull heavy thwack through cloth and gear, short, close, no voice |
-| `body_fall` | one-shot | 1 s | placeholder | soldier collapsing onto sand and gravel, heavy body thud, rifle and equipment rattling, short, close, no voice |
-| `bullet_ping` | one-shot | 0.5 s | placeholder | bullets hitting steel armour plate, sharp metallic pings and sparks |
-| `round_pass` | one-shot | 1 s | placeholder | supersonic tank round passing close overhead, sharp crack and whoosh |
+| `hit_armor` | one-shot | 2 s | ✅ hit_armor_01.mp3, hit_armor_02.mp3, hit_armor_03.mp3, hit_armor_04.mp3, hit_armor_05.mp3 | tank shell striking thick steel armour, enormous metallic clang and ring, heard from inside the tank |
+| `ricochet` | one-shot | 1.5 s | ✅ ricochet_01.mp3, ricochet_02.mp3, ricochet_03.mp3, ricochet_04.mp3, ricochet_05.mp3 | tank round ricocheting off sloped armour, loud metallic ping and whine flying away |
+| `bullet_ricochet` | one-shot | 0.8 s | ✅ bullet_ricochet_01.mp3, bullet_ricochet_02.mp3, bullet_ricochet_03.mp3, bullet_ricochet_04.mp3, bullet_ricochet_05.mp3 | single bullet ricochet off rock, sharp ping then a falling whine zipping away, outdoors, close |
+| `body_hit` | one-shot | 0.4 s | ✅ body_hit_01.mp3, body_hit_02.mp3, body_hit_03.mp3, body_hit_04.mp3, body_hit_05.mp3, body_hit_06.mp3, body_hit_07.mp3, body_hit_08.mp3, body_hit_09.mp3 | bullet striking a human body, dull heavy thwack through cloth and gear, short, close, no voice |
+| `body_fall` | one-shot | 1 s | ✅ body_fall_01.mp3, body_fall_02.mp3, body_fall_03.mp3, body_fall_04.mp3, body_fall_05.mp3 | soldier collapsing onto sand and gravel, heavy body thud, rifle and equipment rattling, short, close, no voice |
+| `bullet_ping` | one-shot | 0.5 s | ✅ bullet_ping_01.mp3, bullet_ping_02.mp3, bullet_ping_03.mp3, bullet_ping_04.mp3, bullet_ping_05.mp3, bullet_ping_06.mp3, bullet_ping_07.mp3, bullet_ping_08.mp3, bullet_ping_09.mp3, bullet_ping_10.mp3, bullet_ping_11.mp3, bullet_ping_12.mp3, bullet_ping_13.mp3, bullet_ping_14.mp3, bullet_ping_15.mp3, bullet_ping_16.mp3 | bullets hitting steel armour plate, sharp metallic pings and sparks |
+| `round_pass` | one-shot | 1 s | ✅ round_pass_01.mp3, round_pass_02.mp3, round_pass_03.mp3, round_pass_04.mp3, round_pass_05.mp3 | supersonic tank round passing close overhead, sharp crack and whoosh |
 | `brick_debris` | one-shot | 1.5 s | placeholder | brick wall bursting apart, bricks and chunks of masonry tumbling and clattering onto the ground, dust, close |
-| `shell_incoming` | one-shot | 1.4 s | placeholder | artillery shell incoming, falling whistle rising in pitch and loudness, ends abruptly just before impact, outdoors, no explosion |
-| `jet_pass` | one-shot | 8 s | placeholder | A-10 Warthog jet low pass overhead, rising turbofan whine and roar, doppler shift as it passes, fading away, outdoors, desert |
+| `shell_incoming` | one-shot | 1.4 s | ✅ shell_incoming_01.mp3, shell_incoming_02.mp3, shell_incoming_03.mp3, shell_incoming_04.mp3, shell_incoming_05.mp3 | artillery shell incoming, falling whistle rising in pitch and loudness, ends abruptly just before impact, outdoors, no explosion |
+| `jet_pass` | one-shot | 8 s | ✅ jet_pass_01.mp3, jet_pass_02.mp3, jet_pass_03.mp3, jet_pass_04.mp3, jet_pass_05.mp3 | A-10 Warthog jet low pass overhead, rising turbofan whine and roar, doppler shift as it passes, fading away, outdoors, desert |
 | `collapse` | one-shot | 4 s | placeholder | mud brick building collapsing, rubble crumbling, dust, wooden beams breaking |
 | `crush` | one-shot | 1.5 s | placeholder | heavy tank crushing a wall and bushes, cracking wood, breaking bricks |
 | `dog_bark` | one-shot | 1 s | placeholder | stray dog barking twice in a city street, medium sized dog, outdoors, slight echo |
