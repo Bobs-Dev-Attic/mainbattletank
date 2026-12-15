@@ -47,7 +47,14 @@ export const THEATRES = {
 /** A mission may change the air: { fog: { color, near, far }, sun (intensity ×), hemi (×),
  *  sky ([top, horizon]), dust (a sandstorm's blowing dust) }. */
 export const WEATHER = {
-  sandstorm: { fog: { color: '#b49a72', near: 20, far: 420 }, sun: 0.45, hemi: 0.8, sky: ['#b49a72', '#b49a72'], dust: true, thermalFar: 4 },
+  // night: a little moonlight, the sky black, the gun flashes and the fires the brightest things
+  // about; through the thermal sight it might as well be day (see: how far the enemy can see, ×)
+  night: { fog: { color: '#0b0f17', near: 25, far: 520 }, sun: 0.07, hemi: 0.14, sky: ['#03050a', '#101622'], night: true, see: 0.3, thermalFar: 6, sunColor: '#9fb4d8' },
+  // a dust storm: the wind up, dust blowing, the far side of the valley gone
+  duststorm: { fog: { color: '#c2a67c', near: 30, far: 600 }, sun: 0.65, hemi: 0.9, sky: ['#b89d74', '#c9b08a'], dust: 0.5, see: 0.5, thermalFar: 3 },
+  // fog lying in the valley in the morning
+  fog: { fog: { color: '#c6cbcc', near: 12, far: 320 }, sun: 0.5, hemi: 1.0, sky: ['#bfc5c7', '#c6cbcc'], see: 0.25, thermalFar: 4 },
+  sandstorm: { fog: { color: '#b49a72', near: 20, far: 420 }, sun: 0.45, hemi: 0.8, sky: ['#b49a72', '#b49a72'], dust: 1, see: 0.3, thermalFar: 4 },
   oilfires: { fog: { color: '#6f655a', near: 120, far: 1300 }, sun: 0.4, hemi: 0.65, sky: ['#2e2b28', '#7c7064'] },
   overcast: { fog: { color: '#a9b0b2', near: 200, far: 1500 }, sun: 0.55, hemi: 1.05, sky: ['#8f99a3', '#b4b9ba'] },
   dusk: { fog: { color: '#a07d62', near: 200, far: 1400 }, sun: 0.6, hemi: 0.8, sky: ['#3e4e73', '#d08a5a'] },

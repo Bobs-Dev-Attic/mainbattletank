@@ -14,6 +14,7 @@ export const DEFAULTS = {
   volume: 0.8,
   haptics: true,
   autoUpdate: true, // download new builds in the background and offer to install
+  conditions: 'briefed', // the weather and the light: 'briefed' (the mission's own), 'clear', 'duststorm', 'sandstorm', 'fog', 'night'
 };
 
 let cache = null;

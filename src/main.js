@@ -68,7 +68,29 @@ function show(name) {
   $('hud').classList.toggle('hidden', name !== null);
 }
 
+const CONDITIONS = [
+  ['briefed', 'AS BRIEFED', 'Each mission\'s own weather and light.'],
+  ['clear', 'CLEAR', 'A clear day, whatever the briefing said.'],
+  ['duststorm', 'DUST STORM', 'The wind up and dust blowing: you see half as far, and so do they.'],
+  ['sandstorm', 'SANDSTORM', 'A wall of sand: a few hundred metres at best. Use the thermal sight.'],
+  ['fog', 'FOG', 'Thick fog: they loom out of it at close range. Use the thermal sight.'],
+  ['night', 'NIGHT', 'Moonlight and gun flashes. Your thermal sight sees as by day; theirs is far worse, until you fire.'],
+];
+function buildConditions() {
+  const box = $('cond-chips'), cur = settings().conditions || 'briefed';
+  box.innerHTML = '';
+  for (const [k, label, note] of CONDITIONS) {
+    const b = document.createElement('button');
+    b.textContent = label;
+    b.className = k === cur ? 'on' : '';
+    b.addEventListener('click', () => { saveSettings({ conditions: k }); buildConditions(); });
+    box.appendChild(b);
+    if (k === cur) $('cond-note').textContent = note;
+  }
+}
+
 function buildMenu() {
+  buildConditions();
   const rec = records(), done = won();
   const list = $('missions');
   list.innerHTML = '';

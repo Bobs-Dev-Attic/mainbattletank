@@ -51,6 +51,20 @@ export function createWorld(renderer, quality, theatre = 'desert') {
   scene.add(sky);
   // far mountains on the horizon (the Balkans): they ride with the sky, hazed by the weather
   const peaks = T.mountains ? mountains(sky) : null;
+  // the night sky: stars, and a moon low in the east
+  const starPos = [];
+  for (let i = 0; i < 900; i++) {
+    const a = Math.random() * Math.PI * 2, e = Math.asin(0.08 + Math.random() * 0.92), r = 2600;
+    starPos.push(Math.cos(e) * Math.sin(a) * r, Math.sin(e) * r, Math.cos(e) * Math.cos(a) * r);
+  }
+  const starG = new THREE.BufferGeometry();
+  starG.setAttribute('position', new THREE.Float32BufferAttribute(starPos, 3));
+  const stars = new THREE.Points(starG, new THREE.PointsMaterial({ color: '#dfe6f2', size: 1.6, sizeAttenuation: false, fog: false, depthWrite: false }));
+  const moon = new THREE.Mesh(new THREE.CircleGeometry(55, 24), new THREE.MeshBasicMaterial({ color: '#f1efe2', fog: false, depthWrite: false }));
+  moon.position.set(1700, 1000, 1700); moon.lookAt(0, 0, 0);
+  stars.renderOrder = moon.renderOrder = -9.5;
+  stars.visible = moon.visible = false;
+  sky.add(stars, moon);
   if (peaks) peaks.paint(T.sky.horizon, T.fog.far);
 
   // ---- light ----
@@ -398,6 +412,8 @@ export function createWorld(renderer, quality, theatre = 'desert') {
       fogCol.set(f.color); scene.fog.color.copy(fogCol);
       scene.fog.near = f.near; scene.fog.far = Math.min(f.far, quality === 'low' ? 1500 : 2300);
       sun.intensity = T.sun[1] * ((w && w.sun) ?? 1);
+      sun.color.set((w && w.sunColor) || T.sun[0]);
+      stars.visible = moon.visible = !!(w && w.night);
       hemi.intensity = T.hemi[2] * ((w && w.hemi) ?? 1);
       if (w && w.sky) paintSky(w.sky[0], w.sky[1]); else paintSky(T.sky.top, T.sky.horizon);
       if (peaks) peaks.paint((w && w.sky && w.sky[1]) || T.sky.horizon, f.far);

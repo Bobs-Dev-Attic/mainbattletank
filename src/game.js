@@ -166,6 +166,15 @@ export class Game {
     for (let i = 0; i < dead.length - 40; i++) dead[i].deadT = 140;
   }
 
+  /** Can a unit of this side make out u at distance d? Darkness, dust and fog shorten the range
+   *  (our side's thermal sights see much further than the enemy's); a gun's flash gives a firer
+   *  away at once. */
+  seen(u, d, side, range) {
+    const w = this.weather, f = w && w.see ? (side === 'blue' ? Math.min(1, w.see * 3) : w.see) : 1;
+    if (d <= range * f) return true;
+    return this.time - (u.firedAt ?? -1e9) < 4 && d <= range * Math.min(1, f * 3);
+  }
+
   /** A rock or a bottle thrown at vehicle u by civilian s: a lob from the raised hand, roughly
    *  on target (a child's throw is weaker and wilder). */
   throwAt(s, u, kind) {
@@ -234,7 +243,10 @@ export class Game {
     };
     this.assistDmg = S.difficulty === 'easy' ? 0.5 : S.difficulty === 'hard' ? 1.25 : 1;
     // the weather, and the fires already burning when we get there
-    this.weather = this.mission.weather ? WEATHER[this.mission.weather] : null;
+    // the conditions: as the mission was briefed, or as chosen on the menu
+    const cond = settings().conditions || 'briefed';
+    const wk = cond === 'briefed' ? this.mission.weather : cond === 'clear' ? null : cond;
+    this.weather = wk ? WEATHER[wk] : null;
     this.world.setWeather(this.weather);
     for (const f of this.world.fires) this.effects.fireSource(f.x, f.y, f.z, f.size, f.smoke);
     // each mission's own state starts afresh
@@ -313,7 +325,7 @@ export class Game {
     // a sandstorm: dust streaming past
     if (this.weather && this.weather.dust) {
       const cp = this.camera.position;
-      if (Math.random() < 0.6) {
+      if (Math.random() < 0.6 * this.weather.dust) {
         const a = Math.random() * Math.PI * 2, r = 30 + Math.random() * 50, x = cp.x + Math.cos(a) * r, z = cp.z + Math.sin(a) * r;
         this.effects.dust(x, groundHeight(x, z), z, -9, -5, 1.4);
       }
@@ -1367,6 +1379,8 @@ export class Game {
       // fragments still show, the smoke itself doesn't
       const W = this.world, sc = W.scene;
       const keep = [W.hemi.intensity, W.sun.intensity, sc.background, sc.fog.color.getHex(), sc.fog.near, sc.fog.far];
+      // at night the sight sees as well as by day: the picture is the heat, not the light
+      if (this.weather && this.weather.night) { W.hemi.intensity = W.T.hemi[2]; W.sun.intensity = W.T.sun[1]; }
       W.hemi.intensity *= 0.28; W.sun.intensity *= 0.12; W.sky.visible = false;
       sc.background = this.THERMAL_SKY ||= new THREE.Color('#202020'); sc.fog.color.set('#262626');
       sc.fog.near *= 2; sc.fog.far *= (this.weather && this.weather.thermalFar) || 1.8;

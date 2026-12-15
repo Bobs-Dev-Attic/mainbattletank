@@ -906,7 +906,7 @@ export class Soldier {
     for (const u of g.units) {
       if (!u.alive || u.side === this.side || u.inert) continue;
       const d = Math.hypot(u.st.x - this.x, u.st.z - this.z);
-      if (d < bd && lineOfSight(this.ex, this.ey, this.ez, u.st.x, u.st.y + 1.5, u.st.z)) { best = u; bd = d; }
+      if (d < bd && g.seen(u, d, this.side, this.rpg ? 450 : 600) && lineOfSight(this.ex, this.ey, this.ez, u.st.x, u.st.y + 1.5, u.st.z)) { best = u; bd = d; }
     }
     this.target = best;
   }

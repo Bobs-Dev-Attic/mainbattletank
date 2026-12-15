@@ -113,7 +113,7 @@ export class Unit {
     for (const u of g.units) {
       if (!u.alive || u.side === this.side || u.inert && this.side === 'red') continue;
       const d = Math.hypot(u.st.x - st.x, u.st.z - st.z);
-      if (d > range) continue;
+      if (d > range || !g.seen(u, d, this.side, range)) continue;
       // threats first: tanks, then fighting vehicles
       const w = u.kind === 'abrams' || u.kind === 'enemyTank' ? 1 : u.kind === 'ifv' ? 1.3 : 1.8;
       const score = d * w;
@@ -123,7 +123,7 @@ export class Unit {
     for (const s of g.soldiers) {
       if (!s.alive || s.side === this.side || s.civ) continue;
       const d = Math.hypot(s.x - st.x, s.z - st.z);
-      if (d > Math.min(range, 1100)) continue;
+      if (d > Math.min(range, 1100) || !g.seen(s, d, this.side, Math.min(range, 1100))) continue;
       const score = d * (s.rpg ? 1.1 : 2.2);
       if (score < bestScore && this.canSee(s.cx, s.cy + 0.35, s.cz)) { best = s; bestScore = score; }
     }
