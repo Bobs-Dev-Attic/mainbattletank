@@ -210,3 +210,9 @@ round_pass_01…05.mp3       round_pass_00001…5: a round cracking past overhea
 shell_incoming_01…05.mp3   shell_incoming_00001…5: the incoming whistle, the loudest 1.4 s of each take, swelling
                            and cut off sharp at the end (played to end as the shell lands; peak -2 dB).
 jet_pass_01…05.mp3         jet_pass_00001…5: an A-10 pass, whole (5.2 s), 0.4 s fade in, 1 s fade out (peak -1 dB).
+collapse_01…05.mp3         collapse_00001…5: a building coming down, from the first crash, held 3 s, faded out
+                           by 4.5 s (peak -1 dB).
+crush_01…05.mp3            crush_00001…5: the tank crushing a wall, from the loudest crunch, held 0.6 s, faded
+                           out by 1.8 s (peak -1 dB).
+dog_bark_01…16.mp3         dog_bark_00001…5: single barks cut from the five takes, each up to 0.9 s.
+dog_yelp_01…05.mp3         dog_yelp_00001…5: the loudest yelp of each take, 0.8 s, faded after 0.4 s (peak -1 dB).

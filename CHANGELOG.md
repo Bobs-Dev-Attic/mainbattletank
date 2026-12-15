@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.15.1
+- Recorded sounds for a building collapsing, the tank crushing walls and wrecks, and the stray dogs
+  barking and yelping, in place of the synthesized stand-ins.
+
 ## 0.15.0
 - Choose the conditions on the main menu: as briefed, clear, dust storm, sandstorm, fog or night.
   They apply to any mission.
