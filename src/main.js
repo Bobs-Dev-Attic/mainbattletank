@@ -5,6 +5,7 @@ import * as THREE from 'three';
 import { Capacitor, registerPlugin } from '@capacitor/core';
 import { App } from '@capacitor/app';
 import { createWorld } from './world.js';
+import { initPhysics } from './physics.js';
 import { setTerrain } from './terrain.js';
 import { CAMPAIGNS } from './missions.js';
 import { Game } from './game.js';
@@ -37,6 +38,7 @@ window.addEventListener('resize', () => renderer.setSize(innerWidth, innerHeight
 
 loadMsg('SHAPING THE DESERT…');
 await new Promise((r) => requestAnimationFrame(() => setTimeout(r, 30)));
+await initPhysics();
 const world = createWorld(renderer, S.quality);
 // each theatre's world is built the first time it's needed, then kept
 const worlds = { desert: world };

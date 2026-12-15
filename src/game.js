@@ -13,6 +13,7 @@ import { Unit } from './units.js';
 import { Soldier, Gibs } from './infantry.js';
 import { Dog } from './dogs.js';
 import { WEATHER } from './theatres.js';
+import { Physics, physicsReady } from './physics.js';
 import { Squad } from './squad.js';
 import { Support } from './support.js';
 import { Hud } from './hud.js';
@@ -50,6 +51,7 @@ export class Game {
     this.combat = new Combat(this);
     this.units = []; this.soldiers = []; this.tossed = []; this.dogs = [];
     this.gibs = world.gibs = new Gibs(world.scene, this.effects);
+    this.phys = world.phys = physicsReady() ? new Physics(world.scene, settings().quality) : null;
     this.squad = new Squad(this);
     this.hud = new Hud(this);
     this.support = new Support(this);
@@ -72,6 +74,7 @@ export class Game {
     this.world = world;
     this.effects = world.fx ||= new Effects(world.scene, settings().quality, world.buildings.length > 120);
     this.gibs = world.gibs ||= new Gibs(world.scene, this.effects);
+    this.phys = world.phys ||= physicsReady() ? new Physics(world.scene, settings().quality) : null;
   }
 
   clear() {
@@ -85,6 +88,7 @@ export class Game {
     this.combat.clear();
     this.support.clear();
     this.effects.clear();
+    if (this.phys) this.phys.clear();
     this.world.reset();
     this.player = null;
     this.renderer.domElement.style.filter = '';
@@ -226,6 +230,7 @@ export class Game {
     for (const s of this.soldiers) s.update(dt);
     for (const d of this.dogs) d.update(dt);
     this.gibs.update(dt);
+    if (this.phys) this.phys.update(dt, this.units);
     // a sandstorm: dust streaming past
     if (this.weather && this.weather.dust) {
       const cp = this.camera.position;
@@ -750,6 +755,7 @@ export class Game {
 
   blast(P, r, dmg, by, exclude) {
     this.shockwave(P, r, dmg, by);
+    if (this.phys) this.phys.blast(P, Math.min(r * 0.5, 6), 3 + dmg / 50); // brickwork already down
     // buildings: the blast's share, by how close the nearest wall is
     for (const b of this.world.buildings) {
       if (!b.alive) continue;
@@ -774,6 +780,13 @@ export class Game {
    *  darkening; past 60 % the top crumbles off; at nothing left it falls into a heap. */
   damageBuilding(b, dmg, P, hole = 0) {
     if (!b.alive) return;
+    if (b.wall && this.phys) {
+      // a wall: a shell (or enough bullets) and it turns to brickwork, the bricks at the hit flying
+      b.hp -= dmg;
+      if (dmg >= 25 || b.hp <= 0) this.wallBreak(b, P, Math.max(dmg, 30));
+      else this.effects.bricksFrom(P, new THREE.Color(b.color), 1, 3, null, 0);
+      return;
+    }
     b.hp -= dmg;
     const frac = 1 - Math.max(0, b.hp) / b.hp0;
     if (hole) holeIn(b, P, hole);
@@ -793,7 +806,23 @@ export class Game {
     }
   }
 
+  /** A wall turns to brickwork and the bricks round P fly (dmg: how hard it was hit; push: a
+   *  vehicle's {x, z} velocity, driving through). */
+  wallBreak(b, P, dmg, push) {
+    const at = P || new THREE.Vector3(b.x, b.y + b.h / 2, b.z);
+    this.effects.clearMarks(b);
+    this.phys.convert(b);
+    this.phys.blast(at, push ? 1.4 : Math.min(3, 0.8 + dmg / 120), push ? 1.5 : Math.min(14, 3 + dmg / 30), push);
+    for (let i = 0; i < 4; i++) this.effects.dust(at.x + (Math.random() - 0.5) * 2, at.y - 1, at.z + (Math.random() - 0.5) * 2, (Math.random() - 0.5) * 3, (Math.random() - 0.5) * 3, 1.3);
+    play('brick_debris', { at, ref: 30 });
+    // anyone right by it is battered by the bricks
+    for (const sd of this.soldiers) {
+      if (sd.alive && hitBuilding([{ ...b, alive: true }], sd.x, sd.z, 1.3)) this.hurtSoldier(sd, 4 + Math.random() * 6, null, { dir: { x: sd.x - at.x, y: 0, z: sd.z - at.z }, loc: Math.random(), ammo: FRAG, p: { x: sd.cx, y: sd.cy, z: sd.cz } });
+    }
+  }
+
   knockDown(b, P) {
+    if (b.wall && this.phys) { this.wallBreak(b, P, 200); return; }
     collapse(this.world.scene, b);
     this.effects.clearMarks(b);
     const at = P || new THREE.Vector3(b.x, b.y + 2, b.z);
@@ -942,7 +971,13 @@ export class Game {
       // buildings: tanks drive through them, the rest are stopped
       const b = hitBuilding(this.world.buildings, A.x, A.z, a.spec.width * 0.5);
       if (b) {
-        if (((a.kind === 'abrams' || a.kind === 'enemyTank') && Math.abs(A.speed) > 2.2 && !b.tower) || (b.wall && Math.abs(A.speed) > 3)) {
+        if (b.wall && this.phys && Math.abs(A.speed) > 1.5) {
+          // driving into a wall: it turns to brickwork, and the hull ploughs the bricks out ahead
+          const f = Math.sign(A.speed), fx = Math.sin(A.heading) * f, fz = Math.cos(A.heading) * f;
+          this.wallBreak(b, new THREE.Vector3(A.x + fx * a.spec.length * 0.5, A.y + 1, A.z + fz * a.spec.length * 0.5), 0, { x: fx * Math.abs(A.speed) * 1.5, z: fz * Math.abs(A.speed) * 1.5 });
+          A.speed *= a.kind === 'truck' ? 0.7 : 0.9;
+          if (a === this.player) { this.crew.shake = 0.5; play('crush', { vol: 0.8 }); }
+        } else if (((a.kind === 'abrams' || a.kind === 'enemyTank') && Math.abs(A.speed) > 2.2 && !b.tower) || (b.wall && Math.abs(A.speed) > 3)) {
           this.knockDown(b, new THREE.Vector3(A.x, A.y + 2, A.z));
           A.speed *= 0.6;
           if (a === this.player) { this.crew.shake = 0.8; play('crush', { vol: 0.9 }); }

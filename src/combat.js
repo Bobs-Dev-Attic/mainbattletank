@@ -112,6 +112,8 @@ export class Combat {
         if (t !== null) consider({ kind: 'prop', prop: p, t });
       }
     }
+    // bricks: standing brickwork, and loose and fallen bricks (the physics' colliders)
+    if (g.phys) { const h = g.phys.castRay(a, b); if (h) consider({ kind: 'brick', brick: h.brick, t: h.t }); }
     // the ground (checked at the end of the step, then narrowed down)
     const gb = groundHeight(b.x, b.z);
     if (b.y < gb) {
@@ -150,6 +152,7 @@ export class Combat {
       const [nx, nz] = Math.abs(lx) / b.hw > Math.abs(lz) / b.hd ? [Math.sign(lx), 0] : [0, Math.sign(lz)];
       return { x: nx * c + nz * s, y: 0, z: -nx * s + nz * c };
     }
+    if (hit.kind === 'brick') { const v = this._v, l = Math.hypot(v.x, v.z) || 1; return { x: -v.x / l, y: 0.2, z: -v.z / l }; }
     if (hit.kind === 'prop') { const p = hit.prop, dx = P.x - p.x, dy = P.y - p.y, dz = P.z - p.z, l = Math.hypot(dx, dy, dz) || 1; return { x: dx / l, y: dy / l, z: dz / l }; }
     if (hit.kind === 'vehicle') {
       const st = hit.unit.st, fx = Math.sin(st.heading), fz = Math.cos(st.heading);
@@ -180,6 +183,7 @@ export class Combat {
   /** A machine-gun or rifle round striking something. */
   smallArrive(r, hit, P) {
     const g = this.game, fx = g.effects, a = r.ammo;
+    this._v = r.v;
     const n = this.normalAt(hit, P);
     const sp = Math.hypot(r.v.x, r.v.y, r.v.z) || 1;
     const graze = 1 + (r.v.x * n.x + r.v.y * n.y + r.v.z * n.z) / sp; // 0 head on … 1 skimming
@@ -208,6 +212,11 @@ export class Combat {
       glance = a.pen >= armour ? 0.1 : 0.6;
     } else if (hit.kind === 'dog') {
       hit.dog.kill({ x: r.v.x / sp, y: 0, z: r.v.z / sp });
+    } else if (hit.kind === 'brick') {
+      const b = hit.brick.W.b;
+      fx.bulletHit(P, n, 'wall', wallColor(b));
+      g.phys.hitBrick(hit.brick, a, P, { x: r.v.x / sp, y: r.v.y / sp, z: r.v.z / sp });
+      glance = graze > 0.8 ? 0.25 : 0.05;
     } else if (hit.kind === 'soldier') {
       const l = sp;
       g.hurtSoldier(hit.soldier, a.dmg * (r.bounced ? 0.5 : 1), r.owner, { dir: { x: r.v.x / l, y: r.v.y / l, z: r.v.z / l }, loc: hit.loc, ammo: a, p: P });
@@ -240,6 +249,12 @@ export class Combat {
       g.hurtSoldier(hit.soldier, a.dmg, r.owner, { dir: { x: r.v.x / l, y: r.v.y / l, z: r.v.z / l }, loc: hit.loc, ammo: a, p: P });
       if (a.splash > 2) { fx.explosion(P, 0.6); play('explosion_small', { at: P, ref: 40 }); }
       else fx.impact(P, 'small');
+    } else if (hit.kind === 'brick') {
+      const l = Math.hypot(r.v.x, r.v.y, r.v.z) || 1;
+      if (a.splash > 2) { fx.explosion(P, a.splash > 8 ? 1 : 0.6); play('explosion_small', { at: P, ref: 40 }); }
+      else { fx.impact(P, 'ground', 1.2); play('impact_ground', { at: P, ref: 30 }); }
+      fx.bricksFrom(P, wallColor(hit.brick.W.b), 8, 7, { x: r.v.x / l, z: r.v.z / l }, 0.15);
+      g.phys.hitBrick(hit.brick, a, P, { x: r.v.x / l, y: r.v.y / l, z: r.v.z / l });
     } else if (hit.kind === 'dog') {
       hit.dog.kill({ x: r.v.x, y: 0, z: r.v.z });
       if (a.splash > 2) { fx.explosion(P, 0.6); play('explosion_small', { at: P, ref: 40 }); }
