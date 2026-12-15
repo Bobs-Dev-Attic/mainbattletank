@@ -78,3 +78,31 @@ describe('segment distance', () => {
     expect(h.d).toBeCloseTo(Math.hypot(1, 1));
   });
 });
+
+describe('civilians', () => {
+  it('come in every age, both sexes, sensible sizes, and dress for their place', async () => {
+    const { makePersona } = await import('../src/infantry.js');
+    const ages = new Set(), sexes = new Set(), tempers = new Set();
+    for (let i = 0; i < 400; i++) {
+      const s = {};
+      const p = makePersona(s, { outfit: 'civB' });
+      ages.add(p.age); sexes.add(p.sex); tempers.add(p.temper);
+      expect(s.size).toBeGreaterThan(0.5); expect(s.size).toBeLessThan(1.1);
+      expect(s.girth).toBeGreaterThan(0.8); expect(s.girth).toBeLessThan(1.35);
+      expect(s.kind).toBe(p.sex === 'f' ? 'civBF' : 'civB');
+      if (p.age === 'child') { expect(s.size).toBeLessThan(0.75); expect(p.hp).toBeLessThan(1); }
+      if (p.age === 'elder') expect(s.runPace).toBeLessThan(0.65);
+      expect(p.nerve).toBeGreaterThan(0);
+    }
+    expect([...ages].sort()).toEqual(['adult', 'child', 'elder', 'teen']);
+    expect(sexes.size).toBe(2);
+    expect(tempers.size).toBe(5);
+  });
+  it('a mob is angry', async () => {
+    const { makePersona } = await import('../src/infantry.js');
+    const s = {};
+    const p = makePersona(s, { mob: true });
+    if (p.age !== 'child' && p.age !== 'elder') expect(p.temper).toBe('angry');
+    expect(s.mob).toBe(true);
+  });
+});

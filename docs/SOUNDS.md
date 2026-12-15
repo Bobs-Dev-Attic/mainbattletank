@@ -4,7 +4,7 @@ Every sound in the game is synthesized as a placeholder until a recording replac
 one, put a file named after its id in `public/sfx/`: `main_gun.mp3` (or `.ogg`, `.wav`, `.flac`,
 `.m4a`). For variety, give several takes as `main_gun_01.mp3`, `main_gun_02.mp3`…: each time the
 sound plays, one is picked at random. Rebuild (or restart `npm run dev`) and the game uses them;
-the menu says how many of the 122 sounds are recordings.
+the menu says how many of the 176 sounds are recordings.
 
 Making them in ComfyUI: the prompts below are starting points for a text-to-audio model (Stable
 Audio Open, for instance). Tips:
@@ -143,3 +143,57 @@ status column after adding files).
 | `vo_air_off` | voice | 1.5 s | ✅ vo_air_off_01.mp3, vo_air_off_02.mp3, vo_air_off_03.mp3, vo_air_off_04.mp3 | fighter pilot on cockpit radio: "Off target, good hits." |
 | `vo_air_ready` | voice | 2.5 s | ✅ vo_air_ready_01.mp3, vo_air_ready_02.mp3 | operations officer on military radio: "Hawg flight back on station, ready for tasking." |
 | `vo_air_wait` | voice | 2.5 s | ✅ vo_air_wait_01.mp3, vo_air_wait_02.mp3, vo_air_wait_03.mp3, vo_air_wait_04.mp3 | operations officer on military radio: "Negative, no air available. Wait one." |
+| `civ_laugh_m` | one-shot | 1.5 s | placeholder | man laughing heartily at a joke, outdoors in a street, no words |
+| `civ_laugh_f` | one-shot | 1.5 s | placeholder | woman laughing warmly, outdoors in a street, no words |
+| `civ_laugh_kid` | one-shot | 1.5 s | placeholder | children giggling and laughing while playing, outdoors, no words |
+| `civ_cry_m` | one-shot | 3 s | placeholder | man sobbing quietly in grief, outdoors, no words |
+| `civ_cry_f` | one-shot | 3 s | placeholder | woman crying and sobbing in fear and grief, outdoors, no words |
+| `civ_cry_kid` | one-shot | 3 s | placeholder | small child crying, frightened, outdoors, no words |
+| `civ_scream_m` | one-shot | 1.2 s | placeholder | man yelling in terror, one short scream, outdoors |
+| `civ_scream_f` | one-shot | 1.2 s | placeholder | woman screaming in terror, one scream, outdoors |
+| `civ_scream_kid` | one-shot | 1.2 s | placeholder | child screaming in fear, one scream, outdoors |
+| `civ_pain_m` | one-shot | 2 s | placeholder | wounded man groaning in pain, outdoors, no words |
+| `civ_pain_f` | one-shot | 2 s | placeholder | wounded woman moaning in pain, outdoors, no words |
+| `civ_wail_f` | one-shot | 4 s | placeholder | woman keening and wailing in mourning over the dead, ululating grief, outdoors |
+| `civ_gasp` | one-shot | 0.6 s | placeholder | person gasping in shock, one sharp intake of breath |
+| `civ_cough` | one-shot | 1.2 s | placeholder | person coughing in thick smoke, outdoors |
+| `civ_chatter_m_so` | voice | 4 s | placeholder | man chatting casually with a neighbour, relaxed, speaking Somali: "Suuqa maanta waa mashquul. Qiimuhu wuu kacay.", outdoors, a city street |
+| `civ_chatter_m_bs` | voice | 4 s | placeholder | man chatting casually with a neighbour, relaxed, speaking Bosnian: "Jesi čuo? Opet nema struje. A cijene, ne pitaj.", outdoors, a city street |
+| `civ_chatter_m_sq` | voice | 4 s | placeholder | man chatting casually with a neighbour, relaxed, speaking Albanian: "A ke dëgjuar? Prapë s’ka rrymë.", outdoors, a city street |
+| `civ_chatter_m_ar` | voice | 4 s | placeholder | man chatting casually with a neighbour, relaxed, speaking Iraqi Arabic: "Shlonak? Is-suq il-yom ghali kulish.", outdoors, a city street |
+| `civ_chatter_f_so` | voice | 4 s | placeholder | woman chatting with a neighbour, warm, speaking Somali: "Carruurtu waa fiican yihiin, Ilaah mahadii.", outdoors, a city street |
+| `civ_chatter_f_bs` | voice | 4 s | placeholder | woman chatting with a neighbour, warm, speaking Bosnian: "Djeca su dobro, hvala Bogu. Hajde na kafu.", outdoors, a city street |
+| `civ_chatter_f_sq` | voice | 4 s | placeholder | woman chatting with a neighbour, warm, speaking Albanian: "Fëmijët janë mirë, falë Zotit.", outdoors, a city street |
+| `civ_chatter_f_ar` | voice | 4 s | placeholder | woman chatting with a neighbour, warm, speaking Iraqi Arabic: "Il-wilid zeinin, il-hamdulillah.", outdoors, a city street |
+| `civ_kids_so` | voice | 2.5 s | placeholder | children shouting to each other while they play, excited, laughing, speaking Somali: "Kaalay! Kaalay! Qabo!", outdoors, a city street |
+| `civ_kids_bs` | voice | 2.5 s | placeholder | children shouting to each other while they play, excited, laughing, speaking Bosnian: "Hajde! Uhvati me!", outdoors, a city street |
+| `civ_kids_sq` | voice | 2.5 s | placeholder | children shouting to each other while they play, excited, laughing, speaking Albanian: "Eja! Më kap!", outdoors, a city street |
+| `civ_kids_ar` | voice | 2.5 s | placeholder | children shouting to each other while they play, excited, laughing, speaking Iraqi Arabic: "Ta‘al! Ilzamni!", outdoors, a city street |
+| `civ_run_so` | voice | 1.5 s | placeholder | man shouting urgently to everyone to run, panicked, speaking Somali: "Orda! Orda!", outdoors, a city street |
+| `civ_run_bs` | voice | 1.5 s | placeholder | man shouting urgently to everyone to run, panicked, speaking Bosnian: "Bježite! Bježite!", outdoors, a city street |
+| `civ_run_sq` | voice | 1.5 s | placeholder | man shouting urgently to everyone to run, panicked, speaking Albanian: "Ikni! Ikni!", outdoors, a city street |
+| `civ_run_ar` | voice | 1.5 s | placeholder | man shouting urgently to everyone to run, panicked, speaking Iraqi Arabic: "Ihrabu! Yalla, ihrabu!", outdoors, a city street |
+| `civ_help_so` | voice | 2 s | placeholder | wounded man calling for help, desperate, weak, speaking Somali: "I caawiya! I caawiya!", outdoors, a city street |
+| `civ_help_bs` | voice | 2 s | placeholder | wounded man calling for help, desperate, weak, speaking Bosnian: "Upomoć! Pomozite mi!", outdoors, a city street |
+| `civ_help_sq` | voice | 2 s | placeholder | wounded man calling for help, desperate, weak, speaking Albanian: "Ndihmë! Më ndihmoni!", outdoors, a city street |
+| `civ_help_ar` | voice | 2 s | placeholder | wounded man calling for help, desperate, weak, speaking Iraqi Arabic: "Sa‘iduni! Sa‘iduni!", outdoors, a city street |
+| `civ_child_so` | voice | 2 s | placeholder | mother calling her children inside, frightened, urgent, speaking Somali: "Carruurta! Gudaha gala, dhaqso!", outdoors, a city street |
+| `civ_child_bs` | voice | 2 s | placeholder | mother calling her children inside, frightened, urgent, speaking Bosnian: "Djeco! Unutra, brzo!", outdoors, a city street |
+| `civ_child_sq` | voice | 2 s | placeholder | mother calling her children inside, frightened, urgent, speaking Albanian: "Fëmijë! Brenda, shpejt!", outdoors, a city street |
+| `civ_child_ar` | voice | 2 s | placeholder | mother calling her children inside, frightened, urgent, speaking Iraqi Arabic: "Ya wilid! Jawwa, bsur‘a!", outdoors, a city street |
+| `civ_angry_so` | voice | 2 s | placeholder | young man yelling angrily at soldiers, hostile, speaking Somali: "Iska taga! Dalkayaga ka baxa!", outdoors, a city street |
+| `civ_angry_bs` | voice | 2 s | placeholder | young man yelling angrily at soldiers, hostile, speaking Bosnian: "Idite odavde! Odlazite!", outdoors, a city street |
+| `civ_angry_sq` | voice | 2 s | placeholder | young man yelling angrily at soldiers, hostile, speaking Albanian: "Ikni nga këtu! Largohuni!", outdoors, a city street |
+| `civ_angry_ar` | voice | 2 s | placeholder | young man yelling angrily at soldiers, hostile, speaking Iraqi Arabic: "Imshu! Itla‘u min hnaa!", outdoors, a city street |
+| `civ_look_so` | voice | 1.5 s | placeholder | curious teenager pointing something out to a friend, excited, speaking Somali: "Eeg! Taangi!", outdoors, a city street |
+| `civ_look_bs` | voice | 1.5 s | placeholder | curious teenager pointing something out to a friend, excited, speaking Bosnian: "Gledaj, tenk!", outdoors, a city street |
+| `civ_look_sq` | voice | 1.5 s | placeholder | curious teenager pointing something out to a friend, excited, speaking Albanian: "Shiko, tank!", outdoors, a city street |
+| `civ_look_ar` | voice | 1.5 s | placeholder | curious teenager pointing something out to a friend, excited, speaking Iraqi Arabic: "Shuf! Dabbaba!", outdoors, a city street |
+| `civ_god_so` | voice | 2 s | placeholder | frightened person praying aloud as explosions go off, speaking Somali: "Ilaahow! Ilaahow naga badbaadi!", outdoors, a city street |
+| `civ_god_bs` | voice | 2 s | placeholder | frightened person praying aloud as explosions go off, speaking Bosnian: "Bože moj! Bože, sačuvaj!", outdoors, a city street |
+| `civ_god_sq` | voice | 2 s | placeholder | frightened person praying aloud as explosions go off, speaking Albanian: "O Zot! O Zot i madh!", outdoors, a city street |
+| `civ_god_ar` | voice | 2 s | placeholder | frightened person praying aloud as explosions go off, speaking Iraqi Arabic: "Ya Allah! Ya Rabb!", outdoors, a city street |
+| `civ_elder_so` | voice | 2.5 s | placeholder | old man muttering wearily to himself as soldiers go by, speaking Somali: "Dagaal mar kale…", outdoors, a city street |
+| `civ_elder_bs` | voice | 2.5 s | placeholder | old man muttering wearily to himself as soldiers go by, speaking Bosnian: "Opet rat… opet.", outdoors, a city street |
+| `civ_elder_sq` | voice | 2.5 s | placeholder | old man muttering wearily to himself as soldiers go by, speaking Albanian: "Përsëri luftë…", outdoors, a city street |
+| `civ_elder_ar` | voice | 2.5 s | placeholder | old man muttering wearily to himself as soldiers go by, speaking Iraqi Arabic: "Harb marra thanya…", outdoors, a city street |
