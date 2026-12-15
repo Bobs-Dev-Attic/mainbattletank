@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.6.0
+- Fire support. In the tank battle, the town, holding the line and free drive, the commander can
+  call in the battalion's guns (ARTY, or B) and an A-10 strike (AIR, or N). Lay the sight on the
+  spot and call it: the laser marks it, on the ground, in the sights and on the platoon map.
+- Artillery: the battery takes a while to lay its guns, calls "shot" and "splash", and six shells
+  come whistling down round the spot. It needs a minute to reload.
+- Air strike: the jet takes longer. Keep the laser on the spot as it comes in, or the pilot loses
+  it and goes round, and gives up after two passes. When he has it he rolls in low over you and
+  drops one big bomb. Ninety seconds to rearm.
+- The whole exchange is on the radio, recorded: the request, "Steel, fire mission, copy", "danger
+  close" when it's near your own tanks, "Spot, captured", "Cleared hot", "Rolling in, weapon away".
+- Two new sounds to record (placeholders for now): the incoming shell's whistle
+  (`shell_incoming`) and the jet's pass (`jet_pass`).
+
 ## 0.5.2
 - The platoon speaks. Your orders from the PLATOON map go out over the radio in your voice:
   formations (wedge, line, column, echelon), follow me, halt and hold, move to the marked grid,

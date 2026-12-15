@@ -180,8 +180,8 @@ export class Squad {
       const s = Math.max(2, (b.hw + b.hd) * L.k);
       c.fillRect(mx - s / 2, my - s / 2, s, s);
     }
-    // the mission's marks
-    for (const o of g.mission.marks ? g.mission.marks(g) : []) {
+    // the mission's marks, and where fire support is coming down
+    for (const o of [...(g.mission.marks ? g.mission.marks(g) : []), ...g.support.marks()]) {
       const [mx, my] = this.toMap(L, o.x, o.z);
       c.strokeStyle = o.color || '#ffd24a'; c.lineWidth = 2;
       c.beginPath(); c.arc(mx, my, (o.r || 60) * L.k, 0, Math.PI * 2); c.stroke();
