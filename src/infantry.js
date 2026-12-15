@@ -78,6 +78,10 @@ export function poseFor(state, o, out) {
       out[K.gunX] = o.rpg ? -0.9 : -0.3; out[K.gunY] = 0.2;
       add('spX', 0.6); add('hdX', -0.35 + Math.sin(t * 0.8 + sd[1] * 5) * 0.1); add('hdY', Math.sin(t * 0.5 + sd[2] * 5) * 0.4);
       break;
+    case 'cower': // a civilian caught in it: squatting low, curled over, hands over the head
+      set(KNEEL);
+      add('spX', 0.95 + Math.sin(t * 5 + sd[0] * 6) * 0.03); add('hdX', 0.45); add('hdY', Math.sin(t * 0.9 + sd[1] * 5) * 0.15);
+      break;
     case 'walk':
       set(o.rpg ? CARRY_RPG : LOW_READY);
       gait(out, ph, 0.42, 0.7, 0.04);
@@ -208,6 +212,7 @@ function unarmed(state, out, ph, t) {
       out[K.uaRX] = 0.05; out[K.uaRZ] = 0.08; out[K.faRX] = -0.2; break;
     case 'walk': out[K.uaLX] = -0.35 * s; out[K.uaRX] = 0.35 * s; out[K.uaLZ] = -0.08; out[K.uaRZ] = 0.08; out[K.faLX] = -0.3; out[K.faRX] = -0.3; break;
     case 'run': case 'crouchRun': out[K.uaLX] = -0.9 * s; out[K.uaRX] = 0.9 * s; out[K.uaLZ] = -0.15; out[K.uaRZ] = 0.15; out[K.faLX] = -1.3; out[K.faRX] = -1.3; break;
+    case 'cower': out[K.uaLX] = -2.5; out[K.uaRX] = -2.5; out[K.uaLZ] = 0.55; out[K.uaRZ] = -0.55; out[K.faLX] = -2.1; out[K.faRX] = -2.1; break;
     case 'crouch': out[K.uaLX] = -0.7; out[K.uaRX] = -0.7; out[K.faLX] = -1.7; out[K.faRX] = -1.7; out[K.uaLZ] = 0.2; out[K.uaRZ] = -0.2; out[K.hdX] = 0.5; out[K.spX] = 0.8; break;
     case 'prone': case 'proneHide': case 'dive': out[K.uaLX] = -2.9; out[K.uaRX] = -2.9; out[K.faLX] = -1.6; out[K.faRX] = -1.6; out[K.hdX] = 0.1; break;
     default: break;
@@ -308,6 +313,8 @@ function findCover(s, maxR, exclude) {
 const SPEED = { walk: 1.45, run: 5.2, crouchRun: 3.4, crawl: 0.55, woundedCrawl: 0.32 };
 const STRIDE = { walk: 1.45, run: 2.7, crouchRun: 2.0, crawl: 0.75, woundedCrawl: 0.6 };
 const LYING = new Set(['prone', 'proneHide', 'crawl', 'woundedCrawl', 'woundedLie', 'down', 'dead', 'dive']);
+const BREAKABLE = new Set(['engage', 'incover', 'tocover', 'prone']); // a soldier's modes he can break and run from
+const FRIGHT = new Set(['flee', 'hide', 'drop', 'wounded', 'down']); // a civilian's modes once frightened
 const LIMB_BONE = { armL: 'uaL', armR: 'uaR', legL: 'thL', legR: 'thR' };
 const BLOOD = new THREE.Color('#3e0d09');
 const tmpP = new THREE.Vector3(), tmpQ = new THREE.Quaternion(), tmpS = new THREE.Vector3();
@@ -415,18 +422,10 @@ export class Soldier {
     this.modeT += dt; this.jumpCd -= dt;
     this.quiet = this.supp < 0.2 ? (this.quiet || 0) + dt : 0;
     if (this.mode !== 'down' && this.dodge()) return;
-    // gunfire or a blast close by: run, away from it (the timid sooner, the angry last)
-    if (this.supp > pe.nerve && !['flee', 'wounded', 'down'].includes(this.mode)) {
-      const th = this.threat || { x: this.x + rnd() - 0.5, z: this.z + rnd() - 0.5 };
-      const dx = this.x - th.x, dz = this.z - th.z, l = Math.hypot(dx, dz) || 1, a = (rnd() - 0.5) * 1.2;
-      const ux = dx / l, uz = dz / l, r = 25 + rnd() * 30;
-      this.dest = { x: this.x + (ux * Math.cos(a) - uz * Math.sin(a)) * r, z: this.z + (uz * Math.cos(a) + ux * Math.sin(a)) * r };
-      this.leaveChat(); this.setMode('flee'); this.gait = 'run';
-      g.panic(this);
-      // a scream, a shout to run, a mother calling her children
-      const kids = pe.sex === 'f' && pe.age === 'adult' && g.soldiers.some((o) => o.civ && o.alive && o.persona.age === 'child' && Math.hypot(o.x - this.x, o.z - this.z) < 15);
-      g.civVoice(this, kids ? 'child' : pe.age === 'child' || rnd() < 0.5 ? 'scream' : 'run');
-    }
+    // gunfire or a blast close by (the timid take fright sooner, the angry last): see takeFright.
+    // Someone hiding stays hidden; someone crouched in the open is moved on by fire coming closer
+    const afraid = FRIGHT.has(this.mode) || (this.mode === 'cower' && (this.cover || this.supp < pe.nerve + 1.5));
+    if (this.supp > pe.nerve && !afraid) this.takeFright();
     const P = g.player && g.player.alive ? g.player.st : null;
     const dP = P ? Math.hypot(P.x - this.x, P.z - this.z) : 1e9;
     switch (this.mode) {
@@ -489,16 +488,71 @@ export class Soldier {
         if (this.modeT > 1 && rnd() < dt * 0.15) { if (rnd() < 0.5) g.crowdNoise(this); else g.civVoice(this, 'angry'); }
         break;
       }
-      case 'flee':
-        this.gait = 'run';
-        if (!this.dest || this.modeT > 9) { this.setMode('cower'); this.dest = null; this.cowerT = (pe.temper === 'timid' ? 8 : 4) + rnd() * 8; }
+      case 'flee': { // running for it: scattering, jinking, ducking into cover passed on the way
+        const f = this.follow;
+        if (f && f.alive && !f.lying) {
+          // a child keeps close behind its grown-up, and hides where they hide
+          const d = Math.hypot(f.x - this.x, f.z - this.z);
+          if (d > 1.3) { this.dest = { x: f.x - Math.sin(f.heading) * 0.8, z: f.z - Math.cos(f.heading) * 0.8 }; this.gait = d > 3 || f.moving ? 'run' : 'walk'; } else this.dest = null;
+          if (f.mode === 'cower' && d < 1.6) { this.cover = f.cover; this.cowerT = f.cowerT + 2; this.setMode('cower'); }
+          break;
+        }
+        this.follow = null;
+        this.gait = this.supp > 2.2 && pe.age !== 'elder' ? 'crouchRun' : 'run';
+        this.zigT -= dt;
+        if (this.fleeLeft > 0 && (this.zigT <= 0 || !this.dest)) {
+          // a dash a few metres at a time, each a little off the line, so no two run the same way
+          this.zigT = 0.7 + rnd() * 1.1;
+          const a = (rnd() - 0.5) * 0.9, c = Math.cos(a), s = Math.sin(a), fd = this.fleeDir, step = Math.min(this.fleeLeft, 7 + rnd() * 6);
+          this.dest = { x: this.x + (fd.x * c - fd.z * s) * step, z: this.z + (fd.z * c + fd.x * s) * step };
+          this.fleeLeft -= step;
+        }
+        if (this.supp > 5 && rnd() < dt * 0.8) { this.drop(null); break; } // caught in the open: flat
+        if (this.modeT > 2 && rnd() < dt * 1.5) {
+          const c = findCover(this, 9);
+          if (c) { this.hideAt(c); break; }
+        }
+        if ((!(this.fleeLeft > 0) && !this.dest) || this.modeT > 16) {
+          const c = findCover(this, 15);
+          if (c) this.hideAt(c); else this.cowerHere();
+        }
         break;
-      case 'cower': // down low, crying or praying
-        this.stance = 'crouch';
+      }
+      case 'hide': // making for cover: low if the rounds are close, flat and crawling if they're on us
+        this.gait = this.supp > 1.8 ? 'crouchRun' : 'run';
+        if (!this.dest) { this.cowerT = (pe.temper === 'timid' ? 10 : 5) + rnd() * 10; this.setMode('cower'); break; }
+        if (this.supp > 5.5 && rnd() < dt * 0.6) this.drop(this.cover);
+        break;
+      case 'drop': // flat on the ground: crawling for cover or out of the line of fire, or lying still
+        this.stance = 'proneHide'; this.gait = 'crawl'; this.lie = HALF_PI;
+        this.dropT -= dt;
+        if (rnd() < dt * 0.1) g.civVoice(this, pe.age === 'child' || pe.sex === 'f' ? 'cry' : 'god');
+        if (this.cover) { if (!this.dest) { this.cowerT = 6 + rnd() * 10; this.setMode('cower'); } break; }
+        if (!this.dest && this.supp > 1 && rnd() < dt * 0.3 && this.threat) {
+          // a crawl to one side: out of where the rounds are going
+          const dx = this.x - this.threat.x, dz = this.z - this.threat.z, l = Math.hypot(dx, dz) || 1, sd = rnd() < 0.5 ? 1 : -1;
+          this.dest = { x: this.x + (dx / l) * 1.2 + (dz / l) * sd * 2.2, z: this.z + (dz / l) * 1.2 - (dx / l) * sd * 2.2 };
+        }
+        if (this.dropT <= 0 && this.supp < pe.nerve * 0.8) {
+          // a lull: up and away
+          const c = findCover(this, 20);
+          if (c) this.hideAt(c); else this.fleeFrom();
+        }
+        break;
+      case 'cower': { // down low, crying or praying: behind cover, or frozen where they were
+        const c = this.cover;
+        this.stance = c && c.h < 0.75 ? 'proneHide' : 'cower';
+        if (c) this.lie = HALF_PI;
         this.cowerT -= dt;
         if (rnd() < dt * 0.12) g.civVoice(this, pe.age === 'child' || pe.temper === 'timid' || pe.sex === 'f' ? 'cry' : 'god');
-        if (this.cowerT <= 0 && this.supp < 0.2) { this.home = { x: this.x, z: this.z }; this.setMode('idle'); }
+        // the shooting has come round the side of the cover: it's no good now
+        if (c && this.threat && this.supp > 1) {
+          const a1 = Math.atan2(this.threat.x - c.x, this.threat.z - c.z), a0 = Math.atan2(c.tx - c.x, c.tz - c.z);
+          if (Math.abs(wrap(a1 - a0)) > 1.3) { this.cover = null; this.takeFright(true); break; }
+        }
+        if (this.cowerT <= 0 && this.supp < 0.2) { this.cover = null; this.home = { x: this.x, z: this.z }; this.setMode('idle'); }
         break;
+      }
       case 'mourn': { // kneeling by the dead, keening
         const b = this.body;
         if (!b || !b.model.visible || this.modeT > 25 + rnd() * 20) { this.body = null; this.setMode('idle'); break; }
@@ -510,6 +564,8 @@ export class Soldier {
       case 'wounded':
         this.stance = 'woundedLie'; this.gait = 'woundedCrawl'; this.lie = HALF_PI;
         if (rnd() < dt * 0.15) g.civVoice(this, rnd() < 0.5 ? 'help' : 'pain');
+        // dragging themselves into cover, if there's any close
+        if (!this.dest && !this.cover && this.modeT < dt * 1.5) { const c = findCover(this, 12); if (c) { this.cover = c; this.dest = { x: c.x, z: c.z }; } }
         break;
       case 'down':
         this.stance = 'down'; this.dest = null;
@@ -545,6 +601,69 @@ export class Soldier {
     if (c.speaker === this) c.speaker = c.who[0];
     this.chat = null;
   }
+  /** Gunfire or a blast: what a civilian does depends on who they are and what's close. A child
+   *  runs to the nearest grown-up. With the rounds right on them, most drop flat (and crawl for
+   *  cover if there's some close); some of the timid freeze where they are; with cover close by
+   *  they make for it; and the rest scatter, every way but toward the shooting. again: it's
+   *  already a second scare (the cover they were in is no good, the fire's come closer). */
+  takeFright(again = this.mode === 'cower') {
+    const g = this.game, pe = this.persona;
+    this.leaveChat();
+    this.cover = null;
+    if (!this.threat) this.threat = { x: this.x + rnd() - 0.5, z: this.z + rnd() - 0.5 };
+    if (!again) {
+      g.panic(this);
+      // a scream, a shout to run, a mother calling her children
+      const kids = pe.sex === 'f' && pe.age === 'adult' && g.soldiers.some((o) => o.civ && o.alive && o.persona.age === 'child' && Math.hypot(o.x - this.x, o.z - this.z) < 15);
+      g.civVoice(this, kids ? 'child' : pe.age === 'child' || rnd() < 0.5 ? 'scream' : 'run');
+    }
+    this.follow = null;
+    if (pe.age === 'child') {
+      let best = null, bd = 25;
+      for (const o of g.soldiers) {
+        if (!o.civ || !o.alive || o.lying || o.persona.age === 'child' || o.persona.age === 'elder') continue;
+        const d = Math.hypot(o.x - this.x, o.z - this.z);
+        if (d < bd) { bd = d; best = o; }
+      }
+      if (best) { this.follow = best; this.setMode('flee'); this.gait = 'run'; return; }
+    }
+    const c = findCover(this, pe.age === 'elder' ? 12 : 22), cd = c ? Math.hypot(c.x - this.x, c.z - this.z) : 1e9;
+    if (this.supp > 3.2 && (rnd() < 0.55 || pe.temper === 'timid')) { this.drop(cd < 9 ? c : null); return; }
+    if (!again && pe.temper === 'timid' && rnd() < 0.3) { this.cowerHere(); return; }
+    if (c && cd < (pe.age === 'elder' ? 12 : 20)) { this.hideAt(c); return; }
+    this.fleeFrom();
+  }
+
+  /** Run from the threat: away from it and from the others close by (a crowd scatters). */
+  fleeFrom() {
+    const g = this.game, th = this.threat || { x: this.x - Math.sin(this.heading), z: this.z - Math.cos(this.heading) };
+    let ux = this.x - th.x, uz = this.z - th.z, l = Math.hypot(ux, uz) || 1;
+    ux /= l; uz /= l;
+    for (const o of g.soldiers) {
+      if (o === this || !o.alive || !o.civ) continue;
+      const dx = this.x - o.x, dz = this.z - o.z, d2 = dx * dx + dz * dz;
+      if (d2 < 100 && d2 > 0.01) { ux += dx / d2 * 1.5; uz += dz / d2 * 1.5; }
+    }
+    const a = (rnd() - 0.5) * 1.4, c = Math.cos(a), s = Math.sin(a);
+    l = Math.hypot(ux, uz) || 1;
+    this.fleeDir = { x: (ux * c - uz * s) / l, z: (uz * c + ux * s) / l };
+    this.fleeLeft = (this.persona.age === 'elder' ? 18 : 30) + rnd() * 35;
+    this.zigT = 0; this.dest = null; this.cover = null;
+    this.setMode('flee'); this.gait = 'run';
+  }
+  /** Make for cover c, and hide there. */
+  hideAt(c) { this.cover = c; this.dest = { x: c.x, z: c.z }; this.setMode('hide'); }
+  /** Crouch where they are, hands over the head. */
+  cowerHere() { this.cover = null; this.dest = null; this.cowerT = 6 + rnd() * 8; this.setMode('cower'); }
+  /** Down flat: a dive if they were running, then lie still or crawl (to cover c, if given). */
+  drop(c) {
+    this.cover = c; this.dest = c ? { x: c.x, z: c.z } : null;
+    this.dropT = 4 + rnd() * 7; this.lie = HALF_PI;
+    const running = this.moving && (this.gait === 'run' || this.gait === 'crouchRun');
+    this.setMode('drop');
+    if (running && this.jumpCd <= 0) this.launch('dive', Math.sin(this.heading) * 3.4, 2, Math.cos(this.heading) * 3.4);
+  }
+
   /** Someone dead close by, once it has gone quiet: go to them. */
   findDead() {
     for (const o of this.game.soldiers) {
@@ -570,6 +689,10 @@ export class Soldier {
     const t = this.target;
     if (t) this.threat = { x: t.st.x, z: t.st.z };
     if (this.mode !== 'down' && this.dodge()) return;
+    // under fire too heavy to bear, wounded or with comrades falling round him, a man breaks and
+    // falls back (and rallies in cover farther off, after a while)
+    if (this.broken && (this.brokenT -= dt) <= 0) this.broken = false;
+    if (!this.broken && this.supp > 6 && BREAKABLE.has(this.mode) && rnd() < dt * 0.4 && (this.wound || this.fallen() >= 2)) { this.fallBack(); return; }
 
     switch (this.mode) {
       case 'idle':
@@ -641,6 +764,20 @@ export class Soldier {
       case 'prone':
         this.stance = 'prone';
         if (this.dest) this.gait = 'crawl';
+        // pinned in the open: crawl to cover close by, or shift a few metres out of the line of fire
+        if (this.cover && !this.dest) { this.setMode('incover'); this.expose = false; this.exposeT = 1.5 + rnd() * 2; break; }
+        if (!this.dest && this.supp > 0.6) {
+          this.crawlT = (this.crawlT ?? 1 + rnd() * 2) - dt;
+          if (this.crawlT <= 0) {
+            this.crawlT = 3 + rnd() * 4;
+            const c = findCover(this, 9);
+            if (c) { this.cover = c; this.dest = { x: c.x, z: c.z }; }
+            else if (this.threat) {
+              const dx = this.x - this.threat.x, dz = this.z - this.threat.z, l = Math.hypot(dx, dz) || 1, sd = rnd() < 0.5 ? 1 : -1, k = 1.5 + rnd() * 1.5;
+              this.dest = { x: this.x + (dz / l) * sd * k, z: this.z - (dx / l) * sd * k };
+            }
+          }
+        }
         if (this.supp < 0.4) {
           this.calm += dt;
           if (this.calm > 3) { this.calm = 0; const c = findCover(this, 20); if (c) this.goCover(c); else this.setMode(t ? 'engage' : 'idle'); }
@@ -659,12 +796,29 @@ export class Soldier {
         }
         break;
       case 'flee':
-        this.gait = 'run';
-        if (!this.dest || this.modeT > 4) this.seekCover();
+        this.gait = this.broken && this.supp > 3 ? 'crouchRun' : 'run';
+        if (!this.dest || this.modeT > (this.broken ? 10 : 4)) this.seekCover();
         break;
     }
     this.move(dt);
     this.shoot(dt);
+  }
+
+  /** How many on his side have fallen within 20 m of him in the last half minute. */
+  fallen() {
+    const g = this.game;
+    let n = 0;
+    for (const o of g.soldiers) if (!o.alive && o.side === this.side && g.time - (o.diedAt ?? -99) < 30 && Math.hypot(o.x - this.x, o.z - this.z) < 20) n++;
+    return n;
+  }
+  /** Break and run: back away from the threat, to cover well behind. */
+  fallBack() {
+    const th = this.threat || { x: this.x + Math.sin(this.heading) * 50, z: this.z + Math.cos(this.heading) * 50 };
+    const dx = this.x - th.x, dz = this.z - th.z, l = Math.hypot(dx, dz) || 1, a = (rnd() - 0.5) * 0.9, r = 35 + rnd() * 25;
+    this.broken = true; this.brokenT = 30 + rnd() * 30;
+    this.cover = null; this.target = null;
+    this.dest = { x: this.x + (dx / l * Math.cos(a) - dz / l * Math.sin(a)) * r, z: this.z + (dz / l * Math.cos(a) + dx / l * Math.sin(a)) * r };
+    this.setMode('flee');
   }
 
   /** Look for a vehicle to shoot at. */
@@ -724,6 +878,10 @@ export class Soldier {
     this.moving = false;
     const d = this.dest;
     if (d) {
+      // what's in the way: buildings and ruins, vehicles, big rocks, trunks, wrecks (game.blocked);
+      // someone already inside one (a house came down round them) is let walk out of it
+      const stuck = g.blocked(this.x, this.z, 0.2);
+      const solid = (x, z) => !stuck && g.blocked(x, z, 0.25);
       const dx = d.x - this.x, dz = d.z - this.z, dist = Math.hypot(dx, dz);
       if (dist < 0.3) this.dest = null;
       else {
@@ -731,7 +889,7 @@ export class Soldier {
         const sp = SPEED[gt] * (this.wound === 'leg' && gt !== 'woundedCrawl' ? 0.5 : 1) * (gt === 'run' || gt === 'crouchRun' ? this.runPace : this.pace);
         let want = Math.atan2(dx, dz);
         // round a building in the way: along its wall, keeping to one side till clear
-        const B = g.world.buildings, look = Math.min(0.9, dist), free = (a) => !hitBuilding(B, this.x + Math.sin(a) * look, this.z + Math.cos(a) * look, 0.25);
+        const look = Math.min(0.9, dist), free = (a) => !solid(this.x + Math.sin(a) * look, this.z + Math.cos(a) * look);
         if (!free(want)) {
           const sg = this.detour || (rnd() < 0.5 ? 1 : -1);
           let found = null;
@@ -746,7 +904,7 @@ export class Soldier {
         this.heading += clamp(wrap(want - this.heading), -turn * dt, turn * dt);
         const step = Math.min(dist, sp * dt * Math.max(0.2, Math.cos(wrap(want - this.heading))));
         const nx = this.x + Math.sin(this.heading) * step, nz = this.z + Math.cos(this.heading) * step;
-        if (hitBuilding(g.world.buildings, nx, nz, 0.25)) { if (dist < 1.5) this.dest = null; }
+        if (solid(nx, nz)) { if (dist < 1.5) this.dest = null; }
         else {
           this.x = nx; this.z = nz; this.moving = true;
           this.ph += step / (STRIDE[gt] * this.size) * TAU;
@@ -938,7 +1096,7 @@ export class Soldier {
     a.pitch += a.pv * dt; a.roll += a.rv * dt;
     if (a.kind === 'dive' && a.pitch > HALF_PI) { a.pitch = HALF_PI; a.pv = 0; }
     if (a.kind === 'jump') { a.pitch = 0; }
-    if (hitBuilding(g.world.buildings, a.cx, a.cz, 0.3)) { a.cx -= a.vx * dt; a.cz -= a.vz * dt; a.vx *= -0.3; a.vz *= -0.3; }
+    if (hitBuilding(g.world.buildings, a.cx, a.cz, 0.3) || (g.phys && a.cy < this.y + 2.2 && g.phys.solidAt(a.cx, a.cz, 0.3))) { a.cx -= a.vx * dt; a.cz -= a.vz * dt; a.vx *= -0.3; a.vz *= -0.3; }
     const gy = this.floorAt(a.cx, a.cz);
     const clear = (0.17 + 0.83 * Math.abs(Math.cos(a.pitch) * Math.cos(a.roll))) * this.size;
     if (a.cy < gy + clear && a.vy < 0) {

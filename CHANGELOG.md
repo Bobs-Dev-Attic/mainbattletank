@@ -1,5 +1,20 @@
 # Changelog
 
+## 0.11.0
+- People under fire act like it. Rounds striking near a crowd send it scattering: some run for
+  the nearest wall or doorway and crouch behind it, some throw themselves flat and crawl to cover
+  or out of the line of fire, some zigzag away bent double, and the most frightened freeze where
+  they stand with their hands over their heads. Children run with a grown-up and hide with them.
+  When the shooting stops they wait a while, then carefully get up.
+- Seeing someone shot nearby frightens bystanders far more than the noise of a gun, and a main-gun
+  round panics a whole neighbourhood.
+- Enemy soldiers who are pinned down crawl to better cover or shift sideways instead of lying in
+  the open. A squad that has lost men and is still under heavy fire can break and fall back.
+- Ruined houses are solid: soldiers, civilians, dogs and trucks no longer walk or drive through
+  standing wall sections; they go through doorways and holes. Only tanks smash their way through.
+- People no longer walk through parked vehicles, rocks, palms, tyre stacks or wrecks, and in a
+  crowd they keep a little apart instead of standing inside one another.
+
 ## 0.10.0
 - Houses come apart piece by piece. A house stays one solid until a shell hits it or a tank drives
   into it; then it's built from its real parts: walls in sections, door and window openings with

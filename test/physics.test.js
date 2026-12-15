@@ -2,6 +2,7 @@ import { describe, it, expect, beforeAll } from 'vitest';
 import * as THREE from 'three';
 import { initPhysics, Physics } from '../src/physics.js';
 import { groundHeight } from '../src/terrain.js';
+import { propBlocks } from '../src/world.js';
 
 // a one-storey house in the town (the plan as world.js gives it): 10 × 8 m, 3.4 m high
 function house(o = {}) {
@@ -99,5 +100,56 @@ describe('houses built from parts', () => {
     expect(b.house).toBe(null);
     expect(b.roofUp).toBe(false);
     expect(ph.houses).toHaveLength(0);
+  });
+
+  it('what is left of a house is solid to people and trucks, except where it is broken through', () => {
+    const ph = new Physics(new THREE.Scene(), 'medium');
+    const b = house(), H = ph.convertHouse(b);
+    const c = Math.cos(b.rot), s = Math.sin(b.rot);
+    const at = (lx, lz) => [b.x + lx * c + lz * s, b.z - lx * s + lz * c];
+    // against the front wall, out in the yard, in the middle of the room
+    expect(ph.solidAt(...at(-2.5, 4), 0.25)).toBeTruthy();
+    expect(ph.solidAt(...at(-2.5, 6), 0.25)).toBe(null);
+    expect(ph.solidAt(...at(0, 0), 0.25)).toBe(null);
+    // the doorway: shut while the door's in it, open once it's blown in
+    expect(ph.solidAt(...at(1, 3.85), 0.25)).toBeTruthy();
+    const door = H.parts.find((p) => p.kind === 'door');
+    ph.loosen(door, 0, 0, 3);
+    expect(ph.solidAt(...at(1, 3.85), 0.25)).toBe(null);
+    expect(ph.solidAt(...at(1, 3.85), 0.9)).toBeTruthy(); // too wide for the doorway (a truck)
+    // a hole knocked through the wall: through it; a stump of wall at the foot can be stepped over
+    const sg = H.segs.find((g) => g.side === '-z' && !g.open && g.a1 - g.a0 > 1);
+    const mid = (sg.a0 + sg.a1) / 2;
+    expect(ph.solidAt(...at(mid, -3.85), 0.2)).toBeTruthy();
+    const W = ph.convertSeg(sg);
+    for (const br of W.bricks) if (br.ly > 0.4) ph.loosen(br, 0, 0, -2);
+    expect(ph.solidAt(...at(mid, -3.85), 0.2)).toBe(null);
+  });
+
+  it('standing brickwork of a yard wall stops people, not trucks (they break through)', () => {
+    const ph = new Physics(new THREE.Scene(), 'medium');
+    const w = { x: -30, z: 10, hw: 2, hd: 0.18, rot: 0, h: 2.3, color: '#c9b28f', wall: true, alive: true, y: 0, inst: null };
+    const W = ph.lay({ b: w, x: w.x, y: groundHeight(w.x, w.z), z: w.z, rot: 0, len: 4, h: 2.1, t: 0.36 });
+    expect(ph.solidAt(-30, 10.3, 0.25)).toBe(W);
+    expect(ph.solidAt(-30, 10.3, 0.25, { vehicle: true })).toBe(null);
+  });
+});
+
+describe('props in the way', () => {
+  const prop = (kind, s, o = {}) => ({ kind, x: 0, z: 0, s, state: 'ok', rot: new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), o.yaw || 0), ...o });
+  it('trunks, big rocks, wrecks and tyres stop you; bushes, pebbles and flattened things do not', () => {
+    expect(propBlocks(prop('palm', 1), 0.4, 0, 0.25)).toBe(true);
+    expect(propBlocks(prop('palm', 1), 0.7, 0, 0.25)).toBe(false);
+    expect(propBlocks(prop('palm', 1, { state: 'fallen' }), 0.2, 0, 0.25)).toBe(false);
+    expect(propBlocks(prop('rock', 0.6), 0.3, 0, 0.25)).toBe(false);
+    expect(propBlocks(prop('rock', 1.5), 2, 0, 0.25)).toBe(true);
+    expect(propBlocks(prop('rock', 1.5), 0, 2, 0.25)).toBe(false); // the narrow way of the oval
+    expect(propBlocks(prop('bush', 1.5), 0, 0, 0.25)).toBe(false);
+    expect(propBlocks(prop('tyres', 1), 0.7, 0, 0.25)).toBe(true);
+    // a wreck lies along its length: turned a quarter, it's long across x
+    expect(propBlocks(prop('wreck', 1), 0, 2, 0.25)).toBe(true);
+    expect(propBlocks(prop('wreck', 1), 2, 0, 0.25)).toBe(false);
+    expect(propBlocks(prop('wreck', 1, { yaw: Math.PI / 2 }), 2, 0, 0.25)).toBe(true);
+    expect(propBlocks(prop('wreck', 1, { state: 'flat' }), 0, 0, 0.25)).toBe(false);
   });
 });

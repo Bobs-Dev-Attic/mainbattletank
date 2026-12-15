@@ -20,7 +20,7 @@ import { Hud } from './hud.js';
 import { MISSIONS } from './missions.js';
 import { AMMO, superElevation, flightTime, armourDamage } from './ballistics.js';
 import { groundHeight } from './terrain.js';
-import { hitBuilding, inFootprint, collapse, clearAlong, liftClear, holeIn, scorch, crumble } from './world.js';
+import { hitBuilding, inFootprint, propBlocks, collapse, clearAlong, liftClear, holeIn, scorch, crumble } from './world.js';
 import { gunWorld } from './vehicle.js';
 import { play, mixLoops, setListener, freshLoops, hasRecording, voiceRemaining } from './audio.js';
 import { settings, recordScore, markWon } from './storage.js';
@@ -231,6 +231,7 @@ export class Game {
     if (P.alive) this.crewStations(dt, inp);
     for (const u of this.units) u.update(dt);
     for (const s of this.soldiers) s.update(dt);
+    this.separate();
     for (const d of this.dogs) d.update(dt);
     this.gibs.update(dt);
     if (this.phys) this.phys.update(dt, this.units);
@@ -711,6 +712,7 @@ export class Game {
   }
 
   soldierKilled(s, by) {
+    this.witness(s, by);
     if (s.civ) {
       // the rules of engagement: our own fire killing civilians costs dear
       if (by && by.side === 'blue') {
@@ -723,6 +725,31 @@ export class Game {
     this.kills.soldier++;
     this.score += VALUE.soldier;
     if (by === this.player) this.score += 5;
+  }
+
+  /** Someone shot down: the civilians who see it take fright, and his own side close by get down.
+   *  The threat is whoever did it (by: a vehicle or a soldier), or else where he fell. */
+  witness(s, by) {
+    const from = by ? (by.st ? { x: by.st.x, z: by.st.z } : { x: by.x, z: by.z }) : { x: s.x, z: s.z };
+    for (const o of this.soldiers) {
+      if (o === s || !o.alive) continue;
+      const d = Math.hypot(o.x - s.x, o.z - s.z);
+      if (o.civ && d < 20) o.suppress(3.5 * (1 - d / 20) + 0.5, from.x, from.z);
+      else if (!o.civ && o.side === s.side && d < 12) o.suppress(1.5 * (1 - d / 12), from.x, from.z);
+    }
+  }
+
+  /** Guns firing (a round leaving the muzzle at pos): civilians who hear it close by flinch, and
+   *  enough of it frightens them (a main gun far more than a rifle). */
+  gunfire(pos, ammo) {
+    const big = ammo.size >= 85, R = big ? 140 : ammo.size >= 12 ? 70 : 45, amt = big ? 2.2 : ammo.size >= 12 ? 0.12 : 0.07;
+    for (const o of this.soldiers) {
+      if (!o.civ || !o.alive) continue;
+      const dx = o.x - pos.x, dz = o.z - pos.z;
+      if (Math.abs(dx) > R || Math.abs(dz) > R) continue;
+      const d = Math.hypot(dx, dz);
+      if (d < R) o.suppress(amt * (1 - d / R) * (o.persona.temper === 'timid' ? 1.6 : o.persona.temper === 'angry' ? 0.6 : 1), pos.x, pos.z);
+    }
   }
 
   /** A blast's shock against the infantry: hurts, throws, knocks flat, pins down. */
@@ -745,8 +772,69 @@ export class Game {
     for (const s of this.soldiers) {
       if (!s.alive || s.side === side) continue;
       const d = Math.hypot(s.cx - P.x, s.cy - P.y, s.cz - P.z);
-      if (d < rad) s.suppress(amt * (1 - d / rad), from && from.x, from && from.z);
+      // townsfolk aren't used to it: rounds striking anywhere near them are terrifying
+      const r = s.civ ? Math.max(rad * 3, 14) : rad, k = s.civ ? (s.persona.temper === 'timid' ? 1.6 : s.persona.temper === 'angry' ? 0.7 : 1) : 1;
+      if (d < r) s.suppress(amt * k * (1 - d / r), from && from.x, from && from.z);
     }
+  }
+
+  // ---------------------------------------------------------------------------------------------
+  // What a person (or dog) on foot can't walk through
+
+  /** Is a body of radius r at (x, z) up against something solid: a building, a ruin's walls or
+   *  standing brickwork (physics.js), a vehicle, a rock too big to step over, a tree trunk, a
+   *  wreck, a stack of tyres? o.noUnits: vehicles don't count. */
+  blocked(x, z, r, o = {}) {
+    const W = this.world;
+    if (hitBuilding(W.buildings, x, z, r)) return true;
+    if (this.phys && this.phys.solidAt(x, z, r)) return true;
+    for (const p of W.propsNear(x, z, r + 0.5)) if (propBlocks(p, x, z, r)) return true;
+    if (!o.noUnits) {
+      for (const u of this.units) {
+        const st = u.st, dx = x - st.x, dz = z - st.z;
+        if (dx * dx + dz * dz > 80) continue;
+        const fx = Math.sin(st.heading), fz = Math.cos(st.heading);
+        if (Math.abs(dx * fx + dz * fz) < u.spec.length / 2 + r && Math.abs(dx * fz - dz * fx) < u.spec.width / 2 + r) return true;
+      }
+    }
+    return false;
+  }
+
+  /** People don't walk through one another, or stand inside a vehicle that crept up on them:
+   *  each pair that's too close is eased apart, and anyone in a hull is put beside it. */
+  separate() {
+    const up = [];
+    for (const s of this.soldiers) if (s.alive && !s.air && !s.perch && !s.lying) up.push(s);
+    for (let i = 0; i < up.length; i++) {
+      const a = up[i];
+      for (let j = i + 1; j < up.length; j++) {
+        const b = up[j], dx = b.x - a.x, dz = b.z - a.z, min = 0.28 * (a.size + b.size);
+        if (Math.abs(dx) > min || Math.abs(dz) > min) continue;
+        const d = Math.hypot(dx, dz);
+        if (d >= min) continue;
+        const k = (min - d) / 2, nx = d > 1e-3 ? dx / d : Math.cos(i), nz = d > 1e-3 ? dz / d : Math.sin(i);
+        this.nudge(a, -nx * k, -nz * k);
+        this.nudge(b, nx * k, nz * k);
+      }
+      // inside a hull: out by the nearer side
+      for (const u of this.units) {
+        const st = u.st, dx = a.x - st.x, dz = a.z - st.z;
+        if (dx * dx + dz * dz > 80) continue;
+        const fx = Math.sin(st.heading), fz = Math.cos(st.heading), hl = u.spec.length / 2 + 0.2, hw = u.spec.width / 2 + 0.2;
+        const along = dx * fx + dz * fz, across = dx * fz - dz * fx;
+        if (Math.abs(along) >= hl || Math.abs(across) >= hw) continue;
+        if (hw - Math.abs(across) < hl - Math.abs(along)) { const m = (hw - Math.abs(across) + 0.02) * Math.sign(across || 1); a.x += fz * m; a.z -= fx * m; }
+        else { const m = (hl - Math.abs(along) + 0.02) * Math.sign(along || 1); a.x += fx * m; a.z += fz * m; }
+        a.y = a.floorAt(a.x, a.z);
+      }
+    }
+  }
+
+  /** Move a person by (dx, dz), unless that would put them into something solid. */
+  nudge(s, dx, dz) {
+    const x = s.x + dx, z = s.z + dz;
+    if (this.blocked(x, z, 0.2, { noUnits: true }) && !this.blocked(s.x, s.z, 0.2, { noUnits: true })) return;
+    s.x = x; s.z = z; s.y = s.floorAt(x, z);
   }
 
   /** A vehicle drives over a soldier. */
@@ -1051,6 +1139,17 @@ export class Game {
       const a = us[i], A = a.st;
       // buildings: tanks drive through them, the rest are stopped
       const b = hitBuilding(this.world.buildings, A.x, A.z, a.spec.width * 0.5);
+      if (!b && this.phys && a.kind !== 'abrams' && a.kind !== 'enemyTank' && Math.abs(A.speed) > 0.05) {
+        // what's left of a house stops anything lighter than a tank: its nose on the wall, it
+        // backs off as it would off a building
+        const f = Math.sign(A.speed), reach = a.spec.length / 2 - a.spec.width / 2;
+        const nx = A.x + Math.sin(A.heading) * f * reach, nz = A.z + Math.cos(A.heading) * f * reach;
+        if (this.phys.solidAt(nx, nz, a.spec.width * 0.5, { vehicle: true }) || this.phys.solidAt(A.x, A.z, a.spec.width * 0.5, { vehicle: true })) {
+          A.x -= Math.sin(A.heading) * f * Math.max(0.3, Math.abs(A.speed) * dt * 1.5);
+          A.z -= Math.cos(A.heading) * f * Math.max(0.3, Math.abs(A.speed) * dt * 1.5);
+          A.speed *= -0.2;
+        }
+      }
       if (b) {
         if (b.wall && this.phys && Math.abs(A.speed) > 1.5) {
           // driving into a wall: it turns to brickwork, and the hull ploughs the bricks out ahead
