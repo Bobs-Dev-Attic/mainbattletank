@@ -141,6 +141,10 @@ function makeSynth() {
   synth.throw_whoosh = render(0.4, (t) => { wh = wh * 0.8 + noise() * 0.2; return wh * 2.2 * Math.sin(Math.PI * Math.min(1, t / 0.3)); });
   synth.glass_break = render(1.2, (t) => { let v = noise() * 0.6 * Math.exp(-t * 22); for (let k = 0; k < 9; k++) { const u = t - 0.05 - k * 0.07 - (k % 4) * 0.025; if (u > 0) v += Math.sin(TAU * (3200 + k * 610) * u) * 0.22 * Math.exp(-u * 40) * Math.exp(-k * 0.18); } return v * (1 - Math.exp(-t * 900)); });
   synth.dog_bark = render(0.8, (t) => { const b = (u) => (u > 0 && u < 0.16 ? (Math.sin(TAU * (520 - u * 900) * u) * 0.6 + noise() * 0.25) * Math.sin(Math.PI * u / 0.16) : 0); return b(t) + b(t - 0.32); });
+  synth.wings_flap = render(1.2, (t) => { let v = 0; for (let k = 0; k < 4; k++) { const u = t - k * 0.22; if (u > 0) v += noise() * 0.7 * Math.exp(-u * 18) * Math.min(1, u * 200); } return v; });
+  synth.vulture_hiss = render(1.5, (t) => noise() * 0.45 * Math.max(0, Math.sin(t * 9)) * Math.exp(-t * 1.2) + Math.sin(TAU * (210 + Math.sin(t * 40) * 30) * t) * 0.15 * Math.max(0, Math.sin(t * 4 + 1)) * Math.exp(-t * 2));
+  synth.crow_caw = render(1.2, (t) => { const c = (u) => (u > 0 && u < 0.3 ? (Math.sign(Math.sin(TAU * (620 - u * 500) * u)) * 0.25 + noise() * 0.15) * Math.sin(Math.PI * u / 0.3) : 0); return c(t) + c(t - 0.5); });
+  synth.flies_buzz = render(2.5, (t) => (Math.sin(TAU * (215 + Math.sin(t * 7) * 25) * t) * 0.25 + Math.sin(TAU * (330 + Math.sin(t * 5.3) * 40) * t) * 0.18) * (0.6 + 0.4 * Math.sin(t * 3.7)) * Math.min(1, t * 4, (2.5 - t) * 4) * 0.6);
   synth.dog_yelp = render(0.45, (t) => Math.sin(TAU * (1300 - t * 1500) * t) * 0.5 * Math.sin(Math.PI * Math.min(1, t / 0.4)));
   let cr1 = 0, cr2 = 0;
   synth.crowd_shouting = render(3.5, (t) => { cr1 = cr1 * 0.97 + noise() * 0.03; return cr1 * 6 * (0.6 + 0.4 * Math.sin(t * 7.3) * Math.sin(t * 3.1)) * Math.min(1, t * 3, (3.5 - t) * 2); });

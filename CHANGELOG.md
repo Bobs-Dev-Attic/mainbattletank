@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.13.0
+- Packs of wild dogs roam every town and village now, the desert town and the Balkan villages as
+  well as Mogadishu.
+- Vultures come to the dead. They gather high overhead and wheel in slow circles, then glide down
+  one by one to feed, hissing and squabbling over the bodies, wings half spread. Drive close or fire
+  a shot and they lift off with heavy wingbeats and go back to circling until it's quiet again.
+  In the Balkan hills it's crows.
+- Flies buzz in a little cloud over bodies that have lain a while; get close and you hear them.
+- The dead now lie a couple of minutes before they're gone, so the field after a fight looks like
+  one.
+- New sounds: wingbeats, vultures squabbling, a crow's caw and buzzing flies.
+
 ## 0.12.0
 - The streets throw things. An angry crowd round the tank stoops for stones and bottles and lets
   fly: a rock clangs off the armour and drops away, a bottle bursts into glinting shards.
