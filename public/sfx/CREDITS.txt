@@ -102,3 +102,77 @@ vo_air_lost_spot_01…04.mp3     vo_air_lost_spot 1, 2, 3, 4
 vo_air_off_01…04.mp3           vo_air_off 1, 2, 3, 4
 vo_air_ready_01…02.mp3         vo_air_ready 2, 4
 vo_air_wait_01…04.mp3          vo_air_wait 1, 2, 3, 4
+vo_driver_move_01…09.mp3   vo_driver_move_00001…9: "Driver, move out." The click at the start of each
+                           take removed, dead air trimmed, levelled to -16 LUFS.
+vo_driver_stop_01…09.mp3   vo_driver_stop_00001…9: "Driver, stop." Prepared as vo_driver_move.
+vo_fire_01…10.mp3          vo_fire_00001…10: the commander's "Fire!" (each with a short lead-in before
+                           it). Prepared as vo_driver_move.
+vo_gunner_sabot_01…05.mp3  vo_gunner_sabot_00001…5: "Gunner, sabot, tank!" Prepared as vo_driver_move
+                           (take 3 lost a second of silence at its start).
+vo_up_he_01…03.mp3         vo_up_00001, _00003, _00004: the loader's "HE up!" Prepared as
+                           vo_driver_move. Played when an HE round is loaded.
+vo_up_sabot_01…04.mp3      vo_up_00009…12: the loader's "Sabot up!" Prepared as vo_driver_move.
+vo_up_sabot_05…08.mp3      vo_up_sabot_00001…4: four more "Sabot up!" takes.
+                           Played when a sabot round is loaded.
+vo_on_the_way_01…05.mp3    vo_on_the_way_00001…5: the gunner's "On the way!" Prepared as vo_driver_move.
+                           Played with every main gun shot.
+vo_on_the_way_sabot_01…04.mp3  vo_on_the_way_00006…9: the gunner's call when firing sabot. Prepared as
+                           vo_driver_move.
+vo_on_the_way_he_01…04.mp3  vo_on_the_way_00011…14: the gunner's call when firing HE. Prepared as
+                           vo_driver_move.
+vo_driver_back_01…04.mp3   vo_driver_back_00001…4: "Driver, back up." Prepared as vo_driver_move.
+vo_up_heat_01…04.mp3       vo_up_heat_00001…4: the loader's "HEAT up!" Prepared as vo_driver_move.
+vo_sabot_low_01…04.mp3     vo_sabot_low_00001…4: the loader's "Sabot low!", said when three sabot
+                           rounds are left. Prepared as vo_driver_move (take 2 lost 1.2 s of silence).
+vo_sabot_out_01…04.mp3     vo_sabot_out_00001…4: the loader's "Sabot out!", said when the last sabot
+                           round goes into the breech. Prepared as vo_driver_move.
+vo_heat_out_01…04.mp3      vo_heat_out_00001…4: the loader's "HEAT out!", said when the last HEAT
+                           round goes into the breech. Prepared as vo_driver_move.
+vo_heat_low_01…04.mp3      vo_heat_low_00001…4: the loader's "HEAT low!", said when three HEAT
+                           rounds are left. Prepared as vo_driver_move.
+vo_he_low_01…04.mp3        vo_he_low_00001…4: the loader's "HE low!", said when three HE rounds are
+                           left. Prepared as vo_driver_move.
+vo_he_out_01…04.mp3        vo_he_out_00001…4: the loader's "HE out!", said when the last HE round goes
+                           into the breech. Prepared as vo_driver_move.
+vo_identified_01…04.mp3    vo_identified_00001…4: the gunner's "Identified!" Prepared as vo_driver_move.
+vo_gunner_heat_pc_01…04.mp3  vo_gunner_heat_pc_00001…4: the commander's "Gunner, HEAT, PC!", for an
+                           IFV or a truck. Prepared as vo_driver_move.
+vo_no_target_01…04.mp3     vo_no_target_00001…4: the gunner's "No target!" Prepared as vo_driver_move.
+vo_gunner_coax_troops_01…04.mp3  vo_gunner_coax_troops_00001…4: the commander's "Gunner, coax, troops!",
+                           for infantry. Prepared as vo_driver_move.
+vo_track_damaged_01…04.mp3  vo_track_damaged_00001…4: the driver's "Track damaged!" Prepared as
+                           vo_driver_move.
+vo_turret_damaged_01…04.mp3  vo_turret_damaged_00001…4: the gunner's "Turret drive's out!" Prepared as
+                           vo_driver_move.
+vo_knocked_out_01…04.mp3   vo_knocked_out_00001…4: "Bail out!", when the tank is knocked out. Prepared
+                           as vo_driver_move.
+vo_enemy_armor_north_01…04.mp3  vo_enemy_armor_north_00001…4: the radio's "Contact! Enemy armour,
+                           north!", as each wave appears in the tank battle. Prepared as
+                           vo_driver_move.
+vo_enemy_east_01…04.mp3    vo_enemy_east_00001…4: the radio's "Enemy advancing, east!" (hold the line).
+                           Prepared as vo_driver_move (takes 1 and 2 lost ~0.9 s of silence).
+vo_enemy_west_01…04.mp3    vo_enemy_west_00001…4: "Enemy advancing, west!" (hold the line).
+vo_enemy_centre_01…04.mp3  vo_enemy_centre_00001…4: "Enemy advancing, centre!" (hold the line).
+vo_breakthrough_01…04.mp3  vo_breakthrough_00001…4: "Enemy vehicle through the line!" (hold the line).
+vo_range_gates_01…04.mp3   vo_range_gates_00001…4: range officer, "Drive through the orange gates."
+vo_range_fire_01…04.mp3    vo_range_fire_00001…4: range officer, "Firing point. Stop and engage."
+vo_range_clear_01…04.mp3   vo_range_clear_00001…4: range officer, "Targets down. Drive on."
+                           All prepared as vo_driver_move.
+vo_contact_01…04.mp3       vo_contact_00001…4: "Contact front!", when an enemy gun opens fire.
+vo_target_01…04.mp3        vo_target_00001…4: "Target! Cease fire." on a kill.
+vo_hit_01…04.mp3           vo_hit_00001…4: "We're hit!" when a round strikes the tank.
+engine_start_01…05.mp3     engine_start_00001…5: the AGT1500 spooling up to idle (5.2 s), silence before it trimmed,
+                           0.4 s fade out, loudness evened out.
+interior_hum_01…05.mp3     interior_hum_00001…5: inside the crew compartment, electronics and fans (loops, 5 s,
+                           0.1 s trimmed off each end, -22 LUFS).
+wind_01…05.mp3             wind_00001…5: desert wind past an open hatch (loops, 0.1 s trimmed off each end, -20 LUFS).
+main_gun_interior_01…08.mp3 main_gun_interior_00001…5: the 120 mm heard from inside the turret; the takes held
+                           several shots each, cut into single shots (1.2–2.3 s, faded out, -13 LUFS).
+main_gun_distant_01…05.mp3 main_gun_distant_00001…5: a 120 mm shot far off across the valley (from the bang,
+                           0.8 s fade out, -15 LUFS).
+load_01…05.mp3             load_00001…5: the loader's drill, round out of the rack to the breech slamming shut
+                           (5.2 s, kept whole: played from the start of loading so the slam lands as the round is up).
+m2_shot_01…09.mp3          m2_shot_00001…5: single .50 cal shots, cut from the takes (0.6–1.3 s, faded out,
+                           -14 LUFS). Also stand in, muffled, for the enemy's heavy machine guns.
+m240_shot_01…12.mp3        m240_shot_00001…5: single 7.62 mm shots, cut from the takes (0.7–1 s, faded out,
+                           -15 LUFS). Also stand in, muffled, for the enemy's rifles.

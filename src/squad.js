@@ -5,7 +5,6 @@
 // WEAPONS FREE or HOLD FIRE. The map shows the ground, the town and roads, the platoon, and the
 // enemy wherever the platoon has seen him.
 import { WORLD, GRID, vertexHeight } from './terrain.js';
-import { ROADS } from './world.js';
 import { hasRecording, voiceRemaining } from './audio.js';
 
 // slots: (right, forward) metres from the leader, in the leader's heading
@@ -22,7 +21,6 @@ export class Squad {
     this.game = game;
     this.canvas = document.getElementById('map');
     this.ctx = this.canvas.getContext('2d');
-    this.bg = null;
     this.canvas.addEventListener('pointerdown', (e) => this.tap(e));
     for (const b of document.querySelectorAll('[data-sq]')) {
       b.addEventListener('pointerdown', (e) => { e.preventDefault(); this.game.controls.push(`sq:${b.dataset.sq}`); });
@@ -36,7 +34,7 @@ export class Squad {
     this.weaponsFree = true;
     this.speed = 0.7;
     this.seen = new Map(); // enemy → time last seen
-    this.members = this.game.units.filter((u) => u.side === 'blue');
+    this.members = this.game.units.filter((u) => u.side === 'blue' && !u.convoy);
     this.buttons();
   }
 
@@ -136,31 +134,33 @@ export class Squad {
     cv.width = cv.height = n;
     const g = cv.getContext('2d');
     const img = g.createImageData(n, n);
-    const span = WORLD.size * 0.9, N = GRID.N;
+    const span = WORLD.size * 0.9, N = GRID.N, T = this.game.world.T;
+    const rgb = (hex, k = 1) => { const v = parseInt(hex.slice(1), 16); return [((v >> 16) & 255) * k, ((v >> 8) & 255) * k, (v & 255) * k]; };
+    const mid = rgb(T.ground.a, 1.02), hi = rgb(T.ground.rock, 1.05), lo = rgb(T.ground.low, 0.95);
     const hAt = (x, z) => { const i = (x + GRID.HALF) / GRID.CELL, j = (z + GRID.HALF) / GRID.CELL; return vertexHeight(Math.round(Math.max(0, Math.min(N - 1, i))), Math.round(Math.max(0, Math.min(N - 1, j)))); };
     for (let py = 0; py < n; py++) for (let px = 0; px < n; px++) {
       const x = span / 2 - (px / n) * span, z = span / 2 - (py / n) * span;
       const h = hAt(x, z), hx = hAt(x - 20, z), hz = hAt(x, z + 20);
       const shade = Math.max(0.5, Math.min(1.25, 1 + (h - hx) * 0.03 - (h - hz) * 0.03));
-      const base = h > 20 ? [176, 152, 112] : h < -8 ? [150, 146, 104] : [196, 172, 126];
+      const base = T.sea && h < -0.4 ? [70, 120, 140] : h > 20 ? hi : h < -8 ? lo : mid;
       const o = (py * n + px) * 4;
       img.data[o] = base[0] * shade; img.data[o + 1] = base[1] * shade; img.data[o + 2] = base[2] * shade; img.data[o + 3] = 255;
       // contour lines every 10 m
       if (Math.floor(h / 10) !== Math.floor(hx / 10)) { img.data[o] *= 0.82; img.data[o + 1] *= 0.82; img.data[o + 2] *= 0.82; }
     }
     g.putImageData(img, 0, 0);
-    this.bg = cv;
+    this.game.world.mapBg = cv;
   }
 
   draw() {
     const g = this.game, L = this.layout(), c = this.ctx;
-    if (!this.bg) this.background();
+    if (!this.game.world.mapBg) this.background();
     c.setTransform(L.dpr, 0, 0, L.dpr, 0, 0);
     c.clearRect(0, 0, L.w, L.h);
     c.fillStyle = 'rgba(10,14,8,0.82)';
     c.fillRect(0, 0, L.w, L.h);
     c.globalAlpha = 0.95;
-    c.drawImage(this.bg, L.ox, L.oy, L.size, L.size);
+    c.drawImage(this.game.world.mapBg, L.ox, L.oy, L.size, L.size);
     c.globalAlpha = 1;
     // grid: 1 km squares
     c.strokeStyle = 'rgba(40,50,30,0.35)'; c.lineWidth = 1;
@@ -172,10 +172,10 @@ export class Squad {
     }
     // roads and the town
     c.strokeStyle = 'rgba(110,85,55,0.8)'; c.lineWidth = 2;
-    for (const r of ROADS) { c.beginPath(); r.forEach(([x, z], i) => { const [mx, my] = this.toMap(L, x, z); if (i) c.lineTo(mx, my); else c.moveTo(mx, my); }); c.stroke(); }
+    for (const r of this.game.world.roads) { c.beginPath(); r.forEach(([x, z], i) => { const [mx, my] = this.toMap(L, x, z); if (i) c.lineTo(mx, my); else c.moveTo(mx, my); }); c.stroke(); }
     c.fillStyle = 'rgba(120,100,80,0.85)';
     for (const b of g.world.buildings) {
-      if (!b.alive) continue;
+      if (b.wall || !b.alive) continue;
       const [mx, my] = this.toMap(L, b.x, b.z);
       const s = Math.max(2, (b.hw + b.hd) * L.k);
       c.fillRect(mx - s / 2, my - s / 2, s, s);

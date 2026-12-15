@@ -6,7 +6,6 @@ import * as THREE from 'three';
 import { AMMO } from './ballistics.js';
 import { settings } from './storage.js';
 import { WORLD } from './terrain.js';
-import { ROADS } from './world.js';
 
 const $ = (id) => document.getElementById(id);
 
@@ -102,18 +101,18 @@ export class Hud {
     x.fillStyle = 'rgba(20,24,16,0.75)'; x.fillRect(-R, -R, S, S);
     x.rotate(yaw); // the view's direction up
     const sq = g.squad;
-    if (!sq.bg) sq.background();
+    if (!g.world.mapBg) sq.background();
     const span = WORLD.size * 0.9;
     x.globalAlpha = 0.8;
-    x.drawImage(sq.bg, (st.x - span / 2) * k, (st.z - span / 2) * k, span * k, span * k);
+    x.drawImage(g.world.mapBg, (st.x - span / 2) * k, (st.z - span / 2) * k, span * k, span * k);
     x.globalAlpha = 1;
     // roads
     x.strokeStyle = 'rgba(105,80,52,0.9)'; x.lineWidth = 2;
-    for (const r of ROADS) { x.beginPath(); r.forEach(([wx, wz], i) => (i ? x.lineTo(mx(wx), my(wz)) : x.moveTo(mx(wx), my(wz)))); x.stroke(); }
+    for (const r of g.world.roads) { x.beginPath(); r.forEach(([wx, wz], i) => (i ? x.lineTo(mx(wx), my(wz)) : x.moveTo(mx(wx), my(wz)))); x.stroke(); }
     // buildings
     x.fillStyle = 'rgba(95,78,60,0.95)';
     for (const b of g.world.buildings) {
-      if (!b.alive || Math.abs(b.x - st.x) > range + 20 || Math.abs(b.z - st.z) > range + 20) continue;
+      if (b.wall || !b.alive || Math.abs(b.x - st.x) > range + 20 || Math.abs(b.z - st.z) > range + 20) continue;
       x.save(); x.translate(mx(b.x), my(b.z)); x.rotate(b.rot);
       x.fillRect(-b.hw * k, -b.hd * k, Math.max(1.5, b.hw * 2 * k), Math.max(1.5, b.hd * 2 * k));
       x.restore();

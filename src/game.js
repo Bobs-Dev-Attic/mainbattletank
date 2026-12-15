@@ -11,6 +11,8 @@ import { Effects } from './effects.js';
 import { Combat } from './combat.js';
 import { Unit } from './units.js';
 import { Soldier, Gibs } from './infantry.js';
+import { Dog } from './dogs.js';
+import { WEATHER } from './theatres.js';
 import { Squad } from './squad.js';
 import { Support } from './support.js';
 import { Hud } from './hud.js';
@@ -20,7 +22,7 @@ import { groundHeight } from './terrain.js';
 import { hitBuilding, collapse, clearAlong, liftClear, holeIn, scorch, crumble } from './world.js';
 import { gunWorld } from './vehicle.js';
 import { play, mixLoops, setListener, freshLoops, hasRecording, voiceRemaining } from './audio.js';
-import { settings, recordScore } from './storage.js';
+import { settings, recordScore, markWon } from './storage.js';
 
 const wrap = (a) => Math.atan2(Math.sin(a), Math.cos(a));
 const ROCK = new THREE.Color('#8f7c62'), WOOD = new THREE.Color('#7a6448'), BRUSH = new THREE.Color('#7d7a46');
@@ -44,10 +46,10 @@ export class Game {
     this.controls = controls;
     this.camera = new THREE.PerspectiveCamera(60, innerWidth / innerHeight, 0.25, 5000);
     window.addEventListener('resize', () => { this.camera.aspect = innerWidth / innerHeight; this.camera.updateProjectionMatrix(); });
-    this.effects = new Effects(world.scene, settings().quality);
+    this.effects = world.fx = new Effects(world.scene, settings().quality, world.buildings.length > 120);
     this.combat = new Combat(this);
-    this.units = []; this.soldiers = []; this.tossed = [];
-    this.gibs = new Gibs(world.scene, this.effects);
+    this.units = []; this.soldiers = []; this.tossed = []; this.dogs = [];
+    this.gibs = world.gibs = new Gibs(world.scene, this.effects);
     this.squad = new Squad(this);
     this.hud = new Hud(this);
     this.support = new Support(this);
@@ -63,12 +65,22 @@ export class Game {
   // ---------------------------------------------------------------------------------------------
   // Set-up
 
+  /** Fight in another theatre's world (each keeps its own effects and severed limbs). */
+  setWorld(world) {
+    if (world === this.world) return;
+    this.clear();
+    this.world = world;
+    this.effects = world.fx ||= new Effects(world.scene, settings().quality, world.buildings.length > 120);
+    this.gibs = world.gibs ||= new Gibs(world.scene, this.effects);
+  }
+
   clear() {
     for (const u of this.units) this.world.scene.remove(u.model.root);
     for (const s of this.soldiers) this.world.scene.remove(s.model);
     for (const t of this.tossed) this.world.scene.remove(t.obj);
     for (const m of this.extra || []) this.world.scene.remove(m);
-    this.units = []; this.soldiers = []; this.tossed = []; this.extra = [];
+    for (const d of this.dogs || []) this.world.scene.remove(d.model);
+    this.units = []; this.soldiers = []; this.tossed = []; this.extra = []; this.dogs = [];
     this.gibs.clear();
     this.combat.clear();
     this.support.clear();
@@ -83,14 +95,29 @@ export class Game {
     this.units.push(u);
     return u;
   }
-  addSoldier(x, z, rpg) { const s = new Soldier(this, x, z, rpg); this.soldiers.push(s); return s; }
+  addSoldier(x, z, rpg, o) { const s = new Soldier(this, x, z, rpg, 'red', o); this.soldiers.push(s); return s; }
+  addCivilian(x, z, o = {}) { const s = new Soldier(this, x, z, false, 'civ', { outfit: 'civ', ...o, civ: true }); this.soldiers.push(s); return s; }
+  addDog(x, z, pack) { const d = new Dog(this, x, z, pack); this.dogs.push(d); return d; }
+
+  /** A civilian running from the shooting: screams now and then (not every one of them). */
+  panic(s) {
+    if (this.time - (this.panicAt ?? -9) < 2.5) return;
+    this.panicAt = this.time;
+    play('crowd_panic', { at: { x: s.x, y: s.y + 1, z: s.z }, ref: 25, vol: 0.8 });
+  }
+  /** A mob shouting round the tank. */
+  crowdNoise(s) {
+    if (this.time - (this.crowdAt ?? -9) < 3.5) return;
+    this.crowdAt = this.time;
+    play('crowd_shouting', { at: { x: s.x, y: s.y + 1, z: s.z }, ref: 25, vol: 0.8 });
+  }
 
   start(key) {
     this.clear();
     const S = settings();
     this.mission = MISSIONS[key];
     this.missionKey = key;
-    this.score = 0; this.kills = { enemyTank: 0, ifv: 0, truck: 0, soldier: 0 }; this.shots = 0; this.hits = 0;
+    this.score = 0; this.kills = { enemyTank: 0, ifv: 0, truck: 0, soldier: 0, civilian: 0 }; this.shots = 0; this.hits = 0;
     this.time = 0; this.ended = false; this.paused = false; this.running = true;
     this.msgs = [];
     this.crew = {
@@ -105,6 +132,12 @@ export class Game {
       shake: 0, hurt: 0, designated: null, fcs: S.fcs,
     };
     this.assistDmg = S.difficulty === 'easy' ? 0.5 : S.difficulty === 'hard' ? 1.25 : 1;
+    // the weather, and the fires already burning when we get there
+    this.weather = this.mission.weather ? WEATHER[this.mission.weather] : null;
+    this.world.setWeather(this.weather);
+    for (const f of this.world.fires) this.effects.fireSource(f.x, f.y, f.z, f.size, f.smoke);
+    // each mission's own state starts afresh
+    for (const k of ['wave', 'waveI', 'waveT', 'pushed', 'lineAwake', 'halted', 'wps', 'wpI', 'site', 'trucks', 'road', 'timeLimit']) this[k] = undefined;
     this.mission.setup(this);
     if (!this.player) throw new Error('mission made no player');
     const st = this.player.st;
@@ -166,7 +199,22 @@ export class Game {
     if (P.alive) this.crewStations(dt, inp);
     for (const u of this.units) u.update(dt);
     for (const s of this.soldiers) s.update(dt);
+    for (const d of this.dogs) d.update(dt);
     this.gibs.update(dt);
+    // a sandstorm: dust streaming past
+    if (this.weather && this.weather.dust) {
+      const cp = this.camera.position;
+      if (Math.random() < 0.6) {
+        const a = Math.random() * Math.PI * 2, r = 30 + Math.random() * 50, x = cp.x + Math.cos(a) * r, z = cp.z + Math.sin(a) * r;
+        this.effects.dust(x, groundHeight(x, z), z, -9, -5, 1.4);
+      }
+    }
+    // the crackle of a fire close by
+    if ((this.crackleT = (this.crackleT ?? 0) - dt) <= 0) {
+      this.crackleT = 2 + Math.random() * 2;
+      const cp = this.camera.position;
+      for (const f of this.effects.sources) if ((f.x - cp.x) ** 2 + (f.z - cp.z) ** 2 < 900) { play('fire_crackle', { at: f, ref: 10, vol: 0.7 }); break; }
+    }
     this.squad.update();
     this.support.update(dt);
     this.collisions(dt);
@@ -177,7 +225,7 @@ export class Game {
       c.loadT -= dt;
       if (c.loadT <= 0) {
         c.loaded = c.next; c.stock[c.next]--; c.loadT = 0;
-        play('load', { vol: 0.7 });
+        if (!hasRecording('load')) play('load', { vol: 0.7 }); // the placeholder is only the breech closing
         // the loader calls the round: "HE up!" (a recording for the type, else the plain "Up!")
         const typed = `vo_up_${c.loaded}`;
         this.say(`${AMMO[c.loaded].name} UP!`, hasRecording(typed) ? typed : 'vo_up');
@@ -373,7 +421,7 @@ export class Game {
       if (c.stock[n] > 0) { c.next = n; break; }
     }
     // the loader swaps the round in the breech for the new choice
-    if (c.loaded && c.loaded !== c.next) { c.stock[c.loaded]++; c.loaded = null; c.loadT = 4; play('breech_open', { vol: 0.6 }); }
+    if (c.loaded && c.loaded !== c.next) { c.stock[c.loaded]++; c.loaded = null; c.loadT = 4; play('breech_open', { vol: 0.6 }); this.loadSound(4); }
     else if (!c.loaded && c.loadT > 0) c.loadT = Math.max(c.loadT, 3);
     play('ui_click', { vol: 0.5 });
     this.say(`${AMMO[c.next].name} INDEXED`);
@@ -395,7 +443,7 @@ export class Game {
     const d = new THREE.Vector3(Math.sin(c.crowsYaw) * Math.cos(c.crowsPitch), Math.sin(c.crowsPitch), Math.cos(c.crowsYaw) * Math.cos(c.crowsPitch));
     let best = null, ba = 0.035;
     for (const u of [...this.units, ...this.soldiers]) {
-      if (!u.alive || u.side === 'blue') continue;
+      if (!u.alive || u.side === 'blue' || u.civ) continue;
       const x = u.st ? u.st.x : u.x, y = u.st ? u.st.y + 1.4 : u.y + 1, z = u.st ? u.st.z : u.z;
       this.v.set(x - o.x, y - o.y, z - o.z);
       const dist = this.v.length();
@@ -436,7 +484,7 @@ export class Game {
       key = c.loaded;
       c.loaded = null;
       if (c.stock[c.next] <= 0) { for (const k of ['sabot', 'heat', 'he']) if (c.stock[k] > 0) { c.next = k; break; } }
-      if (c.stock[c.next] > 0) c.loadT = 5.2 * (settings().difficulty === 'easy' ? 0.7 : 1);
+      if (c.stock[c.next] > 0) { c.loadT = 5.2 * (settings().difficulty === 'easy' ? 0.7 : 1); this.loadSound(c.loadT); }
       this.shots++;
       c.shake = 1;
       // the gunner names the round when there's a recording for it ("Sabot, on the way!")
@@ -469,6 +517,15 @@ export class Game {
       play(u.kind === 'ifv' ? 'autocannon' : 'enemy_mg', { at: p, ref: 50, vol: 0.8 });
     }
     return true;
+  }
+
+  /** The loader at work, heard through the turret: a recording of the whole drill (the round out of
+   *  the rack, rammed home, the breech slamming shut), timed so it ends as the round is up. */
+  loadSound(t) {
+    if (!hasRecording('load')) return;
+    clearTimeout(this.loadTimer);
+    const dur = 5.1, rate = Math.min(1.4, Math.max(1, dur / t)), wait = Math.max(0, t - dur / rate);
+    this.loadTimer = setTimeout(() => { if (this.running && !this.paused && this.crew.loadT > 0) play('load', { vol: 0.7, rate }); }, wait * 1000);
   }
 
   /** Machine guns at their rate of fire: 'coax', 'cal50' (CROWS) or 'loader'. */
@@ -621,6 +678,15 @@ export class Game {
   }
 
   soldierKilled(s, by) {
+    if (s.civ) {
+      // the rules of engagement: our own fire killing civilians costs dear
+      if (by && by.side === 'blue') {
+        this.kills.civilian = (this.kills.civilian || 0) + 1;
+        this.score -= 150;
+        if (this.time - (this.roeAt ?? -99) > 8) { this.roeAt = this.time; this.say('CIVILIAN CASUALTIES! CHECK FIRE!', 'radio'); }
+      }
+      return;
+    }
     this.kills.soldier++;
     this.score += VALUE.soldier;
     if (by === this.player) this.score += 5;
@@ -628,6 +694,11 @@ export class Game {
 
   /** A blast's shock against the infantry: hurts, throws, knocks flat, pins down. */
   shockwave(P, r, dmg, by) {
+    for (const d of this.dogs) {
+      if (!d.alive) continue;
+      const dd = Math.hypot(d.x - P.x, d.z - P.z);
+      if (dd < r * 0.8 && dmg > 0) d.kill({ x: d.x - P.x, y: 1, z: d.z - P.z }); else if (dd < r * 3) d.scare(3, P.x, P.z);
+    }
     for (const s of this.soldiers) {
       if (!s.model.visible) continue;
       const d = Math.hypot(s.cx - P.x, s.cy - P.y, s.cz - P.z);
@@ -637,6 +708,7 @@ export class Game {
 
   /** Rounds striking near soldiers of the other side (side: the shooter's) pin them down. */
   suppress(P, rad, amt, side, from) {
+    for (const d of this.dogs) if (d.alive && Math.abs(d.x - P.x) < rad * 2 && Math.abs(d.z - P.z) < rad * 2) d.scare(amt, from && from.x, from && from.z);
     for (const s of this.soldiers) {
       if (!s.alive || s.side === side) continue;
       const d = Math.hypot(s.cx - P.x, s.cy - P.y, s.cz - P.z);
@@ -681,10 +753,15 @@ export class Game {
     const frac = 1 - Math.max(0, b.hp) / b.hp0;
     if (hole) holeIn(b, P, hole);
     scorch(b, frac);
-    if (dmg > 20) this.chips(P, new THREE.Color(b.color), Math.min(14, 3 + dmg / 40), 0.12 + Math.min(0.25, dmg / 2000));
+    if (dmg > 20) {
+      this.chips(P, new THREE.Color(b.color), Math.min(14, 3 + dmg / 40), 0.12 + Math.min(0.25, dmg / 2000));
+      // bricks blown out of the wall where a shell struck
+      if (b.brick && hole) { const dx = P.x - b.x, dz = P.z - b.z, l = Math.hypot(dx, dz) || 1; this.effects.bricksFrom(P, new THREE.Color(b.color), 6 + dmg / 40, 6, { x: dx / l, z: dz / l }, 0.2); }
+    }
     if (b.hp <= 0) this.knockDown(b, P);
     else if (frac > 0.6 && !b.crumbled) {
       crumble(this.world.scene, b);
+      for (const sd of this.soldiers) if (sd.alive && sd.perch && sd.perch.b === b && Math.random() < 0.6) sd.fallFromRoof();
       this.effects.clearMarks(b);
       for (let i = 0; i < 10; i++) this.effects.dust(b.x + (Math.random() - 0.5) * b.hw * 2, b.y + b.h * 0.8, b.z + (Math.random() - 0.5) * b.hd * 2, 0, 0, 1.8);
       play('collapse', { at: P, ref: 40, vol: 0.6 });
@@ -695,10 +772,36 @@ export class Game {
     collapse(this.world.scene, b);
     this.effects.clearMarks(b);
     const at = P || new THREE.Vector3(b.x, b.y + 2, b.z);
-    for (let i = 0; i < 24; i++) this.effects.dust(b.x + (Math.random() - 0.5) * b.hw * 2, b.y + Math.random() * b.h, b.z + (Math.random() - 0.5) * b.hd * 2, (Math.random() - 0.5) * 3, (Math.random() - 0.5) * 3, 2.4);
-    this.chips(new THREE.Vector3(b.x, b.y + b.h * 0.6, b.z), new THREE.Color(b.color), 24, 0.35, 10);
-    this.effects.smoulder(b.x, b.z, 25, 0.8);
-    play('collapse', { at, ref: 50 });
+    const col = new THREE.Color(b.color), fx = this.effects;
+    // the blow comes from P: bricks and blocks fly away from it
+    const dx = b.x - at.x, dz = b.z - at.z, dl = Math.hypot(dx, dz) || 1, dir = { x: dx / dl, z: dz / dl };
+    if (b.wall) {
+      // a wall bursts into bricks and broken blocks
+      for (let k = -1; k <= 1; k++) {
+        const c = Math.cos(b.rot), s = Math.sin(b.rot);
+        fx.bricksFrom({ x: b.x + k * b.hw * 0.6 * c, y: b.y + b.h * 0.5, z: b.z - k * b.hw * 0.6 * s }, col, 14, 7, dir, 0.25);
+      }
+      for (let i = 0; i < 8; i++) fx.dust(b.x + (Math.random() - 0.5) * b.hw * 2, b.y + Math.random() * b.h, b.z + (Math.random() - 0.5) * b.hw * 2, dir.x * 3, dir.z * 3, 1.6);
+      play('brick_debris', { at, ref: 30 });
+    } else {
+      for (let i = 0; i < 24; i++) fx.dust(b.x + (Math.random() - 0.5) * b.hw * 2, b.y + Math.random() * b.h, b.z + (Math.random() - 0.5) * b.hd * 2, (Math.random() - 0.5) * 3, (Math.random() - 0.5) * 3, 2.4);
+      this.chips(new THREE.Vector3(b.x, b.y + b.h * 0.6, b.z), col, 24, 0.35, 10);
+      {
+        // the house comes apart: blocks of wall and a shower of bricks, from all up its height
+        for (let k = 0; k < 4; k++) fx.bricksFrom({ x: b.x + (Math.random() - 0.5) * b.hw * 1.6, y: b.y + b.h * (0.3 + Math.random() * 0.6), z: b.z + (Math.random() - 0.5) * b.hd * 1.6 }, col, 16, 6 + b.h, Math.random() < 0.5 ? dir : null, 0.35);
+      }
+      fx.smoulder(b.x, b.z, 25, 0.8);
+      play('collapse', { at, ref: 50 });
+      if (b.brick) play('brick_debris', { at, ref: 40, vol: 0.8 });
+    }
+    // anyone right by it is buried or battered by the falling masonry
+    for (const sd of this.soldiers) {
+      if (!sd.alive) continue;
+      if (hitBuilding([b], sd.x, sd.z, b.wall ? 1.2 : 1.8) || (sd.perch && sd.perch.b === b)) {
+        if (sd.perch && sd.perch.b === b) sd.fallFromRoof();
+        this.hurtSoldier(sd, (b.wall ? 6 : 12) * (0.5 + Math.random()), null, { dir: { x: sd.x - b.x, y: 0, z: sd.z - b.z }, loc: Math.random(), ammo: FRAG, p: { x: sd.cx, y: sd.cy, z: sd.cz } });
+      }
+    }
   }
 
   /** A heavy round striking masonry: a spray of broken brick out of the wall, which wounds and kills
@@ -814,7 +917,7 @@ export class Game {
       // buildings: tanks drive through them, the rest are stopped
       const b = hitBuilding(this.world.buildings, A.x, A.z, a.spec.width * 0.5);
       if (b) {
-        if ((a.kind === 'abrams' || a.kind === 'enemyTank') && Math.abs(A.speed) > 2.2 && !b.tower) {
+        if (((a.kind === 'abrams' || a.kind === 'enemyTank') && Math.abs(A.speed) > 2.2 && !b.tower) || (b.wall && Math.abs(A.speed) > 3)) {
           this.knockDown(b, new THREE.Vector3(A.x, A.y + 2, A.z));
           A.speed *= 0.6;
           if (a === this.player) { this.crew.shake = 0.8; play('crush', { vol: 0.9 }); }
@@ -935,6 +1038,7 @@ export class Game {
       }
       // soldiers glow; the dead cool over a minute or so
       for (const s of this.soldiers) if (s.model.visible && (s.alive || this.time - s.diedAt < 70)) swap(s.model.userData.body, s.alive || this.time - s.diedAt < 25 ? this.HOT : this.WARM);
+      for (const d of this.dogs) if (d.model.visible && d.alive) swap(d.mesh, this.HOT);
       // the cold ground and sky go dark; only the warm things glow. Long-wave infrared passes
       // through smoke, dust and haze, so the sight sees through them: fire, embers and hot
       // fragments still show, the smoke itself doesn't
@@ -942,7 +1046,7 @@ export class Game {
       const keep = [W.hemi.intensity, W.sun.intensity, sc.background, sc.fog.color.getHex(), sc.fog.near, sc.fog.far];
       W.hemi.intensity *= 0.28; W.sun.intensity *= 0.12; W.sky.visible = false;
       sc.background = this.THERMAL_SKY ||= new THREE.Color('#202020'); sc.fog.color.set('#262626');
-      sc.fog.near *= 2; sc.fog.far *= 1.8;
+      sc.fog.near *= 2; sc.fog.far *= (this.weather && this.weather.thermalFar) || 1.8;
       this.effects.smoke.mesh.visible = false;
       this.renderer.render(sc, this.camera);
       this.effects.smoke.mesh.visible = true;
@@ -955,6 +1059,7 @@ export class Game {
   finish(r) {
     this.ended = true; // the battle goes on behind the debrief
     const best = recordScore(this.missionKey, this.score);
+    if (r.win) markWon(this.missionKey);
     setTimeout(() => this.onEnd && this.onEnd({ ...r, score: this.score, kills: this.kills, best, mission: this.mission.name, shots: this.shots, hits: this.hits, time: this.time }), 1600);
   }
 }

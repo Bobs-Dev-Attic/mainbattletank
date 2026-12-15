@@ -87,8 +87,15 @@ export class Combat {
       const h = segSeg(a, b, CA, CB);
       if (h.d < c.r) consider({ kind: 'soldier', soldier: s, t: h.s, loc: h.t });
     }
+    // dogs
+    for (const d of g.dogs) {
+      if (!d.alive || Math.abs(d.x - mx0) > halfS || Math.abs(d.z - mz0) > halfS) continue;
+      const t = segSphere(a, b, d.x, d.cy, d.z, 0.32);
+      if (t !== null) consider({ kind: 'dog', dog: d, t });
+    }
     // buildings
-    for (const bd of g.world.buildings) {
+    const bmx = (a.x + b.x) / 2, bmz = (a.z + b.z) / 2;
+    for (const bd of g.world.buildings.near ? g.world.buildings.near(bmx, bmz, Math.hypot(b.x - a.x, b.z - a.z) / 2 + 1) : g.world.buildings) {
       if (!bd.alive) continue;
       const h = hitBuildingSeg(bd, a, b);
       if (h !== null) consider({ kind: 'building', building: bd, t: h });
@@ -199,6 +206,8 @@ export class Combat {
       const armour = u.spec.armor[hit.face] ?? 0.5;
       g.damageUnit(u, armourDamage(a, armour), r.owner, { through: a.pen >= armour, face: hit.face, ammo: a, p: P });
       glance = a.pen >= armour ? 0.1 : 0.6;
+    } else if (hit.kind === 'dog') {
+      hit.dog.kill({ x: r.v.x / sp, y: 0, z: r.v.z / sp });
     } else if (hit.kind === 'soldier') {
       const l = sp;
       g.hurtSoldier(hit.soldier, a.dmg * (r.bounced ? 0.5 : 1), r.owner, { dir: { x: r.v.x / l, y: r.v.y / l, z: r.v.z / l }, loc: hit.loc, ammo: a, p: P });
@@ -231,6 +240,9 @@ export class Combat {
       g.hurtSoldier(hit.soldier, a.dmg, r.owner, { dir: { x: r.v.x / l, y: r.v.y / l, z: r.v.z / l }, loc: hit.loc, ammo: a, p: P });
       if (a.splash > 2) { fx.explosion(P, 0.6); play('explosion_small', { at: P, ref: 40 }); }
       else fx.impact(P, 'small');
+    } else if (hit.kind === 'dog') {
+      hit.dog.kill({ x: r.v.x, y: 0, z: r.v.z });
+      if (a.splash > 2) { fx.explosion(P, 0.6); play('explosion_small', { at: P, ref: 40 }); }
     } else if (hit.kind === 'vehicle') {
       const u = hit.unit;
       const armour = u.spec.armor[hit.face] ?? 0.5;

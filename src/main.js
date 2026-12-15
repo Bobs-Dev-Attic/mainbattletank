@@ -5,10 +5,12 @@ import * as THREE from 'three';
 import { Capacitor, registerPlugin } from '@capacitor/core';
 import { App } from '@capacitor/app';
 import { createWorld } from './world.js';
+import { setTerrain } from './terrain.js';
+import { CAMPAIGNS } from './missions.js';
 import { Game } from './game.js';
 import { createControls } from './controls.js';
 import { MISSIONS, MISSION_ORDER } from './missions.js';
-import { settings, saveSettings, records } from './storage.js';
+import { settings, saveSettings, records, won } from './storage.js';
 import { initAudio, setVolume, suspendAudio, resumeAudio, recordingCount, mixLoops, setListener } from './audio.js';
 import { AbramsModel } from './models.js';
 import { SPECS, createVehicle, drive, aimTurret } from './vehicle.js';
@@ -36,6 +38,19 @@ window.addEventListener('resize', () => renderer.setSize(innerWidth, innerHeight
 loadMsg('SHAPING THE DESERT…');
 await new Promise((r) => requestAnimationFrame(() => setTimeout(r, 30)));
 const world = createWorld(renderer, S.quality);
+// each theatre's world is built the first time it's needed, then kept
+const worlds = { desert: world };
+async function worldFor(theatre) {
+  if (worlds[theatre]) { setTerrain(worlds[theatre].T.terrain); return worlds[theatre]; }
+  const cover = document.createElement('div');
+  cover.id = 'loading';
+  cover.innerHTML = `<b>ABRAMS MBT</b><span>MOVING TO THE THEATRE…</span>`;
+  document.body.appendChild(cover);
+  await new Promise((r) => requestAnimationFrame(() => setTimeout(r, 30)));
+  worlds[theatre] = createWorld(renderer, S.quality, theatre);
+  cover.remove();
+  return worlds[theatre];
+}
 loadMsg('FUELLING THE TURBINES…');
 await new Promise((r) => setTimeout(r, 0));
 const controls = createControls();
@@ -52,17 +67,29 @@ function show(name) {
 }
 
 function buildMenu() {
-  const rec = records();
+  const rec = records(), done = won();
   const list = $('missions');
   list.innerHTML = '';
-  for (const k of MISSION_ORDER) {
+  const head = (title, sub) => {
+    const h = document.createElement('div');
+    h.className = 'camp-h';
+    h.innerHTML = `<b>${title}</b>${sub ? `<span>${sub}</span>` : ''}`;
+    list.appendChild(h);
+  };
+  const entry = (k, locked) => {
     const m = MISSIONS[k];
     const b = document.createElement('button');
-    b.className = 'mission';
-    const tag = rec[k] ? `<em>BEST ${rec[k]}</em>` : k === 'practice' && !Object.keys(rec).length ? '<em class="new">START HERE</em>' : '';
-    b.innerHTML = `<div><b>${m.name}</b><span>${m.brief}</span></div>${tag}`;
-    b.addEventListener('click', () => startMission(k));
+    b.className = 'mission' + (locked ? ' locked' : '');
+    const tag = locked ? '<em>LOCKED</em>' : rec[k] ? `<em>BEST ${rec[k]}</em>` : k === 'practice' && !Object.keys(rec).length ? '<em class="new">START HERE</em>' : done.has(k) ? '<em>WON</em>' : '';
+    b.innerHTML = `<div><b>${m.name}</b><span>${locked ? 'Win the mission before to open this one.' : m.brief}</span></div>${tag}`;
+    if (!locked) b.addEventListener('click', () => startMission(k));
     list.appendChild(b);
+  };
+  head('TRAINING AND BATTLES');
+  for (const k of MISSION_ORDER) entry(k, false);
+  for (const c of CAMPAIGNS) {
+    head(c.name, c.intro);
+    c.missions.forEach((k, i) => entry(k, i > 0 && !done.has(c.missions[i - 1])));
   }
   const rc = recordingCount();
   $('sfx-note').textContent = rc.have
@@ -72,9 +99,10 @@ function buildMenu() {
 
 let mode = 'menu'; // 'menu' | 'battle'
 let lastMission = 'practice';
-function startMission(k) {
+async function startMission(k) {
   initAudio();
   lastMission = k;
+  game.setWorld(await worldFor(MISSIONS[k].theatre || 'desert'));
   showcase.model.root.visible = false;
   show(null);
   mode = 'battle';
@@ -85,6 +113,8 @@ function startMission(k) {
 function toMenu() {
   game.running = false;
   game.clear();
+  setTerrain('desert');
+  game.setWorld(world);
   mode = 'menu';
   keepOn(false);
   buildMenu();
@@ -110,7 +140,9 @@ game.onEnd = (r) => {
   $('db-text').textContent = r.text;
   const k = r.kills;
   const acc = r.shots ? ` · MAIN GUN ${r.hits}/${r.shots} HITS` : '';
-  $('db-stats').innerHTML = `${r.mission}<br>SCORE ${r.score}${r.best && r.score > 0 ? '  ·  NEW BEST!' : ''}<br>TANKS ${k.enemyTank} · IFVS ${k.ifv} · TECHNICALS ${k.truck} · INFANTRY ${k.soldier}${acc}`;
+  const next = nextMission(lastMission);
+  $('db-next').classList.toggle('hidden', !(r.win && next));
+  $('db-stats').innerHTML = `${r.mission}<br>SCORE ${r.score}${r.best && r.score > 0 ? '  ·  NEW BEST!' : ''}<br>TANKS ${k.enemyTank} · IFVS ${k.ifv} · TECHNICALS ${k.truck} · INFANTRY ${k.soldier}${k.civilian ? ` · CIVILIANS ${k.civilian}` : ''}${acc}`;
   game.paused = true;
   show('debrief');
 };
@@ -120,6 +152,12 @@ $('restart-btn').addEventListener('click', () => startMission(lastMission));
 $('quit-btn').addEventListener('click', toMenu);
 $('db-retry').addEventListener('click', () => startMission(lastMission));
 $('db-menu').addEventListener('click', toMenu);
+$('db-next').addEventListener('click', () => { const n = nextMission(lastMission); if (n) startMission(n); });
+/** The campaign mission after k, if any. */
+function nextMission(k) {
+  for (const c of CAMPAIGNS) { const i = c.missions.indexOf(k); if (i >= 0) return c.missions[i + 1] || null; }
+  return null;
+}
 $('help-btn').addEventListener('click', () => show('help'));
 $('help-back').addEventListener('click', () => show('menu'));
 $('options-btn').addEventListener('click', () => { optionsFrom = 'menu'; openOptions(); });
@@ -345,7 +383,7 @@ buildMenu();
 resetShowcase();
 show('menu');
 $('loading').remove();
-window.__mbt = { game, world, startMission, toMenu };
+window.__mbt = { game, get world() { return game.world; }, startMission, toMenu, worlds };
 
 let last = performance.now();
 function frame(now) {

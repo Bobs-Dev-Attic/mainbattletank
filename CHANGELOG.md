@@ -1,5 +1,45 @@
 # Changelog
 
+## 0.7.0
+- Three campaigns, three missions each, opening one after another as you win them (NEXT
+  MISSION on the debrief):
+  - **Desert Storm, 1991**: *The Breach* (G-Day: break the dug-in line at dusk, then push north),
+    *Sandstorm* (the Republican Guard counterattacks out of a storm you can barely see through;
+    the thermal sight sees much farther) and *The Oil Fields* (hunt their tanks among burning
+    wellheads under a black sky).
+  - **Somalia, 1993**: *The Market Road* (into Mogadishu through the market), *The Crash Site*
+    (hold round a downed helicopter for five minutes as the militia come from every street) and
+    *The Run to the Stadium* (break out through the city).
+  - **Yugoslavia, 1996–99**: *Checkpoint Alpha* (hold the valley road), *The Valley Road* (get an
+    aid convoy through the ambushes; it halts when armour is close ahead) and *The Village on the
+    Hill* (clear a burning village).
+- Mogadishu is a new map: a dense city of over a thousand brick houses, one and two storeys, in
+  walled yards down narrow alleys. Burning tyre barricades and burnt-out cars, heaps of rubble,
+  rubbish everywhere, palms, smoke columns over the rooftops, the sea along the shore.
+- Brick houses and yard walls come apart when they're shot or driven into. Walls burst into
+  bricks and broken blocks, and houses throw blocks of wall and showers of bricks from all the way
+  up as they fall. Whoever is next to them gets hurt, and gunmen on the roofs fall.
+- The streets are full: crowds go about their business, mob your tank shouting and shaking their
+  fists, and scatter screaming when the shooting starts. Wild dogs roam in packs, go to the dead,
+  bark at you and bolt from gunfire. Gunmen pop up on the rooftops to shoot, many with RPGs, and
+  militia rush the objective in short dashes.
+- Rules of engagement: every civilian your platoon kills costs 150 points and draws a "check fire!"
+  on the radio, and too many lose the mission.
+- The Balkans is a new map too: wooded hills, a river down the valley, red-roofed villages with a
+  church, farms, burnt-out houses, haystacks, pine forests.
+- Weather: dusk, a sandstorm with blowing dust, the oil fires' black sky, overcast.
+- Engine start recordings: five takes of the turbine spooling up. And the hum inside the crew
+  compartment (five takes), heard under everything when you're inside the tank, and the wind
+  past an open hatch (five takes); and the main gun as it sounds from inside the turret (eight
+  takes, cut from five recordings), and the wingmen's guns far off across the valley (five
+  takes). The loader is heard at work (five takes): the round out of the rack and rammed home,
+  and the breech slamming shut just as he calls it up.
+- Single .50 cal shots recorded (nine takes); the enemy's heavy machine guns use them too, off
+  at a distance, until they have recordings of their own. Single 7.62 mm shots too (twelve
+  takes), which the enemy's rifles use the same way.
+- New sounds to record (placeholders for now): `brick_debris`, `dog_bark`, `dog_yelp`,
+  `crowd_shouting`, `crowd_panic`, `fire_crackle`, and six radio calls for the campaigns.
+
 ## 0.6.0
 - Fire support. In the tank battle, the town, holding the line and free drive, the commander can
   call in the battalion's guns (ARTY, or B) and an A-10 strike (AIR, or N). Lay the sight on the

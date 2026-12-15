@@ -29,3 +29,22 @@ describe('terrain', () => {
     expect(lineOfSight(0, -100, 0, 10, -100, 0)).toBe(false);
   });
 });
+
+describe('theatres', () => {
+  it('switches the ground and its levelled places, and back', async () => {
+    const { setTerrain, terrainId } = await import('../src/terrain.js');
+    const desertTown = groundHeight(0, 0);
+    setTerrain('coast');
+    expect(terrainId()).toBe('coast');
+    expect(FLATS[0].r).toBeGreaterThan(400); // the city
+    expect(groundHeight(0, -1100)).toBeLessThan(-2); // the sea floor, off the shore
+    for (const f of FLATS) expect(Math.abs(groundHeight(f.x + f.r * 0.5, f.z) - groundHeight(f.x, f.z))).toBeLessThan(0.4);
+    setTerrain('hills');
+    const hills = [];
+    for (let k = 0; k < 40; k++) hills.push(groundHeight(-900 + k * 45, 300));
+    expect(Math.max(...hills) - Math.min(...hills)).toBeGreaterThan(40); // real hills either side of the valley
+    setTerrain('desert');
+    expect(groundHeight(0, 0)).toBeCloseTo(desertTown, 5);
+    expect(FLATS.length).toBe(3);
+  });
+});

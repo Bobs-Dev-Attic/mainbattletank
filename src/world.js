@@ -1,17 +1,17 @@
-// The battlefield: sky, sun, haze, the faceted desert ground (from terrain.js), dirt roads, a
-// mud-brick town whose houses fall down when shot or driven into, scrub and palms that tanks
-// flatten, rocks, the assembly area and the gunnery range.
+// The battlefield of a theatre (theatres.js): sky, sun, haze, the faceted ground (from
+// terrain.js), dirt roads, a town (mud brick in the desert, Mogadishu's walled brick compounds,
+// a Balkan village: city.js) whose houses fall down when shot or driven into, scrub and trees that
+// tanks flatten, rocks, the assembly area and the gunnery range.
 import * as THREE from 'three';
-import { WORLD, GRID, groundHeight, vertexHeight, FLATS } from './terrain.js';
+import { WORLD, GRID, groundHeight, vertexHeight, FLATS, setTerrain } from './terrain.js';
 import { Parts, PAINT, box, cyl, loft } from './geom.js';
+import { THEATRES } from './theatres.js';
+import { buildCity, cityClutter, buildVillage, forest, river, sea, wallSet, setWall } from './city.js';
 
-const rnd = (() => { let s = 12345; return () => ((s = Math.imul(s ^ (s >>> 15), 2246822507) + 0x9e3779b9 | 0) >>> 0) / 4294967296; })();
+const seeded = (seed) => { let s = seed; return () => ((s = Math.imul(s ^ (s >>> 15), 2246822507) + 0x9e3779b9 | 0) >>> 0) / 4294967296; };
+let rnd = seeded(12345);
 
-export const ROADS = [
-  [[0, -1080], [0, -600], [60, -300], [0, 0], [-40, 400], [0, 1200]],
-  [[-1300, 60], [-600, 20], [0, 0], [700, -80], [1300, -40]],
-  [[0, -600], [400, -650], [650, -700]],
-];
+let ROADS = THEATRES.desert.roads; // the roads of the world being built
 function roadDist(x, z) {
   let best = 1e9;
   for (const r of ROADS) for (let i = 0; i < r.length - 1; i++) {
@@ -23,30 +23,37 @@ function roadDist(x, z) {
   return best;
 }
 
-export function createWorld(renderer, quality) {
+export function createWorld(renderer, quality, theatre = 'desert') {
+  const T = THEATRES[theatre];
+  setTerrain(T.terrain);
+  rnd = seeded(12345);
+  ROADS = T.roads;
   const scene = new THREE.Scene();
-  const fogCol = new THREE.Color('#cdbfa2');
-  scene.fog = new THREE.Fog(fogCol, 300, quality === 'low' ? 1500 : 2300);
+  const fogCol = new THREE.Color(T.fog.color);
+  scene.fog = new THREE.Fog(fogCol, T.fog.near, Math.min(T.fog.far, quality === 'low' ? 1500 : 2300));
   scene.background = fogCol;
 
   // ---- sky: a dome shaded from the haze at the horizon to blue overhead ----
   const skyG = new THREE.SphereGeometry(2800, 24, 12);
-  const sc = [], top = new THREE.Color('#5f8cbf'), hor = new THREE.Color('#d8cdb4');
   const pos = skyG.attributes.position;
-  for (let i = 0; i < pos.count; i++) {
-    const t = Math.max(0, pos.getY(i) / 2800);
-    const c = hor.clone().lerp(top, Math.pow(t, 0.55));
-    sc.push(c.r, c.g, c.b);
-  }
-  skyG.setAttribute('color', new THREE.Float32BufferAttribute(sc, 3));
+  skyG.setAttribute('color', new THREE.Float32BufferAttribute(new Float32Array(pos.count * 3), 3));
+  const paintSky = (topC, horC) => {
+    const top = new THREE.Color(topC), hor = new THREE.Color(horC), c = new THREE.Color(), a = skyG.attributes.color;
+    for (let i = 0; i < pos.count; i++) {
+      c.copy(hor).lerp(top, Math.pow(Math.max(0, pos.getY(i) / 2800), 0.55));
+      a.setXYZ(i, c.r, c.g, c.b);
+    }
+    a.needsUpdate = true;
+  };
+  paintSky(T.sky.top, T.sky.horizon);
   const sky = new THREE.Mesh(skyG, new THREE.MeshBasicMaterial({ vertexColors: true, side: THREE.BackSide, fog: false, depthWrite: false }));
   sky.renderOrder = -10;
   scene.add(sky);
 
   // ---- light ----
-  const hemi = new THREE.HemisphereLight('#e4ecf4', '#8a7450', 1.25);
+  const hemi = new THREE.HemisphereLight(...T.hemi);
   scene.add(hemi);
-  const sun = new THREE.DirectionalLight('#fff0d8', 2.7);
+  const sun = new THREE.DirectionalLight(...T.sun);
   sun.position.set(300, 420, 180);
   scene.add(sun, sun.target);
   const shadows = quality === 'high';
@@ -63,7 +70,9 @@ export function createWorld(renderer, quality) {
   // ---- the ground ----
   const N = GRID.N, CELL = GRID.CELL, HALF = GRID.HALF;
   const P = [], Cc = [];
-  const sand = new THREE.Color('#c9ad78'), sand2 = new THREE.Color('#bda06b'), rock = new THREE.Color('#9b8464'), scrubC = new THREE.Color('#a59a68'), road = new THREE.Color('#a68a62'), crest = new THREE.Color('#d6bd8c');
+  const G = T.ground;
+  const sand = new THREE.Color(G.a), sand2 = new THREE.Color(G.b), rock = new THREE.Color(G.rock), scrubC = new THREE.Color(G.low), road = new THREE.Color(G.road), crest = new THREE.Color(G.crest);
+  const wet = new THREE.Color('#8f7d5e');
   const col = new THREE.Color();
   const tri = (ax, az, bx, bz, cx, cz) => {
     const ay = vertexHeightAt(ax, az), by = vertexHeightAt(bx, bz), cy = vertexHeightAt(cx, cz);
@@ -75,6 +84,7 @@ export function createWorld(renderer, quality) {
     const n = rnd();
     col.copy(n < 0.5 ? sand : sand2);
     if (my < -8) col.lerp(scrubC, Math.min(1, (-8 - my) / 10));
+    if (T.sea && my < 1.2) col.lerp(wet, Math.min(1, (1.2 - my) / 2));
     if (my > 25) col.lerp(crest, Math.min(1, (my - 25) / 30) * 0.6);
     if (ny < 0.9) col.lerp(rock, Math.min(1, (0.9 - ny) * 5));
     const rd = roadDist(mx, mz);
@@ -107,8 +117,9 @@ export function createWorld(renderer, quality) {
   const PCELL = 40, grid = new Map(); // props by 40 m square, to find the ones near a point quickly
   const gkey = (gx, gz) => gx * 1000 + gz;
   const mtx = new THREE.Matrix4(), q = new THREE.Quaternion(), sv = new THREE.Vector3(), pv = new THREE.Vector3(), up = new THREE.Vector3(0, 1, 0);
-  const inTown = (x, z) => Math.hypot(x, z) < 240;
+  const inTown = (x, z) => Math.hypot(x - FLATS[0].x, z - FLATS[0].z) < FLATS[0].r + 10;
   function scatter(kind, geo, count, place, crush, solid = 0) {
+    const list = [];
     const m = new THREE.InstancedMesh(geo, PAINT, count);
     m.instanceColor = new THREE.InstancedBufferAttribute(new Float32Array(count * 3).fill(1), 3);
     let n = 0;
@@ -122,7 +133,7 @@ export function createWorld(renderer, quality) {
       m.setMatrixAt(n, mtx);
       const pr = { kind, mesh: m, i: n, x: r.x, z: r.z, y, s: r.s, rot: q.clone(), r: r.s * (crush || 1), alive: true, state: 'ok', hp: 0, burnt: false };
       pr.hp = pr.hp0 = kind === 'rock' ? 260 * r.s * r.s : kind === 'palm' ? 120 : 30;
-      props.push(pr);
+      props.push(pr); list.push(pr);
       const k = gkey(Math.floor(r.x / PCELL), Math.floor(r.z / PCELL));
       if (!grid.has(k)) grid.set(k, []);
       grid.get(k).push(pr);
@@ -133,32 +144,84 @@ export function createWorld(renderer, quality) {
     m.count = n;
     m.castShadow = shadows;
     scene.add(m);
+    list.mesh = m;
+    return list;
+  }
+  /** Clutter that's only to look at (rubbish, haystacks): instanced, never hit or crushed.
+   *  place() returns { x, z, s, color?, tilt? }. */
+  function decor(geo, count, place) {
+    const m = new THREE.InstancedMesh(geo, PAINT, count);
+    m.instanceColor = new THREE.InstancedBufferAttribute(new Float32Array(count * 3).fill(1), 3);
+    const cc = new THREE.Color();
+    let n = 0;
+    for (let tries = 0; n < count && tries < count * 10; tries++) {
+      const r = place();
+      if (!r) continue;
+      q.setFromAxisAngle(up, rnd() * Math.PI * 2);
+      if (r.tilt) q.multiply(new THREE.Quaternion().setFromEuler(new THREE.Euler((rnd() - 0.5) * 0.4, 0, (rnd() - 0.5) * 0.4)));
+      sv.set(r.s, r.tilt ? 1 : r.s, r.s); pv.set(r.x, groundHeight(r.x, r.z) + (r.tilt ? 0.03 : -0.05), r.z);
+      mtx.compose(pv, q, sv);
+      m.setMatrixAt(n, mtx);
+      if (r.color) m.setColorAt(n, cc.set(r.color));
+      n++;
+    }
+    m.count = n;
+    scene.add(m);
     return m;
   }
-  const bushG = new Parts();
-  bushG.add(new THREE.IcosahedronGeometry(0.9, 0).scale(1, 0.6, 1).translate(0, 0.4, 0), '#7d7a46');
-  bushG.add(new THREE.IcosahedronGeometry(0.6, 0).scale(1, 0.7, 1).translate(0.5, 0.35, 0.3), '#8b8550');
-  scatter('bush', bushG.geometry(), quality === 'low' ? 350 : 700, () => {
-    const x = (rnd() - 0.5) * WORLD.size * 0.85, z = (rnd() - 0.5) * WORLD.size * 0.85;
-    if (roadDist(x, z) < 10) return null;
-    return { x, z, s: 0.6 + rnd() * 1.1 };
-  }, 0.9);
-  const rockG = new Parts();
-  rockG.add(new THREE.DodecahedronGeometry(1, 0).scale(1.3, 0.7, 1), '#8f7c62');
-  scatter('rock', rockG.geometry(), quality === 'low' ? 150 : 300, () => {
-    const x = (rnd() - 0.5) * WORLD.size * 0.85, z = (rnd() - 0.5) * WORLD.size * 0.85;
-    if (roadDist(x, z) < 12 || inTown(x, z)) return null;
-    return { x, z, s: 0.5 + rnd() * 1.6 };
-  }, 0, 1.4);
-  const palmG = new Parts();
-  palmG.add(cyl(0.16, 0.24, 7, 6, 'y', { y: 3.5, rz: 0.06 }), '#7a6448');
-  for (let k = 0; k < 7; k++) { const a = (k / 7) * Math.PI * 2; palmG.add(box(0.5, 0.06, 2.8, { x: Math.sin(a) * 1.2, y: 6.9, z: Math.cos(a) * 1.2, ry: a, rx: 0.35 }), '#5e7038'); }
-  scatter('palm', palmG.geometry(), 80, () => {
-    const a = rnd() * Math.PI * 2, d = 60 + rnd() * 220;
-    const x = Math.cos(a) * d, z = Math.sin(a) * d * 0.9;
-    if (roadDist(x, z) < 9) return null;
-    return { x, z, s: 0.8 + rnd() * 0.4 };
-  }, 0.5);
+  // the buildings: the town's houses, a city's compounds and walls, a village; and the props
+  const buildings = []; // { x, z, hw, hd, rot, h, hp, mesh | inst, rubble, alive }
+  const walls = [];
+  const fires = []; // fires burning from the start: { x, y, z, size, smoke }
+  const ctx = {
+    scene, buildings, walls, fires, rnd, roadDist, quality, shadows, scatter, decor, lots: [],
+    hit: (x, z, r) => !!(hitBuilding(buildings, x, z, r) || hitBuilding(walls, x, z, r)),
+  };
+  if (T.town === 'city') { buildCity(ctx); cityClutter(ctx); }
+  else if (T.town === 'village') { buildVillage(ctx); forest(ctx); }
+  if (T.flora === 'desert') {
+    const bushG = new Parts();
+    bushG.add(new THREE.IcosahedronGeometry(0.9, 0).scale(1, 0.6, 1).translate(0, 0.4, 0), '#7d7a46');
+    bushG.add(new THREE.IcosahedronGeometry(0.6, 0).scale(1, 0.7, 1).translate(0.5, 0.35, 0.3), '#8b8550');
+    scatter('bush', bushG.geometry(), quality === 'low' ? 350 : 700, () => {
+      const x = (rnd() - 0.5) * WORLD.size * 0.85, z = (rnd() - 0.5) * WORLD.size * 0.85;
+      if (roadDist(x, z) < 10) return null;
+      return { x, z, s: 0.6 + rnd() * 1.1 };
+    }, 0.9);
+    const rockG = new Parts();
+    rockG.add(new THREE.DodecahedronGeometry(1, 0).scale(1.3, 0.7, 1), '#8f7c62');
+    scatter('rock', rockG.geometry(), quality === 'low' ? 150 : 300, () => {
+      const x = (rnd() - 0.5) * WORLD.size * 0.85, z = (rnd() - 0.5) * WORLD.size * 0.85;
+      if (roadDist(x, z) < 12 || inTown(x, z)) return null;
+      return { x, z, s: 0.5 + rnd() * 1.6 };
+    }, 0, 1.4);
+    const palmG = new Parts();
+    palmG.add(cyl(0.16, 0.24, 7, 6, 'y', { y: 3.5, rz: 0.06 }), '#7a6448');
+    for (let k = 0; k < 7; k++) { const a = (k / 7) * Math.PI * 2; palmG.add(box(0.5, 0.06, 2.8, { x: Math.sin(a) * 1.2, y: 6.9, z: Math.cos(a) * 1.2, ry: a, rx: 0.35 }), '#5e7038'); }
+    scatter('palm', palmG.geometry(), 80, () => {
+      const a = rnd() * Math.PI * 2, d = 60 + rnd() * 220;
+      const x = Math.cos(a) * d, z = Math.sin(a) * d * 0.9;
+      if (roadDist(x, z) < 9) return null;
+      return { x, z, s: 0.8 + rnd() * 0.4 };
+    }, 0.5);
+  } else if (T.flora === 'coast') {
+    const bushG = new Parts();
+    bushG.add(new THREE.IcosahedronGeometry(0.9, 0).scale(1, 0.6, 1).translate(0, 0.4, 0), '#8a8a50');
+    scatter('bush', bushG.geometry(), quality === 'low' ? 200 : 400, () => {
+      const x = (rnd() - 0.5) * WORLD.size * 0.85, z = -500 + rnd() * 1800;
+      if (roadDist(x, z) < 10 || inTown(x, z)) return null;
+      return { x, z, s: 0.6 + rnd() * 1.1 };
+    }, 0.9);
+    const rockG = new Parts();
+    rockG.add(new THREE.DodecahedronGeometry(1, 0).scale(1.3, 0.7, 1), '#a08566');
+    scatter('rock', rockG.geometry(), 120, () => {
+      const x = (rnd() - 0.5) * WORLD.size * 0.85, z = -450 + rnd() * 1800;
+      if (roadDist(x, z) < 12 || inTown(x, z)) return null;
+      return { x, z, s: 0.5 + rnd() * 1.4 };
+    }, 0, 1.4);
+  }
+  if (T.sea) sea(scene);
+  if (T.river) river(scene);
 
   /** The props within r of (x, z). */
   function propsNear(x, z, r) {
@@ -213,7 +276,6 @@ export function createWorld(renderer, quality) {
   }
 
   // ---- the town: mud-brick houses, walls, a water tower ----
-  const buildings = []; // { x, z, hw, hd, rot, h, hp, mesh, rubble, alive }
   const houseCols = ['#cdb48a', '#c4a77a', '#d8c39d', '#bfa07a', '#d3b892'];
   function house(x, z, w, d, h, rot) {
     const p = new Parts();
@@ -234,9 +296,9 @@ export function createWorld(renderer, quality) {
     m.rotation.y = rot;
     m.receiveShadow = shadows;
     scene.add(m);
-    buildings.push({ x, z, hw: w / 2, hd: d / 2, rot, h, hp: 900 + w * d * h * 2.2, mesh: m, alive: true, y, color: c });
+    buildings.push({ x, z, hw: w / 2, hd: d / 2, rot, h, hp: 900 + w * d * h * 2.2, mesh: m, alive: true, y, color: c, brick: true });
   }
-  for (let gx = -4; gx <= 4; gx++) for (let gz = -4; gz <= 4; gz++) {
+  if (T.town === 'mudbrick') for (let gx = -4; gx <= 4; gx++) for (let gz = -4; gz <= 4; gz++) {
     if (rnd() < 0.3) continue;
     const x = gx * 48 + (rnd() - 0.5) * 12, z = gz * 46 + (rnd() - 0.5) * 12;
     if (Math.hypot(x, z) > 225 || roadDist(x, z) < 16) continue;
@@ -244,7 +306,7 @@ export function createWorld(renderer, quality) {
     house(x, z, w, d, 3.2 + rnd() * (rnd() < 0.2 ? 6 : 2.5), Math.round(rnd() * 3) * Math.PI / 2 + (rnd() - 0.5) * 0.1);
   }
   // a water tower
-  {
+  if (T.town === 'mudbrick') {
     const p = new Parts();
     for (const [lx, lz] of [[1, 1], [1, -1], [-1, 1], [-1, -1]]) p.add(box(0.3, 14, 0.3, { x: lx * 1.8, y: 7, z: lz * 1.8 }), '#8d8a80');
     p.add(cyl(3, 3, 4, 10, 'y', { y: 16 }), '#c8c3b4');
@@ -257,7 +319,7 @@ export function createWorld(renderer, quality) {
 
   // ---- the assembly area: HESCO barriers, tents, a flag ----
   const base = FLATS[1];
-  {
+  if (T.base) {
     const p = new Parts();
     const by = groundHeight(base.x, base.z);
     for (let k = 0; k < 36; k++) {
@@ -276,11 +338,35 @@ export function createWorld(renderer, quality) {
     scene.add(m);
   }
 
+  // the compound walls, all one instanced mesh, join the buildings
+  if (walls.length) { wallSet(scene, walls, shadows); for (const w of walls) buildings.push(w); }
+  // a grid of the buildings by 32 m square, so the ones near a point are quick to find
+  const BCELL = 16, bgrid = new Map();
+  for (const b of buildings) {
+    const k = gkey(Math.floor(b.x / BCELL), Math.floor(b.z / BCELL));
+    if (!bgrid.has(k)) bgrid.set(k, []);
+    bgrid.get(k).push(b);
+  }
+  const reach = Math.max(4, ...buildings.map((b) => Math.max(b.hw, b.hd)));
+  /** The buildings that may be within r of (x, z). */
+  buildings.near = (x, z, r) => {
+    const out = [], R = r + reach;
+    for (let gx = Math.floor((x - R) / BCELL); gx <= Math.floor((x + R) / BCELL); gx++) {
+      for (let gz = Math.floor((z - R) / BCELL); gz <= Math.floor((z + R) / BCELL); gz++) {
+        const cell = bgrid.get(gkey(gx, gz));
+        if (cell) for (const b of cell) out.push(b);
+      }
+    }
+    return out;
+  };
+
   /** Put the town and the scrub back as they were, for a new battle. */
   function reset() {
     for (const b of buildings) {
       if (b.rubble) { scene.remove(b.rubble); b.rubble = null; }
-      b.alive = true; b.mesh.visible = true; b.hp = b.hp0;
+      b.alive = true; b.hp = b.hp0;
+      if (b.mesh) b.mesh.visible = true;
+      if (b.holder) b.holder.visible = true;
     }
     for (const p of props) {
       p.hp = p.hp0;
@@ -291,11 +377,29 @@ export function createWorld(renderer, quality) {
   }
   for (const b of buildings) b.hp0 = b.hp;
 
+  // in a big town, only the houses near enough to see are drawn
+  const cull = buildings.length > 120 ? (quality === 'low' ? 420 : 620) : 0;
+  let cullT = 0;
   const world = {
     scene, sun, hemi, ground, crush, buildings, shadows, reset, sky, fogCol, solids, props, propsNear, setProp, burn,
+    theatre, roads: T.roads, fires, T,
+    /** A mission's weather (theatres.js WEATHER), or null for the theatre's own. */
+    setWeather(w) {
+      const f = (w && w.fog) || T.fog;
+      fogCol.set(f.color); scene.fog.color.copy(fogCol);
+      scene.fog.near = f.near; scene.fog.far = Math.min(f.far, quality === 'low' ? 1500 : 2300);
+      sun.intensity = T.sun[1] * ((w && w.sun) ?? 1);
+      hemi.intensity = T.hemi[2] * ((w && w.hemi) ?? 1);
+      if (w && w.sky) paintSky(w.sky[0], w.sky[1]); else paintSky(T.sky.top, T.sky.horizon);
+    },
     /** Called each frame: keep the sky and shadow camera with the viewer. */
     update(cam, focus) {
       sky.position.copy(cam.position);
+      if (cull && --cullT <= 0) {
+        cullT = 10;
+        const c2 = cull * cull, cx = cam.position.x, cz = cam.position.z;
+        for (const b of buildings) if (b.mesh) b.mesh.visible = b.alive && (b.x - cx) ** 2 + (b.z - cz) ** 2 < c2;
+      }
       if (shadows && focus) {
         sun.target.position.set(focus.x, focus.y, focus.z);
         sun.position.set(focus.x + 300, focus.y + 420, focus.z + 180);
@@ -307,7 +411,7 @@ export function createWorld(renderer, quality) {
 
 /** Is a point inside a building's footprint (expanded by r)? Returns the building. */
 export function hitBuilding(buildings, x, z, r = 0) {
-  for (const b of buildings) {
+  for (const b of buildings.near ? buildings.near(x, z, r) : buildings) {
     if (!b.alive) continue;
     const dx = x - b.x, dz = z - b.z;
     if (Math.abs(dx) > b.hw + b.hd + r + 1 || Math.abs(dz) > b.hw + b.hd + r + 1) continue;
@@ -337,14 +441,22 @@ function holeGeometry() {
 
 /** Punch a shell hole in a building where P struck it (size in metres). */
 export function holeIn(b, P, size) {
+  if (b.wall) return; // a wall: it'll come down soon enough
+  // an instanced house has no mesh of its own: its holes go on a holder standing where it is
+  if (b.inst && !b.holder) {
+    b.holder = new THREE.Group();
+    b.holder.position.set(b.x, b.y, b.z); b.holder.rotation.y = b.rot;
+    b.scene.add(b.holder);
+  }
+  const parent = b.holder || b.mesh;
   const c = Math.cos(b.rot), s = Math.sin(b.rot);
   const dx = P.x - b.x, dz = P.z - b.z;
   let lx = dx * c - dz * s, lz = dx * s + dz * c;
-  const sy = b.mesh.scale.y;
+  const sy = b.mesh ? b.mesh.scale.y : 1;
   let ly = (P.y - b.y) / sy;
   const h = b.h;
   const m = new THREE.Mesh(holeGeometry(), HOLE_MAT);
-  if (ly > h - 0.3) { m.position.set(lx, h + 0.46, lz); m.rotation.set(-Math.PI / 2, 0, rnd() * 6); }
+  if (ly > h - 0.3) { m.position.set(lx, h + (b.inst ? 0.05 : 0.46), lz); m.rotation.set(-Math.PI / 2, 0, rnd() * 6); }
   else {
     ly = Math.max(0.6, Math.min(h - 0.5, ly));
     lx = Math.max(-b.hw, Math.min(b.hw, lx)); lz = Math.max(-b.hd, Math.min(b.hd, lz));
@@ -353,13 +465,14 @@ export function holeIn(b, P, size) {
     else m.position.set(lx, ly, Math.sign(lz || 1) * (b.hd + 0.03)), m.rotation.set(0, lz < 0 ? Math.PI : 0, rnd() * 6);
   }
   m.scale.set(size * (0.8 + rnd() * 0.4), size * (0.8 + rnd() * 0.4) / sy, 1);
-  b.mesh.add(m);
+  parent.add(m);
   (b.holes ||= []).push(m);
-  if (b.holes.length > 16) b.mesh.remove(b.holes.shift());
+  if (b.holes.length > 16) parent.remove(b.holes.shift());
 }
 
 /** Darken a building with its damage (frac 0..1: how far it is toward falling). */
 export function scorch(b, frac) {
+  if (b.inst) { setWall(b, b.crumbled ? (b.wall ? 0.55 : 0.72) : 1, 1 - 0.45 * Math.min(1, frac)); return; }
   if (b.mesh.material === PAINT) b.mesh.material = PAINT.clone();
   b.mesh.material.color.setScalar(1 - 0.5 * Math.min(1, frac));
 }
@@ -368,7 +481,8 @@ export function scorch(b, frac) {
 export function crumble(scene, b) {
   if (b.crumbled) return;
   b.crumbled = true;
-  b.mesh.scale.y = b.tower ? 0.85 : 0.72;
+  if (b.inst) { setWall(b, b.wall ? 0.55 : 0.72, 0.75); if (b.wall) return; } else b.mesh.scale.y = b.tower ? 0.85 : 0.72;
+  if (b.holder) for (const h of b.holes || []) if (h.position.y > b.h * 0.72) h.visible = false;
   const p = new Parts();
   const side = rnd() < 0.5 ? 1 : -1;
   for (let k = 0; k < 4; k++) {
@@ -383,10 +497,11 @@ export function crumble(scene, b) {
 
 /** A building as built: no holes, no scorch, standing whole. */
 function resetDamage(scene, b) {
-  for (const h of b.holes || []) b.mesh.remove(h);
+  for (const h of b.holes || []) (b.holder || b.mesh).remove(h);
   b.holes = [];
   for (const d of b.debris || []) scene.remove(d);
   b.debris = [];
+  if (b.inst) { b.crumbled = false; setWall(b, 1, 1); return; }
   if (b.mesh.material !== PAINT) b.mesh.material = PAINT;
   b.mesh.scale.y = 1;
   b.crumbled = false;
@@ -396,9 +511,9 @@ function resetDamage(scene, b) {
 export function collapse(scene, b) {
   if (!b.alive) return;
   b.alive = false;
-  b.mesh.visible = false;
+  if (b.inst) { setWall(b, 0, 1); if (b.holder) b.holder.visible = false; } else b.mesh.visible = false;
   const p = new Parts();
-  const n = b.tower ? 4 : 7;
+  const n = b.tower ? 4 : b.wall ? 3 : 7;
   for (let k = 0; k < n; k++) {
     p.add(new THREE.DodecahedronGeometry(1, 0).scale(b.hw * (0.5 + rnd() * 0.5), 0.6 + rnd() * b.h * 0.18, b.hd * (0.5 + rnd() * 0.5)).translate((rnd() - 0.5) * b.hw, 0.2, (rnd() - 0.5) * b.hd), new THREE.Color(b.color).offsetHSL(0, 0, -0.08 - rnd() * 0.08));
   }

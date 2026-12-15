@@ -30,9 +30,11 @@ function fbm(x, z, seed, oct) {
   return s / tot;
 }
 
-/** The raw, smooth height function (metres). */
-export function rawHeight(x, z) {
-  const s = WORLD.seed;
+// ---- the theatres' ground ------------------------------------------------------------------
+
+/** The desert: rolling steppe with ridges and wadis, a long flat valley down the middle. */
+function desertHeight(x, z) {
+  const s = 7;
   const base = (fbm(x / 700, z / 700, s, 4) - 0.5) * 70; // long rolling swells
   const ridge = Math.pow(1 - Math.abs(fbm(x / 420 + 9, z / 420 - 3, s + 5, 3) * 2 - 1), 3) * 32; // sharp crests
   const bumps = (fbm(x / 90, z / 90, s + 11, 2) - 0.5) * 6; // hull-down folds
@@ -41,29 +43,92 @@ export function rawHeight(x, z) {
   const v = Math.exp(-((x * 0.0012) ** 2) - ((z * 0.0007) ** 2) * 0.25);
   let h = base + ridge * (1 - v * 0.9) + bumps * (1 - v * 0.6);
   h = h * (1 - v * 0.92) + v * 2;
-  // the edges of the map rise into hills that keep everyone in
-  const e = Math.max(Math.abs(x), Math.abs(z)) / HALF;
-  if (e > 0.82) h += ((e - 0.82) / 0.18) ** 2 * 120;
-  return h;
+  return h + edges(x, z, true);
 }
 
-// The sampled grid (filled on first use).
+/** A coast: a low sandy plain for the city, dunes inland to the north, the sea to the south. */
+function coastHeight(x, z) {
+  const s = 21;
+  const swell = (fbm(x / 500, z / 500, s, 3) - 0.5) * 16;
+  const dunes = Math.pow(fbm(x / 160 + 3, z / 160, s + 4, 3), 2) * 14;
+  const inland = Math.max(0, (z + 200) / 1400) * 26; // rising toward the north
+  let h = 2 + swell * 0.5 + (dunes + swell) * Math.min(1, Math.max(0, (z + 300) / 900)) + inland;
+  // the shore: down to the sea floor south of z = -760
+  if (z < -700) h = h * Math.max(0, 1 - (-700 - z) / 140) - Math.min(9, (-700 - z) / 22);
+  return h + edges(x, z, false);
+}
+
+/** Wooded hills: steep ridges either side of a valley, a winding river down it. */
+export function riverX(z) { return 70 + Math.sin(z / 380) * 110 + Math.sin(z / 150 + 1) * 25; }
+function hillsHeight(x, z) {
+  const s = 33;
+  const base = (fbm(x / 650, z / 650, s, 4) - 0.45) * 150;
+  const ridge = Math.pow(1 - Math.abs(fbm(x / 380 + 4, z / 380 - 7, s + 5, 3) * 2 - 1), 2.5) * 70;
+  const bumps = (fbm(x / 80, z / 80, s + 11, 2) - 0.5) * 9;
+  const v = Math.exp(-((x * 0.0017) ** 2));
+  let h = (base + ridge + bumps) * (1 - v * 0.88) + v * 5 + Math.max(0, base) * v * 0.1;
+  // the river's channel
+  const rd = Math.abs(x - riverX(z));
+  h -= Math.exp(-((rd / 16) ** 2)) * 4.5;
+  return h + edges(x, z, true);
+}
+
+/** The edges of the map rise into hills that keep everyone in (except into the sea). */
+function edges(x, z, south) {
+  const e = Math.max(Math.abs(x), south ? Math.abs(z) : z > 0 ? z : 0) / HALF;
+  return e > 0.82 ? ((e - 0.82) / 0.18) ** 2 * 120 : 0;
+}
+
+/** Each theatre's ground and the places levelled on it: the first is the town (or city or
+ *  village), the second the player's base. */
+const PROFILES = {
+  desert: { height: desertHeight, flats: [
+    { x: 0, z: 0, r: 230 }, // town
+    { x: 0, z: -1050, r: 140, h: null }, // assembly area (the player's base)
+    { x: 650, z: -700, r: 120 }, // gunnery range firing line
+  ] },
+  coast: { height: coastHeight, flats: [
+    { x: 0, z: 0, r: 430, h: 3 }, // the city
+    { x: 820, z: -420, r: 110, h: 3 }, // the compound by the airfield
+    { x: -760, z: 360, r: 90, h: 6 }, // the stadium
+  ] },
+  hills: { height: hillsHeight, flats: [
+    { x: -170, z: 120, r: 120 }, // the village
+    { x: 0, z: -1080, r: 120 }, // the base
+    { x: 10, z: -380, r: 55 }, // the checkpoint
+    { x: -40, z: 900, r: 80 }, // a farm at the head of the valley
+  ] },
+};
+let profile = PROFILES.desert, active = 'desert';
+
+/** The raw, smooth height function (metres), for the active theatre. */
+export function rawHeight(x, z) { return profile.height(x, z); }
+
+// The sampled grids (each filled on first use).
 let grid = null;
+const grids = {};
 function ensureGrid() {
   if (grid) return grid;
   grid = new Float32Array(N * N);
   for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) grid[j * N + i] = rawHeight(i * CELL - HALF, j * CELL - HALF);
   // flatten the pads features stand on
   for (const p of FLATS) flatten(p.x, p.z, p.r, p.h ?? rawHeight(p.x, p.z));
+  grids[active] = grid;
   return grid;
 }
 
-/** Places levelled for the town, the base and the range. */
-export const FLATS = [
-  { x: 0, z: 0, r: 230 }, // town
-  { x: 0, z: -1050, r: 140, h: null }, // assembly area (the player's base)
-  { x: 650, z: -700, r: 120 }, // gunnery range firing line
-];
+/** Places levelled for the active theatre (the town, the base…). */
+export const FLATS = [...PROFILES.desert.flats];
+
+/** Switch the ground to a theatre's: 'desert', 'coast' or 'hills'. */
+export function setTerrain(id) {
+  if (!PROFILES[id] || id === active) return;
+  active = id; profile = PROFILES[id];
+  FLATS.length = 0; FLATS.push(...profile.flats);
+  grid = grids[id] || null;
+}
+export const terrainId = () => active;
+
 function flatten(cx, cz, r, h) {
   for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) {
     const x = i * CELL - HALF, z = j * CELL - HALF;

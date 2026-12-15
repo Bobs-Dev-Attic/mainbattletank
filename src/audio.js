@@ -132,6 +132,13 @@ function makeSynth() {
   synth.jet_pass = render(7, (t) => { l = l * 0.92 + noise() * 0.08; const k = Math.exp(-((t - 3) ** 2) / 2.2); return (l * 3 + Math.sin(TAU * (900 - 140 * Math.tanh(t - 3)) * t) * 0.04) * k; });
   l = 0;
   synth.collapse = render(3, (t) => { l = l * 0.95 + noise() * 0.05; return l * 6 * Math.exp(-t * 1.2) * (0.6 + 0.4 * Math.abs(Math.sin(t * 17))); });
+  synth.brick_debris = render(1.4, (t) => { let v = noise() * 0.25 * Math.exp(-t * 3); for (let k = 0; k < 7; k++) { const u = t - k * 0.11 - (k % 3) * 0.03; if (u > 0) v += clang0(u, 300 + k * 90, 520 + k * 70, 30) * 0.5 * Math.exp(-k * 0.25); } return v; });
+  synth.dog_bark = render(0.8, (t) => { const b = (u) => (u > 0 && u < 0.16 ? (Math.sin(TAU * (520 - u * 900) * u) * 0.6 + noise() * 0.25) * Math.sin(Math.PI * u / 0.16) : 0); return b(t) + b(t - 0.32); });
+  synth.dog_yelp = render(0.45, (t) => Math.sin(TAU * (1300 - t * 1500) * t) * 0.5 * Math.sin(Math.PI * Math.min(1, t / 0.4)));
+  let cr1 = 0, cr2 = 0;
+  synth.crowd_shouting = render(3.5, (t) => { cr1 = cr1 * 0.97 + noise() * 0.03; return cr1 * 6 * (0.6 + 0.4 * Math.sin(t * 7.3) * Math.sin(t * 3.1)) * Math.min(1, t * 3, (3.5 - t) * 2); });
+  synth.crowd_panic = render(2.8, (t) => { cr2 = cr2 * 0.9 + noise() * 0.1; return cr2 * 2.5 * Math.min(1, t * 4, (2.8 - t) * 2) + Math.sin(TAU * (900 + 300 * Math.sin(t * 9)) * t) * 0.12 * Math.max(0, Math.sin(t * 2.3)); });
+  synth.fire_crackle = render(2.5, () => noise() * 0.08 + (Math.random() < 0.004 ? 0.9 : 0) * noise());
   synth.crush = render(0.8, (t) => noise() * Math.exp(-t * 6) * 0.6 * (Math.random() < 0.05 ? 2 : 1));
   synth.laser = render(0.35, (t) => Math.sin(TAU * 2200 * t) * 0.25 * (t < 0.12 || (t > 0.18 && t < 0.3) ? 1 : 0));
   synth.radio = render(0.45, (t) => (noise() * 0.3 + Math.sin(TAU * 1400 * t) * 0.1) * (t < 0.06 || t > 0.32 ? 1 : 0.5) * Math.min(1, (0.45 - t) * 30));
@@ -189,6 +196,8 @@ const BORROW = {
   main_gun_interior: { id: 'main_gun', cut: 700, rate: 0.85, vol: 1.2 },
   main_gun_distant: { id: 'main_gun', cut: 2200, rate: 0.92, vol: 1 },
   enemy_cannon: { id: 'main_gun', cut: 3800, rate: 1.1, vol: 0.9 },
+  rifle: { id: 'm240_shot', cut: 4200, rate: 1.12, vol: 0.55 }, // the enemy's rifles, off at a distance
+  enemy_mg: { id: 'm2_shot', cut: 3000, rate: 1.06, vol: 0.8 }, // the enemy's heavy machine guns, off at a distance
 };
 /** The buffer to play for an id, and any muffling it needs: { buf, cut, rate, vol }. */
 function resolve(id) {
