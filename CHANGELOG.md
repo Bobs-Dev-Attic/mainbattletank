@@ -3,6 +3,7 @@
 ## 0.7.1
 - Spent brass recorded (ten takes): the cases and links tinkling down onto the turret roof as the
   machine guns fire.
+- The enemy's tank guns recorded (eight takes), in place of a filtered copy of our own.
 
 ## 0.7.0
 - Three campaigns, three missions each, opening one after another as you win them (NEXT
