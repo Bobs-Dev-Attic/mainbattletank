@@ -36,7 +36,7 @@ export const THEATRES = {
     ground: { a: '#7d9156', b: '#738a4f', low: '#8a9a62', rock: '#8c8a80', road: '#8d8069', crest: '#9aa874' },
     sky: { top: '#7d93ab', horizon: '#c9cdcc' }, fog: { color: '#b9bfc0', near: 250, far: 1900 },
     hemi: ['#dfe6ea', '#56603f', 1.3], sun: ['#f4f0e6', 2.1],
-    flora: 'forest', town: 'village', base: true, river: true, lang: 'bs',
+    flora: 'forest', town: 'village', base: true, river: true, mountains: true, lang: 'bs',
     roads: [
       [[0, -1100], [0, -700], [10, -380], [-40, -100], [-170, 120], [-120, 400], [-40, 900], [0, 1300]],
       [[-170, 120], [-600, 180], [-1100, 260]],

@@ -11,7 +11,7 @@ import { Effects } from './effects.js';
 import { Combat } from './combat.js';
 import { Unit } from './units.js';
 import { Soldier, Gibs } from './infantry.js';
-import { Dog } from './dogs.js';
+import { Dog, Beast } from './dogs.js';
 import { Thrown, throwVelocity } from './thrown.js';
 import { Scavengers } from './scavengers.js';
 import { WEATHER } from './theatres.js';
@@ -114,6 +114,7 @@ export class Game {
    *  hasn't already given dogs, none right by the tank at the start. */
   strays() {
     const B = this.world.buildings.filter((b) => !b.wall && b.hw * b.hd > 9), P = this.player.st;
+    if (this.mission.noStrays) return;
     let packs = Math.min(7, Math.max(2, Math.ceil(B.length / 20)));
     const near = (x, z, r) => this.dogs.some((d) => (d.x - x) ** 2 + (d.z - z) ** 2 < r * r);
     for (let k = 0; k < 60 && packs > 0 && B.length; k++) {
@@ -127,6 +128,27 @@ export class Game {
         if (!this.blocked(dx, dz, 0.4, { noUnits: true })) this.addDog(dx, dz, pack);
       }
       packs--;
+    }
+  }
+
+  /** Deer and wild boar in the Balkan hills: herds at the edges of the woods, away from the
+   *  villages, the roads and the tank. */
+  wildlife() {
+    if (!this.world.T || this.world.T.terrain !== 'hills') return;
+    const P = this.player.st;
+    for (const [kind, herds, size] of [['deer', 6, [3, 7]], ['boar', 3, [3, 6]]]) {
+      let made = 0;
+      for (let k = 0; k < 200 && made < herds; k++) {
+        const x = (Math.random() - 0.5) * 2400, z = (Math.random() - 0.5) * 2400;
+        if (Math.hypot(x - P.x, z - P.z) < 220 || groundHeight(x, z) < 6 || this.blocked(x, z, 1, { noUnits: true })) continue;
+        if (this.world.buildings.some((b) => Math.abs(b.x - x) < 150 && Math.abs(b.z - z) < 150)) continue;
+        const herd = { x, z }, n = size[0] + Math.floor(Math.random() * (size[1] - size[0] + 1));
+        for (let i = 0; i < n; i++) {
+          const dx = x + (Math.random() - 0.5) * 14, dz = z + (Math.random() - 0.5) * 14;
+          if (!this.blocked(dx, dz, 0.5, { noUnits: true })) this.dogs.push(new Beast(this, dx, dz, herd, kind));
+        }
+        made++;
+      }
     }
   }
 
@@ -221,6 +243,7 @@ export class Game {
     this.mission.setup(this);
     if (!this.player) throw new Error('mission made no player');
     this.strays();
+    this.wildlife();
     const st = this.player.st;
     this.crew.crowsYaw = st.heading; this.crew.lastAimYaw = st.aimYaw;
     this.player.ammoStock = this.crew.stock;

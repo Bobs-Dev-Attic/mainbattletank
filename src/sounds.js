@@ -60,6 +60,8 @@ export const SOUNDS = [
   { id: 'vulture_hiss', sec: 1.5, prompt: 'vultures squabbling over a carcass, harsh hisses, grunts and raspy croaks, wings flapping, close, outdoors' },
   { id: 'crow_caw', sec: 1.2, prompt: 'a carrion crow cawing twice, harsh, outdoors, some distance away' },
   { id: 'flies_buzz', sec: 2.5, prompt: 'a swarm of flies buzzing close by, droning and darting, outdoors, quiet background' },
+  { id: 'deer_alarm', sec: 1, prompt: 'a roe deer barking in alarm, a single hoarse gruff bark, forest edge, some distance away' },
+  { id: 'boar_grunt', sec: 1.2, prompt: 'a wild boar grunting and snorting while rooting in leaves, low guttural, close, forest' },
   { id: 'dog_yelp', sec: 0.6, prompt: 'dog yelping in pain once, sharp high cry, outdoors' },
   { id: 'crowd_shouting', sec: 4, prompt: 'angry crowd of men shouting and jeering in a city street, many voices, no clear words, outdoors' },
   { id: 'crowd_panic', sec: 3, prompt: 'crowd panicking and scattering, screams and shouts, running feet, city street, outdoors' },
