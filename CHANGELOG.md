@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.12.0
+- The streets throw things. An angry crowd round the tank stoops for stones and bottles and lets
+  fly: a rock clangs off the armour and drops away, a bottle bursts into glinting shards.
+- Children and teenagers dare each other: one runs up close, hurls a stone or a bottle at the tank
+  and runs off laughing.
+- When the shooting starts, a few hot-heads throw one last stone at the tank before they run.
+- New sounds: a stone on armour, a bottle smashing, a stone clattering on the ground and the swish
+  of a throw.
+
 ## 0.11.0
 - People under fire act like it. Rounds striking near a crowd send it scattering: some run for
   the nearest wall or doorway and crouch behind it, some throw themselves flat and crawl to cover
