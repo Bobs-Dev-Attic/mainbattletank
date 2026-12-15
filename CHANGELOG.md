@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.20.0
+- More kinds of technicals. Besides the pickup with a 12.7 mm machine gun, you'll now meet
+  pickups carrying a twin 23 mm anti-aircraft gun (it reaches out to 1.5 km and chews up light
+  vehicles) and pickups with an SPG-9 recoilless rifle: it stops to fire, and its round can hurt
+  your tank. Kill those first. Technicals come in all sorts of paint, from white to rust red.
+- Machine gunners. Enemy squads now bring PK gunners, who lie down behind their guns and fire
+  long bursts with tracers. They hold on under fire longer than riflemen do.
+- The Balkans get irregulars: paramilitaries in odd camouflage and jeans, with RPGs and
+  machine guns. Expect technicals and RPG teams alongside the armour at Checkpoint Alpha, along
+  the valley road, and in the village on the hill. Somalia's militia squads bring machine guns too.
+
 ## 0.19.0
 - A second stone bridge crosses the river in the Balkans, about 600 m south of the checkpoint.
   A new road leaves the main road there and runs west over it into the western hills, so there

@@ -17,7 +17,10 @@ export const AMMO = {
   e125he: { name: '125HE', long: '125 mm HE-FRAG', v0: 850, k: 1.6e-4, pen: 0.25, dmg: 260, splash: 12, size: 125, tracer: '#c8ff9a' },
   e30: { name: '30', long: '30 mm', v0: 970, k: 5e-4, pen: 0.14, dmg: 30, splash: 1.5, size: 30, tracer: '#b4ff7a', rof: 5 },
   e127: { name: 'DShK', long: '12.7 mm', v0: 840, k: 7e-4, pen: 0.05, dmg: 10, splash: 0, size: 12.7, tracer: '#b4ff7a', rof: 9 },
+  e23: { name: 'ZU-23', long: 'twin 23 mm', v0: 970, k: 6e-4, pen: 0.1, dmg: 22, splash: 1.2, size: 23, tracer: '#b4ff7a', rof: 9 },
+  spg9: { name: 'SPG-9', long: '73 mm recoilless', v0: 435, k: 1.5e-4, pen: 0.75, dmg: 320, splash: 4, size: 73, tracer: '#ffaa66', grav: 0.6 },
   rpg: { name: 'RPG', long: 'RPG', v0: 140, k: 2e-4, pen: 0.7, dmg: 300, splash: 3, size: 85, tracer: '#ffaa66', grav: 0.35 },
+  pk: { name: 'PK', long: 'PK 7.62 mm', v0: 825, k: 9e-4, pen: 0.015, dmg: 3, splash: 0, size: 7.62, tracer: '#ff8a50', rof: 11 },
   rifle: { name: 'rifle', long: 'rifle', v0: 715, k: 1e-3, pen: 0.01, dmg: 2, splash: 0, size: 7.62, tracer: null },
 };
 

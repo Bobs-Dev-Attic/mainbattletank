@@ -30,19 +30,20 @@ export function clear(g, x, z, r = 30) {
   return [x, z];
 }
 
-export function enemy(g, kind, x, z, route, h) {
+export function enemy(g, kind, x, z, route, h, o) {
   const [px, pz] = clear(g, x, z, 20);
   const head = h ?? (route && route.length ? Math.atan2(route[0].x - px, route[0].z - pz) : Math.PI);
-  const u = g.addUnit(kind, 'red', px, pz, head);
+  const u = g.addUnit(kind, 'red', px, pz, head, undefined, o);
   if (route) u.route = route.map((w) => ({ x: w.x + (rnd() - 0.5) * 60, z: w.z + (rnd() - 0.5) * 60, speed: w.speed }));
   return u;
 }
 
+/** A squad of n: the first rpgs carry RPGs, the next o.mgs (if any) machine guns, the rest rifles. */
 export function squadOf(g, x, z, n, rpgs, o) {
-  const out = [];
+  const out = [], mgs = (o && o.mgs) || 0;
   for (let i = 0; i < n; i++) {
     const [px, pz] = clear(g, x, z, 18);
-    out.push(g.addSoldier(px, pz, i < rpgs, o));
+    out.push(g.addSoldier(px, pz, i < rpgs, { ...o, mg: i >= rpgs && i < rpgs + mgs }));
   }
   return out;
 }

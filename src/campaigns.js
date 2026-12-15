@@ -116,8 +116,9 @@ function waves(g, list, dt) {
     if (g.waveT <= 0 || (beaten && g.waveI > 0 && g.waveT > 6)) {
       const w = list[g.waveI++];
       const route = [{ x: (w.from.x + w.to.x) / 2, z: (w.from.z + w.to.z) / 2 }, { x: w.to.x, z: w.to.z, speed: 0.5 }];
-      w.kinds.forEach((k, i) => enemy(g, k, w.from.x + (i - w.kinds.length / 2) * 70, w.from.z + rnd() * 80, route));
-      for (const s of w.squads || []) squadOf(g, s.x, s.z, 5, 2, { outfit: w.outfit }).forEach((sd) => { sd.advance = { x: w.to.x, z: w.to.z, r: 120 }; });
+      // a kind can name a technical's weapon: 'truck:zu23'
+      w.kinds.forEach((k, i) => { const [kind, variant] = k.split(':'); enemy(g, kind, w.from.x + (i - w.kinds.length / 2) * 70, w.from.z + rnd() * 80, route, undefined, { variant }); });
+      for (const s of w.squads || []) squadOf(g, s.x, s.z, s.n ?? 5, s.rpgs ?? 2, { outfit: s.outfit || w.outfit, mgs: s.mgs ?? 1 }).forEach((sd) => { sd.advance = { x: w.to.x, z: w.to.z, r: 120 }; });
       radioCall(g, w.call, w.voice);
       if (g.waveI < list.length) g.waveT = list[g.waveI].t;
     }
@@ -220,10 +221,10 @@ export const CAMPAIGN_MISSIONS = {
       g.squad.formation = 'column';
       const route = [[520, -380], [200, -300], [0, -120], [-160, 60]];
       for (const [x, z] of route) {
-        squadOf(g, ...street(g, x, z, 90), 5, 2, { outfit: 'militia' });
+        squadOf(g, ...street(g, x, z, 90), 5, 2, { outfit: 'militia', mgs: 1 });
         roofGunmen(g, x, z, 140, 7, 0.45, 'militia');
       }
-      squadOf(g, ...street(g, -60, -40, 60), 6, 3, { outfit: 'militia' });
+      squadOf(g, ...street(g, -60, -40, 60), 6, 3, { outfit: 'militia', mgs: 1 });
       for (const [x, z] of [[100, -200], [-100, 0], [-240, 120]]) { const [px, pz] = street(g, x, z, 50); enemy(g, 'truck', px, pz, [{ x: px + (rnd() - 0.5) * 200, z: pz + (rnd() - 0.5) * 200, speed: 0.4 }]); }
       townsfolk(g, 0, -120, 120, 30, 0.6);
       townsfolk(g, 0, 0, 380, 40, 0.1);
@@ -286,7 +287,7 @@ export const CAMPAIGN_MISSIONS = {
       const route = [[-300, 140], [-420, 220], [-600, 300]];
       for (const [x, z] of route) {
         roofGunmen(g, x, z, 120, 9, 0.5, 'militia');
-        squadOf(g, ...street(g, x, z, 70), 6, 3, { outfit: 'militia' });
+        squadOf(g, ...street(g, x, z, 70), 6, 3, { outfit: 'militia', mgs: 1 });
       }
       for (const [x, z] of [[-380, 180], [-540, 280]]) { const [px, pz] = street(g, x, z, 40); enemy(g, 'truck', px, pz, null, 0); }
       townsfolk(g, -400, 200, 220, 40, 0.15);
@@ -321,8 +322,8 @@ export const CAMPAIGN_MISSIONS = {
       if (dead) return dead;
       const c = FLATS[2];
       if (waves(g, [
-        { t: 35, kinds: ['enemyTank', 'enemyTank', 'ifv'], from: { x: -60, z: 850 }, to: { x: c.x, z: c.z + 40 }, squads: [{ x: -120, z: 500 }], outfit: 'balkan', call: 'ARMOUR COMING DOWN THE VALLEY ROAD! WEAPONS FREE!', voice: 'vo_yu_armour' },
-        { t: 110, kinds: ['enemyTank', 'enemyTank', 'enemyTank', 'ifv', 'ifv'], from: { x: 40, z: 1000 }, to: { x: c.x, z: c.z + 40 }, squads: [{ x: -200, z: 400 }, { x: 150, z: 450 }], outfit: 'balkan', call: 'MORE OF THEM, AND INFANTRY ON THE SLOPES!', voice: 'vo_yu_more' },
+        { t: 35, kinds: ['enemyTank', 'truck:zu23', 'enemyTank', 'ifv', 'truck:hmg'], from: { x: -60, z: 850 }, to: { x: c.x, z: c.z + 40 }, squads: [{ x: -120, z: 500 }, { x: 60, z: 520, outfit: 'irregular', n: 4, rpgs: 1 }], outfit: 'balkan', call: 'ARMOUR COMING DOWN THE VALLEY ROAD! WEAPONS FREE!', voice: 'vo_yu_armour' },
+        { t: 110, kinds: ['enemyTank', 'enemyTank', 'truck:spg9', 'enemyTank', 'ifv', 'truck:zu23', 'ifv'], from: { x: 40, z: 1000 }, to: { x: c.x, z: c.z + 40 }, squads: [{ x: -200, z: 400 }, { x: 150, z: 450 }, { x: -40, z: 380, outfit: 'irregular', n: 6, rpgs: 3, mgs: 1 }], outfit: 'balkan', call: 'MORE OF THEM, AND INFANTRY ON THE SLOPES!', voice: 'vo_yu_more' },
       ], dt)) return { win: true, text: 'The checkpoint held. The valley road stays open.' };
       return null;
     },
@@ -344,7 +345,11 @@ export const CAMPAIGN_MISSIONS = {
         g.trucks.push(u);
       }
       // the ambushes: RPG teams up the slopes, armour hidden at the bends
-      for (const [x, z] of [[-150, -560], [160, -320], [-170, -60], [100, 20]]) squadOf(g, x, z, 5, 3, { outfit: 'balkan' });
+      for (const [x, z] of [[-150, -560], [160, -320], [-170, -60], [100, 20]]) squadOf(g, x, z, 5, 3, { outfit: 'balkan', mgs: 1 });
+      for (const [x, z] of [[120, -620], [-120, -200]]) squadOf(g, x, z, 4, 1, { outfit: 'irregular', mgs: 2 });
+      // technicals waiting off the road: a ZU-23 up the slope, an SPG-9 at a bend
+      enemy(g, 'truck', 150, -450, null, -1.6, { variant: 'zu23' });
+      enemy(g, 'truck', -110, -150, null, 1.4, { variant: 'spg9' });
       enemy(g, 'enemyTank', -260, -240, null, 1.2);
       enemy(g, 'ifv', 140, -80, null, -1.5);
       enemy(g, 'enemyTank', -330, 260, null, 2.2);
@@ -385,7 +390,10 @@ export const CAMPAIGN_MISSIONS = {
       enemy(g, 'enemyTank', v.x - 90, v.z - 20, null, Math.PI);
       enemy(g, 'ifv', v.x + 20, v.z + 40, null, Math.PI);
       enemy(g, 'ifv', v.x - 30, v.z - 90, null, Math.PI);
-      for (let k = 0; k < 4; k++) squadOf(g, v.x + (rnd() - 0.5) * 160, v.z + (rnd() - 0.5) * 160, 5, 2, { outfit: 'balkan' });
+      for (let k = 0; k < 4; k++) squadOf(g, v.x + (rnd() - 0.5) * 160, v.z + (rnd() - 0.5) * 160, 5, 2, { outfit: k % 2 ? 'irregular' : 'balkan', mgs: 1 });
+      enemy(g, 'truck', v.x + 110, v.z + 20, null, -Math.PI / 2, { variant: 'zu23' });
+      enemy(g, 'truck', v.x - 40, v.z - 130, null, Math.PI, { variant: 'spg9' });
+      enemy(g, 'truck', v.x - 120, v.z + 60, [{ x: v.x - 20, z: v.z - 200, speed: 0.4 }], undefined, { variant: 'hmg' });
       townsfolk(g, v.x, v.z, 110, 24, 0, 'civB');
       dogs(g, v.x, v.z, 100, 2);
       // the burning has started
