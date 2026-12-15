@@ -145,6 +145,9 @@ export class Game {
     if (!hasRecording(id)) { play('warning', { vol: 0.9 }); return; }
     setTimeout(() => { if (this.running) play(id, { vol: 0.9 }); }, (voiceRemaining() + 0.1) * 1000);
   }
+  /** The rest of the platoon on the radio: spoken once the line playing has finished, if
+   *  recorded, else the squelch. */
+  radioCall(text, id) { if (hasRecording(id)) this.report(text, id); else this.say(text, 'radio'); }
 
   // ---------------------------------------------------------------------------------------------
   // The frame
@@ -601,8 +604,8 @@ export class Game {
       this.kills[u.kind] = (this.kills[u.kind] || 0) + 1;
       this.score += VALUE[u.kind];
       if (by === this.player) { this.score += 50; if (this.crew.designated === u) this.crew.designated = null; if (this.player.ai.forced === u) this.player.ai.forced = null; this.voice('vo_target'); }
-      else if (by && by.side === 'blue') this.say(`${by.name}: TARGET DESTROYED`, 'radio');
-    } else if (u.side === 'blue') this.say(`${u.name} IS HIT AND OUT OF ACTION!`, 'radio');
+      else if (by && by.side === 'blue') this.radioCall(`${by.name}: TARGET DESTROYED`, 'vo_wing_kill');
+    } else if (u.side === 'blue') this.radioCall(`${u.name} IS HIT AND OUT OF ACTION!`, 'vo_wing_hit');
   }
 
   /** A round strikes a soldier. info: { dir, loc (where on him, 0 feet … 1 head), ammo, p }. */

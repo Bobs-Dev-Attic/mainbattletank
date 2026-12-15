@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.5.2
+- The platoon speaks. Your orders from the PLATOON map go out over the radio in your voice:
+  formations (wedge, line, column, echelon), follow me, halt and hold, move to the marked grid,
+  weapons free, hold fire and full speed. A wingman answers once you've finished.
+- Wingmen call their kills ("Sabre, target destroyed") and report when they're knocked out,
+  waiting for the line on the air to finish.
+- "Roger, wilco" and "Moving now" are recorded now.
+- Cleaner crew voices: every recorded line was checked word by word. Takes that said the wrong
+  thing are gone, and the stray words some had before or after the line are cut off.
 ## 0.5.1
 - A main gun round into a house throws out a spray of broken brick that wounds and kills troops
   close by, in cover or not. Put one into the corner they're hiding behind: it sweeps round both
