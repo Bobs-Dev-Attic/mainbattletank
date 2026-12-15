@@ -199,3 +199,5 @@ hit_armor_01…05.mp3        hit_armor_00001…5: a shell striking armour, from 
 ricochet_01…05.mp3         ricochet_00001…5: a tank round glancing off armour, from the strike, held 0.15 s,
                            whining away over 1.45 s (peak -1 dB).
 bullet_ricochet_01…05.mp3  bullet_ricochet_00001…5: a bullet's ping and whine, from the ping, 0.9 s (peak -1 dB).
+body_hit_01…09.mp3        body_hit_00001…5: rounds striking a body, single hits cut from the takes
+                           (0.2–0.45 s, -16 LUFS).

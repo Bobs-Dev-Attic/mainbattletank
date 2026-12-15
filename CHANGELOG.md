@@ -4,6 +4,7 @@
 - Shells striking armour recorded (five takes): the clang and ring of a hit on a tank.
 - Ricochets recorded: tank rounds glancing off armour (five takes), and bullets pinging and
   whining off the ground, rock and armour (five takes).
+- Rounds striking soldiers recorded (9 takes).
 
 ## 0.7.1
 - Spent brass recorded (ten takes): the cases and links tinkling down onto the turret roof as the
