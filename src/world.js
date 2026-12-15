@@ -449,11 +449,12 @@ export function createWorld(renderer, quality, theatre = 'desert') {
         ford: !!T.river && Math.abs(x - riverX(z)) < 40 && fordAt(z) > 0.45,
       });
     },
-    /** Water at a spot: its surface's height and how deep it is there, or null if dry. The river
+    /** Water at a spot (for something at height y, if given): its surface's height and how deep
+     *  it is there, or null if dry. The river
      *  (and the streams, which are only ankle deep). */
-    water(x, z) {
+    water(x, z, y) {
       if (!T.river) return null;
-      const h = groundHeight(x, z);
+      const h = groundHeight(x, z, y); // (under the bridge's arches, given a height down there)
       if (Math.abs(x - riverX(z)) < RIVER_HALF) {
         const lv = riverLevel(z);
         if (lv > h) return { level: lv, depth: lv - h };

@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.18.0
+- The stone bridge is solid. Its ramps are sheer-sided embankments, and its piers and abutments
+  stand in the river: drive at the side of a ramp where it's too high and the tank stops dead
+  against it ("DRIVER: CAN'T CLIMB THAT!"). Back off and go round. Low near the ends, a ramp can
+  be climbed at an angle.
+- Mind the edges. The ramps have no parapet: let a track slide off a high ramp, or ride one track
+  up the side of a ramp as it rises, and the tank can roll over onto its side. A rolled-over tank
+  is out of the fight, and so is your mission. Enemy and friendly vehicles can roll over too.
+- Over the river the deck has parapets on both sides, 1.3 m high, that stop a tank. Under it,
+  you can drive along the river through the arches, but not through the piers between them.
+- Vehicles driven into a wall too high to climb anywhere now stop against it, and computer
+  drivers back off and try another way round.
+
 ## 0.17.0
 - A stone bridge crosses the Balkan river north of the checkpoint: three arches on two piers, a
   parapet each side, and a cobbled deck about 4.5 m above the water. A new road leads to it from

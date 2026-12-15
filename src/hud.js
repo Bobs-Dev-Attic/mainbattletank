@@ -74,7 +74,7 @@ export class Hud {
     $('hurt').classList.toggle('flash', c.hurt > 0.5);
     $('view-btn').classList.toggle('on', c.view === 'outside');
     let warn = '';
-    if (!P.alive) warn = 'KNOCKED OUT';
+    if (!P.alive) warn = P.overturned ? 'ROLLED OVER' : 'KNOCKED OUT';
     else if (hp < 0.3) warn = 'ARMOUR CRITICAL';
     this.set('warn', warn);
   }

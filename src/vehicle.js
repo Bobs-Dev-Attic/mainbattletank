@@ -11,6 +11,10 @@
 // wound up, and the hull's height, pitch and roll follow those forces with damping. Accelerating
 // squats the hull, braking dips the nose, turning leans it out. The wheels' heights are kept for
 // drawing the running gear and the tracks over them.
+//
+// Obstacles and rollover: a face ahead higher than the vehicle can climb (a wall, a bridge's
+// pier, the side of its embankment) stops it dead. Past its tipping angle, the angle at which its
+// centre of gravity passes over the lower track, it rolls over onto its side and stays there.
 
 export const G = 9.81;
 
@@ -22,6 +26,7 @@ export const SPECS = {
     wheelX: 1.43, wheelZ: [2.33, 1.58, 0.83, 0.08, -0.67, -1.42, -2.17], wheelR: 0.32, rest: 0.4, up: 0.24, down: 0.16,
     zeta: 0.35, hp: 700, // armour: thickness against a round's pen (ballistics.js)
     armor: { front: 1.4, side: 0.65, rear: 0.35, top: 0.3 },
+    climb: 1.1, // the highest step it can climb (m)
     turretRate: 0.75, gunRate: 0.5, gunMin: -0.157, gunMax: 0.349, length: 7.9, width: 3.66, height: 2.44,
   },
   enemyTank: {
@@ -29,6 +34,7 @@ export const SPECS = {
     yawMax: 0.5, yawAtSpeed: 0.28, trackB: 2.75, cgH: 1.1,
     wheelX: 1.36, wheelZ: [2.1, 1.3, 0.5, -0.3, -1.1, -1.9], wheelR: 0.36, rest: 0.44, up: 0.2, down: 0.14,
     zeta: 0.35, hp: 420, armor: { front: 0.85, side: 0.4, rear: 0.25, top: 0.2 },
+    climb: 1.0, // the highest step it can climb (m)
     turretRate: 0.35, gunRate: 0.2, gunMin: -0.1, gunMax: 0.24, length: 6.9, width: 3.5, height: 2.2,
   },
   ifv: {
@@ -36,6 +42,7 @@ export const SPECS = {
     yawMax: 0.8, yawAtSpeed: 0.4, trackB: 2.6, cgH: 1,
     wheelX: 1.25, wheelZ: [2.2, 1.4, 0.6, -0.2, -1.0, -1.8], wheelR: 0.3, rest: 0.36, up: 0.2, down: 0.14,
     zeta: 0.4, hp: 160, armor: { front: 0.16, side: 0.08, rear: 0.06, top: 0.05 },
+    climb: 0.9, // the highest step it can climb (m)
     turretRate: 0.8, gunRate: 0.6, gunMin: -0.1, gunMax: 0.6, length: 6.7, width: 3.1, height: 2.1,
   },
   truck: {
@@ -43,6 +50,7 @@ export const SPECS = {
     yawMax: 0.45, yawAtSpeed: 0.3, trackB: 1.7, cgH: 0.9, wheeled: true,
     wheelX: 0.85, wheelZ: [1.55, -1.25], wheelR: 0.42, rest: 0.42, up: 0.15, down: 0.15,
     zeta: 0.4, hp: 45, armor: { front: 0.01, side: 0.01, rear: 0.01, top: 0.01 },
+    climb: 0.6, // the highest step it can climb (m)
     turretRate: 1.4, gunRate: 1, gunMin: -0.2, gunMax: 0.8, length: 5.3, width: 1.9, height: 1.9,
   },
 };
@@ -69,7 +77,14 @@ export function createVehicle(spec, x, z, heading, ground) {
 
 /** Put a vehicle on the ground at rest. */
 export function settle(st, ground) {
-  st.y = ground(st.x, st.z);
+  // start it lying along the ground under its wheels, so the springs have little to do
+  const S = st.spec, n = S.wheelZ.length, ch = Math.cos(st.heading), sh = Math.sin(st.heading);
+  const at = (lx, lz) => ground(st.x + lx * ch + lz * sh, st.z - lx * sh + lz * ch);
+  const zf = S.wheelZ[0], zb = S.wheelZ[n - 1];
+  const fl = at(S.wheelX, zf), fr = at(-S.wheelX, zf), bl = at(S.wheelX, zb), br = at(-S.wheelX, zb);
+  st.roll = clamp(Math.atan2((fl + bl - fr - br) / 2, 2 * S.wheelX), -0.6, 0.6);
+  st.pitch = clamp(Math.atan2((fl + fr - bl - br) / 2, zf - zb), -0.6, 0.6);
+  st.y = (fl + fr + bl + br) / 4;
   for (let i = 0; i < 40; i++) suspension(st, ground, 0.05, 0, 0);
   st.vy = 0; st.pitchVel = 0; st.rollVel = 0;
 }
@@ -82,6 +97,7 @@ const clamp = (v, a, b) => (v < a ? a : v > b ? b : v);
  */
 export function drive(st, inp, dt, ground) {
   const S = st.spec;
+  if (st.over) { overturn(st, ground, dt); return; }
   const mob = st.mobility;
   // the speed asked for, and the turn
   const thr = clamp(inp.throttle || 0, -1, 1) * mob;
@@ -128,8 +144,15 @@ export function drive(st, inp, dt, ground) {
   st.trackR += st.vR * dt;
   // move, along the ground (the hull's pitch slows the horizontal speed)
   const hv = st.speed * Math.cos(st.pitch);
-  st.x += Math.sin(st.heading) * hv * dt;
-  st.z += Math.cos(st.heading) * hv * dt;
+  st.blocked = 0;
+  if (Math.abs(hv) > 0.01 && faceAhead(st, ground, Math.sign(hv)) > S.climb) {
+    // a face too high to climb: stopped dead, with a jolt back off it
+    st.blocked = Math.abs(st.speed);
+    st.speed *= -0.15;
+  } else {
+    st.x += Math.sin(st.heading) * hv * dt;
+    st.z += Math.cos(st.heading) * hv * dt;
+  }
   // engine load for the sound: idle, plus what the tracks are asking
   const load = Math.min(1, Math.abs(a - slopeA) / S.accel * 0.6 + Math.abs(st.speed) / S.vmax * 0.5 + Math.abs(st.yawRate) / S.yawMax * 0.3);
   st.rpm += (load - st.rpm) * Math.min(1, dt * 2.5);
@@ -156,6 +179,7 @@ export function suspension(st, ground, dt, aLong, aLat) {
   const cv = 2 * S.zeta * Math.sqrt(2 * n * k1);
   for (let s = 0; s < sub; s++) {
     let F = -G, Tp = aLong * S.cgH, Tr = aLat * S.cgH;
+    st.touchL = 0; st.touchR = 0;
     const sp = Math.sin(st.pitch), sr = Math.sin(st.roll);
     for (let side = 0; side < 2; side++) {
       const xs = side === 0 ? S.wheelX : -S.wheelX;
@@ -168,6 +192,7 @@ export function suspension(st, ground, dt, aLong, aLat) {
         let comp = wy - (S.rest - S.down);
         let f = 0;
         if (comp > 0) {
+          if (side === 0) st.touchL++; else st.touchR++;
           f = k1 * comp;
           if (wy > S.rest + S.up) f += k1 * 12 * (wy - S.rest - S.up); // bump stop
         }
@@ -187,9 +212,96 @@ export function suspension(st, ground, dt, aLong, aLat) {
     st.pitch += st.pitchVel * h;
     st.roll += st.rollVel * h;
   }
-  // hard limits, for sanity on cliffs
-  st.pitch = clamp(st.pitch, -0.7, 0.7);
-  st.roll = clamp(st.roll, -0.6, 0.6);
+  // hard limits, for sanity on cliffs; and past the tipping angle it goes over
+  if (Math.abs(st.pitch) > 0.8) { st.pitch = clamp(st.pitch, -0.8, 0.8); st.pitchVel = 0; }
+  if (!st.over && tipping(st, dt)) startOver(st);
+  const tip = tipAngle(S);
+  // (off the ground, as over a crest, it leans no further than it ever did)
+  const lim = st.touchL + st.touchR > 0 ? tip + 0.25 : 0.6;
+  if (!st.over && Math.abs(st.roll) > lim) { st.roll = clamp(st.roll, -lim, lim); st.rollVel = 0; }
+}
+
+/** The roll at which a vehicle's centre of gravity passes over its lower track: past it, it goes
+ *  over. */
+export const tipAngle = (S) => Math.atan2(S.wheelX, S.cgH);
+
+/** Whether it's going over now: (1) one track on an edge and the other out over a drop too deep
+ *  to land on before it's past its tipping angle (off the side of an embankment, or riding one
+ *  track up one); (2) past its tipping angle, its high track off the ground and the low one
+ *  bearing; (3) held past it for half a second, half its wheels on the ground. A jump's landing, or
+ *  a moment's lean over a crest, is none of these: the springs hold it. */
+function tipping(st, dt) {
+  const S = st.spec, n = S.wheelZ.length, tip = tipAngle(S), r = Math.abs(st.roll);
+  st.tipT = r > tip + 0.1 && st.touchL + st.touchR >= n ? (st.tipT || 0) + dt : 0;
+  if (st.tipT > 0.5) return true;
+  if (r < 0.5 || Math.abs(st.vy) > 2) return false;
+  // +roll lifts the left (+x) side
+  const hi = st.roll > 0 ? 'L' : 'R', lo = hi === 'L' ? 'R' : 'L';
+  const touch = (k) => (k === 'L' ? st.touchL : st.touchR);
+  const mean = (a) => a.reduce((x, y) => x + y, 0) / n;
+  const gHi = mean(st.ground[hi]), gLo = mean(st.ground[lo]);
+  if (touch(lo) === 0 && touch(hi) >= n / 2 && gHi - gLo > 2 * S.wheelX * Math.sin(tip)) return true;
+  if (r > tip && touch(hi) === 0 && touch(lo) >= n / 2) return true;
+  return false;
+}
+
+/** A face just past the bow (dir 1) or stern (dir -1), across the hull's width: how high the
+ *  ground there stands above the hull's own footing, where it rises abruptly (a wall, not a
+ *  slope); else 0. */
+export function faceAhead(st, ground, dir) {
+  const S = st.spec, ch = Math.cos(st.heading), sh = Math.sin(st.heading);
+  const lz = dir * (S.length / 2 + 0.2), sp = Math.sin(st.pitch), sr = Math.sin(st.roll);
+  let rise = 0;
+  for (const lx of [-S.width * 0.42, 0, S.width * 0.42]) {
+    const at = (z) => ground(st.x + lx * ch + z * sh, st.z - lx * sh + z * ch);
+    const g = at(lz);
+    // a sudden face: the ground just short of it well below (looked for over a metre, as one met
+    // at an angle may be narrow)
+    if (g - Math.min(at(lz - dir * 0.3), at(lz - dir * 0.6), at(lz - dir * 1)) < 0.6) continue;
+    rise = Math.max(rise, g - (st.y + lz * sp + lx * sr));
+  }
+  return rise;
+}
+
+/** It's going over: from here it pivots on its lower edge and falls onto its side. */
+function startOver(st) {
+  const S = st.spec, side = Math.sign(st.roll) || 1, ch = Math.cos(st.heading), sh = Math.sin(st.heading);
+  // +roll lifts the left (+x) side, so it goes over on its right edge; the edge where it is now,
+  // which drops to the ground if there's nothing under it (off an embankment's side)
+  const w = S.width / 2, r = Math.abs(st.roll), lx = -side * w * Math.cos(r);
+  st.over = { side, px: st.x + lx * ch, pz: st.z - lx * sh, py: st.y - w * Math.sin(r), vy: Math.min(0, st.vy), done: false, landed: false };
+  st.rollVel = side * Math.max(0.6, Math.abs(st.rollVel));
+  st.mobility = 0;
+}
+
+/** The fall onto its side, then lying there. */
+function overturn(st, ground, dt) {
+  const S = st.spec, o = st.over;
+  st.speed *= Math.max(0, 1 - dt * 3);
+  st.yawRate *= Math.max(0, 1 - dt * 3);
+  st.pitch *= Math.max(0, 1 - dt * 1.5);
+  st.vL = st.vR = 0; st.rpm += (0 - st.rpm) * Math.min(1, dt * 2);
+  if (!o.done) {
+    // gravity topples it: faster the further over it is
+    st.rollVel += o.side * (2 + 6 * Math.abs(Math.sin(st.roll))) * dt;
+    st.roll += st.rollVel * dt;
+    if (Math.abs(st.roll) >= Math.PI / 2) {
+      st.roll = o.side * Math.PI / 2; st.rollVel = 0; o.done = true; o.landed = true;
+    }
+  }
+  // the hull swings about the pivot: its centre line over toward it, and up by half its width
+  const r = Math.abs(st.roll), ch = Math.cos(st.heading), sh = Math.sin(st.heading), w = S.width / 2;
+  const off = o.side * w * Math.cos(r);
+  // sliding on as it falls
+  const hv = st.speed * dt;
+  o.px += Math.sin(st.heading) * hv; o.pz += Math.cos(st.heading) * hv;
+  st.x = o.px + off * ch; st.z = o.pz - off * sh;
+  // the edge falls until it meets the ground
+  const gy = ground(o.px, o.pz);
+  if (o.py > gy + 0.01) { o.vy -= G * dt; o.py = Math.max(gy, o.py + o.vy * dt); } else { o.py = gy; o.vy = 0; }
+  st.y = o.py + w * Math.sin(r);
+  st.vy = 0;
+  for (let k = 0; k < S.wheelZ.length; k++) { st.wheelL[k] = S.rest - S.down; st.wheelR[k] = S.rest - S.down; }
 }
 
 /** Slew the turret and gun toward the stabilizer's aim (world yaw/pitch). Returns the slew rate. */

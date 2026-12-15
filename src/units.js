@@ -75,7 +75,8 @@ export class Unit {
     if (!this.alive) {
       // a wreck coasts to a stop
       this.input.throttle = 0; this.input.steer = 0; this.input.brake = true;
-      if (Math.abs(st.speed) > 0.05 || Math.abs(st.vy) > 0.01) drive(st, this.input, dt, this.ground);
+      if (Math.abs(st.speed) > 0.05 || Math.abs(st.vy) > 0.01 || (st.over && !st.over.done)) drive(st, this.input, dt, this.ground);
+      this.rollover(g, st);
       this.model.pose(st);
       return;
     }
@@ -91,13 +92,15 @@ export class Unit {
       this.surf = g.world.surface ? g.world.surface(st.x, st.z) : 'packed';
       const t = traction(this.surf, this.spec.wheeled);
       // in the river: the water drags at the hull, the deeper the more
-      this.wet = g.world.water ? g.world.water(st.x, st.z) : null;
+      this.wet = g.world.water ? g.world.water(st.x, st.z, st.y) : null;
       const d = this.wet ? this.wet.depth : 0;
       st.grip = t.grip * (d > 0.3 ? 0.9 : 1); st.top = t.top * Math.max(0.35, 1 - d * 0.3);
       if (this.wet) this.muddy = 60; // the tracks come out caked: 60 m of muddy prints and clods
     }
     this.wading(g, st, dt);
     drive(st, this.input, dt, this.ground);
+    this.rollover(g, st);
+    this.bumped(g, st, dt);
     this.treads(g, st);
     aimTurret(st, dt);
     st.shake = Math.max(0, (st.shake || 0) - dt * 1.8);
@@ -118,6 +121,39 @@ export class Unit {
           const p = this.world(sx * this.spec.wheelX, 0, back);
           g.effects.dust(p.x, p.y, p.z, -Math.sin(st.heading) * st.speed * 0.2, -Math.cos(st.heading) * st.speed * 0.2, 0.7 + sp / 12);
         }
+      }
+    }
+  }
+
+  /** Gone over: out of action from the moment it tips (game.js), and the crash as it lands on its
+   *  side. */
+  rollover(g, st) {
+    if (!st.over) return;
+    if (this.alive && g.overturned) g.overturned(this);
+    if (st.over.landed) {
+      st.over.landed = false;
+      const p = this.world(0, this.spec.height * 0.5, 0);
+      for (let k = -1; k <= 1; k++) {
+        const q = this.world(st.over.side * -this.spec.width * 0.5, 0, k * this.spec.length * 0.35);
+        g.effects.dust(q.x, q.y, q.z, 0, 0, 2.2);
+      }
+      play('crush', { at: p, ref: 60, vol: 1 });
+      play('impact_ground', { at: p, ref: 60, vol: 1 });
+      if (this === g.player) { g.crew.shake = 1.4; g.vibrate?.([200, 60, 120]); }
+    }
+  }
+
+  /** Driven into a face too high to climb (drive() stops it): the jolt; and for a computer
+   *  driver, backing off and round it if it keeps on pressing. */
+  bumped(g, st, dt) {
+    this.ai.press = Math.max(0, (this.ai.press || 0) + (st.blocked ? dt * 8 : -dt));
+    if (st.blocked > 1 && (g.time - (this.bumpAt ?? -9)) > 0.6) {
+      this.bumpAt = g.time;
+      const p = this.world(0, 1, Math.sign(st.speed || 1) * -this.spec.length / 2);
+      play('crush', { at: p, ref: 40, vol: Math.min(1, st.blocked / 10) });
+      if (this === g.player) {
+        g.crew.shake = Math.max(g.crew.shake, Math.min(1, st.blocked / 8));
+        if (g.time - (this.saidBlocked ?? -99) > 8) { this.saidBlocked = g.time; g.report("DRIVER: CAN'T CLIMB THAT! BACK OFF!", null); }
       }
     }
   }
@@ -250,6 +286,13 @@ export class Unit {
   }
 
   think(dt) {
+    // stuck against something it can't climb: back off, turning, then try again
+    if (this.ai.press > 2) { this.ai.press = 0; this.ai.backT = 2.5; this.ai.backSteer = Math.random() < 0.5 ? -1 : 1; }
+    if (this.ai.backT > 0) {
+      this.ai.backT -= dt;
+      this.input.throttle = -0.5; this.input.steer = this.ai.backSteer; this.input.brake = false;
+      return;
+    }
     const t = this.ai.target;
     const engaging = t && !this.holdFire;
     if (this.side === 'blue') {
