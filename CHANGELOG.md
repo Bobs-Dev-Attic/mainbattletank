@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.9.0
+- Real physics for brick walls (the first step toward buildings that come apart piece by piece).
+  A yard wall is solid until it's hit; then it turns into brickwork, courses of bricks with
+  staggered joints, and the bricks round the hit fly loose. They tumble, bounce, stack on each
+  other and come to rest in heaps; bricks left with nothing under them fall in turn, so a shell
+  leaves a ragged hole with the wall above it slumping in.
+- Drive through a wall and the hull bulldozes it: bricks burst out ahead of you, and a heap in
+  your way is shoved aside.
+- Bricks stop rounds: machine-gun fire chips bricks and knocks them out one by one (the .50 cal
+  faster), a main gun round blasts a hole, and loose bricks and rubble catch rounds too. Blasts
+  close to brickwork throw its bricks.
+- Bricks at rest drop out of the physics, only so many move at once (fewer on Low graphics), and
+  when there are too many, the oldest broken wall settles into a heap of rubble.
+
 ## 0.8.0
 - The streets are full of people, and every one is somebody: children, teenagers, adults and
   elders, men and women, short and tall, thin and heavy. Children dart about, elders walk slowly
