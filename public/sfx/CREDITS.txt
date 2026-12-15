@@ -172,3 +172,5 @@ main_gun_distant_01…05.mp3 main_gun_distant_00001…5: a 120 mm shot far off a
                            0.8 s fade out, -15 LUFS).
 load_01…05.mp3             load_00001…5: the loader's drill, round out of the rack to the breech slamming shut
                            (5.2 s, kept whole: played from the start of loading so the slam lands as the round is up).
+m2_shot_01…09.mp3          m2_shot_00001…5: single .50 cal shots, cut from the takes (0.6–1.3 s, faded out,
+                           -14 LUFS). Also stand in, muffled, for the enemy's heavy machine guns.
