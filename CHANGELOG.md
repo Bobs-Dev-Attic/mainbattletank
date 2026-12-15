@@ -35,7 +35,8 @@
   takes). The loader is heard at work (five takes): the round out of the rack and rammed home,
   and the breech slamming shut just as he calls it up.
 - Single .50 cal shots recorded (nine takes); the enemy's heavy machine guns use them too, off
-  at a distance, until they have recordings of their own.
+  at a distance, until they have recordings of their own. Single 7.62 mm shots too (twelve
+  takes), which the enemy's rifles use the same way.
 - New sounds to record (placeholders for now): `brick_debris`, `dog_bark`, `dog_yelp`,
   `crowd_shouting`, `crowd_panic`, `fire_crackle`, and six radio calls for the campaigns.
 
