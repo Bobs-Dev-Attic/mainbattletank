@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.15.3
+- A recorded warning buzzer in the turret for crew alerts that have no voice recording yet.
+
 ## 0.15.2
 - Recorded crowds: an angry mob shouting and jeering round the tank (fifteen variations), and
   screaming, scattering panic when the shooting starts (twenty variations).
