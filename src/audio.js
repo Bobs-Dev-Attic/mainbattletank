@@ -196,8 +196,6 @@ const BORROW = {
   main_gun_interior: { id: 'main_gun', cut: 700, rate: 0.85, vol: 1.2 },
   main_gun_distant: { id: 'main_gun', cut: 2200, rate: 0.92, vol: 1 },
   enemy_cannon: { id: 'main_gun', cut: 3800, rate: 1.1, vol: 0.9 },
-  rifle: { id: 'm240_shot', cut: 4200, rate: 1.12, vol: 0.55 }, // the enemy's rifles, off at a distance
-  enemy_mg: { id: 'm2_shot', cut: 3000, rate: 1.06, vol: 0.8 }, // the enemy's heavy machine guns, off at a distance
 };
 /** The buffer to play for an id, and any muffling it needs: { buf, cut, rate, vol }. */
 function resolve(id) {
