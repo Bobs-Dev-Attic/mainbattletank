@@ -60,6 +60,50 @@ function coastHeight(x, z) {
 
 /** Wooded hills: steep ridges either side of a valley, a winding river down it. */
 export function riverX(z) { return 70 + Math.sin(z / 380) * 110 + Math.sin(z / 150 + 1) * 25; }
+/** Where the river can be forded: gravel bars across it, where the roads cross and a few more
+ *  along its course. */
+export const FORDS = [-1240, -820, -260, 330, 760, 1320];
+/** How much of a ford there is at z: 1 across its middle 30 m or so, fading to 0 about 70 m
+ *  either side. */
+export function fordAt(z) {
+  let f = 0;
+  for (const fz of FORDS) f = Math.max(f, Math.min(1, 1.6 * Math.exp(-(((z - fz) / 40) ** 2))));
+  return f;
+}
+/** The valley floor's dip along the river (m), before the channel is cut (riverBed). */
+const CHANNEL = 3.4;
+/** How deep the river runs, and over a ford's gravel bar (m). */
+export const RIVER_DEPTH = 1.4, FORD_DEPTH = 0.4;
+/** Half the river's width (m). */
+export const RIVER_HALF = 26;
+const REACH = 20;
+/** The river's water level at z (m): flat 20 m reaches, each a little under the lower of its two
+ *  banks, smoothed along the valley. */
+export function riverLevel(z) {
+  const z0 = Math.floor((z + 1550) / REACH) * REACH - 1550 + REACH / 2;
+  let lv = 0;
+  for (let k = -2; k <= 2; k++) {
+    const zz = z0 + k * 20, x = riverX(zz);
+    lv += Math.min(rawHeight(x - 34, zz), rawHeight(x + 34, zz));
+  }
+  return lv / 5 - 0.7;
+}
+/** How deep the river is meant to run at z: shallow over the fords. */
+export function riverDepth(z) {
+  return RIVER_DEPTH - (RIVER_DEPTH - FORD_DEPTH) * fordAt(z);
+}
+/** Cut the channel into the sampled ground: a flat bed at its depth under the water, sloping up
+ *  to the banks, which stand clear of the water. */
+function riverBed() {
+  for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) {
+    const x = i * CELL - HALF, z = j * CELL - HALF, rd = Math.abs(x - riverX(z));
+    if (rd > RIVER_HALF + 14 || Math.abs(z) > 1540) continue;
+    const L = riverLevel(z), D = riverDepth(z), k = j * N + i;
+    if (rd < RIVER_HALF - 6) grid[k] = L - D;
+    else if (rd < RIVER_HALF + 4) grid[k] = L - D * (RIVER_HALF + 4 - rd) / 10;
+    else grid[k] = Math.max(grid[k], L + 0.3);
+  }
+}
 function hillsHeight(x, z) {
   const s = 33;
   const base = (fbm(x / 650, z / 650, s, 4) - 0.45) * 150;
@@ -69,7 +113,7 @@ function hillsHeight(x, z) {
   let h = (base + ridge + bumps) * (1 - v * 0.88) + v * 5 + Math.max(0, base) * v * 0.1;
   // the river's channel
   const rd = Math.abs(x - riverX(z));
-  h -= Math.exp(-((rd / 16) ** 2)) * 4.5;
+  h -= Math.exp(-((rd / 16) ** 2)) * CHANNEL;
   // the hills at the map's edge: a broken ridgeline, high and low, not a wall
   return h + edges(x, z, true) * (0.45 + 1.1 * fbm(x / 260 + 9, z / 260 - 3, s + 21, 3));
 }
@@ -114,6 +158,7 @@ function ensureGrid() {
   for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) grid[j * N + i] = rawHeight(i * CELL - HALF, j * CELL - HALF);
   // flatten the pads features stand on
   for (const p of FLATS) flatten(p.x, p.z, p.r, p.h ?? rawHeight(p.x, p.z));
+  if (active === 'hills') riverBed();
   grids[active] = grid;
   return grid;
 }

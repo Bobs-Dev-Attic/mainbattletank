@@ -4,7 +4,7 @@
 // and falls); compound walls are buildings too, drawn all together as one instanced mesh.
 import * as THREE from 'three';
 import { Parts, PAINT, box, cyl, profile } from './geom.js';
-import { groundHeight, FLATS, riverX, streamPaths } from './terrain.js';
+import { groundHeight, FLATS, riverX, streamPaths, riverLevel, RIVER_HALF } from './terrain.js';
 
 // Instanced buildings (a city's houses and walls): unit-sized shapes, each instance scaled to its
 // building's width, height and depth, tinted its colour. Damage moves or tints the instance.
@@ -329,28 +329,26 @@ export function forest(ctx) {
 }
 
 /** The river down the Balkan valley: a ribbon of water in its channel. */
-/** The river's water level (m) at z: the surface is laid in 20 m reaches, each as high as the
- *  bed's higher end plus 2.2 m. */
-export function riverLevel(z) {
-  const z0 = Math.floor((z + 1550) / 20) * 20 - 1550;
-  return Math.max(groundHeight(riverX(z0), z0), groundHeight(riverX(z0 + 20), z0 + 20)) + 2.2;
-}
-/** Half the river's width (m). */
-export const RIVER_HALF = 26;
+export { riverLevel, RIVER_HALF } from './terrain.js';
 
 export function river(scene) {
-  const pos = [];
+  // each reach coloured by how deep it runs: dark green-blue in the channel, paler and browner
+  // over a ford's gravel, so the crossings can be picked out
+  const pos = [], col = [];
   const STEP = 20, W = RIVER_HALF;
+  const deep = new THREE.Color('#44676f'), shallow = new THREE.Color('#6f8f8a'), c = new THREE.Color();
   for (let z = -1550; z < 1550; z += STEP) {
-    const p = (zz) => { const x = riverX(zz), y = groundHeight(x, zz) + 2.2; return [x, y, zz]; };
-    const [x0, y0] = p(z), [x1, y1] = p(z + STEP);
-    const y = Math.max(y0, y1);
+    const x0 = riverX(z), x1 = riverX(z + STEP), y = riverLevel(z + 1);
     pos.push(x0 - W, y, z, x1 - W, y, z + STEP, x1 + W, y, z + STEP, x0 - W, y, z, x1 + W, y, z + STEP, x0 + W, y, z);
+    const zm = z + STEP / 2, depth = y - groundHeight(riverX(zm), zm);
+    c.copy(shallow).lerp(deep, Math.max(0, Math.min(1, (depth - 0.5) / 0.8)));
+    for (let k = 0; k < 6; k++) col.push(c.r, c.g, c.b);
   }
   const g = new THREE.BufferGeometry();
   g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+  g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3));
   g.computeVertexNormals();
-  const m = new THREE.Mesh(g, new THREE.MeshLambertMaterial({ color: '#4d6f78', transparent: true, opacity: 0.88 }));
+  const m = new THREE.Mesh(g, new THREE.MeshLambertMaterial({ vertexColors: true, transparent: true, opacity: 0.88 }));
   scene.add(m);
   return m;
 }

@@ -3,7 +3,7 @@
 // a Balkan village: city.js) whose houses fall down when shot or driven into, scrub and trees that
 // tanks flatten, rocks, the assembly area and the gunnery range.
 import * as THREE from 'three';
-import { WORLD, GRID, groundHeight, groundNormal, vertexHeight, FLATS, setTerrain, riverX } from './terrain.js';
+import { WORLD, GRID, groundHeight, groundNormal, vertexHeight, FLATS, setTerrain, riverX, fordAt } from './terrain.js';
 import { surfaceKind } from './ground.js';
 import { Parts, PAINT, box, cyl, loft } from './geom.js';
 import { THEATRES } from './theatres.js';
@@ -428,6 +428,7 @@ export function createWorld(renderer, quality, theatre = 'desert') {
         town: rd < 12 || FLATS.some((f) => (x - f.x) ** 2 + (z - f.z) ** 2 < (f.r + 6) ** 2),
         wet: !!T.sea && h < 1.4,
         water: !!T.river && (Math.abs(x - riverX(z)) < 40 || nearStream(x, z, 4)),
+        ford: !!T.river && Math.abs(x - riverX(z)) < 40 && fordAt(z) > 0.45,
       });
     },
     /** Water at a spot: its surface's height and how deep it is there, or null if dry. The river

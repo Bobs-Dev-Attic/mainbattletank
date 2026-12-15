@@ -44,3 +44,14 @@ describe('ground', () => {
     expect(mud.top).toBeLessThan(road.top * 0.75);
   });
 });
+
+describe('the river', () => {
+  it('runs shallow over the fords and deeper between them', async () => {
+    const T = await import('../src/terrain.js');
+    T.setTerrain('hills');
+    const depth = (z) => T.riverLevel(z) - T.groundHeight(T.riverX(z), z);
+    for (const z of T.FORDS) expect(depth(z)).toBeLessThan(1);
+    for (const z of [-1030, -540, 30, 545, 1040]) { expect(depth(z)).toBeGreaterThan(1); expect(depth(z)).toBeLessThan(2.2); }
+    expect(surfaceKind({ ...base, flora: 'forest', water: true, ford: true })).toBe('gravel');
+  });
+});

@@ -308,8 +308,9 @@ export class Effects {
     }
     // the mud stirred up from the bed, a brown cloud spreading on the water behind
     if (rnd() < 0.5 * this.q) {
-      this.smoke.spawn({ x: x + (rnd() - 0.5), y: y - 1.7 * size, z: z + (rnd() - 0.5), vx: vx * 0.15, vy: 0, vz: vz * 0.15,
-        life: 3 + rnd() * 2.5, s0: 0.7 * size, s1: 2.6 * size, color: rnd() < 0.5 ? MUDWATER : MUD2, drag: 1.5, rise: 0, spin: 0.15 });
+      // (sunk so only a low cap shows above the surface, even at its widest)
+      this.smoke.spawn({ x: x + (rnd() - 0.5), y: y - 2 * size + 0.05, z: z + (rnd() - 0.5), vx: vx * 0.15, vy: 0, vz: vz * 0.15,
+        life: 3 + rnd() * 2.5, s0: 0.7 * size, s1: 2 * size, color: rnd() < 0.5 ? MUDWATER : MUD2, drag: 1.5, rise: 0, spin: 0.15 });
     }
   }
 
