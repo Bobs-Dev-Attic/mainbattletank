@@ -125,4 +125,8 @@ body.menu #ver-tag { display: none; } /* the menu shows the version by the title
 #debrief p { max-width: 520px; text-align: center; color: #e2dfd0; }
 #db-stats { font: 14px monospace; letter-spacing: 2px; line-height: 1.8; text-align: center; }
 #pause .col button { width: 240px; }
+.camp-h { margin: 10px 0 0; padding: 0 2px; }
+.camp-h b { display: block; font: 700 13px/1.2 "Trebuchet MS", sans-serif; letter-spacing: 4px; color: #e8c45a; }
+.camp-h span { display: block; font: 11px/1.35 "Trebuchet MS", sans-serif; color: #b8b4a0; margin-top: 2px; }
+.mission.locked { opacity: 0.45; }
 .mission em.new { color: #ffe08a; border: 1px solid #e8c45a; border-radius: 4px; padding: 2px 6px; }

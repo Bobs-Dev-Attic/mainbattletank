@@ -4,7 +4,7 @@ Every sound in the game is synthesized as a placeholder until a recording replac
 one, put a file named after its id in `public/sfx/`: `main_gun.mp3` (or `.ogg`, `.wav`, `.flac`,
 `.m4a`). For variety, give several takes as `main_gun_01.mp3`, `main_gun_02.mp3`…: each time the
 sound plays, one is picked at random. Rebuild (or restart `npm run dev`) and the game uses them;
-the menu says how many of the 77 sounds are recordings.
+the menu says how many of the 89 sounds are recordings.
 
 Making them in ComfyUI: the prompts below are starting points for a text-to-audio model (Stable
 Audio Open, for instance). Tips:
@@ -21,7 +21,7 @@ status column after adding files).
 
 | id | kind | length | status | prompt |
 | --- | --- | --- | --- | --- |
-| `engine_start` | one-shot | 6 s | placeholder | M1 Abrams AGT1500 gas turbine engine starting up, rising jet turbine whine spooling up, starter motor, then settling to idle, outdoors, close |
+| `engine_start` | one-shot | 6 s | ✅ engine_start_01.mp3, engine_start_02.mp3, engine_start_03.mp3, engine_start_04.mp3, engine_start_05.mp3 | M1 Abrams AGT1500 gas turbine engine starting up, rising jet turbine whine spooling up, starter motor, then settling to idle, outdoors, close |
 | `turbine_idle` | loop | 8 s | ✅ turbine_idle_01.mp3, turbine_idle_02.mp3, turbine_idle_03.mp3, turbine_idle_04.mp3, turbine_idle_05.mp3 | M1 Abrams tank gas turbine idling, steady high-pitched jet whine over a low rumble, stationary, outdoors, close, seamless loop |
 | `turbine_drive` | loop | 8 s | ✅ turbine_drive_01.mp3, turbine_drive_02.mp3, turbine_drive_03.mp3, turbine_drive_04.mp3, turbine_drive_05.mp3 | M1 Abrams tank gas turbine under heavy load while driving, loud rising jet whine and deep roar, exhaust blast, close, seamless loop |
 | `tracks` | loop | 6 s | ✅ tracks_01.mp3, tracks_02.mp3, tracks_03.mp3, tracks_04.mp3, tracks_05.mp3 | heavy steel tank tracks clanking and squealing at moderate speed, rhythmic track links over drive sprocket, gravel and dirt, no engine, seamless loop |
@@ -53,8 +53,14 @@ status column after adding files).
 | `body_fall` | one-shot | 1 s | placeholder | soldier collapsing onto sand and gravel, heavy body thud, rifle and equipment rattling, short, close, no voice |
 | `bullet_ping` | one-shot | 0.5 s | placeholder | bullets hitting steel armour plate, sharp metallic pings and sparks |
 | `round_pass` | one-shot | 1 s | placeholder | supersonic tank round passing close overhead, sharp crack and whoosh |
+| `brick_debris` | one-shot | 1.5 s | placeholder | brick wall bursting apart, bricks and chunks of masonry tumbling and clattering onto the ground, dust, close |
 | `collapse` | one-shot | 4 s | placeholder | mud brick building collapsing, rubble crumbling, dust, wooden beams breaking |
 | `crush` | one-shot | 1.5 s | placeholder | heavy tank crushing a wall and bushes, cracking wood, breaking bricks |
+| `dog_bark` | one-shot | 1 s | placeholder | stray dog barking twice in a city street, medium sized dog, outdoors, slight echo |
+| `dog_yelp` | one-shot | 0.6 s | placeholder | dog yelping in pain once, sharp high cry, outdoors |
+| `crowd_shouting` | one-shot | 4 s | placeholder | angry crowd of men shouting and jeering in a city street, many voices, no clear words, outdoors |
+| `crowd_panic` | one-shot | 3 s | placeholder | crowd panicking and scattering, screams and shouts, running feet, city street, outdoors |
+| `fire_crackle` | one-shot | 3 s | placeholder | fire crackling and roaring, burning tyres and wood, close, popping embers |
 | `laser` | one-shot | 0.5 s | placeholder | military laser rangefinder beep, short electronic tone, tank fire control computer |
 | `radio` | one-shot | 0.6 s | placeholder | military radio squelch, click and short burst of static |
 | `ui_click` | one-shot | 0.2 s | placeholder | heavy toggle switch click on a military control panel |
@@ -74,6 +80,12 @@ status column after adding files).
 | `vo_range_gates` | voice | 2 s | ✅ vo_range_gates_01.mp3, vo_range_gates_02.mp3, vo_range_gates_03.mp3, vo_range_gates_04.mp3 | range safety officer on radio, calm and firm: "Drive through the orange gates.", radio filter |
 | `vo_range_fire` | voice | 2 s | ✅ vo_range_fire_01.mp3, vo_range_fire_02.mp3, vo_range_fire_03.mp3, vo_range_fire_04.mp3 | range safety officer on radio, firm: "Firing point. Stop and engage.", radio filter |
 | `vo_range_clear` | voice | 2 s | ✅ vo_range_clear_01.mp3, vo_range_clear_02.mp3, vo_range_clear_03.mp3, vo_range_clear_04.mp3 | range safety officer on radio, approving: "Targets down. Drive on.", radio filter |
+| `vo_ds_push` | voice | 2.5 s | placeholder | male US Army officer on military radio: "The line is broken. Push north to the objective.", radio filter |
+| `vo_ds_contact` | voice | 2.5 s | placeholder | male soldier on military radio, urgent: "Contact! T-72s out of the dust, north-east!", radio filter, wind |
+| `vo_ds_wave` | voice | 2 s | placeholder | male soldier on military radio, urgent: "Another wave! More armour!", radio filter |
+| `vo_so_converging` | voice | 2.5 s | placeholder | male soldier on military radio, gunfire behind: "More of them, converging on the crash site!", radio filter |
+| `vo_yu_armour` | voice | 3 s | placeholder | male soldier on military radio: "Armour coming down the valley road! Weapons free!", radio filter |
+| `vo_yu_more` | voice | 2.5 s | placeholder | male soldier on military radio: "More of them, and infantry on the slopes!", radio filter |
 | `vo_identified` | voice | 1 s | ✅ vo_identified_01.mp3, vo_identified_02.mp3, vo_identified_03.mp3, vo_identified_04.mp3 | male soldier over tank intercom: "Identified!" |
 | `vo_up` | voice | 1 s | placeholder | male tank loader shouting: "Up!" over intercom |
 | `vo_up_sabot` | voice | 1.2 s | ✅ vo_up_sabot_01.mp3, vo_up_sabot_02.mp3, vo_up_sabot_03.mp3, vo_up_sabot_04.mp3, vo_up_sabot_05.mp3, vo_up_sabot_06.mp3, vo_up_sabot_07.mp3, vo_up_sabot_08.mp3 | male tank loader shouting: "Sabot up!" over intercom (used instead of "Up!" when a sabot round is loaded) |

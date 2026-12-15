@@ -36,6 +36,18 @@ export function records() {
   try { return JSON.parse(localStorage.getItem(REC) || '{}'); } catch { return {}; }
 }
 
+const WON = 'mbt.won.v1';
+/** The missions won at least once (a campaign's next mission opens when the one before is won). */
+export function won() {
+  try { return new Set(JSON.parse(localStorage.getItem(WON) || '[]')); } catch { return new Set(); }
+}
+export function markWon(mission) {
+  const w = won();
+  if (w.has(mission)) return;
+  w.add(mission);
+  try { localStorage.setItem(WON, JSON.stringify([...w])); } catch { /* ignore */ }
+}
+
 /** Record a mission score; returns true if it beats the best. */
 export function recordScore(mission, score) {
   const r = records();

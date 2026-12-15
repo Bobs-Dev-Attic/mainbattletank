@@ -1,0 +1,54 @@
+// The theatres the campaigns are fought in: the ground (terrain.js profile), its colours, the sky,
+// the haze and the light, what grows there, what is built there, and the roads.
+
+export const THEATRES = {
+  // the desert of the training area, the battles and Desert Storm
+  desert: {
+    terrain: 'desert', name: 'DESERT',
+    ground: { a: '#c9ad78', b: '#bda06b', low: '#a59a68', rock: '#9b8464', road: '#a68a62', crest: '#d6bd8c' },
+    sky: { top: '#5f8cbf', horizon: '#d8cdb4' }, fog: { color: '#cdbfa2', near: 300, far: 2300 },
+    hemi: ['#e4ecf4', '#8a7450', 1.25], sun: ['#fff0d8', 2.7],
+    flora: 'desert', town: 'mudbrick', base: true,
+    roads: [
+      [[0, -1080], [0, -600], [60, -300], [0, 0], [-40, 400], [0, 1200]],
+      [[-1300, 60], [-600, 20], [0, 0], [700, -80], [1300, -40]],
+      [[0, -600], [400, -650], [650, -700]],
+    ],
+  },
+  // a city on the Indian Ocean: dense, poor, burning
+  mogadishu: {
+    terrain: 'coast', name: 'MOGADISHU',
+    ground: { a: '#c8a77a', b: '#bb9a6c', low: '#d9c49a', rock: '#a08566', road: '#8f7457', crest: '#d2b98c' },
+    sky: { top: '#6d8fb0', horizon: '#cdbfa8' }, fog: { color: '#b8aa94', near: 150, far: 1300 },
+    hemi: ['#e8e2d6', '#7a6248', 1.2], sun: ['#ffe8c8', 2.5],
+    flora: 'coast', town: 'city', base: true, sea: true,
+    roads: [
+      [[820, -420], [520, -380], [200, -300], [0, -120], [-160, 60], [-420, 220], [-760, 360]], // the main road, airfield to stadium
+      [[-1200, -40], [-420, -60], [0, -120], [420, 10], [1200, 60]], // the cross-town road
+      [[0, -120], [30, 200], [0, 420], [60, 900]], // north to the dunes
+      [[-260, -420], [-180, -200], [-160, 60], [-200, 340]],
+      [[260, -420], [300, -160], [420, 10], [360, 320]],
+    ],
+  },
+  // the Balkans: wooded hills, a river, red-roofed villages
+  balkans: {
+    terrain: 'hills', name: 'BALKANS',
+    ground: { a: '#7d9156', b: '#738a4f', low: '#8a9a62', rock: '#8c8a80', road: '#8d8069', crest: '#9aa874' },
+    sky: { top: '#7d93ab', horizon: '#c9cdcc' }, fog: { color: '#b9bfc0', near: 250, far: 1900 },
+    hemi: ['#dfe6ea', '#56603f', 1.3], sun: ['#f4f0e6', 2.1],
+    flora: 'forest', town: 'village', base: true, river: true,
+    roads: [
+      [[0, -1100], [0, -700], [10, -380], [-40, -100], [-170, 120], [-120, 400], [-40, 900], [0, 1300]],
+      [[-170, 120], [-600, 180], [-1100, 260]],
+    ],
+  },
+};
+
+/** A mission may change the air: { fog: { color, near, far }, sun (intensity ×), hemi (×),
+ *  sky ([top, horizon]), dust (a sandstorm's blowing dust) }. */
+export const WEATHER = {
+  sandstorm: { fog: { color: '#b49a72', near: 20, far: 420 }, sun: 0.45, hemi: 0.8, sky: ['#b49a72', '#b49a72'], dust: true, thermalFar: 4 },
+  oilfires: { fog: { color: '#6f655a', near: 120, far: 1300 }, sun: 0.4, hemi: 0.65, sky: ['#2e2b28', '#7c7064'] },
+  overcast: { fog: { color: '#a9b0b2', near: 200, far: 1500 }, sun: 0.55, hemi: 1.05, sky: ['#8f99a3', '#b4b9ba'] },
+  dusk: { fog: { color: '#a07d62', near: 200, far: 1400 }, sun: 0.6, hemi: 0.8, sky: ['#3e4e73', '#d08a5a'] },
+};

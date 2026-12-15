@@ -121,7 +121,7 @@ export class Unit {
     }
     // infantry, for the guns that suit them
     for (const s of g.soldiers) {
-      if (!s.alive || s.side === this.side) continue;
+      if (!s.alive || s.side === this.side || s.civ) continue;
       const d = Math.hypot(s.x - st.x, s.z - st.z);
       if (d > Math.min(range, 1100)) continue;
       const score = d * (s.rpg ? 1.1 : 2.2);

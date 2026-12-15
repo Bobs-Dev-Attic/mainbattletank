@@ -192,6 +192,15 @@ function scarGeom() {
   return g;
 }
 
+/** A brick: a long block, faces shaded a little apart (scaled up, a broken block of wall). */
+function brickGeom() {
+  const g = new THREE.BoxGeometry(1, 0.5, 0.48).toNonIndexed();
+  const p = g.attributes.position, c = new Float32Array(p.count * 3);
+  for (let i = 0; i < p.count; i++) { const k = 0.8 + ((Math.floor(i / 6) * 37) % 5) * 0.05; c[i * 3] = c[i * 3 + 1] = c[i * 3 + 2] = k; }
+  g.setAttribute('color', new THREE.BufferAttribute(c, 3));
+  return g;
+}
+
 /** A small ragged spot, opaque in the middle and fading at the edge (tinted per instance). */
 function markGeom() {
   const n = 9, pos = [], col = [];
@@ -215,18 +224,22 @@ const DUST = col('#c7ad80'), DUST2 = col('#b39a70'), SMOKE = col('#6e6a64'), BLA
 const METAL = [col('#3a3a36'), col('#55524a'), col('#2a2824'), col('#6d6a5e')];
 
 export class Effects {
-  constructor(scene, quality) {
+  constructor(scene, quality, busy = false) {
     this.scene = scene;
     this.q = quality === 'low' ? 0.5 : quality === 'high' ? 1 : 0.75;
+    const more = busy ? 1.7 : 1; // a burning city needs more smoke and fire
     // smoke and dust: lighter at the crown, darker underneath
     // smoke and dust are see-through: solid puffs of sand-coloured dust look like boulders
     const haze = new THREE.MeshLambertMaterial({ flatShading: true, vertexColors: true, transparent: true, opacity: 0.52, depthWrite: false });
-    this.smoke = new Pool(scene, gradientPuff([0.62, 0.62, 0.62], [1.1, 1.1, 1.1]), haze, 1000);
+    this.smoke = new Pool(scene, gradientPuff([0.62, 0.62, 0.62], [1.1, 1.1, 1.1]), haze, Math.round(1000 * more));
     this.smoke.fadeNear = 6;
     this.cam = null; // the camera's position, for fading puffs right in front of it
     // fire: a hot core low down, redder at the top
-    this.fire = new Pool(scene, gradientPuff([1, 1, 0.9], [1, 0.55, 0.35]), new THREE.MeshBasicMaterial({ vertexColors: true, toneMapped: false }), 500);
+    this.fire = new Pool(scene, gradientPuff([1, 1, 0.9], [1, 0.55, 0.35]), new THREE.MeshBasicMaterial({ vertexColors: true, toneMapped: false }), Math.round(500 * more));
     this.debris = new Pool(scene, shardGeom(), new THREE.MeshLambertMaterial({ flatShading: true, vertexColors: true }), 400);
+    // bricks and broken blocks of masonry, tumbling and bouncing
+    this.bricks = new Pool(scene, brickGeom(), new THREE.MeshLambertMaterial({ flatShading: true, vertexColors: true }), Math.round(500 * more));
+    this.sources = []; // fires that keep burning: { x, y, z, size, smoke, acc, sacc }
     this.embers = new Pool(scene, new THREE.OctahedronGeometry(1, 0), new THREE.MeshBasicMaterial({ toneMapped: false }), 300);
     // the scars
     this.scars = new THREE.InstancedMesh(scarGeom(), new THREE.MeshBasicMaterial({ vertexColors: true, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -4 }), 90);
@@ -474,6 +487,31 @@ export class Effects {
     }
   }
 
+  /** A fire that keeps burning (tyres, a wreck, an oil well): flames, and a column of smoke,
+   *  'black' or 'grey'. size: about 0.5 (a tyre pile) … 3 (an oil well). life: seconds (default
+   *  for ever). Returns the source, so it can be put out. */
+  fireSource(x, y, z, size = 1, smoke = 'black', life = Infinity) {
+    const f = { x, y, z, size, smoke, acc: Math.random(), sacc: Math.random(), t: 0, life };
+    this.sources.push(f);
+    return f;
+  }
+
+  /** Bricks and blocks of masonry thrown out: n of them from P, coloured like the wall, flying
+   *  mostly along dir (or every way) at up to speed m/s. big: the share that are large chunks. */
+  bricksFrom(P, color, n, speed = 8, dir = null, big = 0.2) {
+    const q = this.q;
+    for (let i = 0; i < n * (0.4 + q * 0.6); i++) {
+      const chunk = rnd() < big;
+      let vx = (rnd() - 0.5) * speed * 1.4, vz = (rnd() - 0.5) * speed * 1.4;
+      if (dir) { vx = vx * 0.5 + dir.x * speed * (0.5 + rnd()); vz = vz * 0.5 + dir.z * speed * (0.5 + rnd()); }
+      const c = this.v1.set(color.r, color.g, color.b).multiplyScalar(0.75 + rnd() * 0.35);
+      this.bricks.spawn({ x: P.x + (rnd() - 0.5) * (chunk ? 1.5 : 0.8), y: P.y + (rnd() - 0.5), z: P.z + (rnd() - 0.5) * (chunk ? 1.5 : 0.8),
+        vx, vy: 2 + rnd() * speed * (chunk ? 0.5 : 0.9), vz,
+        life: 7 + rnd() * 8, s0: chunk ? 0.45 + rnd() * 0.6 : 0.18 + rnd() * 0.12, color: new THREE.Color(c.x, c.y, c.z),
+        drag: 0.12, grav: 13, spin: chunk ? 3 + rnd() * 4 : 6 + rnd() * 10, bounce: true, shard: true });
+    }
+  }
+
   /** Leave a scorched patch on the ground. strength: how dark (0..1). */
   scar(x, z, r, strength = 1) {
     const i = this.scarN++ % this.scars.instanceMatrix.count;
@@ -532,9 +570,33 @@ export class Effects {
       b.t -= dt;
       if (b.t <= 0) { this.pending.splice(i, 1); this.explosion(b.p, b.size, { secondary: 0, scar: false }); }
     }
+    // fires that keep burning; far away from the camera they only smoulder unseen
+    for (let i = this.sources.length - 1; i >= 0; i--) {
+      const f = this.sources[i];
+      f.t += dt;
+      if (f.t > f.life) { this.sources.splice(i, 1); continue; }
+      if (!f.far && this.cam && (f.x - this.cam.x) ** 2 + (f.z - this.cam.z) ** 2 > 1100 * 1100) continue;
+      const S = f.size;
+      f.acc += dt; f.sacc += dt;
+      while (f.acc > 0.11 / Math.max(0.6, S)) {
+        f.acc -= 0.11 / Math.max(0.6, S);
+        this.fire.spawn({ x: f.x + (rnd() - 0.5) * S, y: f.y, z: f.z + (rnd() - 0.5) * S, vx: (rnd() - 0.5) * 0.6, vy: 1.5 + S, vz: (rnd() - 0.5) * 0.6,
+          life: 0.5 + rnd() * 0.5 * S, s0: 0.35 * S + 0.2, s1: 0.9 * S * (0.6 + rnd() * 0.5), ramp: 'fire', drag: 1, rise: 2.5 + S, spin: 2.5 });
+      }
+      // the smoke billows up and spreads, leaning away on the wind
+      const every = (f.smoke === 'black' ? 0.38 : 0.55) / Math.max(0.7, Math.sqrt(S));
+      while (f.sacc > every) {
+        f.sacc -= every;
+        if (rnd() > this.q + 0.2) continue;
+        this.smoke.spawn({ x: f.x + (rnd() - 0.5) * S, y: f.y + 0.5 * S, z: f.z + (rnd() - 0.5) * S, vx: 1.6 + rnd() * 1.2, vy: 1.6 + S * 0.8, vz: 0.5 + (rnd() - 0.5) * 0.8,
+          life: 9 + rnd() * 5 + S * 2, s0: 0.6 * S + 0.4, s1: (4 + rnd() * 3.5) * (0.6 + S * 0.55), ramp: f.smoke === 'black' ? 'soot' : 'none', color: f.smoke === 'black' ? null : GREY, drag: 0.25, rise: 1.2 + S * 0.4, spin: 0.2 });
+      }
+      if (rnd() < dt * 2 * S) this.embers.spawn({ x: f.x, y: f.y + 0.4, z: f.z, vx: (rnd() - 0.5) * 2, vy: 2 + rnd() * 3, vz: (rnd() - 0.5) * 2, life: 1.4, s0: 0.05, ramp: 'ember', drag: 0.4, grav: 1, spin: 10, shard: true });
+    }
     this.smoke.update(dt, this);
     this.fire.update(dt, this);
     this.debris.update(dt, this);
+    this.bricks.update(dt, this);
     this.embers.update(dt, this);
     for (const f of this.flashes) if (f.g.visible && (f.t -= dt) <= 0) f.g.visible = false;
     for (const L of this.lights) {
@@ -586,7 +648,8 @@ export class Effects {
   }
 
   clear() {
-    this.smoke.clear(); this.fire.clear(); this.debris.clear(); this.embers.clear();
+    this.smoke.clear(); this.fire.clear(); this.debris.clear(); this.embers.clear(); this.bricks.clear();
+    this.sources.length = 0;
     this.fires.length = 0; this.smoulders.length = 0; this.pending.length = 0;
     this.tracers.count = 0; this.scars.count = 0; this.scarN = 0;
     this.marks.count = 0; this.markN = 0; this.markOwner.fill(null);

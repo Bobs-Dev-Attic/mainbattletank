@@ -4,11 +4,12 @@ import { lineOfSight, groundHeight, FLATS } from './terrain.js';
 import { hitBuilding } from './world.js';
 import { Parts, PAINT, box } from './geom.js';
 import { play, hasRecording } from './audio.js';
+import { CAMPAIGNS, CAMPAIGN_MISSIONS } from './campaigns.js';
 
 const rnd = Math.random;
 
 /** The platoon: the player's tank and three wingmen in a wedge behind it. */
-function platoon(g, x, z, h, count = 4) {
+export function platoon(g, x, z, h, count = 4) {
   const slots = [[0, 0], [-40, -35], [40, -35], [0, -70]];
   const names = ['SABRE 1', 'SABRE 2', 'SABRE 3', 'SABRE 4'];
   for (let i = 0; i < count; i++) {
@@ -21,7 +22,7 @@ function platoon(g, x, z, h, count = 4) {
 }
 
 /** Somewhere clear of the town's buildings near (x, z). */
-function clear(g, x, z, r = 30) {
+export function clear(g, x, z, r = 30) {
   for (let k = 0; k < 30; k++) {
     const px = x + (rnd() - 0.5) * r * 2, pz = z + (rnd() - 0.5) * r * 2;
     if (!hitBuilding(g.world.buildings, px, pz, 6)) return [px, pz];
@@ -29,7 +30,7 @@ function clear(g, x, z, r = 30) {
   return [x, z];
 }
 
-function enemy(g, kind, x, z, route, h) {
+export function enemy(g, kind, x, z, route, h) {
   const [px, pz] = clear(g, x, z, 20);
   const head = h ?? (route && route.length ? Math.atan2(route[0].x - px, route[0].z - pz) : Math.PI);
   const u = g.addUnit(kind, 'red', px, pz, head);
@@ -37,20 +38,22 @@ function enemy(g, kind, x, z, route, h) {
   return u;
 }
 
-function squadOf(g, x, z, n, rpgs) {
+export function squadOf(g, x, z, n, rpgs, o) {
+  const out = [];
   for (let i = 0; i < n; i++) {
     const [px, pz] = clear(g, x, z, 18);
-    g.addSoldier(px, pz, i < rpgs);
+    out.push(g.addSoldier(px, pz, i < rpgs, o));
   }
+  return out;
 }
 
-const aliveRed = (g, f = () => true) => g.units.filter((u) => u.side === 'red' && u.alive && f(u)).length + g.soldiers.filter((s) => s.alive && f(s)).length;
-const playerDead = (g) => !g.player.alive && { win: false, text: 'Your tank was knocked out. The crew bailed out under fire.' };
-const mmss = (t) => `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, '0')}`;
+export const aliveRed = (g, f = () => true) => g.units.filter((u) => u.side === 'red' && u.alive && f(u)).length + g.soldiers.filter((s) => s.alive && s.side === 'red' && f(s)).length;
+export const playerDead = (g) => !g.player.alive && { win: false, text: 'Your tank was knocked out. The crew bailed out under fire.' };
+export const mmss = (t) => `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, '0')}`;
 
 
 // a radio call: the text and squelch (or buzzer) now, then the recorded voice where there is one
-function radioCall(g, text, id, cue = 'radio') {
+export function radioCall(g, text, id, cue = 'radio') {
   g.say(text, cue);
   if (hasRecording(id)) setTimeout(() => g.running && play(id, { vol: 0.9 }), 450);
 }
@@ -322,3 +325,5 @@ export const MISSIONS = {
 };
 
 export const MISSION_ORDER = ['practice', 'range', 'battle', 'town', 'defend', 'free'];
+Object.assign(MISSIONS, CAMPAIGN_MISSIONS);
+export { CAMPAIGNS };

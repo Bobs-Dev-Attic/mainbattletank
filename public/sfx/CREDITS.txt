@@ -88,3 +88,5 @@ vo_range_clear_01…04.mp3   vo_range_clear_00001…4: range officer, "Targets d
 vo_contact_01…04.mp3       vo_contact_00001…4: "Contact front!", when an enemy gun opens fire.
 vo_target_01…04.mp3        vo_target_00001…4: "Target! Cease fire." on a kill.
 vo_hit_01…04.mp3           vo_hit_00001…4: "We're hit!" when a round strikes the tank.
+engine_start_01…05.mp3     engine_start_00001…5: the AGT1500 spooling up to idle (5.2 s), silence before it trimmed,
+                           0.4 s fade out, loudness evened out.

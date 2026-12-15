@@ -545,27 +545,45 @@ export const SOLDIER_BONES = {
   thR: { at: [-0.1, 0.9, 0], parent: 'hips' }, shR: { at: [-0.1, 0.48, 0], parent: 'thR' },
 };
 const BONE_NAMES = Object.keys(SOLDIER_BONES);
-const SKIN = '#a07a5a', CLOTH = '#7c6f4e', TROUSER = C.khaki, BOOT = '#3a3226', VEST = '#62573c';
+const BOOT = '#3a3226';
+const SHIRTS = ['#d9d2c0', '#8a2e26', '#2f4f6f', '#c9b04a', '#3f5f3f', '#6a4a7a', '#e8e4dc', '#b0703a'];
+const PANTS = ['#3a3a40', '#6a5a40', '#2a3a5a', '#4a4a3a', '#5a3a30', '#8a8070'];
+const DULL = ['#5a5a52', '#6a5a48', '#3f4a5a', '#7a6a5a', '#4a4038', '#8a7a68'];
+/** Who the figure is: the army's soldiers, the Balkan militias, Somalia's gunmen, and civilians
+ *  (unarmed). v picks a variant (clothes). */
+export function outfitOf(kind, v = 0) {
+  switch (kind) {
+    case 'balkan': return { cloth: '#55603f', trouser: '#4c563a', vest: '#3f4632', pack: true, head: 'helmet', hat: '#4a5336', skin: '#c49a7a' };
+    case 'militia': return { cloth: SHIRTS[v % SHIRTS.length], trouser: PANTS[v % PANTS.length], vest: v % 3 === 0 ? '#4a4030' : null, head: v % 2 ? 'wrap' : 'hair', hat: v % 4 === 1 ? '#c8b89a' : '#e0d8c4', skin: '#4a3022' };
+    case 'civ': return { cloth: SHIRTS[(v * 3) % SHIRTS.length], trouser: PANTS[(v * 5) % PANTS.length], head: v % 3 === 0 ? 'wrap' : 'hair', hat: ['#d8c0a0', '#6a3a5a', '#2a4a7a', '#e0d8c4'][v % 4], skin: '#4a3022', robe: v % 3 === 0, unarmed: true };
+    case 'civB': return { cloth: DULL[v % DULL.length], trouser: DULL[(v + 2) % DULL.length], head: v % 4 === 0 ? 'wrap' : 'hair', hat: '#6a6058', skin: '#c49a7a', robe: v % 4 === 0, unarmed: true };
+    default: return { cloth: '#7c6f4e', trouser: C.khaki, vest: '#62573c', pack: true, head: 'helmet', hat: C.green2, skin: '#a07a5a' };
+  }
+}
 
 /** The figure's parts, each with the bone it rides: [geometry, colour, bone]. */
-function soldierParts(rpg) {
+function soldierParts(rpg, o = outfitOf('army')) {
   const out = [];
   const add = (g, c, b) => out.push([g, c, b]);
-  add(box(0.36, 0.2, 0.22, { y: 0.93 }), TROUSER, 'hips');
-  add(box(0.42, 0.46, 0.25, { y: 1.24 }), CLOTH, 'spine');
-  add(box(0.45, 0.22, 0.3, { y: 1.13 }), VEST, 'spine'); // the vest and its pouches
-  add(box(0.3, 0.3, 0.12, { y: 1.22, z: -0.18 }), VEST, 'spine'); // a small pack
-  add(box(0.19, 0.22, 0.21, { y: 1.58, z: 0.01 }), SKIN, 'head');
-  add(box(0.27, 0.11, 0.29, { y: 1.71 }), C.green2, 'head'); // helmet
+  add(box(0.36, 0.2, 0.22, { y: 0.93 }), o.robe ? o.cloth : o.trouser, 'hips');
+  add(box(0.42, 0.46, 0.25, { y: 1.24 }), o.cloth, 'spine');
+  if (o.vest) add(box(0.45, 0.22, 0.3, { y: 1.13 }), o.vest, 'spine'); // the vest and its pouches
+  if (o.pack) add(box(0.3, 0.3, 0.12, { y: 1.22, z: -0.18 }), o.vest || o.cloth, 'spine'); // a small pack
+  add(box(0.19, 0.22, 0.21, { y: 1.58, z: 0.01 }), o.skin, 'head');
+  if (o.head === 'helmet') add(box(0.27, 0.11, 0.29, { y: 1.71 }), o.hat, 'head');
+  else if (o.head === 'wrap') { add(box(0.22, 0.12, 0.24, { y: 1.7 }), o.hat, 'head'); add(box(0.08, 0.2, 0.05, { y: 1.55, z: -0.13 }), o.hat, 'head'); }
+  else add(box(0.2, 0.06, 0.22, { y: 1.69 }), '#1a1410', 'head'); // short black hair
   for (const [sx, s] of [[0.25, 'L'], [-0.25, 'R']]) {
-    add(box(0.11, 0.3, 0.12, { x: sx, y: 1.26 }), CLOTH, 'ua' + s);
-    add(box(0.1, 0.27, 0.1, { x: sx, y: 0.98 }), CLOTH, 'fa' + s);
-    add(box(0.09, 0.09, 0.09, { x: sx, y: 0.8 }), SKIN, 'fa' + s);
+    add(box(0.11, 0.3, 0.12, { x: sx, y: 1.26 }), o.cloth, 'ua' + s);
+    add(box(0.1, 0.27, 0.1, { x: sx, y: 0.98 }), o.unarmed && !o.robe ? o.skin : o.cloth, 'fa' + s);
+    add(box(0.09, 0.09, 0.09, { x: sx, y: 0.8 }), o.skin, 'fa' + s);
     const lx = sx * 0.4;
-    add(box(0.15, 0.44, 0.17, { x: lx, y: 0.69 }), TROUSER, 'th' + s);
-    add(box(0.13, 0.4, 0.15, { x: lx, y: 0.29 }), TROUSER, 'sh' + s);
-    add(box(0.15, 0.11, 0.27, { x: lx, y: 0.055, z: 0.04 }), BOOT, 'sh' + s);
+    add(box(0.15, 0.44, 0.17, { x: lx, y: 0.69 }), o.robe ? o.cloth : o.trouser, 'th' + s);
+    add(box(0.13, 0.4, 0.15, { x: lx, y: 0.29 }), o.robe ? o.cloth : o.trouser, 'sh' + s);
+    add(box(0.15, 0.11, 0.27, { x: lx, y: 0.055, z: 0.04 }), o.unarmed ? '#2a2420' : BOOT, 'sh' + s);
   }
+  if (o.robe) add(box(0.4, 0.5, 0.26, { y: 0.62 }), o.cloth, 'hips'); // a long robe, or a skirt
+  if (o.unarmed) return out;
   // the weapon rides its own bone, so it can be shouldered, carried or laid along the ground
   if (rpg) {
     add(cyl(0.05, 0.05, 1.1, 6, 'z', { x: -0.1, y: 1.45, z: 0.08 }), C.green3, 'gun');
@@ -579,11 +597,11 @@ function soldierParts(rpg) {
 }
 
 const soldierGeoms = {};
-function soldierGeom(rpg) {
-  const k = rpg ? 'rpg' : 'rifle';
+function soldierGeom(rpg, kind = 'army', v = 0) {
+  const k = `${kind}:${v}:${rpg ? 'rpg' : 'rifle'}`;
   if (soldierGeoms[k]) return soldierGeoms[k];
   const p = new Parts();
-  for (const [g, c, b] of soldierParts(rpg)) {
+  for (const [g, c, b] of soldierParts(rpg, outfitOf(kind, v))) {
     p.add(g, c);
     const n = p.list[p.list.length - 1].attributes.position.count, bi = BONE_NAMES.indexOf(b);
     const idx = new Uint16Array(n * 4), w = new Float32Array(n * 4);
@@ -595,7 +613,7 @@ function soldierGeom(rpg) {
 }
 
 /** A soldier: { root (Group: place and turn it), mesh (SkinnedMesh), bones: { name: Bone } }. */
-export function makeSoldier(rpg) {
+export function makeSoldier(rpg, kind = 'army', v = 0) {
   const bones = {};
   for (const n of BONE_NAMES) {
     const d = SOLDIER_BONES[n], b = new THREE.Bone();
@@ -605,7 +623,7 @@ export function makeSoldier(rpg) {
     bones[n] = b;
     if (d.parent) bones[d.parent].add(b);
   }
-  const mesh = new THREE.SkinnedMesh(soldierGeom(rpg), PAINT);
+  const mesh = new THREE.SkinnedMesh(soldierGeom(rpg, kind, v), PAINT);
   mesh.add(bones.hips);
   mesh.updateMatrixWorld(true);
   mesh.bind(new THREE.Skeleton(BONE_NAMES.map((n) => bones[n])));
@@ -622,14 +640,71 @@ export function makeSoldier(rpg) {
 /** A severed limb, built about its joint (the shoulder or the hip), for flying off on its own:
  *  'armL', 'armR', 'legL', 'legR'. */
 const limbGeoms = {};
-export function limbGeom(limb) {
-  if (limbGeoms[limb]) return limbGeoms[limb];
+export function limbGeom(limb, kind = 'army') {
+  const key = limb + ':' + kind;
+  if (limbGeoms[key]) return limbGeoms[key];
   const s = limb.endsWith('L') ? 'L' : 'R', arm = limb.startsWith('arm');
   const bones = arm ? ['ua' + s, 'fa' + s] : ['th' + s, 'sh' + s];
   const at = SOLDIER_BONES[bones[0]].at;
   const p = new Parts();
-  for (const [g, c, b] of soldierParts(false)) if (bones.includes(b)) p.add(g.clone().translate(-at[0], -at[1], -at[2]), c);
+  for (const [g, c, b] of soldierParts(false, outfitOf(kind))) if (bones.includes(b)) p.add(g.clone().translate(-at[0], -at[1], -at[2]), c);
   // the torn end
   p.add(box(arm ? 0.12 : 0.16, 0.04, arm ? 0.13 : 0.18, { y: -0.01 }), '#5a1410');
-  return (limbGeoms[limb] = p.geometry());
+  return (limbGeoms[key] = p.geometry());
+}
+
+// ------------------------------------------------------------------------------------------------
+// A dog: lean, short-haired, skinned like the soldiers (one draw call).
+
+export const DOG_BONES = {
+  body: { at: [0, 0.48, 0] },
+  head: { at: [0, 0.6, 0.3], parent: 'body' }, tail: { at: [0, 0.56, -0.3], parent: 'body' },
+  fl: { at: [0.08, 0.42, 0.22], parent: 'body' }, fr: { at: [-0.08, 0.42, 0.22], parent: 'body' },
+  bl: { at: [0.08, 0.42, -0.22], parent: 'body' }, br: { at: [-0.08, 0.42, -0.22], parent: 'body' },
+};
+const DOG_NAMES = Object.keys(DOG_BONES);
+const DOG_COLS = [['#b8925e', '#8a6a42'], ['#6a5038', '#4a3828'], ['#d8c8a8', '#a8987a'], ['#2a2622', '#1a1816'], ['#a0703a', '#e0d0b0']];
+const dogGeoms = {};
+function dogGeom(v) {
+  if (dogGeoms[v]) return dogGeoms[v];
+  const [a, b] = DOG_COLS[v % DOG_COLS.length];
+  const parts = [
+    [box(0.2, 0.22, 0.62, { y: 0.52 }), a, 'body'],
+    [box(0.18, 0.16, 0.2, { y: 0.48, z: 0.2 }), b, 'body'], // chest
+    [box(0.15, 0.15, 0.22, { y: 0.66, z: 0.4 }), a, 'head'],
+    [box(0.09, 0.08, 0.14, { y: 0.62, z: 0.56 }), b, 'head'], // snout
+    [box(0.04, 0.09, 0.04, { x: 0.05, y: 0.77, z: 0.36 }), b, 'head'], [box(0.04, 0.09, 0.04, { x: -0.05, y: 0.77, z: 0.36 }), b, 'head'], // ears
+    [box(0.04, 0.04, 0.28, { y: 0.6, z: -0.44, rx: -0.5 }), a, 'tail'],
+  ];
+  for (const [l, x, z] of [['fl', 0.08, 0.22], ['fr', -0.08, 0.22], ['bl', 0.08, -0.22], ['br', -0.08, -0.22]]) parts.push([box(0.06, 0.42, 0.07, { x, y: 0.22, z }), l[0] === 'f' ? a : b, l]);
+  const p = new Parts();
+  for (const [g, c, bn] of parts) {
+    p.add(g, c);
+    const n = p.list[p.list.length - 1].attributes.position.count, bi = DOG_NAMES.indexOf(bn);
+    const idx = new Uint16Array(n * 4), w = new Float32Array(n * 4);
+    for (let i = 0; i < n; i++) { idx[i * 4] = bi; w[i * 4] = 1; }
+    p.list[p.list.length - 1].setAttribute('skinIndex', new THREE.Uint16BufferAttribute(idx, 4));
+    p.list[p.list.length - 1].setAttribute('skinWeight', new THREE.Float32BufferAttribute(w, 4));
+  }
+  return (dogGeoms[v] = p.geometry());
+}
+export function makeDog(v) {
+  const bones = {};
+  for (const n of DOG_NAMES) {
+    const d = DOG_BONES[n], bn = new THREE.Bone();
+    const pa = d.parent ? DOG_BONES[d.parent].at : [0, 0, 0];
+    bn.position.set(d.at[0] - pa[0], d.at[1] - pa[1], d.at[2] - pa[2]);
+    bones[n] = bn;
+    if (d.parent) bones[d.parent].add(bn);
+  }
+  const mesh = new THREE.SkinnedMesh(dogGeom(v), PAINT);
+  mesh.add(bones.body);
+  mesh.updateMatrixWorld(true);
+  mesh.bind(new THREE.Skeleton(DOG_NAMES.map((n) => bones[n])));
+  mesh.castShadow = true;
+  mesh.boundingSphere = new THREE.Sphere(new THREE.Vector3(0, 0.4, 0), 1.2);
+  const root = new THREE.Group();
+  root.rotation.order = 'YXZ';
+  root.add(mesh);
+  return { root, mesh, bones };
 }
