@@ -1,0 +1,103 @@
+import { describe, it, expect, beforeAll } from 'vitest';
+import * as THREE from 'three';
+import { initPhysics, Physics } from '../src/physics.js';
+import { groundHeight } from '../src/terrain.js';
+
+// a one-storey house in the town (the plan as world.js gives it): 10 × 8 m, 3.4 m high
+function house(o = {}) {
+  const x = 40, z = 30, h = o.h || 3.4;
+  const plan = {
+    roofY: h, parapet: 0.4, storeys: h > 5 ? 2 : 1, roof: 'flat', roofCol: '#9c8462',
+    door: { a: 1, w: 1.1, h: 2.1 },
+    wins: [{ side: '+z', a: -3.5, y: 2, w: 0.8, h: 0.8 }, { side: '-z', a: -3.5, y: 2, w: 0.8, h: 0.8 }, { side: '-z', a: 2.5, y: 2, w: 0.8, h: 0.8 }],
+  };
+  const mesh = new THREE.Object3D();
+  return { x, z, hw: 5, hd: 4, rot: 0.3, h, hp: 900, alive: true, y: groundHeight(x, z) - 0.3, color: '#cdb48a', brick: true, mesh, plan };
+}
+
+const host = () => ({ glass: 0, roofs: 0, holes: 0, chunks: 0, glassBreaks() { this.glass++; }, roofFalls() { this.roofs++; }, roofHole() { this.holes++; }, chunk() { this.chunks++; } });
+const settle = (ph, s = 3) => { for (let t = 0; t < s * 60; t++) ph.update(1 / 60, []); };
+
+describe('houses built from parts', () => {
+  beforeAll(async () => { expect(await initPhysics()).toBe(true); });
+
+  it('builds walls round the openings, glass, a door and a roof, in place of the solid', () => {
+    const ph = new Physics(new THREE.Scene(), 'medium');
+    const b = house();
+    const H = ph.convertHouse(b);
+    expect(b.alive).toBe(false);
+    expect(b.mesh.visible).toBe(false);
+    expect(b.roofUp).toBe(true);
+    expect(H.parts.filter((p) => p.kind === 'glass')).toHaveLength(3);
+    expect(H.parts.filter((p) => p.kind === 'door')).toHaveLength(1);
+    expect(H.roof.length).toBeGreaterThan(3);
+    // every section stands within the footprint, up to the parapet
+    for (const sg of H.segs) {
+      expect(sg.a1).toBeGreaterThan(sg.a0);
+      expect(sg.y1).toBeCloseTo(3.8, 5);
+    }
+    // the sections of the front run end to end along it
+    const front = H.segs.filter((s) => s.side === '+z').sort((p, q) => p.a0 - q.a0);
+    expect(front[0].a0).toBeCloseTo(-5, 5);
+    expect(front[front.length - 1].a1).toBeCloseTo(5, 5);
+    for (let i = 1; i < front.length; i++) expect(front[i].a0).toBeCloseTo(front[i - 1].a1, 5);
+    // a round fired at the house strikes a part of it (once the world has stepped)
+    ph.update(1 / 60, []);
+    const c = Math.cos(b.rot), s = Math.sin(b.rot);
+    const at = (lx, ly, lz) => ({ x: b.x + lx * c + lz * s, y: b.y + ly, z: b.z - lx * s + lz * c });
+    const hit = ph.castRay(at(-2, 1.5, 12), at(-2, 1.5, 0));
+    expect(hit && hit.brick.kind).toBe('panel');
+    expect(ph.castRay(at(-3.5, 2, 12), at(-3.5, 2, 0)).brick.kind).toBe('glass');
+  });
+
+  it('a shell knocks a hole in a wall and breaks the glass near it; the roof holds', () => {
+    const ph = new Physics(new THREE.Scene(), 'medium');
+    ph.host = host();
+    const b = house(), H = ph.convertHouse(b);
+    const c = Math.cos(b.rot), s = Math.sin(b.rot);
+    const P = new THREE.Vector3(b.x + -3 * c + 4 * s, b.y + 1.8, b.z - -3 * s + 4 * c);
+    ph.blast(P, 1.6, 8);
+    expect(H.segs.some((sg) => sg.state === 'bricks')).toBe(true);
+    expect(ph.active.length).toBeGreaterThan(5);
+    expect(ph.host.glass).toBeGreaterThan(0);
+    settle(ph);
+    expect(b.roofUp).toBe(true);
+    expect(ph.host.roofs).toBe(0);
+  });
+
+  it('knock out enough of the walls and the roof falls in', () => {
+    const ph = new Physics(new THREE.Scene(), 'medium');
+    ph.host = host();
+    const b = house(), H = ph.convertHouse(b);
+    const c = Math.cos(b.rot), s = Math.sin(b.rot);
+    for (const lx of [-4, -1.5, 1, 3.5]) ph.blast(new THREE.Vector3(b.x + lx * c + 4 * s, b.y + 1.5, b.z - lx * s + 4 * c), 2.4, 10);
+    settle(ph, 1);
+    expect(H.fail).toBe(0);
+    expect(b.roofUp).toBe(false);
+    expect(ph.host.roofs).toBe(1);
+    // the roof came down: nothing of it still up where it was
+    settle(ph, 4);
+    for (const pc of H.roof) expect(pc.state === 'fixed').toBe(false);
+  });
+
+  it('a two-storey house: the upper storey falls when the lower one gives way', () => {
+    const ph = new Physics(new THREE.Scene(), 'high');
+    ph.host = host();
+    const b = house({ h: 6.4 }), H = ph.convertHouse(b);
+    expect(H.floors.length).toBeGreaterThan(0);
+    ph.fail(H, 0);
+    expect(H.segs.filter((sg) => sg.st === 1).every((sg) => sg.state !== 'whole')).toBe(true);
+    expect(H.floors.every((pc) => pc.state !== 'fixed')).toBe(true);
+    expect(b.roofUp).toBe(false);
+  });
+
+  it('a new battle puts it all back', () => {
+    const ph = new Physics(new THREE.Scene(), 'low');
+    const b = house();
+    ph.convertHouse(b);
+    ph.clear();
+    expect(b.house).toBe(null);
+    expect(b.roofUp).toBe(false);
+    expect(ph.houses).toHaveLength(0);
+  });
+});

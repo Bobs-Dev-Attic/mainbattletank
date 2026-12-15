@@ -1,5 +1,22 @@
 # Changelog
 
+## 0.10.0
+- Houses come apart piece by piece. A house stays one solid until a shell hits it or a tank drives
+  into it; then it's built from its real parts: walls in sections, door and window openings with
+  glass in the windows and a door in the doorway, a floor between the storeys, and the roof.
+- A shell knocks a ragged hole in the wall where it strikes, the bricks round it flying. Glass
+  near a blast shatters into glittering shards (a new sound), and doors are blown off their
+  frames. Machine-gun fire chips at a wall, smashes windows and can knock a door in.
+- Each storey carries what's above it. Blow out enough of a storey's walls and everything above
+  it comes down: the walls of the upper floor tumble in big broken blocks, the floor falls through,
+  and the roof caves in. Gunmen on the roof come down with it. On a Balkan house the tiled roof
+  and its gable ends fall in too.
+- Drive your tank into a house and you go straight through it: the wall bursts into bricks ahead
+  of the hull, the door goes, the glass breaks, and a big enough hole brings the roof down behind
+  you.
+- When too much is falling at once, the extra rubble flies as loose debris rather than slowing
+  the game down.
+
 ## 0.9.0
 - Real physics for brick walls (the first step toward buildings that come apart piece by piece).
   A yard wall is solid until it's hit; then it turns into brickwork, courses of bricks with

@@ -20,7 +20,7 @@ import { Hud } from './hud.js';
 import { MISSIONS } from './missions.js';
 import { AMMO, superElevation, flightTime, armourDamage } from './ballistics.js';
 import { groundHeight } from './terrain.js';
-import { hitBuilding, collapse, clearAlong, liftClear, holeIn, scorch, crumble } from './world.js';
+import { hitBuilding, inFootprint, collapse, clearAlong, liftClear, holeIn, scorch, crumble } from './world.js';
 import { gunWorld } from './vehicle.js';
 import { play, mixLoops, setListener, freshLoops, hasRecording, voiceRemaining } from './audio.js';
 import { settings, recordScore, markWon } from './storage.js';
@@ -31,6 +31,7 @@ const clamp = (v, a, b) => (v < a ? a : v > b ? b : v);
 const STATIONS = ['driver', 'gunner', 'commander', 'loader', 'squad'];
 export const STATION_NAMES = { driver: 'DRIVER', gunner: 'GUNNER', commander: 'COMMANDER', loader: 'LOADER', squad: 'PLATOON' };
 const ZOOMS = { gunner: [18, 5.5, 2.2], commander: [32, 9], loader: [62], driver: [72] };
+const GLASS_C = new THREE.Color('#d8ecf4');
 const FRAG = { name: 'fragment', size: 8 }; // broken masonry, as it strikes a soldier
 const VALUE = { abrams: 0, enemyTank: 500, ifv: 300, truck: 150, soldier: 25 };
 const VOICE = {
@@ -52,6 +53,7 @@ export class Game {
     this.units = []; this.soldiers = []; this.tossed = []; this.dogs = [];
     this.gibs = world.gibs = new Gibs(world.scene, this.effects);
     this.phys = world.phys = physicsReady() ? new Physics(world.scene, settings().quality) : null;
+    if (this.phys) this.phys.host = this;
     this.squad = new Squad(this);
     this.hud = new Hud(this);
     this.support = new Support(this);
@@ -75,6 +77,7 @@ export class Game {
     this.effects = world.fx ||= new Effects(world.scene, settings().quality, world.buildings.length > 120);
     this.gibs = world.gibs ||= new Gibs(world.scene, this.effects);
     this.phys = world.phys ||= physicsReady() ? new Physics(world.scene, settings().quality) : null;
+    if (this.phys) this.phys.host = this;
   }
 
   clear() {
@@ -787,6 +790,12 @@ export class Game {
       else this.effects.bricksFrom(P, new THREE.Color(b.color), 1, 3, null, 0);
       return;
     }
+    if (this.phys && b.plan && !b.tower && (hole || dmg >= 60 || b.hp <= dmg)) {
+      // a house: a shell and it's built from its parts, and the parts round the hit fly
+      b.hp -= dmg;
+      if (this.houseHit(b, P, dmg)) return;
+      b.hp += dmg;
+    }
     b.hp -= dmg;
     const frac = 1 - Math.max(0, b.hp) / b.hp0;
     if (hole) holeIn(b, P, hole);
@@ -821,8 +830,80 @@ export class Game {
     }
   }
 
+  /** A house is built from its parts (physics.js) and blasted at P: holes in its walls, its
+   *  glass blown out; had it taken all it could, it comes down. False: it can't be. */
+  houseHit(b, P, dmg) {
+    const H = this.phys.convertHouse(b);
+    if (!H) return false;
+    const at = P || new THREE.Vector3(b.x, b.y + b.h / 2, b.z);
+    this.effects.clearMarks(b);
+    this.phys.blast(at, Math.min(3.2, 1.5 + dmg / 200), Math.min(14, 4 + dmg / 40));
+    if (b.hp <= 0) this.houseDown(b, at);
+    return true;
+  }
+
+  /** A house built from parts comes right down. */
+  houseDown(b, at) {
+    const H = b.house;
+    if (!H || H.wrecked) return;
+    H.wrecked = true;
+    this.phys.wreckHouse(H, at);
+    const col = new THREE.Color(b.color), fx = this.effects;
+    for (let i = 0; i < 20; i++) fx.dust(b.x + (Math.random() - 0.5) * b.hw * 2, b.y + Math.random() * b.h, b.z + (Math.random() - 0.5) * b.hd * 2, (Math.random() - 0.5) * 3, (Math.random() - 0.5) * 3, 2.4);
+    this.chips(new THREE.Vector3(b.x, b.y + b.h * 0.6, b.z), col, 16, 0.3, 8);
+    fx.smoulder(b.x, b.z, 25, 0.8);
+    play('brick_debris', { at, ref: 40, vol: 0.8 });
+    for (const sd of this.soldiers) {
+      if (!sd.alive || !inFootprint(b, sd.x, sd.z, 1.8)) continue;
+      if (sd.perch && sd.perch.b === b) sd.fallFromRoof();
+      this.hurtSoldier(sd, 12 * (0.5 + Math.random()), null, { dir: { x: sd.x - b.x, y: 0, z: sd.z - b.z }, loc: Math.random(), ammo: FRAG, p: { x: sd.cx, y: sd.cy, z: sd.cz } });
+    }
+  }
+
+  // ---- what the physics tells the game (physics.js: host) ----
+
+  /** A pane of glass breaks: a shower of glittering shards, and the sound of it. */
+  glassBreaks(pc, dir) {
+    const fx = this.effects, ax = new THREE.Vector3(1, 0, 0).applyQuaternion(pc.q), nz = new THREE.Vector3(0, 0, 1).applyQuaternion(pc.q);
+    const along = pc.w > pc.t ? pc.w : pc.t, out = pc.w > pc.t ? nz : ax, side = pc.w > pc.t ? ax : nz;
+    const s = dir ? Math.sign(dir.x * out.x + dir.z * out.z) || 1 : (Math.random() < 0.5 ? 1 : -1);
+    const n = Math.min(26, 6 + along * pc.h * 10) * fx.q;
+    for (let i = 0; i < n; i++) {
+      const u = (Math.random() - 0.5) * along, v = (Math.random() - 0.5) * pc.h, k = 1 + Math.random() * 3;
+      fx.debris.spawn({ x: pc.p.x + side.x * u, y: pc.p.y + v, z: pc.p.z + side.z * u, vx: out.x * s * k + (Math.random() - 0.5), vy: Math.random() * 1.5, vz: out.z * s * k + (Math.random() - 0.5),
+        life: 1.5 + Math.random() * 2, s0: 0.05 + Math.random() * 0.07, color: GLASS_C, drag: 0.3, grav: 12, spin: 10 + Math.random() * 10, bounce: true, shard: true });
+    }
+    play('glass_break', { at: pc.p, ref: 22, vol: 0.8, rate: 0.9 + Math.random() * 0.25 });
+  }
+
+  /** A brick the physics can't spare a body for: it flies as debris instead. */
+  chunk(p, v, color, size) {
+    this.effects.bricks.spawn({ x: p.x, y: p.y, z: p.z, vx: v.x, vy: v.y, vz: v.z, life: 5 + Math.random() * 6, s0: size, color: color.clone(), drag: 0.1, grav: 13, spin: 3 + Math.random() * 5, bounce: true, shard: true });
+  }
+
+  /** A roof falls in: whoever's on it falls with it, in a cloud of dust. */
+  roofFalls(H) {
+    const b = H.b;
+    for (const sd of this.soldiers) if (sd.alive && sd.perch && sd.perch.b === b) sd.fallFromRoof();
+    for (let i = 0; i < 12; i++) this.effects.dust(b.x + (Math.random() - 0.5) * b.hw * 2, b.y + b.h * (0.3 + Math.random() * 0.7), b.z + (Math.random() - 0.5) * b.hd * 2, (Math.random() - 0.5) * 2, (Math.random() - 0.5) * 2, 2);
+    play('collapse', { at: new THREE.Vector3(b.x, b.y + b.h / 2, b.z), ref: 45, vol: 0.8 });
+  }
+
+  /** A slab of roof is knocked through: whoever stood on it drops. */
+  roofHole(H, pc) {
+    for (const sd of this.soldiers) {
+      if (!sd.alive || !sd.perch || sd.perch.b !== H.b) continue;
+      if (Math.abs(sd.x - pc.p.x) < pc.w / 2 + 0.4 && Math.abs(sd.z - pc.p.z) < Math.max(pc.w, pc.t) / 2 + 0.4) sd.fallFromRoof();
+    }
+  }
+
   knockDown(b, P) {
     if (b.wall && this.phys) { this.wallBreak(b, P, 200); return; }
+    if (this.phys && b.plan && !b.tower) {
+      if (b.house) { this.houseDown(b, P || new THREE.Vector3(b.x, b.y + 2, b.z)); return; }
+      b.hp = Math.min(b.hp, 0);
+      if (this.houseHit(b, P, 400)) return;
+    }
     collapse(this.world.scene, b);
     this.effects.clearMarks(b);
     const at = P || new THREE.Vector3(b.x, b.y + 2, b.z);
@@ -977,6 +1058,12 @@ export class Game {
           this.wallBreak(b, new THREE.Vector3(A.x + fx * a.spec.length * 0.5, A.y + 1, A.z + fz * a.spec.length * 0.5), 0, { x: fx * Math.abs(A.speed) * 1.5, z: fz * Math.abs(A.speed) * 1.5 });
           A.speed *= a.kind === 'truck' ? 0.7 : 0.9;
           if (a === this.player) { this.crew.shake = 0.5; play('crush', { vol: 0.8 }); }
+        } else if (this.phys && b.plan && !b.tower && (a.kind === 'abrams' || a.kind === 'enemyTank') && Math.abs(A.speed) > 1.2 && this.phys.convertHouse(b)) {
+          // a tank driving into a house: it's built from its parts, and the hull ploughs through
+          // them (physics.js), the walls bursting into bricks ahead of it
+          this.effects.clearMarks(b);
+          A.speed *= 0.85;
+          if (a === this.player) { this.crew.shake = 0.7; play('crush', { vol: 0.9 }); }
         } else if (((a.kind === 'abrams' || a.kind === 'enemyTank') && Math.abs(A.speed) > 2.2 && !b.tower) || (b.wall && Math.abs(A.speed) > 3)) {
           this.knockDown(b, new THREE.Vector3(A.x, A.y + 2, A.z));
           A.speed *= 0.6;

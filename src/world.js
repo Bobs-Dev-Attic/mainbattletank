@@ -283,12 +283,17 @@ export function createWorld(renderer, quality, theatre = 'desert') {
     p.add(box(w, h, d, { y: h / 2 }), c);
     p.add(box(w + 0.3, 0.4, d + 0.3, { y: h + 0.2 }), new THREE.Color(c).offsetHSL(0, 0, -0.05)); // parapet
     p.add(box(w - 0.4, 0.1, d - 0.4, { y: h + 0.05 }), '#9c8462');
-    const doorZ = d / 2 + 0.02;
-    p.add(box(1.1, 2.1, 0.06, { x: (rnd() - 0.5) * (w - 2), y: 1.05, z: doorZ }), '#4a3a2a');
+    const doorZ = d / 2 + 0.02, doorX = (rnd() - 0.5) * (w - 2);
+    p.add(box(1.1, 2.1, 0.06, { x: doorX, y: 1.05, z: doorZ }), '#4a3a2a');
+    // the plan of it, for physics.js to build it from parts when it's hit
+    const plan = { roofY: h, parapet: 0.4, storeys: h > 5 ? 2 : 1, roof: 'flat', roofCol: '#9c8462', door: { a: doorX, w: 1.1, h: 2.1 }, wins: [] };
     for (let k = 0; k < Math.floor(w / 3); k++) {
-      for (const s of [1, -1]) p.add(box(0.8, 0.8, 0.06, { x: -w / 2 + 1.5 + k * 3, y: h * 0.6, z: s * doorZ }), '#2a2620');
+      for (const s of [1, -1]) {
+        p.add(box(0.8, 0.8, 0.06, { x: -w / 2 + 1.5 + k * 3, y: h * 0.6, z: s * doorZ }), '#2a2620');
+        plan.wins.push({ side: s > 0 ? '+z' : '-z', a: -w / 2 + 1.5 + k * 3, y: h * 0.6, w: 0.8, h: 0.8 });
+      }
     }
-    if (h > 5) p.add(box(0.8, 0.8, 0.06, { x: 0, y: h - 1.5, z: doorZ }), '#2a2620');
+    if (h > 5) { p.add(box(0.8, 0.8, 0.06, { x: 0, y: h - 1.5, z: doorZ }), '#2a2620'); plan.wins.push({ side: '+z', a: 0, y: h - 1.5, w: 0.8, h: 0.8 }); }
     if (rnd() < 0.3) p.add(cyl(0.5, 0.5, 1.2, 8, 'y', { x: w * 0.25, y: h + 0.6, z: 0 }), '#e0e0e0'); // water tank
     const m = p.mesh(PAINT);
     const y = groundHeight(x, z) - 0.3;
@@ -296,7 +301,7 @@ export function createWorld(renderer, quality, theatre = 'desert') {
     m.rotation.y = rot;
     m.receiveShadow = shadows;
     scene.add(m);
-    buildings.push({ x, z, hw: w / 2, hd: d / 2, rot, h, hp: 900 + w * d * h * 2.2, mesh: m, alive: true, y, color: c, brick: true });
+    buildings.push({ x, z, hw: w / 2, hd: d / 2, rot, h, hp: 900 + w * d * h * 2.2, mesh: m, alive: true, y, color: c, brick: true, plan });
   }
   if (T.town === 'mudbrick') for (let gx = -4; gx <= 4; gx++) for (let gz = -4; gz <= 4; gz++) {
     if (rnd() < 0.3) continue;
@@ -411,15 +416,17 @@ export function createWorld(renderer, quality, theatre = 'desert') {
 
 /** Is a point inside a building's footprint (expanded by r)? Returns the building. */
 export function hitBuilding(buildings, x, z, r = 0) {
-  for (const b of buildings.near ? buildings.near(x, z, r) : buildings) {
-    if (!b.alive) continue;
-    const dx = x - b.x, dz = z - b.z;
-    if (Math.abs(dx) > b.hw + b.hd + r + 1 || Math.abs(dz) > b.hw + b.hd + r + 1) continue;
-    const c = Math.cos(b.rot), s = Math.sin(b.rot);
-    const lx = dx * c - dz * s, lz = dx * s + dz * c;
-    if (Math.abs(lx) < b.hw + r && Math.abs(lz) < b.hd + r) return b;
-  }
+  for (const b of buildings.near ? buildings.near(x, z, r) : buildings) if (b.alive && inFootprint(b, x, z, r)) return b;
   return null;
+}
+
+/** Is (x, z) within building b's footprint (expanded by r), standing or not? */
+export function inFootprint(b, x, z, r = 0) {
+  const dx = x - b.x, dz = z - b.z;
+  if (Math.abs(dx) > b.hw + b.hd + r + 1 || Math.abs(dz) > b.hw + b.hd + r + 1) return false;
+  const c = Math.cos(b.rot), s = Math.sin(b.rot);
+  const lx = dx * c - dz * s, lz = dx * s + dz * c;
+  return Math.abs(lx) < b.hw + r && Math.abs(lz) < b.hd + r;
 }
 
 // ---- damage to buildings: shell holes, scorching, a partial collapse, then the heap ----------
