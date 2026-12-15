@@ -61,16 +61,16 @@ status column after adding files).
 | `glass_break` | one-shot | 1.2 s | placeholder | window pane shattering, sharp crash of breaking glass then shards tinkling onto a hard floor, close, outdoors |
 | `shell_incoming` | one-shot | 1.4 s | ✅ shell_incoming_01.mp3, shell_incoming_02.mp3, shell_incoming_03.mp3, shell_incoming_04.mp3, shell_incoming_05.mp3 | artillery shell incoming, falling whistle rising in pitch and loudness, ends abruptly just before impact, outdoors, no explosion |
 | `jet_pass` | one-shot | 8 s | ✅ jet_pass_01.mp3, jet_pass_02.mp3, jet_pass_03.mp3, jet_pass_04.mp3, jet_pass_05.mp3 | A-10 Warthog jet low pass overhead, rising turbofan whine and roar, doppler shift as it passes, fading away, outdoors, desert |
-| `collapse` | one-shot | 4 s | placeholder | mud brick building collapsing, rubble crumbling, dust, wooden beams breaking |
-| `crush` | one-shot | 1.5 s | placeholder | heavy tank crushing a wall and bushes, cracking wood, breaking bricks |
-| `dog_bark` | one-shot | 1 s | placeholder | stray dog barking twice in a city street, medium sized dog, outdoors, slight echo |
+| `collapse` | one-shot | 4 s | ✅ collapse_01.mp3, collapse_02.mp3, collapse_03.mp3, collapse_04.mp3, collapse_05.mp3 | mud brick building collapsing, rubble crumbling, dust, wooden beams breaking |
+| `crush` | one-shot | 1.5 s | ✅ crush_01.mp3, crush_02.mp3, crush_03.mp3, crush_04.mp3, crush_05.mp3 | heavy tank crushing a wall and bushes, cracking wood, breaking bricks |
+| `dog_bark` | one-shot | 1 s | ✅ dog_bark_01.mp3, dog_bark_02.mp3, dog_bark_03.mp3, dog_bark_04.mp3, dog_bark_05.mp3, dog_bark_06.mp3, dog_bark_07.mp3, dog_bark_08.mp3, dog_bark_09.mp3, dog_bark_10.mp3, dog_bark_11.mp3, dog_bark_12.mp3, dog_bark_13.mp3, dog_bark_14.mp3, dog_bark_15.mp3, dog_bark_16.mp3 | stray dog barking twice in a city street, medium sized dog, outdoors, slight echo |
 | `wings_flap` | one-shot | 1.2 s | placeholder | a large bird taking off in alarm, a few heavy wingbeats, feathers whooshing, close, outdoors |
 | `vulture_hiss` | one-shot | 1.5 s | placeholder | vultures squabbling over a carcass, harsh hisses, grunts and raspy croaks, wings flapping, close, outdoors |
 | `crow_caw` | one-shot | 1.2 s | placeholder | a carrion crow cawing twice, harsh, outdoors, some distance away |
 | `flies_buzz` | one-shot | 2.5 s | placeholder | a swarm of flies buzzing close by, droning and darting, outdoors, quiet background |
 | `deer_alarm` | one-shot | 1 s | placeholder | a roe deer barking in alarm, a single hoarse gruff bark, forest edge, some distance away |
 | `boar_grunt` | one-shot | 1.2 s | placeholder | a wild boar grunting and snorting while rooting in leaves, low guttural, close, forest |
-| `dog_yelp` | one-shot | 0.6 s | placeholder | dog yelping in pain once, sharp high cry, outdoors |
+| `dog_yelp` | one-shot | 0.6 s | ✅ dog_yelp_01.mp3, dog_yelp_02.mp3, dog_yelp_03.mp3, dog_yelp_04.mp3, dog_yelp_05.mp3 | dog yelping in pain once, sharp high cry, outdoors |
 | `crowd_shouting` | one-shot | 4 s | placeholder | angry crowd of men shouting and jeering in a city street, many voices, no clear words, outdoors |
 | `crowd_panic` | one-shot | 3 s | placeholder | crowd panicking and scattering, screams and shouts, running feet, city street, outdoors |
 | `fire_crackle` | one-shot | 3 s | placeholder | fire crackling and roaring, burning tyres and wood, close, popping embers |
