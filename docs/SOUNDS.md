@@ -43,9 +43,9 @@ status column after adding files).
 | `enemy_mg` | one-shot | 0.4 s | ✅ enemy_mg_01.mp3, enemy_mg_02.mp3, enemy_mg_03.mp3, enemy_mg_04.mp3, enemy_mg_05.mp3, enemy_mg_06.mp3, enemy_mg_07.mp3, enemy_mg_08.mp3, enemy_mg_09.mp3, enemy_mg_10.mp3, enemy_mg_11.mp3, enemy_mg_12.mp3, enemy_mg_13.mp3, enemy_mg_14.mp3, enemy_mg_15.mp3, enemy_mg_16.mp3 | single shot of a heavy machine gun at a distance, dull crack |
 | `rifle` | one-shot | 0.4 s | ✅ rifle_01.mp3, rifle_02.mp3, rifle_03.mp3, rifle_04.mp3, rifle_05.mp3, rifle_06.mp3, rifle_07.mp3, rifle_08.mp3, rifle_09.mp3, rifle_10.mp3, rifle_11.mp3, rifle_12.mp3, rifle_13.mp3, rifle_14.mp3, rifle_15.mp3 | single assault rifle shot at a distance, sharp crack |
 | `rpg_launch` | one-shot | 2 s | ✅ rpg_launch_01.mp3, rpg_launch_02.mp3, rpg_launch_03.mp3, rpg_launch_04.mp3, rpg_launch_05.mp3 | RPG rocket launch, pop then rocket motor whoosh flying away, outdoors |
-| `explosion_big` | one-shot | 5 s | placeholder | huge explosion of an armoured vehicle, ammunition cook-off, deep blast, metal debris falling, fire crackling, close |
-| `explosion_small` | one-shot | 3 s | placeholder | high explosive tank shell impact explosion in desert sand, sharp blast, dirt and debris falling |
-| `impact_ground` | one-shot | 1.5 s | placeholder | kinetic tank round hitting sand and rock, heavy thud, dirt spray |
+| `explosion_big` | one-shot | 5 s | ✅ explosion_big_01.mp3, explosion_big_02.mp3, explosion_big_03.mp3, explosion_big_04.mp3, explosion_big_05.mp3 | huge explosion of an armoured vehicle, ammunition cook-off, deep blast, metal debris falling, fire crackling, close |
+| `explosion_small` | one-shot | 3 s | ✅ explosion_small_01.mp3, explosion_small_02.mp3, explosion_small_03.mp3, explosion_small_04.mp3, explosion_small_05.mp3 | high explosive tank shell impact explosion in desert sand, sharp blast, dirt and debris falling |
+| `impact_ground` | one-shot | 1.5 s | ✅ impact_ground_01.mp3, impact_ground_02.mp3, impact_ground_03.mp3, impact_ground_04.mp3, impact_ground_05.mp3 | kinetic tank round hitting sand and rock, heavy thud, dirt spray |
 | `hit_armor` | one-shot | 2 s | placeholder | tank shell striking thick steel armour, enormous metallic clang and ring, heard from inside the tank |
 | `ricochet` | one-shot | 1.5 s | placeholder | tank round ricocheting off sloped armour, loud metallic ping and whine flying away |
 | `bullet_ricochet` | one-shot | 0.8 s | placeholder | single bullet ricochet off rock, sharp ping then a falling whine zipping away, outdoors, close |

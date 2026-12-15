@@ -188,3 +188,9 @@ rifle_01…15.mp3           rifle_00001…5: the enemy's rifles, single shots cu
                            faded out, -17 LUFS).
 rpg_launch_01…05.mp3       rpg_launch_00001…5: the pop and the rocket's whoosh, from the launch (3 s, faded out,
                            -14 LUFS).
+explosion_big_01…05.mp3    explosion_big_00001…5: the takes were an even roar; given a shape: from the blast, held
+                           0.5 s, then dying away over 4.3 s (peak -1 dB).
+explosion_small_01…05.mp3  explosion_small_00001…5: likewise, from the main blast, held 0.3 s, dying away over
+                           2.7 s (peak -1 dB).
+impact_ground_01…05.mp3    impact_ground_00001…5: from the hardest hit, held 0.15 s, dying away over 1.45 s
+                           (peak -1 dB).
