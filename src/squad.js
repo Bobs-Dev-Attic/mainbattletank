@@ -186,6 +186,18 @@ export class Squad {
     // roads and the town
     c.strokeStyle = 'rgba(110,85,55,0.8)'; c.lineWidth = 2;
     for (const r of this.game.world.roads) { c.beginPath(); r.forEach(([x, z], i) => { const [mx, my] = this.toMap(L, x, z); if (i) c.lineTo(mx, my); else c.moveTo(mx, my); }); c.stroke(); }
+    // the bridges, over the roads, labelled
+    if (rv) {
+      for (const br of rv.bridges) {
+        const [ax, ay] = this.toMap(L, br.a[0], br.a[1]), [bx, by] = this.toMap(L, br.b[0], br.b[1]);
+        for (const [col, w] of [['#3a3630', 6], ['#cfc6b2', 3.5]]) {
+          c.strokeStyle = col; c.lineWidth = w; c.lineCap = 'butt';
+          c.beginPath(); c.moveTo(ax, ay); c.lineTo(bx, by); c.stroke();
+        }
+        c.fillStyle = '#cfc6b2'; c.font = 'bold 9px monospace'; c.textAlign = 'center'; c.textBaseline = 'bottom';
+        c.fillText('BRIDGE', (ax + bx) / 2, Math.min(ay, by) - 4);
+      }
+    }
     c.fillStyle = 'rgba(120,100,80,0.85)';
     for (const b of g.world.buildings) {
       if (b.wall || !b.alive) continue;

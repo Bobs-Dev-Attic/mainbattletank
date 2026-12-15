@@ -3,11 +3,11 @@
 // a Balkan village: city.js) whose houses fall down when shot or driven into, scrub and trees that
 // tanks flatten, rocks, the assembly area and the gunnery range.
 import * as THREE from 'three';
-import { WORLD, GRID, groundHeight, groundNormal, vertexHeight, FLATS, setTerrain, riverX, fordAt, FORDS } from './terrain.js';
+import { WORLD, GRID, groundHeight, groundNormal, vertexHeight, FLATS, setTerrain, riverX, fordAt, FORDS, bridges } from './terrain.js';
 import { surfaceKind } from './ground.js';
 import { Parts, PAINT, box, cyl, loft } from './geom.js';
 import { THEATRES } from './theatres.js';
-import { buildCity, cityClutter, buildVillage, forest, river, riverLevel, RIVER_HALF, streams, nearStream, sea, wallSet, setWall } from './city.js';
+import { buildCity, cityClutter, buildVillage, forest, river, riverLevel, RIVER_HALF, streams, nearStream, sea, wallSet, setWall, bridgeModels } from './city.js';
 
 const seeded = (seed) => { let s = seed; return () => ((s = Math.imul(s ^ (s >>> 15), 2246822507) + 0x9e3779b9 | 0) >>> 0) / 4294967296; };
 let rnd = seeded(12345);
@@ -31,7 +31,12 @@ function riverMap() {
     const dx = (riverX(z + 1) - riverX(z - 1)) / 2, l = Math.hypot(dx, 1), nx = 1 / l, nz = -dx / l, x = riverX(z), w = RIVER_HALF + 6;
     return { x, z, a: [x - nx * w, z - nz * w], b: [x + nx * w, z + nz * w] };
   });
-  return { path, width: RIVER_HALF * 2, fords };
+  // the bridges: a line along each from bank to bank, a little past the water
+  const spans = bridges().map((b) => {
+    const h = RIVER_HALF + 10, x = b.x, z = b.z0;
+    return { x, z, a: [x - b.dx * h, z - b.dz * h], b: [x + b.dx * h, z + b.dz * h], width: b.width };
+  });
+  return { path, width: RIVER_HALF * 2, fords, bridges: spans };
 }
 
 export function createWorld(renderer, quality, theatre = 'desert') {
@@ -250,7 +255,7 @@ export function createWorld(renderer, quality, theatre = 'desert') {
     }, 0, 1.4);
   }
   if (T.sea) sea(scene);
-  if (T.river) river(scene);
+  if (T.river) { river(scene); bridgeModels(scene); }
 
   /** The props within r of (x, z). */
   function propsNear(x, z, r) {

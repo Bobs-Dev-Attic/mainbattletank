@@ -61,6 +61,10 @@ export class Unit {
     this.model.pose(this.st);
   }
 
+  /** The ground under its wheels: on a bridge's deck if it's up there, the river bed if it's
+   *  down under the arches. */
+  get ground() { return this._ground ||= (x, z) => groundHeight(x, z, this.st.y); }
+
   get pos() { return this.st; }
 
   /** The world position of a point on the hull. */
@@ -71,7 +75,7 @@ export class Unit {
     if (!this.alive) {
       // a wreck coasts to a stop
       this.input.throttle = 0; this.input.steer = 0; this.input.brake = true;
-      if (Math.abs(st.speed) > 0.05 || Math.abs(st.vy) > 0.01) drive(st, this.input, dt, groundHeight);
+      if (Math.abs(st.speed) > 0.05 || Math.abs(st.vy) > 0.01) drive(st, this.input, dt, this.ground);
       this.model.pose(st);
       return;
     }
@@ -93,7 +97,7 @@ export class Unit {
       if (this.wet) this.muddy = 60; // the tracks come out caked: 60 m of muddy prints and clods
     }
     this.wading(g, st, dt);
-    drive(st, this.input, dt, groundHeight);
+    drive(st, this.input, dt, this.ground);
     this.treads(g, st);
     aimTurret(st, dt);
     st.shake = Math.max(0, (st.shake || 0) - dt * 1.8);
