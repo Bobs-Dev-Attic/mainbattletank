@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.7.1
+- Spent brass recorded (ten takes): the cases and links tinkling down onto the turret roof as the
+  machine guns fire.
+- The enemy's tank guns recorded (eight takes), in place of a filtered copy of our own.
+- The fighting vehicles' 30 mm autocannons recorded (10 takes).
+- The enemy's heavy machine guns (16 takes) and rifles (15 takes) recorded.
+- RPG launches recorded (five takes): the pop and the whoosh of the rocket.
+- Explosions recorded: big ones (vehicles going up, five takes), small ones (shells bursting,
+  five takes), and kinetic rounds thumping into the ground (five takes).
+
 ## 0.7.0
 - Three campaigns, three missions each, opening one after another as you win them (NEXT
   MISSION on the debrief):
