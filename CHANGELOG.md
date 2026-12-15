@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.15.0
+- Choose the conditions on the main menu: as briefed, clear, dust storm, sandstorm, fog or night.
+  They apply to any mission.
+- Night: moonlight and stars, the ground dark beyond a few hundred metres, gun flashes and fires
+  lighting it up. Your thermal sight sees as well as by day.
+- Dust storm: the wind up and dust streaming past, the far side of the valley gone. Fog: thick
+  grey, everything looming out of it at close range.
+- Weather cuts both ways. In darkness, dust, sand or fog the enemy spots you at a fraction of the
+  usual range, though your thermal sights see much further than theirs. But firing gives you away:
+  a gun's flash lets them see the firer from much further off for a few seconds.
+
 ## 0.14.0
 - The Balkan valley is wilder. Thick woods of pine and beech stand on the hillsides, with clearings
   between them; streams run down the side valleys to the river, with stones and reeds along their
