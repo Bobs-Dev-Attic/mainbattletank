@@ -44,6 +44,10 @@ export const SOUNDS = [
   { id: 'bullet_ping', sec: 0.5, prompt: 'bullets hitting steel armour plate, sharp metallic pings and sparks' },
   { id: 'round_pass', sec: 1, prompt: 'supersonic tank round passing close overhead, sharp crack and whoosh' },
   { id: 'brick_debris', sec: 1.5, prompt: 'brick wall bursting apart, bricks and chunks of masonry tumbling and clattering onto the ground, dust, close' },
+  { id: 'rock_clank', sec: 0.8, prompt: 'a thrown stone hitting the steel armour of a tank, sharp hollow clank then the stone clattering off, outdoors, close' },
+  { id: 'bottle_smash', sec: 1, prompt: 'a thrown glass bottle smashing against steel, bright crash and shards tinkling down, outdoors, close' },
+  { id: 'rock_clatter', sec: 0.6, prompt: 'a thrown stone landing on hard dusty ground and bouncing, small dry clatter, outdoors' },
+  { id: 'throw_whoosh', sec: 0.4, prompt: 'a stone thrown hard by hand, short swish of the arm and the stone whirring away, close' },
   { id: 'glass_break', sec: 1.2, prompt: 'window pane shattering, sharp crash of breaking glass then shards tinkling onto a hard floor, close, outdoors' },
   // ---- fire support ----
   { id: 'shell_incoming', sec: 1.4, prompt: 'artillery shell incoming, falling whistle rising in pitch and loudness, ends abruptly just before impact, outdoors, no explosion' },

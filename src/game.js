@@ -12,6 +12,7 @@ import { Combat } from './combat.js';
 import { Unit } from './units.js';
 import { Soldier, Gibs } from './infantry.js';
 import { Dog } from './dogs.js';
+import { Thrown, throwVelocity } from './thrown.js';
 import { WEATHER } from './theatres.js';
 import { Physics, physicsReady } from './physics.js';
 import { Squad } from './squad.js';
@@ -52,6 +53,7 @@ export class Game {
     this.combat = new Combat(this);
     this.units = []; this.soldiers = []; this.tossed = []; this.dogs = [];
     this.gibs = world.gibs = new Gibs(world.scene, this.effects);
+    this.thrown = new Thrown(this);
     this.phys = world.phys = physicsReady() ? new Physics(world.scene, settings().quality) : null;
     if (this.phys) this.phys.host = this;
     this.squad = new Squad(this);
@@ -88,6 +90,7 @@ export class Game {
     for (const d of this.dogs || []) this.world.scene.remove(d.model);
     this.units = []; this.soldiers = []; this.tossed = []; this.extra = []; this.dogs = [];
     this.gibs.clear();
+    this.thrown.clear();
     this.combat.clear();
     this.support.clear();
     this.effects.clear();
@@ -105,6 +108,16 @@ export class Game {
   addSoldier(x, z, rpg, o) { const s = new Soldier(this, x, z, rpg, 'red', o); this.soldiers.push(s); return s; }
   addCivilian(x, z, o = {}) { const s = new Soldier(this, x, z, false, 'civ', { outfit: 'civ', ...o, civ: true }); this.soldiers.push(s); return s; }
   addDog(x, z, pack) { const d = new Dog(this, x, z, pack); this.dogs.push(d); return d; }
+
+  /** A rock or a bottle thrown at vehicle u by civilian s: a lob from the raised hand, roughly
+   *  on target (a child's throw is weaker and wilder). */
+  throwAt(s, u, kind) {
+    const st = u.st, kid = s.persona && s.persona.age === 'child', r = Math.hypot(st.x - s.x, st.z - s.z);
+    const err = (kid ? 0.1 : 0.06) * r, rx = Math.cos(s.heading), rz = -Math.sin(s.heading);
+    const p = { x: s.ex + rx * 0.2 * s.size, y: s.ey + 0.3 * s.size, z: s.ez + rz * 0.2 * s.size };
+    const t = { x: st.x + (Math.random() - 0.5) * 2 * err, y: st.y + 1 + Math.random() * 1.4, z: st.z + (Math.random() - 0.5) * 2 * err };
+    this.thrown.throw(kind, p, throwVelocity(p, t, (kid ? 9 : 12.5) * (0.9 + Math.random() * 0.2)));
+  }
 
   /** A civilian running from the shooting: screams now and then (not every one of them). */
   panic(s) {
@@ -234,6 +247,7 @@ export class Game {
     this.separate();
     for (const d of this.dogs) d.update(dt);
     this.gibs.update(dt);
+    this.thrown.update(dt);
     if (this.phys) this.phys.update(dt, this.units);
     // a sandstorm: dust streaming past
     if (this.weather && this.weather.dust) {

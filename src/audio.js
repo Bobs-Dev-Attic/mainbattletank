@@ -134,6 +134,11 @@ function makeSynth() {
   synth.collapse = render(3, (t) => { l = l * 0.95 + noise() * 0.05; return l * 6 * Math.exp(-t * 1.2) * (0.6 + 0.4 * Math.abs(Math.sin(t * 17))); });
   synth.brick_debris = render(1.4, (t) => { let v = noise() * 0.25 * Math.exp(-t * 3); for (let k = 0; k < 7; k++) { const u = t - k * 0.11 - (k % 3) * 0.03; if (u > 0) v += clang0(u, 300 + k * 90, 520 + k * 70, 30) * 0.5 * Math.exp(-k * 0.25); } return v; });
   // breaking glass: a bright crash, then shards ringing as they fall and land
+  synth.rock_clank = render(0.8, (t) => (Math.sin(TAU * 1250 * t) * 0.45 + Math.sin(TAU * 1980 * t) * 0.3 + Math.sin(TAU * 3400 * t) * 0.15) * Math.exp(-t * 18) + noise() * Math.exp(-t * 70) * 0.7 + (t > 0.12 ? noise() * 0.25 * Math.exp(-(t - 0.12) * 30) : 0));
+  synth.bottle_smash = render(1, (t) => { let v = noise() * 0.8 * Math.exp(-t * 28); for (let k = 0; k < 7; k++) { const u = t - 0.03 - k * 0.055; if (u > 0) v += Math.sin(TAU * (2600 + k * 740) * u) * 0.2 * Math.exp(-u * 45); } return v * (1 - Math.exp(-t * 1200)); });
+  synth.rock_clatter = render(0.6, (t) => { const b = (u, a) => (u > 0 ? noise() * a * Math.exp(-u * 60) : 0); return b(t, 0.6) + b(t - 0.13, 0.3) + b(t - 0.22, 0.15); });
+  let wh = 0;
+  synth.throw_whoosh = render(0.4, (t) => { wh = wh * 0.8 + noise() * 0.2; return wh * 2.2 * Math.sin(Math.PI * Math.min(1, t / 0.3)); });
   synth.glass_break = render(1.2, (t) => { let v = noise() * 0.6 * Math.exp(-t * 22); for (let k = 0; k < 9; k++) { const u = t - 0.05 - k * 0.07 - (k % 4) * 0.025; if (u > 0) v += Math.sin(TAU * (3200 + k * 610) * u) * 0.22 * Math.exp(-u * 40) * Math.exp(-k * 0.18); } return v * (1 - Math.exp(-t * 900)); });
   synth.dog_bark = render(0.8, (t) => { const b = (u) => (u > 0 && u < 0.16 ? (Math.sin(TAU * (520 - u * 900) * u) * 0.6 + noise() * 0.25) * Math.sin(Math.PI * u / 0.16) : 0); return b(t) + b(t - 0.32); });
   synth.dog_yelp = render(0.45, (t) => Math.sin(TAU * (1300 - t * 1500) * t) * 0.5 * Math.sin(Math.PI * Math.min(1, t / 0.4)));

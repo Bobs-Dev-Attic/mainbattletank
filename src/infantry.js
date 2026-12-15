@@ -187,6 +187,14 @@ export function poseFor(state, o, out) {
       out[K.spX] = 0.55 + Math.sin(t * 1.6) * 0.12; out[K.hdX] = 0.35;
       out[K.uaLX] = -1.0; out[K.uaRX] = -1.0; out[K.uaLZ] = 0.25; out[K.uaRZ] = -0.25; out[K.faLX] = -2.2; out[K.faRX] = -2.2;
       break;
+    case 'throw': { // an overarm throw: wind up (arm back, body turned), then whip it through
+      const k = o.throwP || 0, w = Math.min(1, k / 0.6), f = k < 0.6 ? 0 : Math.min(1, (k - 0.6) / 0.15);
+      out[K.uaRX] = -2.2 - 0.9 * w + 2.6 * f; out[K.uaRZ] = 0.35 - 0.2 * f; out[K.faRX] = -1.7 * w + 1.5 * f;
+      out[K.uaLX] = -1.3 + 0.9 * f; out[K.uaLZ] = -0.35; out[K.faLX] = -0.3;
+      out[K.spX] = -0.18 * w + 0.5 * f; out[K.spY] = 0.5 * w - 0.9 * f; out[K.hdX] = -0.1 + 0.15 * f;
+      out[K.thLX] = -0.35 * w + 0.1 * f; out[K.shLX] = 0.2; out[K.thRX] = 0.25 * w - 0.15 * f; out[K.shRX] = 0.15 + 0.3 * f;
+      break;
+    }
     case 'wave': // a mob: arms up, shaking fists, shouting
       out[K.uaLX] = -2.5 + Math.sin(t * 6 + sd[0] * 5) * 0.4; out[K.uaLZ] = -0.3; out[K.faLX] = -0.5 - Math.max(0, Math.sin(t * 6)) * 0.6;
       out[K.uaRX] = -2.2 + Math.sin(t * 5 + sd[1] * 5) * 0.5; out[K.uaRZ] = 0.3; out[K.faRX] = -0.4;
@@ -433,6 +441,7 @@ export class Soldier {
         this.stance = 'stand';
         if (this.mob && P && dP < 140) { this.setMode('mob'); this.ringA = rnd() * TAU; this.ringR = 13 + rnd() * 9; break; }
         if (pe.temper === 'curious' && P && dP < 160 && this.quiet > 6) { this.setMode('watch'); break; }
+        if (this.prankish && P && dP > 9 && dP < 45 && rnd() < dt * 0.02 && this.startPelt(1 + Math.floor(rnd() * 2), 'flee')) break;
         if (pe.temper === 'playful' && rnd() < dt * 0.3) { this.setMode('play'); break; }
         if (pe.social > 0.5 && rnd() < dt * 0.2 && this.joinChat()) break;
         if (this.quiet > 20 && rnd() < dt * 0.1 && this.findDead()) break;
@@ -462,6 +471,8 @@ export class Soldier {
         this.gait = 'run';
         if (!this.dest || rnd() < dt * 0.4) { const a = rnd() * TAU, r = 3 + rnd() * 8; this.dest = { x: this.home.x + Math.cos(a) * r, z: this.home.z + Math.sin(a) * r }; }
         if (rnd() < dt * 0.25) g.civVoice(this, rnd() < 0.5 ? 'laugh' : 'kids');
+        // a dare: run up, throw something at the tank, run off laughing
+        if (P && dP > 9 && dP < 50 && rnd() < dt * 0.03 && this.startPelt(1 + Math.floor(rnd() * 2), 'flee')) break;
         if (this.modeT > 15 + rnd() * 20) { this.dest = null; this.setMode('idle'); }
         break;
       }
@@ -474,6 +485,7 @@ export class Soldier {
         this.threat = { x: P.x, z: P.z };
         this.stance = Math.sin(this.t * 0.4 + this.seed[0] * 6) > 0.6 ? 'point' : 'stand';
         if (this.modeT > 1 && !this.said && dP < 60) { this.said = true; g.civVoice(this, 'look'); }
+        if (this.prankish && dP < 40 && rnd() < dt * 0.015 && this.startPelt(1, 'flee')) break;
         if (this.modeT > 40 + rnd() * 30) { this.said = false; this.setMode('idle'); }
         break;
       }
@@ -486,6 +498,40 @@ export class Soldier {
         this.threat = { x: P.x, z: P.z };
         this.stance = 'wave';
         if (this.modeT > 1 && rnd() < dt * 0.15) { if (rnd() < 0.5) g.crowdNoise(this); else g.civVoice(this, 'angry'); }
+        // now and then one stoops for a stone or a bottle and lets fly
+        if (this.modeT > 3 && dP < 26 && rnd() < dt * 0.07 && this.startPelt(1 + (rnd() < 0.4 ? 1 : 0), 'mob')) break;
+        break;
+      }
+      case 'pelt': { // throwing at the tank: close in to throwing range, wind up, let fly
+        const pl = this.pelt;
+        if (!P || !pl || dP > 70 || this.modeT > 25) { this.endPelt(); break; }
+        const kid = pe.age === 'child', range = kid ? 13 : 20;
+        this.threat = { x: P.x, z: P.z };
+        if (this.throwP > 0) {
+          this.dest = null; this.stance = 'throw';
+          const k0 = this.throwP;
+          this.throwP += dt / 0.8;
+          if (k0 < 0.62 && this.throwP >= 0.62) g.throwAt(this, g.player, pl.kind);
+          if (this.throwP >= 1) {
+            this.throwP = 0;
+            if (--pl.n <= 0) { this.endPelt(); break; }
+            pl.wait = 0.9 + rnd() * 1.5; pl.kind = this.missile();
+          }
+          break;
+        }
+        if (pl.wait > 0) { pl.wait -= dt; this.dest = null; this.stance = pl.wait > 0.45 ? 'crouch' : 'stand'; break; } // stooping for another
+        if (dP > range) {
+          const l = dP || 1, r = range - 2 - rnd() * 3;
+          this.dest = { x: P.x + (this.x - P.x) / l * r, z: P.z + (this.z - P.z) / l * r }; this.gait = kid || dP > range + 15 ? 'run' : 'walk';
+          this.stance = 'stand';
+          break;
+        }
+        if (dP < 7) { this.dest = { x: this.x + (this.x - P.x), z: this.z + (this.z - P.z) }; this.gait = 'run'; break; } // too close to its tracks
+        this.dest = null; this.stance = 'stand';
+        if (!this.moving && Math.abs(wrap(Math.atan2(P.x - this.x, P.z - this.z) - this.heading)) < 0.3) {
+          this.throwP = 0.001;
+          if (rnd() < 0.4) g.civVoice(this, kid ? 'laugh' : 'angry');
+        }
         break;
       }
       case 'flee': { // running for it: scattering, jinking, ducking into cover passed on the way
@@ -617,7 +663,11 @@ export class Soldier {
       const kids = pe.sex === 'f' && pe.age === 'adult' && g.soldiers.some((o) => o.civ && o.alive && o.persona.age === 'child' && Math.hypot(o.x - this.x, o.z - this.z) < 15);
       g.civVoice(this, kids ? 'child' : pe.age === 'child' || rnd() < 0.5 ? 'scream' : 'run');
     }
-    this.follow = null;
+    this.follow = null; this.throwP = 0; this.pelt = null;
+    // the bold answer the shooting with a stone before they run
+    const P = g.player && g.player.alive ? g.player.st : null;
+    if (!again && P && pe.age !== 'elder' && this.supp < pe.nerve + 2.5 && Math.hypot(P.x - this.x, P.z - this.z) < 30 &&
+      (pe.temper === 'angry' || this.prankish) && rnd() < 0.35 && this.startPelt(1, 'flee')) return;
     if (pe.age === 'child') {
       let best = null, bd = 25;
       for (const o of g.soldiers) {
@@ -654,6 +704,34 @@ export class Soldier {
   /** Make for cover c, and hide there. */
   hideAt(c) { this.cover = c; this.dest = { x: c.x, z: c.z }; this.setMode('hide'); }
   /** Crouch where they are, hands over the head. */
+  /** Children and hot-headed youths, who might throw something at the tank for a dare. */
+  get prankish() { const pe = this.persona; return pe && (pe.age === 'child' || pe.age === 'teen') && (pe.temper === 'playful' || pe.temper === 'angry'); }
+  /** What comes to hand: mostly stones, sometimes a bottle. */
+  missile() { return rnd() < (this.persona.age === 'child' ? 0.2 : 0.35) ? 'bottle' : 'rock'; }
+  /** Throw n things at the tank, then (then) go back to mobbing it, run off, or carry on. */
+  startPelt(n, then) {
+    const P = this.game.player;
+    if (!P || !P.alive || this.lying) return false;
+    this.leaveChat();
+    this.pelt = { n, then, wait: 0.5 + rnd() * 0.6, kind: this.missile() };
+    this.throwP = 0; this.follow = null;
+    this.setMode('pelt');
+    return true;
+  }
+  endPelt() {
+    const then = this.pelt && this.pelt.then, P = this.game.player;
+    this.pelt = null; this.throwP = 0;
+    if (then === 'mob' && P && P.alive) { this.setMode('mob'); return; }
+    if (then === 'flee' && P) {
+      // off, fast, the way children run from a broken window
+      this.threat = { x: P.st.x, z: P.st.z };
+      if (rnd() < 0.6) this.game.civVoice(this, this.persona.age === 'child' ? 'laugh' : 'angry');
+      this.fleeFrom();
+      this.fleeLeft = 25 + rnd() * 25;
+      return;
+    }
+    this.dest = null; this.setMode('idle');
+  }
   cowerHere() { this.cover = null; this.dest = null; this.cowerT = 6 + rnd() * 8; this.setMode('cower'); }
   /** Down flat: a dive if they were running, then lie still or crawl (to cover c, if given). */
   drop(c) {
@@ -1160,7 +1238,7 @@ export class Soldier {
   // ---- the figure ---------------------------------------------------------------------------------
 
   animate(dt) {
-    const o = { ph: this.ph, t: this.t, aim: this.aimPitch, rpg: this.rpg, seed: this.seed, lie: this.lie, unarmed: this.civ, elder: this.persona && this.persona.age === 'elder' };
+    const o = { ph: this.ph, t: this.t, throwP: this.throwP, aim: this.aimPitch, rpg: this.rpg, seed: this.seed, lie: this.lie, unarmed: this.civ, elder: this.persona && this.persona.age === 'elder' };
     poseFor(this.state, o, this.goal);
     this.blend = Math.min(1, this.blend + dt / this.blendDur);
     const w = this.curve ? this.blend * this.blend : smooth(this.blend);
@@ -1217,7 +1295,7 @@ const tmpA = {};
  *  build, pace and outfit on s. o.outfit is the place's ('civ' Somali, 'civB' Balkan, 'civA' Iraqi). */
 export function makePersona(s, o = {}) {
   const r = rnd();
-  const age = r < 0.2 ? 'child' : r < 0.3 ? 'teen' : r < 0.86 ? 'adult' : 'elder';
+  const age = o.age || (r < 0.2 ? 'child' : r < 0.3 ? 'teen' : r < 0.86 ? 'adult' : 'elder');
   const sex = rnd() < 0.5 ? 'f' : 'm';
   let temper;
   if (age === 'child') temper = rnd() < 0.8 ? 'playful' : 'timid';
