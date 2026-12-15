@@ -201,3 +201,5 @@ ricochet_01…05.mp3         ricochet_00001…5: a tank round glancing off armou
 bullet_ricochet_01…05.mp3  bullet_ricochet_00001…5: a bullet's ping and whine, from the ping, 0.9 s (peak -1 dB).
 body_hit_01…09.mp3        body_hit_00001…5: rounds striking a body, single hits cut from the takes
                            (0.2–0.45 s, -16 LUFS).
+body_fall_01…05.mp3        body_fall_00001…5: a soldier hitting the ground, from the thud, held 0.3 s, rattling
+                           away over 0.9 s (peak -1 dB).
