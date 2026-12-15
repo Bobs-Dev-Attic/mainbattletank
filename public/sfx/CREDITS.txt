@@ -180,3 +180,5 @@ brass_01…10.mp3            brass_00001…5: spent cases and links tinkling ont
                            the busy stretches (faded in and out, -20 LUFS).
 enemy_cannon_01…08.mp3     enemy_cannon_00001…5: the enemy's 125 mm guns, single shots cut from the takes
                            (1.2–3 s, faded out, -14 LUFS).
+autocannon_01…10.mp3       autocannon_00001…5: the fighting vehicles' 30 mm, single shots cut from the takes
+                           (0.4–0.9 s, faded out, -15 LUFS).
