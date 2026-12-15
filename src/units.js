@@ -143,7 +143,9 @@ export class Unit {
     // feel ahead for buildings and steer round them
     const probe = 10 + Math.abs(st.speed) * 1.2;
     const px = st.x + Math.sin(st.heading) * probe, pz = st.z + Math.cos(st.heading) * probe;
-    const b = this.kind === 'abrams' || this.kind === 'enemyTank' ? null : hitBuilding(this.game.world.buildings, px, pz, 3);
+    const ph = this.game.phys, tank = this.kind === 'abrams' || this.kind === 'enemyTank';
+    // a building, or what's left of one (physics.js): only a tank goes through
+    const b = tank ? null : hitBuilding(this.game.world.buildings, px, pz, 3) || (ph && ph.solidAt(px, pz, 3, { vehicle: true }));
     if (b) {
       const side = Math.sign((b.x - st.x) * Math.cos(st.heading) - (b.z - st.z) * Math.sin(st.heading)) || 1;
       want = st.heading + side * 0.9;

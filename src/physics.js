@@ -539,6 +539,45 @@ export class Physics {
     this.roofFalls(H);
   }
 
+  /** What stands at (x, z), within r: the ground-floor walls of a house built from parts (a
+   *  doorway whose door is gone lets you through) and standing brickwork. Bricks lower than low
+   *  (a stump of wall) can be stepped over. o.vehicle: only houses count (a truck breaks through
+   *  a yard wall). Returns the house or wall's centre { x, z }, or null. */
+  solidAt(x, z, r, o = {}) {
+    const low = o.low ?? 0.55;
+    for (const H of this.houses) {
+      const b = H.b;
+      if (Math.abs(b.x - x) > H.r + r + 0.5 || Math.abs(b.z - z) > H.r + r + 0.5) continue;
+      const L = this.local(H, { x, y: b.y + 1, z });
+      if (Math.abs(L.x) > b.hw + r || Math.abs(L.z) > b.hd + r) continue; // well outside
+      if (Math.abs(L.x) < b.hw - T_WALL - r && Math.abs(L.z) < b.hd - T_WALL - r) continue; // well inside
+      for (const sg of H.segs) {
+        if (sg.st !== 0 || sg.state === 'gone' || this.segDist(sg, L) >= r) continue;
+        if (sg.state === 'whole') {
+          // an open doorway (the door blown in): the wall either side of it still stops you
+          if (sg.open && sg.open.kind === 'door' && !sg.parts.some((pc) => pc.kind === 'door' && pc.state === 'fixed')) continue;
+          return b;
+        }
+        if (sg.work && this.bricksAt(sg.work, x, z, r, low)) return b;
+      }
+    }
+    if (!o.vehicle) for (const W of this.works) if (!W.seg && this.bricksAt(W, x, z, r, low)) return W;
+    return null;
+  }
+
+  /** Is a brick still in brickwork W, higher than low, within r of (x, z)? */
+  bricksAt(W, x, z, r, low) {
+    const dx = x - W.x, dz = z - W.z;
+    const lx = dx * W.c - dz * W.s, lz = dx * W.s + dz * W.c;
+    if (Math.abs(lx) > W.len / 2 + r || Math.abs(lz) > W.t / 2 + r) return false;
+    const cz = Math.max(0, Math.abs(lz) - W.t / 2);
+    for (const br of W.bricks) {
+      if (br.state !== 'wall' || br.ly + br.h / 2 < low || br.ly - br.h / 2 > 1.9) continue;
+      if (Math.hypot(Math.max(0, Math.abs(lx - br.lx) - br.w / 2), cz) < r) return true;
+    }
+    return false;
+  }
+
   /** A pane of glass breaks: gone, in a shower of shards (the game's). */
   shatter(pc, dir) {
     if (pc.state !== 'fixed') return;
@@ -624,8 +663,9 @@ export class Physics {
         br.body.setLinvel(v, true);
       }
       // a house in the way: its walls turn to brickwork where the hull meets them, its doors burst
-      // in, its glass breaks
-      for (const H of this.houses) {
+      // in, its glass breaks (only a tank: anything lighter is stopped by what's left of a house)
+      const heavy = u.kind === 'abrams' || u.kind === 'enemyTank';
+      if (heavy) for (const H of this.houses) {
         if (Math.abs(H.b.x - st.x) > H.r + S.length + 2 || Math.abs(H.b.z - st.z) > H.r + S.length + 2) continue;
         for (const sg of H.segs) {
           if (sg.state !== 'whole') continue;
@@ -650,6 +690,7 @@ export class Physics {
         let any = false;
         for (const br of W.bricks) {
           if (br.state !== 'wall' && br.state !== 'rest') continue;
+          if (!heavy && br.state === 'wall' && W.seg) continue;
           const z = zone(br.state === 'wall' ? this.worldPos(br, v4) : br.p);
           if (!z) continue;
           const v = ahead(z);

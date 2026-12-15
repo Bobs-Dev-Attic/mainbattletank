@@ -36,6 +36,7 @@ export class Combat {
       passed: false, o: { x: pos.x, z: pos.z }, bounced: 0,
     };
     this.rounds.push(r);
+    if (owner) this.game.gunfire(pos, a);
     return r;
   }
 

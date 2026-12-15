@@ -573,3 +573,19 @@ export function liftClear(world, p, gap = 1.2) {
     }
   }
 }
+
+/** Does prop p stop a body of radius r at (x, z)? Big rocks, tree trunks, wrecks and
+ *  tyre stacks do; bushes, rubble, small rocks and anything flattened don't. */
+export function propBlocks(p, x, z, r) {
+  if (p.state !== 'ok') return false;
+  const dx = x - p.x, dz = z - p.z;
+  if (p.kind === 'palm') return dx * dx + dz * dz < (0.25 * p.s + r) ** 2;
+  if (p.kind === 'tyres') return dx * dx + dz * dz < (0.55 * p.s + r) ** 2;
+  if (p.kind !== 'rock' && p.kind !== 'wreck') return false;
+  if (p.kind === 'rock' && p.s < 0.9) return false;
+  // in its own frame: a rock is an oval 1.3 × 1 (times its size), a wreck a car 1.8 × 4.2
+  const yaw = 2 * Math.atan2(p.rot.y, p.rot.w), c = Math.cos(yaw), s = Math.sin(yaw);
+  const lx = dx * c - dz * s, lz = dx * s + dz * c;
+  if (p.kind === 'wreck') return Math.abs(lx) < 0.9 * p.s + r && Math.abs(lz) < 2.1 * p.s + r;
+  return (lx / (1.3 * p.s + r)) ** 2 + (lz / (p.s + r)) ** 2 < 1;
+}

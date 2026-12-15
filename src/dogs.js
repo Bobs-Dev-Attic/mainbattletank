@@ -2,7 +2,6 @@
 // whatever comes close, and bolt from gunfire, blasts and vehicles. A round or a blast kills one.
 import { makeDog } from './models.js';
 import { groundHeight } from './terrain.js';
-import { hitBuilding } from './world.js';
 import { play } from './audio.js';
 
 const rnd = Math.random, TAU = Math.PI * 2;
@@ -77,7 +76,7 @@ export class Dog {
         this.heading += clamp(wrap(want - this.heading), -6 * dt, 6 * dt);
         sp = this.mode === 'bolt' ? 8.5 : this.mode === 'go' ? 3.2 : 1.6;
         const nx = this.x + Math.sin(this.heading) * sp * dt, nz = this.z + Math.cos(this.heading) * sp * dt;
-        if (hitBuilding(g.world.buildings, nx, nz, 0.3)) { this.heading += (rnd() < 0.5 ? 1 : -1) * 1.2; sp = 0; }
+        if (!g.blocked(this.x, this.z, 0.25) && g.blocked(nx, nz, 0.3)) { this.heading += (rnd() < 0.5 ? 1 : -1) * 1.2; sp = 0; }
         else { this.x = nx; this.z = nz; }
       }
     }
