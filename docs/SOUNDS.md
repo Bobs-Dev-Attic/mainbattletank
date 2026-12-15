@@ -54,7 +54,7 @@ status column after adding files).
 | `bullet_ping` | one-shot | 0.5 s | ✅ bullet_ping_01.mp3, bullet_ping_02.mp3, bullet_ping_03.mp3, bullet_ping_04.mp3, bullet_ping_05.mp3, bullet_ping_06.mp3, bullet_ping_07.mp3, bullet_ping_08.mp3, bullet_ping_09.mp3, bullet_ping_10.mp3, bullet_ping_11.mp3, bullet_ping_12.mp3, bullet_ping_13.mp3, bullet_ping_14.mp3, bullet_ping_15.mp3, bullet_ping_16.mp3 | bullets hitting steel armour plate, sharp metallic pings and sparks |
 | `round_pass` | one-shot | 1 s | ✅ round_pass_01.mp3, round_pass_02.mp3, round_pass_03.mp3, round_pass_04.mp3, round_pass_05.mp3 | supersonic tank round passing close overhead, sharp crack and whoosh |
 | `brick_debris` | one-shot | 1.5 s | placeholder | brick wall bursting apart, bricks and chunks of masonry tumbling and clattering onto the ground, dust, close |
-| `shell_incoming` | one-shot | 1.4 s | placeholder | artillery shell incoming, falling whistle rising in pitch and loudness, ends abruptly just before impact, outdoors, no explosion |
+| `shell_incoming` | one-shot | 1.4 s | ✅ shell_incoming_01.mp3, shell_incoming_02.mp3, shell_incoming_03.mp3, shell_incoming_04.mp3, shell_incoming_05.mp3 | artillery shell incoming, falling whistle rising in pitch and loudness, ends abruptly just before impact, outdoors, no explosion |
 | `jet_pass` | one-shot | 8 s | placeholder | A-10 Warthog jet low pass overhead, rising turbofan whine and roar, doppler shift as it passes, fading away, outdoors, desert |
 | `collapse` | one-shot | 4 s | placeholder | mud brick building collapsing, rubble crumbling, dust, wooden beams breaking |
 | `crush` | one-shot | 1.5 s | placeholder | heavy tank crushing a wall and bushes, cracking wood, breaking bricks |

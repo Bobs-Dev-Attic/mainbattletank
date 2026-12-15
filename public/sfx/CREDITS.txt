@@ -207,3 +207,5 @@ bullet_ping_01…16.mp3     bullet_ping_00001…5: bullets striking steel plate,
                            (0.2–0.5 s, -16 LUFS).
 round_pass_01…05.mp3       round_pass_00001…5: a round cracking past overhead, from the crack, held 0.15 s,
                            whooshing away over 1 s (peak -1 dB).
+shell_incoming_01…05.mp3   shell_incoming_00001…5: the incoming whistle, the loudest 1.4 s of each take, swelling
+                           and cut off sharp at the end (played to end as the shell lands; peak -2 dB).

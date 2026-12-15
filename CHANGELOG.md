@@ -7,6 +7,7 @@
 - Bullets pinging off the tank's armour (16 takes) and rounds cracking past overhead (five
   takes) recorded.
 - Rounds striking soldiers (9 takes) and soldiers hitting the ground (five takes) recorded.
+- The artillery's shells whistle in (five takes), cut off just as they land.
 
 ## 0.7.1
 - Spent brass recorded (ten takes): the cases and links tinkling down onto the turret roof as the
