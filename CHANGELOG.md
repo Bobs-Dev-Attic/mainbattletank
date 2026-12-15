@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.19.0
+- A second stone bridge crosses the river in the Balkans, about 600 m south of the checkpoint.
+  A new road leaves the main road there and runs west over it into the western hills, so there
+  is now a dry crossing south of the checkpoint as well as north of it.
+- Like the first, it is solid: high ramps you can roll off, parapets over the water, and arches
+  you can drive under along the river. It shows as BRIDGE on the minimap and the platoon map.
+
 ## 0.18.1
 - Vehicles no longer float. Driven fast over a hilltop or down a slope, a tank used to sail off
   the ground and drift slowly back down, sometimes from tens of metres up. Now its suspension

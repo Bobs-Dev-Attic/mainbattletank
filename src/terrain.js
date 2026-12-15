@@ -97,7 +97,10 @@ export function riverDepth(z) {
  *  half length; width; rise: the deck over the water. Resolved on first use with its centre
  *  (x, z), its axis (dx, dz) square to the river, and the deck's height (top), for the
  *  terrain in use. */
-export const BRIDGES = [{ z: 600, off: 5, half: 30, width: 9, rise: 4.5 }];
+export const BRIDGES = [
+  { z: 600, off: 5, half: 30, width: 9, rise: 4.5 }, // north of the checkpoint, on its own road
+  { z: -500, off: 0, half: 30, width: 9, rise: 5 }, // to the south, off the main road into the western hills
+];
 const RAMP = 0.15; // the approaches' slope
 function bridgeOf(b) {
   if (b.for !== active) { // the river's level depends on the ground it runs through
