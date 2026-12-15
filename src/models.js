@@ -705,6 +705,78 @@ function dogGeom(v) {
   }
   return (dogGeoms[v] = p.geometry());
 }
+// ------------------------------------------------------------------------------------------------
+// Wild beasts of the Balkan woods, on the dog's skeleton (body, head, tail, four legs) so they run
+// the same way: roe deer (a buck carries antlers) and wild boar.
+
+const BEAST = {
+  deer: {
+    bones: { body: [0, 0.74, 0], head: [0, 0.9, 0.45], tail: [0, 0.82, -0.5], fl: [0.1, 0.68, 0.38], fr: [-0.1, 0.68, 0.38], bl: [0.1, 0.7, -0.38], br: [-0.1, 0.7, -0.38] },
+    cols: [['#8b5a34', '#6b4428', '#cfae84'], ['#94663d', '#70492b', '#d6b991'], ['#7a5233', '#5e3f26', '#c4a27a']],
+    parts: (a, b, c, buck) => {
+      const P = [
+        [box(0.3, 0.36, 0.95, { y: 0.8 }), a, 'body'], [box(0.26, 0.1, 0.7, { y: 0.61 }), c, 'body'], // the pale belly
+        [box(0.24, 0.22, 0.1, { y: 0.84, z: -0.49 }), '#ece2d0', 'body'], // the white rump
+        [box(0.13, 0.42, 0.15, { y: 1.08, z: 0.56, rx: 0.6 }), a, 'head'], // the neck
+        [box(0.13, 0.15, 0.3, { y: 1.28, z: 0.72 }), a, 'head'], [box(0.08, 0.08, 0.1, { y: 1.24, z: 0.89 }), '#2a221c', 'head'], // head, muzzle
+        [box(0.04, 0.12, 0.06, { x: 0.07, y: 1.4, z: 0.64, rz: -0.5 }), b, 'head'], [box(0.04, 0.12, 0.06, { x: -0.07, y: 1.4, z: 0.64, rz: 0.5 }), b, 'head'], // ears
+      ];
+      if (buck) P.push([box(0.025, 0.24, 0.025, { x: 0.04, y: 1.5, z: 0.7, rz: -0.15 }), '#cbbb9a', 'head'], [box(0.025, 0.24, 0.025, { x: -0.04, y: 1.5, z: 0.7, rz: 0.15 }), '#cbbb9a', 'head']);
+      return P;
+    },
+    leg: { w: 0.06, h: 0.68 },
+  },
+  boar: {
+    bones: { body: [0, 0.5, 0], head: [0, 0.55, 0.42], tail: [0, 0.6, -0.48], fl: [0.12, 0.42, 0.32], fr: [-0.12, 0.42, 0.32], bl: [0.12, 0.42, -0.32], br: [-0.12, 0.42, -0.32] },
+    cols: [['#3d342c', '#2a241f', '#4d4238'], ['#4a3e33', '#30281f', '#5a4c3f'], ['#5a4a3a', '#3a3026', '#6a5a48']],
+    parts: (a, b, c) => [
+      [box(0.38, 0.46, 0.95, { y: 0.62 }), a, 'body'], [box(0.1, 0.12, 0.85, { y: 0.89 }), b, 'body'], // the bristled ridge
+      [box(0.3, 0.32, 0.32, { y: 0.6, z: 0.6, rx: 0.25 }), c, 'head'], [box(0.16, 0.14, 0.18, { y: 0.48, z: 0.8 }), b, 'head'], // head, snout
+      [box(0.03, 0.08, 0.03, { x: 0.07, y: 0.5, z: 0.86, rx: -0.6 }), '#eee6d4', 'head'], [box(0.03, 0.08, 0.03, { x: -0.07, y: 0.5, z: 0.86, rx: -0.6 }), '#eee6d4', 'head'], // tusks
+      [box(0.06, 0.1, 0.05, { x: 0.1, y: 0.8, z: 0.5 }), b, 'head'], [box(0.06, 0.1, 0.05, { x: -0.1, y: 0.8, z: 0.5 }), b, 'head'],
+      [box(0.03, 0.03, 0.2, { y: 0.66, z: -0.55, rx: 0.6 }), b, 'tail'],
+    ],
+    leg: { w: 0.08, h: 0.42 },
+  },
+};
+const beastGeoms = {};
+function beastGeom(kind, v, buck) {
+  const key = kind + v + (buck ? 'b' : '');
+  if (beastGeoms[key]) return beastGeoms[key];
+  const S = BEAST[kind], [a, b, c] = S.cols[v % S.cols.length];
+  const parts = S.parts(a, b, c, buck);
+  for (const l of ['fl', 'fr', 'bl', 'br']) { const [x, y, z] = S.bones[l]; parts.push([box(S.leg.w, S.leg.h, S.leg.w + 0.01, { x, y: y - S.leg.h / 2, z }), l[0] === 'f' ? a : b, l]); }
+  const p = new Parts();
+  for (const [g, col, bn] of parts) {
+    p.add(g, col);
+    const geo = p.list[p.list.length - 1], n = geo.attributes.position.count, bi = DOG_NAMES.indexOf(bn);
+    const idx = new Uint16Array(n * 4), w = new Float32Array(n * 4);
+    for (let i = 0; i < n; i++) { idx[i * 4] = bi; w[i * 4] = 1; }
+    geo.setAttribute('skinIndex', new THREE.Uint16BufferAttribute(idx, 4));
+    geo.setAttribute('skinWeight', new THREE.Float32BufferAttribute(w, 4));
+  }
+  return (beastGeoms[key] = p.geometry());
+}
+export function makeBeast(kind, v, buck) {
+  const S = BEAST[kind], bones = {};
+  for (const n of DOG_NAMES) {
+    const at = S.bones[n], pa = DOG_BONES[n].parent ? S.bones[DOG_BONES[n].parent] : [0, 0, 0], bn = new THREE.Bone();
+    bn.position.set(at[0] - pa[0], at[1] - pa[1], at[2] - pa[2]);
+    bones[n] = bn;
+    if (DOG_BONES[n].parent) bones[DOG_BONES[n].parent].add(bn);
+  }
+  const mesh = new THREE.SkinnedMesh(beastGeom(kind, v, buck), PAINT);
+  mesh.add(bones.body);
+  mesh.updateMatrixWorld(true);
+  mesh.bind(new THREE.Skeleton(DOG_NAMES.map((n) => bones[n])));
+  mesh.castShadow = true;
+  mesh.boundingSphere = new THREE.Sphere(new THREE.Vector3(0, 0.8, 0), 1.6);
+  const root = new THREE.Group();
+  root.rotation.order = 'YXZ';
+  root.add(mesh);
+  return { root, mesh, bones };
+}
+
 export function makeDog(v) {
   const bones = {};
   for (const n of DOG_NAMES) {

@@ -6,7 +6,7 @@ import * as THREE from 'three';
 import { WORLD, GRID, groundHeight, vertexHeight, FLATS, setTerrain } from './terrain.js';
 import { Parts, PAINT, box, cyl, loft } from './geom.js';
 import { THEATRES } from './theatres.js';
-import { buildCity, cityClutter, buildVillage, forest, river, sea, wallSet, setWall } from './city.js';
+import { buildCity, cityClutter, buildVillage, forest, river, streams, nearStream, sea, wallSet, setWall } from './city.js';
 
 const seeded = (seed) => { let s = seed; return () => ((s = Math.imul(s ^ (s >>> 15), 2246822507) + 0x9e3779b9 | 0) >>> 0) / 4294967296; };
 let rnd = seeded(12345);
@@ -49,6 +49,9 @@ export function createWorld(renderer, quality, theatre = 'desert') {
   const sky = new THREE.Mesh(skyG, new THREE.MeshBasicMaterial({ vertexColors: true, side: THREE.BackSide, fog: false, depthWrite: false }));
   sky.renderOrder = -10;
   scene.add(sky);
+  // far mountains on the horizon (the Balkans): they ride with the sky, hazed by the weather
+  const peaks = T.mountains ? mountains(sky) : null;
+  if (peaks) peaks.paint(T.sky.horizon, T.fog.far);
 
   // ---- light ----
   const hemi = new THREE.HemisphereLight(...T.hemi);
@@ -175,8 +178,9 @@ export function createWorld(renderer, quality, theatre = 'desert') {
   const fires = []; // fires burning from the start: { x, y, z, size, smoke }
   const ctx = {
     scene, buildings, walls, fires, rnd, roadDist, quality, shadows, scatter, decor, lots: [],
-    hit: (x, z, r) => !!(hitBuilding(buildings, x, z, r) || hitBuilding(walls, x, z, r)),
+    hit: (x, z, r) => !!(hitBuilding(buildings, x, z, r) || hitBuilding(walls, x, z, r) || (T.river && nearStream(x, z, r))),
   };
+  if (T.river) streams(ctx);
   if (T.town === 'city') { buildCity(ctx); cityClutter(ctx); }
   else if (T.town === 'village') { buildVillage(ctx); forest(ctx); }
   if (T.flora === 'desert') {
@@ -396,6 +400,7 @@ export function createWorld(renderer, quality, theatre = 'desert') {
       sun.intensity = T.sun[1] * ((w && w.sun) ?? 1);
       hemi.intensity = T.hemi[2] * ((w && w.hemi) ?? 1);
       if (w && w.sky) paintSky(w.sky[0], w.sky[1]); else paintSky(T.sky.top, T.sky.horizon);
+      if (peaks) peaks.paint((w && w.sky && w.sky[1]) || T.sky.horizon, f.far);
     },
     /** Called each frame: keep the sky and shadow camera with the viewer. */
     update(cam, focus) {
@@ -588,4 +593,63 @@ export function propBlocks(p, x, z, r) {
   const lx = dx * c - dz * s, lz = dx * s + dz * c;
   if (p.kind === 'wreck') return Math.abs(lx) < 0.9 * p.s + r && Math.abs(lz) < 2.1 * p.s + r;
   return (lx / (1.3 * p.s + r)) ** 2 + (lz / (p.s + r)) ** 2 < 1;
+}
+
+/** A range of far mountains all round the horizon: two ridgelines, the far one high and snow-capped,
+ *  the near one lower and wooded, flat-shaded and hazed towards the horizon's colour. A child of
+ *  the sky dome, so they stay on the horizon wherever you go. */
+function mountains(sky) {
+  const rows = [
+    { r: 2550, lo: 260, hi: 820, base: '#5f6d7b', snow: '#e4e8ec', seed: 3, n: 140 },
+    { r: 2350, lo: 90, hi: 330, base: '#4a5a4c', snow: null, seed: 11, n: 160 },
+  ];
+  const pos = [], tone = [];
+  const wave = (a, sd) => { let h = 0; for (let k = 1; k <= 5; k++) h += Math.sin(a * (k * 3 + sd) + sd * k * 1.7) / k; return h; };
+  for (const R of rows) {
+    const top = [];
+    for (let i = 0; i <= R.n; i++) {
+      const a = (i / R.n) * Math.PI * 2, w = (wave(a, R.seed) + 2.2) / 4.4;
+      const jag = 0.7 + 0.6 * Math.abs(Math.sin(i * 2.3 + R.seed) * Math.cos(i * 0.71 + R.seed * 3)); // crags and saddles
+      top.push(R.lo * (0.6 + 0.5 * Math.abs(Math.sin(i * 0.37 + R.seed))) + (R.hi - R.lo) * Math.pow(Math.max(0, Math.min(1, w)), 1.6) * jag);
+    }
+    for (let i = 0; i < R.n; i++) {
+      const a0 = (i / R.n) * Math.PI * 2, a1 = ((i + 1) / R.n) * Math.PI * 2;
+      const p = (a, y, rr = R.r) => [Math.sin(a) * rr, y, Math.cos(a) * rr];
+      const am = (a0 + a1) / 2, ym = Math.max(top[i], top[i + 1]) * 0.55;
+      const b0 = p(a0, -120), b1 = p(a1, -120), t0 = p(a0, top[i]), t1 = p(a1, top[i + 1]), mid = p(am, ym, R.r - 40);
+      // two faces: the facets catch the light differently
+      const quads = [[b0, b1, mid], [b0, mid, t0], [mid, b1, t1], [mid, t1, t0]];
+      quads.forEach((tri, k) => {
+        for (const v of tri) {
+          pos.push(...v);
+          const snowy = R.snow && v[1] > R.hi * 0.62;
+          tone.push([R, snowy, 0.85 + ((i * 7 + k * 3) % 5) * 0.05, Math.max(0, v[1]) / R.hi]);
+        }
+      });
+    }
+  }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+  g.setAttribute('color', new THREE.Float32BufferAttribute(new Float32Array(pos.length), 3));
+  const m = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ vertexColors: true, fog: false, side: THREE.DoubleSide }));
+  m.renderOrder = -9;
+  sky.add(m);
+  const c = new THREE.Color(), hz = new THREE.Color(), base = new THREE.Color(), snow = new THREE.Color();
+  return {
+    mesh: m,
+    /** Haze them towards the horizon colour; in thick weather they fade out altogether. */
+    paint(horizon, far) {
+      hz.set(horizon);
+      const clear = Math.max(0, Math.min(1, (far - 900) / 1400)); // 1 on a clear day
+      const a = g.attributes.color;
+      tone.forEach(([R, snowy, shade, up], i) => {
+        base.set(R.base).multiplyScalar(shade);
+        if (snowy) snow.set(R.snow).multiplyScalar(0.9 + shade * 0.1), base.lerp(snow, 0.85);
+        const haze = 1 - clear * (R.snow ? 0.45 : 0.62) * (0.55 + up * 0.45);
+        c.copy(base).lerp(hz, haze);
+        a.setXYZ(i, c.r, c.g, c.b);
+      });
+      a.needsUpdate = true;
+    },
+  };
 }

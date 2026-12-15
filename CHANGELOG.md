@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.14.0
+- The Balkan valley is wilder. Thick woods of pine and beech stand on the hillsides, with clearings
+  between them; streams run down the side valleys to the river, with stones and reeds along their
+  banks; and the hills at the edge of the map break into a ragged ridgeline.
+- Far mountains, snow on the high peaks, stand all round the horizon, fading into the haze when
+  the weather closes in.
+- Wildlife: herds of roe deer graze at the edges of the woods. They lift their heads at the sound
+  of an engine, stare, then bound away together; the bucks carry antlers. Wild boar root in the
+  undergrowth and crash off grunting when anything comes close. Gunfire sends them all running.
+- New sounds: a roe deer's alarm bark and a boar's grunt.
+
 ## 0.13.0
 - Packs of wild dogs roam every town and village now, the desert town and the Balkan villages as
   well as Mogadishu.

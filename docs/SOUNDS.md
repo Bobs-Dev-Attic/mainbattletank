@@ -4,7 +4,7 @@ Every sound in the game is synthesized as a placeholder until a recording replac
 one, put a file named after its id in `public/sfx/`: `main_gun.mp3` (or `.ogg`, `.wav`, `.flac`,
 `.m4a`). For variety, give several takes as `main_gun_01.mp3`, `main_gun_02.mp3`…: each time the
 sound plays, one is picked at random. Rebuild (or restart `npm run dev`) and the game uses them;
-the menu says how many of the 185 sounds are recordings.
+the menu says how many of the 187 sounds are recordings.
 
 Making them in ComfyUI: the prompts below are starting points for a text-to-audio model (Stable
 Audio Open, for instance). Tips:
@@ -68,6 +68,8 @@ status column after adding files).
 | `vulture_hiss` | one-shot | 1.5 s | placeholder | vultures squabbling over a carcass, harsh hisses, grunts and raspy croaks, wings flapping, close, outdoors |
 | `crow_caw` | one-shot | 1.2 s | placeholder | a carrion crow cawing twice, harsh, outdoors, some distance away |
 | `flies_buzz` | one-shot | 2.5 s | placeholder | a swarm of flies buzzing close by, droning and darting, outdoors, quiet background |
+| `deer_alarm` | one-shot | 1 s | placeholder | a roe deer barking in alarm, a single hoarse gruff bark, forest edge, some distance away |
+| `boar_grunt` | one-shot | 1.2 s | placeholder | a wild boar grunting and snorting while rooting in leaves, low guttural, close, forest |
 | `dog_yelp` | one-shot | 0.6 s | placeholder | dog yelping in pain once, sharp high cry, outdoors |
 | `crowd_shouting` | one-shot | 4 s | placeholder | angry crowd of men shouting and jeering in a city street, many voices, no clear words, outdoors |
 | `crowd_panic` | one-shot | 3 s | placeholder | crowd panicking and scattering, screams and shouts, running feet, city street, outdoors |

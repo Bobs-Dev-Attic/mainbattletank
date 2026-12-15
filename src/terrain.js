@@ -70,7 +70,8 @@ function hillsHeight(x, z) {
   // the river's channel
   const rd = Math.abs(x - riverX(z));
   h -= Math.exp(-((rd / 16) ** 2)) * 4.5;
-  return h + edges(x, z, true);
+  // the hills at the map's edge: a broken ridgeline, high and low, not a wall
+  return h + edges(x, z, true) * (0.45 + 1.1 * fbm(x / 260 + 9, z / 260 - 3, s + 21, 3));
 }
 
 /** The edges of the map rise into hills that keep everyone in (except into the sea). */
@@ -183,3 +184,43 @@ export function lineOfSight(ax, ay, az, bx, by, bz, step = 12) {
 }
 
 export const GRID = { N, CELL, HALF };
+
+/** The Balkan valley's streams: each runs from a spring high on a hillside down the fall of the
+ *  ground (and on towards the river where the ground gives it no lead) to the river. Lists of
+ *  points { x, z } a few metres apart, source first. Empty in other theatres. */
+const streamCache = {};
+export function streamPaths() {
+  if (active !== 'hills') return [];
+  if (streamCache[active]) return streamCache[active];
+  const out = [], seed = 91;
+  const g = (x, z) => groundHeight(x, z);
+  const SPRINGS = [];
+  for (let k = 0; k < 18; k++) SPRINGS.push([(k % 2 ? 1 : -1) * (380 + hash(k, 5, seed) * 280), -1150 + k * 135]);
+  SPRINGS.forEach(([sx, sz], k) => {
+    if (out.length >= 7) return;
+    let x = riverX(sz) + sx + (hash(k, 1, seed) - 0.5) * 120, z = sz + (hash(k, 2, seed) - 0.5) * 120;
+    // up the slope to a spring well up the hill
+    for (let i = 0; i < 40 && g(x, z) < 45; i++) x += Math.sign(x - riverX(z)) * 10;
+    const pts = [{ x, z }];
+    let hx = Math.sign(riverX(z) - x), hz = 0;
+    for (let i = 0; i < 500; i++) {
+      const e = 10, gx = (g(x + e, z) - g(x - e, z)) / (2 * e), gz = (g(x, z + e) - g(x, z - e)) / (2 * e);
+      const rx = Math.sign(riverX(z) - x);
+      // downhill, a pull towards the river, the last heading (no sharp turns) and a meander
+      const wob = (vnoise(i / 9, k * 7, seed) - 0.5) * 1.2;
+      const pull = 0.5 + i * 0.012; // the further it has run, the surer its way to the river
+      let dx = -gx * 8 + rx * pull + hx * 1.6 + wob * -hz, dz = -gz * 8 + hz * 1.6 + wob * hx;
+      const l = Math.hypot(dx, dz) || 1; dx /= l; dz /= l;
+      hx = dx; hz = dz;
+      x += dx * 6; z += dz * 6;
+      pts.push({ x, z });
+      if (Math.abs(x - riverX(z)) < 16 || Math.abs(z) > 1450) break;
+    }
+    // keep it if it ran down to the river, never far uphill, clear of the village, base and checkpoint
+    let rise = 0;
+    for (let i = 1; i < pts.length; i++) rise += Math.max(0, g(pts[i].x, pts[i].z) - g(pts[i - 1].x, pts[i - 1].z));
+    const clear = pts.every((p) => FLATS.every((f) => Math.hypot(p.x - f.x, p.z - f.z) > f.r + 25));
+    if (pts.length > 20 && Math.abs(x - riverX(z)) < 16 && rise < 25 && clear) out.push(pts);
+  });
+  return (streamCache[active] = out);
+}

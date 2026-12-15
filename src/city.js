@@ -4,7 +4,7 @@
 // and falls); compound walls are buildings too, drawn all together as one instanced mesh.
 import * as THREE from 'three';
 import { Parts, PAINT, box, cyl, profile } from './geom.js';
-import { groundHeight, FLATS, riverX } from './terrain.js';
+import { groundHeight, FLATS, riverX, streamPaths } from './terrain.js';
 
 // Instanced buildings (a city's houses and walls): unit-sized shapes, each instance scaled to its
 // building's width, height and depth, tinted its colour. Damage moves or tints the instance.
@@ -296,6 +296,23 @@ export function forest(ctx) {
     if (roadDist(x, z) < 9 || ctx.hit(x, z, 6) || Math.abs(x - riverX(z)) < 22) return null;
     return { x, z, s: 0.8 + rnd() * 0.5 };
   }, 0.5);
+  // woods: thick stands of pine and beech on the hillsides and down the side valleys, with clearings
+  const woods = [];
+  for (let t = 0; t < 400 && woods.length < 46; t++) {
+    const x = (rnd() - 0.5) * 2700, z = (rnd() - 0.5) * 2700;
+    if (groundHeight(x, z) < 8 || Math.abs(x - riverX(z)) < 60 || roadDist(x, z) < 40 || FLATS.some((f) => Math.hypot(x - f.x, z - f.z) < f.r + 50)) continue;
+    woods.push({ x, z, r: 30 + rnd() * 55, pine: rnd() });
+  }
+  const inWood = (pine) => {
+    const w = woods[Math.floor(rnd() * woods.length)], a = rnd() * Math.PI * 2, d = Math.sqrt(rnd()) * w.r;
+    const x = w.x + Math.cos(a) * d, z = w.z + Math.sin(a) * d;
+    if ((rnd() < w.pine) !== pine || roadDist(x, z) < 9 || ctx.hit(x, z, 4) || FLATS.some((f) => Math.hypot(x - f.x, z - f.z) < f.r + 10)) return null;
+    return { x, z, s: 0.75 + rnd() * 0.6 };
+  };
+  if (woods.length) {
+    scatter('palm', pine.geometry(), Math.round(1100 * k), () => inWood(true), 0.5);
+    scatter('palm', tree.geometry(), Math.round(900 * k), () => inWood(false), 0.5);
+  }
   const bush = new Parts();
   bush.add(new THREE.IcosahedronGeometry(0.9, 0).scale(1, 0.7, 1).translate(0, 0.5, 0), '#4f6a34');
   bush.add(new THREE.IcosahedronGeometry(0.6, 0).translate(0.5, 0.45, 0.3), '#5c7a3e');
@@ -327,6 +344,50 @@ export function river(scene) {
   const m = new THREE.Mesh(g, new THREE.MeshLambertMaterial({ color: '#4d6f78', transparent: true, opacity: 0.88 }));
   scene.add(m);
   return m;
+}
+
+/** The streams down the side valleys (terrain.js streamPaths): a ribbon of water laid on the
+ *  ground, narrow at the spring and wider where it meets the river, with stones and reeds along
+ *  its banks. */
+export function streams(ctx) {
+  const { scene, rnd, decor } = ctx, pos = [];
+  const paths = streamPaths();
+  for (const pts of paths) {
+    const n = pts.length;
+    for (let i = 0; i < n - 1; i++) {
+      const w = (0.6 + 1.6 * (i / n)) * (1 + 0.15 * Math.sin(i * 0.7)), w1 = (0.6 + 1.6 * ((i + 1) / n)) * (1 + 0.15 * Math.sin((i + 1) * 0.7));
+      const edge = (k, ww) => {
+        const a = pts[Math.max(0, k - 1)], b = pts[Math.min(n - 1, k + 1)], dx = b.x - a.x, dz = b.z - a.z, l = Math.hypot(dx, dz) || 1;
+        const nx = dz / l * ww, nz = -dx / l * ww, p = pts[k];
+        return [[p.x + nx, groundHeight(p.x + nx, p.z + nz) + 0.22, p.z + nz], [p.x - nx, groundHeight(p.x - nx, p.z - nz) + 0.22, p.z - nz]];
+      };
+      const [a0, b0] = edge(i, w), [a1, b1] = edge(i + 1, w1);
+      pos.push(...a0, ...b0, ...a1, ...b0, ...b1, ...a1);
+    }
+  }
+  if (!pos.length) return null;
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+  g.computeVertexNormals();
+  const m = new THREE.Mesh(g, new THREE.MeshLambertMaterial({ color: '#557b84', transparent: true, opacity: 0.85, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: -2 }));
+  scene.add(m);
+  // along the banks: stones, and reeds and rushes where it runs slower
+  const along = () => { const pts = paths[Math.floor(rnd() * paths.length)], k = Math.floor(rnd() * pts.length), p = pts[k], a = rnd() * Math.PI * 2, r = 0.8 + rnd() * 2.4; return { x: p.x + Math.cos(a) * r, z: p.z + Math.sin(a) * r, k: k / pts.length }; };
+  const stone = new Parts();
+  stone.add(new THREE.DodecahedronGeometry(0.35, 0).scale(1.3, 0.6, 1), '#8f8d86');
+  decor(stone.geometry(), 600, () => { const p = along(); return { x: p.x, z: p.z, s: 0.5 + rnd() * 1.2, color: rnd() < 0.5 ? '#8f8d86' : '#a4a198' }; });
+  const reed = new Parts();
+  for (let k = 0; k < 5; k++) reed.add(new THREE.ConeGeometry(0.06, 1.1 + k * 0.12, 3).translate(Math.cos(k * 1.3) * 0.18, 0.55 + k * 0.06, Math.sin(k * 1.3) * 0.18), k % 2 ? '#6d7f45' : '#7d8c50');
+  decor(reed.geometry(), 500, () => { const p = along(); return p.k > 0.35 && { x: p.x, z: p.z, s: 0.7 + rnd() * 0.6 }; });
+  return m;
+}
+
+/** Is (x, z) within r of a stream? (to keep trees and houses out of it) */
+export function nearStream(x, z, r) {
+  for (const pts of streamPaths()) {
+    for (let i = 0; i < pts.length; i += 2) if (Math.abs(pts[i].x - x) < r + 6 && Math.abs(pts[i].z - z) < r + 6 && Math.hypot(pts[i].x - x, pts[i].z - z) < r + 3) return true;
+  }
+  return false;
 }
 
 /** The sea off the city's shore. */
