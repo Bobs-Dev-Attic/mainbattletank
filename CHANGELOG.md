@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.15.2
+- Recorded crowds: an angry mob shouting and jeering round the tank (fifteen variations), and
+  screaming, scattering panic when the shooting starts (twenty variations).
+- Recorded crackle and roar of burning tyres, wrecks and houses when you pass close to a fire.
+- Recorded laser rangefinder beeps when you lase a target, and a heavy switch click when you change station, view or zoom.
+
 ## 0.15.1
 - Recorded sounds for a building collapsing, the tank crushing walls and wrecks, and the stray dogs
   barking and yelping, in place of the synthesized stand-ins.

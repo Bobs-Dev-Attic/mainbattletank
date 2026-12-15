@@ -216,3 +216,13 @@ crush_01…05.mp3            crush_00001…5: the tank crushing a wall, from the
                            out by 1.8 s (peak -1 dB).
 dog_bark_01…16.mp3         dog_bark_00001…5: single barks cut from the five takes, each up to 0.9 s.
 dog_yelp_01…05.mp3         dog_yelp_00001…5: the loudest yelp of each take, 0.8 s, faded after 0.4 s (peak -1 dB).
+crowd_shouting_01…15.mp3   crowd_shouting_00001…15: the whole 5.2 s take, levelled to -16 LUFS, limited to
+                           -1 dB, 0.15 s fade in, 0.5 s fade out.
+crowd_panic_01…20.mp3      crowd_panic_00001…20: the whole 5.2 s take, levelled to -16 LUFS, limited to
+                           -1 dB, 0.05 s fade in, 0.5 s fade out.
+fire_crackle_01…10.mp3     fire_crackle_00001…10: the whole 5.2 s take, levelled to -20 LUFS, limited to
+                           -1 dB, 0.3 s fade in, 0.6 s fade out.
+laser_01…11.mp3            laser_00001…10: single rangefinder beeps cut from takes 1, 2, 5, 6 and 7 (the
+                           others had no clear beep), up to 0.6 s, peak -3 dB.
+ui_click_01…05.mp3         ui_click_00001…5: five switch clicks cut from takes 1 and 5 (the others were
+                           noise), 0.2 s, peak -3 dB.
