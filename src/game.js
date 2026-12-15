@@ -105,6 +105,30 @@ export class Game {
     this.panicAt = this.time;
     play('crowd_panic', { at: { x: s.x, y: s.y + 1, z: s.z }, ref: 25, vol: 0.8 });
   }
+  /** A civilian's voice: what ('chatter', 'laugh', 'cry', 'scream', 'pain', 'wail', 'gasp',
+   *  'cough', and the spoken 'run', 'help', 'child', 'angry', 'look', 'god', 'elder', 'kids'), in
+   *  the voice of who they are (man, woman, child; pitched to the person) and the place's
+   *  language. Each kind is heard only so often; an unrecorded line falls back to a cry or a scream. */
+  civVoice(s, what, force) {
+    const pe = s.persona;
+    if (!pe) return;
+    const cp = this.camera.position;
+    if ((s.x - cp.x) ** 2 + (s.z - cp.z) ** 2 > 140 * 140) return;
+    const gap = { chatter: 1.6, laugh: 1.5, cry: 2.5, scream: 0.6, pain: 1.8, help: 3, run: 1.5, child: 3, angry: 2, look: 4, god: 3, elder: 5, kids: 2, wail: 3, gasp: 1, cough: 2 }[what] ?? 2;
+    this.civAt ||= {};
+    if (!force && this.time - (this.civAt[what] ?? -99) < gap) return;
+    const who = pe.age === 'child' ? 'kid' : pe.sex;
+    const lang = this.mission.lang || this.world.T.lang || 'so';
+    let id = { laugh: `civ_laugh_${who}`, cry: `civ_cry_${who}`, scream: `civ_scream_${who}`, pain: `civ_pain_${pe.sex}`, wail: 'civ_wail_f', gasp: 'civ_gasp', cough: 'civ_cough' }[what];
+    if (!id) {
+      id = what === 'chatter' ? (pe.age === 'child' ? `civ_kids_${lang}` : `civ_chatter_${pe.sex}_${lang}`) : `civ_${what}_${lang}`;
+      if (!hasRecording(id)) id = { run: `civ_scream_${who}`, help: `civ_pain_${pe.sex}`, god: 'civ_gasp', child: `civ_scream_${who}`, kids: 'civ_laugh_kid' }[what];
+      if (!id) return;
+    }
+    this.civAt[what] = this.time;
+    play(id, { at: { x: s.x, y: s.cy, z: s.z }, ref: 12, vol: 0.85, rate: pe.voice });
+  }
+
   /** A mob shouting round the tank. */
   crowdNoise(s) {
     if (this.time - (this.crowdAt ?? -9) < 3.5) return;
@@ -137,6 +161,7 @@ export class Game {
     this.world.setWeather(this.weather);
     for (const f of this.world.fires) this.effects.fireSource(f.x, f.y, f.z, f.size, f.smoke);
     // each mission's own state starts afresh
+    this.civAt = {};
     for (const k of ['wave', 'waveI', 'waveT', 'pushed', 'lineAwake', 'halted', 'wps', 'wpI', 'site', 'trucks', 'road', 'timeLimit']) this[k] = undefined;
     this.mission.setup(this);
     if (!this.player) throw new Error('mission made no player');

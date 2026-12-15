@@ -141,6 +141,60 @@ export const SOUNDS = [
   { id: 'vo_air_wait', sec: 2.5, voice: true, prompt: 'operations officer on military radio: "Negative, no air available. Wait one."' },
 ];
 
+// ---- civilians (src/infantry.js thinkCiv, game.civVoice) ----
+// Wordless sounds for anyone, by man / woman / child; and spoken lines in each theatre's language:
+// so Somali (Mogadishu), bs Bosnian (the Balkans), sq Albanian (Kosovo), ar Iraqi Arabic (the
+// desert). docs/CIVILIANS.md is the dialogue sheet, with what each line means and when it's heard.
+export const CIV_LANGS = { so: 'Somali', bs: 'Bosnian', sq: 'Albanian', ar: 'Iraqi Arabic' };
+const NONVERBAL = [
+  ['civ_laugh_m', 1.5, 'man laughing heartily at a joke, outdoors in a street, no words'],
+  ['civ_laugh_f', 1.5, 'woman laughing warmly, outdoors in a street, no words'],
+  ['civ_laugh_kid', 1.5, 'children giggling and laughing while playing, outdoors, no words'],
+  ['civ_cry_m', 3, 'man sobbing quietly in grief, outdoors, no words'],
+  ['civ_cry_f', 3, 'woman crying and sobbing in fear and grief, outdoors, no words'],
+  ['civ_cry_kid', 3, 'small child crying, frightened, outdoors, no words'],
+  ['civ_scream_m', 1.2, 'man yelling in terror, one short scream, outdoors'],
+  ['civ_scream_f', 1.2, 'woman screaming in terror, one scream, outdoors'],
+  ['civ_scream_kid', 1.2, 'child screaming in fear, one scream, outdoors'],
+  ['civ_pain_m', 2, 'wounded man groaning in pain, outdoors, no words'],
+  ['civ_pain_f', 2, 'wounded woman moaning in pain, outdoors, no words'],
+  ['civ_wail_f', 4, 'woman keening and wailing in mourning over the dead, ululating grief, outdoors'],
+  ['civ_gasp', 0.6, 'person gasping in shock, one sharp intake of breath'],
+  ['civ_cough', 1.2, 'person coughing in thick smoke, outdoors'],
+];
+/** The spoken lines: [what, who and how, seconds, { lang: words }]. */
+export const CIV_LINES = [
+  ['chatter_m', 'man chatting casually with a neighbour, relaxed', 4, {
+    so: 'Suuqa maanta waa mashquul. Qiimuhu wuu kacay.', bs: 'Jesi čuo? Opet nema struje. A cijene, ne pitaj.',
+    sq: 'A ke dëgjuar? Prapë s’ka rrymë.', ar: 'Shlonak? Is-suq il-yom ghali kulish.' }],
+  ['chatter_f', 'woman chatting with a neighbour, warm', 4, {
+    so: 'Carruurtu waa fiican yihiin, Ilaah mahadii.', bs: 'Djeca su dobro, hvala Bogu. Hajde na kafu.',
+    sq: 'Fëmijët janë mirë, falë Zotit.', ar: 'Il-wilid zeinin, il-hamdulillah.' }],
+  ['kids', 'children shouting to each other while they play, excited, laughing', 2.5, {
+    so: 'Kaalay! Kaalay! Qabo!', bs: 'Hajde! Uhvati me!', sq: 'Eja! Më kap!', ar: 'Ta‘al! Ilzamni!' }],
+  ['run', 'man shouting urgently to everyone to run, panicked', 1.5, {
+    so: 'Orda! Orda!', bs: 'Bježite! Bježite!', sq: 'Ikni! Ikni!', ar: 'Ihrabu! Yalla, ihrabu!' }],
+  ['help', 'wounded man calling for help, desperate, weak', 2, {
+    so: 'I caawiya! I caawiya!', bs: 'Upomoć! Pomozite mi!', sq: 'Ndihmë! Më ndihmoni!', ar: 'Sa‘iduni! Sa‘iduni!' }],
+  ['child', 'mother calling her children inside, frightened, urgent', 2, {
+    so: 'Carruurta! Gudaha gala, dhaqso!', bs: 'Djeco! Unutra, brzo!', sq: 'Fëmijë! Brenda, shpejt!', ar: 'Ya wilid! Jawwa, bsur‘a!' }],
+  ['angry', 'young man yelling angrily at soldiers, hostile', 2, {
+    so: 'Iska taga! Dalkayaga ka baxa!', bs: 'Idite odavde! Odlazite!', sq: 'Ikni nga këtu! Largohuni!', ar: 'Imshu! Itla‘u min hnaa!' }],
+  ['look', 'curious teenager pointing something out to a friend, excited', 1.5, {
+    so: 'Eeg! Taangi!', bs: 'Gledaj, tenk!', sq: 'Shiko, tank!', ar: 'Shuf! Dabbaba!' }],
+  ['god', 'frightened person praying aloud as explosions go off', 2, {
+    so: 'Ilaahow! Ilaahow naga badbaadi!', bs: 'Bože moj! Bože, sačuvaj!', sq: 'O Zot! O Zot i madh!', ar: 'Ya Allah! Ya Rabb!' }],
+  ['elder', 'old man muttering wearily to himself as soldiers go by', 2.5, {
+    so: 'Dagaal mar kale…', bs: 'Opet rat… opet.', sq: 'Përsëri luftë…', ar: 'Harb marra thanya…' }],
+];
+for (const [id, sec, prompt] of NONVERBAL) SOUNDS.push({ id, sec, civ: true, prompt });
+for (const [what, how, sec, words] of CIV_LINES) {
+  for (const [lang, text] of Object.entries(words)) {
+    const id = what === 'chatter_m' || what === 'chatter_f' ? `civ_chatter_${what.slice(-1)}_${lang}` : `civ_${what}_${lang}`;
+    SOUNDS.push({ id, sec, voice: true, civ: true, prompt: `${how}, speaking ${CIV_LANGS[lang]}: "${text}", outdoors, a city street` });
+  }
+}
+
 export const SOUND_IDS = new Set(SOUNDS.map((s) => s.id));
 
 /** The recordings present for each sound, from the build's list of files in public/sfx/. */

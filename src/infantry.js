@@ -166,6 +166,23 @@ export function poseFor(state, o, out) {
       out[K.gunX] = 1.4 + sd[1] * 1.2; out[K.gunY] = (sd[0] - 0.5) * 3; out[K.gunZ] = sd[3] - 0.5;
       break;
     }
+    case 'talk': { // standing talking: hands going, head nodding, weight shifting
+      const a = Math.sin(t * 2.3 + sd[0] * 6), b = Math.sin(t * 1.7 + sd[1] * 6);
+      out[K.uaRX] = -0.5 - 0.35 * Math.max(0, a); out[K.uaRZ] = 0.15; out[K.faRX] = -1.2 - 0.4 * a;
+      out[K.uaLX] = -0.15 - 0.3 * Math.max(0, b); out[K.uaLZ] = -0.1; out[K.faLX] = -0.6 - 0.6 * Math.max(0, b);
+      out[K.hdX] = 0.05 + Math.sin(t * 3.1) * 0.06; out[K.hdY] = Math.sin(t * 0.6 + sd[2] * 5) * 0.4;
+      out[K.spY] = Math.sin(t * 0.5) * 0.08; out[K.thLX] = -0.06; out[K.thRX] = 0.06; out[K.thLZ] = 0.05;
+      break;
+    }
+    case 'point': // pointing (at the tank), the other hand to the mouth
+      out[K.uaRX] = -1.45; out[K.uaRZ] = 0.1; out[K.faRX] = -0.1; out[K.uaLX] = -0.7; out[K.uaLZ] = -0.3; out[K.faLX] = -2.1;
+      out[K.hdX] = -0.05; out[K.spX] = -0.04 + Math.sin(t * 2) * 0.02; out[K.thLX] = -0.12;
+      break;
+    case 'mourn': // kneeling by the dead, hands to the face, rocking
+      set(KNEEL);
+      out[K.spX] = 0.55 + Math.sin(t * 1.6) * 0.12; out[K.hdX] = 0.35;
+      out[K.uaLX] = -1.0; out[K.uaRX] = -1.0; out[K.uaLZ] = 0.25; out[K.uaRZ] = -0.25; out[K.faLX] = -2.2; out[K.faRX] = -2.2;
+      break;
     case 'wave': // a mob: arms up, shaking fists, shouting
       out[K.uaLX] = -2.5 + Math.sin(t * 6 + sd[0] * 5) * 0.4; out[K.uaLZ] = -0.3; out[K.faLX] = -0.5 - Math.max(0, Math.sin(t * 6)) * 0.6;
       out[K.uaRX] = -2.2 + Math.sin(t * 5 + sd[1] * 5) * 0.5; out[K.uaRZ] = 0.3; out[K.faRX] = -0.4;
@@ -176,8 +193,11 @@ export function poseFor(state, o, out) {
       set(LOW_READY);
   }
   if (o.unarmed) unarmed(state, out, ph, t);
+  if (o.elder && !LYING_STATES.has(state)) { out[K.spX] += 0.28; out[K.hdX] -= 0.22; out[K.thLX] -= 0.05; out[K.thRX] -= 0.05; out[K.shLX] += 0.12; out[K.shRX] += 0.12; } // an old stoop
   return out;
 }
+
+const LYING_STATES = new Set(['prone', 'proneHide', 'crawl', 'woundedCrawl', 'woundedLie', 'down', 'dead', 'dive', 'flail']);
 
 /** Arms with nothing in their hands: hanging, swinging, over the head when lying flat. */
 function unarmed(state, out, ph, t) {
@@ -299,13 +319,16 @@ export class Soldier {
     this.game = game;
     this.civ = !!o.civ; this.mob = !!o.mob;
     this.kind = o.outfit || (this.civ ? 'civ' : 'army');
+    this.size = 1; this.girth = 1; this.pace = 1; this.runPace = 1;
+    if (this.civ) this.persona = makePersona(this, o);
     this.perch = o.perch ? { b: o.perch, y: o.perch.y + o.perch.h * (o.perch.inst ? 0.93 : 1) + 0.05 } : null;
     this.x = x; this.z = z; this.y = this.floorAt(x, z);
     this.heading = rnd() * TAU;
     this.rpg = rpg && !this.civ; this.side = this.civ ? 'civ' : side;
-    this.hp = rpg ? 12 : 10; this.alive = true;
-    const m = makeSoldier(this.rpg, this.kind, Math.floor(rnd() * 8));
+    this.hp = (rpg ? 12 : 10) * (this.persona ? this.persona.hp : 1); this.alive = true;
+    const m = makeSoldier(this.rpg, this.kind, Math.floor(rnd() * 8), this.persona && this.persona.age === 'elder');
     this.model = m.root; this.mesh = m.mesh; this.bones = m.bones;
+    this.model.scale.set(this.size * this.girth, this.size, this.size * this.girth);
     game.world.scene.add(this.model);
     this.fireT = 2 + rnd() * 4;
     this.moveT = 4 + rnd() * 8;
@@ -380,57 +403,112 @@ export class Soldier {
     this.launch('thrown', Math.cos(a) * 2, 1.5, Math.sin(a) * 2, (rnd() - 0.5) * 6, (rnd() - 0.5) * 3);
   }
 
-  /** A civilian: about his business, in a mob round the tank, or running from the shooting. */
+  /** A civilian, by his or her nature (persona: age, temper): about their business, talking in
+   *  little groups, children at play, the curious come to gawp at the tank, the angry mobbing it;
+   *  and when the shooting starts, running, cowering, crying, praying; afterwards, mourning the
+   *  dead. */
   thinkCiv(dt) {
-    const g = this.game;
+    const g = this.game, pe = this.persona;
     this.supp = Math.max(0, this.supp - dt * 0.35);
     this.flinch = Math.max(0, this.flinch - dt * 4);
     this.modeT += dt; this.jumpCd -= dt;
+    this.quiet = this.supp < 0.2 ? (this.quiet || 0) + dt : 0;
     if (this.mode !== 'down' && this.dodge()) return;
-    // gunfire or a blast close by: run, away from it
-    if (this.supp > 0.6 && this.mode !== 'flee' && this.mode !== 'wounded' && this.mode !== 'down') {
+    // gunfire or a blast close by: run, away from it (the timid sooner, the angry last)
+    if (this.supp > pe.nerve && !['flee', 'wounded', 'down'].includes(this.mode)) {
       const th = this.threat || { x: this.x + rnd() - 0.5, z: this.z + rnd() - 0.5 };
       const dx = this.x - th.x, dz = this.z - th.z, l = Math.hypot(dx, dz) || 1, a = (rnd() - 0.5) * 1.2;
       const ux = dx / l, uz = dz / l, r = 25 + rnd() * 30;
       this.dest = { x: this.x + (ux * Math.cos(a) - uz * Math.sin(a)) * r, z: this.z + (uz * Math.cos(a) + ux * Math.sin(a)) * r };
-      this.setMode('flee'); this.gait = 'run';
+      this.leaveChat(); this.setMode('flee'); this.gait = 'run';
       g.panic(this);
+      // a scream, a shout to run, a mother calling her children
+      const kids = pe.sex === 'f' && pe.age === 'adult' && g.soldiers.some((o) => o.civ && o.alive && o.persona.age === 'child' && Math.hypot(o.x - this.x, o.z - this.z) < 15);
+      g.civVoice(this, kids ? 'child' : pe.age === 'child' || rnd() < 0.5 ? 'scream' : 'run');
     }
     const P = g.player && g.player.alive ? g.player.st : null;
+    const dP = P ? Math.hypot(P.x - this.x, P.z - this.z) : 1e9;
     switch (this.mode) {
       case 'idle':
         this.stance = 'stand';
-        if (this.mob && P && Math.hypot(P.x - this.x, P.z - this.z) < 140) { this.setMode('mob'); this.ringA = rnd() * TAU; this.ringR = 13 + rnd() * 9; break; }
+        if (this.mob && P && dP < 140) { this.setMode('mob'); this.ringA = rnd() * TAU; this.ringR = 13 + rnd() * 9; break; }
+        if (pe.temper === 'curious' && P && dP < 160 && this.quiet > 6) { this.setMode('watch'); break; }
+        if (pe.temper === 'playful' && rnd() < dt * 0.3) { this.setMode('play'); break; }
+        if (pe.social > 0.5 && rnd() < dt * 0.2 && this.joinChat()) break;
+        if (this.quiet > 20 && rnd() < dt * 0.1 && this.findDead()) break;
+        if (pe.age === 'elder' && P && dP < 60 && rnd() < dt * 0.05) g.civVoice(this, 'elder');
+        if (rnd() < dt * 0.15 && g.effects.sources.some((f) => (f.x - this.x) ** 2 + (f.z - this.z) ** 2 < 64)) g.civVoice(this, 'cough'); // in the smoke
         this.moveT -= dt;
         if (this.moveT <= 0) {
-          this.moveT = 5 + rnd() * 12;
+          this.moveT = (pe.age === 'elder' ? 9 : 5) + rnd() * 12;
           const a = rnd() * TAU, r = 3 + rnd() * 16;
           this.dest = { x: this.home.x + Math.cos(a) * r, z: this.home.z + Math.sin(a) * r };
-          this.gait = 'walk';
+          this.gait = pe.hurry && rnd() < 0.3 ? 'run' : 'walk';
         }
         break;
+      case 'chat': {
+        const c = this.chat;
+        if (!c || this.modeT > c.until) { this.leaveChat(); this.setMode('idle'); break; }
+        const px = c.x + Math.sin(this.chatA) * c.r, pz = c.z + Math.cos(this.chatA) * c.r;
+        if (Math.hypot(px - this.x, pz - this.z) > 0.5) { this.dest = { x: px, z: pz }; this.gait = 'walk'; }
+        else { this.dest = null; this.threat = { x: c.x, z: c.z }; }
+        // they take turns: the one speaking talks with his hands, the others listen
+        this.stance = c.speaker === this ? 'talk' : 'stand';
+        if (c.speaker === this && rnd() < dt * 0.35) { g.civVoice(this, rnd() < 0.15 ? 'laugh' : 'chatter'); }
+        if (rnd() < dt * 0.25) c.speaker = c.who[Math.floor(rnd() * c.who.length)];
+        break;
+      }
+      case 'play': { // children chasing about, laughing and shouting
+        this.gait = 'run';
+        if (!this.dest || rnd() < dt * 0.4) { const a = rnd() * TAU, r = 3 + rnd() * 8; this.dest = { x: this.home.x + Math.cos(a) * r, z: this.home.z + Math.sin(a) * r }; }
+        if (rnd() < dt * 0.25) g.civVoice(this, rnd() < 0.5 ? 'laugh' : 'kids');
+        if (this.modeT > 15 + rnd() * 20) { this.dest = null; this.setMode('idle'); }
+        break;
+      }
+      case 'watch': { // come for a look at the tank, keep a respectful distance, point it out
+        if (!P || dP > 220) { this.setMode('idle'); break; }
+        if (!this.watchSpot || rnd() < dt * 0.05) { const a = Math.atan2(this.x - P.x, this.z - P.z) + (rnd() - 0.5) * 0.8, r = 25 + rnd() * 15; this.watchSpot = { x: P.x + Math.sin(a) * r, z: P.z + Math.cos(a) * r }; }
+        const d = Math.hypot(this.watchSpot.x - this.x, this.watchSpot.z - this.z);
+        if (d > 2 && dP > 22) { this.dest = { ...this.watchSpot }; this.gait = 'walk'; } else this.dest = null;
+        if (dP < 18) { this.dest = { x: this.x + (this.x - P.x), z: this.z + (this.z - P.z) }; this.gait = 'run'; } // too close: back off
+        this.threat = { x: P.x, z: P.z };
+        this.stance = Math.sin(this.t * 0.4 + this.seed[0] * 6) > 0.6 ? 'point' : 'stand';
+        if (this.modeT > 1 && !this.said && dP < 60) { this.said = true; g.civVoice(this, 'look'); }
+        if (this.modeT > 40 + rnd() * 30) { this.said = false; this.setMode('idle'); }
+        break;
+      }
       case 'mob': {
-        if (!P || Math.hypot(P.x - this.x, P.z - this.z) > 220) { this.setMode('idle'); break; }
+        if (!P || dP > 220) { this.setMode('idle'); break; }
         // a ring round the tank, each to his own place in it; shouting and shaking their fists
         const px = P.x + Math.sin(this.ringA) * this.ringR, pz = P.z + Math.cos(this.ringA) * this.ringR;
         const d = Math.hypot(px - this.x, pz - this.z);
         if (d > 2.5) { this.dest = { x: px, z: pz }; this.gait = d > 12 ? 'run' : 'walk'; } else this.dest = null;
         this.threat = { x: P.x, z: P.z };
         this.stance = 'wave';
-        if (this.modeT > 1 && rnd() < dt * 0.15) g.crowdNoise(this);
+        if (this.modeT > 1 && rnd() < dt * 0.15) { if (rnd() < 0.5) g.crowdNoise(this); else g.civVoice(this, 'angry'); }
         break;
       }
       case 'flee':
         this.gait = 'run';
-        if (!this.dest || this.modeT > 9) { this.setMode('cower'); this.dest = null; this.cowerT = 4 + rnd() * 8; }
+        if (!this.dest || this.modeT > 9) { this.setMode('cower'); this.dest = null; this.cowerT = (pe.temper === 'timid' ? 8 : 4) + rnd() * 8; }
         break;
-      case 'cower':
+      case 'cower': // down low, crying or praying
         this.stance = 'crouch';
         this.cowerT -= dt;
+        if (rnd() < dt * 0.12) g.civVoice(this, pe.age === 'child' || pe.temper === 'timid' || pe.sex === 'f' ? 'cry' : 'god');
         if (this.cowerT <= 0 && this.supp < 0.2) { this.home = { x: this.x, z: this.z }; this.setMode('idle'); }
         break;
+      case 'mourn': { // kneeling by the dead, keening
+        const b = this.body;
+        if (!b || !b.model.visible || this.modeT > 25 + rnd() * 20) { this.body = null; this.setMode('idle'); break; }
+        const d = Math.hypot(b.cx - this.x, b.cz - this.z);
+        if (d > 1.4) { this.dest = { x: b.cx + 0.8, z: b.cz }; this.gait = 'walk'; this.stance = 'stand'; }
+        else { this.dest = null; this.threat = { x: b.cx, z: b.cz }; this.stance = 'mourn'; if (rnd() < dt * 0.2) g.civVoice(this, pe.sex === 'f' && pe.age !== 'child' ? 'wail' : 'cry'); }
+        break;
+      }
       case 'wounded':
         this.stance = 'woundedLie'; this.gait = 'woundedCrawl'; this.lie = HALF_PI;
+        if (rnd() < dt * 0.15) g.civVoice(this, rnd() < 0.5 ? 'help' : 'pain');
         break;
       case 'down':
         this.stance = 'down'; this.dest = null;
@@ -440,6 +518,39 @@ export class Soldier {
       default: this.setMode('idle');
     }
     this.move(dt);
+  }
+
+  /** Stop for a word with someone close by: a little circle, facing in. */
+  joinChat() {
+    const g = this.game;
+    for (const o of g.soldiers) {
+      if (o === this || !o.civ || !o.alive || o.persona.age === 'child' || (o.mode !== 'idle' && o.mode !== 'chat')) continue;
+      if (Math.hypot(o.x - this.x, o.z - this.z) > 12) continue;
+      let c = o.chat;
+      if (!c) { c = o.chat = { x: (o.x + this.x) / 2, z: (o.z + this.z) / 2, r: 1.1, who: [o], until: 25 + rnd() * 40, speaker: o }; o.chatA = rnd() * TAU; o.setMode('chat'); }
+      if (c.who.length >= 4) continue;
+      c.who.push(this); this.chat = c;
+      this.chatA = (o.chatA ?? 0) + (TAU / (c.who.length)) * (c.who.length - 1) + 0.3;
+      c.r = 0.8 + c.who.length * 0.25;
+      this.setMode('chat');
+      return true;
+    }
+    return false;
+  }
+  leaveChat() {
+    const c = this.chat;
+    if (!c) return;
+    c.who = c.who.filter((o) => o !== this);
+    if (c.speaker === this) c.speaker = c.who[0];
+    this.chat = null;
+  }
+  /** Someone dead close by, once it has gone quiet: go to them. */
+  findDead() {
+    for (const o of this.game.soldiers) {
+      if (o.alive || !o.civ || !o.model.visible || o.air || o.mourners >= 2) continue;
+      if (Math.hypot(o.cx - this.x, o.cz - this.z) < 30) { this.body = o; o.mourners = (o.mourners || 0) + 1; this.setMode('mourn'); return true; }
+    }
+    return false;
   }
 
   setMode(m) { this.mode = m; this.modeT = 0; }
@@ -616,7 +727,7 @@ export class Soldier {
       if (dist < 0.3) this.dest = null;
       else {
         const gt = this.mode === 'prone' ? 'crawl' : this.mode === 'wounded' ? 'woundedCrawl' : this.gait;
-        const sp = SPEED[gt] * (this.wound === 'leg' && gt !== 'woundedCrawl' ? 0.5 : 1);
+        const sp = SPEED[gt] * (this.wound === 'leg' && gt !== 'woundedCrawl' ? 0.5 : 1) * (gt === 'run' || gt === 'crouchRun' ? this.runPace : this.pace);
         let want = Math.atan2(dx, dz);
         // round a building in the way: along its wall, keeping to one side till clear
         const B = g.world.buildings, look = Math.min(0.9, dist), free = (a) => !hitBuilding(B, this.x + Math.sin(a) * look, this.z + Math.cos(a) * look, 0.25);
@@ -637,7 +748,7 @@ export class Soldier {
         if (hitBuilding(g.world.buildings, nx, nz, 0.25)) { if (dist < 1.5) this.dest = null; }
         else {
           this.x = nx; this.z = nz; this.moving = true;
-          this.ph += step / STRIDE[gt] * TAU;
+          this.ph += step / (STRIDE[gt] * this.size) * TAU;
           this.setState(gt, gt === 'crawl' || gt === 'woundedCrawl' ? 0.5 : 0.2);
           // hurdle low rocks and scrub in the way
           if ((gt === 'run' || gt === 'crouchRun') && this.jumpCd <= 0) {
@@ -692,6 +803,7 @@ export class Soldier {
     this.supp = Math.min(8, this.supp + amount);
     if (fx !== undefined && !this.target) this.threat = { x: fx, z: fz };
     if (amount > 0.3) this.flinch = Math.max(this.flinch, Math.min(1, amount));
+    if (this.civ && amount > 1.2) this.game.civVoice(this, 'gasp');
   }
 
   // ---- hits, blasts, death ------------------------------------------------------------------------
@@ -709,6 +821,7 @@ export class Soldier {
     if (info.p) { g.effects.blood(info.p, dir, heavy ? 2 : 1); play('body_hit', { at: info.p, ref: 12, vol: heavy ? 0.9 : 0.6 }); }
     this.flinch = 1;
     this.supp = Math.min(8, this.supp + 2);
+    if (this.civ && this.hp > 0) g.civVoice(this, this.persona.age === 'child' ? 'scream' : 'pain', true);
     if (this.hp <= 0) {
       if ((part === 'leg' || part === 'arm') && rnd() < (heavy ? 0.7 : 0.28)) this.sever(part + side, dir, heavy ? 7 : 4);
       // a heavy round throws him back
@@ -808,7 +921,7 @@ export class Soldier {
   /** Leave the ground: 'jump' (a hurdle), 'dive' (to the ground) or 'thrown' (by a blast). */
   launch(kind, vx, vy, vz, pv = 0, rv = 0) {
     const p = this.pose;
-    const c = bodyPoint(this.x, this.y + p[K.lift], this.z, this.heading, p[K.pitch], p[K.roll], 1.0);
+    const c = bodyPoint(this.x, this.y + p[K.lift] * this.size, this.z, this.heading, p[K.pitch], p[K.roll], this.size);
     this.air = { kind, cx: c.x, cy: c.y + 0.05, cz: c.z, vx, vy, vz, pitch: p[K.pitch], roll: p[K.roll], pv, rv, t: 0 };
     if (kind === 'dive') this.air.pv = (HALF_PI - p[K.pitch]) / 0.42;
     this.jumpCd = kind === 'jump' ? 0.6 : 2.5;
@@ -826,7 +939,7 @@ export class Soldier {
     if (a.kind === 'jump') { a.pitch = 0; }
     if (hitBuilding(g.world.buildings, a.cx, a.cz, 0.3)) { a.cx -= a.vx * dt; a.cz -= a.vz * dt; a.vx *= -0.3; a.vz *= -0.3; }
     const gy = this.floorAt(a.cx, a.cz);
-    const clear = 0.17 + 0.83 * Math.abs(Math.cos(a.pitch) * Math.cos(a.roll));
+    const clear = (0.17 + 0.83 * Math.abs(Math.cos(a.pitch) * Math.cos(a.roll))) * this.size;
     if (a.cy < gy + clear && a.vy < 0) {
       a.cy = gy + clear;
       if (a.kind === 'thrown' && a.vy < -4.5) {
@@ -851,7 +964,7 @@ export class Soldier {
     // it lies the way up it came down
     const p = wrap(a.pitch);
     this.lie = a.kind === 'dive' || p >= 0 ? HALF_PI : -HALF_PI;
-    const c = bodyPoint(0, 0, 0, this.heading, this.lie, 0, 1.0);
+    const c = bodyPoint(0, 0, 0, this.heading, this.lie, 0, this.size);
     this.x = a.cx - c.x; this.z = a.cz - c.z;
     if (this.perch && !hitBuilding([this.perch.b], this.x, this.z, 0.4)) this.perch = null; // off the edge
     this.y = this.floorAt(this.x, this.z);
@@ -888,7 +1001,7 @@ export class Soldier {
   // ---- the figure ---------------------------------------------------------------------------------
 
   animate(dt) {
-    const o = { ph: this.ph, t: this.t, aim: this.aimPitch, rpg: this.rpg, seed: this.seed, lie: this.lie, unarmed: this.civ };
+    const o = { ph: this.ph, t: this.t, aim: this.aimPitch, rpg: this.rpg, seed: this.seed, lie: this.lie, unarmed: this.civ, elder: this.persona && this.persona.age === 'elder' };
     poseFor(this.state, o, this.goal);
     this.blend = Math.min(1, this.blend + dt / this.blendDur);
     const w = this.curve ? this.blend * this.blend : smooth(this.blend);
@@ -914,21 +1027,23 @@ export class Soldier {
     let rx, ry, rz;
     if (this.air) {
       // the centre flies; the feet follow it round
-      const c = bodyPoint(0, 0, 0, this.heading, P[K.pitch], P[K.roll], 1.0);
+      const c = bodyPoint(0, 0, 0, this.heading, P[K.pitch], P[K.roll], this.size);
       rx = this.air.cx - c.x; ry = this.air.cy - c.y; rz = this.air.cz - c.z;
-    } else { rx = this.x; ry = this.y + P[K.lift] - this.sink; rz = this.z; }
+    } else { rx = this.x; ry = this.y + P[K.lift] * this.size - this.sink; rz = this.z; }
     m.position.set(rx, ry, rz);
     m.rotation.set(P[K.pitch], this.heading, P[K.roll]);
     // where it can be hit, seen and aimed at
-    const c = bodyPoint(rx, ry, rz, this.heading, P[K.pitch], P[K.roll], 1.05);
+    const S = this.size;
+    const c = bodyPoint(rx, ry, rz, this.heading, P[K.pitch], P[K.roll], 1.05 * S);
     this.cx = c.x; this.cy = c.y; this.cz = c.z;
     const crouch = Math.max(0, P[K.spX]) * 0.35;
-    const e = bodyPoint(rx, ry, rz, this.heading, P[K.pitch], P[K.roll], 1.58 - crouch);
+    const e = bodyPoint(rx, ry, rz, this.heading, P[K.pitch], P[K.roll], (1.58 - crouch) * S);
     this.ex = e.x; this.ey = e.y; this.ez = e.z;
     const cap = this.cap;
-    bodyPoint(rx, ry, rz, this.heading, P[K.pitch], P[K.roll], 0.12, tmpA);
+    bodyPoint(rx, ry, rz, this.heading, P[K.pitch], P[K.roll], 0.12 * S, tmpA);
     cap.ax = tmpA.x; cap.ay = Math.max(tmpA.y, groundHeight(tmpA.x, tmpA.z) + 0.08); cap.az = tmpA.z;
-    bodyPoint(rx, ry, rz, this.heading, P[K.pitch], P[K.roll], 1.7 - crouch, tmpA);
+    bodyPoint(rx, ry, rz, this.heading, P[K.pitch], P[K.roll], (1.7 - crouch) * S, tmpA);
+    cap.r = 0.3 * S * this.girth;
     cap.bx = tmpA.x; cap.by = tmpA.y; cap.bz = tmpA.z;
   }
 
@@ -936,6 +1051,36 @@ export class Soldier {
   get lying() { return LYING.has(this.state); }
 }
 const tmpA = {};
+
+/** Who a civilian is: { age ('child', 'teen', 'adult', 'elder'), sex ('m', 'f'), temper ('calm',
+ *  'timid', 'curious', 'angry', 'playful'), nerve (how much danger before running), social (how
+ *  ready to stop and talk), hurry, hp (× a man's), voice (pitch) }. Sets the figure's size and
+ *  build, pace and outfit on s. o.outfit is the place's ('civ' Somali, 'civB' Balkan, 'civA' Iraqi). */
+export function makePersona(s, o = {}) {
+  const r = rnd();
+  const age = r < 0.2 ? 'child' : r < 0.3 ? 'teen' : r < 0.86 ? 'adult' : 'elder';
+  const sex = rnd() < 0.5 ? 'f' : 'm';
+  let temper;
+  if (age === 'child') temper = rnd() < 0.8 ? 'playful' : 'timid';
+  else if (age === 'elder') temper = rnd() < 0.65 ? 'calm' : rnd() < 0.5 ? 'timid' : 'angry';
+  else { const t = rnd(); temper = o.mob ? 'angry' : t < 0.38 ? 'calm' : t < 0.6 ? 'timid' : t < (age === 'teen' ? 0.9 : 0.82) ? 'curious' : 'angry'; }
+  const span = (a, b) => a + rnd() * (b - a);
+  s.size = age === 'child' ? span(0.52, 0.72) : age === 'teen' ? span(0.84, 0.96) : sex === 'f' ? span(0.89, 1.0) : span(0.95, 1.09);
+  s.girth = age === 'child' ? span(0.92, 1.02) : span(0.84, age === 'elder' ? 1.2 : 1.32);
+  s.pace = age === 'elder' ? span(0.55, 0.72) : age === 'child' ? span(1.1, 1.3) : span(0.85, 1.12) / Math.sqrt(s.girth);
+  s.runPace = age === 'elder' ? span(0.45, 0.6) : age === 'child' ? span(0.8, 0.95) : span(0.85, 1.08) / s.girth;
+  const base = o.outfit || 'civ';
+  s.kind = sex === 'f' ? base + 'F' : base;
+  s.mob = !!o.mob || temper === 'angry';
+  return {
+    age, sex, temper,
+    nerve: { timid: 0.3, calm: 0.6, curious: 0.75, angry: 1.1, playful: 0.4 }[temper],
+    social: age === 'child' ? 0 : temper === 'calm' ? 0.8 : temper === 'curious' ? 0.6 : 0.4,
+    hurry: rnd() < 0.2 && age !== 'elder',
+    hp: age === 'child' ? 0.5 : age === 'elder' ? 0.7 : 0.9,
+    voice: age === 'child' ? span(1.12, 1.3) : age === 'elder' ? span(0.86, 0.94) : sex === 'f' ? span(0.98, 1.1) : span(0.88, 1.02),
+  };
+}
 
 // ------------------------------------------------------------------------------------------------
 // Severed limbs: they fly, tumble, bounce, bleed a little, lie a while, then sink away.

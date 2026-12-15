@@ -138,6 +138,22 @@ function makeSynth() {
   let cr1 = 0, cr2 = 0;
   synth.crowd_shouting = render(3.5, (t) => { cr1 = cr1 * 0.97 + noise() * 0.03; return cr1 * 6 * (0.6 + 0.4 * Math.sin(t * 7.3) * Math.sin(t * 3.1)) * Math.min(1, t * 3, (3.5 - t) * 2); });
   synth.crowd_panic = render(2.8, (t) => { cr2 = cr2 * 0.9 + noise() * 0.1; return cr2 * 2.5 * Math.min(1, t * 4, (2.8 - t) * 2) + Math.sin(TAU * (900 + 300 * Math.sin(t * 9)) * t) * 0.12 * Math.max(0, Math.sin(t * 2.3)); });
+  // civilians' wordless sounds: a voice-like tone (a pitch with a vowel's buzz), shaped
+  const voc = (f0, t, bright = 1) => { const ph = TAU * f0 * t; return Math.sin(ph) * 0.5 + Math.sin(ph * 2) * 0.25 * bright + Math.sin(ph * 3) * 0.15 * bright + noise() * 0.04; };
+  const PITCH = { m: 130, f: 230, kid: 330 };
+  for (const [w, f0] of Object.entries(PITCH)) {
+    // laughing: "ha-ha-ha-ha", each a little lower
+    synth[`civ_laugh_${w}`] = render(1.3, (t) => { const k = Math.floor(t / 0.17), u = t - k * 0.17; return k < 6 && u < 0.11 ? voc(f0 * (1.25 - k * 0.04), t) * Math.sin(Math.PI * u / 0.11) * 0.6 : 0; });
+    // crying: sobs, gulping breaths between
+    synth[`civ_cry_${w}`] = render(2.8, (t) => { const k = Math.floor(t / 0.7), u = t - k * 0.7; return u < 0.45 ? voc(f0 * (1.3 - u * 0.5), t, 0.6) * Math.sin(Math.PI * u / 0.45) * 0.5 : noise() * 0.06 * Math.sin(Math.PI * (u - 0.45) / 0.25); });
+    // a scream: high, trembling, falling away
+    synth[`civ_scream_${w}`] = render(1.1, (t) => voc(f0 * 2.6 * (1 + 0.03 * Math.sin(t * 38)) * (1 - t * 0.12), t, 1.4) * Math.min(1, t * 20) * Math.exp(-t * 1.4) * 0.7);
+  }
+  for (const [w, f0] of [['m', 110], ['f', 200]]) synth[`civ_pain_${w}`] = render(1.8, (t) => voc(f0 * (1.15 - t * 0.12), t, 0.5) * Math.sin(Math.PI * Math.min(1, t / 1.8)) * 0.5);
+  synth.civ_wail_f = render(3.5, (t) => voc(300 * (1 + 0.08 * Math.sin(t * 50)) * (1 + 0.1 * Math.sin(t * 1.5)), t, 1.2) * Math.min(1, t * 4, (3.5 - t) * 2) * 0.5); // a keening trill
+  let gb = 0;
+  synth.civ_gasp = render(0.5, (t) => { gb = gb * 0.7 + noise() * 0.3; return gb * Math.sin(Math.PI * Math.min(1, t / 0.35)) * 0.8 * (t < 0.35 ? 1 : 0); });
+  synth.civ_cough = render(1.1, (t) => { const k = Math.floor(t / 0.35), u = t - k * 0.35; return k < 3 && u < 0.16 ? noise() * Math.exp(-u * 18) * 1.2 + voc(150, t, 0.3) * Math.exp(-u * 25) * 0.3 : 0; });
   synth.fire_crackle = render(2.5, () => noise() * 0.08 + (Math.random() < 0.004 ? 0.9 : 0) * noise());
   synth.crush = render(0.8, (t) => noise() * Math.exp(-t * 6) * 0.6 * (Math.random() < 0.05 ? 2 : 1));
   synth.laser = render(0.35, (t) => Math.sin(TAU * 2200 * t) * 0.25 * (t < 0.12 || (t > 0.18 && t < 0.3) ? 1 : 0));

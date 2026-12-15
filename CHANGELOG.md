@@ -1,5 +1,25 @@
 # Changelog
 
+## 0.8.0
+- The streets are full of people, and every one is somebody: children, teenagers, adults and
+  elders, men and women, short and tall, thin and heavy. Children dart about, elders walk slowly
+  with a stoop. Women in Mogadishu wear bright dresses and headscarves, in the desert town the
+  black abaya, men there the dishdasha and keffiyeh; the Balkan villagers dress plainly; the old
+  are grey.
+- They have tempers too. The calm go about their business and stop to talk in little groups,
+  taking turns, hands going, now and then a laugh. The curious come to look at your tank from a
+  safe distance and point it out (and back off if you come close). The angry mob it. The timid run
+  at the first shot. Children play, chasing each other about.
+- When the shooting starts: screams, someone shouting "Run!", mothers calling their children in.
+  They run, then crouch down, crying or praying. The wounded crawl and call for help. Once it's
+  quiet, people come back to kneel by the dead and mourn them. In the smoke of a fire they cough;
+  a blast close by makes them gasp; old men mutter as the tank goes by.
+- They speak the language of the place: Somali in Mogadishu, Bosnian in the Balkans, Albanian in
+  Kosovo, Iraqi Arabic in the desert town, where townspeople now fill the streets too (Town
+  Assault, The Breach).
+- 54 new sounds to record (placeholders for the cries, screams and laughs until then): see
+  docs/CIVILIANS.md, the dialogue sheet, with every line, what it means and when it's heard.
+
 ## 0.7.2
 - Shells striking armour recorded (five takes): the clang and ring of a hit on a tank.
 - Ricochets recorded: tank rounds glancing off armour (five takes), and bullets pinging and

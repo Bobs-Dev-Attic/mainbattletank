@@ -549,6 +549,8 @@ const BOOT = '#3a3226';
 const SHIRTS = ['#d9d2c0', '#8a2e26', '#2f4f6f', '#c9b04a', '#3f5f3f', '#6a4a7a', '#e8e4dc', '#b0703a'];
 const PANTS = ['#3a3a40', '#6a5a40', '#2a3a5a', '#4a4a3a', '#5a3a30', '#8a8070'];
 const DULL = ['#5a5a52', '#6a5a48', '#3f4a5a', '#7a6a5a', '#4a4038', '#8a7a68'];
+const BRIGHT = ['#d8602a', '#c8283a', '#e8b030', '#2a8a5a', '#6a3a8a', '#2a6aa8', '#e07aa0', '#8aa83a'];
+const SCARVES = ['#3a2a5a', '#c84a2a', '#2a5a8a', '#e0c060', '#1e1e1e', '#8a2a4a', '#e8e0d0', '#4a7a3a'];
 /** Who the figure is: the army's soldiers, the Balkan militias, Somalia's gunmen, and civilians
  *  (unarmed). v picks a variant (clothes). */
 export function outfitOf(kind, v = 0) {
@@ -556,7 +558,15 @@ export function outfitOf(kind, v = 0) {
     case 'balkan': return { cloth: '#55603f', trouser: '#4c563a', vest: '#3f4632', pack: true, head: 'helmet', hat: '#4a5336', skin: '#c49a7a' };
     case 'militia': return { cloth: SHIRTS[v % SHIRTS.length], trouser: PANTS[v % PANTS.length], vest: v % 3 === 0 ? '#4a4030' : null, head: v % 2 ? 'wrap' : 'hair', hat: v % 4 === 1 ? '#c8b89a' : '#e0d8c4', skin: '#4a3022' };
     case 'civ': return { cloth: SHIRTS[(v * 3) % SHIRTS.length], trouser: PANTS[(v * 5) % PANTS.length], head: v % 3 === 0 ? 'wrap' : 'hair', hat: ['#d8c0a0', '#6a3a5a', '#2a4a7a', '#e0d8c4'][v % 4], skin: '#4a3022', robe: v % 3 === 0, unarmed: true };
-    case 'civB': return { cloth: DULL[v % DULL.length], trouser: DULL[(v + 2) % DULL.length], head: v % 4 === 0 ? 'wrap' : 'hair', hat: '#6a6058', skin: '#c49a7a', robe: v % 4 === 0, unarmed: true };
+    case 'civB': return { cloth: DULL[v % DULL.length], trouser: DULL[(v + 2) % DULL.length], head: v % 4 === 0 ? 'wrap' : 'hair', hat: '#6a6058', skin: '#c49a7a', robe: v % 4 === 0, unarmed: true, hair: '#4a3628' };
+    // Somali women: a headscarf and a long, bright dress
+    case 'civF': return { cloth: BRIGHT[v % BRIGHT.length], trouser: BRIGHT[v % BRIGHT.length], head: 'scarf', hat: SCARVES[v % SCARVES.length], skin: '#4a3022', robe: true, unarmed: true };
+    // Balkan women: a skirt and cardigan; a headscarf, or long hair
+    case 'civBF': return { cloth: DULL[(v + 3) % DULL.length], trouser: DULL[(v + 1) % DULL.length], head: v % 3 === 0 ? 'scarf' : 'long', hat: ['#7a3a3a', '#4a4a6a', '#6a6a5a'][v % 3], skin: '#d0a888', robe: true, unarmed: true, hair: ['#3a2a1e', '#6a4a2e', '#2a2420'][v % 3] };
+    // Iraqi men: a dishdasha, and a keffiyeh or bare-headed
+    case 'civA': return { cloth: ['#e8e4dc', '#bdb6a8', '#8a8478', '#d8cfbe'][v % 4], trouser: ['#e8e4dc', '#bdb6a8', '#8a8478', '#d8cfbe'][v % 4], head: v % 2 ? 'keffiyeh' : 'hair', hat: v % 4 === 1 ? '#c8c0b8' : '#e8e0d8', skin: '#a8805e', robe: true, unarmed: true, hair: '#1a1410' };
+    // Iraqi women: the black abaya
+    case 'civAF': return { cloth: '#1c1a1a', trouser: '#1c1a1a', head: 'scarf', hat: '#151414', skin: '#a8805e', robe: true, unarmed: true };
     default: return { cloth: '#7c6f4e', trouser: C.khaki, vest: '#62573c', pack: true, head: 'helmet', hat: C.green2, skin: '#a07a5a' };
   }
 }
@@ -572,7 +582,12 @@ function soldierParts(rpg, o = outfitOf('army')) {
   add(box(0.19, 0.22, 0.21, { y: 1.58, z: 0.01 }), o.skin, 'head');
   if (o.head === 'helmet') add(box(0.27, 0.11, 0.29, { y: 1.71 }), o.hat, 'head');
   else if (o.head === 'wrap') { add(box(0.22, 0.12, 0.24, { y: 1.7 }), o.hat, 'head'); add(box(0.08, 0.2, 0.05, { y: 1.55, z: -0.13 }), o.hat, 'head'); }
-  else add(box(0.2, 0.06, 0.22, { y: 1.69 }), '#1a1410', 'head'); // short black hair
+  else if (o.head === 'scarf') { // a headscarf, round the face and down over the shoulders
+    add(box(0.24, 0.27, 0.23, { y: 1.6, z: -0.02 }), o.hat, 'head');
+    add(box(0.36, 0.24, 0.16, { y: 1.4, z: -0.06 }), o.hat, 'spine');
+  } else if (o.head === 'keffiyeh') { add(box(0.23, 0.11, 0.25, { y: 1.71 }), o.hat, 'head'); add(box(0.24, 0.28, 0.08, { y: 1.55, z: -0.12 }), o.hat, 'head'); add(box(0.22, 0.03, 0.24, { y: 1.67 }), '#1a1a1a', 'head'); }
+  else if (o.head === 'long') { add(box(0.21, 0.07, 0.23, { y: 1.69 }), o.hair || '#1a1410', 'head'); add(box(0.21, 0.3, 0.07, { y: 1.53, z: -0.1 }), o.hair || '#1a1410', 'head'); }
+  else add(box(0.2, 0.06, 0.22, { y: 1.69 }), o.hair || '#1a1410', 'head'); // short hair
   for (const [sx, s] of [[0.25, 'L'], [-0.25, 'R']]) {
     add(box(0.11, 0.3, 0.12, { x: sx, y: 1.26 }), o.cloth, 'ua' + s);
     add(box(0.1, 0.27, 0.1, { x: sx, y: 0.98 }), o.unarmed && !o.robe ? o.skin : o.cloth, 'fa' + s);
@@ -597,11 +612,13 @@ function soldierParts(rpg, o = outfitOf('army')) {
 }
 
 const soldierGeoms = {};
-function soldierGeom(rpg, kind = 'army', v = 0) {
-  const k = `${kind}:${v}:${rpg ? 'rpg' : 'rifle'}`;
+function soldierGeom(rpg, kind = 'army', v = 0, grey = false) {
+  const k = `${kind}:${v}:${rpg ? 'rpg' : 'rifle'}${grey ? ':grey' : ''}`;
   if (soldierGeoms[k]) return soldierGeoms[k];
   const p = new Parts();
-  for (const [g, c, b] of soldierParts(rpg, outfitOf(kind, v))) {
+  const o = outfitOf(kind, v);
+  if (grey) o.hair = '#c8c4bc'; // an old man's, or woman's, grey hair
+  for (const [g, c, b] of soldierParts(rpg, o)) {
     p.add(g, c);
     const n = p.list[p.list.length - 1].attributes.position.count, bi = BONE_NAMES.indexOf(b);
     const idx = new Uint16Array(n * 4), w = new Float32Array(n * 4);
@@ -613,7 +630,7 @@ function soldierGeom(rpg, kind = 'army', v = 0) {
 }
 
 /** A soldier: { root (Group: place and turn it), mesh (SkinnedMesh), bones: { name: Bone } }. */
-export function makeSoldier(rpg, kind = 'army', v = 0) {
+export function makeSoldier(rpg, kind = 'army', v = 0, grey = false) {
   const bones = {};
   for (const n of BONE_NAMES) {
     const d = SOLDIER_BONES[n], b = new THREE.Bone();
@@ -623,7 +640,7 @@ export function makeSoldier(rpg, kind = 'army', v = 0) {
     bones[n] = b;
     if (d.parent) bones[d.parent].add(b);
   }
-  const mesh = new THREE.SkinnedMesh(soldierGeom(rpg, kind, v), PAINT);
+  const mesh = new THREE.SkinnedMesh(soldierGeom(rpg, kind, v, grey), PAINT);
   mesh.add(bones.hips);
   mesh.updateMatrixWorld(true);
   mesh.bind(new THREE.Skeleton(BONE_NAMES.map((n) => bones[n])));

@@ -4,7 +4,7 @@
 import { groundHeight, FLATS } from './terrain.js';
 import { hitBuilding, collapse } from './world.js';
 import { Parts, PAINT, box, cyl } from './geom.js';
-import { platoon as platoonAt, enemy, squadOf, aliveRed, playerDead, mmss, radioCall } from './missions.js';
+import { townsfolk as desertFolk, platoon as platoonAt, enemy, squadOf, aliveRed, playerDead, mmss, radioCall } from './missions.js';
 
 const rnd = Math.random;
 
@@ -147,6 +147,7 @@ export const CAMPAIGN_MISSIONS = {
       // the dug-in line: hulls down, turrets south, holding their fire till we close or they're found
       for (const [k, x, z] of [['enemyTank', -260, -230], ['enemyTank', -90, -260], ['ifv', 60, -240], ['enemyTank', 200, -250], ['ifv', 330, -210], ['enemyTank', 450, -180]]) enemy(g, k, x, z, null, Math.PI).holdFire = true;
       for (const [x, z] of [[-180, -220], [120, -230], [380, -200]]) squadOf(g, x, z, 5, 2);
+      desertFolk(g, 18); // the town on the way north
       waypoints(g, [{ x: 0, z: 420, r: 70, label: 'OBJECTIVE NORTH' }]);
     },
     update(g) {
@@ -376,7 +377,7 @@ export const CAMPAIGN_MISSIONS = {
   yu_village: {
     name: 'THE VILLAGE ON THE HILL',
     brief: 'Kosovo, 1999. A paramilitary unit with armour holds the village and is burning it. Clear it, and spare the people still hiding there.',
-    theatre: 'balkans', weather: 'overcast', station: 'gunner', support: true,
+    theatre: 'balkans', weather: 'overcast', station: 'gunner', support: true, lang: 'sq', // Kosovo
     setup(g) {
       platoon(g, -60, -320, headTo(-60, -320, FLATS[0].x, FLATS[0].z));
       const v = FLATS[0];

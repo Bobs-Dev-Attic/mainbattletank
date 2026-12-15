@@ -47,6 +47,14 @@ export function squadOf(g, x, z, n, rpgs, o) {
   return out;
 }
 
+/** Townspeople (Iraqi) in the streets of the desert town. */
+export function townsfolk(g, n, outfit = 'civA') {
+  for (let i = 0; i < n; i++) {
+    const [px, pz] = clear(g, (rnd() - 0.5) * 380, (rnd() - 0.5) * 380, 20);
+    g.addCivilian(px, pz, { outfit });
+  }
+}
+
 export const aliveRed = (g, f = () => true) => g.units.filter((u) => u.side === 'red' && u.alive && f(u)).length + g.soldiers.filter((s) => s.alive && s.side === 'red' && f(s)).length;
 export const playerDead = (g) => !g.player.alive && { win: false, text: 'Your tank was knocked out. The crew bailed out under fire.' };
 export const mmss = (t) => `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, '0')}`;
@@ -256,6 +264,7 @@ export const MISSIONS = {
       platoon(g, 0, -620, 0);
       g.squad.formation = 'wedge';
       for (const [x, z] of [[-60, -150], [80, -120], [0, 60], [-150, 40], [140, 90], [-40, 180], [60, -40]]) squadOf(g, x, z, 4, 1 + (rnd() < 0.5 ? 1 : 0));
+      townsfolk(g, 26); // the people who live there, still in the streets
       for (const [x, z] of [[-30, -200], [120, 20], [-120, 140]]) enemy(g, 'truck', x, z, [{ x: x + 40, z: z - 60, speed: 0.3 }], 0);
       for (const [x, z] of [[40, 160], [-170, -60]]) enemy(g, 'ifv', x, z, null, Math.PI);
       enemy(g, 'enemyTank', 10, 260, null, Math.PI);
