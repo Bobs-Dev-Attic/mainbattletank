@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.18.1
+- Vehicles no longer float. Driven fast over a hilltop or down a slope, a tank used to sail off
+  the ground and drift slowly back down, sometimes from tens of metres up. Now its suspension
+  keeps the tracks on the ground as it follows the slope down, and if it does leave the ground
+  over a sharp crest it drops back at once.
+- On flat ground and roads, the ride is unchanged.
+
 ## 0.18.0
 - The stone bridge is solid. Its ramps are sheer-sided embankments, and its piers and abutments
   stand in the river: drive at the side of a ramp where it's too high and the tank stops dead

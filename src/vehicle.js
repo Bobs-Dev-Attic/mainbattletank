@@ -85,6 +85,7 @@ export function settle(st, ground) {
   st.roll = clamp(Math.atan2((fl + bl - fr - br) / 2, 2 * S.wheelX), -0.6, 0.6);
   st.pitch = clamp(Math.atan2((fl + fr - bl - br) / 2, zf - zb), -0.6, 0.6);
   st.y = (fl + fr + bl + br) / 4;
+  st.gPrevOk = false;
   for (let i = 0; i < 40; i++) suspension(st, ground, 0.05, 0, 0);
   st.vy = 0; st.pitchVel = 0; st.rollVel = 0;
 }
@@ -159,17 +160,35 @@ export function drive(st, inp, dt, ground) {
   suspension(st, ground, dt, a, st.speed * st.yawRate);
 }
 
+const GRATE = 8; // m/s: the fastest the ground under a wheel is taken to rise or fall
+
 /** The torsion bars, the hull's bounce, pitch and roll. aLong: forward acceleration; aLat:
  *  lateral (centripetal, toward +x when turning left). */
 export function suspension(st, ground, dt, aLong, aLat) {
   const S = st.spec, n = S.wheelZ.length;
   const ch = Math.cos(st.heading), sh = Math.sin(st.heading);
-  // ground under every wheel (sampled once per step)
+  // ground under every wheel (sampled once per step), and how fast it's rising or falling under
+  // it as the vehicle moves: what the dampers work against
+  const gL = st.ground.L, gR = st.ground.R;
+  const pL = st.gPrevL ||= new Float32Array(n), pR = st.gPrevR ||= new Float32Array(n);
+  const fresh = !st.gPrevOk || dt <= 0;
+  let gHeave = 0, gPitch = 0, gRoll = 0, zz = 0;
   for (let k = 0; k < n; k++) {
     const z = S.wheelZ[k];
-    st.ground.L[k] = ground(st.x + S.wheelX * ch + z * sh, st.z - S.wheelX * sh + z * ch);
-    st.ground.R[k] = ground(st.x - S.wheelX * ch + z * sh, st.z + S.wheelX * sh + z * ch);
+    gL[k] = ground(st.x + S.wheelX * ch + z * sh, st.z - S.wheelX * sh + z * ch);
+    gR[k] = ground(st.x - S.wheelX * ch + z * sh, st.z + S.wheelX * sh + z * ch);
+    if (!fresh) {
+      // (a step up a wall's face is a jolt, not a launch)
+      const rl = clamp((gL[k] - pL[k]) / dt, -GRATE, GRATE), rr = clamp((gR[k] - pR[k]) / dt, -GRATE, GRATE);
+      gHeave += rl + rr; gPitch += (rl + rr) * z; gRoll += (rl - rr) * S.wheelX; zz += z * z;
+    }
+    pL[k] = gL[k]; pR[k] = gR[k];
   }
+  st.gPrevOk = true;
+  // the ground plane's own motion under the hull: rising, pitching, rolling (least squares)
+  gHeave /= 2 * n;
+  gPitch = zz > 0 ? Math.atan(gPitch / (2 * zz)) : 0;
+  gRoll = Math.atan(gRoll / (2 * n * S.wheelX * S.wheelX));
   // the hull as a mass on 2n springs, per unit mass: stiffness so that the wheels sit at rest
   // under 1 g
   const k1 = G / (2 * n * S.down);
@@ -201,10 +220,17 @@ export function suspension(st, ground, dt, aLong, aLat) {
         F += f; Tp += f * z; Tr += f * xs;
       }
     }
-    // damping (on the hull's motion)
-    F -= cv * st.vy;
-    Tp -= cv * Ip * 0.9 * st.pitchVel;
-    Tr -= cv * Ir * 1.3 * st.rollVel;
+    // the dampers: they act through the wheels on the ground, against the hull's motion relative
+    // to the ground under them (so it follows a slope down as readily as up); in the air there's
+    // nothing for them to push on, and it falls
+    const cf = Math.min(1, (st.touchL + st.touchR) / n);
+    if (cf > 0) {
+      const springs = F + G;
+      const damp = -cv * cf * (st.vy - gHeave);
+      F = -G + Math.max(0, springs + damp); // the ground pushes; it can't pull
+      Tp -= cv * cf * Ip * 0.9 * (st.pitchVel - gPitch);
+      Tr -= cv * cf * Ir * 1.3 * (st.rollVel - gRoll);
+    }
     st.vy += F * h;
     st.y += st.vy * h;
     st.pitchVel += (Tp / Ip) * h;

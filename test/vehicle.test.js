@@ -80,3 +80,32 @@ describe('turret and stabilizer', () => {
     expect(l.z).toBeCloseTo(6, 1); // +x (left) at heading 90° is toward -z
   });
 });
+
+describe('on and off the ground', () => {
+  it('keeps its tracks on a slope it drives down at speed', () => {
+    const slope = 0.25; // about 14°, falling ahead
+    const ground = (_x, z) => -Math.max(0, z) * Math.tan(slope);
+    const st = createVehicle(SPECS.abrams, 0, -40, 0, ground);
+    let worst = 0;
+    for (let i = 0; i < 300; i++) {
+      drive(st, { throttle: 1, steer: 0 }, 0.05, ground);
+      if (st.z > 20) worst = Math.max(worst, st.y - ground(st.x, st.z));
+    }
+    expect(st.z).toBeGreaterThan(100);
+    expect(worst).toBeLessThan(0.5);
+  });
+
+  it('falls off a ledge under gravity, not floating down', () => {
+    const ground = (_x, z) => (z < 0 ? 0 : -6); // a 6 m drop
+    const st = createVehicle(SPECS.abrams, 0, -30, 0, ground);
+    let tOff = null, tDown = null;
+    for (let i = 0; i < 400 && tDown === null; i++) {
+      drive(st, { throttle: 1, steer: 0 }, 0.05, ground);
+      if (tOff === null && st.z > 4) tOff = i;
+      if (tOff !== null && st.y < -5.5) tDown = i;
+    }
+    // 6 m takes about 1.1 s to fall; floating down at the old 1.8 m/s took over 3 s
+    expect(tDown).not.toBeNull();
+    expect((tDown - tOff) * 0.05).toBeLessThan(2);
+  });
+});
