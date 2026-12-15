@@ -44,6 +44,7 @@ export const SOUNDS = [
   { id: 'bullet_ping', sec: 0.5, prompt: 'bullets hitting steel armour plate, sharp metallic pings and sparks' },
   { id: 'round_pass', sec: 1, prompt: 'supersonic tank round passing close overhead, sharp crack and whoosh' },
   { id: 'brick_debris', sec: 1.5, prompt: 'brick wall bursting apart, bricks and chunks of masonry tumbling and clattering onto the ground, dust, close' },
+  { id: 'glass_break', sec: 1.2, prompt: 'window pane shattering, sharp crash of breaking glass then shards tinkling onto a hard floor, close, outdoors' },
   // ---- fire support ----
   { id: 'shell_incoming', sec: 1.4, prompt: 'artillery shell incoming, falling whistle rising in pitch and loudness, ends abruptly just before impact, outdoors, no explosion' },
   { id: 'jet_pass', sec: 8, prompt: 'A-10 Warthog jet low pass overhead, rising turbofan whine and roar, doppler shift as it passes, fading away, outdoors, desert' },

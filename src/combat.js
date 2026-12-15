@@ -213,8 +213,10 @@ export class Combat {
     } else if (hit.kind === 'dog') {
       hit.dog.kill({ x: r.v.x / sp, y: 0, z: r.v.z / sp });
     } else if (hit.kind === 'brick') {
-      const b = hit.brick.W.b;
-      fx.bulletHit(P, n, 'wall', wallColor(b));
+      // a brick, or part of a house built from its parts (physics.js); glass just breaks
+      const br = hit.brick, b = br.W ? br.W.b : br.b;
+      if (br.kind === 'door') fx.bulletHit(P, n, 'wall', DOOR_C);
+      else if (br.kind !== 'glass') fx.bulletHit(P, n, 'wall', br.kind === 'roof' ? ROOF_C : wallColor(b));
       g.phys.hitBrick(hit.brick, a, P, { x: r.v.x / sp, y: r.v.y / sp, z: r.v.z / sp });
       glance = graze > 0.8 ? 0.25 : 0.05;
     } else if (hit.kind === 'soldier') {
@@ -253,7 +255,7 @@ export class Combat {
       const l = Math.hypot(r.v.x, r.v.y, r.v.z) || 1;
       if (a.splash > 2) { fx.explosion(P, a.splash > 8 ? 1 : 0.6); play('explosion_small', { at: P, ref: 40 }); }
       else { fx.impact(P, 'ground', 1.2); play('impact_ground', { at: P, ref: 30 }); }
-      fx.bricksFrom(P, wallColor(hit.brick.W.b), 8, 7, { x: r.v.x / l, z: r.v.z / l }, 0.15);
+      fx.bricksFrom(P, wallColor(hit.brick.W ? hit.brick.W.b : hit.brick.b), 8, 7, { x: r.v.x / l, z: r.v.z / l }, 0.15);
       g.phys.hitBrick(hit.brick, a, P, { x: r.v.x / l, y: r.v.y / l, z: r.v.z / l });
     } else if (hit.kind === 'dog') {
       hit.dog.kill({ x: r.v.x, y: 0, z: r.v.z });
@@ -303,6 +305,7 @@ function segCylinder(a, b, cx, cz, r, y0, y1) {
 }
 
 const CA = { x: 0, y: 0, z: 0 }, CB = { x: 0, y: 0, z: 0 };
+const DOOR_C = new THREE.Color('#4a3a2a'), ROOF_C = new THREE.Color('#8f8373');
 const POCK = new THREE.Color('#3a2e20'), POCK_WALL = new THREE.Color('#2a2016'), ROCK_C = new THREE.Color('#8f7c62');
 const wallCols = new Map();
 const wallColor = (b) => { let c = wallCols.get(b.color); if (!c) wallCols.set(b.color, (c = new THREE.Color(b.color))); return c; };

@@ -66,6 +66,23 @@ function houseType(kind) {
   return p.geometry();
 }
 
+/** Where a city house's door and windows are, as houseType() draws them, in metres (a: along the
+ *  wall, y: up from the house's foot): physics.js builds the house from parts to this plan. */
+function cityPlan(kind, W, D, H) {
+  const two = kind === 'two', ruin = kind === 'ruin';
+  const wins = [], wh = (two ? 0.14 : 0.24) * H;
+  for (const y of two ? [0.3, 0.72] : [0.55]) for (const x of [-0.3, 0.05, 0.32]) {
+    if (!two && x === -0.3) continue;
+    for (const side of ['+z', '-z']) wins.push({ side, a: x * W, y: y * H, w: 0.11 * W, h: wh });
+    wins.push({ side: '+x', a: x * 0.8 * D, y: y * H, w: 0.11 * D, h: wh });
+  }
+  return {
+    roofY: (ruin ? 0.86 : 0.925) * H, parapet: ruin ? 0 : 0.075 * H, storeys: two ? 2 : 1,
+    roof: ruin ? null : 'flat', roofCol: '#8f8373',
+    door: { a: -0.18 * W, w: 0.14 * W, h: (two ? 0.32 : 0.6) * H }, wins,
+  };
+}
+
 export function buildCity(ctx) {
   const { rnd, roadDist, quality, scene, shadows } = ctx;
   const dense = quality === 'low' ? 0.7 : 1;
@@ -93,7 +110,7 @@ export function buildCity(ctx) {
       const h = two ? 6.3 + rnd() * 0.8 : 3.2 + rnd() * 0.6;
       const x = cx + hx * c + hz * s, z = cz - hx * s + hz * c;
       const turn = rnd() < 0.5 ? 0 : Math.PI; // which way the door faces
-      houses[kind].push({ x, z, hw: w / 2, hd: d / 2, rot: rot + turn, h, hp: 650 + w * d * h * 1.6, alive: true, y: groundHeight(x, z) - 0.2, color: CITY_COLS[Math.floor(rnd() * CITY_COLS.length)], brick: true, scene });
+      houses[kind].push({ x, z, hw: w / 2, hd: d / 2, rot: rot + turn, h, hp: 650 + w * d * h * 1.6, alive: true, y: groundHeight(x, z) - 0.2, color: CITY_COLS[Math.floor(rnd() * CITY_COLS.length)], brick: true, scene, plan: cityPlan(kind, w, d, h) });
       // the yard wall on the lot's street sides, a gateway in one
       wallsAlong(ctx, cx, cz, LOT / 2 - 0.3, rot, ox, oz);
     }
@@ -188,12 +205,17 @@ function villageHouse(ctx, x, z, w, d, rot, o = {}) {
   const burnt = o.burnt;
   p.add(box(w, h, d, { y: h / 2 }), burnt ? '#6e675d' : c);
   p.add(box(w + 0.1, 0.5, d + 0.1, { y: 0.25 }), '#8f8a80'); // stone footing
-  p.add(box(1, 2, 0.06, { x: (rnd() - 0.5) * (w - 2), y: 1, z: d / 2 + 0.02 }), burnt ? '#1c1814' : '#5a3e28');
+  const doorX = (rnd() - 0.5) * (w - 2);
+  p.add(box(1, 2, 0.06, { x: doorX, y: 1, z: d / 2 + 0.02 }), burnt ? '#1c1814' : '#5a3e28');
+  // the plan of it, for physics.js to build it from parts when it's hit
+  const plan = { roofY: h, parapet: 0, storeys: h > 5 ? 2 : 1, roof: null, door: { a: doorX, w: 1, h: 2 }, wins: [], doorCol: burnt ? '#1c1814' : '#5a3e28' };
   for (let fl = 0; fl < (h > 5 ? 2 : 1); fl++) for (let k = 0; k < Math.max(1, Math.floor(w / 2.8)); k++) for (const s of [1, -1]) {
     p.add(box(0.8, 0.9, 0.06, { x: -w / 2 + 1.3 + k * 2.8, y: 1.6 + fl * 2.6, z: s * (d / 2 + 0.02) }), burnt ? '#141210' : '#3a4450');
+    plan.wins.push({ side: s > 0 ? '+z' : '-z', a: -w / 2 + 1.3 + k * 2.8, y: 1.6 + fl * 2.6, w: 0.8, h: 0.9, empty: burnt });
   }
   if (!burnt) {
     const rh = 1.6 + d * 0.12, rc = o.roof || ROOF_COLS[Math.floor(rnd() * ROOF_COLS.length)];
+    Object.assign(plan, { roof: 'gable', rh, roofCol: rc, eave: 0.4, ridge: w + 0.5 });
     p.add(profile([[-d / 2 - 0.4, 0], [d / 2 + 0.4, 0], [0, rh]], w + 0.5, { y: h }), rc);
     if (rnd() < 0.6) p.add(box(0.5, 1.2, 0.5, { x: w * 0.25, y: h + rh * 0.6, z: d * 0.15 }), '#8a7a6a'); // chimney
   } else for (let k = 0; k < 4; k++) p.add(box(0.15, 0.15, d * 0.9, { x: (rnd() - 0.5) * w, y: h - 0.2, rx: (rnd() - 0.5) * 0.5 }), '#2a221c'); // charred beams
@@ -202,7 +224,7 @@ function villageHouse(ctx, x, z, w, d, rot, o = {}) {
   m.position.set(x, y, z); m.rotation.y = rot;
   m.receiveShadow = ctx.shadows; m.castShadow = ctx.shadows;
   scene.add(m);
-  const b = { x, z, hw: w / 2, hd: d / 2, rot, h, hp: 800 + w * d * h * 2, mesh: m, alive: true, y, color: burnt ? '#6e675d' : c, brick: true, tower: o.tower };
+  const b = { x, z, hw: w / 2, hd: d / 2, rot, h, hp: 800 + w * d * h * 2, mesh: m, alive: true, y, color: burnt ? '#6e675d' : c, brick: true, tower: o.tower, plan };
   buildings.push(b);
   if (burnt) ctx.fires.push({ x, y: y + h * 0.5, z, size: 0.5, smoke: 'grey' });
   return b;

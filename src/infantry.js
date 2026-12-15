@@ -10,7 +10,7 @@ import * as THREE from 'three';
 import { makeSoldier, limbGeom } from './models.js';
 import { PAINT } from './geom.js';
 import { groundHeight, lineOfSight } from './terrain.js';
-import { hitBuilding } from './world.js';
+import { hitBuilding, inFootprint } from './world.js';
 import { play } from './audio.js';
 
 const rnd = Math.random;
@@ -358,7 +358,8 @@ export class Soldier {
   /** The floor under (x, z): the ground, or the roof he's on. */
   floorAt(x, z) {
     const p = this.perch;
-    if (p && p.b.alive && hitBuilding([p.b], x, z, 0.4)) return p.y - (p.b.crumbled ? p.b.h * 0.28 : 0);
+    // a roof still up: the house standing, or built from parts with its roof not yet fallen
+    if (p && (p.b.alive || p.b.roofUp) && inFootprint(p.b, x, z, 0.4)) return p.y - (p.b.crumbled && p.b.alive ? p.b.h * 0.28 : 0);
     return groundHeight(x, z);
   }
 
@@ -966,7 +967,7 @@ export class Soldier {
     this.lie = a.kind === 'dive' || p >= 0 ? HALF_PI : -HALF_PI;
     const c = bodyPoint(0, 0, 0, this.heading, this.lie, 0, this.size);
     this.x = a.cx - c.x; this.z = a.cz - c.z;
-    if (this.perch && !hitBuilding([this.perch.b], this.x, this.z, 0.4)) this.perch = null; // off the edge
+    if (this.perch && !((this.perch.b.alive || this.perch.b.roofUp) && inFootprint(this.perch.b, this.x, this.z, 0.4))) this.perch = null; // off the edge
     this.y = this.floorAt(this.x, this.z);
     if (this.fallDmg && this.alive) { this.hp -= this.fallDmg; this.fallDmg = 0; if (this.hp <= 0) { this.alive = false; this.diedAt = g.time; g.soldierKilled(this, null); } else this.wound = 'leg'; }
     this.pose[K.pitch] = p; this.pose[K.roll] = wrap(a.roll);

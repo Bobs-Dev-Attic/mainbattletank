@@ -4,7 +4,7 @@ Every sound in the game is synthesized as a placeholder until a recording replac
 one, put a file named after its id in `public/sfx/`: `main_gun.mp3` (or `.ogg`, `.wav`, `.flac`,
 `.m4a`). For variety, give several takes as `main_gun_01.mp3`, `main_gun_02.mp3`…: each time the
 sound plays, one is picked at random. Rebuild (or restart `npm run dev`) and the game uses them;
-the menu says how many of the 176 sounds are recordings.
+the menu says how many of the 177 sounds are recordings.
 
 Making them in ComfyUI: the prompts below are starting points for a text-to-audio model (Stable
 Audio Open, for instance). Tips:
@@ -54,6 +54,7 @@ status column after adding files).
 | `bullet_ping` | one-shot | 0.5 s | ✅ bullet_ping_01.mp3, bullet_ping_02.mp3, bullet_ping_03.mp3, bullet_ping_04.mp3, bullet_ping_05.mp3, bullet_ping_06.mp3, bullet_ping_07.mp3, bullet_ping_08.mp3, bullet_ping_09.mp3, bullet_ping_10.mp3, bullet_ping_11.mp3, bullet_ping_12.mp3, bullet_ping_13.mp3, bullet_ping_14.mp3, bullet_ping_15.mp3, bullet_ping_16.mp3 | bullets hitting steel armour plate, sharp metallic pings and sparks |
 | `round_pass` | one-shot | 1 s | ✅ round_pass_01.mp3, round_pass_02.mp3, round_pass_03.mp3, round_pass_04.mp3, round_pass_05.mp3 | supersonic tank round passing close overhead, sharp crack and whoosh |
 | `brick_debris` | one-shot | 1.5 s | placeholder | brick wall bursting apart, bricks and chunks of masonry tumbling and clattering onto the ground, dust, close |
+| `glass_break` | one-shot | 1.2 s | placeholder | window pane shattering, sharp crash of breaking glass then shards tinkling onto a hard floor, close, outdoors |
 | `shell_incoming` | one-shot | 1.4 s | ✅ shell_incoming_01.mp3, shell_incoming_02.mp3, shell_incoming_03.mp3, shell_incoming_04.mp3, shell_incoming_05.mp3 | artillery shell incoming, falling whistle rising in pitch and loudness, ends abruptly just before impact, outdoors, no explosion |
 | `jet_pass` | one-shot | 8 s | ✅ jet_pass_01.mp3, jet_pass_02.mp3, jet_pass_03.mp3, jet_pass_04.mp3, jet_pass_05.mp3 | A-10 Warthog jet low pass overhead, rising turbofan whine and roar, doppler shift as it passes, fading away, outdoors, desert |
 | `collapse` | one-shot | 4 s | placeholder | mud brick building collapsing, rubble crumbling, dust, wooden beams breaking |

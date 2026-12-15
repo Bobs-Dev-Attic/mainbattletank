@@ -133,6 +133,8 @@ function makeSynth() {
   l = 0;
   synth.collapse = render(3, (t) => { l = l * 0.95 + noise() * 0.05; return l * 6 * Math.exp(-t * 1.2) * (0.6 + 0.4 * Math.abs(Math.sin(t * 17))); });
   synth.brick_debris = render(1.4, (t) => { let v = noise() * 0.25 * Math.exp(-t * 3); for (let k = 0; k < 7; k++) { const u = t - k * 0.11 - (k % 3) * 0.03; if (u > 0) v += clang0(u, 300 + k * 90, 520 + k * 70, 30) * 0.5 * Math.exp(-k * 0.25); } return v; });
+  // breaking glass: a bright crash, then shards ringing as they fall and land
+  synth.glass_break = render(1.2, (t) => { let v = noise() * 0.6 * Math.exp(-t * 22); for (let k = 0; k < 9; k++) { const u = t - 0.05 - k * 0.07 - (k % 4) * 0.025; if (u > 0) v += Math.sin(TAU * (3200 + k * 610) * u) * 0.22 * Math.exp(-u * 40) * Math.exp(-k * 0.18); } return v * (1 - Math.exp(-t * 900)); });
   synth.dog_bark = render(0.8, (t) => { const b = (u) => (u > 0 && u < 0.16 ? (Math.sin(TAU * (520 - u * 900) * u) * 0.6 + noise() * 0.25) * Math.sin(Math.PI * u / 0.16) : 0); return b(t) + b(t - 0.32); });
   synth.dog_yelp = render(0.45, (t) => Math.sin(TAU * (1300 - t * 1500) * t) * 0.5 * Math.sin(Math.PI * Math.min(1, t / 0.4)));
   let cr1 = 0, cr2 = 0;
