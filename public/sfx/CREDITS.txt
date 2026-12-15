@@ -226,3 +226,5 @@ laser_01…11.mp3            laser_00001…10: single rangefinder beeps cut from
                            others had no clear beep), up to 0.6 s, peak -3 dB.
 ui_click_01…05.mp3         ui_click_00001…5: five switch clicks cut from takes 1 and 5 (the others were
                            noise), 0.2 s, peak -3 dB.
+warning_01…10.mp3          warning_00001…5: two 1.2 s stretches of each take's alarm, 0.15 s fade out,
+                           peak -3 dB.

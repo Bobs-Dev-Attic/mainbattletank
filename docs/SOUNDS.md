@@ -77,7 +77,7 @@ status column after adding files).
 | `laser` | one-shot | 0.5 s | ✅ laser_01.mp3, laser_02.mp3, laser_03.mp3, laser_04.mp3, laser_05.mp3, laser_06.mp3, laser_07.mp3, laser_08.mp3, laser_09.mp3, laser_10.mp3, laser_11.mp3 | military laser rangefinder beep, short electronic tone, tank fire control computer |
 | `radio` | one-shot | 0.6 s | placeholder | military radio squelch, click and short burst of static |
 | `ui_click` | one-shot | 0.2 s | ✅ ui_click_01.mp3, ui_click_02.mp3, ui_click_03.mp3, ui_click_04.mp3, ui_click_05.mp3 | heavy toggle switch click on a military control panel |
-| `warning` | one-shot | 1 s | placeholder | tank cockpit warning buzzer, short repeated electronic alarm tone |
+| `warning` | one-shot | 1 s | ✅ warning_01.mp3, warning_02.mp3, warning_03.mp3, warning_04.mp3, warning_05.mp3, warning_06.mp3, warning_07.mp3, warning_08.mp3, warning_09.mp3, warning_10.mp3 | tank cockpit warning buzzer, short repeated electronic alarm tone |
 | `vo_gunner_sabot` | voice | 2 s | ✅ vo_gunner_sabot_01.mp3, vo_gunner_sabot_02.mp3, vo_gunner_sabot_03.mp3, vo_gunner_sabot_04.mp3, vo_gunner_sabot_05.mp3, vo_gunner_sabot_06.mp3, vo_gunner_sabot_07.mp3 | male US Army tank commander shouting over intercom: "Gunner, sabot, tank!", radio intercom filter |
 | `vo_gunner_heat_pc` | voice | 2 s | ✅ vo_gunner_heat_pc_01.mp3, vo_gunner_heat_pc_02.mp3 | male US Army tank commander shouting over intercom: "Gunner, HEAT, PC!" (hands the gunner an armoured personnel carrier or fighting vehicle) |
 | `vo_gunner_coax_troops` | voice | 2 s | ✅ vo_gunner_coax_troops_01.mp3, vo_gunner_coax_troops_02.mp3, vo_gunner_coax_troops_03.mp3 | male US Army tank commander shouting over intercom: "Gunner, coax, troops!" (hands the gunner infantry) |
