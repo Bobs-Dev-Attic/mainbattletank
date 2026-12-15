@@ -27,7 +27,7 @@ const ARMS = {
 // how wide a track's (or a tyre's) print is, m
 const TREAD = { abrams: 0.64, enemyTank: 0.58, ifv: 0.45, truck: 0.3 };
 // how much dust each ground throws up behind a vehicle
-const DUSTY = { sand: 1.3, packed: 1, road: 0.7, rock: 0.5, grass: 0.25, wetsand: 0, mud: 0 };
+const DUSTY = { sand: 1.3, packed: 1, road: 0.7, rock: 0.5, gravel: 0.2, grass: 0.25, wetsand: 0, mud: 0 };
 
 export class Unit {
   constructor(game, kind, side, x, z, heading, name) {

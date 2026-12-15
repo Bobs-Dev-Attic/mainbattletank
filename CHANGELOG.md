@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.16.2
+- The Balkan river is shallower: about 1.4 m deep instead of over 2 m, with a flat bed and banks
+  standing clear of the water. A tank can wade it, slowly.
+- Six fords cross it: gravel bars where the water runs only knee to waist deep, at the road
+  crossings and at a few more places along it. They show as paler water, give the tracks good
+  grip (the speed readout says ON GRAVEL), and let you cross at a fair speed.
+- Churned-up mud on the water no longer stands up out of it in brown lumps.
+
 ## 0.16.1
 - Fording the river: tanks and trucks throw up muddy spray and a bow wave off their tracks, stir
   a brown cloud of mud up from the bed behind them, and splash and slosh as they go. The deeper
