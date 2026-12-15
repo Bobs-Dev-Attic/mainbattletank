@@ -186,3 +186,5 @@ enemy_mg_01…16.mp3        enemy_mg_00001…5: the enemy's heavy machine guns, 
                            (0.25–0.6 s, faded out, -16 LUFS).
 rifle_01…15.mp3           rifle_00001…5: the enemy's rifles, single shots cut from the takes (0.3–0.7 s,
                            faded out, -17 LUFS).
+rpg_launch_01…05.mp3       rpg_launch_00001…5: the pop and the rocket's whoosh, from the launch (3 s, faded out,
+                           -14 LUFS).

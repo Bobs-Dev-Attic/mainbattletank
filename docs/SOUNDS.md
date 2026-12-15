@@ -42,7 +42,7 @@ status column after adding files).
 | `autocannon` | one-shot | 0.6 s | ✅ autocannon_01.mp3, autocannon_02.mp3, autocannon_03.mp3, autocannon_04.mp3, autocannon_05.mp3, autocannon_06.mp3, autocannon_07.mp3, autocannon_08.mp3, autocannon_09.mp3, autocannon_10.mp3 | single shot of a 30mm autocannon at medium distance, punchy thud |
 | `enemy_mg` | one-shot | 0.4 s | ✅ enemy_mg_01.mp3, enemy_mg_02.mp3, enemy_mg_03.mp3, enemy_mg_04.mp3, enemy_mg_05.mp3, enemy_mg_06.mp3, enemy_mg_07.mp3, enemy_mg_08.mp3, enemy_mg_09.mp3, enemy_mg_10.mp3, enemy_mg_11.mp3, enemy_mg_12.mp3, enemy_mg_13.mp3, enemy_mg_14.mp3, enemy_mg_15.mp3, enemy_mg_16.mp3 | single shot of a heavy machine gun at a distance, dull crack |
 | `rifle` | one-shot | 0.4 s | ✅ rifle_01.mp3, rifle_02.mp3, rifle_03.mp3, rifle_04.mp3, rifle_05.mp3, rifle_06.mp3, rifle_07.mp3, rifle_08.mp3, rifle_09.mp3, rifle_10.mp3, rifle_11.mp3, rifle_12.mp3, rifle_13.mp3, rifle_14.mp3, rifle_15.mp3 | single assault rifle shot at a distance, sharp crack |
-| `rpg_launch` | one-shot | 2 s | placeholder | RPG rocket launch, pop then rocket motor whoosh flying away, outdoors |
+| `rpg_launch` | one-shot | 2 s | ✅ rpg_launch_01.mp3, rpg_launch_02.mp3, rpg_launch_03.mp3, rpg_launch_04.mp3, rpg_launch_05.mp3 | RPG rocket launch, pop then rocket motor whoosh flying away, outdoors |
 | `explosion_big` | one-shot | 5 s | placeholder | huge explosion of an armoured vehicle, ammunition cook-off, deep blast, metal debris falling, fire crackling, close |
 | `explosion_small` | one-shot | 3 s | placeholder | high explosive tank shell impact explosion in desert sand, sharp blast, dirt and debris falling |
 | `impact_ground` | one-shot | 1.5 s | placeholder | kinetic tank round hitting sand and rock, heavy thud, dirt spray |
