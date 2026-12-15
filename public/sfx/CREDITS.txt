@@ -176,3 +176,5 @@ m2_shot_01…09.mp3          m2_shot_00001…5: single .50 cal shots, cut from t
                            -14 LUFS). Also stand in, muffled, for the enemy's heavy machine guns.
 m240_shot_01…12.mp3        m240_shot_00001…5: single 7.62 mm shots, cut from the takes (0.7–1 s, faded out,
                            -15 LUFS). Also stand in, muffled, for the enemy's rifles.
+brass_01…10.mp3            brass_00001…5: spent cases and links tinkling onto the roof, cut into 1.5 s pieces from
+                           the busy stretches (faded in and out, -20 LUFS).

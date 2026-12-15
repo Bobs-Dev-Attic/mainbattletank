@@ -37,7 +37,7 @@ status column after adding files).
 | `m2_burst` | one-shot | 1.4 s | ✅ m2_burst_01.mp3, m2_burst_02.mp3, m2_burst_03.mp3, m2_burst_04.mp3, m2_burst_05.mp3, m2_burst_06.mp3 | short burst of .50 caliber M2 heavy machine gun fire, 3 to 6 deep heavy rounds, with long echo, outdoors, close (chained while the commander's CROWS gun fires) |
 | `m240_shot` | one-shot | 0.4 s | ✅ m240_shot_01.mp3, m240_shot_02.mp3, m240_shot_03.mp3, m240_shot_04.mp3, m240_shot_05.mp3, m240_shot_06.mp3, m240_shot_07.mp3, m240_shot_08.mp3, m240_shot_09.mp3, m240_shot_10.mp3, m240_shot_11.mp3, m240_shot_12.mp3 | single shot of a 7.62mm M240 machine gun, sharp crack, outdoors, close |
 | `m240_burst` | one-shot | 1.2 s | ✅ m240_burst_01.mp3, m240_burst_02.mp3, m240_burst_03.mp3, m240_burst_04.mp3, m240_burst_05.mp3 | short burst of 7.62mm M240 machine gun fire, 6 to 10 rounds, with echo tail, outdoors, close (chained while the trigger is held: the coax and the loader's gun) |
-| `brass` | one-shot | 1.5 s | placeholder | spent brass shell casings and links tinkling onto a steel tank roof |
+| `brass` | one-shot | 1.5 s | ✅ brass_01.mp3, brass_02.mp3, brass_03.mp3, brass_04.mp3, brass_05.mp3, brass_06.mp3, brass_07.mp3, brass_08.mp3, brass_09.mp3, brass_10.mp3 | spent brass shell casings and links tinkling onto a steel tank roof |
 | `enemy_cannon` | one-shot | 3 s | placeholder | 125mm tank cannon firing at medium distance, heavy boom, echo across open terrain |
 | `autocannon` | one-shot | 0.6 s | placeholder | single shot of a 30mm autocannon at medium distance, punchy thud |
 | `enemy_mg` | one-shot | 0.4 s | placeholder | single shot of a heavy machine gun at a distance, dull crack |
