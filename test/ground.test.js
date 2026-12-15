@@ -76,3 +76,56 @@ describe('the bridge', () => {
     expect(T.groundHeight(b.x, b.z0 + 20)).toBe(T.gridHeight(b.x, b.z0 + 20));
   });
 });
+
+describe('the bridge is solid', () => {
+  const setup = async () => {
+    const T = await import('../src/terrain.js');
+    const V = await import('../src/vehicle.js');
+    T.setTerrain('hills');
+    const b = T.bridges()[0];
+    // a point by its place along the bridge (s) and across it (t), and headings along and across
+    const at = (s, t) => [b.x + b.dx * s - b.dz * t, b.z0 + b.dz * s + b.dx * t];
+    const along = Math.atan2(b.dx, b.dz), across = Math.atan2(b.dz, -b.dx); // across: toward -t
+    const run = (kind, s, t, heading, secs, throttle = 0.5) => {
+      const [x, z] = at(s, t);
+      const st = V.createVehicle(V.SPECS[kind], x, z, heading, (px, pz) => T.groundHeight(px, pz));
+      const ground = (px, pz) => T.groundHeight(px, pz, st.y);
+      let blocked = 0;
+      for (let i = 0; i < secs * 20; i++) { V.drive(st, { throttle, steer: 0 }, 0.05, ground); if (st.blocked) blocked++; }
+      return { st, blocked, local: T.bridgeLocal(b, st.x, st.z) };
+    };
+    return { run, along, across };
+  };
+
+  it('stops a tank driven at the high side of a ramp', async () => {
+    const { run, across } = await setup();
+    const r = run('abrams', -35, 14, across, 8);
+    expect(r.blocked).toBeGreaterThan(20);
+    expect(r.st.over).toBeFalsy();
+    expect(r.local.t).toBeGreaterThan(4.5); // still beside it
+  });
+
+  it('stops a tank at the parapet, and one in the river at a pier, but lets it through an arch', async () => {
+    const { run, along, across } = await setup();
+    expect(run('abrams', -5, 0, along + 0.5, 6).local.t).toBeGreaterThan(-4.5);
+    expect(run('abrams', -8.8, 20, across, 12, 0.3).local.t).toBeGreaterThan(4.5);
+    expect(run('abrams', 0, 20, across, 12, 0.3).local.t).toBeLessThan(-4.5);
+  });
+
+  it('rolls a tank over that slides a track off the ramp edge, or rides one up it', async () => {
+    const { run, along } = await setup();
+    expect(run('abrams', -56, -2.5, along + 0.08, 8).st.over).toBeTruthy();
+    const up = run('abrams', -62, 5.5, along + 0.06, 10).st;
+    expect(up.over).toBeTruthy();
+    expect(Math.abs(up.roll)).toBeCloseTo(Math.PI / 2, 2); // on its side
+  });
+
+  it('does not roll a tank over driving across a steep hillside', async () => {
+    const V = await import('../src/vehicle.js');
+    const slope = 0.6; // about 34°, rising to the tank's left
+    const ground = (x) => x * Math.tan(slope);
+    const st = V.createVehicle(V.SPECS.abrams, 0, 0, 0, ground);
+    for (let i = 0; i < 400; i++) V.drive(st, { throttle: 1, steer: i < 200 ? 0.3 : -0.3 }, 0.05, ground);
+    expect(st.over).toBeFalsy();
+  });
+});

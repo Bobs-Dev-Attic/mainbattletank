@@ -117,12 +117,23 @@ export function bridgeLocal(b, x, z) {
 }
 /** The deck's height at s along a bridge: level over the river, sloping down its approaches. */
 export function deckAt(b, s) { return b.top - Math.max(0, Math.abs(s) - b.half) * RAMP; }
-/** The height of a bridge's deck or approach ramp at (x, z), or null off them. */
-export function bridgeDeck(x, z) {
+/** The openings under a bridge, as ranges of s: three arches over the water. Between them stand
+ *  the piers, and beyond them the abutments and the earth-filled ramps, all solid. */
+export function bridgeArches() {
+  const span = RIVER_HALF + 2;
+  return [[-span, -span / 3 - 1.5], [-span / 3 + 1.5, span / 3 - 1.5], [span / 3 + 1.5, span]];
+}
+export const PARAPET = { h: 1.3, w: 0.5 }; // along the level deck over the river; the ramps have none
+/** What a bridge is at (x, z), for something at height y (if given): its deck or ramp's height
+ *  there, and whether that's along a parapet; or null off the bridge, or if y is down in the
+ *  river under an arch, well below the deck. */
+export function bridgeAt(x, z, y) {
   for (const B of BRIDGES) {
     const b = bridgeOf(B), { s, t } = bridgeLocal(b, x, z);
     if (Math.abs(t) > b.width / 2 || Math.abs(s) > b.half + 70) continue;
-    return deckAt(b, s);
+    const deck = deckAt(b, s);
+    if (y !== undefined && y < deck - 1.6 && bridgeArches().some(([a, c]) => s > a && s < c)) return null;
+    return { deck, edge: Math.abs(s) <= b.half && Math.abs(t) > b.width / 2 - PARAPET.w };
   }
   return null;
 }
@@ -232,10 +243,12 @@ export function vertexHeight(i, j) {
 export function groundHeight(x, z, y) {
   const h = gridHeight(x, z);
   if (active !== 'hills') return h;
-  // a bridge's deck and ramps are ground too, for whatever is on them; something below the deck
-  // (in the river under the arches: y well below it) keeps to the river bed
-  const d = bridgeDeck(x, z);
-  return d !== null && d > h && !(y !== undefined && y < d - 1.6) ? d : h;
+  // a bridge is solid: its deck, its ramps' earth fill and its piers stand up out of the ground
+  // as high as the deck, the parapets higher still; only under the arches does something down in
+  // the river (y well below the deck) keep to the bed
+  const B = bridgeAt(x, z, y);
+  if (!B || B.deck < h - 0.2) return h;
+  return Math.max(h, B.deck + (B.edge ? PARAPET.h : 0));
 }
 
 /** The sampled ground alone, without the bridges. */

@@ -56,7 +56,11 @@ export function townsfolk(g, n, outfit = 'civA') {
 }
 
 export const aliveRed = (g, f = () => true) => g.units.filter((u) => u.side === 'red' && u.alive && f(u)).length + g.soldiers.filter((s) => s.alive && s.side === 'red' && f(s)).length;
-export const playerDead = (g) => !g.player.alive && { win: false, text: 'Your tank was knocked out. The crew bailed out under fire.' };
+// (rolled over: the debrief once it has come to rest on its side)
+export const playerDead = (g) => !g.player.alive && !(g.player.overturned && g.time - g.player.deadAt < 3) && {
+  win: false,
+  text: g.player.overturned ? 'Your tank rolled over. The crew climbed out of the hatches, shaken, and the tank is out of the fight.' : 'Your tank was knocked out. The crew bailed out under fire.',
+};
 export const mmss = (t) => `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, '0')}`;
 
 

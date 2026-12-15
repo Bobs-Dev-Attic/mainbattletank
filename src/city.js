@@ -4,7 +4,7 @@
 // and falls); compound walls are buildings too, drawn all together as one instanced mesh.
 import * as THREE from 'three';
 import { Parts, PAINT, box, cyl, profile } from './geom.js';
-import { groundHeight, gridHeight, FLATS, riverX, streamPaths, riverLevel, RIVER_HALF, bridges, deckAt } from './terrain.js';
+import { groundHeight, gridHeight, FLATS, riverX, streamPaths, riverLevel, RIVER_HALF, bridges, deckAt, bridgeArches, PARAPET } from './terrain.js';
 
 // Instanced buildings (a city's houses and walls): unit-sized shapes, each instance scaled to its
 // building's width, height and depth, tinted its colour. Damage moves or tints the instance.
@@ -381,7 +381,7 @@ export function bridgeModels(scene) {
     for (let k = top.length - 1; k >= 0; k--) sh.lineTo(top[k], foot(top[k]));
     // the arches: three openings over the water, the middle one widest
     const crown = b.top - 1.4, spring = L + 0.4;
-    for (const [a, c] of [[-span, -span / 3 - 1.5], [-span / 3 + 1.5, span / 3 - 1.5], [span / 3 + 1.5, span]]) {
+    for (const [a, c] of bridgeArches()) {
       const hole = new THREE.Path(), w = (c - a) / 2, m = (a + c) / 2;
       hole.moveTo(a, bed - 0.4); hole.lineTo(c, bed - 0.4); hole.lineTo(c, spring);
       for (let k = 1; k < 10; k++) { const th = (k / 10) * Math.PI; hole.lineTo(m + Math.cos(th) * w, spring + Math.sin(th) * (crown - spring)); }
@@ -392,17 +392,20 @@ export function bridgeModels(scene) {
     const body = new THREE.Mesh(new THREE.ExtrudeGeometry(sh, { depth: b.width, bevelEnabled: false }).translate(0, 0, -b.width / 2), stone);
     g.add(body);
     // the parapets and the road on top, following the deck
-    const band = (lo, hi, depth, z, mat) => {
+    const band = (lo, hi, depth, z, mat, along = top) => {
       const p = new THREE.Shape();
-      p.moveTo(top[0], deckAt(b, top[0]) + lo);
-      for (const s of top) p.lineTo(s, deckAt(b, s) + hi);
-      for (let k = top.length - 1; k >= 0; k--) p.lineTo(top[k], deckAt(b, top[k]) + lo);
+      p.moveTo(along[0], deckAt(b, along[0]) + lo);
+      for (const s of along) p.lineTo(s, deckAt(b, s) + hi);
+      for (let k = along.length - 1; k >= 0; k--) p.lineTo(along[k], deckAt(b, along[k]) + lo);
       const m = new THREE.Mesh(new THREE.ExtrudeGeometry(p, { depth, bevelEnabled: false }).translate(0, 0, z), mat);
       g.add(m);
     };
-    band(-0.1, 1.15, 0.5, b.width / 2 - 0.5, cap);
-    band(-0.1, 1.15, 0.5, -b.width / 2, cap);
-    band(-0.05, 0.04, b.width - 1, -b.width / 2 + 0.5, setts);
+    // the parapets, along the level deck over the river (the ramps are open: mind the edges)
+    const level = [];
+    for (let s = -b.half; s <= b.half + 0.01; s += 2) level.push(s);
+    band(-0.1, PARAPET.h, PARAPET.w, b.width / 2 - PARAPET.w, cap, level);
+    band(-0.1, PARAPET.h, PARAPET.w, -b.width / 2, cap, level);
+    band(-0.05, 0.04, b.width - 0.4, -b.width / 2 + 0.2, setts);
     // the axis (dx, dz) along the shape's x, the width across: x → axis, z → its left
     g.rotation.y = Math.atan2(-b.dz, b.dx);
     g.position.set(b.x, 0, b.z0);

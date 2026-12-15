@@ -780,6 +780,16 @@ export class Game {
     if (u.hp <= 0) this.destroy(u, by, info);
   }
 
+  /** A vehicle rolled over (vehicle.js): out of action, its crew climbing out; no score to anyone. */
+  overturned(u) {
+    if (!u.alive) return;
+    u.alive = false; u.overturned = true; u.wreckHittable = true; u.deadAt = this.time;
+    u.st.mobility = 0;
+    if (this.crew.designated === u) this.crew.designated = null;
+    if (u === this.player) { this.report("WE'RE GOING OVER! HOLD ON!", null); return; }
+    if (u.side === 'blue') this.radioCall(`${u.name} HAS ROLLED OVER AND IS OUT OF ACTION!`, 'vo_wing_hit');
+  }
+
   destroy(u, by, info = {}) {
     u.alive = false; u.hp = 0; u.wreckHittable = true; u.deadAt = this.time;
     u.model.wreck();
