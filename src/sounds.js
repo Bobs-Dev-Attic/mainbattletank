@@ -52,6 +52,8 @@ export const SOUNDS = [
   { id: 'glass_break', sec: 1.2, prompt: 'window pane shattering, sharp crash of breaking glass then shards tinkling onto a hard floor, close, outdoors' },
   // ---- fire support ----
   { id: 'shell_incoming', sec: 1.4, prompt: 'artillery shell incoming, falling whistle rising in pitch and loudness, ends abruptly just before impact, outdoors, no explosion' },
+  { id: 'gau8', sec: 3, prompt: 'A-10 Warthog GAU-8 Avenger 30mm rotary cannon firing a two second burst, a deep continuous tearing BRRRT, heard from a distance on the ground, with echo rolling across hills' },
+  { id: 'heli_rotor', sec: 4, prompt: 'AH-64 Apache attack helicopter hovering at a distance, deep rhythmic rotor blade thump and turbine whine, steady, outdoors, no doppler' },
   { id: 'jet_pass', sec: 8, prompt: 'A-10 Warthog jet low pass overhead, rising turbofan whine and roar, doppler shift as it passes, fading away, outdoors, desert' },
   { id: 'collapse', sec: 4, prompt: 'mud brick building collapsing, rubble crumbling, dust, wooden beams breaking' },
   { id: 'crush', sec: 1.5, prompt: 'heavy tank crushing a wall and bushes, cracking wood, breaking bricks' },
@@ -150,6 +152,18 @@ export const SOUNDS = [
   { id: 'vo_air_lost_spot', sec: 2, voice: true, prompt: 'fighter pilot on cockpit radio, urgent: "Lost the spot! Keep your laser on!"' },
   { id: 'vo_air_off', sec: 1.5, voice: true, prompt: 'fighter pilot on cockpit radio: "Off target, good hits."' },
   { id: 'vo_air_ready', sec: 2.5, voice: true, prompt: 'operations officer on military radio: "Hawg flight back on station, ready for tasking."' },
+  { id: 'vo_a10_guns', sec: 2, voice: true, prompt: 'fighter pilot on cockpit radio, calm and clipped: "Rolling in. Guns, guns, guns."' },
+  { id: 'vo_f117_request', sec: 3.5, voice: true, prompt: 'tank commander on military radio: "Ghost, Red One. Request precision strike, target marked by laser, over."' },
+  { id: 'vo_f117_ack', sec: 3, voice: true, prompt: 'stealth bomber pilot on cockpit radio, very calm, quiet: "Red One, Ghost One-Seven. Copy. Keep your laser on it."' },
+  { id: 'vo_f117_away', sec: 2, voice: true, prompt: 'stealth bomber pilot on cockpit radio, very calm: "Bomb away. Nine seconds."' },
+  { id: 'vo_f117_off', sec: 2, voice: true, prompt: 'stealth bomber pilot on cockpit radio, very calm: "Shack. Good hits. Ghost is off."' },
+  { id: 'vo_f117_ready', sec: 2.5, voice: true, prompt: 'operations officer on military radio: "Ghost back on station, ready for tasking."' },
+  { id: 'vo_apache_request', sec: 3.5, voice: true, prompt: 'tank commander on military radio: "Longbow, Red One. Request close air support at my laser spot, over."' },
+  { id: 'vo_apache_ack', sec: 2.5, voice: true, prompt: 'Apache helicopter pilot on radio, rotor noise behind him: "Red One, Longbow Six. Copy, on our way."' },
+  { id: 'vo_apache_on_station', sec: 2, voice: true, prompt: 'Apache helicopter pilot on radio, rotor noise behind him: "Longbow on station. Engaging."' },
+  { id: 'vo_apache_rifle', sec: 1, voice: true, prompt: 'Apache helicopter gunner on radio, rotor noise behind him, short: "Rifle." (a Hellfire missile launched)' },
+  { id: 'vo_apache_off', sec: 3, voice: true, prompt: 'Apache helicopter pilot on radio, rotor noise behind him: "Longbow is Winchester. Returning to rearm."' },
+  { id: 'vo_apache_ready', sec: 2.5, voice: true, prompt: 'operations officer on military radio: "Longbow back on station, ready for tasking."' },
   { id: 'vo_air_wait', sec: 2.5, voice: true, prompt: 'operations officer on military radio: "Negative, no air available. Wait one."' },
 ];
 

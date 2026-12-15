@@ -49,3 +49,15 @@ describe('technicals', () => {
     expect(TECHNICALS.zu23.arms.range).toBeGreaterThan(TECHNICALS.hmg.arms.range);
   });
 });
+
+describe('air support', () => {
+  it("flies the Apache's Hellfire straight and level to its target", () => {
+    expect(Math.abs(flyTo(AMMO.hellfire, 0, 900).y)).toBeLessThan(0.01);
+    expect(AMMO.hellfire.pen).toBeGreaterThan(1.4); // it kills any tank it hits
+  });
+  it('gives each aircraft a callsign and a time to come and to rearm', async () => {
+    const { AIRCRAFT } = await import('../src/support.js');
+    expect(Object.keys(AIRCRAFT)).toEqual(['a10', 'f117', 'apache']);
+    for (const a of Object.values(AIRCRAFT)) { expect(a.call).toBeTruthy(); expect(a.inbound[1]).toBeGreaterThan(a.inbound[0]); expect(a.rearm).toBeGreaterThan(60); }
+  });
+});
