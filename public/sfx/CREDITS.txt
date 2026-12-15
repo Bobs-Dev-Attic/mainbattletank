@@ -82,3 +82,23 @@ vo_up_he_01…06.mp3             vo_gunner_sabot 12, 13; vo_up 1, 2, 3, 4
 vo_up_sabot_01…02.mp3          vo_up 5, 9
 vo_wing_hit_01…04.mp3          vo_wing_hit 1, 2, 3, 4
 vo_wing_kill_01…04.mp3         vo_wing_kill 1, 2, 3, 4
+
+Fire support (prepared the same way; vo_laser_on has no clean take yet):
+vo_arty_request_01…04.mp3      vo_arty_request 1, 2, 3, 4
+vo_arty_ack_01…04.mp3          vo_arty_ack 1, 2, 3, 4
+vo_arty_shot_01…03.mp3         vo_arty_shot 1, 2, 4
+vo_arty_splash_01…02.mp3       vo_arty_splash 1, 2
+vo_arty_complete_01…03.mp3     vo_arty_complete 2, 3, 4
+vo_arty_effect_01…04.mp3       vo_arty_effect 1, 2, 3, 4
+vo_arty_wait_01…04.mp3         vo_arty_wait 1, 2, 3, 4
+vo_arty_ready_01…03.mp3        vo_arty_ready 1, 2, 3
+vo_danger_close_01…04.mp3      vo_danger_close 1, 2, 3, 4
+vo_air_request_01…04.mp3       vo_air_request 1, 2, 3, 4
+vo_air_ack_01…04.mp3           vo_air_ack 1, 2, 3, 4
+vo_air_spot_01…04.mp3          vo_air_spot 1, 2, 3, 4
+vo_air_cleared_01…02.mp3       vo_air_cleared 1, 4
+vo_air_rolling_01…04.mp3       vo_air_rolling 1, 2, 3, 4
+vo_air_lost_spot_01…04.mp3     vo_air_lost_spot 1, 2, 3, 4
+vo_air_off_01…04.mp3           vo_air_off 1, 2, 3, 4
+vo_air_ready_01…02.mp3         vo_air_ready 2, 4
+vo_air_wait_01…04.mp3          vo_air_wait 1, 2, 3, 4

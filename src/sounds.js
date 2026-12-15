@@ -43,6 +43,9 @@ export const SOUNDS = [
   { id: 'body_fall', sec: 1, prompt: 'soldier collapsing onto sand and gravel, heavy body thud, rifle and equipment rattling, short, close, no voice' },
   { id: 'bullet_ping', sec: 0.5, prompt: 'bullets hitting steel armour plate, sharp metallic pings and sparks' },
   { id: 'round_pass', sec: 1, prompt: 'supersonic tank round passing close overhead, sharp crack and whoosh' },
+  // ---- fire support ----
+  { id: 'shell_incoming', sec: 1.4, prompt: 'artillery shell incoming, falling whistle rising in pitch and loudness, ends abruptly just before impact, outdoors, no explosion' },
+  { id: 'jet_pass', sec: 8, prompt: 'A-10 Warthog jet low pass overhead, rising turbofan whine and roar, doppler shift as it passes, fading away, outdoors, desert' },
   { id: 'collapse', sec: 4, prompt: 'mud brick building collapsing, rubble crumbling, dust, wooden beams breaking' },
   { id: 'crush', sec: 1.5, prompt: 'heavy tank crushing a wall and bushes, cracking wood, breaking bricks' },
   // ---- the crew's equipment ----
@@ -103,6 +106,26 @@ export const SOUNDS = [
   { id: 'vo_plt_speed', sec: 1.5, voice: true, prompt: 'male tank platoon leader on military radio: "Platoon, pick up the pace." (when the platoon goes to full speed)' },
   { id: 'vo_wing_kill', sec: 1.5, voice: true, prompt: 'male tank wingman on military radio, steady: "Sabre, target destroyed." (a wingman\'s kill)' },
   { id: 'vo_wing_hit', sec: 2, voice: true, prompt: 'male tank wingman on military radio, urgent: "Sabre\'s hit. We\'re out of action." (a wingman knocked out)' },
+  // ---- fire support on the radio ----
+  { id: 'vo_laser_on', sec: 1.5, voice: true, prompt: 'tank commander on intercom, calm: "Laser on. Target marked."' },
+  { id: 'vo_arty_request', sec: 3.5, voice: true, prompt: 'tank commander on military radio: "Steel, Red One. Fire mission, target marked by laser, over."' },
+  { id: 'vo_arty_ack', sec: 3, voice: true, prompt: 'artillery radio operator on military radio, flat and calm: "Red One, Steel. Fire mission, copy. Stand by."' },
+  { id: 'vo_arty_shot', sec: 1.5, voice: true, prompt: 'artillery radio operator on military radio: "Shot, over." (the guns have fired)' },
+  { id: 'vo_arty_splash', sec: 1.5, voice: true, prompt: 'artillery radio operator on military radio: "Splash, over." (five seconds to impact)' },
+  { id: 'vo_arty_complete', sec: 1.5, voice: true, prompt: 'artillery radio operator on military radio: "Rounds complete, over."' },
+  { id: 'vo_arty_effect', sec: 2.5, voice: true, prompt: 'tank commander on military radio: "Good effect on target. End of mission." (the barrage killed something)' },
+  { id: 'vo_arty_wait', sec: 2.5, voice: true, prompt: 'artillery radio operator on military radio: "Negative, guns are reloading. Wait one."' },
+  { id: 'vo_arty_ready', sec: 2.5, voice: true, prompt: 'artillery radio operator on military radio: "Steel is ready for your fire mission."' },
+  { id: 'vo_danger_close', sec: 1.5, voice: true, prompt: 'tank commander on military radio, urgent: "Danger close! Button up!" (the strike is near friendly tanks)' },
+  { id: 'vo_air_request', sec: 3.5, voice: true, prompt: 'tank commander on military radio: "Hawg, Red One. Request air strike, target marked by laser, over."' },
+  { id: 'vo_air_ack', sec: 3, voice: true, prompt: 'fighter pilot on cockpit radio, calm and clipped: "Red One, Hawg Two-One. Copy, inbound, one minute."' },
+  { id: 'vo_air_spot', sec: 1.5, voice: true, prompt: 'fighter pilot on cockpit radio: "Spot. Captured." (his pod has found the laser spot)' },
+  { id: 'vo_air_cleared', sec: 1.5, voice: true, prompt: 'tank commander on military radio: "Cleared hot!"' },
+  { id: 'vo_air_rolling', sec: 1.5, voice: true, prompt: 'fighter pilot on cockpit radio: "Rolling in, weapon away."' },
+  { id: 'vo_air_lost_spot', sec: 2, voice: true, prompt: 'fighter pilot on cockpit radio, urgent: "Lost the spot! Keep your laser on!"' },
+  { id: 'vo_air_off', sec: 1.5, voice: true, prompt: 'fighter pilot on cockpit radio: "Off target, good hits."' },
+  { id: 'vo_air_ready', sec: 2.5, voice: true, prompt: 'operations officer on military radio: "Hawg flight back on station, ready for tasking."' },
+  { id: 'vo_air_wait', sec: 2.5, voice: true, prompt: 'operations officer on military radio: "Negative, no air available. Wait one."' },
 ];
 
 export const SOUND_IDS = new Set(SOUNDS.map((s) => s.id));

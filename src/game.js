@@ -12,6 +12,7 @@ import { Combat } from './combat.js';
 import { Unit } from './units.js';
 import { Soldier, Gibs } from './infantry.js';
 import { Squad } from './squad.js';
+import { Support } from './support.js';
 import { Hud } from './hud.js';
 import { MISSIONS } from './missions.js';
 import { AMMO, superElevation, flightTime, armourDamage } from './ballistics.js';
@@ -49,6 +50,7 @@ export class Game {
     this.gibs = new Gibs(world.scene, this.effects);
     this.squad = new Squad(this);
     this.hud = new Hud(this);
+    this.support = new Support(this);
     this.running = false; this.paused = false; this.ended = false;
     this.onEnd = null; this.onPause = null;
     this.player = null;
@@ -69,6 +71,7 @@ export class Game {
     this.units = []; this.soldiers = []; this.tossed = []; this.extra = [];
     this.gibs.clear();
     this.combat.clear();
+    this.support.clear();
     this.effects.clear();
     this.world.reset();
     this.player = null;
@@ -109,6 +112,7 @@ export class Game {
     this.player.ammoStock = this.crew.stock;
     this.player.aiGuns = false; this.player.aiDrives = false;
     this.squad.reset();
+    this.support.reset(!!this.mission.support);
     this.setStation(this.mission.station || 'gunner');
     freshLoops();
     play('engine_start', { vol: 0.8 });
@@ -164,6 +168,7 @@ export class Game {
     for (const s of this.soldiers) s.update(dt);
     this.gibs.update(dt);
     this.squad.update();
+    this.support.update(dt);
     this.collisions(dt);
     this.combat.update(dt);
     this.updateTossed(dt);
@@ -221,6 +226,7 @@ export class Game {
       case 'ammo': this.cycleAmmo(); break;
       case 'fire': if (c.station === 'gunner') this.gunnerFire(); break;
       case 'designate': this.designate(); break;
+      case 'arty': case 'air': this.support.call(e); break;
       case 'drv:fwd': c.drvSpeed = c.drv === 'fwd' ? Math.min(1, c.drvSpeed + 0.25) : 0.5; c.drv = 'fwd'; this.voice('vo_driver_move'); break;
       case 'drv:stop': c.drv = 'stop'; this.voice('vo_driver_stop'); break;
       case 'drv:back': c.drv = 'back'; this.voice('vo_driver_back'); break;
@@ -604,7 +610,7 @@ export class Game {
       this.kills[u.kind] = (this.kills[u.kind] || 0) + 1;
       this.score += VALUE[u.kind];
       if (by === this.player) { this.score += 50; if (this.crew.designated === u) this.crew.designated = null; if (this.player.ai.forced === u) this.player.ai.forced = null; this.voice('vo_target'); }
-      else if (by && by.side === 'blue') this.radioCall(`${by.name}: TARGET DESTROYED`, 'vo_wing_kill');
+      else if (by && by.side === 'blue' && !by.support) this.radioCall(`${by.name}: TARGET DESTROYED`, 'vo_wing_kill');
     } else if (u.side === 'blue') this.radioCall(`${u.name} IS HIT AND OUT OF ACTION!`, 'vo_wing_hit');
   }
 

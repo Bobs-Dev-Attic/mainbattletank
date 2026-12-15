@@ -4,7 +4,7 @@ Every sound in the game is synthesized as a placeholder until a recording replac
 one, put a file named after its id in `public/sfx/`: `main_gun.mp3` (or `.ogg`, `.wav`, `.flac`,
 `.m4a`). For variety, give several takes as `main_gun_01.mp3`, `main_gun_02.mp3`…: each time the
 sound plays, one is picked at random. Rebuild (or restart `npm run dev`) and the game uses them;
-the menu says how many of the 89 sounds are recordings.
+the menu says how many of the 110 sounds are recordings.
 
 Making them in ComfyUI: the prompts below are starting points for a text-to-audio model (Stable
 Audio Open, for instance). Tips:
@@ -53,6 +53,8 @@ status column after adding files).
 | `body_fall` | one-shot | 1 s | placeholder | soldier collapsing onto sand and gravel, heavy body thud, rifle and equipment rattling, short, close, no voice |
 | `bullet_ping` | one-shot | 0.5 s | placeholder | bullets hitting steel armour plate, sharp metallic pings and sparks |
 | `round_pass` | one-shot | 1 s | placeholder | supersonic tank round passing close overhead, sharp crack and whoosh |
+| `shell_incoming` | one-shot | 1.4 s | placeholder | artillery shell incoming, falling whistle rising in pitch and loudness, ends abruptly just before impact, outdoors, no explosion |
+| `jet_pass` | one-shot | 8 s | placeholder | A-10 Warthog jet low pass overhead, rising turbofan whine and roar, doppler shift as it passes, fading away, outdoors, desert |
 | `collapse` | one-shot | 4 s | placeholder | mud brick building collapsing, rubble crumbling, dust, wooden beams breaking |
 | `crush` | one-shot | 1.5 s | placeholder | heavy tank crushing a wall and bushes, cracking wood, breaking bricks |
 | `laser` | one-shot | 0.5 s | placeholder | military laser rangefinder beep, short electronic tone, tank fire control computer |
@@ -110,3 +112,22 @@ status column after adding files).
 | `vo_plt_speed` | voice | 1.5 s | ✅ vo_plt_speed_01.mp3, vo_plt_speed_02.mp3 | male tank platoon leader on military radio: "Platoon, pick up the pace." (when the platoon goes to full speed) |
 | `vo_wing_kill` | voice | 1.5 s | ✅ vo_wing_kill_01.mp3, vo_wing_kill_02.mp3, vo_wing_kill_03.mp3, vo_wing_kill_04.mp3 | male tank wingman on military radio, steady: "Sabre, target destroyed." (a wingman's kill) |
 | `vo_wing_hit` | voice | 2 s | ✅ vo_wing_hit_01.mp3, vo_wing_hit_02.mp3, vo_wing_hit_03.mp3, vo_wing_hit_04.mp3 | male tank wingman on military radio, urgent: "Sabre's hit. We're out of action." (a wingman knocked out) |
+| `vo_laser_on` | voice | 1.5 s | placeholder | tank commander on intercom, calm: "Laser on. Target marked." |
+| `vo_arty_request` | voice | 3.5 s | ✅ vo_arty_request_01.mp3, vo_arty_request_02.mp3, vo_arty_request_03.mp3, vo_arty_request_04.mp3 | tank commander on military radio: "Steel, Red One. Fire mission, target marked by laser, over." |
+| `vo_arty_ack` | voice | 3 s | ✅ vo_arty_ack_01.mp3, vo_arty_ack_02.mp3, vo_arty_ack_03.mp3, vo_arty_ack_04.mp3 | artillery radio operator on military radio, flat and calm: "Red One, Steel. Fire mission, copy. Stand by." |
+| `vo_arty_shot` | voice | 1.5 s | ✅ vo_arty_shot_01.mp3, vo_arty_shot_02.mp3, vo_arty_shot_03.mp3 | artillery radio operator on military radio: "Shot, over." (the guns have fired) |
+| `vo_arty_splash` | voice | 1.5 s | ✅ vo_arty_splash_01.mp3, vo_arty_splash_02.mp3 | artillery radio operator on military radio: "Splash, over." (five seconds to impact) |
+| `vo_arty_complete` | voice | 1.5 s | ✅ vo_arty_complete_01.mp3, vo_arty_complete_02.mp3, vo_arty_complete_03.mp3 | artillery radio operator on military radio: "Rounds complete, over." |
+| `vo_arty_effect` | voice | 2.5 s | ✅ vo_arty_effect_01.mp3, vo_arty_effect_02.mp3, vo_arty_effect_03.mp3, vo_arty_effect_04.mp3 | tank commander on military radio: "Good effect on target. End of mission." (the barrage killed something) |
+| `vo_arty_wait` | voice | 2.5 s | ✅ vo_arty_wait_01.mp3, vo_arty_wait_02.mp3, vo_arty_wait_03.mp3, vo_arty_wait_04.mp3 | artillery radio operator on military radio: "Negative, guns are reloading. Wait one." |
+| `vo_arty_ready` | voice | 2.5 s | ✅ vo_arty_ready_01.mp3, vo_arty_ready_02.mp3, vo_arty_ready_03.mp3 | artillery radio operator on military radio: "Steel is ready for your fire mission." |
+| `vo_danger_close` | voice | 1.5 s | ✅ vo_danger_close_01.mp3, vo_danger_close_02.mp3, vo_danger_close_03.mp3, vo_danger_close_04.mp3 | tank commander on military radio, urgent: "Danger close! Button up!" (the strike is near friendly tanks) |
+| `vo_air_request` | voice | 3.5 s | ✅ vo_air_request_01.mp3, vo_air_request_02.mp3, vo_air_request_03.mp3, vo_air_request_04.mp3 | tank commander on military radio: "Hawg, Red One. Request air strike, target marked by laser, over." |
+| `vo_air_ack` | voice | 3 s | ✅ vo_air_ack_01.mp3, vo_air_ack_02.mp3, vo_air_ack_03.mp3, vo_air_ack_04.mp3 | fighter pilot on cockpit radio, calm and clipped: "Red One, Hawg Two-One. Copy, inbound, one minute." |
+| `vo_air_spot` | voice | 1.5 s | ✅ vo_air_spot_01.mp3, vo_air_spot_02.mp3, vo_air_spot_03.mp3, vo_air_spot_04.mp3 | fighter pilot on cockpit radio: "Spot. Captured." (his pod has found the laser spot) |
+| `vo_air_cleared` | voice | 1.5 s | ✅ vo_air_cleared_01.mp3, vo_air_cleared_02.mp3 | tank commander on military radio: "Cleared hot!" |
+| `vo_air_rolling` | voice | 1.5 s | ✅ vo_air_rolling_01.mp3, vo_air_rolling_02.mp3, vo_air_rolling_03.mp3, vo_air_rolling_04.mp3 | fighter pilot on cockpit radio: "Rolling in, weapon away." |
+| `vo_air_lost_spot` | voice | 2 s | ✅ vo_air_lost_spot_01.mp3, vo_air_lost_spot_02.mp3, vo_air_lost_spot_03.mp3, vo_air_lost_spot_04.mp3 | fighter pilot on cockpit radio, urgent: "Lost the spot! Keep your laser on!" |
+| `vo_air_off` | voice | 1.5 s | ✅ vo_air_off_01.mp3, vo_air_off_02.mp3, vo_air_off_03.mp3, vo_air_off_04.mp3 | fighter pilot on cockpit radio: "Off target, good hits." |
+| `vo_air_ready` | voice | 2.5 s | ✅ vo_air_ready_01.mp3, vo_air_ready_02.mp3 | operations officer on military radio: "Hawg flight back on station, ready for tasking." |
+| `vo_air_wait` | voice | 2.5 s | ✅ vo_air_wait_01.mp3, vo_air_wait_02.mp3, vo_air_wait_03.mp3, vo_air_wait_04.mp3 | operations officer on military radio: "Negative, no air available. Wait one." |
