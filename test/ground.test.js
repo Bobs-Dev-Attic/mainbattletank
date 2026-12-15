@@ -56,24 +56,26 @@ describe('the river', () => {
   });
 });
 
-describe('the bridge', () => {
-  it('carries what is on it over the river, and lets what is under it keep to the bed', async () => {
+describe('the bridges', () => {
+  it('there are two, each carrying what is on it over the river, and letting what is under it keep to the bed', async () => {
     const T = await import('../src/terrain.js');
     T.setTerrain('hills');
-    const b = T.bridges()[0];
-    const L = T.riverLevel(b.z);
-    expect(b.top - L).toBeGreaterThan(4);
-    // on the deck, over the water
-    expect(T.groundHeight(b.x, b.z0)).toBeCloseTo(b.top, 5);
-    // under the arches, a boat's-eye view: the river bed
-    expect(T.groundHeight(b.x, b.z0, L - 0.5)).toBeLessThan(L);
-    // the ramps meet the ground within their length
-    for (const sg of [-1, 1]) {
-      const s = sg * (b.half + 70), x = b.x + b.dx * s, z = b.z0 + b.dz * s;
-      expect(T.deckAt(b, s)).toBeLessThan(T.gridHeight(x, z));
+    expect(T.bridges().length).toBe(2);
+    for (const b of T.bridges()) {
+      const L = T.riverLevel(b.z);
+      expect(b.top - L).toBeGreaterThan(4);
+      // on the deck, over the water
+      expect(T.groundHeight(b.x, b.z0)).toBeCloseTo(b.top, 5);
+      // under the arches, a boat's-eye view: the river bed
+      expect(T.groundHeight(b.x, b.z0, L - 0.5)).toBeLessThan(L);
+      // the ramps meet the ground within their length
+      for (const sg of [-1, 1]) {
+        const s = sg * (b.half + 70), x = b.x + b.dx * s, z = b.z0 + b.dz * s;
+        expect(T.deckAt(b, s)).toBeLessThan(T.gridHeight(x, z));
+      }
+      // beside the bridge, just the ground
+      expect(T.groundHeight(b.x, b.z0 + 20)).toBe(T.gridHeight(b.x, b.z0 + 20));
     }
-    // beside the bridge, just the ground
-    expect(T.groundHeight(b.x, b.z0 + 20)).toBe(T.gridHeight(b.x, b.z0 + 20));
   });
 });
 

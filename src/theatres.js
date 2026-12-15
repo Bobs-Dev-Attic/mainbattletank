@@ -42,6 +42,8 @@ export const THEATRES = {
       [[-170, 120], [-600, 180], [-1100, 260]],
       // over the stone bridge (terrain.js BRIDGES) into the hills beyond the river
       [[-88, 603], [41, 605.4], [281, 594.6], [420, 588]],
+      // and over the second bridge, south of the checkpoint, west into the hills
+      [[6, -497.3], [-160, -504.4], [-330, -480], [-480, -425]],
     ],
   },
 };
