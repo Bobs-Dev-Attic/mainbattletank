@@ -1,5 +1,20 @@
 # Changelog
 
+## 0.16.0
+- Track marks: every tank, armoured carrier and truck leaves prints in the ground that stay for
+  the whole battle. They're dark and deep in mud, plain in sand, torn into the grass, and only
+  faint dusty prints on a road that fade after a couple of minutes. In a sandstorm the sand
+  slowly drifts over them.
+- The ground now matters when you drive: road, hard dirt, sand, wet sand, grass, mud and rock
+  each have their own grip. Soft sand and mud are slower to get going on, cap your top speed,
+  take longer to stop on and make the tank slide in a turn. Trucks bog down in them far worse
+  than tanks. The speed readout shows what you're driving on, and mud and wet sand throw up no
+  dust.
+- The commander's MOVE and BACK orders now work in 10% steps. MOVE sets off at 30% and adds 10%
+  with each tap. BACK takes 10% off and stops the tank at the bottom. From a stop, BACK reverses,
+  faster with each tap, and MOVE then eases the reverse off. The driver panel shows the speed
+  asked for, forward or in reverse.
+
 ## 0.15.3
 - A recorded warning buzzer in the turret for crew alerts that have no voice recording yet.
 

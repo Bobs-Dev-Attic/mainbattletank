@@ -86,7 +86,10 @@ export function drive(st, inp, dt, ground) {
   // the speed asked for, and the turn
   const thr = clamp(inp.throttle || 0, -1, 1) * mob;
   const steer = clamp(inp.steer || 0, -1, 1) * mob;
-  const want = inp.brake ? 0 : thr >= 0 ? thr * S.vmax : thr * S.vrev;
+  // the ground (ground.js): soft sand and mud drag the top speed down and the tracks slip, so
+  // the pull, the brakes and the turn all lose some of their bite
+  const grip = st.grip ?? 1, top = st.top ?? 1;
+  const want = inp.brake ? 0 : (thr >= 0 ? thr * S.vmax : thr * S.vrev) * top;
   const v = st.speed;
   // gravity along the hull's pitch
   const slopeA = -G * Math.sin(st.pitch);
@@ -95,14 +98,15 @@ export function drive(st, inp, dt, ground) {
   let a;
   if (Math.abs(want) > Math.abs(v) - 0.05 && Math.sign(want || 1) === Math.sign(v || want || 1)) {
     // speeding up: power-limited, tapering into the governor
-    const pa = Math.min(S.accel, S.power / (S.mass * Math.max(2, Math.abs(v))));
+    const pa = Math.min(S.accel, S.power / (S.mass * Math.max(2, Math.abs(v)))) * grip;
     const gap = Math.abs(want) - Math.abs(v);
     a = Math.sign(want || 1) * Math.min(pa, gap * 2.5) + slopeA;
     a -= Math.sign(v) * turnLoss;
   } else {
     // slowing down, or reversing direction: the brakes
     const gap = want - v;
-    a = clamp(gap * 3, -S.brake, S.brake) + slopeA * 0.3;
+    const br = S.brake * (0.4 + 0.6 * grip);
+    a = clamp(gap * 3, -br, br) + slopeA * 0.3;
   }
   // rolling resistance, and the tracks hold a tank on a slope when stopped
   if (Math.abs(v) < 0.3 && Math.abs(want) < 0.05) { a = -v * 6; }
@@ -110,11 +114,12 @@ export function drive(st, inp, dt, ground) {
   st.speed = v + a * dt;
   // the yaw: a neutral turn on the spot is quickest; at speed the turn rate falls
   const sp = Math.abs(st.speed) / S.vmax;
-  const wMax = S.yawMax * (1 - sp) + S.yawAtSpeed * sp;
+  const wMax = (S.yawMax * (1 - sp) + S.yawAtSpeed * sp) * (0.55 + 0.45 * grip);
   let wantW = -steer * wMax;
   if (S.wheeled) wantW = -steer * Math.min(wMax, Math.abs(st.speed) / 6) * Math.sign(st.speed || 0); // a truck needs to roll to turn
   else if (st.speed < -0.3) wantW = -wantW * 0.8; // reversing: steer as a car would
-  st.yawRate += clamp(wantW - st.yawRate, -2.5 * dt, 2.5 * dt);
+  const yr = 2.5 * grip; // on a loose surface the hull is slow to answer the steering, and slides on
+  st.yawRate += clamp(wantW - st.yawRate, -yr * dt, yr * dt);
   st.heading += st.yawRate * dt;
   // tracks: the left one is on the +x side
   st.vL = st.speed - st.yawRate * S.trackB / 2;

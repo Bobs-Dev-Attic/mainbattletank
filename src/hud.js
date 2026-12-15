@@ -6,6 +6,7 @@ import * as THREE from 'three';
 import { AMMO } from './ballistics.js';
 import { settings } from './storage.js';
 import { WORLD } from './terrain.js';
+import { SURFACES } from './ground.js';
 
 const $ = (id) => document.getElementById(id);
 
@@ -53,7 +54,7 @@ export class Hud {
     if (mm) this.minimap();
     // the status panel
     const kmh = Math.round(Math.abs(st.speed) * 3.6);
-    this.set('spd', `${kmh}<small> KM/H ${st.speed < -0.2 ? 'R' : Math.abs(st.speed) < 0.2 ? 'N' : 'D'}</small>`);
+    this.set('spd', `${kmh}<small> KM/H ${st.speed < -0.2 ? 'R' : Math.abs(st.speed) < 0.2 ? 'N' : 'D'}</small><small class="gnd">ON ${(SURFACES[P.surf] || SURFACES.packed).name}</small>`);
     const hp = Math.max(0, P.hp / P.maxHp);
     $('hp').style.width = `${hp * 100}%`;
     $('hp').classList.toggle('low', hp < 0.35);
@@ -66,7 +67,7 @@ export class Hud {
     this.set('score', `${g.score}`);
     this.set('objective', g.mission.objective ? g.mission.objective(g) : '');
     this.set('msgs', g.msgs.map((m) => `<div style="opacity:${Math.min(1, (4 - m.t) * 1.5)}">${m.text}</div>`).join(''));
-    this.set('drv-state', c.drv === 'squad' ? 'WITH PLATOON' : c.drv === 'fwd' ? `FORWARD ${Math.round(c.drvSpeed * 100)}%` : c.drv === 'back' ? 'REVERSE' : 'STOPPED');
+    this.set('drv-state', c.drv === 'squad' ? 'WITH PLATOON' : c.drv === 'fwd' ? `FORWARD ${Math.round(c.drvSpeed * 100)}%` : c.drv === 'back' ? `REVERSE ${Math.round(c.drvSpeed * 100)}%` : 'STOPPED');
     this.set('zoom-btn', `ZOOM<small>${s === 'gunner' ? ['3X', '10X', '25X'][c.zoom.gunner] : ['WFOV', 'NFOV'][c.zoom.commander] || ''}</small>`);
     $('thermal-btn').classList.toggle('on', c.thermal);
     this.set('fire-btn', s === 'gunner' ? 'FIRE' : s === 'commander' ? '.50' : 'M240');

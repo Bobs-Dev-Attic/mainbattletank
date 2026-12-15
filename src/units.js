@@ -9,6 +9,7 @@ import { AbramsModel, EnemyTankModel, IfvModel, TruckModel } from './models.js';
 import { groundHeight, lineOfSight } from './terrain.js';
 import { AMMO, superElevation, flightTime } from './ballistics.js';
 import { hitBuilding } from './world.js';
+import { traction, markLife } from './ground.js';
 
 const wrap = (a) => Math.atan2(Math.sin(a), Math.cos(a));
 const clamp = (v, a, b) => (v < a ? a : v > b ? b : v);
@@ -21,6 +22,11 @@ const ARMS = {
   ifv: { main: 'e30', burst: 5, reload: 2.6, range: 1600, mg: 'e30', mgRange: 1400 },
   truck: { main: 'e127', burst: 12, reload: 2.2, range: 900, mg: 'e127', mgRange: 900 },
 };
+
+// how wide a track's (or a tyre's) print is, m
+const TREAD = { abrams: 0.64, enemyTank: 0.58, ifv: 0.45, truck: 0.3 };
+// how much dust each ground throws up behind a vehicle
+const DUSTY = { sand: 1.3, packed: 1, road: 0.7, rock: 0.5, grass: 0.25, wetsand: 0, mud: 0 };
 
 export class Unit {
   constructor(game, kind, side, x, z, heading, name) {
@@ -74,7 +80,15 @@ export class Unit {
       if (this.aiDrives) this.think(dt);
       if (this.aiGuns) this.gunnery(dt);
     }
+    // the ground under it (every quarter second): its grip, and the prints the tracks leave
+    if ((this.surfT = (this.surfT ?? 0) - dt) <= 0) {
+      this.surfT = 0.25;
+      this.surf = g.world.surface ? g.world.surface(st.x, st.z) : 'packed';
+      const t = traction(this.surf, this.spec.wheeled);
+      st.grip = t.grip; st.top = t.top;
+    }
     drive(st, this.input, dt, groundHeight);
+    this.treads(g, st);
     aimTurret(st, dt);
     st.shake = Math.max(0, (st.shake || 0) - dt * 1.8);
     // the model follows the simulation; the running gear (tracks link by link) only near the camera
@@ -84,8 +98,9 @@ export class Unit {
     this.reload = Math.max(0, this.reload - dt);
     // dust behind the tracks
     const sp = Math.abs(st.speed);
-    if (sp > 1.5) {
-      this.dustT -= dt * (sp / 6);
+    const dk = DUSTY[this.surf] ?? 1; // mud and wet sand throw up none
+    if (sp > 1.5 && dk > 0) {
+      this.dustT -= dt * (sp / 6) * dk;
       if (this.dustT <= 0) {
         this.dustT = 0.12;
         const back = st.speed > 0 ? -this.spec.length / 2 : this.spec.length / 2;
@@ -94,6 +109,24 @@ export class Unit {
           g.effects.dust(p.x, p.y, p.z, -Math.sin(st.heading) * st.speed * 0.2, -Math.cos(st.heading) * st.speed * 0.2, 0.7 + sp / 12);
         }
       }
+    }
+  }
+
+  /** Lay the prints of both tracks (or the tyres) behind it, a strip each 1.2 m run. */
+  treads(g, st) {
+    const T = g.tracks;
+    if (!T) return;
+    const ch = Math.cos(st.heading), sh = Math.sin(st.heading), wx = this.spec.wheelX;
+    const cam = g.camera.position, near = (st.x - cam.x) ** 2 + (st.z - cam.z) ** 2 < 900 * 900;
+    this.tread ||= [null, null];
+    for (let k = 0; k < 2; k++) {
+      const sx = k ? wx : -wx, x = st.x + sx * ch, z = st.z - sx * sh;
+      const l = this.tread[k];
+      if (!l) { this.tread[k] = { x, z }; continue; }
+      const d2 = (x - l.x) ** 2 + (z - l.z) ** 2;
+      if (d2 < 1.44) continue;
+      if (d2 < 25 && near) T.lay(l.x, l.z, x, z, TREAD[this.kind] || 0.6, this.surf, markLife(this.surf, (g.weather && g.weather.dust) || 0));
+      l.x = x; l.z = z;
     }
   }
 
