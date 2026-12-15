@@ -168,3 +168,5 @@ interior_hum_01…05.mp3     interior_hum_00001…5: inside the crew compartment
 wind_01…05.mp3             wind_00001…5: desert wind past an open hatch (loops, 0.1 s trimmed off each end, -20 LUFS).
 main_gun_interior_01…08.mp3 main_gun_interior_00001…5: the 120 mm heard from inside the turret; the takes held
                            several shots each, cut into single shots (1.2–2.3 s, faded out, -13 LUFS).
+main_gun_distant_01…05.mp3 main_gun_distant_00001…5: a 120 mm shot far off across the valley (from the bang,
+                           0.8 s fade out, -15 LUFS).
