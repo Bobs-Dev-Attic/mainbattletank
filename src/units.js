@@ -23,6 +23,15 @@ const ARMS = {
   ifv: { main: 'e30', burst: 5, reload: 2.6, range: 1600, mg: 'e30', mgRange: 1400 },
   truck: { main: 'e127', burst: 12, reload: 2.2, range: 900, mg: 'e127', mgRange: 900 },
 };
+/** A technical's weapon in its bed: the DShK, a twin 23 mm anti-aircraft gun turned on the ground,
+ *  or a recoilless rifle that can hurt a tank. */
+export const TECHNICALS = {
+  hmg: { name: 'Technical', arms: ARMS.truck },
+  zu23: { name: 'ZU-23 Technical', arms: { main: 'e23', burst: 10, reload: 2.8, range: 1500, mg: 'e23', mgRange: 1500 } },
+  spg9: { name: 'SPG-9 Technical', arms: { main: 'spg9', reload: 10, range: 900, mg: 'e127', mgRange: 0 } },
+};
+// the paint on a technical: whatever it came in
+const TRUCK_PAINT = ['#d9d2bf', '#b8a27a', '#8a3a2a', '#5e6a4a', '#3e5a78', '#9a9488'];
 
 // how wide a track's (or a tyre's) print is, m
 const TREAD = { abrams: 0.64, enemyTank: 0.58, ifv: 0.45, truck: 0.3 };
@@ -30,20 +39,27 @@ const TREAD = { abrams: 0.64, enemyTank: 0.58, ifv: 0.45, truck: 0.3 };
 const DUSTY = { sand: 1.3, packed: 1, road: 0.7, rock: 0.5, gravel: 0.2, grass: 0.25, wetsand: 0, mud: 0 };
 
 export class Unit {
-  constructor(game, kind, side, x, z, heading, name) {
+  /** o: { variant (a technical's weapon: 'hmg', 'zu23' or 'spg9'; the enemy's are mixed if not
+   *  given), paint }. */
+  constructor(game, kind, side, x, z, heading, name, o = {}) {
     this.id = ++uid;
     this.game = game;
     this.kind = kind;
     this.spec = SPECS[kind];
     this.side = side;
-    this.name = name || this.spec.name;
+    if (kind === 'truck') {
+      const r = Math.random();
+      this.variant = o.variant || (side === 'red' ? (r < 0.5 ? 'hmg' : r < 0.75 ? 'zu23' : 'spg9') : 'hmg');
+      this.paint = o.paint || (side === 'red' ? TRUCK_PAINT[Math.floor(Math.random() * TRUCK_PAINT.length)] : TRUCK_PAINT[0]);
+    }
+    this.name = name || (this.variant ? TECHNICALS[this.variant].name : this.spec.name);
     this.st = createVehicle(this.spec, x, z, heading, groundHeight);
     this.st.aimYaw = heading;
-    this.model = kind === 'abrams' ? new AbramsModel() : kind === 'enemyTank' ? new EnemyTankModel(this.spec) : kind === 'ifv' ? new IfvModel(this.spec) : new TruckModel(this.spec);
+    this.model = kind === 'abrams' ? new AbramsModel() : kind === 'enemyTank' ? new EnemyTankModel(this.spec) : kind === 'ifv' ? new IfvModel(this.spec) : new TruckModel(this.spec, this.variant, this.paint);
     game.world.scene.add(this.model.root);
     this.hp = this.spec.hp; this.maxHp = this.spec.hp;
     this.alive = true; this.wreckHittable = false;
-    this.arms = ARMS[kind];
+    this.arms = this.variant ? TECHNICALS[this.variant].arms : ARMS[kind];
     this.reload = 0; this.burstLeft = 0; this.burstT = 0;
     this.mgT = 0;
     this.input = { throttle: 0, steer: 0, brake: false };
@@ -305,7 +321,7 @@ export class Unit {
       return;
     }
     // the enemy: drive the route; tanks and fighting vehicles halt to shoot
-    if (engaging && this.kind !== 'truck' && this.ai.fireDelay < 1.5) {
+    if (engaging && (this.kind !== 'truck' || this.variant === 'spg9') && this.ai.fireDelay < 1.5) {
       this.ai.halt = 3 + Math.random() * 3;
     }
     if (this.ai.halt > 0) {

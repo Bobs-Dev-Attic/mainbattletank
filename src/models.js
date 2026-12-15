@@ -480,37 +480,70 @@ export class IfvModel extends VehicleModel {
 // A technical: a pickup with a heavy machine gun in the bed.
 
 export class TruckModel extends VehicleModel {
-  constructor(spec) {
+  /** variant: the weapon in the bed ('hmg', 'zu23', 'spg9'); paint: the body's colour. */
+  constructor(spec, variant = 'hmg', paint = C.white) {
     super();
     this.spec = spec;
     const hp = new Parts();
-    hp.add(box(1.85, 0.5, 5.1, { y: 0.85 }), C.white); // body
-    hp.add(profile([[2.55, 0.95], [2.45, 1.2], [1.4, 1.25], [1.15, 1.85], [-0.1, 1.85], [-0.2, 1.1], [-0.2, 0.95]], 1.8), C.white); // cab
+    hp.add(box(1.85, 0.5, 5.1, { y: 0.85 }), paint); // body
+    hp.add(profile([[2.55, 0.95], [2.45, 1.2], [1.4, 1.25], [1.15, 1.85], [-0.1, 1.85], [-0.2, 1.1], [-0.2, 0.95]], 1.8), paint); // cab
     hp.add(box(1.7, 0.45, 0.03, { y: 1.55, z: 1.28, rx: 0.5 }), C.glass);
     hp.add(box(1.82, 0.32, 0.04, { y: 1.55, z: -0.18 }), C.glass);
     for (const s of [1, -1]) {
-      hp.add(box(0.03, 0.5, 2.4, { x: s * 0.92, y: 1.25, z: -1.4 }), C.white); // bed sides
+      hp.add(box(0.03, 0.5, 2.4, { x: s * 0.92, y: 1.25, z: -1.4 }), paint); // bed sides
       hp.add(box(0.03, 0.32, 1.0, { x: s * 0.92, y: 1.52, z: 0.55 }), C.glass);
       hp.add(box(0.2, 0.1, 0.05, { x: s * 0.7, y: 1.0, z: 2.56 }), C.light);
     }
-    hp.add(box(1.85, 0.5, 0.03, { y: 1.25, z: -2.6 }), C.white);
+    hp.add(box(1.85, 0.5, 0.03, { y: 1.25, z: -2.6 }), paint);
     hp.add(box(1.86, 0.18, 0.1, { y: 0.72, z: 2.58 }), C.dark); // bumper
-    // the gun's mount in the bed and its gunner
-    hp.add(cyl(0.05, 0.05, 0.9, 5, 'y', { y: 1.5, z: -1.3 }), C.dark);
-    hp.add(box(0.4, 0.55, 0.3, { y: 1.65, z: -1.85 }), C.khaki);
-    hp.add(box(0.22, 0.24, 0.22, { y: 2.06, z: -1.85 }), '#a07a5a');
+    const gp = new Parts();
+    if (variant === 'zu23') {
+      // a ZU-23-2 bolted into the bed: its low mount, the twin barrels, and its gunner sitting on it
+      hp.add(cyl(0.45, 0.5, 0.25, 8, 'y', { y: 1.15, z: -1.4 }), C.green3);
+      this.turret.position.set(0, 1.55, -1.4);
+      const tp = new Parts();
+      tp.add(box(0.95, 0.12, 0.9), C.green3); // the carriage
+      for (const s of [1, -1]) tp.add(box(0.06, 0.55, 0.45, { x: s * 0.45, y: 0.3 }), C.green3); // its cheeks
+      tp.add(box(0.35, 0.08, 0.35, { x: 0.5, y: 0.35, z: -0.45 }), C.dark); // the seat
+      tp.add(box(0.36, 0.48, 0.26, { x: 0.5, y: 0.66, z: -0.45 }), C.khaki); // the gunner
+      tp.add(box(0.2, 0.22, 0.2, { x: 0.5, y: 1.0, z: -0.42 }), '#a07a5a');
+      this.addMesh(this.turret, tp);
+      this.gun.position.set(0, 0.5, 0);
+      for (const s of [1, -1]) {
+        gp.add(box(0.14, 0.2, 0.9, { x: s * 0.13, z: 0.05 }), C.green3); // the receivers
+        gp.add(cyl(0.03, 0.03, 1.9, 6, 'z', { x: s * 0.13, z: 1.45 }), C.black); // the barrels
+        gp.add(cyl(0.045, 0.045, 0.16, 6, 'z', { x: s * 0.13, z: 2.35 }), C.black); // flash hiders
+        gp.add(box(0.2, 0.25, 0.25, { x: s * 0.32, y: -0.05, z: -0.1 }), C.dark); // ammunition boxes
+      }
+      this.muzzle = anchor(this.gun, 0, 0, 2.45);
+    } else if (variant === 'spg9') {
+      // an SPG-9 recoilless rifle on its tripod, its loader standing behind it
+      hp.add(cyl(0.04, 0.04, 0.7, 5, 'y', { y: 1.45, z: -1.2 }), C.dark);
+      hp.add(box(0.4, 0.55, 0.3, { x: 0.5, y: 1.65, z: -2.1 }), C.khaki);
+      hp.add(box(0.22, 0.24, 0.22, { x: 0.5, y: 2.06, z: -2.1 }), '#a07a5a');
+      this.turret.position.set(0, 1.85, -1.2);
+      this.gun.position.set(0, 0, 0);
+      gp.add(cyl(0.075, 0.075, 2.1, 8, 'z', { z: 0.15 }), C.green3); // the tube
+      gp.add(cyl(0.13, 0.08, 0.35, 8, 'z', { z: -1.05 }), C.green3); // the venturi at the back
+      gp.add(box(0.12, 0.16, 0.25, { x: -0.13, y: 0.05, z: -0.05 }), C.dark); // the sight
+      this.muzzle = anchor(this.gun, 0, 0, 1.25);
+    } else {
+      // a DShK on a pintle in the bed, and its gunner standing at it
+      hp.add(cyl(0.05, 0.05, 0.9, 5, 'y', { y: 1.5, z: -1.3 }), C.dark);
+      hp.add(box(0.4, 0.55, 0.3, { y: 1.65, z: -1.85 }), C.khaki);
+      hp.add(box(0.22, 0.24, 0.22, { y: 2.06, z: -1.85 }), '#a07a5a');
+      this.turret.position.set(0, 1.95, -1.3);
+      this.gun.position.set(0, 0, 0);
+      gp.add(box(0.12, 0.14, 0.7), C.dark);
+      gp.add(cyl(0.025, 0.025, 1.1, 5, 'z', { z: 0.85 }), C.black);
+      gp.add(box(0.5, 0.35, 0.03, { y: 0.05, z: 0.3 }), C.steel);
+      this.muzzle = anchor(this.gun, 0, 0, 1.4);
+    }
     this.addMesh(this.hull, hp);
     this.hull.add(blob(2.6, 6));
-    this.turret.position.set(0, 1.95, -1.3);
     this.hull.add(this.turret);
-    this.gun.position.set(0, 0, 0);
     this.turret.add(this.gun);
-    const gp = new Parts();
-    gp.add(box(0.12, 0.14, 0.7), C.dark);
-    gp.add(cyl(0.025, 0.025, 1.1, 5, 'z', { z: 0.85 }), C.black);
-    gp.add(box(0.5, 0.35, 0.03, { y: 0.05, z: 0.3 }), C.steel);
     this.addMesh(this.gun, gp);
-    this.muzzle = anchor(this.gun, 0, 0, 1.4);
     // wheels, instanced
     this.wheels = new THREE.InstancedMesh(roadWheelGeom(spec.wheelR, 0.3, C.steel, false), PAINT, 4);
     this.wheels.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
@@ -556,6 +589,8 @@ const SCARVES = ['#3a2a5a', '#c84a2a', '#2a5a8a', '#e0c060', '#1e1e1e', '#8a2a4a
 export function outfitOf(kind, v = 0) {
   switch (kind) {
     case 'balkan': return { cloth: '#55603f', trouser: '#4c563a', vest: '#3f4632', pack: true, head: 'helmet', hat: '#4a5336', skin: '#c49a7a' };
+    // Balkan paramilitaries: odd bits of camouflage, jeans and tracksuits, a black wool hat or none
+    case 'irregular': return { cloth: ['#4f5a3a', '#5a5a52', '#3a3e34', '#6a5a40', '#2e3440'][v % 5], trouser: ['#2a3a5a', '#3a3a40', '#4c563a', '#1e1e24'][v % 4], vest: v % 3 === 0 ? '#3f4632' : null, head: v % 3 === 2 ? 'hair' : 'helmet', hat: '#1e1e1e', skin: '#c49a7a', hair: '#3a2a1e' };
     case 'militia': return { cloth: SHIRTS[v % SHIRTS.length], trouser: PANTS[v % PANTS.length], vest: v % 3 === 0 ? '#4a4030' : null, head: v % 2 ? 'wrap' : 'hair', hat: v % 4 === 1 ? '#c8b89a' : '#e0d8c4', skin: '#4a3022' };
     case 'civ': return { cloth: SHIRTS[(v * 3) % SHIRTS.length], trouser: PANTS[(v * 5) % PANTS.length], head: v % 3 === 0 ? 'wrap' : 'hair', hat: ['#d8c0a0', '#6a3a5a', '#2a4a7a', '#e0d8c4'][v % 4], skin: '#4a3022', robe: v % 3 === 0, unarmed: true };
     case 'civB': return { cloth: DULL[v % DULL.length], trouser: DULL[(v + 2) % DULL.length], head: v % 4 === 0 ? 'wrap' : 'hair', hat: '#6a6058', skin: '#c49a7a', robe: v % 4 === 0, unarmed: true, hair: '#4a3628' };
@@ -571,8 +606,10 @@ export function outfitOf(kind, v = 0) {
   }
 }
 
-/** The figure's parts, each with the bone it rides: [geometry, colour, bone]. */
-function soldierParts(rpg, o = outfitOf('army')) {
+/** The figure's parts, each with the bone it rides: [geometry, colour, bone]. arm: true (an RPG),
+ *  'mg' (a machine gun) or false (a rifle). */
+function soldierParts(arm, o = outfitOf('army')) {
+  const rpg = arm === true;
   const out = [];
   const add = (g, c, b) => out.push([g, c, b]);
   add(box(0.36, 0.2, 0.22, { y: 0.93 }), o.robe ? o.cloth : o.trouser, 'hips');
@@ -604,6 +641,14 @@ function soldierParts(rpg, o = outfitOf('army')) {
     add(cyl(0.05, 0.05, 1.1, 6, 'z', { x: -0.1, y: 1.45, z: 0.08 }), C.green3, 'gun');
     add(cyl(0.1, 0.04, 0.3, 6, 'z', { x: -0.1, y: 1.45, z: 0.75 }), C.green2, 'gun');
     add(box(0.04, 0.12, 0.05, { x: -0.1, y: 1.36, z: 0.2 }), C.black, 'gun');
+  } else if (arm === 'mg') {
+    // a PK: a longer, heavier gun, its belt box, the bipod folded under the barrel, and a belt of
+    // rounds slung over the shoulder
+    add(box(0.07, 0.11, 0.7, { x: -0.1, y: 1.3, z: 0.3 }), C.black, 'gun');
+    add(cyl(0.022, 0.022, 0.55, 5, 'z', { x: -0.1, y: 1.32, z: 0.92 }), C.black, 'gun');
+    add(box(0.1, 0.13, 0.12, { x: -0.03, y: 1.2, z: 0.36 }), C.green3, 'gun');
+    add(box(0.03, 0.03, 0.4, { x: -0.1, y: 1.24, z: 0.95 }), C.black, 'gun');
+    add(box(0.44, 0.06, 0.27, { y: 1.3, rz: 0.6 }), '#a08040', 'spine');
   } else {
     add(box(0.05, 0.09, 0.82, { x: -0.1, y: 1.3, z: 0.38 }), C.black, 'gun');
     add(box(0.045, 0.15, 0.06, { x: -0.1, y: 1.2, z: 0.42 }), C.black, 'gun'); // magazine
@@ -613,7 +658,7 @@ function soldierParts(rpg, o = outfitOf('army')) {
 
 const soldierGeoms = {};
 function soldierGeom(rpg, kind = 'army', v = 0, grey = false) {
-  const k = `${kind}:${v}:${rpg ? 'rpg' : 'rifle'}${grey ? ':grey' : ''}`;
+  const k = `${kind}:${v}:${rpg === 'mg' ? 'mg' : rpg ? 'rpg' : 'rifle'}${grey ? ':grey' : ''}`;
   if (soldierGeoms[k]) return soldierGeoms[k];
   const p = new Parts();
   const o = outfitOf(kind, v);

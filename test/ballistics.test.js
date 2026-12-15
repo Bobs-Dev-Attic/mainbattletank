@@ -29,3 +29,23 @@ describe('ballistics', () => {
     expect(armourDamage(AMMO.e125, 0.35)).toBe(AMMO.e125.dmg);
   });
 });
+
+describe('technicals', () => {
+  it('arm each technical with a round that can reach as far as it shoots', async () => {
+    const { TECHNICALS } = await import('../src/units.js');
+    for (const k of ['hmg', 'zu23', 'spg9']) {
+      const a = TECHNICALS[k].arms, ammo = AMMO[a.main];
+      expect(ammo).toBeTruthy();
+      const r = Math.min(a.range, 1500);
+      expect(Math.abs(flyTo(ammo, superElevation(ammo, r), r).y)).toBeLessThan(0.3);
+    }
+  });
+  it('lets only the recoilless rifle hurt a tank, and the twin 23 mm outrange the DShK', async () => {
+    const { TECHNICALS } = await import('../src/units.js');
+    const pen = (k) => AMMO[TECHNICALS[k].arms.main].pen;
+    expect(pen('spg9')).toBeGreaterThan(0.6);
+    expect(pen('hmg')).toBeLessThan(0.1);
+    expect(pen('zu23')).toBeLessThan(0.2);
+    expect(TECHNICALS.zu23.arms.range).toBeGreaterThan(TECHNICALS.hmg.arms.range);
+  });
+});

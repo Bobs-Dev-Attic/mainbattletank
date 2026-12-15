@@ -107,8 +107,8 @@ export class Game {
     this.renderer.domElement.style.filter = '';
   }
 
-  addUnit(kind, side, x, z, heading, name) {
-    const u = new Unit(this, kind, side, x, z, heading, name);
+  addUnit(kind, side, x, z, heading, name, o) {
+    const u = new Unit(this, kind, side, x, z, heading, name, o);
     this.units.push(u);
     return u;
   }
@@ -653,9 +653,15 @@ export class Game {
       const inside = mine && this.crew.view === 'inside' && this.crew.station !== 'loader' && this.crew.station !== 'squad';
       if (inside) play('main_gun_interior', { vol: 1 });
       else play(u.kind === 'abrams' ? (mine ? 'main_gun' : 'main_gun_distant') : 'enemy_cannon', { at: p, ref: mine ? 1000 : 60, near: mine });
+    } else if (key === 'spg9') {
+      // the recoilless rifle: a flash, and its back-blast kicking up the dust behind the truck
+      this.effects.smallFlash(p, d);
+      for (let i = 0; i < 8; i++) this.effects.dust(p.x - d.x * 3, groundHeight(p.x, p.z), p.z - d.z * 3, -d.x * 6 + (Math.random() - 0.5) * 3, -d.z * 6 + (Math.random() - 0.5) * 3, 0.9);
+      play('rpg_launch', { at: p, ref: 50 });
+      this.nearby(p, 40, 20);
     } else {
       this.effects.smallFlash(p, d);
-      play(u.kind === 'ifv' ? 'autocannon' : 'enemy_mg', { at: p, ref: 50, vol: 0.8 });
+      play(u.kind === 'ifv' || key === 'e23' ? 'autocannon' : 'enemy_mg', { at: p, ref: 50, vol: 0.8 });
     }
     return true;
   }
@@ -728,11 +734,13 @@ export class Game {
     play('rpg_launch', { at: p, ref: 40 });
   }
 
-  fireRifle(s, t, spread = 0.01) {
+  /** A rifle's shot, or (mg) one of a machine gun's burst: every fourth a tracer. */
+  fireRifle(s, t, spread = 0.01, mg = false) {
     const p = new THREE.Vector3(s.ex + Math.sin(s.heading) * 0.6, s.ey - 0.1, s.ez + Math.cos(s.heading) * 0.6);
     const dir = new THREE.Vector3(t.st.x - p.x, t.st.y + 1.5 - p.y, t.st.z - p.z).normalize();
-    this.combat.fire({ side: s.side, st: null }, 'rifle', p, dir, spread, false);
-    play('rifle', { at: p, ref: 30, vol: 0.5 });
+    const tracer = mg && (s.burst % 4 === 0);
+    this.combat.fire({ side: s.side, st: null }, mg ? 'pk' : 'rifle', p, dir, spread, tracer);
+    play('rifle', { at: p, ref: mg ? 40 : 30, vol: mg ? 0.6 : 0.5 });
   }
 
   // ---------------------------------------------------------------------------------------------

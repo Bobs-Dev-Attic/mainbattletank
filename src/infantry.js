@@ -340,8 +340,10 @@ export class Soldier {
     this.x = x; this.z = z; this.y = this.floorAt(x, z);
     this.heading = rnd() * TAU;
     this.rpg = rpg && !this.civ; this.side = this.civ ? 'civ' : side;
-    this.hp = (rpg ? 12 : 10) * (this.persona ? this.persona.hp : 1); this.alive = true;
-    const m = makeSoldier(this.rpg, this.kind, Math.floor(rnd() * 8), this.persona && this.persona.age === 'elder');
+    this.mg = !!o.mg && !this.rpg && !this.civ; // a machine gunner: long bursts, lying behind his gun
+    this.burst = 0;
+    this.hp = (rpg || this.mg ? 12 : 10) * (this.persona ? this.persona.hp : 1); this.alive = true;
+    const m = makeSoldier(this.rpg || (this.mg ? 'mg' : false), this.kind, Math.floor(rnd() * 8), this.persona && this.persona.age === 'elder');
     this.model = m.root; this.mesh = m.mesh; this.bones = m.bones;
     this.model.scale.set(this.size * this.girth, this.size, this.size * this.girth);
     game.world.scene.add(this.model);
@@ -807,8 +809,8 @@ export class Soldier {
         break;
       case 'engage':
         this.dest = null;
-        this.stance = this.rpg || this.kneels ? 'kneelAim' : 'aim';
-        if (this.supp > 1.3) { this.seekCover(); break; }
+        this.stance = this.mg ? 'prone' : this.rpg || this.kneels ? 'kneelAim' : 'aim';
+        if (this.supp > (this.mg ? 2.2 : 1.3)) { this.seekCover(); break; }
         if (this.scoot) { this.scoot = false; this.seekCover(this.cover); break; }
         if (!t && this.modeT > 4) this.setMode('idle');
         break;
@@ -902,11 +904,12 @@ export class Soldier {
   /** Look for a vehicle to shoot at. */
   scan() {
     const g = this.game;
-    let best = null, bd = this.rpg ? 450 : 600;
+    const reach = this.rpg ? 450 : this.mg ? 800 : 600;
+    let best = null, bd = reach;
     for (const u of g.units) {
       if (!u.alive || u.side === this.side || u.inert) continue;
       const d = Math.hypot(u.st.x - this.x, u.st.z - this.z);
-      if (d < bd && g.seen(u, d, this.side, this.rpg ? 450 : 600) && lineOfSight(this.ex, this.ey, this.ez, u.st.x, u.st.y + 1.5, u.st.z)) { best = u; bd = d; }
+      if (d < bd && g.seen(u, d, this.side, reach) && lineOfSight(this.ex, this.ey, this.ez, u.st.x, u.st.y + 1.5, u.st.z)) { best = u; bd = d; }
     }
     this.target = best;
   }
@@ -1026,6 +1029,14 @@ export class Soldier {
     const d = Math.hypot(t.st.x - this.x, t.st.z - this.z);
     if (this.rpg) {
       if (d < 380) { g.fireRpg(this, t); this.fireT = 14 + rnd() * 8; this.scoot = rnd() < 0.7; this.flinch = 0.6; } else this.fireT = 2;
+    } else if (this.mg) {
+      // bursts of eight to fourteen, then a pause to lay the gun again
+      const shaken = 1 + this.supp * 0.5 + (this.wound ? 0.8 : 0);
+      if (this.burst <= 0) this.burst = 8 + Math.floor(rnd() * 7);
+      g.fireRifle(this, t, 0.014 * shaken, true);
+      this.flinch = Math.max(this.flinch, 0.08);
+      this.burst--;
+      this.fireT = this.burst > 0 ? 0.1 : (1.2 + rnd() * 1.6) * (1 + this.supp * 0.4) * (this.wound === 'arm' ? 2 : 1);
     } else {
       const shaken = 1 + this.supp * 0.7 + (this.wound ? 0.8 : 0);
       g.fireRifle(this, t, 0.01 * shaken);
