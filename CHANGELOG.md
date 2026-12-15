@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.17.0
+- A stone bridge crosses the Balkan river north of the checkpoint: three arches on two piers, a
+  parapet each side, and a cobbled deck about 4.5 m above the water. A new road leads to it from
+  the main road and on over it into the eastern hills.
+- Drive up the ramps and across dry: no wading and no mud. Anything that goes along the river
+  passes under the arches.
+- The bridge is drawn on the minimap and on the platoon map (labelled BRIDGE).
+
 ## 0.16.3
 - The Balkan river is now drawn on the minimap and the platoon map, with its fords marked as pale
   bars across it (labelled FORD on the platoon map), so you can head for a crossing.

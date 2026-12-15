@@ -92,6 +92,41 @@ export function riverLevel(z) {
 export function riverDepth(z) {
   return RIVER_DEPTH - (RIVER_DEPTH - FORD_DEPTH) * fordAt(z);
 }
+/** The bridges over the river (the Balkans): a stone road bridge of three arches. z: where it
+ *  crosses; off: its middle's distance across from the river's line (m); half: the level deck's
+ *  half length; width; rise: the deck over the water. Resolved on first use with its centre
+ *  (x, z), its axis (dx, dz) square to the river, and the deck's height (top), for the
+ *  terrain in use. */
+export const BRIDGES = [{ z: 600, off: 5, half: 30, width: 9, rise: 4.5 }];
+const RAMP = 0.15; // the approaches' slope
+function bridgeOf(b) {
+  if (b.for !== active) { // the river's level depends on the ground it runs through
+    b.for = active;
+    const sl = (riverX(b.z + 1) - riverX(b.z - 1)) / 2, l = Math.hypot(1, sl);
+    b.dx = 1 / l; b.dz = -sl / l;
+    b.x = riverX(b.z) + b.dx * b.off; b.z0 = b.z + b.dz * b.off;
+    b.top = riverLevel(b.z) + b.rise;
+  }
+  return b;
+}
+export function bridges() { return BRIDGES.map(bridgeOf); }
+/** Along a bridge's axis: s (m from its middle) and t (m across), from a point. */
+export function bridgeLocal(b, x, z) {
+  const rx = x - b.x, rz = z - b.z0;
+  return { s: rx * b.dx + rz * b.dz, t: -rx * b.dz + rz * b.dx };
+}
+/** The deck's height at s along a bridge: level over the river, sloping down its approaches. */
+export function deckAt(b, s) { return b.top - Math.max(0, Math.abs(s) - b.half) * RAMP; }
+/** The height of a bridge's deck or approach ramp at (x, z), or null off them. */
+export function bridgeDeck(x, z) {
+  for (const B of BRIDGES) {
+    const b = bridgeOf(B), { s, t } = bridgeLocal(b, x, z);
+    if (Math.abs(t) > b.width / 2 || Math.abs(s) > b.half + 70) continue;
+    return deckAt(b, s);
+  }
+  return null;
+}
+
 /** Cut the channel into the sampled ground: a flat bed at its depth under the water, sloping up
  *  to the banks, which stand clear of the water. */
 function riverBed() {
@@ -194,7 +229,17 @@ export function vertexHeight(i, j) {
 
 /** The drawn ground's height at (x, z): the triangle under the point, exactly as meshed.
  *  Each cell is split along its (i, j)–(i+1, j+1) diagonal. */
-export function groundHeight(x, z) {
+export function groundHeight(x, z, y) {
+  const h = gridHeight(x, z);
+  if (active !== 'hills') return h;
+  // a bridge's deck and ramps are ground too, for whatever is on them; something below the deck
+  // (in the river under the arches: y well below it) keeps to the river bed
+  const d = bridgeDeck(x, z);
+  return d !== null && d > h && !(y !== undefined && y < d - 1.6) ? d : h;
+}
+
+/** The sampled ground alone, without the bridges. */
+export function gridHeight(x, z) {
   ensureGrid();
   let fx = (x + HALF) / CELL, fz = (z + HALF) / CELL;
   fx = Math.max(0, Math.min(N - 1.0001, fx)); fz = Math.max(0, Math.min(N - 1.0001, fz));

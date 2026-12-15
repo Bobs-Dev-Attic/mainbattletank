@@ -121,6 +121,16 @@ export class Hud {
     // roads
     x.strokeStyle = 'rgba(105,80,52,0.9)'; x.lineWidth = 2;
     for (const r of g.world.roads) { x.beginPath(); r.forEach(([wx, wz], i) => (i ? x.lineTo(mx(wx), my(wz)) : x.moveTo(mx(wx), my(wz)))); x.stroke(); }
+    // the bridges, over the roads: a stone span edged dark
+    if (rv) {
+      for (const br of rv.bridges) {
+        if (Math.abs(br.x - st.x) > range + 60 || Math.abs(br.z - st.z) > range + 60) continue;
+        for (const [col, w] of [['#3a3630', 6], ['#cfc6b2', 3.5]]) {
+          x.strokeStyle = col; x.lineWidth = w; x.lineCap = 'butt';
+          x.beginPath(); x.moveTo(mx(br.a[0]), my(br.a[1])); x.lineTo(mx(br.b[0]), my(br.b[1])); x.stroke();
+        }
+      }
+    }
     // buildings
     x.fillStyle = 'rgba(95,78,60,0.95)';
     for (const b of g.world.buildings) {
