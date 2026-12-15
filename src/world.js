@@ -3,7 +3,7 @@
 // a Balkan village: city.js) whose houses fall down when shot or driven into, scrub and trees that
 // tanks flatten, rocks, the assembly area and the gunnery range.
 import * as THREE from 'three';
-import { WORLD, GRID, groundHeight, groundNormal, vertexHeight, FLATS, setTerrain, riverX, fordAt } from './terrain.js';
+import { WORLD, GRID, groundHeight, groundNormal, vertexHeight, FLATS, setTerrain, riverX, fordAt, FORDS } from './terrain.js';
 import { surfaceKind } from './ground.js';
 import { Parts, PAINT, box, cyl, loft } from './geom.js';
 import { THEATRES } from './theatres.js';
@@ -22,6 +22,16 @@ function roadDist(x, z) {
     best = Math.min(best, Math.hypot(x - ax - dx * t, z - az - dz * t));
   }
   return best;
+}
+
+function riverMap() {
+  const path = [];
+  for (let z = -1550; z <= 1550; z += 30) path.push([riverX(z), z]);
+  const fords = FORDS.map((z) => {
+    const dx = (riverX(z + 1) - riverX(z - 1)) / 2, l = Math.hypot(dx, 1), nx = 1 / l, nz = -dx / l, x = riverX(z), w = RIVER_HALF + 6;
+    return { x, z, a: [x - nx * w, z - nz * w], b: [x + nx * w, z + nz * w] };
+  });
+  return { path, width: RIVER_HALF * 2, fords };
 }
 
 export function createWorld(renderer, quality, theatre = 'desert') {
@@ -407,6 +417,9 @@ export function createWorld(renderer, quality, theatre = 'desert') {
   const world = {
     scene, sun, hemi, ground, crush, buildings, shadows, reset, sky, fogCol, solids, props, propsNear, setProp, burn,
     theatre, roads: T.roads, fires, T,
+    // the river for the maps: its course, its width, and the fords across it (each a line from
+    // bank to bank)
+    river: T.river ? riverMap() : null,
     /** A mission's weather (theatres.js WEATHER), or null for the theatre's own. */
     setWeather(w) {
       const f = (w && w.fog) || T.fog;

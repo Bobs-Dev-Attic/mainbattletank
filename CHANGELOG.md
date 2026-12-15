@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.16.3
+- The Balkan river is now drawn on the minimap and the platoon map, with its fords marked as pale
+  bars across it (labelled FORD on the platoon map), so you can head for a crossing.
+
 ## 0.16.2
 - The Balkan river is shallower: about 1.4 m deep instead of over 2 m, with a flat bed and banks
   standing clear of the water. A tank can wade it, slowly.

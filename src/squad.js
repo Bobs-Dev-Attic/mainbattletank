@@ -170,6 +170,19 @@ export class Squad {
       const [cx, cy] = this.toMap(L, -L.span / 2, k), [dx, dy] = this.toMap(L, L.span / 2, k);
       c.beginPath(); c.moveTo(cx, cy); c.lineTo(dx, dy); c.stroke();
     }
+    // the river, and its fords: pale bars across it, labelled
+    const rv = g.world.river;
+    if (rv) {
+      c.strokeStyle = 'rgba(70,120,140,0.9)'; c.lineWidth = Math.max(2, rv.width * L.k); c.lineCap = 'round';
+      c.beginPath(); rv.path.forEach(([x, z], i) => { const [mx, my] = this.toMap(L, x, z); if (i) c.lineTo(mx, my); else c.moveTo(mx, my); }); c.stroke();
+      c.lineCap = 'butt'; c.font = 'bold 9px monospace'; c.textAlign = 'left'; c.textBaseline = 'middle';
+      for (const f of rv.fords) {
+        const [ax, ay] = this.toMap(L, f.a[0], f.a[1]), [bx, by] = this.toMap(L, f.b[0], f.b[1]);
+        c.strokeStyle = '#e3d6a2'; c.lineWidth = 3;
+        c.beginPath(); c.moveTo(ax, ay); c.lineTo(bx, by); c.stroke();
+        c.fillStyle = '#e3d6a2'; c.fillText('FORD', Math.max(ax, bx) + 3, (ay + by) / 2);
+      }
+    }
     // roads and the town
     c.strokeStyle = 'rgba(110,85,55,0.8)'; c.lineWidth = 2;
     for (const r of this.game.world.roads) { c.beginPath(); r.forEach(([x, z], i) => { const [mx, my] = this.toMap(L, x, z); if (i) c.lineTo(mx, my); else c.moveTo(mx, my); }); c.stroke(); }

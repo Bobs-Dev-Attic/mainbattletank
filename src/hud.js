@@ -107,6 +107,17 @@ export class Hud {
     x.globalAlpha = 0.8;
     x.drawImage(g.world.mapBg, (st.x - span / 2) * k, (st.z - span / 2) * k, span * k, span * k);
     x.globalAlpha = 1;
+    // the river, and its fords: pale bars across it
+    const rv = g.world.river;
+    if (rv) {
+      x.strokeStyle = 'rgba(70,120,140,0.85)'; x.lineWidth = Math.max(2, rv.width * k); x.lineCap = 'round';
+      x.beginPath(); rv.path.forEach(([wx, wz], i) => (i ? x.lineTo(mx(wx), my(wz)) : x.moveTo(mx(wx), my(wz)))); x.stroke();
+      x.strokeStyle = '#e3d6a2'; x.lineWidth = 3; x.lineCap = 'butt';
+      for (const f of rv.fords) {
+        if (Math.abs(f.x - st.x) > range + 60 || Math.abs(f.z - st.z) > range + 60) continue;
+        x.beginPath(); x.moveTo(mx(f.a[0]), my(f.a[1])); x.lineTo(mx(f.b[0]), my(f.b[1])); x.stroke();
+      }
+    }
     // roads
     x.strokeStyle = 'rgba(105,80,52,0.9)'; x.lineWidth = 2;
     for (const r of g.world.roads) { x.beginPath(); r.forEach(([wx, wz], i) => (i ? x.lineTo(mx(wx), my(wz)) : x.moveTo(mx(wx), my(wz)))); x.stroke(); }
