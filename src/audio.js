@@ -126,6 +126,10 @@ function makeSynth() {
   synth.rpg_launch = render(1.6, (t) => { l = l * 0.7 + noise() * 0.3; return Math.exp(-t * 30) * noise() + l * 0.6 * Math.exp(-t * 1.5) * Math.min(1, t * 10); });
   l = 0;
   synth.round_pass = render(0.6, (t) => { l = l * 0.5 + noise() * 0.5; return l * Math.exp(-((t - 0.15) ** 2) * 200) + noise() * Math.exp(-t * 80) * 0.6; });
+  // a falling whistle, rising as it comes down; and a jet's roar swelling and fading as it passes
+  synth.shell_incoming = render(1.4, (t) => Math.sin(TAU * (1500 * t - 260 * t * t)) * 0.18 * Math.min(1, t * 2) * (t < 1.35 ? 1 : 0));
+  l = 0;
+  synth.jet_pass = render(7, (t) => { l = l * 0.92 + noise() * 0.08; const k = Math.exp(-((t - 3) ** 2) / 2.2); return (l * 3 + Math.sin(TAU * (900 - 140 * Math.tanh(t - 3)) * t) * 0.04) * k; });
   l = 0;
   synth.collapse = render(3, (t) => { l = l * 0.95 + noise() * 0.05; return l * 6 * Math.exp(-t * 1.2) * (0.6 + 0.4 * Math.abs(Math.sin(t * 17))); });
   synth.brick_debris = render(1.4, (t) => { let v = noise() * 0.25 * Math.exp(-t * 3); for (let k = 0; k < 7; k++) { const u = t - k * 0.11 - (k % 3) * 0.03; if (u > 0) v += clang0(u, 300 + k * 90, 520 + k * 70, 30) * 0.5 * Math.exp(-k * 0.25); } return v; });

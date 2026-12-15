@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.6.0
+## 0.7.0
 - Three campaigns, three missions each, opening one after another as you win them (NEXT
   MISSION on the debrief):
   - **Desert Storm, 1991**: *The Breach* (G-Day: break the dug-in line at dusk, then push north),
@@ -28,10 +28,36 @@
 - The Balkans is a new map too: wooded hills, a river down the valley, red-roofed villages with a
   church, farms, burnt-out houses, haystacks, pine forests.
 - Weather: dusk, a sandstorm with blowing dust, the oil fires' black sky, overcast.
-- Engine start recordings: five takes of the turbine spooling up.
+- Engine start recordings: five takes of the turbine spooling up. And the hum inside the crew
+  compartment (five takes), heard under everything when you're inside the tank, and the wind
+  past an open hatch (five takes); and the main gun as it sounds from inside the turret (eight
+  takes, cut from five recordings).
 - New sounds to record (placeholders for now): `brick_debris`, `dog_bark`, `dog_yelp`,
   `crowd_shouting`, `crowd_panic`, `fire_crackle`, and six radio calls for the campaigns.
 
+## 0.6.0
+- Fire support. In the tank battle, the town, holding the line and free drive, the commander can
+  call in the battalion's guns (ARTY, or B) and an A-10 strike (AIR, or N). Lay the sight on the
+  spot and call it: the laser marks it, on the ground, in the sights and on the platoon map.
+- Artillery: the battery takes a while to lay its guns, calls "shot" and "splash", and six shells
+  come whistling down round the spot. It needs a minute to reload.
+- Air strike: the jet takes longer. Keep the laser on the spot as it comes in, or the pilot loses
+  it and goes round, and gives up after two passes. When he has it he rolls in low over you and
+  drops one big bomb. Ninety seconds to rearm.
+- The whole exchange is on the radio, recorded: the request, "Steel, fire mission, copy", "danger
+  close" when it's near your own tanks, "Spot, captured", "Cleared hot", "Rolling in, weapon away".
+- Two new sounds to record (placeholders for now): the incoming shell's whistle
+  (`shell_incoming`) and the jet's pass (`jet_pass`).
+
+## 0.5.2
+- The platoon speaks. Your orders from the PLATOON map go out over the radio in your voice:
+  formations (wedge, line, column, echelon), follow me, halt and hold, move to the marked grid,
+  weapons free, hold fire and full speed. A wingman answers once you've finished.
+- Wingmen call their kills ("Sabre, target destroyed") and report when they're knocked out,
+  waiting for the line on the air to finish.
+- "Roger, wilco" and "Moving now" are recorded now.
+- Cleaner crew voices: every recorded line was checked word by word. Takes that said the wrong
+  thing are gone, and the stray words some had before or after the line are cut off.
 ## 0.5.1
 - A main gun round into a house throws out a spray of broken brick that wounds and kills troops
   close by, in cover or not. Put one into the corner they're hiding behind: it sweeps round both

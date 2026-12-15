@@ -29,6 +29,79 @@ m2_burst_01…06.mp3         50CaliberShot_00001…4: six events (five short bur
                            single shot), each cut from its first report to where its echo dies
                            (≤ 1.5 s), faded and peak-normalised. Chained while the commander's CROWS
                            .50 fires; without them, single synthesized shots.
+Voices: the owner's takes in ComfyUI (MiniMax H3; the radio ones through the War Game Radio Traffic
+workflow). Each take was checked with speech-to-text (Whisper large-v3-turbo): takes that say the
+wrong words were dropped, and made-up words the generator put before or after the line were cut
+off. Then the click at the start removed, dead air trimmed, levelled to -16 LUFS, and each clip
+checked again. Sources are the take numbers in output/audio/m1_radio/.
+
+vo_breakthrough_01…04.mp3      vo_breakthrough 1, 2, 3, 4
+vo_contact_01…03.mp3           vo_contact 1, 2, 3
+vo_driver_back_01…04.mp3       vo_driver_back 1, 2, 3, 4
+vo_driver_move_01…09.mp3       vo_driver_move 1, 2, 3, 4, 5, 6, 7, 8, 9
+vo_driver_stop_01…09.mp3       vo_driver_stop 1, 2, 3, 4, 5, 6, 7, 8, 9
+vo_enemy_armor_north_01…04.mp3 vo_enemy_armor_north 1, 2, 3, 4
+vo_enemy_centre_01…04.mp3      vo_enemy_centre 1, 2, 3, 4
+vo_enemy_east_01…04.mp3        vo_enemy_east 1, 2, 3, 4
+vo_enemy_west_01…04.mp3        vo_enemy_west 1, 2, 3, 4
+vo_fire_01…10.mp3              vo_fire 1, 2, 3, 4, 5, 6, 7, 8, 9, 10
+vo_gunner_coax_troops_01…03.mp3 vo_gunner_coax_troops 2, 3, 4
+vo_gunner_heat_pc_01…02.mp3    vo_gunner_heat_pc 3, 4
+vo_gunner_sabot_01…07.mp3      vo_gunner_sabot 1, 2, 3, 4, 5, 6, 7
+vo_he_low_01…03.mp3            vo_he_low 1, 2, 4
+vo_he_out_01…02.mp3            vo_he_out 1, 3
+vo_heat_low_01…02.mp3          vo_heat_low 2, 4
+vo_heat_out_01…04.mp3          vo_heat_out 1, 2, 3, 4
+vo_hit_01…03.mp3               vo_hit 2, 3, 4
+vo_identified_01.mp3           vo_identified 2
+vo_knocked_out_01…04.mp3       vo_knocked_out 1, 2, 3, 4
+vo_moving_01…04.mp3            vo_moving 1, 2, 3, 4
+vo_no_target_01…04.mp3         vo_no_target 1, 2, 3, 4
+vo_on_the_way_01…04.mp3        vo_on_the_way 1, 2, 3, 5
+vo_on_the_way_he_01…03.mp3     vo_on_the_way 12, 13, 14
+vo_on_the_way_sabot_01…05.mp3  vo_on_the_way 6, 7, 8, 9, 10
+vo_plt_column_01…03.mp3        vo_plt_column 2, 3, 4
+vo_plt_echelon_01…03.mp3       vo_plt_echelon 1, 2, 4
+vo_plt_follow_01…03.mp3        vo_plt_follow 1, 2, 3
+vo_plt_hold_01…04.mp3          vo_plt_hold 1, 2, 3, 4
+vo_plt_hold_fire_01…04.mp3     vo_plt_hold_fire 1, 2, 3, 4
+vo_plt_line_01…02.mp3          vo_plt_line 1, 3
+vo_plt_move_01…04.mp3          vo_plt_move 1, 2, 3, 4
+vo_plt_speed_01…02.mp3         vo_plt_speed 2, 4
+vo_plt_weapons_free_01…03.mp3  vo_plt_weapons_free 1, 2, 3
+vo_plt_wedge_01…02.mp3         vo_plt_wedge 1, 3
+vo_range_clear_01…04.mp3       vo_range_clear 1, 2, 3, 4
+vo_range_fire_01…04.mp3        vo_range_fire 1, 2, 3, 4
+vo_range_gates_01…04.mp3       vo_range_gates 1, 2, 3, 4
+vo_roger_01…04.mp3             vo_roger 1, 2, 3, 4
+vo_sabot_out_01.mp3            vo_sabot_out 2
+vo_target_01…03.mp3            vo_target 1, 2, 4
+vo_track_damaged_01…04.mp3     vo_track_damaged 1, 2, 3, 4
+vo_turret_damaged_01…02.mp3    vo_turret_damaged 1, 3
+vo_up_he_01…06.mp3             vo_gunner_sabot 12, 13; vo_up 1, 2, 3, 4
+vo_up_sabot_01…02.mp3          vo_up 5, 9
+vo_wing_hit_01…04.mp3          vo_wing_hit 1, 2, 3, 4
+vo_wing_kill_01…04.mp3         vo_wing_kill 1, 2, 3, 4
+
+Fire support (prepared the same way; vo_laser_on has no clean take yet):
+vo_arty_request_01…04.mp3      vo_arty_request 1, 2, 3, 4
+vo_arty_ack_01…04.mp3          vo_arty_ack 1, 2, 3, 4
+vo_arty_shot_01…03.mp3         vo_arty_shot 1, 2, 4
+vo_arty_splash_01…02.mp3       vo_arty_splash 1, 2
+vo_arty_complete_01…03.mp3     vo_arty_complete 2, 3, 4
+vo_arty_effect_01…04.mp3       vo_arty_effect 1, 2, 3, 4
+vo_arty_wait_01…04.mp3         vo_arty_wait 1, 2, 3, 4
+vo_arty_ready_01…03.mp3        vo_arty_ready 1, 2, 3
+vo_danger_close_01…04.mp3      vo_danger_close 1, 2, 3, 4
+vo_air_request_01…04.mp3       vo_air_request 1, 2, 3, 4
+vo_air_ack_01…04.mp3           vo_air_ack 1, 2, 3, 4
+vo_air_spot_01…04.mp3          vo_air_spot 1, 2, 3, 4
+vo_air_cleared_01…02.mp3       vo_air_cleared 1, 4
+vo_air_rolling_01…04.mp3       vo_air_rolling 1, 2, 3, 4
+vo_air_lost_spot_01…04.mp3     vo_air_lost_spot 1, 2, 3, 4
+vo_air_off_01…04.mp3           vo_air_off 1, 2, 3, 4
+vo_air_ready_01…02.mp3         vo_air_ready 2, 4
+vo_air_wait_01…04.mp3          vo_air_wait 1, 2, 3, 4
 vo_driver_move_01…09.mp3   vo_driver_move_00001…9: "Driver, move out." The click at the start of each
                            take removed, dead air trimmed, levelled to -16 LUFS.
 vo_driver_stop_01…09.mp3   vo_driver_stop_00001…9: "Driver, stop." Prepared as vo_driver_move.
@@ -90,3 +163,8 @@ vo_target_01…04.mp3        vo_target_00001…4: "Target! Cease fire." on a kil
 vo_hit_01…04.mp3           vo_hit_00001…4: "We're hit!" when a round strikes the tank.
 engine_start_01…05.mp3     engine_start_00001…5: the AGT1500 spooling up to idle (5.2 s), silence before it trimmed,
                            0.4 s fade out, loudness evened out.
+interior_hum_01…05.mp3     interior_hum_00001…5: inside the crew compartment, electronics and fans (loops, 5 s,
+                           0.1 s trimmed off each end, -22 LUFS).
+wind_01…05.mp3             wind_00001…5: desert wind past an open hatch (loops, 0.1 s trimmed off each end, -20 LUFS).
+main_gun_interior_01…08.mp3 main_gun_interior_00001…5: the 120 mm heard from inside the turret; the takes held
+                           several shots each, cut into single shots (1.2–2.3 s, faded out, -13 LUFS).

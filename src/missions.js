@@ -217,6 +217,7 @@ export const MISSIONS = {
 
   battle: {
     name: 'TANK BATTLE',
+    support: true,
     brief: 'Enemy armour is coming down the valley from the north in three waves. Meet it with the platoon and destroy it.',
     station: 'gunner',
     setup(g) {
@@ -248,6 +249,7 @@ export const MISSIONS = {
 
   town: {
     name: 'TOWN ASSAULT',
+    support: true,
     brief: 'Clear the town. Infantry with RPGs, technicals and fighting vehicles hold it, and there may be a tank. Use HE and the machine guns on the infantry.',
     station: 'commander',
     setup(g) {
@@ -271,6 +273,7 @@ export const MISSIONS = {
 
   defend: {
     name: 'HOLD THE LINE',
+    support: true,
     brief: 'Hold the ridge south of the town for five minutes. Do not let the enemy reach the base behind you.',
     station: 'gunner',
     setup(g) {
@@ -311,6 +314,7 @@ export const MISSIONS = {
 
   free: {
     name: 'FREE DRIVE',
+    support: true,
     brief: 'No enemy, no clock. Drive the Abrams anywhere, try every crew station, knock down a few walls.',
     station: 'driver',
     setup(g) {

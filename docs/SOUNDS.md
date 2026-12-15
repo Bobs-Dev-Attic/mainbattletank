@@ -4,7 +4,7 @@ Every sound in the game is synthesized as a placeholder until a recording replac
 one, put a file named after its id in `public/sfx/`: `main_gun.mp3` (or `.ogg`, `.wav`, `.flac`,
 `.m4a`). For variety, give several takes as `main_gun_01.mp3`, `main_gun_02.mp3`…: each time the
 sound plays, one is picked at random. Rebuild (or restart `npm run dev`) and the game uses them;
-the menu says how many of the 89 sounds are recordings.
+the menu says how many of the 122 sounds are recordings.
 
 Making them in ComfyUI: the prompts below are starting points for a text-to-audio model (Stable
 Audio Open, for instance). Tips:
@@ -26,10 +26,10 @@ status column after adding files).
 | `turbine_drive` | loop | 8 s | ✅ turbine_drive_01.mp3, turbine_drive_02.mp3, turbine_drive_03.mp3, turbine_drive_04.mp3, turbine_drive_05.mp3 | M1 Abrams tank gas turbine under heavy load while driving, loud rising jet whine and deep roar, exhaust blast, close, seamless loop |
 | `tracks` | loop | 6 s | ✅ tracks_01.mp3, tracks_02.mp3, tracks_03.mp3, tracks_04.mp3, tracks_05.mp3 | heavy steel tank tracks clanking and squealing at moderate speed, rhythmic track links over drive sprocket, gravel and dirt, no engine, seamless loop |
 | `turret_traverse` | loop | 4 s | ✅ turret_traverse_01.mp3, turret_traverse_02.mp3, turret_traverse_03.mp3, turret_traverse_04.mp3, turret_traverse_05.mp3 | tank turret traversing, electric hydraulic drive whine, servo motor hum, steady, interior, seamless loop |
-| `interior_hum` | loop | 8 s | placeholder | inside a tank crew compartment, electronics hum, ventilation fans, muffled engine rumble through the hull, seamless loop |
-| `wind` | loop | 8 s | placeholder | desert wind blowing past an open tank hatch, gusts, sand hiss, seamless loop |
+| `interior_hum` | loop | 8 s | ✅ interior_hum_01.mp3, interior_hum_02.mp3, interior_hum_03.mp3, interior_hum_04.mp3, interior_hum_05.mp3 | inside a tank crew compartment, electronics hum, ventilation fans, muffled engine rumble through the hull, seamless loop |
+| `wind` | loop | 8 s | ✅ wind_01.mp3, wind_02.mp3, wind_03.mp3, wind_04.mp3, wind_05.mp3 | desert wind blowing past an open tank hatch, gusts, sand hiss, seamless loop |
 | `main_gun` | one-shot | 4 s | ✅ main_gun_01.mp3, main_gun_02.mp3, main_gun_03.mp3, main_gun_04.mp3, main_gun_05.mp3, main_gun_06.mp3, main_gun_07.mp3, main_gun_08.mp3, main_gun_09.mp3, main_gun_10.mp3 | 120mm tank cannon firing, enormous sharp blast and concussion, deep boom with long rolling echo across open desert, close |
-| `main_gun_interior` | one-shot | 3 s | placeholder | tank main gun firing heard from inside the turret, heavy muffled thump, recoil clank of the breech, rattling equipment |
+| `main_gun_interior` | one-shot | 3 s | ✅ main_gun_interior_01.mp3, main_gun_interior_02.mp3, main_gun_interior_03.mp3, main_gun_interior_04.mp3, main_gun_interior_05.mp3, main_gun_interior_06.mp3, main_gun_interior_07.mp3, main_gun_interior_08.mp3 | tank main gun firing heard from inside the turret, heavy muffled thump, recoil clank of the breech, rattling equipment |
 | `main_gun_distant` | one-shot | 4 s | placeholder | distant tank cannon shot across a desert valley, deep boom with long echo, far away |
 | `breech_open` | one-shot | 1 s | ✅ breech_open_01.mp3, breech_open_02.mp3, breech_open_03.mp3, breech_open_04.mp3, breech_open_05.mp3, breech_open_06.mp3, breech_open_07.mp3, breech_open_08.mp3, breech_open_09.mp3, breech_open_10.mp3, breech_open_11.mp3, breech_open_12.mp3 | tank gun breech block dropping open, heavy steel clank, spent cartridge stub ejecting onto metal floor |
 | `load` | one-shot | 2.5 s | placeholder | tank loader ramming a 120mm round into the breech, heavy metal slide, breech block slamming shut with a loud clack |
@@ -54,6 +54,8 @@ status column after adding files).
 | `bullet_ping` | one-shot | 0.5 s | placeholder | bullets hitting steel armour plate, sharp metallic pings and sparks |
 | `round_pass` | one-shot | 1 s | placeholder | supersonic tank round passing close overhead, sharp crack and whoosh |
 | `brick_debris` | one-shot | 1.5 s | placeholder | brick wall bursting apart, bricks and chunks of masonry tumbling and clattering onto the ground, dust, close |
+| `shell_incoming` | one-shot | 1.4 s | placeholder | artillery shell incoming, falling whistle rising in pitch and loudness, ends abruptly just before impact, outdoors, no explosion |
+| `jet_pass` | one-shot | 8 s | placeholder | A-10 Warthog jet low pass overhead, rising turbofan whine and roar, doppler shift as it passes, fading away, outdoors, desert |
 | `collapse` | one-shot | 4 s | placeholder | mud brick building collapsing, rubble crumbling, dust, wooden beams breaking |
 | `crush` | one-shot | 1.5 s | placeholder | heavy tank crushing a wall and bushes, cracking wood, breaking bricks |
 | `dog_bark` | one-shot | 1 s | placeholder | stray dog barking twice in a city street, medium sized dog, outdoors, slight echo |
@@ -65,12 +67,12 @@ status column after adding files).
 | `radio` | one-shot | 0.6 s | placeholder | military radio squelch, click and short burst of static |
 | `ui_click` | one-shot | 0.2 s | placeholder | heavy toggle switch click on a military control panel |
 | `warning` | one-shot | 1 s | placeholder | tank cockpit warning buzzer, short repeated electronic alarm tone |
-| `vo_gunner_sabot` | voice | 2 s | ✅ vo_gunner_sabot_01.mp3, vo_gunner_sabot_02.mp3, vo_gunner_sabot_03.mp3, vo_gunner_sabot_04.mp3, vo_gunner_sabot_05.mp3 | male US Army tank commander shouting over intercom: "Gunner, sabot, tank!", radio intercom filter |
-| `vo_gunner_heat_pc` | voice | 2 s | ✅ vo_gunner_heat_pc_01.mp3, vo_gunner_heat_pc_02.mp3, vo_gunner_heat_pc_03.mp3, vo_gunner_heat_pc_04.mp3 | male US Army tank commander shouting over intercom: "Gunner, HEAT, PC!" (hands the gunner an armoured personnel carrier or fighting vehicle) |
-| `vo_gunner_coax_troops` | voice | 2 s | ✅ vo_gunner_coax_troops_01.mp3, vo_gunner_coax_troops_02.mp3, vo_gunner_coax_troops_03.mp3, vo_gunner_coax_troops_04.mp3 | male US Army tank commander shouting over intercom: "Gunner, coax, troops!" (hands the gunner infantry) |
+| `vo_gunner_sabot` | voice | 2 s | ✅ vo_gunner_sabot_01.mp3, vo_gunner_sabot_02.mp3, vo_gunner_sabot_03.mp3, vo_gunner_sabot_04.mp3, vo_gunner_sabot_05.mp3, vo_gunner_sabot_06.mp3, vo_gunner_sabot_07.mp3 | male US Army tank commander shouting over intercom: "Gunner, sabot, tank!", radio intercom filter |
+| `vo_gunner_heat_pc` | voice | 2 s | ✅ vo_gunner_heat_pc_01.mp3, vo_gunner_heat_pc_02.mp3 | male US Army tank commander shouting over intercom: "Gunner, HEAT, PC!" (hands the gunner an armoured personnel carrier or fighting vehicle) |
+| `vo_gunner_coax_troops` | voice | 2 s | ✅ vo_gunner_coax_troops_01.mp3, vo_gunner_coax_troops_02.mp3, vo_gunner_coax_troops_03.mp3 | male US Army tank commander shouting over intercom: "Gunner, coax, troops!" (hands the gunner infantry) |
 | `vo_no_target` | voice | 1.5 s | ✅ vo_no_target_01.mp3, vo_no_target_02.mp3, vo_no_target_03.mp3, vo_no_target_04.mp3 | male tank gunner over intercom: "No target!" (the commander designated, but there is nothing in the sight) |
 | `vo_track_damaged` | voice | 1.5 s | ✅ vo_track_damaged_01.mp3, vo_track_damaged_02.mp3, vo_track_damaged_03.mp3, vo_track_damaged_04.mp3 | male tank driver shouting over intercom, urgent: "Track damaged!" |
-| `vo_turret_damaged` | voice | 1.5 s | ✅ vo_turret_damaged_01.mp3, vo_turret_damaged_02.mp3, vo_turret_damaged_03.mp3, vo_turret_damaged_04.mp3 | male tank gunner shouting over intercom, urgent: "Turret drive's out!" |
+| `vo_turret_damaged` | voice | 1.5 s | ✅ vo_turret_damaged_01.mp3, vo_turret_damaged_02.mp3 | male tank gunner shouting over intercom, urgent: "Turret drive's out!" |
 | `vo_knocked_out` | voice | 2 s | ✅ vo_knocked_out_01.mp3, vo_knocked_out_02.mp3, vo_knocked_out_03.mp3, vo_knocked_out_04.mp3 | male tank commander shouting over intercom, urgent: "Bail out! Bail out!" (the tank is knocked out) |
 | `vo_enemy_armor_north` | voice | 2 s | ✅ vo_enemy_armor_north_01.mp3, vo_enemy_armor_north_02.mp3, vo_enemy_armor_north_03.mp3, vo_enemy_armor_north_04.mp3 | male soldier on military radio, urgent: "Contact! Enemy armour, north!", radio filter |
 | `vo_enemy_east` | voice | 2 s | ✅ vo_enemy_east_01.mp3, vo_enemy_east_02.mp3, vo_enemy_east_03.mp3, vo_enemy_east_04.mp3 | male soldier on military radio, urgent: "Enemy advancing, east!", radio filter |
@@ -86,27 +88,58 @@ status column after adding files).
 | `vo_so_converging` | voice | 2.5 s | placeholder | male soldier on military radio, gunfire behind: "More of them, converging on the crash site!", radio filter |
 | `vo_yu_armour` | voice | 3 s | placeholder | male soldier on military radio: "Armour coming down the valley road! Weapons free!", radio filter |
 | `vo_yu_more` | voice | 2.5 s | placeholder | male soldier on military radio: "More of them, and infantry on the slopes!", radio filter |
-| `vo_identified` | voice | 1 s | ✅ vo_identified_01.mp3, vo_identified_02.mp3, vo_identified_03.mp3, vo_identified_04.mp3 | male soldier over tank intercom: "Identified!" |
+| `vo_identified` | voice | 1 s | ✅ vo_identified_01.mp3 | male soldier over tank intercom: "Identified!" |
 | `vo_up` | voice | 1 s | placeholder | male tank loader shouting: "Up!" over intercom |
-| `vo_up_sabot` | voice | 1.2 s | ✅ vo_up_sabot_01.mp3, vo_up_sabot_02.mp3, vo_up_sabot_03.mp3, vo_up_sabot_04.mp3, vo_up_sabot_05.mp3, vo_up_sabot_06.mp3, vo_up_sabot_07.mp3, vo_up_sabot_08.mp3 | male tank loader shouting: "Sabot up!" over intercom (used instead of "Up!" when a sabot round is loaded) |
-| `vo_up_heat` | voice | 1.2 s | ✅ vo_up_heat_01.mp3, vo_up_heat_02.mp3, vo_up_heat_03.mp3, vo_up_heat_04.mp3 | male tank loader shouting: "HEAT up!" over intercom (used instead of "Up!" when a HEAT round is loaded) |
-| `vo_up_he` | voice | 1.2 s | ✅ vo_up_he_01.mp3, vo_up_he_02.mp3, vo_up_he_03.mp3 | male tank loader shouting: "HE up!" over intercom (used instead of "Up!" when an HE round is loaded) |
-| `vo_sabot_low` | voice | 1.5 s | ✅ vo_sabot_low_01.mp3, vo_sabot_low_02.mp3, vo_sabot_low_03.mp3, vo_sabot_low_04.mp3 | male tank loader over intercom: "Sabot low!" (said when only three sabot rounds are left) |
-| `vo_heat_low` | voice | 1.5 s | ✅ vo_heat_low_01.mp3, vo_heat_low_02.mp3, vo_heat_low_03.mp3, vo_heat_low_04.mp3 | male tank loader over intercom: "HEAT low!" (said when only three HEAT rounds are left) |
-| `vo_he_low` | voice | 1.5 s | ✅ vo_he_low_01.mp3, vo_he_low_02.mp3, vo_he_low_03.mp3, vo_he_low_04.mp3 | male tank loader over intercom: "HE low!" (said when only three HE rounds are left) |
-| `vo_sabot_out` | voice | 1.5 s | ✅ vo_sabot_out_01.mp3, vo_sabot_out_02.mp3, vo_sabot_out_03.mp3, vo_sabot_out_04.mp3 | male tank loader over intercom: "Sabot out!" (the last sabot round is in the breech; the racks are empty) |
+| `vo_up_sabot` | voice | 1.2 s | ✅ vo_up_sabot_01.mp3, vo_up_sabot_02.mp3 | male tank loader shouting: "Sabot up!" over intercom (used instead of "Up!" when a sabot round is loaded) |
+| `vo_up_heat` | voice | 1.2 s | placeholder | male tank loader shouting: "HEAT up!" over intercom (used instead of "Up!" when a HEAT round is loaded) |
+| `vo_up_he` | voice | 1.2 s | ✅ vo_up_he_01.mp3, vo_up_he_02.mp3, vo_up_he_03.mp3, vo_up_he_04.mp3, vo_up_he_05.mp3, vo_up_he_06.mp3 | male tank loader shouting: "HE up!" over intercom (used instead of "Up!" when an HE round is loaded) |
+| `vo_sabot_low` | voice | 1.5 s | placeholder | male tank loader over intercom: "Sabot low!" (said when only three sabot rounds are left) |
+| `vo_heat_low` | voice | 1.5 s | ✅ vo_heat_low_01.mp3, vo_heat_low_02.mp3 | male tank loader over intercom: "HEAT low!" (said when only three HEAT rounds are left) |
+| `vo_he_low` | voice | 1.5 s | ✅ vo_he_low_01.mp3, vo_he_low_02.mp3, vo_he_low_03.mp3 | male tank loader over intercom: "HE low!" (said when only three HE rounds are left) |
+| `vo_sabot_out` | voice | 1.5 s | ✅ vo_sabot_out_01.mp3 | male tank loader over intercom: "Sabot out!" (the last sabot round is in the breech; the racks are empty) |
 | `vo_heat_out` | voice | 1.5 s | ✅ vo_heat_out_01.mp3, vo_heat_out_02.mp3, vo_heat_out_03.mp3, vo_heat_out_04.mp3 | male tank loader over intercom: "HEAT out!" (the last HEAT round is in the breech) |
-| `vo_he_out` | voice | 1.5 s | ✅ vo_he_out_01.mp3, vo_he_out_02.mp3, vo_he_out_03.mp3, vo_he_out_04.mp3 | male tank loader over intercom: "HE out!" (the last HE round is in the breech) |
+| `vo_he_out` | voice | 1.5 s | ✅ vo_he_out_01.mp3, vo_he_out_02.mp3 | male tank loader over intercom: "HE out!" (the last HE round is in the breech) |
 | `vo_fire` | voice | 1 s | ✅ vo_fire_01.mp3, vo_fire_02.mp3, vo_fire_03.mp3, vo_fire_04.mp3, vo_fire_05.mp3, vo_fire_06.mp3, vo_fire_07.mp3, vo_fire_08.mp3, vo_fire_09.mp3, vo_fire_10.mp3 | male tank commander shouting "Fire!" over intercom |
-| `vo_on_the_way` | voice | 1.2 s | ✅ vo_on_the_way_01.mp3, vo_on_the_way_02.mp3, vo_on_the_way_03.mp3, vo_on_the_way_04.mp3, vo_on_the_way_05.mp3 | male tank gunner shouting "On the way!" over intercom |
-| `vo_on_the_way_sabot` | voice | 1.5 s | ✅ vo_on_the_way_sabot_01.mp3, vo_on_the_way_sabot_02.mp3, vo_on_the_way_sabot_03.mp3, vo_on_the_way_sabot_04.mp3 | male tank gunner shouting "Sabot, on the way!" over intercom (used instead of "On the way!" when firing sabot) |
+| `vo_on_the_way` | voice | 1.2 s | ✅ vo_on_the_way_01.mp3, vo_on_the_way_02.mp3, vo_on_the_way_03.mp3, vo_on_the_way_04.mp3 | male tank gunner shouting "On the way!" over intercom |
+| `vo_on_the_way_sabot` | voice | 1.5 s | ✅ vo_on_the_way_sabot_01.mp3, vo_on_the_way_sabot_02.mp3, vo_on_the_way_sabot_03.mp3, vo_on_the_way_sabot_04.mp3, vo_on_the_way_sabot_05.mp3 | male tank gunner shouting "Sabot, on the way!" over intercom (used instead of "On the way!" when firing sabot) |
 | `vo_on_the_way_heat` | voice | 1.5 s | placeholder | male tank gunner shouting "HEAT, on the way!" over intercom (used instead of "On the way!" when firing HEAT) |
-| `vo_on_the_way_he` | voice | 1.5 s | ✅ vo_on_the_way_he_01.mp3, vo_on_the_way_he_02.mp3, vo_on_the_way_he_03.mp3, vo_on_the_way_he_04.mp3 | male tank gunner shouting "HE, on the way!" over intercom (used instead of "On the way!" when firing HE) |
-| `vo_target` | voice | 1 s | ✅ vo_target_01.mp3, vo_target_02.mp3, vo_target_03.mp3, vo_target_04.mp3 | male tank commander over intercom: "Target! Cease fire." |
-| `vo_contact` | voice | 1.5 s | ✅ vo_contact_01.mp3, vo_contact_02.mp3, vo_contact_03.mp3, vo_contact_04.mp3 | male soldier on radio: "Contact front!", military radio filter, urgent |
-| `vo_hit` | voice | 1.2 s | ✅ vo_hit_01.mp3, vo_hit_02.mp3, vo_hit_03.mp3, vo_hit_04.mp3 | male tank crewman shouting "We're hit!" over intercom, urgent |
+| `vo_on_the_way_he` | voice | 1.5 s | ✅ vo_on_the_way_he_01.mp3, vo_on_the_way_he_02.mp3, vo_on_the_way_he_03.mp3 | male tank gunner shouting "HE, on the way!" over intercom (used instead of "On the way!" when firing HE) |
+| `vo_target` | voice | 1 s | ✅ vo_target_01.mp3, vo_target_02.mp3, vo_target_03.mp3 | male tank commander over intercom: "Target! Cease fire." |
+| `vo_contact` | voice | 1.5 s | ✅ vo_contact_01.mp3, vo_contact_02.mp3, vo_contact_03.mp3 | male soldier on radio: "Contact front!", military radio filter, urgent |
+| `vo_hit` | voice | 1.2 s | ✅ vo_hit_01.mp3, vo_hit_02.mp3, vo_hit_03.mp3 | male tank crewman shouting "We're hit!" over intercom, urgent |
 | `vo_driver_move` | voice | 1.2 s | ✅ vo_driver_move_01.mp3, vo_driver_move_02.mp3, vo_driver_move_03.mp3, vo_driver_move_04.mp3, vo_driver_move_05.mp3, vo_driver_move_06.mp3, vo_driver_move_07.mp3, vo_driver_move_08.mp3, vo_driver_move_09.mp3 | male tank commander over intercom: "Driver, move out." |
 | `vo_driver_stop` | voice | 1 s | ✅ vo_driver_stop_01.mp3, vo_driver_stop_02.mp3, vo_driver_stop_03.mp3, vo_driver_stop_04.mp3, vo_driver_stop_05.mp3, vo_driver_stop_06.mp3, vo_driver_stop_07.mp3, vo_driver_stop_08.mp3, vo_driver_stop_09.mp3 | male tank commander over intercom: "Driver, stop." |
 | `vo_driver_back` | voice | 1.2 s | ✅ vo_driver_back_01.mp3, vo_driver_back_02.mp3, vo_driver_back_03.mp3, vo_driver_back_04.mp3 | male tank commander over intercom: "Driver, back up." |
-| `vo_roger` | voice | 1.2 s | placeholder | male soldier on military radio: "Roger, wilco.", radio static filter |
-| `vo_moving` | voice | 1.2 s | placeholder | male soldier on military radio: "Moving now.", radio filter |
+| `vo_roger` | voice | 1.2 s | ✅ vo_roger_01.mp3, vo_roger_02.mp3, vo_roger_03.mp3, vo_roger_04.mp3 | male soldier on military radio: "Roger, wilco.", radio static filter |
+| `vo_moving` | voice | 1.2 s | ✅ vo_moving_01.mp3, vo_moving_02.mp3, vo_moving_03.mp3, vo_moving_04.mp3 | male soldier on military radio: "Moving now.", radio filter |
+| `vo_plt_wedge` | voice | 1.5 s | ✅ vo_plt_wedge_01.mp3, vo_plt_wedge_02.mp3 | male tank platoon leader on military radio: "Platoon, wedge." |
+| `vo_plt_line` | voice | 1.5 s | ✅ vo_plt_line_01.mp3, vo_plt_line_02.mp3 | male tank platoon leader on military radio: "Platoon, line." |
+| `vo_plt_column` | voice | 1.5 s | ✅ vo_plt_column_01.mp3, vo_plt_column_02.mp3, vo_plt_column_03.mp3 | male tank platoon leader on military radio: "Platoon, form column." |
+| `vo_plt_echelon` | voice | 1.5 s | ✅ vo_plt_echelon_01.mp3, vo_plt_echelon_02.mp3, vo_plt_echelon_03.mp3 | male tank platoon leader on military radio: "Platoon, echelon." |
+| `vo_plt_follow` | voice | 1.5 s | ✅ vo_plt_follow_01.mp3, vo_plt_follow_02.mp3, vo_plt_follow_03.mp3 | male tank platoon leader on military radio: "Platoon, follow me." |
+| `vo_plt_hold` | voice | 2 s | ✅ vo_plt_hold_01.mp3, vo_plt_hold_02.mp3, vo_plt_hold_03.mp3, vo_plt_hold_04.mp3 | male tank platoon leader on military radio: "Platoon, halt. Hold here." |
+| `vo_plt_move` | voice | 2 s | ✅ vo_plt_move_01.mp3, vo_plt_move_02.mp3, vo_plt_move_03.mp3, vo_plt_move_04.mp3 | male tank platoon leader on military radio: "Platoon, move to the marked grid." (sent from the map) |
+| `vo_plt_weapons_free` | voice | 1.5 s | ✅ vo_plt_weapons_free_01.mp3, vo_plt_weapons_free_02.mp3, vo_plt_weapons_free_03.mp3 | male tank platoon leader on military radio: "Platoon, weapons free." |
+| `vo_plt_hold_fire` | voice | 1.5 s | ✅ vo_plt_hold_fire_01.mp3, vo_plt_hold_fire_02.mp3, vo_plt_hold_fire_03.mp3, vo_plt_hold_fire_04.mp3 | male tank platoon leader on military radio: "Platoon, hold fire." |
+| `vo_plt_speed` | voice | 1.5 s | ✅ vo_plt_speed_01.mp3, vo_plt_speed_02.mp3 | male tank platoon leader on military radio: "Platoon, pick up the pace." (when the platoon goes to full speed) |
+| `vo_wing_kill` | voice | 1.5 s | ✅ vo_wing_kill_01.mp3, vo_wing_kill_02.mp3, vo_wing_kill_03.mp3, vo_wing_kill_04.mp3 | male tank wingman on military radio, steady: "Sabre, target destroyed." (a wingman's kill) |
+| `vo_wing_hit` | voice | 2 s | ✅ vo_wing_hit_01.mp3, vo_wing_hit_02.mp3, vo_wing_hit_03.mp3, vo_wing_hit_04.mp3 | male tank wingman on military radio, urgent: "Sabre's hit. We're out of action." (a wingman knocked out) |
+| `vo_laser_on` | voice | 1.5 s | placeholder | tank commander on intercom, calm: "Laser on. Target marked." |
+| `vo_arty_request` | voice | 3.5 s | ✅ vo_arty_request_01.mp3, vo_arty_request_02.mp3, vo_arty_request_03.mp3, vo_arty_request_04.mp3 | tank commander on military radio: "Steel, Red One. Fire mission, target marked by laser, over." |
+| `vo_arty_ack` | voice | 3 s | ✅ vo_arty_ack_01.mp3, vo_arty_ack_02.mp3, vo_arty_ack_03.mp3, vo_arty_ack_04.mp3 | artillery radio operator on military radio, flat and calm: "Red One, Steel. Fire mission, copy. Stand by." |
+| `vo_arty_shot` | voice | 1.5 s | ✅ vo_arty_shot_01.mp3, vo_arty_shot_02.mp3, vo_arty_shot_03.mp3 | artillery radio operator on military radio: "Shot, over." (the guns have fired) |
+| `vo_arty_splash` | voice | 1.5 s | ✅ vo_arty_splash_01.mp3, vo_arty_splash_02.mp3 | artillery radio operator on military radio: "Splash, over." (five seconds to impact) |
+| `vo_arty_complete` | voice | 1.5 s | ✅ vo_arty_complete_01.mp3, vo_arty_complete_02.mp3, vo_arty_complete_03.mp3 | artillery radio operator on military radio: "Rounds complete, over." |
+| `vo_arty_effect` | voice | 2.5 s | ✅ vo_arty_effect_01.mp3, vo_arty_effect_02.mp3, vo_arty_effect_03.mp3, vo_arty_effect_04.mp3 | tank commander on military radio: "Good effect on target. End of mission." (the barrage killed something) |
+| `vo_arty_wait` | voice | 2.5 s | ✅ vo_arty_wait_01.mp3, vo_arty_wait_02.mp3, vo_arty_wait_03.mp3, vo_arty_wait_04.mp3 | artillery radio operator on military radio: "Negative, guns are reloading. Wait one." |
+| `vo_arty_ready` | voice | 2.5 s | ✅ vo_arty_ready_01.mp3, vo_arty_ready_02.mp3, vo_arty_ready_03.mp3 | artillery radio operator on military radio: "Steel is ready for your fire mission." |
+| `vo_danger_close` | voice | 1.5 s | ✅ vo_danger_close_01.mp3, vo_danger_close_02.mp3, vo_danger_close_03.mp3, vo_danger_close_04.mp3 | tank commander on military radio, urgent: "Danger close! Button up!" (the strike is near friendly tanks) |
+| `vo_air_request` | voice | 3.5 s | ✅ vo_air_request_01.mp3, vo_air_request_02.mp3, vo_air_request_03.mp3, vo_air_request_04.mp3 | tank commander on military radio: "Hawg, Red One. Request air strike, target marked by laser, over." |
+| `vo_air_ack` | voice | 3 s | ✅ vo_air_ack_01.mp3, vo_air_ack_02.mp3, vo_air_ack_03.mp3, vo_air_ack_04.mp3 | fighter pilot on cockpit radio, calm and clipped: "Red One, Hawg Two-One. Copy, inbound, one minute." |
+| `vo_air_spot` | voice | 1.5 s | ✅ vo_air_spot_01.mp3, vo_air_spot_02.mp3, vo_air_spot_03.mp3, vo_air_spot_04.mp3 | fighter pilot on cockpit radio: "Spot. Captured." (his pod has found the laser spot) |
+| `vo_air_cleared` | voice | 1.5 s | ✅ vo_air_cleared_01.mp3, vo_air_cleared_02.mp3 | tank commander on military radio: "Cleared hot!" |
+| `vo_air_rolling` | voice | 1.5 s | ✅ vo_air_rolling_01.mp3, vo_air_rolling_02.mp3, vo_air_rolling_03.mp3, vo_air_rolling_04.mp3 | fighter pilot on cockpit radio: "Rolling in, weapon away." |
+| `vo_air_lost_spot` | voice | 2 s | ✅ vo_air_lost_spot_01.mp3, vo_air_lost_spot_02.mp3, vo_air_lost_spot_03.mp3, vo_air_lost_spot_04.mp3 | fighter pilot on cockpit radio, urgent: "Lost the spot! Keep your laser on!" |
+| `vo_air_off` | voice | 1.5 s | ✅ vo_air_off_01.mp3, vo_air_off_02.mp3, vo_air_off_03.mp3, vo_air_off_04.mp3 | fighter pilot on cockpit radio: "Off target, good hits." |
+| `vo_air_ready` | voice | 2.5 s | ✅ vo_air_ready_01.mp3, vo_air_ready_02.mp3 | operations officer on military radio: "Hawg flight back on station, ready for tasking." |
+| `vo_air_wait` | voice | 2.5 s | ✅ vo_air_wait_01.mp3, vo_air_wait_02.mp3, vo_air_wait_03.mp3, vo_air_wait_04.mp3 | operations officer on military radio: "Negative, no air available. Wait one." |

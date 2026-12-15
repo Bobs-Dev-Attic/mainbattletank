@@ -43,6 +43,7 @@ export class Hud {
       else this.chaseCue(x, W, H);
       if (settings().markers) this.markers(x, W, H);
       if (g.mission.cue) this.cue(x, W, H, g.mission.cue(g));
+      for (const q of g.support.marks()) this.cue(x, W, H, q);
       this.compass(x, W, H);
       this.turretIcon(x, 172, 40);
     }

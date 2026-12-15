@@ -5,7 +5,7 @@
 // WEAPONS FREE or HOLD FIRE. The map shows the ground, the town and roads, the platoon, and the
 // enemy wherever the platoon has seen him.
 import { WORLD, GRID, vertexHeight } from './terrain.js';
-import { play } from './audio.js';
+import { hasRecording, voiceRemaining } from './audio.js';
 
 // slots: (right, forward) metres from the leader, in the leader's heading
 const FORMATIONS = {
@@ -42,11 +42,11 @@ export class Squad {
 
   command(c) {
     const g = this.game;
-    if (c === 'formation') { this.formation = ORDER[(ORDER.indexOf(this.formation) + 1) % ORDER.length]; g.say(`PLATOON, ${FORMATIONS[this.formation].name}.`, 'radio'); }
-    else if (c === 'follow') { this.mode = 'follow'; this.wp = null; if (g.crew.drv === 'squad') g.crew.drv = 'stop'; g.say('PLATOON, FOLLOW ME.', 'radio'); this.ack(); }
-    else if (c === 'hold') { this.mode = 'hold'; this.wp = null; if (g.crew.drv === 'squad') g.crew.drv = 'stop'; g.say('PLATOON, HALT. HOLD HERE.', 'radio'); this.ack(); }
-    else if (c === 'weapons') { this.weaponsFree = !this.weaponsFree; g.say(this.weaponsFree ? 'PLATOON, WEAPONS FREE.' : 'PLATOON, HOLD FIRE.', 'radio'); this.ack(); }
-    else if (c === 'speed') { this.speed = this.speed > 0.8 ? 0.45 : this.speed > 0.5 ? 1 : 0.7; g.say(`PLATOON, ${this.speed > 0.8 ? 'FULL SPEED' : this.speed > 0.5 ? 'NORMAL SPEED' : 'SLOW'}.`, 'radio'); }
+    if (c === 'formation') { this.formation = ORDER[(ORDER.indexOf(this.formation) + 1) % ORDER.length]; this.call(`PLATOON, ${FORMATIONS[this.formation].name}.`, `vo_plt_${this.formation}`); }
+    else if (c === 'follow') { this.mode = 'follow'; this.wp = null; if (g.crew.drv === 'squad') g.crew.drv = 'stop'; this.call('PLATOON, FOLLOW ME.', 'vo_plt_follow'); this.ack(); }
+    else if (c === 'hold') { this.mode = 'hold'; this.wp = null; if (g.crew.drv === 'squad') g.crew.drv = 'stop'; this.call('PLATOON, HALT. HOLD HERE.', 'vo_plt_hold'); this.ack(); }
+    else if (c === 'weapons') { this.weaponsFree = !this.weaponsFree; this.call(this.weaponsFree ? 'PLATOON, WEAPONS FREE.' : 'PLATOON, HOLD FIRE.', this.weaponsFree ? 'vo_plt_weapons_free' : 'vo_plt_hold_fire'); this.ack(); }
+    else if (c === 'speed') { this.speed = this.speed > 0.8 ? 0.45 : this.speed > 0.5 ? 1 : 0.7; this.call(`PLATOON, ${this.speed > 0.8 ? 'FULL SPEED' : this.speed > 0.5 ? 'NORMAL SPEED' : 'SLOW'}.`, this.speed > 0.8 ? 'vo_plt_speed' : null); }
     else if (c === 'self') {
       // whether our own driver goes with the platoon's moves
       g.crew.drv = g.crew.drv === 'squad' ? 'stop' : 'squad';
@@ -55,7 +55,11 @@ export class Squad {
     this.buttons();
   }
 
-  ack() { setTimeout(() => this.game.running && this.game.voice(Math.random() < 0.5 ? 'vo_roger' : 'vo_moving'), 900); }
+  /** An order over the radio: spoken if recorded, else the squelch. */
+  call(text, id) { this.game.say(text, hasRecording(id) ? id : 'radio'); }
+
+  /** A wingman answers once the order has been said. */
+  ack() { setTimeout(() => this.game.running && this.game.voice(Math.random() < 0.5 ? 'vo_roger' : 'vo_moving'), Math.max(0.9, voiceRemaining() + 0.3) * 1000); }
 
   buttons() {
     const set = (k, t) => { const el = document.querySelector(`[data-sq="${k}"]`); if (el) el.innerHTML = t; };
@@ -176,8 +180,8 @@ export class Squad {
       const s = Math.max(2, (b.hw + b.hd) * L.k);
       c.fillRect(mx - s / 2, my - s / 2, s, s);
     }
-    // the mission's marks
-    for (const o of g.mission.marks ? g.mission.marks(g) : []) {
+    // the mission's marks, and where fire support is coming down
+    for (const o of [...(g.mission.marks ? g.mission.marks(g) : []), ...g.support.marks()]) {
       const [mx, my] = this.toMap(L, o.x, o.z);
       c.strokeStyle = o.color || '#ffd24a'; c.lineWidth = 2;
       c.beginPath(); c.arc(mx, my, (o.r || 60) * L.k, 0, Math.PI * 2); c.stroke();
@@ -238,8 +242,7 @@ export class Squad {
     const cx = alive.reduce((s, u) => s + u.st.x, 0) / alive.length, cz = alive.reduce((s, u) => s + u.st.z, 0) / alive.length;
     this.wp = { x: p.x, z: p.z, heading: Math.atan2(p.x - cx, p.z - cz) };
     this.mode = 'move';
-    play('radio', { vol: 0.6 });
-    this.game.say(`PLATOON, MOVE TO GRID ${gridRef(p.x, p.z)}.`);
+    this.call(`PLATOON, MOVE TO GRID ${gridRef(p.x, p.z)}.`, 'vo_plt_move');
     this.ack();
     this.buttons();
   }

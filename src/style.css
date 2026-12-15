@@ -78,6 +78,8 @@ body.menu #ver-tag { display: none; } /* the menu shows the version by the title
 #lase-btn { position: absolute; right: 100px; bottom: 76px; width: 62px; border-color: #ff6a50 !important; }
 #ammo-btn { position: absolute; right: 18px; bottom: 104px; width: 62px; border-color: #e8c45a !important; }
 #desig-btn { position: absolute; right: 100px; bottom: 10px; width: 92px; border-color: #e8c45a !important; }
+#arty-btn { position: absolute; right: 100px; bottom: 62px; width: 92px; border-color: #ff8a50 !important; }
+#air-btn { position: absolute; right: 100px; bottom: 114px; width: 92px; border-color: #ffd24a !important; }
 
 #drv-pad { position: absolute; left: 50%; bottom: 8px; transform: translateX(-50%); text-align: center; }
 #drv-pad > small { font: 10px monospace; letter-spacing: 1px; color: #cfcbb0; text-shadow: 0 1px 2px #000; }
