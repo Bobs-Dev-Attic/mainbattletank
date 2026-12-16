@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.33.0
+- The PLATOON map now zooms (pinch, mouse wheel, or the + and − buttons, up to 8×) and pans
+  (drag); CENTRE snaps it back onto your tank. It is sharper close up, too.
+- Waypoints: tap the map to add a waypoint (up to eight) and the platoon works through them in
+  order, in formation, calling out each leg. Switch to DEL WP and tap a waypoint to remove it, or
+  CLEAR to cancel the route and have them follow you again.
+- The mission's own waypoints and objective are shown on the map as a yellow route with each
+  stop labelled, and OBJECTIVE sends the platoon along it.
+- Call strikes from the map: pick ARTY, A-10, F-117 or APACHE (whichever the mission gives you)
+  and tap where it should land. A strike called from the map needs no laser held on it, but it
+  lands up to 25 m wide of the spot.
+
 ## 0.32.0
 - Platoons now come in all sizes, from a lone tank to six. Six tanks (SABRE 1 to 6) go into THE OIL
   FIELDS and OPERATION MAGISTRAL; HIND HUNT and THE VILLAGE ON THE HILL are a single tank (so when

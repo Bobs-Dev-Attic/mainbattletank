@@ -96,7 +96,7 @@ body.menu #ver-tag { display: none; } /* the menu shows the version by the title
 #drv-pad button { min-width: 42px; padding: 5px 6px; font-size: 13px; }
 
 #map-wrap { position: absolute; inset: 58px calc(120px + env(safe-area-inset-right)) 10px calc(150px + env(safe-area-inset-left)); pointer-events: auto; }
-#map { width: 100%; height: 100%; display: block; border-radius: 8px; border: 1px solid #ffffff33; }
+#map { touch-action: none; width: 100%; height: 100%; display: block; border-radius: 8px; border: 1px solid #ffffff33; }
 #sq-btns { position: absolute; top: 0; right: -112px; width: 104px; display: flex; flex-direction: column; gap: 6px; }
 #sq-btns button { width: 100%; text-align: left; }
 
@@ -153,3 +153,7 @@ body.menu #ver-tag { display: none; } /* the menu shows the version by the title
 
 /* a lost mission: the debrief over the battle going on, seen from above */
 #debrief.live { background: linear-gradient(90deg, #12140ecc, #12140e66 55%, #12140e00); }
+
+#map-tools { position: absolute; left: 8px; right: 8px; bottom: 22px; display: flex; flex-wrap: wrap; gap: 4px; justify-content: center; }
+#map-tools button { padding: 4px 8px; font-size: 11px; min-width: 34px; }
+#map-tools button.hidden { display: none; }
