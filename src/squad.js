@@ -40,6 +40,9 @@ export class Squad {
 
   get leader() { return this.game.player; }
 
+  /** The platoon's tanks (not the convoy or fire support), the ones the player can lead. */
+  tanks() { return this.members.filter((u) => u.kind === 'abrams' && !u.support); }
+
   command(c) {
     const g = this.game;
     if (c === 'formation') { this.formation = ORDER[(ORDER.indexOf(this.formation) + 1) % ORDER.length]; this.call(`PLATOON, ${FORMATIONS[this.formation].name}.`, `vo_plt_${this.formation}`); }
@@ -47,6 +50,8 @@ export class Squad {
     else if (c === 'hold') { this.mode = 'hold'; this.wp = null; if (g.crew.drv === 'squad') g.crew.drv = 'stop'; this.call('PLATOON, HALT. HOLD HERE.', 'vo_plt_hold'); this.ack(); }
     else if (c === 'weapons') { this.weaponsFree = !this.weaponsFree; this.call(this.weaponsFree ? 'PLATOON, WEAPONS FREE.' : 'PLATOON, HOLD FIRE.', this.weaponsFree ? 'vo_plt_weapons_free' : 'vo_plt_hold_fire'); this.ack(); }
     else if (c === 'speed') { this.speed = this.speed > 0.8 ? 0.45 : this.speed > 0.5 ? 1 : 0.7; this.call(`PLATOON, ${this.speed > 0.8 ? 'FULL SPEED' : this.speed > 0.5 ? 'NORMAL SPEED' : 'SLOW'}.`, this.speed > 0.8 ? 'vo_plt_speed' : null); }
+    else if (c === 'lead') g.cycleLead();
+    else if (c === 'repair') g.orderRepair();
     else if (c === 'self') {
       // whether our own driver goes with the platoon's moves
       g.crew.drv = g.crew.drv === 'squad' ? 'stop' : 'squad';
@@ -62,7 +67,13 @@ export class Squad {
   ack() { setTimeout(() => this.game.running && this.game.voice(Math.random() < 0.5 ? 'vo_roger' : 'vo_moving'), Math.max(0.9, voiceRemaining() + 0.3) * 1000); }
 
   buttons() {
-    const set = (k, t) => { const el = document.querySelector(`[data-sq="${k}"]`); if (el) el.innerHTML = t; };
+    const set = (k, t) => { const el = document.querySelector(`[data-sq="${k}"]`); if (el && el.dataset.t !== t) { el.dataset.t = t; el.innerHTML = t; } };
+    const g = this.game, P = g.player, R = g.repair;
+    if (P) {
+      set('lead', `LEAD<small>${P.name}</small>`);
+      set('repair', R ? `REPAIRING<small>${Math.round(100 * P.hp / P.maxHp)}% · TAP TO STOP</small>` : `REPAIR<small>${Math.round(100 * P.hp / P.maxHp)}% HULL</small>`);
+      const el = document.querySelector('[data-sq="repair"]'); if (el) el.classList.toggle('on', !!R);
+    }
     set('formation', `FORMATION<small>${FORMATIONS[this.formation].name}</small>`);
     set('weapons', this.weaponsFree ? 'WEAPONS<small>FREE</small>' : 'WEAPONS<small>HOLD</small>');
     set('speed', `SPEED<small>${this.speed > 0.8 ? 'FULL' : this.speed > 0.5 ? 'NORMAL' : 'SLOW'}</small>`);

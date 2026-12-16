@@ -58,9 +58,15 @@ export function townsfolk(g, n, outfit = 'civA') {
 
 export const aliveRed = (g, f = () => true) => g.units.filter((u) => u.side === 'red' && u.alive && f(u)).length + g.hinds.filter((u) => u.alive && f(u)).length + g.soldiers.filter((s) => s.alive && s.side === 'red' && f(s)).length;
 // (rolled over: the debrief once it has come to rest on its side)
-export const playerDead = (g) => !g.player.alive && !(g.player.overturned && g.time - g.player.deadAt < 3) && {
-  win: false,
-  text: g.player.overturned ? 'Your tank rolled over. The crew climbed out of the hatches, shaken, and the tank is out of the fight.' : 'Your tank was knocked out. The crew bailed out under fire.',
+export const playerDead = (g) => {
+  const tanks = g.squad.tanks();
+  // lost only when every tank of the platoon is out of the fight (a rolled-over one gets a few seconds to come to rest)
+  if (tanks.some((u) => u.alive || (u.overturned && g.time - u.deadAt < 3))) return false;
+  const solo = tanks.length < 2, P = g.player;
+  return {
+    win: false,
+    text: !solo ? 'Every tank of the platoon was knocked out. There was no one left to lead.' : P.overturned ? 'Your tank rolled over. The crew climbed out of the hatches, shaken, and the tank is out of the fight.' : 'Your tank was knocked out. The crew bailed out under fire.',
+  };
 };
 export const mmss = (t) => `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, '0')}`;
 
