@@ -1,9 +1,12 @@
 // The thermal sight's display: white-hot (the default), green phosphor, or blue. Each is a hue for
 // the same picture: what is hot glows in it, the cold ground is dark in it, and the sight's marks
-// are drawn in its ink. The THERMAL control steps through them: off, WHT, GRN, BLU, off.
+// are drawn in its ink. The THERMAL control steps through them: off, WHT, HEAT, GRN, BLU, off.
 export const HUES = [
   // white-hot thermal: the heat picture
   { id: 'WHT', name: 'THERMAL', mode: 'thermal', hot: '#f4f4f4', warm: '#8c8c8c', bg: '#202020', fog: '#262626', light: '#ffffff', ink: '#ffffff' },
+  // heat map: the same heat picture, but with a gradient from cold (blue) through purple and red
+  // to orange, yellow and white for the hottest things
+  { id: 'HEAT', name: 'HEAT MAP', mode: 'thermal', palette: true, hot: '#f4f4f4', warm: '#8c8c8c', bg: '#202020', fog: '#262626', light: '#ffffff', ink: '#ffb347' },
   // the first generation of night vision: green phosphor, grainy, bright centre, blooming lights
   { id: 'GRN', name: 'NIGHT VISION', mode: 'nv', light: '#5dff6a', ink: '#7dff7a', res: 0.55, hard: false, gain: 6, grain: 0.3, bloom: 0.35, edge: 1, scan: 0 },
   // starlight: cold blue, a fraction of the resolution (big blocks), a scan flicker

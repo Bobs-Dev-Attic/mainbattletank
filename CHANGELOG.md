@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.53.0
+- A heat-map thermal view. THERMAL now steps off, WHT (white-hot), HEAT, GRN, BLU, off. HEAT is
+  the same heat picture drawn as a gradient from cold to hot: the cold ground is deep blue and
+  purple, warm things go red and orange, and the hottest, an engine running flat out or a fresh
+  wreck, are yellow to white. Men, vehicles and dogs each glow at their own temperature, a moving
+  vehicle hotter than a standing one, and the dead and the wrecks cool through the colours.
+
 ## 0.52.0
 - Night vision that looks like the real thing. The THERMAL button still steps white, green, blue,
   off, but the green and blue are now light-amplifying night sights, not heat pictures:

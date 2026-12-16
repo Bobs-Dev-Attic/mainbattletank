@@ -1746,7 +1746,7 @@ export class Game {
     const c = this.crew;
     const sight = c && c.thermal && c.view === 'inside' && (c.station === 'gunner' || c.station === 'commander');
     const el = this.renderer.domElement;
-    const want = sight && !isNV(c) ? 'grayscale(1) contrast(1.25)' : '';
+    const want = sight && !isNV(c) && !hueOf(c).palette ? 'grayscale(1) contrast(1.25)' : '';
     if (el.style.filter !== want) el.style.filter = want;
     // heat haze and mirage: a hot desert day (the scene goes through a texture to get them)
     const low = sight || settings().quality === 'low';
@@ -1759,9 +1759,18 @@ export class Game {
     this.bombcam.render(this.renderer);
   }
 
+  /** A flat material for a body at temperature t (0 cold .. 1 hottest), for the heat map: the
+   *  grey it must be for the palette (nightvision.js) to colour it at t. Twelve levels, cached. */
+  temp(t) {
+    const i = Math.max(0, Math.min(11, Math.round(t * 11))), m = (this.TEMPS ||= [])[i];
+    if (m) return m;
+    return (this.TEMPS[i] = new THREE.MeshBasicMaterial({ color: new THREE.Color().setRGB(...Array(3).fill(Math.pow(i / 11 / 1.1, 1 / 0.65)).map((v) => Math.min(1, v))) }));
+  }
+
   /** The scene as a thermal sight sees it, from cam (the sights, and the bomb cam's seeker). */
   drawThermal(cam) {
     // thermal: anything warm glows white (or green, or blue); the cold desert stays dark
+    const pal = !!hueOf(this.crew).palette;
     const hue = hueOf(this.crew).mode === 'thermal' ? hueOf(this.crew) : HUES[0]; // (the bomb's seeker is always the heat picture)
     this.HOT.color.set(hue.hot); this.WARM.color.set(hue.warm);
     const saved = [], lights = [this.world.hemi.color.getHex(), this.world.sun.color.getHex()];
@@ -1770,13 +1779,17 @@ export class Game {
     for (const u of this.units) {
       if (u === this.player) continue;
       // a wreck stays hot while it burns, then cools
-      const mat = u.alive || this.time - (u.deadAt ?? -1e9) < 90 ? this.HOT : this.WARM;
+      const mat = pal ? this.temp(u.alive ? 0.72 + 0.2 * Math.min(1, Math.abs(u.st.speed) / 12) : 0.72 - 0.42 * Math.min(1, (this.time - (u.deadAt ?? -1e9)) / 90))
+        : u.alive || this.time - (u.deadAt ?? -1e9) < 90 ? this.HOT : this.WARM;
       for (const m of u.model.meshes) swap(m, mat);
       if (u.model.gear) for (const g of [u.model.gear.wheels, u.model.gear.links, u.model.gear.sprockets]) swap(g, mat);
     }
     // soldiers glow; the dead cool over a minute or so
-    for (const s of this.soldiers) if (s.model.visible && (s.alive || this.time - s.diedAt < 70)) swap(s.model.userData.body, s.alive || this.time - s.diedAt < 25 ? this.HOT : this.WARM);
-    for (const d of this.dogs) if (d.model.visible && d.alive) swap(d.mesh, this.HOT);
+    for (const s of this.soldiers) {
+      if (!s.model.visible || !(s.alive || this.time - s.diedAt < 70)) continue;
+      swap(s.model.userData.body, pal ? this.temp(s.alive ? 0.62 : 0.62 - 0.36 * Math.min(1, (this.time - s.diedAt) / 70)) : s.alive || this.time - s.diedAt < 25 ? this.HOT : this.WARM);
+    }
+    for (const d of this.dogs) if (d.model.visible && d.alive) swap(d.mesh, pal ? this.temp(0.58) : this.HOT);
     // the cold ground and sky go dark; only the warm things glow. Long-wave infrared passes
     // through smoke, dust and haze, so the sight sees through them: fire, embers and hot
     // fragments still show, the smoke itself doesn't
@@ -1788,7 +1801,8 @@ export class Game {
     sc.background = (this.THERMAL_SKY ||= new THREE.Color()).set(hue.bg); sc.fog.color.set(hue.fog);
     sc.fog.near *= 2; sc.fog.far *= ((this.weather && this.weather.thermalFar) || 1.8) * (this.climate ? this.climate.thermal : 1);
     this.effects.smoke.mesh.visible = false;
-    this.renderer.render(sc, cam);
+    if (hue.palette) (this.nightPass ||= new NightPass(this.renderer)).palette(() => this.renderer.render(sc, cam));
+    else this.renderer.render(sc, cam);
     this.effects.smoke.mesh.visible = true;
     W.hemi.intensity = keep[0]; W.sun.intensity = keep[1]; W.sky.visible = true; sc.background = keep[2]; sc.fog.color.setHex(keep[3]);
     sc.fog.near = keep[4]; sc.fog.far = keep[5];
