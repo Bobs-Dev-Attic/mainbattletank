@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.35.0
+- Eyes on the battlefield. Depending on the era, someone is watching for the platoon and calls
+  what they see over the radio, with bearing, range and elevation from your tank, and the contact
+  goes on the PLATOON map:
+  - the early missions (Balkans checkpoint, convoy, village and the first bridge) have ground
+    SCOUTS out ahead of the platoon;
+  - Desert Storm and Somalia have a spotter aeroplane ("EAGLE") or a scout helicopter
+    ("OVERWATCH") circling over you, which you can see in the sky;
+  - the later missions (the second bridge, the passes, Afghanistan) have HQ's DRONE.
+- The map marks where your eyes are: the drone, the helicopter, the spotter or the scouts.
+
 ## 0.34.0
 - The commander now calls the target to the gunner when you designate it from the commander's
   station: "GUNNER, TANK. BEARING 180, RANGE 200, ELEVATION 90." The bearing is the compass

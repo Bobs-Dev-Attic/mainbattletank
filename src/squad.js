@@ -393,6 +393,12 @@ export class Squad {
       c.restore();
       if (e.alive && fresh) { c.fillStyle = '#ffb0a0'; c.font = '9px monospace'; c.textAlign = 'center'; c.fillText(e.kind === 'enemyTank' ? 'TANK' : e.kind === 'ifv' ? 'IFV' : 'TECH', mx, my + 15); }
     }
+    // the eyes aloft or out ahead
+    if (g.recon.at) {
+      const [dx, dy] = this.toMap(L, g.recon.at.x, g.recon.at.z);
+      c.strokeStyle = '#9fe0a0'; c.lineWidth = 1.5; c.beginPath(); c.arc(dx, dy, 5, 0, Math.PI * 2); c.moveTo(dx - 8, dy); c.lineTo(dx + 8, dy); c.moveTo(dx, dy - 8); c.lineTo(dx, dy + 8); c.stroke();
+      c.fillStyle = '#9fe0a0'; c.font = '9px monospace'; c.textAlign = 'left'; c.fillText({ drone: 'DRONE', helo: 'OH-58', plane: 'SPOTTER', scouts: 'SCOUTS' }[g.recon.kind] || '', dx + 9, dy - 6);
+    }
     // the platoon
     this.members.forEach((u, i) => {
       const [mx, my] = this.toMap(L, u.st.x, u.st.z);

@@ -22,6 +22,7 @@ import { Devils } from './devils.js';
 import { WEATHER } from './theatres.js';
 import { Physics, physicsReady } from './physics.js';
 import { Squad } from './squad.js';
+import { Recon } from './recon.js';
 import { Support } from './support.js';
 import { BombCam } from './bombcam.js';
 import { Hud } from './hud.js';
@@ -70,6 +71,7 @@ export class Game {
     this.phys = world.phys = physicsReady() ? new Physics(world.scene, settings().quality) : null;
     if (this.phys) this.phys.host = this;
     this.squad = new Squad(this);
+    this.recon = new Recon(this);
     this.hud = new Hud(this);
     this.support = new Support(this);
     this.bombcam = new BombCam(this);
@@ -120,6 +122,7 @@ export class Game {
     this.prints.clear();
     this.precip.set(null);
     this.devils.set(null);
+    this.recon.clear();
     if (this.phys) this.phys.clear();
     this.world.reset();
     this.player = null;
@@ -291,6 +294,7 @@ export class Game {
     this.player.ammoStock = this.crew.stock;
     this.player.aiGuns = false; this.player.aiDrives = false;
     this.squad.reset();
+    this.recon.set(this.mission.recon);
     this.support.reset(this.mission.support || false);
     this.setStation(this.mission.station || 'gunner');
     freshLoops();
@@ -490,6 +494,7 @@ export class Game {
     for (const m of this.msgs) m.t += dt;
     this.msgs = this.msgs.filter((m) => m.t < 4);
     this.succession();
+    this.recon.update(dt);
     if (c.station === 'squad') this.squad.buttons();
     this.repairs(dt);
     // the mission
