@@ -173,6 +173,15 @@ export function poseFor(state, o, out) {
       out[K.gunX] = 1.4 + sd[1] * 1.2; out[K.gunY] = (sd[0] - 0.5) * 3; out[K.gunZ] = sd[3] - 0.5;
       break;
     }
+    case 'repair': { // kneeling at the work, hammering and heaving (o.job: 0 the track, 1 the engine deck)
+      set(KNEEL);
+      const hit = Math.max(0, Math.sin(t * 7.5 + sd[0] * 6)), pull = Math.sin(t * 2.2 + sd[1] * 6);
+      out[K.spX] = 0.7 + 0.12 * pull; out[K.hdX] = -0.3; out[K.hdY] = 0.2 * Math.sin(t * 1.1 + sd[2] * 4);
+      out[K.uaRX] = -1.2 - 0.9 * hit; out[K.faRX] = -1.4 + 0.6 * hit; out[K.uaRZ] = -0.15;
+      out[K.uaLX] = -1.0 - 0.2 * pull; out[K.faLX] = -1.1; out[K.uaLZ] = 0.15;
+      if (o.job) { out[K.lift] = 0; out[K.thLX] = -0.3; out[K.shLX] = 0.4; out[K.thRX] = 0.1; out[K.shRX] = 0.1; out[K.spX] = 0.95 + 0.1 * pull; }
+      break;
+    }
     case 'talk': { // standing talking: hands going, head nodding, weight shifting
       const a = Math.sin(t * 2.3 + sd[0] * 6), b = Math.sin(t * 1.7 + sd[1] * 6);
       out[K.uaRX] = -0.5 - 0.35 * Math.max(0, a); out[K.uaRZ] = 0.15; out[K.faRX] = -1.2 - 0.4 * a;
@@ -1424,3 +1433,20 @@ export function segSeg(a, b, c, d) {
   const px = a.x + d1x * s - (c.x + d2x * t), py = a.y + d1y * s - (c.y + d2y * t), pz = a.z + d1z * s - (c.z + d2z * t);
   return { d: Math.hypot(px, py, pz), s, t };
 }
+
+/** Set a bare figure (models.js makeSoldier's bones) to a pose from poseFor, and place it: x, y, z
+ *  on the ground, facing `heading` (for the crew at their repairs, crewfx.js). */
+export function applyPose(P, bones, root, x, y, z, heading, size = 1) {
+  const B = bones;
+  B.spine.rotation.set(P[K.spX], P[K.spY], P[K.spZ]);
+  B.head.rotation.set(P[K.hdX], P[K.hdY], 0);
+  B.gun.rotation.set(P[K.gunX], P[K.gunY], P[K.gunZ]);
+  B.uaL.rotation.set(P[K.uaLX], 0, P[K.uaLZ]); B.faL.rotation.x = P[K.faLX];
+  B.uaR.rotation.set(P[K.uaRX], 0, P[K.uaRZ]); B.faR.rotation.x = P[K.faRX];
+  B.thL.rotation.set(P[K.thLX], 0, P[K.thLZ]); B.shL.rotation.x = P[K.shLX];
+  B.thR.rotation.set(P[K.thRX], 0, P[K.thRZ]); B.shR.rotation.x = P[K.shRX];
+  root.position.set(x, y + P[K.lift] * size, z);
+  root.rotation.set(P[K.pitch], heading, P[K.roll]);
+  root.scale.setScalar(size);
+}
+export const NPOSE = NK;

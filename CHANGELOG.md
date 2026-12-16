@@ -1,5 +1,24 @@
 # Changelog
 
+## 0.36.0
+- The air has a temperature and a humidity now, from the theatre and the day's weather (a
+  Mogadishu afternoon is hot and sticky, the Balkans cool and damp, the Afghan passes cold and a
+  snowstorm bitter). It shows under your score: "-2°C · 88% RH · MORALE FAIR".
+- Visibility: humid air hazes the view, and where the air is close to its dew point it mists up.
+  The enemy sees no further than you do through it. Cold air gives the thermal sight a better
+  picture; heat and wet air dull it.
+- Ballistics: thin hot air and thick cold air change the drag on every round. The fire-control
+  computer works to standard air, so on an extreme day long shots land a little high or low.
+- Morale: hard cold, stifling heat, muggy wet misery and night all wear the crews down, and losing
+  a tank hurts (a kill lifts it). Low morale means worse gunnery, slower reloads and a crew that
+  says so. The loader and your wingmen feel it.
+- A damaged tank can overheat in great heat, or freeze in hard cold. It warns you ("ENGINE
+  TEMPERATURE IS CLIMBING", "THE OIL IS THICKENING"), and if it carries on it stalls for a while.
+  In the heat, ease off and stop to cool; in the cold, keep it moving. The repair crew helps.
+- The repair crew is animated: when you order REPAIR two of the crew climb out, one kneels at the
+  track and one at the engine deck hammering and heaving with sparks flying, and when it's done
+  (or you move off) they climb back in.
+
 ## 0.35.0
 - Eyes on the battlefield. Depending on the era, someone is watching for the platoon and calls
   what they see over the radio, with bearing, range and elevation from your tank, and the contact

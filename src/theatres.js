@@ -4,7 +4,7 @@
 export const THEATRES = {
   // the desert of the training area, the battles and Desert Storm
   desert: {
-    terrain: 'desert', name: 'DESERT', heat: 1, devils: 3,
+    terrain: 'desert', name: 'DESERT', heat: 1, devils: 3, climate: { temp: 34, hum: 15 },
     ground: { a: '#c9ad78', b: '#bda06b', low: '#a59a68', rock: '#9b8464', road: '#a68a62', crest: '#d6bd8c' },
     sky: { top: '#5f8cbf', horizon: '#d8cdb4' }, fog: { color: '#cdbfa2', near: 300, far: 2300 },
     hemi: ['#e4ecf4', '#8a7450', 1.25], sun: ['#fff0d8', 2.7],
@@ -17,7 +17,7 @@ export const THEATRES = {
   },
   // a city on the Indian Ocean: dense, poor, burning
   mogadishu: {
-    terrain: 'coast', name: 'MOGADISHU',
+    terrain: 'coast', name: 'MOGADISHU', climate: { temp: 31, hum: 78 },
     ground: { a: '#c8a77a', b: '#bb9a6c', low: '#d9c49a', rock: '#a08566', road: '#8f7457', crest: '#d2b98c' },
     sky: { top: '#6d8fb0', horizon: '#cdbfa8' }, fog: { color: '#b8aa94', near: 150, far: 1300 },
     hemi: ['#e8e2d6', '#7a6248', 1.2], sun: ['#ffe8c8', 2.5],
@@ -32,7 +32,7 @@ export const THEATRES = {
   },
   // the Balkans: wooded hills, a river, red-roofed villages
   balkans: {
-    terrain: 'hills', name: 'BALKANS',
+    terrain: 'hills', name: 'BALKANS', climate: { temp: 14, hum: 62 },
     ground: { a: '#7d9156', b: '#738a4f', low: '#8a9a62', rock: '#8c8a80', road: '#8d8069', crest: '#9aa874' },
     sky: { top: '#7d93ab', horizon: '#c9cdcc' }, fog: { color: '#b9bfc0', near: 250, far: 1900 },
     hemi: ['#dfe6ea', '#56603f', 1.3], sun: ['#f4f0e6', 2.1],
@@ -50,7 +50,7 @@ export const THEATRES = {
 
 // Afghanistan: a dry valley between bare mountains, mud-brick villages, one road
 THEATRES.afghanistan = {
-  terrain: 'highlands', name: 'AFGHANISTAN',
+  terrain: 'highlands', name: 'AFGHANISTAN', climate: { temp: 9, hum: 30 },
   ground: { a: '#a08a68', b: '#94805f', low: '#9a8f6c', rock: '#7d7566', road: '#8e7c5e', crest: '#b19b76' },
   sky: { top: '#6c93c0', horizon: '#d2cbbb' }, fog: { color: '#c4bba8', near: 260, far: 2200 },
   hemi: ['#e6ecf2', '#7a6a4c', 1.25], sun: ['#fff0d6', 2.6],
@@ -66,21 +66,21 @@ THEATRES.afghanistan = {
 export const WEATHER = {
   // night: a little moonlight, the sky black, the gun flashes and the fires the brightest things
   // about; through the thermal sight it might as well be day (see: how far the enemy can see, ×)
-  night: { fog: { color: '#0b0f17', near: 25, far: 520 }, sun: 0.07, hemi: 0.14, sky: ['#03050a', '#101622'], night: true, see: 0.3, thermalFar: 6, sunColor: '#9fb4d8' },
+  night: { dT: -12, hum: 55, fog: { color: '#0b0f17', near: 25, far: 520 }, sun: 0.07, hemi: 0.14, sky: ['#03050a', '#101622'], night: true, see: 0.3, thermalFar: 6, sunColor: '#9fb4d8' },
   // a dust storm: the wind up, dust blowing, the far side of the valley gone
-  duststorm: { gale: 2, fog: { color: '#c2a67c', near: 30, far: 600 }, sun: 0.65, hemi: 0.9, sky: ['#b89d74', '#c9b08a'], dust: 0.5, see: 0.5, thermalFar: 3 },
+  duststorm: { dT: -4, hum: 12, gale: 2, fog: { color: '#c2a67c', near: 30, far: 600 }, sun: 0.65, hemi: 0.9, sky: ['#b89d74', '#c9b08a'], dust: 0.5, see: 0.5, thermalFar: 3 },
   // fog lying in the valley in the morning
-  fog: { gale: 0.4, fog: { color: '#c6cbcc', near: 12, far: 320 }, sun: 0.5, hemi: 1.0, sky: ['#bfc5c7', '#c6cbcc'], see: 0.25, thermalFar: 4 },
-  sandstorm: { gale: 3, fog: { color: '#b49a72', near: 20, far: 420 }, sun: 0.45, hemi: 0.8, sky: ['#b49a72', '#b49a72'], dust: 1, see: 0.3, thermalFar: 4 },
-  oilfires: { heat: 0.35, fog: { color: '#6f655a', near: 120, far: 1300 }, sun: 0.4, hemi: 0.65, sky: ['#2e2b28', '#7c7064'] },
+  fog: { dT: -8, hum: 98, gale: 0.4, fog: { color: '#c6cbcc', near: 12, far: 320 }, sun: 0.5, hemi: 1.0, sky: ['#bfc5c7', '#c6cbcc'], see: 0.25, thermalFar: 4 },
+  sandstorm: { dT: 2, hum: 10, gale: 3, fog: { color: '#b49a72', near: 20, far: 420 }, sun: 0.45, hemi: 0.8, sky: ['#b49a72', '#b49a72'], dust: 1, see: 0.3, thermalFar: 4 },
+  oilfires: { dT: 6, hum: 20, heat: 0.35, fog: { color: '#6f655a', near: 120, far: 1300 }, sun: 0.4, hemi: 0.65, sky: ['#2e2b28', '#7c7064'] },
   // rain: a grey wet day; the ground darkens, sand and dirt go to mud, and the rain hisses on the hull
-  rain: { gale: 1.6, fog: { color: '#8b949a', near: 60, far: 950 }, sun: 0.4, hemi: 0.9, sky: ['#6d767c', '#9aa2a6'], precip: 'rain', amt: 0.65, wet: 1, wind: [-3, -1], see: 0.7, thermalFar: 2.5 },
+  rain: { dT: -5, hum: 92, gale: 1.6, fog: { color: '#8b949a', near: 60, far: 950 }, sun: 0.4, hemi: 0.9, sky: ['#6d767c', '#9aa2a6'], precip: 'rain', amt: 0.65, wet: 1, wind: [-3, -1], see: 0.7, thermalFar: 2.5 },
   // a thunderstorm: black cloud, lashing rain, lightning and the thunder after it
-  thunderstorm: { gale: 3, fog: { color: '#4d545a', near: 30, far: 700 }, sun: 0.22, hemi: 0.6, sky: ['#2c3238', '#586068'], precip: 'rain', amt: 1, wet: 1, lightning: true, wind: [-8, -3], see: 0.55, thermalFar: 3 },
+  thunderstorm: { dT: -3, hum: 95, gale: 3, fog: { color: '#4d545a', near: 30, far: 700 }, sun: 0.22, hemi: 0.6, sky: ['#2c3238', '#586068'], precip: 'rain', amt: 1, wet: 1, lightning: true, wind: [-8, -3], see: 0.55, thermalFar: 3 },
   // snow falling, and lying
-  snow: { gale: 1.2, fog: { color: '#c9d0d6', near: 40, far: 800 }, sun: 0.55, hemi: 1.05, sky: ['#a8b2bb', '#cfd5da'], precip: 'snow', amt: 0.8, snow: 1, see: 0.6, thermalFar: 2.5 },
+  snow: { dT: -16, hum: 88, gale: 1.2, fog: { color: '#c9d0d6', near: 40, far: 800 }, sun: 0.55, hemi: 1.05, sky: ['#a8b2bb', '#cfd5da'], precip: 'snow', amt: 0.8, snow: 1, see: 0.6, thermalFar: 2.5 },
   // a blizzard: the wind up, the snow driving past, a hundred metres of view
-  blizzard: { gale: 3.2, fog: { color: '#d3d8dc', near: 15, far: 380 }, sun: 0.5, hemi: 1.05, sky: ['#bcc4ca', '#d3d8dc'], precip: 'snow', amt: 1, snow: 1, wind: [9, 4], see: 0.35, thermalFar: 4 },
-  overcast: { fog: { color: '#a9b0b2', near: 200, far: 1500 }, sun: 0.55, hemi: 1.05, sky: ['#8f99a3', '#b4b9ba'] },
-  dusk: { heat: 0.5, fog: { color: '#a07d62', near: 200, far: 1400 }, sun: 0.6, hemi: 0.8, sky: ['#3e4e73', '#d08a5a'] },
+  blizzard: { dT: -26, hum: 85, gale: 3.2, fog: { color: '#d3d8dc', near: 15, far: 380 }, sun: 0.5, hemi: 1.05, sky: ['#bcc4ca', '#d3d8dc'], precip: 'snow', amt: 1, snow: 1, wind: [9, 4], see: 0.35, thermalFar: 4 },
+  overcast: { dT: -3, hum: 70, fog: { color: '#a9b0b2', near: 200, far: 1500 }, sun: 0.55, hemi: 1.05, sky: ['#8f99a3', '#b4b9ba'] },
+  dusk: { dT: -6, heat: 0.5, fog: { color: '#a07d62', near: 200, far: 1400 }, sun: 0.6, hemi: 0.8, sky: ['#3e4e73', '#d08a5a'] },
 };

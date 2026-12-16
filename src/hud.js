@@ -3,6 +3,7 @@
 // driver's vision blocks and gauges), the compass, the turret's bearing over the hull, crew and
 // radio messages, damage, and (when switched on) brackets on enemies the platoon has spotted.
 import * as THREE from 'three';
+import { moraleWord } from './climate.js';
 import { AMMO } from './ballistics.js';
 import { settings } from './storage.js';
 import { WORLD } from './terrain.js';
@@ -65,6 +66,7 @@ export class Hud {
     const mg = s === 'commander' ? `.50 CAL ${c.cal50}` : s === 'loader' ? `M240 ${c.m240}` : `COAX ${c.coax}`;
     this.set('mg-state', mg);
     this.set('score', `${g.score}`);
+    if (g.climate) { const C = g.climate, hotc = C.temp >= 33, eng = P.st.stall > 0 ? ` · <b class="warn">ENGINE ${hotc ? 'OVERHEATED' : 'FROZEN'}</b>` : (P.strain || 0) > 0.7 ? ` · <b class="warn">ENGINE ${hotc ? 'HOT' : 'COLD'}</b>` : ''; this.set('climate', `${C.temp}°C · ${C.hum}% RH · MORALE ${moraleWord(g.morale)}${eng}`); }
     this.set('objective', g.mission.objective ? g.mission.objective(g) : '');
     this.set('msgs', g.msgs.map((m) => `<div style="opacity:${Math.min(1, (4 - m.t) * 1.5)}">${m.text}</div>`).join(''));
     this.set('drv-state', c.drv === 'squad' ? 'WITH PLATOON' : c.drv === 'fwd' ? `FORWARD ${Math.round(c.drvSpeed * 100)}%` : c.drv === 'back' ? `REVERSE ${Math.round(c.drvSpeed * 100)}%` : 'STOPPED');

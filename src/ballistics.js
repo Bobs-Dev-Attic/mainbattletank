@@ -4,6 +4,11 @@
 
 export const GRAV = 9.81;
 
+/** The air the rounds fly through: its density relative to standard (climate.js). The fire-control
+ *  computer works to standard air, so a hot, cold or humid day throws the long shots off. */
+export const AIR = { rho: 1 };
+function standard(f) { const r = AIR.rho; AIR.rho = 1; try { return f(); } finally { AIR.rho = r; } }
+
 /** pen: armour it defeats (see SPECS armour in vehicle.js); dmg: damage when it does;
  *  splash: blast radius (m) against soft targets. */
 export const AMMO = {
@@ -33,7 +38,7 @@ export const AMMO = {
 /** Advance a round one step: p, v are {x,y,z}. */
 export function stepRound(p, v, ammo, dt) {
   const s = Math.hypot(v.x, v.y, v.z);
-  const d = ammo.k * s;
+  const d = ammo.k * AIR.rho * s;
   v.x -= v.x * d * dt;
   v.y -= (v.y * d + GRAV * (ammo.grav ?? 1)) * dt;
   v.z -= v.z * d * dt;
@@ -57,6 +62,10 @@ export function flyTo(ammo, ang, range, dt = 0.004) {
  *  the same height (the ballistic computer's superelevation). */
 export function superElevation(ammo, range) {
   if (range <= 0) return 0;
+  return standard(() => solveElevation(ammo, range));
+}
+
+function solveElevation(ammo, range) {
   let a0 = 0, a1 = 0.01;
   let f0 = flyTo(ammo, a0, range).y, f1 = flyTo(ammo, a1, range).y;
   for (let i = 0; i < 12 && Math.abs(f1) > 0.01; i++) {
@@ -68,7 +77,7 @@ export function superElevation(ammo, range) {
 }
 
 /** Time of flight to a range (s). */
-export const flightTime = (ammo, range) => flyTo(ammo, superElevation(ammo, range), range).time;
+export const flightTime = (ammo, range) => standard(() => flyTo(ammo, solveElevation(ammo, range), range).time);
 
 /** What a round does to armour of a given thickness: full damage once through, otherwise only
  *  spall and shock. */
