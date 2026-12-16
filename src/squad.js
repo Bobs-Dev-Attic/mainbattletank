@@ -319,6 +319,17 @@ export class Squad {
         c.fillStyle = '#e3d6a2'; c.fillText('FORD', Math.max(ax, bx) + 3, (ay + by) / 2);
       }
     }
+    // the lakes, pale when frozen
+    for (const Lk of this.game.world.lakes || []) {
+      c.fillStyle = this.game.ice.thick > 0 ? 'rgba(205,225,235,0.9)' : 'rgba(70,120,140,0.9)';
+      c.beginPath();
+      for (let a = 0; a < 24; a++) {
+        const t = a / 24 * Math.PI * 2, u = Math.cos(t) * Lk.rx, v = Math.sin(t) * Lk.rz, co = Math.cos(Lk.rot), si = Math.sin(Lk.rot);
+        const [px, py] = this.toMap(L, Lk.x + u * co - v * si, Lk.z + u * si + v * co);
+        if (a) c.lineTo(px, py); else c.moveTo(px, py);
+      }
+      c.closePath(); c.fill();
+    }
     // roads and the town
     c.strokeStyle = 'rgba(110,85,55,0.8)'; c.lineWidth = 2;
     for (const r of this.game.world.roads) { c.beginPath(); r.forEach(([x, z], i) => { const [mx, my] = this.toMap(L, x, z); if (i) c.lineTo(mx, my); else c.moveTo(mx, my); }); c.stroke(); }

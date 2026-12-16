@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.46.0
+- Lakes. Three lakes lie in the side valleys of the Balkans, up to two metres deep: tanks can wade
+  the shallows but the middle is deep water. They show on the map and the minimap.
+- In hard cold the lakes freeze over like the river: the ice bears what its thickness allows,
+  cracks and creaks under a tank that is too heavy for it, and breaks up under it, or under a
+  blast, leaving open water. The crew now reports the lakes frozen along with the river.
+
 ## 0.45.0
 - Motorcycles and bicycles share the roads (a rider on each, leaning into the turns), and in the
   Balkans, Somalia and Afghanistan so do horse carts and big canvas-topped wagons, drawn by one or

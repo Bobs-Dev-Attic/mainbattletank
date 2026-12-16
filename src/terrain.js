@@ -283,6 +283,7 @@ function craterSet(id) {
   return (craterCache[id] = makeCraters(N, WORLD.size * 0.4, (x, z, r) => {
     for (const p of fl) if (Math.hypot(x - p.x, z - p.z) < p.r * 1.8 + r) return false;
     if (id === 'hills' && Math.abs(x - riverX(z)) < 90 + r) return false; // out of the river
+    if (id === 'hills' && LAKES.some((L) => lakeNorm(L, x, z) < 1.6)) return false; // and the lakes
     if (id === 'coast' && z < -500) return false; // (the shore)
     return Math.abs(x) > 40 || Math.abs(z) > 40; // the road through the middle stays clear
   }));
@@ -301,7 +302,7 @@ function ensureGrid() {
   for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) grid[j * N + i] = rawHeight(i * CELL - HALF, j * CELL - HALF);
   // flatten the pads features stand on
   for (const p of FLATS) flatten(p.x, p.z, p.r, p.h ?? rawHeight(p.x, p.z));
-  if (active === 'hills') riverBed();
+  if (active === 'hills') { riverBed(); lakeBeds(); }
   grids[active] = grid;
   return grid;
 }
@@ -354,6 +355,60 @@ export function groundHeight(x, z, y) {
   return h;
 }
 
+// ---- the lakes (the Balkans) ----------------------------------------------------------------
+/** Three lakes in the side valleys: an ellipse (rx, rz, turned by rot) each, the water at a level
+ *  worked out from the ground round it (its lowest rim), the bed dipping to LAKE_DEPTH at the
+ *  middle. They freeze like the river (ice.js). */
+export const LAKES = [
+  { x: 380, z: 250, rx: 72, rz: 50, rot: 0.4 },
+  { x: -220, z: 1160, rx: 62, rz: 44, rot: -0.3 },
+  { x: 210, z: -770, rx: 58, rz: 42, rot: 0.8 },
+];
+export const LAKE_DEPTH = 1.8;
+/** How far out from the lake's middle a point is, in lake radii (1 at the shore). */
+export function lakeNorm(L, x, z) {
+  const dx = x - L.x, dz = z - L.z, c = Math.cos(L.rot), s = Math.sin(L.rot);
+  return Math.hypot((dx * c + dz * s) / L.rx, (-dx * s + dz * c) / L.rz);
+}
+function lakeLevels() {
+  for (const L of LAKES) {
+    let lv = Infinity;
+    for (let a = 0; a < 16; a++) {
+      const t = a / 16 * Math.PI * 2, u = Math.cos(t) * L.rx * 1.08, v = Math.sin(t) * L.rz * 1.08, c = Math.cos(L.rot), s = Math.sin(L.rot);
+      lv = Math.min(lv, rawHeight(L.x + u * c - v * s, L.z + u * s + v * c));
+    }
+    L.level = lv + 0.1;
+  }
+}
+/** Hollow the lakes out of the sampled ground, and raise their banks clear of the water. */
+function lakeBeds() {
+  lakeLevels();
+  for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) {
+    const x = i * CELL - HALF, z = j * CELL - HALF, k = j * N + i;
+    for (const L of LAKES) {
+      const s = lakeNorm(L, x, z);
+      if (s > 1.3) continue;
+      if (s < 0.75) grid[k] = L.level - 0.15 - LAKE_DEPTH * (1 - (s / 0.75) ** 2);
+      else if (s < 1) grid[k] = L.level - 0.15 + 0.25 * (s - 0.75) / 0.25;
+      else grid[k] = Math.max(grid[k], L.level + 0.25);
+    }
+  }
+}
+/** The lake a point is in (within k lake radii: 1 is the shore), or null. */
+export function lakeIn(x, z, k = 1) {
+  if (active !== 'hills') return null;
+  ensureGrid();
+  for (const L of LAKES) if (lakeNorm(L, x, z) < k) return L;
+  return null;
+}
+/** The height of the water at (x, z): the river's or a lake's, or null away from water. */
+export function waterLevel(x, z) {
+  if (active !== 'hills') return null;
+  if (Math.abs(x - riverX(z)) < RIVER_HALF) return riverLevel(z);
+  const L = lakeIn(x, z, 1);
+  return L ? L.level : null;
+}
+
 /** The river's ice (ice.js): on when it has frozen, the tiles broken so far. */
 export const ICE = { on: false, broken: new Set() };
 export const TILE = 6;
@@ -362,8 +417,10 @@ export const iceKey = (x, z) => (Math.floor(x / TILE) + 512) * 2048 + Math.floor
 export function iceAt(x, z) {
   if (!ICE.on || active !== 'hills') return null;
   const xc = (Math.floor(x / TILE) + 0.5) * TILE, zc = (Math.floor(z / TILE) + 0.5) * TILE;
-  if (Math.abs(xc - riverX(zc)) >= RIVER_HALF || ICE.broken.has(iceKey(x, z))) return null;
-  return riverLevel(zc) + 0.06;
+  if (ICE.broken.has(iceKey(x, z))) return null;
+  if (Math.abs(xc - riverX(zc)) < RIVER_HALF) return riverLevel(zc) + 0.06;
+  const L = lakeIn(xc, zc, 0.96);
+  return L ? L.level + 0.06 : null;
 }
 
 /** The sampled ground alone, without the bridges. */

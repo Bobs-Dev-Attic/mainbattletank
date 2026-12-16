@@ -4,7 +4,7 @@
 // and falls); compound walls are buildings too, drawn all together as one instanced mesh.
 import * as THREE from 'three';
 import { Parts, PAINT, box, cyl, profile } from './geom.js';
-import { groundHeight, gridHeight, FLATS, riverX, streamPaths, riverLevel, RIVER_HALF, bridges, deckAt, bridgeArches, PARAPET } from './terrain.js';
+import { groundHeight, gridHeight, FLATS, LAKES, riverX, streamPaths, riverLevel, RIVER_HALF, bridges, deckAt, bridgeArches, PARAPET } from './terrain.js';
 
 // Instanced buildings (a city's houses and walls): unit-sized shapes, each instance scaled to its
 // building's width, height and depth, tinted its colour. Damage moves or tints the instance.
@@ -352,6 +352,17 @@ export function river(scene) {
   const m = new THREE.Mesh(g, new THREE.MeshLambertMaterial({ vertexColors: true, transparent: true, opacity: 0.88 }));
   scene.add(m);
   return m;
+}
+
+/** The lakes' water: a disc each at its level. */
+export function lakes(scene) {
+  const out = [];
+  for (const L of LAKES) {
+    const m = new THREE.Mesh(new THREE.CircleGeometry(1.02, 40).rotateX(-Math.PI / 2), new THREE.MeshLambertMaterial({ color: '#46707a', transparent: true, opacity: 0.9 }));
+    m.scale.set(L.rx, 1, L.rz); m.rotation.y = L.rot; m.position.set(L.x, L.level, L.z);
+    scene.add(m); out.push(m);
+  }
+  return out;
 }
 
 /** The stone bridges over the river (terrain.js BRIDGES): three arches on two piers, the deck

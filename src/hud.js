@@ -120,6 +120,17 @@ export class Hud {
         x.beginPath(); x.moveTo(mx(f.a[0]), my(f.a[1])); x.lineTo(mx(f.b[0]), my(f.b[1])); x.stroke();
       }
     }
+    // the lakes, pale when frozen
+    for (const L of g.world.lakes || []) {
+      x.fillStyle = g.ice.thick > 0 ? 'rgba(205,225,235,0.9)' : 'rgba(70,120,140,0.85)';
+      x.beginPath();
+      for (let a = 0; a < 24; a++) {
+        const t = a / 24 * Math.PI * 2, u = Math.cos(t) * L.rx, v = Math.sin(t) * L.rz, c = Math.cos(L.rot), s = Math.sin(L.rot);
+        const px = mx(L.x + u * c - v * s), py = my(L.z + u * s + v * c);
+        if (a) x.lineTo(px, py); else x.moveTo(px, py);
+      }
+      x.closePath(); x.fill();
+    }
     // roads
     x.strokeStyle = 'rgba(105,80,52,0.9)'; x.lineWidth = 2;
     for (const r of g.world.roads) { x.beginPath(); r.forEach(([wx, wz], i) => (i ? x.lineTo(mx(wx), my(wz)) : x.moveTo(mx(wx), my(wz)))); x.stroke(); }
