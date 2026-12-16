@@ -29,9 +29,30 @@ function treadTexture() {
   return t;
 }
 
+/** A boot print: an oval sole with a notch between it and the heel. White, the print in the alpha. */
+function bootTexture() {
+  const c = document.createElement('canvas');
+  c.width = 16; c.height = 32;
+  const x = c.getContext('2d');
+  const img = x.createImageData(16, 32);
+  for (let j = 0; j < 32; j++) for (let i = 0; i < 16; i++) {
+    const u = (i - 7.5) / 7.5;
+    const inSole = j >= 13 && j < 31 && u * u + ((j - 22) / 9.5) ** 2 < 1.1 * (1 - 0.18 * (j < 18 ? 1 : 0));
+    const inHeel = j >= 2 && j < 11 && u * u * 1.5 + ((j - 6.5) / 4.8) ** 2 < 1;
+    const k = (j * 16 + i) * 4;
+    img.data[k] = img.data[k + 1] = img.data[k + 2] = 255;
+    img.data[k + 3] = inSole || inHeel ? Math.round(255 * (0.8 + Math.random() * 0.2)) : 0;
+  }
+  x.putImageData(img, 0, 0);
+  const t = new THREE.CanvasTexture(c);
+  t.magFilter = THREE.LinearFilter;
+  return t;
+}
+
 export class TrackMarks {
-  constructor(scene, quality) {
-    const N = this.N = quality === 'low' ? 8000 : 20000;
+  /** opts.boot: boot prints rather than tank tread, from a smaller pool. */
+  constructor(scene, quality, opts = {}) {
+    const N = this.N = opts.boot ? (quality === 'low' ? 1500 : 4000) : quality === 'low' ? 8000 : 20000;
     const g = this.geo = new THREE.BufferGeometry();
     this.pos = new THREE.Float32BufferAttribute(new Float32Array(N * 12), 3);
     this.col = new THREE.Float32BufferAttribute(new Float32Array(N * 16), 4);
@@ -52,7 +73,7 @@ export class TrackMarks {
     g.setIndex(new THREE.BufferAttribute(idx, 1));
     g.setDrawRange(0, 0);
     const mat = new THREE.MeshLambertMaterial({
-      map: treadTexture(), vertexColors: true, transparent: true, depthWrite: false,
+      map: opts.boot ? bootTexture() : treadTexture(), vertexColors: true, transparent: true, depthWrite: false,
       polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2, side: THREE.DoubleSide,
     });
     this.uTime = { value: 0 };
@@ -76,7 +97,7 @@ export class TrackMarks {
 
   /** A strip of print from a to b, w wide, in the given surface (ground.js); life: seconds it
    *  lasts (0: for good). */
-  lay(ax, az, bx, bz, w, kind, life) {
+  lay(ax, az, bx, bz, w, kind, life, fade = 1) {
     const S = SURFACES[kind] || SURFACES.packed;
     const dx = bx - ax, dz = bz - az, L = Math.hypot(dx, dz) || 1;
     const px = -dz / L * w / 2, pz = dx / L * w / 2;
@@ -85,7 +106,7 @@ export class TrackMarks {
     const put = (k, x, z) => { P[o + k * 3] = x; P[o + k * 3 + 1] = groundHeight(x, z) + 0.05; P[o + k * 3 + 2] = z; };
     put(0, ax - px, az - pz); put(1, ax + px, az + pz); put(2, bx - px, bz - pz); put(3, bx + px, bz + pz);
     this.c.set(S.mark);
-    const C = this.col.array, a = S.alpha * (0.9 + Math.random() * 0.1);
+    const C = this.col.array, a = S.alpha * fade * (0.9 + Math.random() * 0.1);
     for (let k = 0; k < 4; k++) C.set([this.c.r, this.c.g, this.c.b, a], q * 16 + k * 4);
     const T = this.life.array;
     for (let k = 0; k < 4; k++) { T[q * 8 + k * 2] = this.time; T[q * 8 + k * 2 + 1] = life; }
