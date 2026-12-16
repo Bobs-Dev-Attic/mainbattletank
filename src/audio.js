@@ -149,6 +149,9 @@ function makeSynth() {
   l = 0; a = 0; b = 0;
   synth.rain = render(L * 2, () => { a = a * 0.6 + noise() * 0.4; b = b * 0.97 + noise() * 0.03; return a * 0.35 + b * 1.2; });
   l = 0;
+  l = 0;
+  synth.ice_crack = render(2, (t) => { l = l * 0.9 + noise() * 0.1; return (noise() * Math.exp(-t * 40) * 0.8 + Math.sin(TAU * (900 - 700 * Math.min(1, t * 2)) * t) * Math.exp(-t * 5) * 0.3 + l * 3 * Math.exp(-t * 2.2) * Math.min(1, (t - 0.12) * 8) * (t > 0.12 ? 1 : 0)) * Math.min(1, t * 300); });
+  l = 0;
   synth.thunder_crack = render(5, (t) => { l = l * 0.93 + noise() * 0.07; return (noise() * Math.exp(-t * 30) * 0.9 + l * 6 * (0.5 + 0.5 * Math.abs(Math.sin(t * 9))) * Math.exp(-t * 0.7)) * Math.min(1, t * 400); });
   l = 0;
   synth.thunder_roll = render(8, (t) => { l = l * 0.97 + noise() * 0.03; return l * 9 * Math.sin(Math.PI * Math.min(1, t / 8)) ** 1.5 * (0.6 + 0.4 * Math.abs(Math.sin(t * 5.3))); });

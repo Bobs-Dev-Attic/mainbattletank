@@ -196,6 +196,7 @@ export const SOUNDS = [
   // ---- weather (0.27.0) ----
   { id: 'rain', loop: true, sec: 10, since: '0.27.0', was: 'wind', prompt: 'steady heavy rain falling on a tank hull and wet ground, hiss of drops, patter on steel, no thunder, seamless loop' },
   { id: 'thunder_crack', sec: 5, since: '0.27.0', was: 'explosion_big', prompt: 'a close lightning strike: a sharp tearing crack and a huge thunderclap, then a long deep rolling rumble across an open valley' },
+  { id: 'ice_crack', sec: 2, since: '0.37.0', was: 'crush', prompt: 'ice on a frozen river cracking and giving way under a heavy tank: a sharp groaning crack that runs away across the surface, then a heavy splash and plates of ice grinding together' },
   { id: 'thunder_roll', sec: 8, since: '0.27.0', was: 'wind', prompt: 'distant thunder, a long low rolling rumble that swells and fades over several seconds, heavy storm, far away' },
 ];
 

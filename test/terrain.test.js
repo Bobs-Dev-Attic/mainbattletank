@@ -53,3 +53,28 @@ describe('theatres', () => {
     expect(FLATS.length).toBe(3);
   });
 });
+
+import { ICE, iceAt, iceKey, riverX, riverLevel, groundHeight as gh, setTerrain as setT } from '../src/terrain.js';
+import { iceThickness, NEED } from '../src/ice.js';
+
+describe('river ice', () => {
+  it('forms only in hard cold, and thickens as it gets colder', () => {
+    expect(iceThickness(0)).toBe(0);
+    expect(iceThickness(-8)).toBeGreaterThan(iceThickness(-3));
+    expect(iceThickness(-12)).toBeGreaterThan(NEED.abrams);
+    expect(iceThickness(-5)).toBeLessThan(NEED.abrams);
+  });
+  it('is solid ground over the river until a tile is broken', () => {
+    setT('hills');
+    const z = 100, x = riverX(z);
+    const bed = gh(x, z);
+    ICE.on = true; ICE.broken.clear();
+    expect(iceAt(x, z)).not.toBeNull();
+    expect(gh(x, z)).toBeGreaterThan(bed + 0.5);
+    ICE.broken.add(iceKey(x, z));
+    expect(iceAt(x, z)).toBeNull();
+    expect(gh(x, z)).toBeCloseTo(bed, 5);
+    ICE.on = false; ICE.broken.clear();
+    expect(riverLevel(z)).toBeGreaterThan(bed);
+  });
+});

@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.37.0
+- The river freezes in hard cold. Below about -2°C the Balkan river is covered in ice, thicker the
+  colder it gets (about 6 cm at -2, 60 cm at -11), and you can drive and walk on it.
+- It doesn't always hold. A tank wants over half a metre of ice, a technical about a third, a man
+  hardly any. Too thin and it creaks and cracks ("ICE IS CRACKING UNDER US!"), then gives way and
+  whatever was on it goes into the water. Shells and bombs break it up too, a hole at a time.
+  Pick the weather (menu CONDITIONS: Snow or Blizzard) to try it.
+- A new ice-cracking sound (a placeholder until a recording is dropped in).
+
 ## 0.36.0
 - The air has a temperature and a humidity now, from the theatre and the day's weather (a
   Mogadishu afternoon is hot and sticky, the Balkans cool and damp, the Afghan passes cold and a
