@@ -6,6 +6,7 @@ import * as THREE from 'three';
 import { WORLD, GRID, groundHeight, groundNormal, vertexHeight, FLATS, setTerrain, riverX, fordAt, FORDS, bridges } from './terrain.js';
 import { surfaceKind } from './ground.js';
 import { Parts, PAINT, box, cyl, loft } from './geom.js';
+import { trackLines, RoadTracks } from './roadtracks.js';
 import { buildBarriers } from './barriers.js';
 import { THEATRES } from './theatres.js';
 import { TreeFx, TREE_MAT } from './treefx.js';
@@ -403,6 +404,8 @@ export function createWorld(renderer, quality, theatre = 'desert') {
   }
 
   if (T.barriers) buildBarriers(ctx, T.barriers);
+  // the wheel ruts and tank tracks worn into the roads (not in the river)
+  const tracks = new RoadTracks(scene, trackLines(T.roads, seeded(777), quality === 'low' ? 5 : 3, (x, z) => !!T.river && Math.abs(x - riverX(z)) < RIVER_HALF + 3), quality);
   // the compound walls, all one instanced mesh, join the buildings
   if (walls.length) { wallSet(scene, walls, shadows); for (const w of walls) buildings.push(w); }
   // a grid of the buildings by 32 m square, so the ones near a point are quick to find
@@ -448,7 +451,7 @@ export function createWorld(renderer, quality, theatre = 'desert') {
   const cull = buildings.length > 120 ? (quality === 'low' ? 420 : 620) : 0;
   let cullT = 0;
   const world = {
-    scene, sun, hemi, ground, crush, buildings, shadows, reset, sky, fogCol, solids, props, propsNear, setProp, burn,
+    tracks, scene, sun, hemi, ground, crush, buildings, shadows, reset, sky, fogCol, solids, props, propsNear, setProp, burn,
     theatre, roads: T.roads, fires, T, wet: 0, snow: 0, treefx,
     // the river for the maps: its course, its width, and the fords across it (each a line from
     // bank to bank)
@@ -467,6 +470,7 @@ export function createWorld(renderer, quality, theatre = 'desert') {
       treefx.setGale((w && w.gale) || 1);
       world.wet = (w && w.wet) || 0; world.snow = (w && w.snow) || 0;
       paintGround(world.wet, world.snow);
+      tracks.setWeather(world.wet, world.snow);
       if (w && w.sky) paintSky(w.sky[0], w.sky[1]); else paintSky(T.sky.top, T.sky.horizon);
       if (peaks) peaks.paint((w && w.sky && w.sky[1]) || T.sky.horizon, f.far);
     },
