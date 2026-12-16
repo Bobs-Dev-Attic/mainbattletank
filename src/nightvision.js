@@ -11,12 +11,28 @@ import * as THREE from 'three';
 
 const VERT = `varying vec2 vUv; void main() { vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }`;
 const FRAG = `
-uniform sampler2D tColor; uniform vec3 uTint; uniform float uGain, uGrain, uTime, uBloom, uEdge, uScan; uniform vec2 uRes;
+uniform sampler2D tColor; uniform vec3 uTint; uniform float uGain, uGrain, uTime, uBloom, uEdge, uScan, uPal; uniform vec2 uRes;
 varying vec2 vUv;
 float hash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+// the heat map's ramp: cold blue, purple, red, orange, yellow, hot white
+vec3 ramp(float t) {
+  vec3 a = vec3(0.0, 0.0, 0.12), b = vec3(0.08, 0.05, 0.55), c = vec3(0.55, 0.0, 0.55), d = vec3(0.95, 0.12, 0.12), e = vec3(1.0, 0.62, 0.0), f = vec3(1.0, 0.95, 0.4), g = vec3(1.0, 1.0, 0.92);
+  if (t < 0.17) return mix(a, b, t / 0.17);
+  if (t < 0.34) return mix(b, c, (t - 0.17) / 0.17);
+  if (t < 0.52) return mix(c, d, (t - 0.34) / 0.18);
+  if (t < 0.70) return mix(d, e, (t - 0.52) / 0.18);
+  if (t < 0.86) return mix(e, f, (t - 0.70) / 0.16);
+  return mix(f, g, min(1.0, (t - 0.86) / 0.14));
+}
 void main() {
   vec3 c = texture2D(tColor, vUv).rgb;
   float l = dot(c, vec3(0.3, 0.59, 0.11));
+  if (uPal > 0.5) {
+    gl_FragColor = vec4(ramp(clamp(pow(l, 0.65) * 1.1, 0.0, 1.0)), 1.0);
+    #include <tonemapping_fragment>
+    #include <colorspace_fragment>
+    return;
+  }
   // a tube's gain: it lifts the dark a lot and squashes the bright, and a bright source blooms
   float v = 1.0 - exp(-l * uGain);
   v += uBloom * smoothstep(0.7, 2.5, l);
@@ -42,7 +58,7 @@ export class NightPass {
     this.renderer = renderer; this.rt = null; this.key = '';
     this.mat = new THREE.ShaderMaterial({
       vertexShader: VERT, fragmentShader: FRAG, depthTest: false, depthWrite: false,
-      uniforms: { tColor: { value: null }, uTint: { value: new THREE.Color() }, uGain: { value: 4 }, uGrain: { value: 0.2 }, uTime: { value: 0 }, uBloom: { value: 0.3 }, uEdge: { value: 1 }, uScan: { value: 0 }, uRes: { value: new THREE.Vector2(1, 1) } },
+      uniforms: { tColor: { value: null }, uTint: { value: new THREE.Color() }, uGain: { value: 4 }, uGrain: { value: 0.2 }, uTime: { value: 0 }, uBloom: { value: 0.3 }, uEdge: { value: 1 }, uScan: { value: 0 }, uPal: { value: 0 }, uRes: { value: new THREE.Vector2(1, 1) } },
     });
     const g = new THREE.BufferGeometry();
     g.setAttribute('position', new THREE.Float32BufferAttribute([-1, -1, 0, 3, -1, 0, -1, 3, 0], 3));
@@ -62,6 +78,19 @@ export class NightPass {
     const f = hard ? THREE.NearestFilter : THREE.LinearFilter;
     this.rt = new THREE.WebGLRenderTarget(w, h, { type: THREE.HalfFloatType, magFilter: f, minFilter: f, depthBuffer: true });
     this.mat.uniforms.uRes.value.set(w, h);
+  }
+
+  /** Draw the heat picture (the scene as game.drawThermal has set it up, drawn by draw()) through
+   *  the heat map's ramp: warmer things are redder, yellower, whiter; cold ground is blue. */
+  palette(draw) {
+    this.size(1, false);
+    const r = this.renderer, u = this.mat.uniforms;
+    r.setRenderTarget(this.rt);
+    draw();
+    r.setRenderTarget(null);
+    u.tColor.value = this.rt.texture; u.uPal.value = 1;
+    r.render(this.scene, this.cam);
+    u.uPal.value = 0;
   }
 
   /** Draw scene from camera through the sight (look: a nv entry of thermal.js HUES; gain: the
