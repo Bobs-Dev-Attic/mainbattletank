@@ -5,6 +5,19 @@ import { SOUNDS, recordingsFor } from '../src/sounds.js';
 
 const have = recordingsFor(readdirSync(new URL('../public/sfx/', import.meta.url)));
 const row = (s) => `| \`${s.id}\` | ${s.loop ? 'loop' : s.voice ? 'voice' : 'one-shot'} | ${s.sec} s | ${have[s.id] ? `✅ ${have[s.id].join(', ')}` : 'placeholder'} | ${s.prompt} |`;
+const fresh = SOUNDS.filter((s) => s.since);
+const sect = fresh.length ? `
+## New and borrowed sounds
+
+Sounds added since the last recording pass, newest first, and what they stand in for until they
+have a recording of their own. Where a sound was \`borrowed\` from a recorded sound, that recording
+is still what plays for the old use, but the new weapon only sounds like it until you make this one
+(recording it, or giving it a take, is what makes it sound right).
+
+| id | since | stood in for | status |
+| --- | --- | --- | --- |
+${[...fresh].reverse().map((s) => `| \`${s.id}\` | ${s.since} | ${s.was ? `\`${s.was}\`` : s.voice ? 'nothing (silent, the words show on screen)' : 'nothing'} | ${have[s.id] ? '✅ recorded' : 'needs a recording'} |`).join('\n')}
+` : '';
 const md = `# Sounds
 
 Every sound in the game is synthesized as a placeholder until a recording replaces it. To replace
@@ -25,6 +38,8 @@ Audio Open, for instance). Tips:
 
 This table is made from \`src/sounds.js\` by \`npm run sounds:doc\` (run it again to update the
 status column after adding files).
+${sect}
+## All sounds
 
 | id | kind | length | status | prompt |
 | --- | --- | --- | --- | --- |

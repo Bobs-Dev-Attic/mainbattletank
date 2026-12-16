@@ -1,7 +1,7 @@
 // The campaigns: Desert Storm (Iraq and Kuwait, 1991), Somalia (Mogadishu, 1993) and Yugoslavia
 // (Bosnia and Kosovo, 1996–99). Each is three missions, fought in its theatre (theatres.js), won
 // one after another. The battles are made up; the places and the years are history.
-import { groundHeight, FLATS } from './terrain.js';
+import { groundHeight, FLATS, bridges, bridgeLocal } from './terrain.js';
 import { hitBuilding, collapse } from './world.js';
 import { Parts, PAINT, box, cyl } from './geom.js';
 import { townsfolk as desertFolk, platoon as platoonAt, enemy, squadOf, aliveRed, playerDead, mmss, radioCall } from './missions.js';
@@ -11,7 +11,8 @@ const rnd = Math.random;
 export const CAMPAIGNS = [
   { id: 'storm', name: 'DESERT STORM · 1991', intro: 'Iraq and Kuwait, February 1991. Through the berm, through the Republican Guard, through the burning oil fields.', missions: ['ds_breach', 'ds_storm', 'ds_oilfield'] },
   { id: 'somalia', name: 'SOMALIA · 1993', intro: 'Mogadishu, October 1993. What if the armour had been there: a city of alleys and rooftops, RPGs on every corner, crowds in the streets.', missions: ['so_market', 'so_crash', 'so_mile'] },
-  { id: 'yugo', name: 'YUGOSLAVIA · 1996–99', intro: 'Bosnia and Kosovo with IFOR and KFOR. Keep the peace in the valleys, and fight when it breaks.', missions: ['yu_checkpoint', 'yu_convoy', 'yu_village'] },
+  { id: 'yugo', name: 'YUGOSLAVIA · 1996–99', intro: 'Bosnia and Kosovo with IFOR and KFOR. Keep the peace in the valleys, and fight when it breaks.', missions: ['yu_checkpoint', 'yu_convoy', 'yu_village', 'yu_bridge', 'yu_bridge2', 'yu_pass'] },
+  { id: 'arms', name: 'COMBINED ARMS', intro: 'Each mission gives you one kind of fire support, and not much ammunition for the gun: lase the target from the commander\'s station and call it in.', missions: ['ca_steel', 'ca_thunder', 'ca_hawg', 'ca_ghost', 'ca_longbow'] },
 ];
 
 // ------------------------------------------------------------------------------------------------
@@ -125,6 +126,16 @@ function waves(g, list, dt) {
     return false;
   }
   return beaten;
+}
+
+
+/** The player's rounds, few: the mission is for the fire support. */
+function lowAmmo(g, n) { Object.assign(g.crew.stock, { sabot: n, heat: n, he: Math.ceil(n / 2) }); }
+
+/** A bridge's centre, and whether enemy armour has got across it: dir +1 if they cross toward
+ *  increasing s (east), -1 if toward the west. */
+function bridgeCrossed(g, b, dir) {
+  return g.units.some((u) => u.side === 'red' && u.alive && u.st && bridgeLocal(b, u.st.x, u.st.z).s * dir > 48);
 }
 
 /** The platoon, with any house a tank would start inside of pulled down first (in the city). */
@@ -408,5 +419,211 @@ export const CAMPAIGN_MISSIONS = {
     objective: (g) => `ENEMY ${aliveRed(g)}  ·  CIVILIANS KILLED ${g.kills.civilian || 0}/8`,
     marks: () => [{ x: FLATS[0].x, z: FLATS[0].z, r: 130, label: 'THE VILLAGE', color: '#ff6a50' }],
   },
-};
 
+  // ---- Combined arms: one kind of fire support each -------------------------------------------
+  ca_steel: {
+    name: 'STEEL RAIN',
+    brief: 'The Guard has dug a company of tanks in along a ridge, and you have only a few rounds for the gun. Your battalion\'s 155 mm guns (Paladins, "Steel") are the answer: lase them from the commander\'s station (CDR) and call in ARTY. Artillery only.',
+    theatre: 'desert', weather: 'dusk', station: 'commander', support: { arty: 'paladin', air: [] },
+    setup(g) {
+      platoon(g, 0, -980, 0, 2);
+      g.squad.mode = 'hold';
+      lowAmmo(g, 5);
+      for (const [x, z] of [[-420, 330], [-260, 360], [-110, 340], [60, 370], [220, 340], [370, 360], [-30, 470], [150, 450]]) enemy(g, 'enemyTank', x, z, null, Math.PI).holdFire = true;
+      for (const [x, z] of [[-200, 380], [100, 400]]) squadOf(g, x, z, 5, 2);
+      for (const [x, z] of [[0, 300], [-300, 300]]) enemy(g, 'ifv', x, z, null, Math.PI).holdFire = true;
+    },
+    update(g) {
+      const dead = playerDead(g);
+      if (dead) return dead;
+      if (!g.lineAwake && (g.shots > 4 || g.player.st.z > -300)) { g.lineAwake = true; for (const u of g.units) if (u.side === 'red') u.holdFire = false; }
+      if (aliveRed(g, (u) => !!u.st) <= 1) return { win: true, text: 'The ridge is a graveyard of burning tanks. Steel did the work.' };
+      return null;
+    },
+    objective: (g) => `DUG-IN ARMOUR: ${aliveRed(g, (u) => !!u.st)}  ·  ${g.support.arty.state === 'ready' ? 'STEEL READY' : 'STEEL ' + g.support.arty.state.toUpperCase()}`,
+    marks: () => [{ x: 0, z: 380, r: 380, label: 'THE RIDGE', color: '#ff6a50' }],
+  },
+
+  ca_thunder: {
+    name: 'ROLLING THUNDER',
+    brief: 'A whole Guard battalion is massing in the open, tanks and troop carriers nose to tail, waiting for the order to attack. A single MLRS salvo, a dozen rockets over a wide patch, can break it up before it moves. Call in ARTY (the rocket launcher). MLRS only.',
+    theatre: 'desert', weather: 'dusk', station: 'commander', support: { arty: 'mlrs', air: [] },
+    setup(g) {
+      platoon(g, 100, -980, 0, 2);
+      g.squad.mode = 'hold';
+      lowAmmo(g, 4);
+      g.moveAt = 260;
+      g.mass = [];
+      for (let k = 0; k < 16; k++) {
+        const a = k * 2.4, d = 12 + (k % 5) * 12;
+        g.mass.push(enemy(g, k % 4 === 3 ? 'ifv' : k % 7 === 6 ? 'truck' : 'enemyTank', 250 + Math.cos(a) * d, 280 + Math.sin(a) * d, null, Math.PI + (rnd() - 0.5) * 0.4));
+      }
+      for (const u of g.mass) u.holdFire = true;
+      squadOf(g, 230, 300, 6, 2); squadOf(g, 280, 250, 6, 2);
+    },
+    update(g) {
+      const dead = playerDead(g);
+      if (dead) return dead;
+      // if the salvo isn't called in time, they move out against us
+      if (!g.moved && (g.time > g.moveAt || g.shots > 4)) {
+        g.moved = true;
+        for (const u of g.mass) if (u.alive) { u.holdFire = false; u.route = [{ x: 100 + (rnd() - 0.5) * 120, z: -700, speed: 0.55 }]; }
+        radioCall(g, 'THEY\'RE MOVING OUT! THE BATTALION IS ADVANCING!', 'vo_ds_wave');
+      }
+      if (aliveRed(g, (u) => !!u.st) <= 2) return { win: true, text: 'The salvo caught the battalion in the open. Thunder rolled over them and the attack never started.' };
+      return null;
+    },
+    objective: (g) => `BATTALION: ${aliveRed(g, (u) => !!u.st)}  ·  ${g.moved ? 'ADVANCING' : `THEY MOVE IN ${mmss(Math.max(0, g.moveAt - g.time))}`}`,
+    marks: () => [{ x: 250, z: 280, r: 120, label: 'THE ASSEMBLY AREA', color: '#ff6a50' }],
+  },
+
+  ca_hawg: {
+    name: 'WARTHOG',
+    brief: 'A counterattack, three waves of armour down the valley, and your platoon is thin. The A-10 is your answer: lase a target and call in AIR, and the Warthog walks its cannon through the column. Keep your laser on the spot as it comes in. A-10 only.',
+    theatre: 'desert', weather: 'dusk', station: 'commander', support: { arty: false, air: ['a10'] },
+    setup(g) {
+      platoon(g, 0, -560, 0, 3);
+      g.squad.mode = 'hold'; g.squad.formation = 'line';
+      lowAmmo(g, 6);
+    },
+    update(g, dt) {
+      const dead = playerDead(g);
+      if (dead) return dead;
+      if (waves(g, [
+        { t: 15, kinds: ['enemyTank', 'enemyTank', 'ifv', 'truck:hmg'], from: { x: 150, z: 900 }, to: { x: 0, z: -420 }, call: 'ARMOUR ON THE VALLEY ROAD! CALL IN THE HAWG!', voice: 'vo_ds_contact' },
+        { t: 70, kinds: ['enemyTank', 'enemyTank', 'enemyTank', 'ifv', 'ifv', 'truck:zu23'], from: { x: -250, z: 1000 }, to: { x: 0, z: -420 }, call: 'SECOND WAVE, NORTH-WEST!', voice: 'vo_ds_wave' },
+        { t: 70, kinds: ['enemyTank', 'enemyTank', 'enemyTank', 'enemyTank', 'ifv', 'ifv', 'ifv'], from: { x: 300, z: 1100 }, to: { x: 0, z: -420 }, call: 'LAST WAVE! EVERYTHING THEY HAVE!', voice: 'vo_ds_wave' },
+      ], dt)) return { win: true, text: 'The counterattack is broken. The Hawg did the heavy work.' };
+      return null;
+    },
+    objective: (g) => `WAVE ${g.waveI || 0}/3  ·  ENEMY ${aliveRed(g)}  ·  ${g.support.rearm.a10 > 0 ? 'HAWG REARMING ' + mmss(g.support.rearm.a10) : g.support.air.state === 'ready' ? 'HAWG READY' : 'HAWG ON TASK'}`,
+    marks: () => [{ x: 0, z: -520, r: 100, label: 'THE LINE' }],
+  },
+
+  ca_ghost: {
+    name: 'NIGHTHAWK',
+    brief: 'Night. An enemy command post, three command vehicles in a cluster in the town, is under tanks and guns. One F-117 can put a single 2,000 lb laser-guided bomb on it: lase the spot, call it in, and keep the laser on it till the bomb lands. Use the thermal sight (THM). F-117 only.',
+    theatre: 'desert', weather: 'night', station: 'gunner', support: { arty: false, air: ['f117'] },
+    setup(g) {
+      platoon(g, 0, -820, 0, 2);
+      g.squad.mode = 'hold';
+      lowAmmo(g, 5);
+      g.hq = [];
+      for (const [x, z] of [[70, 80], [95, 100], [60, 115]]) { const u = enemy(g, 'truck', x, z, null, 0, { variant: 'hmg' }); u.name = 'COMMAND'; u.holdFire = true; g.hq.push(u); }
+      for (const [x, z] of [[20, 60], [130, 90], [60, 150], [100, 40]]) enemy(g, x % 2 ? 'enemyTank' : 'ifv', x, z, null, Math.PI).holdFire = true;
+      for (const [x, z] of [[40, 90], [110, 120]]) squadOf(g, x, z, 5, 2);
+    },
+    update(g) {
+      const dead = playerDead(g);
+      if (dead) return dead;
+      if (!g.awake && (g.shots > 3 || g.hq.some((u) => !u.alive))) { g.awake = true; for (const u of g.units) if (u.side === 'red') u.holdFire = false; }
+      if (g.hq.every((u) => !u.alive)) return { win: true, text: 'The command post is gone. Nighthawk put one bomb exactly where it was needed.' };
+      if (g.support.rearm.f117 > 0 && g.support.air.state === 'ready' && g.time > 30 && g.hq.some((u) => u.alive) && !g.said2) { g.said2 = true; radioCall(g, 'GHOST IS REARMING. HOLD THE SPOT, CALL HIM AGAIN WHEN READY.', null); }
+      return null;
+    },
+    objective: (g) => `COMMAND VEHICLES: ${g.hq.filter((u) => u.alive).length}/3  ·  ${g.support.rearm.f117 > 0 ? 'GHOST REARMING ' + mmss(g.support.rearm.f117) : g.support.air.state === 'ready' ? 'GHOST READY' : 'GHOST ON TASK'}`,
+    marks: () => [{ x: 75, z: 100, r: 70, label: 'COMMAND POST', color: '#ff6a50' }],
+  },
+
+  ca_longbow: {
+    name: 'LONGBOW',
+    brief: 'Technicals and armour are pouring down the valley road into an ambush. Call in the Apache: it comes in, hovers off your laser spot for half a minute and finds its own targets, Hellfires for vehicles and the 30 mm for infantry. Apache only.',
+    theatre: 'balkans', weather: 'overcast', station: 'commander', support: { arty: false, air: ['apache'] },
+    setup(g) {
+      const c = FLATS[2];
+      platoon(g, c.x, c.z, 0, 2);
+      g.squad.mode = 'hold';
+      lowAmmo(g, 6);
+    },
+    update(g, dt) {
+      const dead = playerDead(g);
+      if (dead) return dead;
+      const c = FLATS[2];
+      if (waves(g, [
+        { t: 20, kinds: ['truck:hmg', 'truck:zu23', 'enemyTank', 'truck:spg9', 'ifv'], from: { x: -60, z: 850 }, to: { x: c.x, z: c.z + 40 }, squads: [{ x: -100, z: 520, outfit: 'irregular', n: 5, rpgs: 2, mgs: 1 }], outfit: 'balkan', call: 'ARMOUR COMING DOWN THE VALLEY ROAD! CALL IN LONGBOW!', voice: 'vo_yu_armour' },
+        { t: 90, kinds: ['enemyTank', 'enemyTank', 'truck:zu23', 'ifv', 'ifv', 'truck:hmg'], from: { x: 40, z: 1000 }, to: { x: c.x, z: c.z + 40 }, squads: [{ x: 120, z: 450 }, { x: -40, z: 400, outfit: 'irregular', n: 6, rpgs: 3, mgs: 1 }], outfit: 'balkan', call: 'MORE OF THEM, AND INFANTRY ON THE SLOPES!', voice: 'vo_yu_more' },
+      ], dt)) return { win: true, text: 'The valley road is a junkyard. Longbow earned its pay.' };
+      return null;
+    },
+    objective: (g) => `WAVE ${g.waveI || 0}/2  ·  ENEMY ${aliveRed(g)}  ·  ${g.support.rearm.apache > 0 ? 'LONGBOW REARMING ' + mmss(g.support.rearm.apache) : g.support.air.state === 'ready' ? 'LONGBOW READY' : 'LONGBOW ON TASK'}`,
+    marks: () => [{ x: FLATS[2].x, z: FLATS[2].z, r: 55, label: 'CHECKPOINT ALPHA' }],
+  },
+
+  // ---- Defend the bridges and the pass ---------------------------------------------------------
+  yu_bridge: {
+    name: 'THE STONE BRIDGE',
+    brief: 'Bosnia. The old stone bridge north of the checkpoint is the only crossing for twenty kilometres. A militia with armour is coming down off the eastern hills to take it. Hold the west bank: if enemy armour gets across, the valley is open.',
+    theatre: 'balkans', weather: 'overcast', station: 'gunner', support: true,
+    setup(g) {
+      const b = (g.bridge = bridges()[0]);
+      const x = b.x - 70, z = b.z0 - 20;
+      platoon(g, x, z, Math.PI / 2, 3);
+      g.squad.mode = 'hold'; g.squad.formation = 'line';
+    },
+    update(g, dt) {
+      const dead = playerDead(g);
+      if (dead) return dead;
+      const b = g.bridge;
+      if (bridgeCrossed(g, b, -1)) return { win: false, text: 'Enemy armour is across the bridge. The west bank is lost.' };
+      const to = { x: b.x - 55, z: b.z0 };
+      if (waves(g, [
+        { t: 25, kinds: ['enemyTank', 'truck:hmg', 'enemyTank', 'ifv'], from: { x: b.x + 520, z: b.z0 - 30 }, to, squads: [{ x: b.x + 380, z: b.z0 + 40, outfit: 'balkan', n: 5, rpgs: 2 }], outfit: 'balkan', call: 'ARMOUR ON THE FAR BANK! THEY\'RE MAKING FOR THE BRIDGE!', voice: 'vo_bridge_contact' },
+        { t: 100, kinds: ['enemyTank', 'enemyTank', 'truck:spg9', 'ifv', 'truck:zu23'], from: { x: b.x + 560, z: b.z0 + 40 }, to, squads: [{ x: b.x + 400, z: b.z0 - 20, outfit: 'irregular', n: 6, rpgs: 3, mgs: 1 }], outfit: 'irregular', call: 'SECOND GROUP COMING DOWN TO THE BRIDGE!', voice: 'vo_bridge_more' },
+        { t: 100, kinds: ['enemyTank', 'enemyTank', 'enemyTank', 'ifv', 'ifv', 'truck:hmg'], from: { x: b.x + 600, z: b.z0 }, to, outfit: 'balkan', call: 'THIRD WAVE, THE BIGGEST YET!', voice: 'vo_bridge_more' },
+      ], dt)) return { win: true, text: 'The bridge is held. Nothing crossed.' };
+      return null;
+    },
+    objective: (g) => `WAVE ${g.waveI || 0}/3  ·  ENEMY ${aliveRed(g)}  ·  HOLD THE BRIDGE`,
+    marks: (g) => [{ x: g.bridge.x, z: g.bridge.z0, r: 50, label: 'THE STONE BRIDGE' }],
+  },
+
+  yu_bridge2: {
+    name: 'THE LOWER BRIDGE',
+    brief: 'The militia has swung south and is coming for the lower bridge, out of the western hills. This time you have the guns (ARTY) and the A-10 and Apache to help. Hold the east bank; don\'t let anything cross.',
+    theatre: 'balkans', weather: 'overcast', station: 'commander', support: { arty: 'paladin', air: ['a10', 'apache'] },
+    setup(g) {
+      const b = (g.bridge = bridges()[1]);
+      platoon(g, b.x + 70, b.z0 + 15, -Math.PI / 2, 3);
+      g.squad.mode = 'hold'; g.squad.formation = 'line';
+    },
+    update(g, dt) {
+      const dead = playerDead(g);
+      if (dead) return dead;
+      const b = g.bridge;
+      if (bridgeCrossed(g, b, 1)) return { win: false, text: 'Enemy armour is across the lower bridge. The east bank is lost.' };
+      const to = { x: b.x + 55, z: b.z0 };
+      if (waves(g, [
+        { t: 25, kinds: ['truck:zu23', 'enemyTank', 'enemyTank', 'ifv'], from: { x: b.x - 500, z: b.z0 - 20 }, to, squads: [{ x: b.x - 380, z: b.z0 + 30, outfit: 'balkan', n: 5, rpgs: 2 }], outfit: 'balkan', call: 'ARMOUR COMING DOWN THE WESTERN ROAD, FOR THE LOWER BRIDGE!', voice: 'vo_bridge_contact' },
+        { t: 100, kinds: ['enemyTank', 'enemyTank', 'enemyTank', 'truck:spg9', 'ifv'], from: { x: b.x - 560, z: b.z0 + 30 }, to, squads: [{ x: b.x - 400, z: b.z0 - 30, outfit: 'irregular', n: 6, rpgs: 3, mgs: 1 }], outfit: 'irregular', call: 'SECOND GROUP IS COMING! USE THE GUNS AND THE AIR!', voice: 'vo_bridge_more' },
+        { t: 100, kinds: ['enemyTank', 'enemyTank', 'enemyTank', 'enemyTank', 'ifv', 'ifv', 'truck:hmg'], from: { x: b.x - 600, z: b.z0 }, to, outfit: 'balkan', call: 'THIRD WAVE! EVERYTHING THEY HAVE LEFT!', voice: 'vo_bridge_more' },
+      ], dt)) return { win: true, text: 'The lower bridge is held. The valley stays shut.' };
+      return null;
+    },
+    objective: (g) => `WAVE ${g.waveI || 0}/3  ·  ENEMY ${aliveRed(g)}  ·  HOLD THE BRIDGE`,
+    marks: (g) => [{ x: g.bridge.x, z: g.bridge.z0, r: 50, label: 'THE LOWER BRIDGE' }],
+  },
+
+  yu_pass: {
+    name: 'THE HIGH PASS',
+    brief: 'The valley road climbs to a narrow pass at its northern end. A column is coming through it, armour, trucks and infantry, and the pass is the one place it can be stopped. Hold the choke point at the head of the valley; if they break through to the south, it is over.',
+    theatre: 'balkans', weather: 'fog', station: 'gunner', support: true,
+    setup(g) {
+      platoon(g, -20, 760, Math.PI, 3);
+      g.squad.mode = 'hold'; g.squad.formation = 'line';
+    },
+    update(g, dt) {
+      const dead = playerDead(g);
+      if (dead) return dead;
+      if (g.units.some((u) => u.side === 'red' && u.alive && u.st && u.st.z < 640)) return { win: false, text: 'The column has broken through the pass and is loose in the valley.' };
+      const to = { x: -30, z: 820 };
+      if (waves(g, [
+        { t: 25, kinds: ['enemyTank', 'truck:hmg', 'enemyTank', 'truck:zu23'], from: { x: 0, z: 1280 }, to, squads: [{ x: -20, z: 1150, outfit: 'balkan', n: 5, rpgs: 2 }], outfit: 'balkan', call: 'COLUMN IN THE PASS! HOLD THE CHOKE POINT!', voice: 'vo_pass_contact' },
+        { t: 90, kinds: ['enemyTank', 'enemyTank', 'ifv', 'truck:spg9', 'ifv'], from: { x: 10, z: 1300 }, to, squads: [{ x: 30, z: 1120, outfit: 'irregular', n: 6, rpgs: 3, mgs: 1 }], outfit: 'irregular', call: 'MORE VEHICLES BEHIND THEM, COMING UP THE PASS!', voice: 'vo_pass_more' },
+        { t: 90, kinds: ['enemyTank', 'enemyTank', 'enemyTank', 'ifv', 'ifv', 'truck:hmg', 'truck:zu23'], from: { x: -10, z: 1320 }, to, outfit: 'balkan', call: 'THE REST OF THE COLUMN! HOLD THE PASS!', voice: 'vo_pass_more' },
+      ], dt)) return { win: true, text: 'The column broke on the pass. The valley is safe.' };
+      return null;
+    },
+    objective: (g) => `WAVE ${g.waveI || 0}/3  ·  ENEMY ${aliveRed(g)}  ·  HOLD THE PASS`,
+    marks: () => [{ x: -30, z: 820, r: 90, label: 'THE CHOKE POINT' }],
+  },
+};

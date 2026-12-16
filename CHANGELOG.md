@@ -1,5 +1,21 @@
 # Changelog
 
+## 0.24.0
+- Play any mission. Every campaign mission is open from the start, no more winning the one
+  before to unlock the next.
+- New campaign, COMBINED ARMS: five missions, each giving you one kind of fire support and only a
+  few rounds for the gun. STEEL RAIN (155 mm guns on dug-in armour), ROLLING THUNDER (a rocket
+  salvo on a battalion massing in the open, before it moves out), WARTHOG (the A-10 against three
+  waves), NIGHTHAWK (one F-117 bomb on a command post, at night) and LONGBOW (the Apache on the
+  valley road).
+- New rocket artillery: the MLRS fires a dozen rockets in a few seconds over a wide patch.
+- Three new Yugoslavia missions: defend the STONE BRIDGE, defend the LOWER BRIDGE (guns, A-10 and
+  Apache to help) and hold THE HIGH PASS, the choke point at the head of the valley, in fog. If the
+  enemy gets armour across the bridge or through the pass, the mission is lost.
+- Missions can now offer only some of the fire support, and the buttons show only what you have.
+- New sounds for the MLRS, the Hellfire, the ZU-23, the Apache's chain gun and the 2,000 lb bomb
+  (they used to borrow other sounds).
+
 ## 0.23.0
 - When a mission is lost, the camera now lifts off and flies a slow bird's-eye circle over what
   happened: your tank and the fighting round it. The battle carries on without you (your crew

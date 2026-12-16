@@ -100,20 +100,20 @@ function buildMenu() {
     h.innerHTML = `<b>${title}</b>${sub ? `<span>${sub}</span>` : ''}`;
     list.appendChild(h);
   };
-  const entry = (k, locked) => {
+  const entry = (k) => {
     const m = MISSIONS[k];
     const b = document.createElement('button');
-    b.className = 'mission' + (locked ? ' locked' : '');
-    const tag = locked ? '<em>LOCKED</em>' : rec[k] ? `<em>BEST ${rec[k]}</em>` : k === 'practice' && !Object.keys(rec).length ? '<em class="new">START HERE</em>' : done.has(k) ? '<em>WON</em>' : '';
-    b.innerHTML = `<div><b>${m.name}</b><span>${locked ? 'Win the mission before to open this one.' : m.brief}</span></div>${tag}`;
-    if (!locked) b.addEventListener('click', () => startMission(k));
+    b.className = 'mission';
+    const tag = rec[k] ? `<em>BEST ${rec[k]}</em>` : k === 'practice' && !Object.keys(rec).length ? '<em class="new">START HERE</em>' : done.has(k) ? '<em>WON</em>' : '';
+    b.innerHTML = `<div><b>${m.name}</b><span>${m.brief}</span></div>${tag}`;
+    b.addEventListener('click', () => startMission(k));
     list.appendChild(b);
   };
   head('TRAINING AND BATTLES');
-  for (const k of MISSION_ORDER) entry(k, false);
+  for (const k of MISSION_ORDER) entry(k);
   for (const c of CAMPAIGNS) {
     head(c.name, c.intro);
-    c.missions.forEach((k, i) => entry(k, i > 0 && !done.has(c.missions[i - 1])));
+    for (const k of c.missions) entry(k);
   }
   const rc = recordingCount();
   $('sfx-note').textContent = rc.have

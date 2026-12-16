@@ -136,6 +136,23 @@ function makeSynth() {
   synth.gau8 = render(2.6, (t) => { l = l * 0.6 + noise() * 0.4; const on = t < 1.8 ? Math.min(1, t * 30) : Math.exp(-(t - 1.8) * 4); return (l * 1.6 * (0.7 + 0.3 * Math.sin(TAU * 70 * t)) + Math.sin(TAU * 70 * t) * 0.25) * on; });
   l = 0;
   synth.heli_rotor = render(4, (t) => { l = l * 0.85 + noise() * 0.15; const ph = (t * 5) % 1; return l * 2.5 * Math.exp(-ph * 9) + Math.sin(TAU * 520 * t) * 0.015 + l * 0.3; });
+  // a rocket salvo rippling away, a missile's pop and hiss, the twin 23 and the chain gun, a bomb's
+  // blast, a Hind's slower and heavier rotor beat, the crash, the missile alarm
+  l = 0;
+  synth.mlrs_launch = render(4, (t) => { l = l * 0.8 + noise() * 0.2; let v = 0; for (let k = 0; k < 12; k++) { const u = t - k * 0.22; if (u > 0) v += l * Math.exp(-u * 2.2) * Math.min(1, u * 40) * 0.5; } return v; });
+  l = 0;
+  synth.atgm_launch = render(2.5, (t) => { l = l * 0.75 + noise() * 0.25; return Math.exp(-t * 40) * noise() * 0.8 + l * 0.7 * Math.exp(-t * 1.2) * Math.min(1, t * 12); });
+  synth.zu23_shot = shot(0.3, 0.8, 90, 50);
+  synth.m230_shot = shot(0.3, 0.7, 80, 45);
+  l = 0;
+  synth.bomb_blast = render(7, (t) => { l = l * 0.97 + noise() * 0.03; return (l * 9 + Math.sin(TAU * 38 * t) * 0.5) * Math.exp(-t * 0.9) * Math.min(1, t * 60) + noise() * Math.exp(-t * 6) * 0.5; });
+  l = 0;
+  synth.hind_rotor = render(4, (t) => { l = l * 0.88 + noise() * 0.12; const ph = (t * 3.6) % 1; return l * 3 * Math.exp(-ph * 7) + Math.sin(TAU * 380 * t) * 0.02 + l * 0.4; });
+  l = 0;
+  synth.hind_rockets = render(3, (t) => { l = l * 0.7 + noise() * 0.3; return l * 1.2 * (t < 1.6 ? Math.min(1, t * 20) : Math.exp(-(t - 1.6) * 3)) * (0.7 + 0.3 * Math.sin(TAU * 55 * t)); });
+  l = 0;
+  synth.hind_crash = render(6, (t) => { l = l * 0.9 + noise() * 0.1; const whine = t < 1.5 ? Math.sin(TAU * (900 - 300 * t) * t) * 0.15 : 0; return whine + (t > 1.5 ? l * 7 * Math.exp(-(t - 1.5) * 1.3) * (0.6 + 0.4 * Math.abs(Math.sin(t * 25))) : 0); });
+  synth.missile_warning = render(2, (t) => (Math.floor(t * 8) % 2 === 0 ? Math.sin(TAU * 1400 * t) * 0.35 : 0) * (t < 1.8 ? 1 : 0));
   l = 0;
   synth.collapse = render(3, (t) => { l = l * 0.95 + noise() * 0.05; return l * 6 * Math.exp(-t * 1.2) * (0.6 + 0.4 * Math.abs(Math.sin(t * 17))); });
   synth.brick_debris = render(1.4, (t) => { let v = noise() * 0.25 * Math.exp(-t * 3); for (let k = 0; k < 7; k++) { const u = t - k * 0.11 - (k % 3) * 0.03; if (u > 0) v += clang0(u, 300 + k * 90, 520 + k * 70, 30) * 0.5 * Math.exp(-k * 0.25); } return v; });

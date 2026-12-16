@@ -270,7 +270,7 @@ export class Game {
     this.player.ammoStock = this.crew.stock;
     this.player.aiGuns = false; this.player.aiDrives = false;
     this.squad.reset();
-    this.support.reset(!!this.mission.support);
+    this.support.reset(this.mission.support || false);
     this.setStation(this.mission.station || 'gunner');
     freshLoops();
     play('engine_start', { vol: 0.8 });
@@ -669,7 +669,7 @@ export class Game {
       this.nearby(p, 40, 20);
     } else {
       this.effects.smallFlash(p, d);
-      play(u.kind === 'ifv' || key === 'e23' ? 'autocannon' : 'enemy_mg', { at: p, ref: 50, vol: 0.8 });
+      play(key === 'e23' ? 'zu23_shot' : u.kind === 'ifv' ? 'autocannon' : 'enemy_mg', { at: p, ref: 50, vol: 0.8 });
     }
     return true;
   }
