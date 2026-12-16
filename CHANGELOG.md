@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.21.1
+- Wild dogs get out of the way. A dog in the path of a vehicle bearing down on it now breaks
+  across, well clear of the tracks, before it arrives (earlier for faster vehicles) and barks as it
+  goes. Dogs also bolt from shooting and from a death close by, not just from blasts.
+- Dead soldiers lie still. Their arms and body used to keep twitching for as long as they lay
+  there, and the ones thrown by a blast flapped their arms in the air. Now they go limp.
+
 ## 0.21.0
 - A choice of air support. At the commander's station, AIR now opens a choice of three
   aircraft (keys: N, then 7, 8 or 9). Each rearms on its own clock, and one is on task at a time:

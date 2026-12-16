@@ -106,3 +106,14 @@ describe('civilians', () => {
     expect(s.mob).toBe(true);
   });
 });
+
+describe('the dead', () => {
+  it('hang limp when thrown, where the living flail', () => {
+    const swing = (dead) => {
+      let lo = 9, hi = -9; const out = new Float32Array(POSE_KEYS.length);
+      for (let t = 0; t < 4; t += 0.05) { poseFor('flail', { t, seed: [0.1, 0.9, 0.4, 0.6], dead }, out); lo = Math.min(lo, at(out, 'uaLX')); hi = Math.max(hi, at(out, 'uaLX')); }
+      return hi - lo;
+    };
+    expect(swing(true)).toBeLessThan(swing(false) * 0.3);
+  });
+});
