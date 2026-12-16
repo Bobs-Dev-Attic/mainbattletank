@@ -11,6 +11,9 @@ export const THEATRES = {
     flora: 'desert', town: 'mudbrick', base: true, lang: 'ar',
     // an obstacle belt of dragon's teeth across the valley south of the town, gaps for tanks, and
     // a hedgehog roadblock on the main road
+    // a paved highway across the valley south of the town, and a railway down its west side
+    highways: [{ pts: [[-1500, -640], [-700, -655], [0, -640], [700, -655], [1500, -635]], width: 12 }],
+    rails: [{ pts: [[-430, -1500], [-440, -700], [-425, 0], [-440, 700], [-430, 1500]] }],
     barriers: [
       { kind: 'teeth', from: [-620, -330], to: [620, -330], gap: 22, gapAt: 20 },
       { kind: 'teeth', from: [-620, -338], to: [620, -338], gap: 22, gapAt: 20 },
@@ -41,6 +44,8 @@ export const THEATRES = {
   // the Balkans: wooded hills, a river, red-roofed villages
   balkans: {
     terrain: 'hills', name: 'BALKANS', climate: { temp: 14, hum: 62 },
+    // a railway up the valley west of the village
+    rails: [{ pts: [[-540, -1500], [-520, -600], [-480, 100], [-520, 800], [-540, 1500]] }],
     // the checkpoint's chicane: teeth staggered either side of the road, so you must slow and weave
     barriers: [
       { kind: 'teeth', from: [-70, -372], to: [-10, -372], gap: 0 },

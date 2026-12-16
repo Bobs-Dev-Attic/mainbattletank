@@ -100,4 +100,16 @@ describe('river ice', () => {
     }
     expect(trackLines([road], rnd, 3, () => true)).toHaveLength(0);
   });
+  it('paths are walked evenly and carried straight on past their ends', async () => {
+    const { walk, pathAt } = await import('../src/railway.js');
+    const p = walk([[0, 0], [0, 100], [100, 100]], 3);
+    expect(p[0].s).toBe(0);
+    expect(p[p.length - 1].s).toBeGreaterThan(190);
+    const a = pathAt(p, 50);
+    expect(a.x).toBeCloseTo(0); expect(a.z).toBeCloseTo(50); expect(a.dz).toBeCloseTo(1);
+    const b = pathAt(p, -10);
+    expect(b.z).toBeCloseTo(-10);
+    const c = pathAt(p, 250);
+    expect(c.x).toBeCloseTo(150); expect(c.dx).toBeCloseTo(1);
+  });
 });

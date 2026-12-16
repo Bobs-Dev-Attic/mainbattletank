@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.40.0
+- Railways: a gravel bed, sleepers and steel rails run down the valley in the desert (west of the
+  town) and in the Balkans (west of the village).
+- Trains: every minute or two a freight train, a diesel locomotive and a string of box cars, tank
+  cars, flat cars and hoppers, comes down the line sounding its horn. Stay off the tracks: it
+  wrecks a vehicle that's in the way, and kills anyone on foot.
+- A paved highway with lane lines now crosses the desert valley south of the town.
+- New sounds: the train horn and the train passing (placeholders until recorded).
+
 ## 0.39.0
 - Roads and tracks are worn: every road now has two wheel ruts that wander a little and swap
   sides, and here and there you can see where tanks have been through, broad strips of chevron

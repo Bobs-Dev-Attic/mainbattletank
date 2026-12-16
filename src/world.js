@@ -7,6 +7,7 @@ import { WORLD, GRID, groundHeight, groundNormal, vertexHeight, FLATS, setTerrai
 import { surfaceKind } from './ground.js';
 import { Parts, PAINT, box, cyl, loft } from './geom.js';
 import { trackLines, RoadTracks } from './roadtracks.js';
+import { buildHighways, buildRails } from './railway.js';
 import { buildBarriers } from './barriers.js';
 import { THEATRES } from './theatres.js';
 import { TreeFx, TREE_MAT } from './treefx.js';
@@ -46,7 +47,8 @@ export function createWorld(renderer, quality, theatre = 'desert') {
   const T = THEATRES[theatre];
   setTerrain(T.terrain);
   rnd = seeded(12345);
-  ROADS = T.roads;
+  // (the highways and the railway count as roads for the paint, the scatter and the ground's grip)
+  ROADS = [...T.roads, ...(T.highways || []).map((h) => h.pts), ...(T.rails || []).map((r) => r.pts)];
   const scene = new THREE.Scene();
   const fogCol = new THREE.Color(T.fog.color);
   scene.fog = new THREE.Fog(fogCol, T.fog.near, Math.min(T.fog.far, quality === 'low' ? 1500 : 2300));
@@ -404,6 +406,8 @@ export function createWorld(renderer, quality, theatre = 'desert') {
   }
 
   if (T.barriers) buildBarriers(ctx, T.barriers);
+  if (T.highways) buildHighways(scene, T.highways);
+  const railPaths = T.rails ? buildRails(scene, T.rails).paths : [];
   // the wheel ruts and tank tracks worn into the roads (not in the river)
   const tracks = new RoadTracks(scene, trackLines(T.roads, seeded(777), quality === 'low' ? 5 : 3, (x, z) => !!T.river && Math.abs(x - riverX(z)) < RIVER_HALF + 3), quality);
   // the compound walls, all one instanced mesh, join the buildings
@@ -451,7 +455,7 @@ export function createWorld(renderer, quality, theatre = 'desert') {
   const cull = buildings.length > 120 ? (quality === 'low' ? 420 : 620) : 0;
   let cullT = 0;
   const world = {
-    tracks, scene, sun, hemi, ground, crush, buildings, shadows, reset, sky, fogCol, solids, props, propsNear, setProp, burn,
+    railPaths, roadTracks: tracks, scene, sun, hemi, ground, crush, buildings, shadows, reset, sky, fogCol, solids, props, propsNear, setProp, burn,
     theatre, roads: T.roads, fires, T, wet: 0, snow: 0, treefx,
     // the river for the maps: its course, its width, and the fords across it (each a line from
     // bank to bank)

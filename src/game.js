@@ -19,6 +19,7 @@ import { TrackMarks } from './trackmarks.js';
 import { Precip } from './weather.js';
 import { HeatPass } from './heat.js';
 import { Devils } from './devils.js';
+import { Trains } from './railway.js';
 import { WEATHER } from './theatres.js';
 import { Physics, physicsReady } from './physics.js';
 import { Squad } from './squad.js';
@@ -70,6 +71,7 @@ export class Game {
     this.prints = world.prints = new TrackMarks(world.scene, settings().quality, { boot: true });
     this.precip = world.precip = new Precip(world.scene, settings().quality);
     this.devils = world.devils = new Devils(world, settings().quality);
+    this.trains = world.trains = new Trains(this, world.railPaths || [], world.scene);
     this.thrown = new Thrown(this);
     this.scav = new Scavengers(this);
     this.phys = world.phys = physicsReady() ? new Physics(world.scene, settings().quality) : null;
@@ -104,6 +106,8 @@ export class Game {
     this.prints = world.prints ||= new TrackMarks(world.scene, settings().quality, { boot: true });
     this.precip = world.precip ||= new Precip(world.scene, settings().quality);
     this.devils = world.devils ||= new Devils(world, settings().quality);
+    this.trains = world.trains ||= new Trains(this, world.railPaths || [], world.scene);
+    this.trains.game = this;
     this.phys = world.phys ||= physicsReady() ? new Physics(world.scene, settings().quality) : null;
     if (this.phys) this.phys.host = this;
   }
@@ -128,6 +132,7 @@ export class Game {
     this.prints.clear();
     this.precip.set(null);
     this.devils.set(null);
+    this.trains.reset();
     this.recon.clear();
     this.ice.clear();
     this.fixers.clear();
@@ -578,6 +583,7 @@ export class Game {
     this.precip.update(dt, this);
     this.world.treefx.update(dt, this.camera.position);
     this.devils.update(dt, this);
+    this.trains.update(dt);
     this.cameraUpdate(dt);
     // sound
     const inside = c.view === 'inside' && c.station !== 'squad' && c.station !== 'loader';
