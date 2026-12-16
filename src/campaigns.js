@@ -12,6 +12,7 @@ export const CAMPAIGNS = [
   { id: 'storm', name: 'DESERT STORM · 1991', intro: 'Iraq and Kuwait, February 1991. Through the berm, through the Republican Guard, through the burning oil fields.', missions: ['ds_breach', 'ds_storm', 'ds_oilfield'] },
   { id: 'somalia', name: 'SOMALIA · 1993', intro: 'Mogadishu, October 1993. What if the armour had been there: a city of alleys and rooftops, RPGs on every corner, crowds in the streets.', missions: ['so_market', 'so_crash', 'so_mile'] },
   { id: 'yugo', name: 'YUGOSLAVIA · 1996–99', intro: 'Bosnia and Kosovo with IFOR and KFOR. Keep the peace in the valleys, and fight when it breaks.', missions: ['yu_checkpoint', 'yu_convoy', 'yu_village', 'yu_bridge', 'yu_bridge2', 'yu_pass'] },
+  { id: 'afghan', name: 'AFGHANISTAN · 1987', intro: 'The Hindu Kush, 1987. What if American armour had been there: the Soviet 40th Army\'s tanks and fighting vehicles in the valleys, and the Mi-24 Hind gunships hunting overhead. Shoot the helicopters down.', missions: ['af_valley', 'af_hind', 'af_pass', 'af_convoy', 'af_firebase'] },
   { id: 'arms', name: 'COMBINED ARMS', intro: 'Each mission gives you one kind of fire support, and not much ammunition for the gun: lase the target from the commander\'s station and call it in.', missions: ['ca_steel', 'ca_thunder', 'ca_hawg', 'ca_ghost', 'ca_longbow'] },
 ];
 
@@ -119,6 +120,7 @@ function waves(g, list, dt) {
       const route = [{ x: (w.from.x + w.to.x) / 2, z: (w.from.z + w.to.z) / 2 }, { x: w.to.x, z: w.to.z, speed: 0.5 }];
       // a kind can name a technical's weapon: 'truck:zu23'
       w.kinds.forEach((k, i) => { const [kind, variant] = k.split(':'); enemy(g, kind, w.from.x + (i - w.kinds.length / 2) * 70, w.from.z + rnd() * 80, route, undefined, { variant }); });
+      for (let i = 0; i < (w.hinds || 0); i++) g.addHind(w.from.x + (i - (w.hinds - 1) / 2) * 140, w.from.z + 150, { heading: Math.PI });
       for (const s of w.squads || []) squadOf(g, s.x, s.z, s.n ?? 5, s.rpgs ?? 2, { outfit: s.outfit || w.outfit, mgs: s.mgs ?? 1 }).forEach((sd) => { sd.advance = { x: w.to.x, z: w.to.z, r: 120 }; });
       radioCall(g, w.call, w.voice);
       if (g.waveI < list.length) g.waveT = list[g.waveI].t;
@@ -625,5 +627,150 @@ export const CAMPAIGN_MISSIONS = {
     },
     objective: (g) => `WAVE ${g.waveI || 0}/3  ·  ENEMY ${aliveRed(g)}  ·  HOLD THE PASS`,
     marks: () => [{ x: -30, z: 820, r: 90, label: 'THE CHOKE POINT' }],
+  },
+
+  // ---- Afghanistan ----------------------------------------------------------------------------
+  af_valley: {
+    name: 'THE VALLEY OF TANKS',
+    brief: 'The Hindu Kush, 1987. A Soviet motor-rifle regiment is coming down the valley road with T-72s and BMPs and its infantry behind. Hold the valley floor from the rocks above the road and break them.',
+    theatre: 'afghanistan', station: 'gunner', support: true,
+    setup(g) {
+      platoon(g, 20, -520, 0, 3);
+      g.squad.mode = 'hold'; g.squad.formation = 'line';
+      townsfolk(g, 0, 0, 120, 8, 0, 'civA');
+    },
+    update(g, dt) {
+      const dead = playerDead(g);
+      if (dead) return dead;
+      const to = { x: 10, z: -380 };
+      if (waves(g, [
+        { t: 20, kinds: ['enemyTank', 'enemyTank', 'ifv', 'truck:hmg'], from: { x: 0, z: 1150 }, to, squads: [{ x: 0, z: 900, outfit: 'soviet', n: 6, rpgs: 1, mgs: 1 }], outfit: 'soviet', call: 'CONTACT! SOVIET ARMOUR IN THE VALLEY!', voice: 'vo_af_contact' },
+        { t: 80, kinds: ['enemyTank', 'enemyTank', 'enemyTank', 'ifv', 'ifv'], from: { x: 20, z: 1250 }, to, squads: [{ x: 30, z: 1000, outfit: 'soviet', n: 6, rpgs: 1, mgs: 1 }], outfit: 'soviet', call: 'SECOND ECHELON, THE REST OF THE REGIMENT!', voice: 'vo_af_contact' },
+        { t: 80, kinds: ['enemyTank', 'enemyTank', 'enemyTank', 'ifv', 'ifv', 'ifv', 'truck:zu23'], from: { x: -20, z: 1300 }, to, squads: [{ x: -20, z: 1050, outfit: 'soviet', n: 7, rpgs: 2, mgs: 1 }], outfit: 'soviet', call: 'THEIR LAST WAVE! EVERYTHING THEY HAVE!', voice: 'vo_af_contact' },
+      ], dt)) return { win: true, text: 'The regiment is broken on the valley floor. The road is closed.' };
+      return null;
+    },
+    objective: (g) => `WAVE ${g.waveI || 0}/3  ·  ENEMY ${aliveRed(g)}`,
+    marks: () => [{ x: 10, z: -450, r: 100, label: 'THE LINE' }],
+  },
+
+  af_hind: {
+    name: 'HIND HUNT',
+    brief: 'The Hinds are out. Mi-24 gunships hunt tanks in this valley with rockets, a guided missile and a heavy machine gun, and they stand off a few hundred metres to do it. They are thinly armoured: one hit from the main gun brings a Hind down. Shoot down all of them.',
+    theatre: 'afghanistan', weather: 'overcast', station: 'gunner', support: { arty: false, air: ['apache'] },
+    setup(g) {
+      platoon(g, 0, -200, 0, 2);
+      g.squad.mode = 'hold'; g.squad.formation = 'line';
+      g.hindWave = 0; g.hindT = 12;
+      for (const [x, z] of [[-90, -40], [120, 40]]) enemy(g, 'truck', x, z, null, 0, { variant: 'zu23' }).holdFire = false;
+    },
+    update(g, dt) {
+      const dead = playerDead(g);
+      if (dead) return dead;
+      const plan = [[2, 'TWO HINDS, LOW, FROM THE NORTH! THEY\'RE COMING FOR US!'], [3, 'THREE MORE HINDS! BREAK THEM UP!'], [3, 'THE LAST FLIGHT! EVERYTHING THEY HAVE LEFT!']];
+      g.hindT -= dt;
+      const aliveH = g.hinds.filter((h) => h.alive).length;
+      if (g.hindWave < plan.length && (g.hindT <= 0 || (aliveH === 0 && g.hindT > 8))) {
+        const [n, call] = plan[g.hindWave++];
+        for (let i = 0; i < n; i++) g.addHind((i - (n - 1) / 2) * 260 + (rnd() - 0.5) * 60, 1250 + rnd() * 120, { heading: Math.PI });
+        radioCall(g, call, 'vo_hind_inbound');
+        g.hindT = 80;
+      }
+      if (g.hindWave >= plan.length && g.hinds.every((h) => !h.alive)) return { win: true, text: 'Eight Hinds down. The skies over the valley are clear.' };
+      return null;
+    },
+    objective: (g) => `HINDS DOWN ${g.hinds.filter((h) => !h.alive).length}/8  ·  AIRBORNE ${g.hinds.filter((h) => h.alive).length}  ·  WAVE ${g.hindWave}/3`,
+    marks: () => [],
+  },
+
+  af_pass: {
+    name: 'THE LION\'S PASS',
+    brief: 'The valley narrows to a pass, and the Soviets must come through it. Hold the south end. Tanks and BMPs will come up the road with Hinds overhead: kill the gunships first, then the armour. Don\'t let anything through.',
+    theatre: 'afghanistan', station: 'gunner', support: true,
+    setup(g) {
+      platoon(g, 10, 170, Math.PI, 3);
+      g.squad.mode = 'hold'; g.squad.formation = 'line';
+    },
+    update(g, dt) {
+      const dead = playerDead(g);
+      if (dead) return dead;
+      if (g.units.some((u) => u.side === 'red' && u.alive && u.st && u.st.z < 60)) return { win: false, text: 'Soviet armour is through the pass and loose in the valley.' };
+      const to = { x: 10, z: 250 };
+      if (waves(g, [
+        { t: 20, kinds: ['enemyTank', 'enemyTank', 'ifv', 'ifv'], from: { x: 0, z: 1100 }, to, hinds: 1, squads: [{ x: 10, z: 900, outfit: 'soviet', n: 6, rpgs: 1, mgs: 1 }], outfit: 'soviet', call: 'ARMOUR IN THE PASS, AND A HIND OVERHEAD!', voice: 'vo_hind_inbound' },
+        { t: 90, kinds: ['enemyTank', 'enemyTank', 'enemyTank', 'ifv', 'truck:zu23'], from: { x: 0, z: 1200 }, to, hinds: 2, squads: [{ x: 0, z: 950, outfit: 'soviet', n: 7, rpgs: 2, mgs: 1 }], outfit: 'soviet', call: 'SECOND FLIGHT OF HINDS, AND MORE ARMOUR!', voice: 'vo_hind_inbound' },
+        { t: 90, kinds: ['enemyTank', 'enemyTank', 'enemyTank', 'enemyTank', 'ifv', 'ifv', 'ifv'], from: { x: 0, z: 1300 }, to, hinds: 2, outfit: 'soviet', call: 'THE LAST ASSAULT! HOLD THE PASS!', voice: 'vo_af_contact' },
+      ], dt)) return { win: true, text: 'The assault broke on the pass. Nothing came through.' };
+      return null;
+    },
+    objective: (g) => `WAVE ${g.waveI || 0}/3  ·  ENEMY ${aliveRed(g)}  ·  HINDS ${g.hinds.filter((h) => h.alive).length}`,
+    marks: () => [{ x: 10, z: 420, r: 110, label: 'THE PASS' }],
+  },
+
+  af_convoy: {
+    name: 'THE SUPPLY ROAD',
+    brief: 'A Soviet supply convoy is coming down the valley road through the pass: six trucks, tanks and BMPs as escort, a pair of Hinds overhead. Ambush it as it comes through. Destroy every truck before any gets away south.',
+    theatre: 'afghanistan', station: 'commander', support: true,
+    setup(g) {
+      platoon(g, -150, 230, 0, 3);
+      g.squad.mode = 'hold';
+      g.road = [{ x: 30, z: 420 }, { x: 0, z: 150 }, { x: -10, z: -100 }, { x: 20, z: -380 }, { x: 0, z: -700 }, { x: 0, z: -1000 }];
+      g.convoy = [];
+      for (let i = 0; i < 6; i++) {
+        const u = g.addUnit('truck', 'red', 5, 1080 + i * 26, Math.PI, 'SUPPLY', { variant: 'hmg', paint: '#5e6a4a' });
+        u.convoy = true; u.aiGuns = false; u.model.turret.visible = false;
+        u.route = [{ x: 0, z: 700, speed: 0.42 }, ...g.road.map((w) => ({ x: w.x, z: w.z, speed: 0.42 }))];
+        g.convoy.push(u);
+      }
+      for (const z of [1160, 1130, 1230]) { const u = enemy(g, z === 1230 ? 'ifv' : 'enemyTank', 12, z, [{ x: 0, z: 700, speed: 0.42 }, ...g.road.map((w) => ({ x: w.x, z: w.z, speed: 0.42 }))], Math.PI); u.name = 'ESCORT'; }
+      g.hindT = 70;
+    },
+    update(g, dt) {
+      const dead = playerDead(g);
+      if (dead) return dead;
+      g.hindT -= dt;
+      if (!g.hindsOut && g.hindT <= 0) { g.hindsOut = true; for (const x of [-120, 140]) g.addHind(x, 1200, { heading: Math.PI }); radioCall(g, 'HINDS! THE CONVOY HAS GUNSHIP COVER!', 'vo_hind_inbound'); }
+      const trucks = g.convoy.filter((u) => u.alive);
+      if (trucks.some((u) => u.st.z < -820)) return { win: false, text: 'A supply truck got through to the south. The garrison is resupplied.' };
+      if (!trucks.length) return { win: true, text: 'The convoy is burning from end to end. The garrison goes hungry.' };
+      return null;
+    },
+    objective: (g) => `TRUCKS ${g.convoy.filter((u) => u.alive).length}/6  ·  ENEMY ${aliveRed(g)}`,
+    marks: () => [{ x: 10, z: 420, r: 120, label: 'THE PASS', color: '#ff6a50' }],
+  },
+
+  af_firebase: {
+    name: 'OPERATION MAGISTRAL',
+    brief: 'The Soviets hold the village at the centre of the valley as a firebase: dug-in tanks, BMPs, technicals and infantry on the roofs, and the Hinds are parked there. Drive up the valley, break the firebase and shoot down the gunships when they lift. Spare the villagers.',
+    theatre: 'afghanistan', weather: 'dusk', station: 'gunner', support: true,
+    setup(g) {
+      platoon(g, 0, -760, 0, 4);
+      for (const [k, x, z] of [['enemyTank', -70, 70], ['enemyTank', 80, 90], ['enemyTank', 10, 140], ['ifv', -110, 20], ['ifv', 120, 30], ['ifv', -20, 20]]) enemy(g, k, x, z, null, Math.PI).holdFire = true;
+      enemy(g, 'truck', 60, 60, null, Math.PI, { variant: 'zu23' }).holdFire = true;
+      enemy(g, 'truck', -60, 100, null, Math.PI, { variant: 'hmg' }).holdFire = true;
+      for (const [x, z] of [[-40, 40], [60, 20], [0, 110]]) squadOf(g, x, z, 5, 2, { outfit: 'soviet', mgs: 1 });
+      roofGunmen(g, 0, 40, 160, 6, 0.4, 'soviet');
+      townsfolk(g, 0, 0, 140, 14, 0, 'civA');
+      dogs(g, 0, 0, 120, 2);
+      g.hindsOut = false;
+      waypoints(g, [{ x: 0, z: 60, r: 70, label: 'THE FIREBASE' }]);
+    },
+    update(g) {
+      const dead = playerDead(g) || roeCheck(g, 8);
+      if (dead) return dead;
+      if (!g.alerted && (g.shots > 0 || g.player.st.z > -420)) {
+        g.alerted = true;
+        for (const u of g.units) if (u.side === 'red') u.holdFire = false;
+      }
+      if (g.alerted && !g.hindsOut) {
+        g.hindsOut = true;
+        for (const x of [-60, 70, 0]) g.addHind(x, 120 + (x ? 0 : 60), { heading: 0, alt: 40 });
+        radioCall(g, 'THE HINDS ARE LIFTING OFF! GUNSHIPS AT THE FIREBASE!', 'vo_hind_inbound');
+      }
+      if (g.hindsOut && aliveRed(g) <= 2) return { win: true, text: 'The firebase is ours and the Hinds are down. The valley is open from end to end.' };
+      return null;
+    },
+    objective: (g) => `ENEMY ${aliveRed(g)}  ·  HINDS ${g.hinds.filter((h) => h.alive).length}  ·  CIVILIANS KILLED ${g.kills.civilian || 0}/8`,
+    marks: () => [{ x: 0, z: 60, r: 170, label: 'THE FIREBASE', color: '#ff6a50' }],
   },
 };

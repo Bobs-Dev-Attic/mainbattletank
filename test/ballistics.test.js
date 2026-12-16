@@ -1,5 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { AMMO, superElevation, flyTo, flightTime, armourDamage } from '../src/ballistics.js';
+import { SPECS } from '../src/vehicle.js';
 
 describe('ballistics', () => {
   it('lands the round on the lased range', () => {
@@ -59,5 +60,14 @@ describe('air support', () => {
     const { AIRCRAFT } = await import('../src/support.js');
     expect(Object.keys(AIRCRAFT)).toEqual(['a10', 'f117', 'apache']);
     for (const a of Object.values(AIRCRAFT)) { expect(a.call).toBeTruthy(); expect(a.inbound[1]).toBeGreaterThan(a.inbound[0]); expect(a.rearm).toBeGreaterThan(60); }
+  });
+});
+
+describe('the Hind', () => {
+  it('has a guided missile that cannot defeat an Abrams\'s front but can its side, and rockets that cannot', () => {
+    const front = SPECS.abrams.armor.front, side = SPECS.abrams.armor.side;
+    expect(AMMO.at6.pen).toBeLessThan(front);
+    expect(AMMO.at6.pen).toBeGreaterThan(side);
+    expect(AMMO.s8.pen).toBeLessThan(front);
   });
 });

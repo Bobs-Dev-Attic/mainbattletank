@@ -10,6 +10,7 @@ import * as THREE from 'three';
 import { Effects } from './effects.js';
 import { Combat } from './combat.js';
 import { Unit } from './units.js';
+import { Hind } from './hind.js';
 import { Soldier, Gibs } from './infantry.js';
 import { Dog, Beast } from './dogs.js';
 import { Thrown, throwVelocity } from './thrown.js';
@@ -37,7 +38,7 @@ export const STATION_NAMES = { driver: 'DRIVER', gunner: 'GUNNER', commander: 'C
 const ZOOMS = { gunner: [18, 5.5, 2.2], commander: [32, 9], loader: [62], driver: [72] };
 const GLASS_C = new THREE.Color('#d8ecf4');
 const FRAG = { name: 'fragment', size: 8 }; // broken masonry, as it strikes a soldier
-const VALUE = { abrams: 0, enemyTank: 500, ifv: 300, truck: 150, soldier: 25 };
+const VALUE = { abrams: 0, enemyTank: 500, ifv: 300, truck: 150, hind: 600, soldier: 25 };
 const VOICE = {
   vo_gunner_sabot: 'GUNNER, SABOT, TANK!', vo_enemy_armor_north: 'CONTACT! ENEMY ARMOUR, NORTH!', vo_gunner_heat_pc: 'GUNNER, HEAT, PC!', vo_gunner_coax_troops: 'GUNNER, COAX, TROOPS!', vo_no_target: 'GUNNER: NO TARGET', vo_identified: 'IDENTIFIED!', vo_up: 'UP!', vo_fire: 'FIRE!',
   vo_on_the_way: 'ON THE WAY!', vo_target: 'TARGET! CEASE FIRE.', vo_contact: 'CONTACT FRONT!', vo_hit: "WE'RE HIT!",
@@ -54,7 +55,7 @@ export class Game {
     window.addEventListener('resize', () => { this.camera.aspect = innerWidth / innerHeight; this.camera.updateProjectionMatrix(); });
     this.effects = world.fx = new Effects(world.scene, settings().quality, world.buildings.length > 120);
     this.combat = new Combat(this);
-    this.units = []; this.soldiers = []; this.tossed = []; this.dogs = [];
+    this.units = []; this.soldiers = []; this.tossed = []; this.dogs = []; this.hinds = [];
     this.gibs = world.gibs = new Gibs(world.scene, this.effects);
     this.tracks = world.tracks = new TrackMarks(world.scene, settings().quality);
     this.thrown = new Thrown(this);
@@ -92,11 +93,12 @@ export class Game {
   clear() {
     this.after = null; setDuck(1, 0.05);
     for (const u of this.units) this.world.scene.remove(u.model.root);
+    for (const h of this.hinds) this.world.scene.remove(h.model.root);
     for (const s of this.soldiers) this.world.scene.remove(s.model);
     for (const t of this.tossed) this.world.scene.remove(t.obj);
     for (const m of this.extra || []) this.world.scene.remove(m);
     for (const d of this.dogs || []) this.world.scene.remove(d.model);
-    this.units = []; this.soldiers = []; this.tossed = []; this.extra = []; this.dogs = [];
+    this.units = []; this.soldiers = []; this.tossed = []; this.extra = []; this.dogs = []; this.hinds = [];
     this.gibs.clear();
     this.thrown.clear();
     this.scav.clear();
@@ -116,6 +118,8 @@ export class Game {
     this.units.push(u);
     return u;
   }
+  /** An enemy Mi-24 Hind helicopter (hind.js). */
+  addHind(x, z, o) { const h = new Hind(this, x, z, o); this.hinds.push(h); return h; }
   addSoldier(x, z, rpg, o) { const s = new Soldier(this, x, z, rpg, 'red', o); this.soldiers.push(s); return s; }
   addCivilian(x, z, o = {}) { const s = new Soldier(this, x, z, false, 'civ', { outfit: 'civ', ...o, civ: true }); this.soldiers.push(s); return s; }
   /** Wild dogs in every town and village: a pack or two in each cluster of houses the mission
@@ -324,6 +328,7 @@ export class Game {
     if (P.alive && !this.after) this.crewStations(dt, inp);
     else if (P.alive) { P.aiDrives = true; P.aiGuns = true; P.holdFire = false; } // the crew carries on without us
     for (const u of this.units) u.update(dt);
+    for (const h of this.hinds) h.update(dt);
     for (const s of this.soldiers) s.update(dt);
     this.separate();
     for (const d of this.dogs) d.update(dt);
@@ -831,6 +836,7 @@ export class Game {
     }
     if (u === this.player) { this.report('THE TANK IS KNOCKED OUT! BAIL OUT!', 'vo_knocked_out'); return; }
     if (u.side === 'red') {
+      if (u.kind === 'hind') this.radioCall('HIND DOWN! SPLASH ONE!', 'vo_hind_down');
       this.kills[u.kind] = (this.kills[u.kind] || 0) + 1;
       this.score += VALUE[u.kind];
       if (by === this.player) { this.score += 50; if (this.crew.designated === u) this.crew.designated = null; if (this.player.ai.forced === u) this.player.ai.forced = null; this.voice('vo_target'); }
@@ -999,8 +1005,9 @@ export class Game {
       if (d < r) this.damageBuilding(b, dmg * 0.8 * (1 - d / r), P, d < r * 0.5 && d > 0.05 ? 1.6 : 0);
     }
     this.damageProps(P, r, dmg);
-    for (const u of this.units) {
+    for (const u of [...this.units, ...this.hinds]) {
       if (!u.alive || u === exclude || (by && u.side === by.side)) continue;
+      if (u.air && Math.abs(u.st.y - P.y) > r + 4) continue; // a helicopter overhead isn't touched by a blast on the ground
       const d = Math.hypot(u.st.x - P.x, u.st.z - P.z);
       if (d < r + 2) {
         const top = u.spec.armor.top;

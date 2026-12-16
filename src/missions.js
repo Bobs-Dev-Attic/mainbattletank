@@ -56,7 +56,7 @@ export function townsfolk(g, n, outfit = 'civA') {
   }
 }
 
-export const aliveRed = (g, f = () => true) => g.units.filter((u) => u.side === 'red' && u.alive && f(u)).length + g.soldiers.filter((s) => s.alive && s.side === 'red' && f(s)).length;
+export const aliveRed = (g, f = () => true) => g.units.filter((u) => u.side === 'red' && u.alive && f(u)).length + g.hinds.filter((u) => u.alive && f(u)).length + g.soldiers.filter((s) => s.alive && s.side === 'red' && f(s)).length;
 // (rolled over: the debrief once it has come to rest on its side)
 export const playerDead = (g) => !g.player.alive && !(g.player.overturned && g.time - g.player.deadAt < 3) && {
   win: false,

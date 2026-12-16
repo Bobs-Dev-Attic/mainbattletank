@@ -166,7 +166,7 @@ game.onEnd = (r) => {
   const acc = r.shots ? ` · MAIN GUN ${r.hits}/${r.shots} HITS` : '';
   const next = nextMission(lastMission);
   $('db-next').classList.toggle('hidden', !(r.win && next));
-  $('db-stats').innerHTML = `${r.mission}<br>SCORE ${r.score}${r.best && r.score > 0 ? '  ·  NEW BEST!' : ''}<br>TANKS ${k.enemyTank} · IFVS ${k.ifv} · TECHNICALS ${k.truck} · INFANTRY ${k.soldier}${k.civilian ? ` · CIVILIANS ${k.civilian}` : ''}${acc}`;
+  $('db-stats').innerHTML = `${r.mission}<br>SCORE ${r.score}${r.best && r.score > 0 ? '  ·  NEW BEST!' : ''}<br>TANKS ${k.enemyTank} · IFVS ${k.ifv} · TECHNICALS ${k.truck} · INFANTRY ${k.soldier}${k.hind ? ` · HINDS ${k.hind}` : ""}${k.civilian ? ` · CIVILIANS ${k.civilian}` : ''}${acc}`;
   // a win freezes the battle behind the debrief; after a loss it goes on, the camera flying round it
   game.paused = !!r.win;
   $('debrief').classList.toggle('live', !r.win);

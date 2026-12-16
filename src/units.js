@@ -245,6 +245,13 @@ export class Unit {
       const score = d * w;
       if (score < bestScore && this.canSee(u.st.x, u.st.y + 1.6, u.st.z)) { best = u; bestScore = score; }
     }
+    // helicopters (our side shoots at the enemy's)
+    if (this.side === 'blue') for (const u of g.hinds) {
+      if (!u.alive) continue;
+      const d = Math.hypot(u.st.x - st.x, u.st.z - st.z);
+      if (d > range || !g.seen(u, d, this.side, range)) continue;
+      if (d * 0.8 < bestScore && this.canSee(u.st.x, u.st.y + 1.5, u.st.z)) { best = u; bestScore = d * 0.8; }
+    }
     // infantry, for the guns that suit them
     for (const s of g.soldiers) {
       if (!s.alive || s.side === this.side || s.civ) continue;

@@ -158,7 +158,7 @@ export class Hud {
       x.restore();
     };
     // enemies the platoon has seen in the last few seconds
-    for (const e of g.units) {
+    for (const e of [...g.units, ...g.hinds]) {
       if (e.side !== 'red' || !e.alive) continue;
       const t = sq.seen.get(e);
       if (t === undefined || g.time - t > 6) continue;
@@ -299,7 +299,7 @@ export class Hud {
   /** Brackets on enemies the platoon has spotted. */
   markers(x, W, H) {
     const g = this.game, cam = g.camera;
-    for (const e of g.units) {
+    for (const e of [...g.units, ...g.hinds]) {
       if (e.side !== 'red' || !e.alive || e.inert && g.missionKey !== 'range') continue;
       const t = g.squad.seen.get(e);
       if (t === undefined || g.time - t > 4) continue;
