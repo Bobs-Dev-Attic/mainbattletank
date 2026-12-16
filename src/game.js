@@ -29,13 +29,14 @@ import { MISSIONS } from './missions.js';
 import { AMMO, superElevation, flightTime, armourDamage } from './ballistics.js';
 import { groundHeight } from './terrain.js';
 import { hitBuilding, inFootprint, propBlocks, collapse, clearAlong, liftClear, holeIn, scorch, crumble } from './world.js';
-import { gunWorld } from './vehicle.js';
+import { gunWorld, SPECS } from './vehicle.js';
 import { play, mixLoops, setListener, freshLoops, hasRecording, voiceRemaining, setDuck } from './audio.js';
 import { settings, recordScore, markWon } from './storage.js';
 
 const wrap = (a) => Math.atan2(Math.sin(a), Math.cos(a));
 const ROCK = new THREE.Color('#8f7c62'), WOOD = new THREE.Color('#7a6448'), BRUSH = new THREE.Color('#7d7a46');
 const clamp = (v, a, b) => (v < a ? a : v > b ? b : v);
+const REPAIR_CAP = 0.8; // a field repair mends the hull no further than this
 const STATIONS = ['driver', 'gunner', 'commander', 'loader', 'squad'];
 export const STATION_NAMES = { driver: 'DRIVER', gunner: 'GUNNER', commander: 'COMMANDER', loader: 'LOADER', squad: 'PLATOON' };
 const ZOOMS = { gunner: [18, 5.5, 2.2], commander: [32, 9], loader: [62], driver: [72] };
@@ -254,6 +255,7 @@ export class Game {
     this.score = 0; this.kills = { enemyTank: 0, ifv: 0, truck: 0, soldier: 0, civilian: 0 }; this.shots = 0; this.hits = 0;
     this.time = 0; this.ended = false; this.paused = false; this.running = true;
     this.after = null; setDuck(1, 0.05);
+    this.repair = null; this.hitAt = -99;
     this.msgs = [];
     this.crew = {
       station: 'gunner', view: 'inside',
@@ -306,6 +308,94 @@ export class Game {
     // a station's guns start where its sight is pointing
     this.hud.station(s);
     play('ui_click', { vol: 0.5 });
+  }
+
+  // ---------------------------------------------------------------------------------------------
+  // Who leads, and repairs
+
+  /** Take over another tank of the platoon: the crew, the sights and the platoon's lead move to it,
+   *  and the tank we leave carries on under its computer crew. */
+  switchPlayer(u) {
+    const old = this.player, c = this.crew;
+    if (!u || u === old || !u.alive) return false;
+    this.repair = null;
+    if (old) {
+      old.aiDrives = true; old.aiGuns = true; old.holdFire = false;
+      if (old.alive) old.ammoStock = { ...c.stock };
+      old.ai.forced = null;
+    }
+    Object.assign(c.stock, u.ammoStock);
+    u.ammoStock = c.stock;
+    u.dest = null; u.ai.target = null; u.ai.forced = null;
+    u.aiDrives = false; u.aiGuns = false;
+    this.player = u;
+    c.drv = 'stop'; c.drvSpeed = 0; c.designated = null;
+    c.crowsYaw = u.st.heading; c.lastAimYaw = u.st.aimYaw; c.lookYaw = 0; c.lookPitch = 0; c.orbitYaw = 0;
+    c.hurt = 0; c.shake = 0.3;
+    this.camSnap = true;
+    this.say(`NOW LEADING ${u.name}.`, 'radio');
+    this.squad.buttons();
+    return true;
+  }
+
+  /** The next tank of the platoon still fighting, after ours. */
+  cycleLead() {
+    const t = this.squad.tanks().filter((u) => u.alive), i = t.indexOf(this.player);
+    if (t.length < 2 || i < 0) { this.say('NO OTHER TANK LEFT TO LEAD FROM.'); return; }
+    this.switchPlayer(t[(i + 1) % t.length]);
+  }
+
+  /** Our tank is out and others are not: after a moment the platoon's nearest tank is ours. */
+  succession() {
+    const P = this.player;
+    if (P.alive || this.ended || this.after || this.time - P.deadAt < (P.overturned ? 3.5 : 2.5)) return;
+    const t = this.squad.tanks().filter((u) => u.alive);
+    if (!t.length) return;
+    t.sort((a, b) => Math.hypot(a.st.x - P.st.x, a.st.z - P.st.z) - Math.hypot(b.st.x - P.st.x, b.st.z - P.st.z));
+    this.say(`${P.name} IS OUT. YOU HAVE ${t[0].name}.`, 'radio');
+    this.switchPlayer(t[0]);
+  }
+
+  /** Whether the crew can do anything for the tank, and how far a field repair goes. */
+  repairNeeds(P) {
+    return { hull: P.hp < P.maxHp * REPAIR_CAP - 1, track: P.st.mobility < 1, turret: P.spec.turretRate < SPECS[P.kind].turretRate };
+  }
+
+  /** The order to repair: only while the tank is stopped and not under fire. */
+  orderRepair() {
+    const P = this.player, c = this.crew;
+    if (this.repair) { this.repair = null; this.say('CREW: STOPPING THE REPAIRS.'); return; }
+    if (!P.alive) return;
+    const n = this.repairNeeds(P);
+    if (!n.hull && !n.track && !n.turret) { this.say(P.hp >= P.maxHp - 1 ? 'CREW: NOTHING TO FIX.' : 'CREW: THAT IS AS GOOD AS WE CAN GET IT IN THE FIELD.'); return; }
+    if (Math.abs(P.st.speed) > 0.8) { this.say('DRIVER: WE HAVE TO STOP FIRST.'); return; }
+    if (this.time - this.hitAt < 5) { this.say('CREW: NOT WHILE WE ARE UNDER FIRE!'); return; }
+    if (c.drv === 'squad') c.drv = 'stop';
+    this.repair = { t: 0, unit: P };
+    this.say('CREW: ON IT. HOLD STILL.', 'radio');
+    this.squad.buttons();
+  }
+
+  stopRepair(text) {
+    if (!this.repair) return;
+    this.repair = null;
+    this.say(text);
+    this.squad.buttons();
+  }
+
+  repairs(dt) {
+    const R = this.repair, P = this.player;
+    if (!R) return;
+    if (!P.alive || R.unit !== P) { this.repair = null; return; }
+    if (Math.abs(P.st.speed) > 1.2 || this.crew.drv === 'squad') { this.stopRepair('CREW: REPAIRS ABANDONED. WE ARE MOVING.'); return; }
+    R.t += dt;
+    const n = this.repairNeeds(P);
+    if (n.hull) P.hp = Math.min(P.maxHp * REPAIR_CAP, P.hp + P.maxHp * 0.02 * dt);
+    if (n.track && R.t > 10) { P.st.mobility = 1; this.say('DRIVER: THE TRACK IS BACK ON.', 'radio'); }
+    if (n.turret && R.t > 16) { P.spec = { ...P.spec, turretRate: SPECS[P.kind].turretRate }; this.say('GUNNER: TURRET DRIVE IS WORKING.', 'radio'); }
+    const m = this.repairNeeds(P);
+    if (!m.hull && !m.track && !m.turret) { this.repair = null; this.say(`CREW: REPAIRS DONE. HULL AT ${Math.round(100 * P.hp / P.maxHp)}%.`, 'radio'); this.squad.buttons(); }
+    else if (Math.floor((R.t - dt) / 0.5) !== Math.floor(R.t / 0.5)) this.squad.buttons();
   }
 
   // ---------------------------------------------------------------------------------------------
@@ -399,6 +489,9 @@ export class Game {
     st.recoil = Math.max(0, (st.recoil || 0) - dt * 2.2);
     for (const m of this.msgs) m.t += dt;
     this.msgs = this.msgs.filter((m) => m.t < 4);
+    this.succession();
+    if (c.station === 'squad') this.squad.buttons();
+    this.repairs(dt);
     // the mission
     const r = this.ended ? null : this.mission.update(this, dt);
     if (r) this.finish(r);
@@ -654,6 +747,7 @@ export class Game {
     }
     if (mine) {
       if (!c.loaded) return false;
+      if (this.repair) this.stopRepair('CREW: REPAIRS STOPPED. FIRING.');
       key = c.loaded;
       c.loaded = null;
       if (c.stock[c.next] <= 0) { for (const k of ['sabot', 'heat', 'he']) if (c.stock[k] > 0) { c.next = k; break; } }
@@ -804,6 +898,8 @@ export class Game {
     if (by === this.player) this.hits++;
     if (u === this.player && dmg > 2) {
       const c = this.crew;
+      this.hitAt = this.time;
+      this.stopRepair('CREW: WE ARE HIT! REPAIRS ABANDONED!');
       c.hurt = Math.min(1, dmg / 120); c.shake = Math.max(c.shake, Math.min(1.2, dmg / 100));
       u.st.shake = Math.max(u.st.shake || 0, Math.min(1, dmg / 60));
       this.vibrate(dmg > 40 ? [160, 40, 90] : 40);

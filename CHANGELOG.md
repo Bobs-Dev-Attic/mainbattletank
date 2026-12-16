@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.31.0
+- The mission is now lost only when EVERY tank of the platoon is knocked out (or rolled over), not
+  just yours. If your own tank goes, a moment later you take over the nearest tank still
+  fighting: "SABRE 1 IS OUT. YOU HAVE SABRE 2."
+- Choose who leads. On the PLATOON station the new LEAD button cycles to the next tank still in
+  the fight; you take its seats and the rest of the platoon forms up on it. The tank you leave
+  carries on under its computer crew.
+- Order repairs. The REPAIR button (PLATOON station) sends your crew out to patch the tank: it
+  has to be stopped and not under fire. They mend the hull up to 80%, put a damaged track back
+  on after about ten seconds and fix a damaged turret drive after about sixteen. Moving off,
+  firing the main gun or taking a hit abandons the job. Tap the button again to stop.
+
 ## 0.30.0
 - Lightning now strikes vehicles. In a thunderstorm, roughly one bolt in three goes for a tank or
   truck (or a helicopter, if it's low): a direct hit does 130 to 260 damage, shakes the crew hard
