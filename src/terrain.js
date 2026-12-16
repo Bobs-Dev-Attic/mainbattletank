@@ -45,6 +45,52 @@ function dunes(x, z, valley) {
   return saw * 8 * patch * Math.pow(1 - valley, 1.5);
 }
 
+/** The great dunes: seas of sand in the far desert, crests about 520 m apart and up to 24 m high,
+ *  on a different heading from the small dunes, with a long gentle windward face and a steep slip
+ *  face. Only well off the valley floor. */
+function megaDunes(x, z, valley) {
+  const c = Math.cos(0.9), s = Math.sin(0.9);
+  const u = (x * c + z * s) / 520, w = (-x * s + z * c) / 700;
+  const f = u + (fbm(x / 650 + 8, z / 650 + 2, 53, 2) - 0.5) * 2.4 + Math.sin(w * 1.7) * 0.6;
+  const t = f - Math.floor(f);
+  const saw = t < 0.74 ? Math.pow(t / 0.74, 1.4) : 1 - (t - 0.74) / 0.26;
+  const field = smooth(Math.min(1, Math.max(0, (fbm(x / 1400 + 5, z / 1400 - 7, 59, 2) - 0.42) / 0.16)));
+  const k = 0.55 + 0.45 * fbm(x / 400, z / 400, 61, 2); // not every crest as tall as the next
+  return saw * 24 * field * k * Math.pow(1 - valley, 2.5);
+}
+
+// ---- craters: old shell and bomb holes, a bowl with a low rim of thrown earth --------------------
+
+/** The craters of a theatre: { x, z, r } (rim radius in metres, 28 to 58), the same every time. */
+function makeCraters(n, spread, keep) {
+  let seed = 20231;
+  const rnd = () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; };
+  const out = [];
+  for (let tries = 0; out.length < n && tries < n * 20; tries++) {
+    const x = (rnd() - 0.5) * 2 * spread, z = (rnd() - 0.5) * 2 * spread, r = 28 + rnd() * rnd() * 30; // (big ones: the ground is meshed in 25 m cells)
+    if (keep(x, z, r)) {
+      out.push({ x, z, r });
+      // shell holes come in pairs and strings
+      if (rnd() < 0.5) out.push({ x: x + (rnd() - 0.5) * r * 3.5, z: z + (rnd() - 0.5) * r * 3.5, r: r * (0.5 + rnd() * 0.3) });
+    }
+  }
+  return out;
+}
+let CRATERS = [];
+/** The crater list for the active theatre. */
+export const craters = () => CRATERS;
+function craterDelta(x, z) {
+  let d = 0;
+  for (const c of CRATERS) {
+    const dx = x - c.x, dz = z - c.z;
+    if (Math.abs(dx) > c.r * 1.9 || Math.abs(dz) > c.r * 1.9) continue;
+    const q = Math.hypot(dx, dz) / c.r, depth = c.r * 0.13;
+    if (q < 1) d -= depth * (1 - q * q);
+    if (q > 0.7 && q < 1.9) d += depth * 0.3 * Math.exp(-(((q - 1.15) / 0.3) ** 2));
+  }
+  return d;
+}
+
 /** The desert: rolling steppe with ridges and wadis, a long flat valley down the middle. */
 function desertHeight(x, z) {
   const s = 7;
@@ -56,7 +102,7 @@ function desertHeight(x, z) {
   const v = Math.exp(-((x * 0.0012) ** 2) - ((z * 0.0007) ** 2) * 0.25);
   let h = base + ridge * (1 - v * 0.9) + bumps * (1 - v * 0.6);
   h = h * (1 - v * 0.92) + v * 2;
-  return h + dunes(x, z, v) + edges(x, z, true);
+  return h + dunes(x, z, v) + megaDunes(x, z, v) + edges(x, z, true);
 }
 
 /** A coast: a low sandy plain for the city, dunes inland to the north, the sea to the south. */
@@ -229,9 +275,22 @@ PROFILES.highlands = { height: highlandsHeight, flats: [
   { x: 0, z: 900, r: 90 }, // the head of the valley
 ] };
 let profile = PROFILES.desert, active = 'desert';
+const craterCache = {};
+/** The craters for a theatre: plenty in the desert, fewer round a town, none in the river valley. */
+function craterSet(id) {
+  if (craterCache[id]) return craterCache[id];
+  const fl = PROFILES[id].flats, N = { desert: 32, coast: 14, hills: 14, highlands: 12 }[id] || 20;
+  return (craterCache[id] = makeCraters(N, WORLD.size * 0.4, (x, z, r) => {
+    for (const p of fl) if (Math.hypot(x - p.x, z - p.z) < p.r * 1.8 + r) return false;
+    if (id === 'hills' && Math.abs(x - riverX(z)) < 90 + r) return false; // out of the river
+    if (id === 'coast' && z < -500) return false; // (the shore)
+    return Math.abs(x) > 40 || Math.abs(z) > 40; // the road through the middle stays clear
+  }));
+}
+CRATERS = craterSet('desert');
 
 /** The raw, smooth height function (metres), for the active theatre. */
-export function rawHeight(x, z) { return profile.height(x, z); }
+export function rawHeight(x, z) { return profile.height(x, z) + craterDelta(x, z); }
 
 // The sampled grids (each filled on first use).
 let grid = null;
@@ -254,6 +313,7 @@ export const FLATS = [...PROFILES.desert.flats];
 export function setTerrain(id) {
   if (!PROFILES[id] || id === active) return;
   active = id; profile = PROFILES[id];
+  CRATERS = craterSet(id);
   FLATS.length = 0; FLATS.push(...profile.flats);
   grid = grids[id] || null;
 }

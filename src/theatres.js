@@ -9,6 +9,14 @@ export const THEATRES = {
     sky: { top: '#5f8cbf', horizon: '#d8cdb4' }, fog: { color: '#cdbfa2', near: 300, far: 2300 },
     hemi: ['#e4ecf4', '#8a7450', 1.25], sun: ['#fff0d8', 2.7],
     flora: 'desert', town: 'mudbrick', base: true, lang: 'ar',
+    // an obstacle belt of dragon's teeth across the valley south of the town, gaps for tanks, and
+    // a hedgehog roadblock on the main road
+    barriers: [
+      { kind: 'teeth', from: [-620, -330], to: [620, -330], gap: 22, gapAt: 20 },
+      { kind: 'teeth', from: [-620, -338], to: [620, -338], gap: 22, gapAt: 20 },
+      { kind: 'hedgehog', from: [-30, -560], to: [-8, -560], gap: 0 },
+      { kind: 'hedgehog', from: [16, -566], to: [40, -566], gap: 0 },
+    ],
     roads: [
       [[0, -1080], [0, -600], [60, -300], [0, 0], [-40, 400], [0, 1200]],
       [[-1300, 60], [-600, 20], [0, 0], [700, -80], [1300, -40]],
@@ -33,6 +41,11 @@ export const THEATRES = {
   // the Balkans: wooded hills, a river, red-roofed villages
   balkans: {
     terrain: 'hills', name: 'BALKANS', climate: { temp: 14, hum: 62 },
+    // the checkpoint's chicane: teeth staggered either side of the road, so you must slow and weave
+    barriers: [
+      { kind: 'teeth', from: [-70, -372], to: [-10, -372], gap: 0 },
+      { kind: 'teeth', from: [30, -392], to: [90, -392], gap: 0 },
+    ],
     ground: { a: '#7d9156', b: '#738a4f', low: '#8a9a62', rock: '#8c8a80', road: '#8d8069', crest: '#9aa874' },
     sky: { top: '#7d93ab', horizon: '#c9cdcc' }, fog: { color: '#b9bfc0', near: 250, far: 1900 },
     hemi: ['#dfe6ea', '#56603f', 1.3], sun: ['#f4f0e6', 2.1],

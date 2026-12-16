@@ -6,6 +6,7 @@ import * as THREE from 'three';
 import { WORLD, GRID, groundHeight, groundNormal, vertexHeight, FLATS, setTerrain, riverX, fordAt, FORDS, bridges } from './terrain.js';
 import { surfaceKind } from './ground.js';
 import { Parts, PAINT, box, cyl, loft } from './geom.js';
+import { buildBarriers } from './barriers.js';
 import { THEATRES } from './theatres.js';
 import { TreeFx, TREE_MAT } from './treefx.js';
 import { buildCity, cityClutter, buildVillage, forest, river, riverLevel, RIVER_HALF, streams, nearStream, sea, wallSet, setWall, bridgeModels } from './city.js';
@@ -401,6 +402,7 @@ export function createWorld(renderer, quality, theatre = 'desert') {
     scene.add(m);
   }
 
+  if (T.barriers) buildBarriers(ctx, T.barriers);
   // the compound walls, all one instanced mesh, join the buildings
   if (walls.length) { wallSet(scene, walls, shadows); for (const w of walls) buildings.push(w); }
   // a grid of the buildings by 32 m square, so the ones near a point are quick to find
