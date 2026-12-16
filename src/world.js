@@ -232,7 +232,7 @@ export function createWorld(renderer, quality, theatre = 'desert') {
     const palmG = new Parts();
     palmG.add(cyl(0.16, 0.24, 7, 6, 'y', { y: 3.5, rz: 0.06 }), '#7a6448');
     for (let k = 0; k < 7; k++) { const a = (k / 7) * Math.PI * 2; palmG.add(box(0.5, 0.06, 2.8, { x: Math.sin(a) * 1.2, y: 6.9, z: Math.cos(a) * 1.2, ry: a, rx: 0.35 }), '#5e7038'); }
-    scatter('palm', palmG.geometry(), 80, () => {
+    scatter('palm', palmG.geometry(), T.palms === false ? 0 : 80, () => {
       const a = rnd() * Math.PI * 2, d = 60 + rnd() * 220;
       const x = Math.cos(a) * d, z = Math.sin(a) * d * 0.9;
       if (roadDist(x, z) < 9) return null;

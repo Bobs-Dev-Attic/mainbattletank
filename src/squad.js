@@ -76,7 +76,7 @@ export class Squad {
     const now = g.time;
     // spotting: whatever any of the platoon is aiming at, or can see near it
     for (const u of this.members) if (u.alive && u.ai.target) this.seen.set(u.ai.target, now);
-    for (const e of g.units) {
+    for (const e of [...g.units, ...g.hinds]) {
       if (e.side !== 'red' || !e.alive) continue;
       const last = this.seen.get(e);
       if (last !== undefined && now - last < 2) continue;
@@ -223,7 +223,7 @@ export class Squad {
       c.setLineDash([]);
     }
     // the enemy, where seen in the last half minute
-    for (const e of g.units) {
+    for (const e of [...g.units, ...g.hinds]) {
       if (e.side !== 'red') continue;
       const t = this.seen.get(e);
       if (t === undefined || g.time - t > 30) continue;

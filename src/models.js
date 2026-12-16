@@ -588,6 +588,10 @@ const SCARVES = ['#3a2a5a', '#c84a2a', '#2a5a8a', '#e0c060', '#1e1e1e', '#8a2a4a
  *  (unarmed). v picks a variant (clothes). */
 export function outfitOf(kind, v = 0) {
   switch (kind) {
+    // Soviet motor-rifle troops: khaki, a steel helmet, webbing
+    case 'soviet': return { cloth: '#6f6b4a', trouser: '#625e44', vest: '#4e4a35', pack: true, head: 'helmet', hat: '#58583e', skin: '#c9a283' };
+    // Afghan fighters: a pakol or turban, a long shirt, a waistcoat
+    case 'mujahid': return { cloth: ['#8a8068', '#6a5f48', '#9a9078', '#5a5a48'][v % 4], trouser: ['#8a8068', '#6a5f48', '#4a4a3e'][v % 3], vest: v % 2 ? '#4a4030' : null, head: v % 2 ? 'wrap' : 'hair', hat: ['#c8b89a', '#3a3428', '#e0d8c4'][v % 3], skin: '#a07a58', hair: '#1a1410' };
     case 'balkan': return { cloth: '#55603f', trouser: '#4c563a', vest: '#3f4632', pack: true, head: 'helmet', hat: '#4a5336', skin: '#c49a7a' };
     // Balkan paramilitaries: odd bits of camouflage, jeans and tracksuits, a black wool hat or none
     case 'irregular': return { cloth: ['#4f5a3a', '#5a5a52', '#3a3e34', '#6a5a40', '#2e3440'][v % 5], trouser: ['#2a3a5a', '#3a3a40', '#4c563a', '#1e1e24'][v % 4], vest: v % 3 === 0 ? '#3f4632' : null, head: v % 3 === 2 ? 'hair' : 'helmet', hat: '#1e1e1e', skin: '#c49a7a', hair: '#3a2a1e' };

@@ -19,6 +19,9 @@ export const AMMO = {
   e127: { name: 'DShK', long: '12.7 mm', v0: 840, k: 7e-4, pen: 0.05, dmg: 10, splash: 0, size: 12.7, tracer: '#b4ff7a', rof: 9 },
   e23: { name: 'ZU-23', long: 'twin 23 mm', v0: 970, k: 6e-4, pen: 0.1, dmg: 22, splash: 1.2, size: 23, tracer: '#b4ff7a', rof: 9 },
   spg9: { name: 'SPG-9', long: '73 mm recoilless', v0: 435, k: 1.5e-4, pen: 0.75, dmg: 320, splash: 4, size: 73, tracer: '#ffaa66', grav: 0.6 },
+  // the Hind's: S-8 rockets, the AT-6 Spiral missile (it won't go through our front armour)
+  s8: { name: 'S-8', long: 'S-8 80 mm rocket', v0: 520, k: 1.2e-4, pen: 0.5, dmg: 70, splash: 4, size: 80, tracer: '#ffcc88', grav: 0.15 },
+  at6: { name: 'AT-6', long: 'AT-6 Spiral', v0: 330, k: 0, pen: 1.2, dmg: 440, splash: 3, size: 100, tracer: '#ffe0a0', grav: 0 },
   // the Apache's
   hellfire: { name: 'HELLFIRE', long: 'AGM-114 Hellfire', v0: 425, k: 0, pen: 1.6, dmg: 900, splash: 5, size: 100, tracer: '#fff0c0', grav: 0 },
   m230: { name: '30MM', long: 'M230 30 mm HEDP', v0: 805, k: 6e-4, pen: 0.12, dmg: 40, splash: 2.5, size: 30, tracer: '#ffd27a', rof: 10 },

@@ -167,6 +167,22 @@ function hillsHeight(x, z) {
   return h + edges(x, z, true) * (0.45 + 1.1 * fbm(x / 260 + 9, z / 260 - 3, s + 21, 3));
 }
 
+/** The highlands (Afghanistan): a long dry valley between steep rocky ranges, pinched to a narrow
+ *  pass about z = 420, with side valleys and foothills; the road runs down its middle. */
+export function passHalf(z) { return 300 - 215 * Math.exp(-(((z - 420) / 170) ** 2)); }
+function highlandsHeight(x, z) {
+  const s = 51;
+  const half = passHalf(z) + (fbm(z / 300, 0, s + 3, 2) - 0.5) * 120;
+  const out = Math.max(0, (Math.abs(x) - half) / 260); // 0 on the floor, 1 well up the wall
+  const wall = 1 - Math.exp(-out * out * 3.2);
+  const crag = Math.pow(1 - Math.abs(fbm(x / 210 + 2, z / 210 - 5, s + 5, 3) * 2 - 1), 2) * 75;
+  const rough = (fbm(x / 520, z / 520, s, 4) - 0.45) * 90;
+  const bumps = (fbm(x / 70, z / 70, s + 11, 2) - 0.5) * 7;
+  let h = 3 + wall * (150 + crag + Math.max(0, rough)) + bumps * (0.35 + wall) + rough * 0.08 * (1 - wall);
+  h += Math.sin(z / 260 + x / 400) * 3 * (1 - wall);
+  return h + edges(x, z, true) * (0.5 + fbm(x / 240 + 9, z / 240 - 3, s + 21, 2));
+}
+
 /** The edges of the map rise into hills that keep everyone in (except into the sea). */
 function edges(x, z, south) {
   const e = Math.max(Math.abs(x), south ? Math.abs(z) : z > 0 ? z : 0) / HALF;
@@ -193,6 +209,12 @@ const PROFILES = {
     { x: -40, z: 900, r: 80 }, // a farm at the head of the valley
   ] },
 };
+PROFILES.highlands = { height: highlandsHeight, flats: [
+  { x: 0, z: 0, r: 140 }, // the village (the town of Afghan mud-brick houses)
+  { x: 0, z: -1080, r: 120 }, // the base
+  { x: 10, z: -380, r: 60 }, // a roadside post
+  { x: 0, z: 900, r: 90 }, // the head of the valley
+] };
 let profile = PROFILES.desert, active = 'desert';
 
 /** The raw, smooth height function (metres), for the active theatre. */

@@ -78,6 +78,12 @@ export class Combat {
       if (dxm * dxm + dzm * dzm > (seg / 2 + 8) ** 2) continue;
       consider(hitBox(u, a, b));
     }
+    // helicopters
+    for (const u of g.hinds) {
+      if (!u.alive && !u.wreckHittable) continue;
+      if (u === r.owner || (u.side === r.side && r.side)) continue;
+      consider(hitBox(u, a, b));
+    }
     // infantry: a capsule from the feet to the head, standing, kneeling or lying
     const halfS = Math.hypot(b.x - a.x, b.z - a.z) / 2 + 2.5, mx0 = (a.x + b.x) / 2, mz0 = (a.z + b.z) / 2;
     for (const s of g.soldiers) {

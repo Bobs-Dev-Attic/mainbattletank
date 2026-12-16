@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.25.0
+- New campaign: AFGHANISTAN · 1987. A new theatre, the Hindu Kush: a long dry valley between bare
+  mountains, mud-brick villages, one road, and a narrow pass. Five missions against Soviet
+  armour and Soviet helicopters: THE VALLEY OF TANKS, HIND HUNT, THE LION'S PASS, THE SUPPLY ROAD
+  (ambush a convoy) and OPERATION MAGISTRAL (break the firebase).
+- Soviet T-72s and BMPs, motor-rifle infantry in khaki, and the Mi-24 Hind. The Hind flies low,
+  stands off a few hundred metres and hits you with a salvo of S-8 rockets, an AT-6 guided missile
+  (you'll hear MISSILE LAUNCH: it can't get through your front armour, but it can through the side
+  and the rear) and its heavy machine gun, then breaks away and comes round again. It is thinly
+  armoured: one hit from the main gun brings it down, burning, and your wingmen will shoot at it
+  too. Hinds you shoot down are counted on the debrief.
+
 ## 0.24.3
 - Real recordings for splashing through water, stones landing and bouncing, a thrown stone
   whooshing, and breaking glass (several takes of each, picked at random).

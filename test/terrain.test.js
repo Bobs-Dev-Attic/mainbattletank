@@ -43,6 +43,11 @@ describe('theatres', () => {
     const hills = [];
     for (let k = 0; k < 40; k++) hills.push(groundHeight(-900 + k * 45, 300));
     expect(Math.max(...hills) - Math.min(...hills)).toBeGreaterThan(40); // real hills either side of the valley
+    setTerrain('highlands');
+    for (const z of [-1000, -400, 0, 420, 900]) expect(Math.abs(groundHeight(0, z))).toBeLessThan(12); // the road runs along the valley floor
+    expect(groundHeight(-250, 0)).toBeLessThan(15); // wide open at the village
+    expect(groundHeight(-250, 420)).toBeGreaterThan(60); // the pass is pinched: rock close to the road
+    expect(groundHeight(450, 200)).toBeGreaterThan(60); // and mountains either side
     setTerrain('desert');
     expect(groundHeight(0, 0)).toBeCloseTo(desertTown, 5);
     expect(FLATS.length).toBe(3);
