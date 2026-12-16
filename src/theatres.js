@@ -99,6 +99,21 @@ export const WEATHER = {
   snow: { dT: -16, hum: 88, gale: 1.2, fog: { color: '#c9d0d6', near: 40, far: 800 }, sun: 0.55, hemi: 1.05, sky: ['#a8b2bb', '#cfd5da'], precip: 'snow', amt: 0.8, snow: 1, see: 0.6, thermalFar: 2.5 },
   // a blizzard: the wind up, the snow driving past, a hundred metres of view
   blizzard: { dT: -26, hum: 85, gale: 3.2, fog: { color: '#d3d8dc', near: 15, far: 380 }, sun: 0.5, hemi: 1.05, sky: ['#bcc4ca', '#d3d8dc'], precip: 'snow', amt: 1, snow: 1, wind: [9, 4], see: 0.35, thermalFar: 4 },
+  // ---- more kinds of rain and snow ----
+  // drizzle: a fine, slow mist of rain; damp, not drenching
+  drizzle: { dT: -3, hum: 88, gale: 0.7, fog: { color: '#a3abb0', near: 90, far: 1250 }, sun: 0.5, hemi: 0.95, sky: ['#7f898f', '#a9b0b2'], precip: 'rain', amt: 0.5, wet: 0.7, wind: [-1, 0], look: { len: 0.35, alpha: 0.2, speed: 9, loud: 0.45 }, see: 0.85, thermalFar: 2 },
+  // a downpour: heavy, driving rain in long streaks; the ground runs
+  downpour: { dT: -6, hum: 98, gale: 2.2, fog: { color: '#737c82', near: 35, far: 620 }, sun: 0.3, hemi: 0.75, sky: ['#565e64', '#868e92'], precip: 'rain', amt: 1, wet: 1, wind: [-5, -2], look: { len: 1.7, alpha: 0.42, speed: 32, loud: 1 }, see: 0.5, thermalFar: 3 },
+  // sleet: rain and wet snow together, lying as slush
+  sleet: { dT: -12, hum: 92, gale: 1.6, fog: { color: '#aab2b7', near: 50, far: 850 }, sun: 0.45, hemi: 0.95, sky: ['#8d979e', '#b3babe'], precip: 'sleet', amt: 0.85, wet: 1, snow: 0.6, slush: 1, wind: [-4, -1], look: { len: 0.55, alpha: 0.28, speed: 15, fall: 4.5, flake: 0.7, sway: 0.4 }, see: 0.6, thermalFar: 2.5 },
+  // freezing rain: rain that freezes where it lands, glazing the road and everything else with ice
+  freezingrain: { dT: -16, hum: 96, gale: 1, fog: { color: '#b4bcc0', near: 70, far: 1000 }, sun: 0.4, hemi: 0.95, sky: ['#8a949b', '#b0b7ba'], precip: 'rain', amt: 0.6, wet: 1, glaze: 1, wind: [-2, -1], look: { len: 0.7, alpha: 0.3, speed: 17, loud: 0.6 }, see: 0.75, thermalFar: 2.5 },
+  // hail: stones bouncing off the hull among the rain, white on the ground
+  hail: { dT: -8, hum: 90, gale: 2, fog: { color: '#5d666c', near: 40, far: 720 }, sun: 0.28, hemi: 0.7, sky: ['#3a4248', '#6a737a'], precip: 'hail', amt: 0.9, wet: 0.8, snow: 0.35, wind: [-7, -3], see: 0.6, thermalFar: 3 },
+  // flurries: a few big flakes drifting down, nothing lying
+  flurries: { dT: -14, hum: 75, gale: 0.8, fog: { color: '#cdd3d8', near: 120, far: 1300 }, sun: 0.65, hemi: 1.1, sky: ['#aab4bd', '#d3d8dc'], precip: 'snow', amt: 0.3, snow: 0.35, look: { flake: 1.5, fall: 1.0, sway: 1.6 }, see: 0.9, thermalFar: 2 },
+  // heavy wet snow: big flakes falling fast and sticking, the going slushy
+  wetsnow: { dT: -14, hum: 95, gale: 1.3, fog: { color: '#bfc6cb', near: 30, far: 650 }, sun: 0.4, hemi: 1.0, sky: ['#9aa4ac', '#c4cacf'], precip: 'snow', amt: 1, snow: 0.9, slush: 1, look: { flake: 2.0, fall: 2.6, sway: 0.5 }, see: 0.45, thermalFar: 3 },
   overcast: { dT: -3, hum: 70, fog: { color: '#a9b0b2', near: 200, far: 1500 }, sun: 0.55, hemi: 1.05, sky: ['#8f99a3', '#b4b9ba'] },
   dusk: { dT: -6, heat: 0.5, fog: { color: '#a07d62', near: 200, far: 1400 }, sun: 0.6, hemi: 0.8, sky: ['#3e4e73', '#d08a5a'] },
 };

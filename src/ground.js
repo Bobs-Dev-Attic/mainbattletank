@@ -14,6 +14,8 @@ export const SURFACES = {
   gravel: { name: 'GRAVEL', grip: 0.9, top: 0.95, mark: '#565044', alpha: 0.3, life: 0 },
   mud: { name: 'MUD', grip: 0.55, top: 0.68, mark: '#33291e', alpha: 0.8, life: 0 },
   snow: { name: 'SNOW', grip: 0.7, top: 0.85, mark: '#7b8892', alpha: 0.55, life: 0 },
+  slush: { name: 'SLUSH', grip: 0.62, top: 0.78, mark: '#4c5256', alpha: 0.6, life: 0 },
+  ice: { name: 'ICE', grip: 0.3, top: 0.6, mark: '#8fa0aa', alpha: 0.35, life: 0 },
   rock: { name: 'ROCK', grip: 0.9, top: 0.95, mark: '#4c4a46', alpha: 0.16, life: 90 },
 };
 
@@ -27,8 +29,10 @@ export const SURFACES = {
  */
 export function surfaceKind(q) {
   const k = dryKind(q);
+  // freezing rain glazes everything (but the river); slush is wet snow lying
+  if (q.glaze && !q.water && !q.ford) return 'ice';
   // snow lies over everything but bare rock and the river; rain turns sand and dirt to mud
-  if (q.snow && k !== 'rock' && !q.water && !q.ford) return 'snow';
+  if (q.snow && k !== 'rock' && !q.water && !q.ford) return q.slush ? 'slush' : 'snow';
   if (q.rain > 0.5) { if (k === 'sand') return 'wetsand'; if (k === 'packed' || k === 'grass') return 'mud'; }
   return k;
 }
