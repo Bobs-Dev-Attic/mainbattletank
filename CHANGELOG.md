@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.38.1
+- New sounds for engine trouble (the engine dying when it overheats or freezes, and starting again),
+  the crew hammering at repairs, a tank hitting a concrete barrier, and a dust devil passing.
+- The crew's lines now have their own voice slots too: engine warnings and restarts, repair
+  progress, "not while we are under fire", low morale, and the ice cracking. They show on screen
+  as before, and play the recording when one is dropped in.
+
 ## 0.38.0
 - Great dunes in the far desert: long sand ridges up to 24 m high, a gentle climb on the windward
   side and a steep drop on the lee. A whole tank can hide behind one.

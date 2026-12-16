@@ -123,7 +123,7 @@ export class Ice {
       if (u.iceT > 0.25 && u.iceT - dt <= 0.25 && this.creak <= 0) {
         this.creak = 3;
         play('ice_crack', { at: { x: st.x, y: st.y, z: st.z }, ref: 40, vol: 0.5 });
-        if (u === g.player) g.say('ICE IS CRACKING UNDER US! GET OFF IT!', 'radio');
+        if (u === g.player) g.radioCall('ICE IS CRACKING UNDER US! GET OFF IT!', 'vo_crew_ice_cracking');
       }
       if (u.iceT > 1) {
         u.iceT = 0;

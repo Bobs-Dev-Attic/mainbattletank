@@ -371,7 +371,7 @@ export class Game {
     if (!C || this.ended) return;
     this.morale += (this.moraleBase - this.morale) * Math.min(1, dt * 0.01);
     const band = this.morale < 0.3 ? 4 : this.morale < 0.45 ? 3 : this.morale < 0.62 ? 2 : 1;
-    if (band > this.moraleSaid && band >= 3 && this.running) this.say(band === 4 ? "CREW: WE CAN'T TAKE MUCH MORE OF THIS!" : 'CREW: MORALE IS LOW.', 'radio');
+    if (band > this.moraleSaid && band >= 3 && this.running) this.radioCall(band === 4 ? "CREW: WE CAN'T TAKE MUCH MORE OF THIS!" : 'CREW: MORALE IS LOW.', band === 4 ? 'vo_crew_morale_broken' : 'vo_crew_morale_low');
     this.moraleSaid = band;
     for (const u of this.squad.tanks()) {
       if (!u.alive) continue;
@@ -379,7 +379,7 @@ export class Game {
       u.strain = u.strain || 0;
       if (st.stall > 0) {
         st.stall -= dt; u.strain = Math.max(0, u.strain - dt * 0.06);
-        if (st.stall <= 0) { st.stall = 0; if (u === this.player) this.say('DRIVER: ENGINE IS BACK. WE ARE MOVING.', 'radio'); }
+        if (st.stall <= 0) { st.stall = 0; if (u === this.player) { this.radioCall('DRIVER: ENGINE IS BACK. WE ARE MOVING.', 'vo_engine_back'); play('engine_start', { vol: 0.7 }); } }
         continue;
       }
       const moving = Math.abs(st.speed) > 1;
@@ -391,13 +391,14 @@ export class Game {
       if (u.strain > 0.7 && !u.warned) {
         u.warned = true;
         const t = hot ? 'ENGINE TEMPERATURE IS CLIMBING. EASE OFF!' : 'THE OIL IS THICKENING. KEEP HER MOVING!';
-        if (u === this.player) this.report(`DRIVER: ${t}`, null); else this.say(`${u.name}: ${hot ? 'ENGINE RUNNING HOT' : 'ENGINE ICING UP'}.`, 'radio');
+        if (u === this.player) this.report(`DRIVER: ${t}`, hot ? 'vo_engine_warn_hot' : 'vo_engine_warn_cold'); else this.say(`${u.name}: ${hot ? 'ENGINE RUNNING HOT' : 'ENGINE ICING UP'}.`, 'radio');
       }
       if (u.strain < 0.4) u.warned = false;
       if (u.strain >= 1) {
         st.stall = hot ? 14 : 18; u.strain = 0.8; u.warned = false;
-        if (u === this.player) this.report(hot ? 'DRIVER: ENGINE HAS OVERHEATED! SHUTTING DOWN TO COOL!' : 'DRIVER: THE ENGINE HAS FROZEN! TRYING TO RESTART!', null);
+        if (u === this.player) this.report(hot ? 'DRIVER: ENGINE HAS OVERHEATED! SHUTTING DOWN TO COOL!' : 'DRIVER: THE ENGINE HAS FROZEN! TRYING TO RESTART!', hot ? 'vo_engine_overheated' : 'vo_engine_frozen');
         else this.say(`${u.name}: ${hot ? 'OVERHEATED' : 'FROZEN UP'}, STOPPED FOR A MINUTE.`, 'radio');
+        play('engine_stall', { at: { x: st.x, y: st.y, z: st.z }, ref: 60, vol: 1 });
         this.effects.burn(u.model.turret, 6, 0.3);
       }
     }
@@ -436,12 +437,12 @@ export class Game {
     if (!P.alive) return;
     const n = this.repairNeeds(P);
     if (!n.hull && !n.track && !n.turret) { this.say(P.hp >= P.maxHp - 1 ? 'CREW: NOTHING TO FIX.' : 'CREW: THAT IS AS GOOD AS WE CAN GET IT IN THE FIELD.'); return; }
-    if (Math.abs(P.st.speed) > 0.8) { this.say('DRIVER: WE HAVE TO STOP FIRST.'); return; }
-    if (this.time - this.hitAt < 5) { this.say('CREW: NOT WHILE WE ARE UNDER FIRE!'); return; }
+    if (Math.abs(P.st.speed) > 0.8) { this.radioCall('DRIVER: WE HAVE TO STOP FIRST.', 'vo_crew_stop_first'); return; }
+    if (this.time - this.hitAt < 5) { this.radioCall('CREW: NOT WHILE WE ARE UNDER FIRE!', 'vo_crew_under_fire'); return; }
     if (c.drv === 'squad') c.drv = 'stop';
     this.repair = { t: 0, unit: P };
     this.fixers.start(P);
-    this.say('CREW: ON IT. HOLD STILL.', 'radio');
+    this.radioCall('CREW: ON IT. HOLD STILL.', 'vo_crew_on_it');
     this.squad.buttons();
   }
 
@@ -462,10 +463,10 @@ export class Game {
     P.strain = Math.max(0, (P.strain || 0) - dt * 0.08); // the crew sees to the engine too
     const n = this.repairNeeds(P);
     if (n.hull) P.hp = Math.min(P.maxHp * REPAIR_CAP, P.hp + P.maxHp * 0.02 * dt);
-    if (n.track && R.t > 10) { P.st.mobility = 1; this.say('DRIVER: THE TRACK IS BACK ON.', 'radio'); }
-    if (n.turret && R.t > 16) { P.spec = { ...P.spec, turretRate: SPECS[P.kind].turretRate }; this.say('GUNNER: TURRET DRIVE IS WORKING.', 'radio'); }
+    if (n.track && R.t > 10) { P.st.mobility = 1; this.radioCall('DRIVER: THE TRACK IS BACK ON.', 'vo_crew_track_back'); }
+    if (n.turret && R.t > 16) { P.spec = { ...P.spec, turretRate: SPECS[P.kind].turretRate }; this.radioCall('GUNNER: TURRET DRIVE IS WORKING.', 'vo_crew_turret_ok'); }
     const m = this.repairNeeds(P);
-    if (!m.hull && !m.track && !m.turret) { this.repair = null; this.fixers.stop(); this.say(`CREW: REPAIRS DONE. HULL AT ${Math.round(100 * P.hp / P.maxHp)}%.`, 'radio'); this.squad.buttons(); }
+    if (!m.hull && !m.track && !m.turret) { this.repair = null; this.fixers.stop(); this.radioCall(`CREW: REPAIRS DONE. HULL AT ${Math.round(100 * P.hp / P.maxHp)}%.`, 'vo_crew_repairs_done'); this.squad.buttons(); }
     else if (Math.floor((R.t - dt) / 0.5) !== Math.floor(R.t / 0.5)) this.squad.buttons();
   }
 
@@ -1524,7 +1525,8 @@ export class Game {
           const back = Math.sign(A.speed) || 1;
           A.x -= Math.sin(A.heading) * back * Math.max(0.4, Math.abs(A.speed) * dt * 1.8);
           A.z -= Math.cos(A.heading) * back * Math.max(0.4, Math.abs(A.speed) * dt * 1.8);
-          if (Math.abs(A.speed) > 2 && a === this.player) { this.crew.shake = 0.5; play('crush', { vol: 0.6 }); }
+          if (Math.abs(A.speed) > 2 && a === this.player) this.crew.shake = 0.5;
+          if (Math.abs(A.speed) > 2) play('barrier_hit', { at: { x: A.x, y: A.y, z: A.z }, ref: 40, vol: 0.9 });
           A.speed *= -0.2;
         } else if (b.wall && this.phys && Math.abs(A.speed) > 1.5) {
           // driving into a wall: it turns to brickwork, and the hull ploughs the bricks out ahead

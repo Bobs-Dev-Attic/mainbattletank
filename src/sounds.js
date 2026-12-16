@@ -198,6 +198,25 @@ export const SOUNDS = [
   { id: 'thunder_crack', sec: 5, since: '0.27.0', was: 'explosion_big', prompt: 'a close lightning strike: a sharp tearing crack and a huge thunderclap, then a long deep rolling rumble across an open valley' },
   { id: 'ice_crack', sec: 2, since: '0.37.0', was: 'crush', prompt: 'ice on a frozen river cracking and giving way under a heavy tank: a sharp groaning crack that runs away across the surface, then a heavy splash and plates of ice grinding together' },
   { id: 'thunder_roll', sec: 8, since: '0.27.0', was: 'wind', prompt: 'distant thunder, a long low rolling rumble that swells and fades over several seconds, heavy storm, far away' },
+  // ---- engine trouble, repairs, barriers, dust devils (0.38.1) ----
+  { id: 'engine_stall', sec: 3, since: '0.38.1', prompt: 'M1 Abrams gas turbine engine dying: the jet whine falling away in pitch with a coughing sputter, a last clank, then silence and a metallic tick as it cools, outdoors, close' },
+  { id: 'repair_work', sec: 2, since: '0.38.1', prompt: 'two soldiers repairing a tank in the field: a hammer ringing on steel, a wrench ratcheting, a short burst of cutting torch hiss, grunts of effort, outdoors' },
+  { id: 'barrier_hit', sec: 1.5, since: '0.38.1', was: 'crush', prompt: 'a heavy tank running into a concrete anti-tank barrier: a deep dull concrete thud, steel hull groan, a scrape and a shower of gravel, close' },
+  { id: 'dust_devil', sec: 8, since: '0.38.1', prompt: 'a dust devil passing in a desert: a rising and falling hollow whirl of wind with hissing sand and the rattle of small debris, outdoors, no voices' },
+  { id: 'vo_engine_warn_hot', sec: 3, voice: true, since: '0.38.1', prompt: 'male US Army tank driver over intercom, urgent: "Engine temperature is climbing, ease off!"' },
+  { id: 'vo_engine_warn_cold', sec: 3, voice: true, since: '0.38.1', prompt: 'male US Army tank driver over intercom, urgent: "The oil is thickening, keep her moving!"' },
+  { id: 'vo_engine_overheated', sec: 3.5, voice: true, since: '0.38.1', prompt: 'male US Army tank driver over intercom, alarmed: "Engine has overheated! Shutting down to cool!"' },
+  { id: 'vo_engine_frozen', sec: 3.5, voice: true, since: '0.38.1', prompt: 'male US Army tank driver over intercom, alarmed: "The engine has frozen! Trying to restart!"' },
+  { id: 'vo_engine_back', sec: 3, voice: true, since: '0.38.1', prompt: 'male US Army tank driver over intercom, relieved: "Engine is back. We are moving."' },
+  { id: 'vo_crew_on_it', sec: 2.5, voice: true, since: '0.38.1', prompt: 'male US Army tank crewman over intercom: "On it. Hold still." (the crew going out to repair)' },
+  { id: 'vo_crew_stop_first', sec: 2.5, voice: true, since: '0.38.1', prompt: 'male US Army tank driver over intercom: "We have to stop first."' },
+  { id: 'vo_crew_under_fire', sec: 2.5, voice: true, since: '0.38.1', prompt: 'male US Army tank crewman over intercom, sharp: "Not while we are under fire!"' },
+  { id: 'vo_crew_track_back', sec: 2.5, voice: true, since: '0.38.1', prompt: 'male US Army tank driver over intercom, pleased: "The track is back on."' },
+  { id: 'vo_crew_turret_ok', sec: 2.5, voice: true, since: '0.38.1', prompt: 'male US Army tank gunner over intercom: "Turret drive is working."' },
+  { id: 'vo_crew_repairs_done', sec: 3, voice: true, since: '0.38.1', prompt: 'male US Army tank crewman over intercom: "Repairs done." (the hull percentage is shown on screen, not spoken)' },
+  { id: 'vo_crew_morale_low', sec: 2.5, voice: true, since: '0.38.1', prompt: 'male US Army tank crewman over intercom, tired and flat: "Morale is low."' },
+  { id: 'vo_crew_morale_broken', sec: 3, voice: true, since: '0.38.1', prompt: 'male US Army tank crewman over intercom, near panic: "We can\'t take much more of this!"' },
+  { id: 'vo_crew_ice_cracking', sec: 3, voice: true, since: '0.38.1', prompt: 'male US Army tank driver over intercom, shouting: "Ice is cracking under us! Get off it!"' },
 ];
 
 // ---- civilians (src/infantry.js thinkCiv, game.civVoice) ----

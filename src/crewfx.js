@@ -5,6 +5,7 @@
 import { makeSoldier } from './models.js';
 import { poseFor, applyPose, NPOSE } from './infantry.js';
 import { groundHeight } from './terrain.js';
+import { play } from './audio.js';
 
 const TAU = Math.PI * 2;
 
@@ -67,6 +68,7 @@ export class RepairCrew {
         if (Math.random() < dt * 3 && this.game.effects.sparks) {
           const w = u.world(m.at[0] * 0.7, 0.5, m.at[1] + (m.job ? 0 : 0.3));
           this.game.effects.sparks({ x: w.x, y: w.y, z: w.z }, { x: 0, y: 1, z: 0 }, 5);
+          if (!m.sndT || this.game.time - m.sndT > 1.6) { m.sndT = this.game.time; play('repair_work', { at: { x: w.x, y: w.y, z: w.z }, ref: 20, vol: 0.8 }); }
         }
       }
       poseFor(state, { ph: m.ph, t: m.t, seed: m.seed, job: m.job }, m.P);
