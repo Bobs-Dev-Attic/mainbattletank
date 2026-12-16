@@ -23,6 +23,7 @@ import { WEATHER } from './theatres.js';
 import { Physics, physicsReady } from './physics.js';
 import { Squad } from './squad.js';
 import { Recon } from './recon.js';
+import { Ice, iceThickness } from './ice.js';
 import { RepairCrew } from './crewfx.js';
 import { climateOf, moraleBase, moraleSlack } from './climate.js';
 import { Support } from './support.js';
@@ -75,6 +76,7 @@ export class Game {
     if (this.phys) this.phys.host = this;
     this.squad = new Squad(this);
     this.recon = new Recon(this);
+    this.ice = new Ice(this);
     this.fixers = new RepairCrew(this);
     this.hud = new Hud(this);
     this.support = new Support(this);
@@ -127,6 +129,7 @@ export class Game {
     this.precip.set(null);
     this.devils.set(null);
     this.recon.clear();
+    this.ice.clear();
     this.fixers.clear();
     if (this.phys) this.phys.clear();
     this.world.reset();
@@ -289,6 +292,7 @@ export class Game {
     this.morale = this.moraleBase;
     this.moraleSaid = 0;
     this.world.setWeather(this.weather, this.climate.vis);
+    this.ice.set(iceThickness(this.climate.temp));
     this.precip.set(this.weather);
     this.devils.set(this.weather);
     this.world.treefx.attach(this);
@@ -312,7 +316,8 @@ export class Game {
     play('engine_start', { vol: 0.8 });
     this.say(this.mission.brief.split('.')[0].toUpperCase() + '.', 'radio');
     const C = this.climate;
-    if (C.temp <= -5) setTimeout(() => this.running && this.say(`CREW: ${C.temp}°C OUT THERE. KEEP MOVING OR THE ENGINE WILL FREEZE.`), 4000);
+    if (C.temp <= -5) setTimeout(() => this.running && this.say(`CREW: ${C.temp}°C OUT THERE. KEEP MOVING OR THE ENGINE WILL FREEZE.${this.ice.thick > 0 ? ' THE RIVER IS FROZEN, ' + Math.round(this.ice.thick * 100) + ' CM OF ICE.' : ''}`), 4000);
+    else if (this.ice.thick > 0 && C.temp > -5) setTimeout(() => this.running && this.say(`CREW: THE RIVER HAS FROZEN, ABOUT ${Math.round(this.ice.thick * 100)} CM OF ICE. DON'T TRUST IT.`), 4000);
     else if (C.temp >= 38) setTimeout(() => this.running && this.say(`CREW: ${C.temp}°C. WATCH THE ENGINE TEMPERATURE.`), 4000);
     else if (C.vis < 0.75) setTimeout(() => this.running && this.say(`CREW: ${C.hum}% HUMIDITY. THE AIR IS THICK, VISIBILITY IS DOWN.`), 4000);
   }
@@ -557,6 +562,7 @@ export class Game {
     this.succession();
     this.airAndCrews(dt);
     this.fixers.update(dt);
+    this.ice.update(dt);
     this.recon.update(dt);
     if (c.station === 'squad') this.squad.buttons();
     this.repairs(dt);
@@ -1207,6 +1213,7 @@ export class Game {
 
   blast(P, r, dmg, by, exclude) {
     this.shockwave(P, r, dmg, by);
+    this.ice.blast(P, r, dmg);
     if (this.phys) this.phys.blast(P, Math.min(r * 0.5, 6), 3 + dmg / 50); // brickwork already down
     // buildings: the blast's share, by how close the nearest wall is
     for (const b of this.world.buildings) {

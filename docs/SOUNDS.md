@@ -4,7 +4,7 @@ Every sound in the game is synthesized as a placeholder until a recording replac
 one, put a file named after its id in `public/sfx/`: `main_gun.mp3` (or `.ogg`, `.wav`, `.flac`,
 `.m4a`). For variety, give several takes as `main_gun_01.mp3`, `main_gun_02.mp3`…: each time the
 sound plays, one is picked at random. Rebuild (or restart `npm run dev`) and the game uses them;
-the menu says how many of the 228 sounds are recordings.
+the menu says how many of the 229 sounds are recordings.
 
 Making them in ComfyUI: the prompts below are starting points for a text-to-audio model (Stable
 Audio Open, for instance). Tips:
@@ -29,6 +29,7 @@ is still what plays for the old use, but the new weapon only sounds like it unti
 | id | since | stood in for | status |
 | --- | --- | --- | --- |
 | `thunder_roll` | 0.27.0 | `wind` | needs a recording |
+| `ice_crack` | 0.37.0 | `crush` | needs a recording |
 | `thunder_crack` | 0.27.0 | `explosion_big` | needs a recording |
 | `rain` | 0.27.0 | `wind` | needs a recording |
 | `vo_af_contact` | 0.25.0 | nothing (silent, the words show on screen) | needs a recording |
@@ -232,6 +233,7 @@ is still what plays for the old use, but the new weapon only sounds like it unti
 | `vo_af_contact` | voice | 3 s | placeholder | male soldier on military radio, urgent: "Contact! Soviet armour in the valley!", radio filter |
 | `rain` | loop | 10 s | placeholder | steady heavy rain falling on a tank hull and wet ground, hiss of drops, patter on steel, no thunder, seamless loop |
 | `thunder_crack` | one-shot | 5 s | placeholder | a close lightning strike: a sharp tearing crack and a huge thunderclap, then a long deep rolling rumble across an open valley |
+| `ice_crack` | one-shot | 2 s | placeholder | ice on a frozen river cracking and giving way under a heavy tank: a sharp groaning crack that runs away across the surface, then a heavy splash and plates of ice grinding together |
 | `thunder_roll` | one-shot | 8 s | placeholder | distant thunder, a long low rolling rumble that swells and fades over several seconds, heavy storm, far away |
 | `civ_laugh_m` | one-shot | 1.5 s | placeholder | man laughing heartily at a joke, outdoors in a street, no words |
 | `civ_laugh_f` | one-shot | 1.5 s | placeholder | woman laughing warmly, outdoors in a street, no words |

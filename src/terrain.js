@@ -279,14 +279,31 @@ export function vertexHeight(i, j) {
 /** The drawn ground's height at (x, z): the triangle under the point, exactly as meshed.
  *  Each cell is split along its (i, j)–(i+1, j+1) diagonal. */
 export function groundHeight(x, z, y) {
-  const h = gridHeight(x, z);
+  let h = gridHeight(x, z);
   if (active !== 'hills') return h;
   // a bridge is solid: its deck, its ramps' earth fill and its piers stand up out of the ground
   // as high as the deck, the parapets higher still; only under the arches does something down in
   // the river (y well below the deck) keep to the bed
   const B = bridgeAt(x, z, y);
-  if (!B || B.deck < h - 0.2) return h;
-  return Math.max(h, B.deck + (B.edge ? PARAPET.h : 0));
+  if (B && B.deck >= h - 0.2) h = Math.max(h, B.deck + (B.edge ? PARAPET.h : 0));
+  // frozen river: standing on the ice, not the bed (ice.js)
+  if (ICE.on) {
+    const li = iceAt(x, z);
+    if (li !== null && li > h && (y === undefined || y > li - 0.8)) h = li;
+  }
+  return h;
+}
+
+/** The river's ice (ice.js): on when it has frozen, the tiles broken so far. */
+export const ICE = { on: false, broken: new Set() };
+export const TILE = 6;
+export const iceKey = (x, z) => (Math.floor(x / TILE) + 512) * 2048 + Math.floor(z / TILE) + 512;
+/** The height of the ice at (x, z), or null where there is none (no river, not frozen, broken). */
+export function iceAt(x, z) {
+  if (!ICE.on || active !== 'hills') return null;
+  const xc = (Math.floor(x / TILE) + 0.5) * TILE, zc = (Math.floor(z / TILE) + 0.5) * TILE;
+  if (Math.abs(xc - riverX(zc)) >= RIVER_HALF || ICE.broken.has(iceKey(x, z))) return null;
+  return riverLevel(zc) + 0.06;
 }
 
 /** The sampled ground alone, without the bridges. */
