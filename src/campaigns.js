@@ -555,7 +555,7 @@ export const CAMPAIGN_MISSIONS = {
   yu_bridge: {
     name: 'THE STONE BRIDGE',
     brief: 'Bosnia. The old stone bridge north of the checkpoint is the only crossing for twenty kilometres. A militia with armour is coming down off the eastern hills to take it. Hold the west bank: if enemy armour gets across, the valley is open.',
-    theatre: 'balkans', weather: 'overcast', station: 'gunner', support: true,
+    theatre: 'balkans', weather: 'rain', station: 'gunner', support: true,
     setup(g) {
       const b = (g.bridge = bridges()[0]);
       const x = b.x - 70, z = b.z0 - 20;
@@ -582,7 +582,7 @@ export const CAMPAIGN_MISSIONS = {
   yu_bridge2: {
     name: 'THE LOWER BRIDGE',
     brief: 'The militia has swung south and is coming for the lower bridge, out of the western hills. This time you have the guns (ARTY) and the A-10 and Apache to help. Hold the east bank; don\'t let anything cross.',
-    theatre: 'balkans', weather: 'overcast', station: 'commander', support: { arty: 'paladin', air: ['a10', 'apache'] },
+    theatre: 'balkans', weather: 'thunderstorm', station: 'commander', support: { arty: 'paladin', air: ['a10', 'apache'] },
     setup(g) {
       const b = (g.bridge = bridges()[1]);
       platoon(g, b.x + 70, b.z0 + 15, -Math.PI / 2, 3);
@@ -608,7 +608,7 @@ export const CAMPAIGN_MISSIONS = {
   yu_pass: {
     name: 'THE HIGH PASS',
     brief: 'The valley road climbs to a narrow pass at its northern end. A column is coming through it, armour, trucks and infantry, and the pass is the one place it can be stopped. Hold the choke point at the head of the valley; if they break through to the south, it is over.',
-    theatre: 'balkans', weather: 'fog', station: 'gunner', support: true,
+    theatre: 'balkans', weather: 'snow', station: 'gunner', support: true,
     setup(g) {
       platoon(g, -20, 760, Math.PI, 3);
       g.squad.mode = 'hold'; g.squad.formation = 'line';
@@ -742,7 +742,7 @@ export const CAMPAIGN_MISSIONS = {
   af_firebase: {
     name: 'OPERATION MAGISTRAL',
     brief: 'The Soviets hold the village at the centre of the valley as a firebase: dug-in tanks, BMPs, technicals and infantry on the roofs, and the Hinds are parked there. Drive up the valley, break the firebase and shoot down the gunships when they lift. Spare the villagers.',
-    theatre: 'afghanistan', weather: 'dusk', station: 'gunner', support: true,
+    theatre: 'afghanistan', weather: 'snow', station: 'gunner', support: true,
     setup(g) {
       platoon(g, 0, -760, 0, 4);
       for (const [k, x, z] of [['enemyTank', -70, 70], ['enemyTank', 80, 90], ['enemyTank', 10, 140], ['ifv', -110, 20], ['ifv', 120, 30], ['ifv', -20, 20]]) enemy(g, k, x, z, null, Math.PI).holdFire = true;
