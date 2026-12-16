@@ -80,6 +80,18 @@ export class Squad {
     this.buttons();
   }
 
+  /** The nearest enemy the platoon has seen in the last few seconds (within 2500 m), or null. */
+  contact() {
+    const g = this.game, L = this.leader;
+    let best = null, bd = 2500;
+    for (const [e, at] of this.seen) {
+      if (!e.alive || !e.st || g.time - at > 5) continue;
+      const d = Math.hypot(e.st.x - L.st.x, e.st.z - L.st.z);
+      if (d < bd) { bd = d; best = e; }
+    }
+    return best;
+  }
+
   get leader() { return this.game.player; }
 
   /** The platoon's tanks (not the convoy or fire support), the ones the player can lead. */
@@ -230,9 +242,23 @@ export class Squad {
         if (d < 45) { this.route.shift(); this.wp = this.route[0]; g.say(`PLATOON, NEXT WAYPOINT. ${this.route.length} TO GO.`, 'radio'); }
       }
       const h = this.wp.heading;
+      // bounding overwatch: with the enemy about, half the wingmen halt and cover while the rest
+      // move up, and they swap every little while
+      const foe = this.contact();
+      const tanksMoving = wing.filter((u) => u.alive && u.kind === 'abrams');
+      const bounding = !!foe && tanksMoving.length >= 2;
+      if (bounding && !this.bounding) { this.boundAt = now; this.boundSet = 0; g.say('BOUNDING OVERWATCH.', 'radio'); }
+      if (bounding && now - this.boundAt > 12) { this.boundSet ^= 1; this.boundAt = now; }
+      this.bounding = bounding;
       this.members.forEach((u, i) => {
         if (u === L && g.crew.drv !== 'squad') return;
         const [r, f] = F[i];
+        const j = tanksMoving.indexOf(u);
+        if (bounding && j >= 0 && (j + this.boundSet) % 2 === 0) {
+          // covering: stay put, nose to the enemy
+          u.dest = { x: u.st.x, z: u.st.z, speed: 0, heading: Math.atan2(foe.st.x - u.st.x, foe.st.z - u.st.z) };
+          return;
+        }
         u.dest = slot(this.wp.x, this.wp.z, h, r, f);
         u.dest.speed = this.speed;
         u.dest.heading = h;
