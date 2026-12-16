@@ -6,6 +6,7 @@
 import * as THREE from 'three';
 import { SPECS, createVehicle, drive, aimTurret, gunWorld, hullToWorld } from './vehicle.js';
 import { AbramsModel, EnemyTankModel, IfvModel, TruckModel } from './models.js';
+import { CivModel } from './civmodels.js';
 import { groundHeight, lineOfSight } from './terrain.js';
 import { AMMO, superElevation, flightTime } from './ballistics.js';
 import { hitBuilding } from './world.js';
@@ -35,7 +36,8 @@ export const TECHNICALS = {
 const TRUCK_PAINT = ['#d9d2bf', '#b8a27a', '#8a3a2a', '#5e6a4a', '#3e5a78', '#9a9488'];
 
 // how wide a track's (or a tyre's) print is, m
-const TREAD = { abrams: 0.64, enemyTank: 0.58, ifv: 0.45, truck: 0.3 };
+const TREAD = { abrams: 0.64, enemyTank: 0.58, ifv: 0.45, truck: 0.3, pickup: 0.25, humvee: 0.3, boxtruck: 0.3, semi: 0.35 };
+const CIVS = new Set(['humvee', 'pickup', 'boxtruck', 'semi']);
 // how much dust each ground throws up behind a vehicle
 const DUSTY = { sand: 1.3, packed: 1, road: 0.7, rock: 0.5, gravel: 0.2, grass: 0.25, wetsand: 0, mud: 0 };
 
@@ -56,11 +58,12 @@ export class Unit {
     this.name = name || (this.variant ? TECHNICALS[this.variant].name : this.spec.name);
     this.st = createVehicle(this.spec, x, z, heading, groundHeight);
     this.st.aimYaw = heading;
-    this.model = kind === 'abrams' ? new AbramsModel() : kind === 'enemyTank' ? new EnemyTankModel(this.spec) : kind === 'ifv' ? new IfvModel(this.spec) : new TruckModel(this.spec, this.variant, this.paint);
+    if (CIVS.has(kind)) this.civ = { variant: o.variant, paint: o.paint, trailer: o.trailer };
+    this.model = this.civ ? new CivModel(this.spec, kind, o.variant, o.paint, o.trailer) : kind === 'abrams' ? new AbramsModel() : kind === 'enemyTank' ? new EnemyTankModel(this.spec) : kind === 'ifv' ? new IfvModel(this.spec) : new TruckModel(this.spec, this.variant, this.paint);
     game.world.scene.add(this.model.root);
     this.hp = this.spec.hp; this.maxHp = this.spec.hp;
     this.alive = true; this.wreckHittable = false;
-    this.arms = this.variant ? TECHNICALS[this.variant].arms : ARMS[kind];
+    this.arms = this.variant ? TECHNICALS[this.variant].arms : ARMS[kind] || ARMS.truck;
     this.reload = 0; this.burstLeft = 0; this.burstT = 0;
     this.mgT = 0;
     this.input = { throttle: 0, steer: 0, brake: false };
@@ -247,7 +250,7 @@ export class Unit {
     let best = null, bestScore = Infinity;
     const range = this.arms.range;
     for (const u of g.units) {
-      if (!u.alive || u.side === this.side || u.inert && this.side === 'red') continue;
+      if (!u.alive || u.side === this.side || u.side === 'civ' || u.inert && this.side === 'red') continue;
       const d = Math.hypot(u.st.x - st.x, u.st.z - st.z);
       if (d > range || !g.seen(u, d, this.side, range)) continue;
       // threats first: tanks, then fighting vehicles

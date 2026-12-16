@@ -4,7 +4,7 @@
 export const THEATRES = {
   // the desert of the training area, the battles and Desert Storm
   desert: {
-    terrain: 'desert', name: 'DESERT', heat: 1, devils: 3, climate: { temp: 34, hum: 15 },
+    terrain: 'desert', name: 'DESERT', heat: 1, devils: 3, climate: { temp: 34, hum: 15 }, traffic: 5,
     ground: { a: '#c9ad78', b: '#bda06b', low: '#a59a68', rock: '#9b8464', road: '#a68a62', crest: '#d6bd8c' },
     sky: { top: '#5f8cbf', horizon: '#d8cdb4' }, fog: { color: '#cdbfa2', near: 300, far: 2300 },
     hemi: ['#e4ecf4', '#8a7450', 1.25], sun: ['#fff0d8', 2.7],
@@ -28,7 +28,7 @@ export const THEATRES = {
   },
   // a city on the Indian Ocean: dense, poor, burning
   mogadishu: {
-    terrain: 'coast', name: 'MOGADISHU', climate: { temp: 31, hum: 78 },
+    terrain: 'coast', name: 'MOGADISHU', traffic: 4, climate: { temp: 31, hum: 78 },
     ground: { a: '#c8a77a', b: '#bb9a6c', low: '#d9c49a', rock: '#a08566', road: '#8f7457', crest: '#d2b98c' },
     sky: { top: '#6d8fb0', horizon: '#cdbfa8' }, fog: { color: '#b8aa94', near: 150, far: 1300 },
     hemi: ['#e8e2d6', '#7a6248', 1.2], sun: ['#ffe8c8', 2.5],
@@ -43,7 +43,7 @@ export const THEATRES = {
   },
   // the Balkans: wooded hills, a river, red-roofed villages
   balkans: {
-    terrain: 'hills', name: 'BALKANS', climate: { temp: 14, hum: 62 },
+    terrain: 'hills', name: 'BALKANS', traffic: 4, climate: { temp: 14, hum: 62 },
     // a railway up the valley west of the village
     rails: [{ pts: [[-540, -1500], [-520, -600], [-480, 100], [-520, 800], [-540, 1500]] }],
     // the checkpoint's chicane: teeth staggered either side of the road, so you must slow and weave
@@ -68,7 +68,7 @@ export const THEATRES = {
 
 // Afghanistan: a dry valley between bare mountains, mud-brick villages, one road
 THEATRES.afghanistan = {
-  terrain: 'highlands', name: 'AFGHANISTAN', climate: { temp: 9, hum: 30 },
+  terrain: 'highlands', name: 'AFGHANISTAN', traffic: 2, climate: { temp: 9, hum: 30 },
   ground: { a: '#a08a68', b: '#94805f', low: '#9a8f6c', rock: '#7d7566', road: '#8e7c5e', crest: '#b19b76' },
   sky: { top: '#6c93c0', horizon: '#d2cbbb' }, fog: { color: '#c4bba8', near: 260, far: 2200 },
   hemi: ['#e6ecf2', '#7a6a4c', 1.25], sun: ['#fff0d6', 2.6],

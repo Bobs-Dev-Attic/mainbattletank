@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.42.0
+- Road traffic. Pickups, box trucks, 18-wheelers (dry vans, fuel tankers and flatbeds hauling
+  containers) and Humvees now drive the roads and highways, on the right, braking for what is in
+  front of them. Every town and theatre has some, except the Desert Storm battlefields.
+- They are real vehicles: they take hits, lose pieces, burn and leave wrecks, and a tank driving
+  into one crushes it. A fuel tanker goes up in a big fireball.
+- Nobody shoots at them on purpose, and you won't either: destroying one costs you points and
+  draws a CHECK FIRE from the radio.
+
 ## 0.41.0
 - Vehicles come apart like buildings do. A hit on any tank, fighting vehicle or truck can knock
   pieces off it near where it struck (skirt panels, stowage boxes, fenders, drums, lights, hatches,
