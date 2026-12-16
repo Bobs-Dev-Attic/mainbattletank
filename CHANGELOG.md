@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.24.2
+- More real sound recordings: the radio squelch, bricks and masonry falling, stones clanking off
+  armour and bottles smashing now use real takes (several of each, picked at random).
+
 ## 0.24.1
 - New voice recordings: "Laser on, target marked", "HEAT, on the way!", "HEAT up!" and the
   sabot-running-low call now have real takes (several of each, picked at random).
