@@ -19,7 +19,8 @@ import { TrackMarks } from './trackmarks.js';
 import { Precip } from './weather.js';
 import { Mist } from './mist.js';
 import { Flares } from './flares.js';
-import { stepThermal, hueOf } from './thermal.js';
+import { HUES, stepThermal, hueOf, isNV } from './thermal.js';
+import { NightPass } from './nightvision.js';
 import { HeatPass } from './heat.js';
 import { Devils } from './devils.js';
 import { Trains } from './railway.js';
@@ -1745,13 +1746,14 @@ export class Game {
     const c = this.crew;
     const sight = c && c.thermal && c.view === 'inside' && (c.station === 'gunner' || c.station === 'commander');
     const el = this.renderer.domElement;
-    const want = sight ? 'grayscale(1) contrast(1.25)' : '';
+    const want = sight && !isNV(c) ? 'grayscale(1) contrast(1.25)' : '';
     if (el.style.filter !== want) el.style.filter = want;
     // heat haze and mirage: a hot desert day (the scene goes through a texture to get them)
     const low = sight || settings().quality === 'low';
     const heat = low ? 0 : (this.world.T.heat || 0) * (this.weather ? this.weather.heat || 0 : 1);
     const devs = low ? [] : this.devils.shimmer();
-    if (sight) this.drawThermal(this.camera);
+    if (sight && isNV(c)) (this.nightPass ||= new NightPass(this.renderer)).render(this.world.scene, this.camera, hueOf(c), hueOf(c).gain * (this.weather && this.weather.night ? 8 : 0.22), performance.now() / 1000);
+    else if (sight) this.drawThermal(this.camera);
     else if (heat > 0 || devs.length) (this.heatPass ||= new HeatPass(this.renderer, settings().quality)).render(this.world.scene, this.camera, performance.now() / 1000, heat, devs);
     else this.renderer.render(this.world.scene, this.camera);
     this.bombcam.render(this.renderer);
@@ -1760,7 +1762,7 @@ export class Game {
   /** The scene as a thermal sight sees it, from cam (the sights, and the bomb cam's seeker). */
   drawThermal(cam) {
     // thermal: anything warm glows white (or green, or blue); the cold desert stays dark
-    const hue = hueOf(this.crew);
+    const hue = hueOf(this.crew).mode === 'thermal' ? hueOf(this.crew) : HUES[0]; // (the bomb's seeker is always the heat picture)
     this.HOT.color.set(hue.hot); this.WARM.color.set(hue.warm);
     const saved = [], lights = [this.world.hemi.color.getHex(), this.world.sun.color.getHex()];
     this.world.hemi.color.set(hue.light); this.world.sun.color.set(hue.light);
