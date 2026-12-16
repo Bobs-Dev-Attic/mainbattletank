@@ -99,7 +99,7 @@ const clamp = (v, a, b) => (v < a ? a : v > b ? b : v);
 export function drive(st, inp, dt, ground) {
   const S = st.spec;
   if (st.over) { overturn(st, ground, dt); return; }
-  const mob = st.mobility;
+  const mob = st.stall > 0 ? 0 : st.mobility; // (stalled: the engine overheated or froze, game.js)
   // the speed asked for, and the turn
   const thr = clamp(inp.throttle || 0, -1, 1) * mob;
   const steer = clamp(inp.steer || 0, -1, 1) * mob;

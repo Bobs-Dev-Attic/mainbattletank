@@ -11,6 +11,7 @@ import { AMMO, superElevation, flightTime } from './ballistics.js';
 import { hitBuilding } from './world.js';
 import { traction, markLife } from './ground.js';
 import { play } from './audio.js';
+import { moraleSlack } from './climate.js';
 
 const wrap = (a) => Math.atan2(Math.sin(a), Math.cos(a));
 const clamp = (v, a, b) => (v < a ? a : v > b ? b : v);
@@ -386,7 +387,7 @@ export class Unit {
     this.ai.errT -= dt;
     if (this.ai.errT <= 0) {
       this.ai.errT = 0.8 + Math.random();
-      const skill = this.side === 'blue' ? 0.75 : 0.8;
+      const skill = this.side === 'blue' ? 0.75 * moraleSlack(this.game.morale ?? 0.75) : 0.8;
       const e = skill * (0.0012 + sol.d * 0.0000009 + Math.abs(this.st.speed) * 0.0004 + (isSoldier ? 0.002 : 0));
       this.ai.err.y = (Math.random() - 0.5) * 2 * e; this.ai.err.p = (Math.random() - 0.5) * 2 * e * 0.7;
     }
@@ -411,7 +412,7 @@ export class Unit {
     }
     if (this.reload <= 0) {
       this.game.fireGun(this, key);
-      this.reload = arms.reload * (0.9 + Math.random() * 0.3);
+      this.reload = arms.reload * (0.9 + Math.random() * 0.3) * (this.side === 'blue' ? moraleSlack(this.game.morale ?? 0.75) : 1);
       this.ai.fireDelay = 0.5;
     }
   }

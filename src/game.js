@@ -23,6 +23,8 @@ import { WEATHER } from './theatres.js';
 import { Physics, physicsReady } from './physics.js';
 import { Squad } from './squad.js';
 import { Recon } from './recon.js';
+import { RepairCrew } from './crewfx.js';
+import { climateOf, moraleBase, moraleSlack } from './climate.js';
 import { Support } from './support.js';
 import { BombCam } from './bombcam.js';
 import { Hud } from './hud.js';
@@ -31,6 +33,7 @@ import { AMMO, superElevation, flightTime, armourDamage } from './ballistics.js'
 import { groundHeight } from './terrain.js';
 import { hitBuilding, inFootprint, propBlocks, collapse, clearAlong, liftClear, holeIn, scorch, crumble } from './world.js';
 import { gunWorld, SPECS } from './vehicle.js';
+import { AIR } from './ballistics.js';
 import { play, mixLoops, setListener, freshLoops, hasRecording, voiceRemaining, setDuck } from './audio.js';
 import { settings, recordScore, markWon } from './storage.js';
 
@@ -72,6 +75,7 @@ export class Game {
     if (this.phys) this.phys.host = this;
     this.squad = new Squad(this);
     this.recon = new Recon(this);
+    this.fixers = new RepairCrew(this);
     this.hud = new Hud(this);
     this.support = new Support(this);
     this.bombcam = new BombCam(this);
@@ -123,6 +127,7 @@ export class Game {
     this.precip.set(null);
     this.devils.set(null);
     this.recon.clear();
+    this.fixers.clear();
     if (this.phys) this.phys.clear();
     this.world.reset();
     this.player = null;
@@ -198,7 +203,7 @@ export class Game {
    *  (our side's thermal sights see much further than the enemy's); a gun's flash gives a firer
    *  away at once. */
   seen(u, d, side, range) {
-    const w = this.weather, f = w && w.see ? (side === 'blue' ? Math.min(1, w.see * 3) : w.see) : 1;
+    const w = this.weather, f = (w && w.see ? (side === 'blue' ? Math.min(1, w.see * 3) : w.see) : 1) * (this.climate ? this.climate.vis : 1);
     if (d <= range * f) return true;
     return this.time - (u.firedAt ?? -1e9) < 4 && d <= range * Math.min(1, f * 3);
   }
@@ -277,7 +282,13 @@ export class Game {
     const cond = settings().conditions || 'briefed';
     const wk = cond === 'briefed' ? this.mission.weather : cond === 'clear' ? null : cond;
     this.weather = wk ? WEATHER[wk] : null;
-    this.world.setWeather(this.weather);
+    // the air: temperature and humidity, and what they do (climate.js)
+    this.climate = climateOf(this.world.T.climate, this.weather);
+    AIR.rho = this.climate.rho;
+    this.moraleBase = moraleBase(this.climate, this.weather);
+    this.morale = this.moraleBase;
+    this.moraleSaid = 0;
+    this.world.setWeather(this.weather, this.climate.vis);
     this.precip.set(this.weather);
     this.devils.set(this.weather);
     this.world.treefx.attach(this);
@@ -300,6 +311,10 @@ export class Game {
     freshLoops();
     play('engine_start', { vol: 0.8 });
     this.say(this.mission.brief.split('.')[0].toUpperCase() + '.', 'radio');
+    const C = this.climate;
+    if (C.temp <= -5) setTimeout(() => this.running && this.say(`CREW: ${C.temp}°C OUT THERE. KEEP MOVING OR THE ENGINE WILL FREEZE.`), 4000);
+    else if (C.temp >= 38) setTimeout(() => this.running && this.say(`CREW: ${C.temp}°C. WATCH THE ENGINE TEMPERATURE.`), 4000);
+    else if (C.vis < 0.75) setTimeout(() => this.running && this.say(`CREW: ${C.hum}% HUMIDITY. THE AIR IS THICK, VISIBILITY IS DOWN.`), 4000);
   }
 
   setStation(s) {
@@ -322,7 +337,7 @@ export class Game {
   switchPlayer(u) {
     const old = this.player, c = this.crew;
     if (!u || u === old || !u.alive) return false;
-    this.repair = null;
+    this.repair = null; this.fixers.stop(true);
     if (old) {
       old.aiDrives = true; old.aiGuns = true; old.holdFire = false;
       if (old.alive) old.ammoStock = { ...c.stock };
@@ -341,6 +356,49 @@ export class Game {
     this.squad.buttons();
     return true;
   }
+
+  /** The weather on the crews: morale drifts to what the day allows and sags with losses; and a
+   *  damaged tank in great heat overheats, in hard cold freezes, and stalls until it has
+   *  cooled or thawed (repairing helps, and so does keeping a cold one moving). */
+  airAndCrews(dt) {
+    const C = this.climate;
+    if (!C || this.ended) return;
+    this.morale += (this.moraleBase - this.morale) * Math.min(1, dt * 0.01);
+    const band = this.morale < 0.3 ? 4 : this.morale < 0.45 ? 3 : this.morale < 0.62 ? 2 : 1;
+    if (band > this.moraleSaid && band >= 3 && this.running) this.say(band === 4 ? "CREW: WE CAN'T TAKE MUCH MORE OF THIS!" : 'CREW: MORALE IS LOW.', 'radio');
+    this.moraleSaid = band;
+    for (const u of this.squad.tanks()) {
+      if (!u.alive) continue;
+      const st = u.st, dmg = 1 - u.hp / u.maxHp;
+      u.strain = u.strain || 0;
+      if (st.stall > 0) {
+        st.stall -= dt; u.strain = Math.max(0, u.strain - dt * 0.06);
+        if (st.stall <= 0) { st.stall = 0; if (u === this.player) this.say('DRIVER: ENGINE IS BACK. WE ARE MOVING.', 'radio'); }
+        continue;
+      }
+      const moving = Math.abs(st.speed) > 1;
+      const hot = C.temp >= 33 ? (C.temp - 30) / 10 : 0, cold = C.temp <= -2 ? (-C.temp + 2) / 15 : 0;
+      if (dmg < 0.35 || (!hot && !cold)) { u.strain = Math.max(0, u.strain - dt * 0.04); continue; }
+      if (hot) u.strain += (moving ? 1 : -1.2) * hot * dmg * dt * 0.03;
+      else u.strain += (moving ? -0.8 : 1) * cold * dmg * dt * 0.03;
+      u.strain = Math.max(0, Math.min(1, u.strain));
+      if (u.strain > 0.7 && !u.warned) {
+        u.warned = true;
+        const t = hot ? 'ENGINE TEMPERATURE IS CLIMBING. EASE OFF!' : 'THE OIL IS THICKENING. KEEP HER MOVING!';
+        if (u === this.player) this.report(`DRIVER: ${t}`, null); else this.say(`${u.name}: ${hot ? 'ENGINE RUNNING HOT' : 'ENGINE ICING UP'}.`, 'radio');
+      }
+      if (u.strain < 0.4) u.warned = false;
+      if (u.strain >= 1) {
+        st.stall = hot ? 14 : 18; u.strain = 0.8; u.warned = false;
+        if (u === this.player) this.report(hot ? 'DRIVER: ENGINE HAS OVERHEATED! SHUTTING DOWN TO COOL!' : 'DRIVER: THE ENGINE HAS FROZEN! TRYING TO RESTART!', null);
+        else this.say(`${u.name}: ${hot ? 'OVERHEATED' : 'FROZEN UP'}, STOPPED FOR A MINUTE.`, 'radio');
+        this.effects.burn(u.model.turret, 6, 0.3);
+      }
+    }
+  }
+
+  /** Morale takes a knock (or a lift). */
+  moraleHit(d) { this.morale = Math.max(0.1, Math.min(1, this.morale + d)); }
 
   /** The next tank of the platoon still fighting, after ours. */
   cycleLead() {
@@ -368,7 +426,7 @@ export class Game {
   /** The order to repair: only while the tank is stopped and not under fire. */
   orderRepair() {
     const P = this.player, c = this.crew;
-    if (this.repair) { this.repair = null; this.say('CREW: STOPPING THE REPAIRS.'); return; }
+    if (this.repair) { this.repair = null; this.fixers.stop(); this.say('CREW: STOPPING THE REPAIRS.'); return; }
     if (!P.alive) return;
     const n = this.repairNeeds(P);
     if (!n.hull && !n.track && !n.turret) { this.say(P.hp >= P.maxHp - 1 ? 'CREW: NOTHING TO FIX.' : 'CREW: THAT IS AS GOOD AS WE CAN GET IT IN THE FIELD.'); return; }
@@ -376,6 +434,7 @@ export class Game {
     if (this.time - this.hitAt < 5) { this.say('CREW: NOT WHILE WE ARE UNDER FIRE!'); return; }
     if (c.drv === 'squad') c.drv = 'stop';
     this.repair = { t: 0, unit: P };
+    this.fixers.start(P);
     this.say('CREW: ON IT. HOLD STILL.', 'radio');
     this.squad.buttons();
   }
@@ -383,6 +442,7 @@ export class Game {
   stopRepair(text) {
     if (!this.repair) return;
     this.repair = null;
+    this.fixers.stop(!text.includes('DONE'));
     this.say(text);
     this.squad.buttons();
   }
@@ -390,15 +450,16 @@ export class Game {
   repairs(dt) {
     const R = this.repair, P = this.player;
     if (!R) return;
-    if (!P.alive || R.unit !== P) { this.repair = null; return; }
+    if (!P.alive || R.unit !== P) { this.repair = null; this.fixers.stop(true); return; }
     if (Math.abs(P.st.speed) > 1.2 || this.crew.drv === 'squad') { this.stopRepair('CREW: REPAIRS ABANDONED. WE ARE MOVING.'); return; }
     R.t += dt;
+    P.strain = Math.max(0, (P.strain || 0) - dt * 0.08); // the crew sees to the engine too
     const n = this.repairNeeds(P);
     if (n.hull) P.hp = Math.min(P.maxHp * REPAIR_CAP, P.hp + P.maxHp * 0.02 * dt);
     if (n.track && R.t > 10) { P.st.mobility = 1; this.say('DRIVER: THE TRACK IS BACK ON.', 'radio'); }
     if (n.turret && R.t > 16) { P.spec = { ...P.spec, turretRate: SPECS[P.kind].turretRate }; this.say('GUNNER: TURRET DRIVE IS WORKING.', 'radio'); }
     const m = this.repairNeeds(P);
-    if (!m.hull && !m.track && !m.turret) { this.repair = null; this.say(`CREW: REPAIRS DONE. HULL AT ${Math.round(100 * P.hp / P.maxHp)}%.`, 'radio'); this.squad.buttons(); }
+    if (!m.hull && !m.track && !m.turret) { this.repair = null; this.fixers.stop(); this.say(`CREW: REPAIRS DONE. HULL AT ${Math.round(100 * P.hp / P.maxHp)}%.`, 'radio'); this.squad.buttons(); }
     else if (Math.floor((R.t - dt) / 0.5) !== Math.floor(R.t / 0.5)) this.squad.buttons();
   }
 
@@ -494,6 +555,8 @@ export class Game {
     for (const m of this.msgs) m.t += dt;
     this.msgs = this.msgs.filter((m) => m.t < 4);
     this.succession();
+    this.airAndCrews(dt);
+    this.fixers.update(dt);
     this.recon.update(dt);
     if (c.station === 'squad') this.squad.buttons();
     this.repairs(dt);
@@ -761,7 +824,7 @@ export class Game {
       key = c.loaded;
       c.loaded = null;
       if (c.stock[c.next] <= 0) { for (const k of ['sabot', 'heat', 'he']) if (c.stock[k] > 0) { c.next = k; break; } }
-      if (c.stock[c.next] > 0) { c.loadT = 5.2 * (settings().difficulty === 'easy' ? 0.7 : 1); this.loadSound(c.loadT); }
+      if (c.stock[c.next] > 0) { c.loadT = 5.2 * (settings().difficulty === 'easy' ? 0.7 : 1) * moraleSlack(this.morale); this.loadSound(c.loadT); }
       this.shots++;
       c.shake = 1;
       // the gunner names the round when there's a recording for it ("Sabot, on the way!")
@@ -964,9 +1027,11 @@ export class Game {
       if (u.kind === 'hind') this.radioCall('HIND DOWN! SPLASH ONE!', 'vo_hind_down');
       this.kills[u.kind] = (this.kills[u.kind] || 0) + 1;
       this.score += VALUE[u.kind];
+      if (by && by.side === 'blue') this.moraleHit(u.kind === 'enemyTank' || u.kind === 'hind' ? 0.04 : 0.015);
       if (by === this.player) { this.score += 50; if (this.crew.designated === u) this.crew.designated = null; if (this.player.ai.forced === u) this.player.ai.forced = null; this.voice('vo_target'); }
       else if (by && by.side === 'blue' && !by.support) this.radioCall(`${by.name}: TARGET DESTROYED`, 'vo_wing_kill');
     } else if (u.side === 'blue') this.radioCall(`${u.name} IS HIT AND OUT OF ACTION!`, 'vo_wing_hit');
+    if (u.side === 'blue' && u.kind === 'abrams') this.moraleHit(u === this.player ? -0.15 : -0.12);
   }
 
   /** A round strikes a soldier. info: { dir, loc (where on him, 0 feet … 1 head), ammo, p }. */
@@ -1601,7 +1666,7 @@ export class Game {
     if (this.weather && this.weather.night) { W.hemi.intensity = W.T.hemi[2]; W.sun.intensity = W.T.sun[1]; }
     W.hemi.intensity *= 0.28; W.sun.intensity *= 0.12; W.sky.visible = false;
     sc.background = this.THERMAL_SKY ||= new THREE.Color('#202020'); sc.fog.color.set('#262626');
-    sc.fog.near *= 2; sc.fog.far *= (this.weather && this.weather.thermalFar) || 1.8;
+    sc.fog.near *= 2; sc.fog.far *= ((this.weather && this.weather.thermalFar) || 1.8) * (this.climate ? this.climate.thermal : 1);
     this.effects.smoke.mesh.visible = false;
     this.renderer.render(sc, cam);
     this.effects.smoke.mesh.visible = true;

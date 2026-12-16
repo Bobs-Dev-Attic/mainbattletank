@@ -452,8 +452,9 @@ export function createWorld(renderer, quality, theatre = 'desert') {
     // bank to bank)
     river: T.river ? riverMap() : null,
     /** A mission's weather (theatres.js WEATHER), or null for the theatre's own. */
-    setWeather(w) {
-      const f = (w && w.fog) || T.fog;
+    setWeather(w, vis = 1) {
+      const f0 = (w && w.fog) || T.fog;
+      const f = { color: f0.color, near: f0.near * vis, far: f0.far * vis }; // (humid air hazes the view: climate.js)
       fogCol.set(f.color); scene.fog.color.copy(fogCol);
       scene.fog.near = f.near; scene.fog.far = Math.min(f.far, quality === 'low' ? 1500 : 2300);
       sun.intensity = T.sun[1] * ((w && w.sun) ?? 1);

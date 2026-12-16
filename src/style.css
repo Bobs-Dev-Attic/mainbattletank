@@ -157,3 +157,6 @@ body.menu #ver-tag { display: none; } /* the menu shows the version by the title
 #map-tools { position: absolute; left: 8px; right: 8px; bottom: 22px; display: flex; flex-wrap: wrap; gap: 4px; justify-content: center; }
 #map-tools button { padding: 4px 8px; font-size: 11px; min-width: 34px; }
 #map-tools button.hidden { display: none; }
+
+#hud .climate { font: 11px/1.3 monospace; color: #cfd6b8; text-shadow: 0 1px 3px #000; margin-top: 2px; }
+#hud .climate .warn { color: #ff8a6a; }
