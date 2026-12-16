@@ -26,7 +26,7 @@ export const AIRCRAFT = {
 // the A-10's gun run: impacts walked along its line from short of the spot to past it
 const GUN = { rounds: 40, from: -55, to: 25, wide: 4, radius: 4, dmg: 300, dur: 1.4 };
 // the F-117's bomb: its fall, its blast, and how far off it lands if the laser leaves the spot
-const BOMB = { fall: 9, radius: 34, dmg: 3600, miss: [30, 70] };
+export const BOMB = { fall: 9, radius: 34, dmg: 3600, miss: [30, 70] };
 // the Apache: how far off the spot it hovers, how high, how long it stays, what it carries
 const HELO = { standoff: 700, side: 90, alt: 35, speed: 70, stay: 30, hellfires: 4, bursts: 12, reach: 160 };
 const DANGER_CLOSE = 150; // m from a friendly tank
@@ -232,7 +232,7 @@ export class Support {
         this.line('SPOT. CAPTURED.', 'vo_air_spot');
         this.line('CLEARED HOT!', 'vo_air_cleared');
         if (A.type === 'a10') { A.state = 'run'; A.t = 6; A.rolled = false; this.launchJet(A.spot, A.t, 'a10'); }
-        else { A.state = 'falling'; A.t = BOMB.fall; this.line('BOMB AWAY. NINE SECONDS.', 'vo_f117_away'); this.launchJet(A.spot, 3, 'f117'); }
+        else { A.state = 'falling'; A.t = BOMB.fall; A.fall = BOMB.fall; A.aim = null; this.line('BOMB AWAY. NINE SECONDS.', 'vo_f117_away'); this.launchJet(A.spot, 3, 'f117'); }
       } else if (++A.tries > AIR.tries) {
         this.line(`${C}: NO SPOT. ABORTING, OUT.`);
         this.done(AC.rearm / 2);
@@ -261,10 +261,16 @@ export class Support {
     } else if (A.state === 'falling') {
       // the bomb: the laser has to stay on the spot till it lands, or it goes long
       if (!A.whistle && A.t <= 2) { A.whistle = true; play('shell_incoming', { at: { x: A.spot.x, y: A.spot.y + 30, z: A.spot.z }, ref: 120, rate: 0.7 }); }
-      if (A.t > 0.5 && g.player.alive && !this.held(A.spot)) A.lost = true;
+      // where it's headed: the spot, or, once the laser's off it, somewhere off it (the bomb cam
+      // sees it drift)
+      if (!A.lost && A.t > 0.5 && (!g.player.alive || !this.held(A.spot))) {
+        A.lost = true;
+        const a = Math.random() * Math.PI * 2, r = rand(BOMB.miss);
+        A.aim = { x: A.spot.x + Math.cos(a) * r, z: A.spot.z + Math.sin(a) * r };
+      }
       if (A.t <= 0) {
-        let { x, z } = A.spot;
-        if (A.lost) { const a = Math.random() * Math.PI * 2, r = rand(BOMB.miss); x += Math.cos(a) * r; z += Math.sin(a) * r; this.line('YOU LOST THE SPOT! BOMB WENT LONG!'); }
+        const { x, z } = A.aim || A.spot;
+        if (A.lost) this.line('YOU LOST THE SPOT! BOMB WENT LONG!');
         this.impact(x, z, BOMB.radius, BOMB.dmg, 4.2, BY.f117);
         A.state = 'off'; A.t = 3;
       }

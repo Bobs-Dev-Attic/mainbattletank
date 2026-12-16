@@ -19,6 +19,7 @@ import { WEATHER } from './theatres.js';
 import { Physics, physicsReady } from './physics.js';
 import { Squad } from './squad.js';
 import { Support } from './support.js';
+import { BombCam } from './bombcam.js';
 import { Hud } from './hud.js';
 import { MISSIONS } from './missions.js';
 import { AMMO, superElevation, flightTime, armourDamage } from './ballistics.js';
@@ -63,6 +64,7 @@ export class Game {
     this.squad = new Squad(this);
     this.hud = new Hud(this);
     this.support = new Support(this);
+    this.bombcam = new BombCam(this);
     this.running = false; this.paused = false; this.ended = false;
     this.onEnd = null; this.onPause = null;
     this.player = null;
@@ -99,6 +101,7 @@ export class Game {
     this.scav.clear();
     this.combat.clear();
     this.support.clear();
+    this.bombcam.reset();
     this.effects.clear();
     this.tracks.clear();
     if (this.phys) this.phys.clear();
@@ -342,6 +345,7 @@ export class Game {
     }
     this.squad.update();
     this.support.update(dt);
+    this.bombcam.update(dt);
     this.collisions(dt);
     this.combat.update(dt);
     this.updateTossed(dt);
@@ -1407,37 +1411,42 @@ export class Game {
     const el = this.renderer.domElement;
     const want = sight ? 'grayscale(1) contrast(1.25)' : '';
     if (el.style.filter !== want) el.style.filter = want;
-    if (sight) {
-      // thermal: anything warm glows white; the cold desert stays dark grey
-      const saved = [];
-      const swap = (mesh, mat) => { saved.push([mesh, mesh.material]); mesh.material = mat; };
-      for (const u of this.units) {
-        if (u === this.player) continue;
-        // a wreck stays hot while it burns, then cools
-        const mat = u.alive || this.time - (u.deadAt ?? -1e9) < 90 ? this.HOT : this.WARM;
-        for (const m of u.model.meshes) swap(m, mat);
-        if (u.model.gear) for (const g of [u.model.gear.wheels, u.model.gear.links, u.model.gear.sprockets]) swap(g, mat);
-      }
-      // soldiers glow; the dead cool over a minute or so
-      for (const s of this.soldiers) if (s.model.visible && (s.alive || this.time - s.diedAt < 70)) swap(s.model.userData.body, s.alive || this.time - s.diedAt < 25 ? this.HOT : this.WARM);
-      for (const d of this.dogs) if (d.model.visible && d.alive) swap(d.mesh, this.HOT);
-      // the cold ground and sky go dark; only the warm things glow. Long-wave infrared passes
-      // through smoke, dust and haze, so the sight sees through them: fire, embers and hot
-      // fragments still show, the smoke itself doesn't
-      const W = this.world, sc = W.scene;
-      const keep = [W.hemi.intensity, W.sun.intensity, sc.background, sc.fog.color.getHex(), sc.fog.near, sc.fog.far];
-      // at night the sight sees as well as by day: the picture is the heat, not the light
-      if (this.weather && this.weather.night) { W.hemi.intensity = W.T.hemi[2]; W.sun.intensity = W.T.sun[1]; }
-      W.hemi.intensity *= 0.28; W.sun.intensity *= 0.12; W.sky.visible = false;
-      sc.background = this.THERMAL_SKY ||= new THREE.Color('#202020'); sc.fog.color.set('#262626');
-      sc.fog.near *= 2; sc.fog.far *= (this.weather && this.weather.thermalFar) || 1.8;
-      this.effects.smoke.mesh.visible = false;
-      this.renderer.render(sc, this.camera);
-      this.effects.smoke.mesh.visible = true;
-      W.hemi.intensity = keep[0]; W.sun.intensity = keep[1]; W.sky.visible = true; sc.background = keep[2]; sc.fog.color.setHex(keep[3]);
-      sc.fog.near = keep[4]; sc.fog.far = keep[5];
-      for (const [m, mat] of saved) m.material = mat;
-    } else this.renderer.render(this.world.scene, this.camera);
+    if (sight) this.drawThermal(this.camera);
+    else this.renderer.render(this.world.scene, this.camera);
+    this.bombcam.render(this.renderer);
+  }
+
+  /** The scene as a thermal sight sees it, from cam (the sights, and the bomb cam's seeker). */
+  drawThermal(cam) {
+    // thermal: anything warm glows white; the cold desert stays dark grey
+    const saved = [];
+    const swap = (mesh, mat) => { saved.push([mesh, mesh.material]); mesh.material = mat; };
+    for (const u of this.units) {
+      if (u === this.player) continue;
+      // a wreck stays hot while it burns, then cools
+      const mat = u.alive || this.time - (u.deadAt ?? -1e9) < 90 ? this.HOT : this.WARM;
+      for (const m of u.model.meshes) swap(m, mat);
+      if (u.model.gear) for (const g of [u.model.gear.wheels, u.model.gear.links, u.model.gear.sprockets]) swap(g, mat);
+    }
+    // soldiers glow; the dead cool over a minute or so
+    for (const s of this.soldiers) if (s.model.visible && (s.alive || this.time - s.diedAt < 70)) swap(s.model.userData.body, s.alive || this.time - s.diedAt < 25 ? this.HOT : this.WARM);
+    for (const d of this.dogs) if (d.model.visible && d.alive) swap(d.mesh, this.HOT);
+    // the cold ground and sky go dark; only the warm things glow. Long-wave infrared passes
+    // through smoke, dust and haze, so the sight sees through them: fire, embers and hot
+    // fragments still show, the smoke itself doesn't
+    const W = this.world, sc = W.scene;
+    const keep = [W.hemi.intensity, W.sun.intensity, sc.background, sc.fog.color.getHex(), sc.fog.near, sc.fog.far];
+    // at night the sight sees as well as by day: the picture is the heat, not the light
+    if (this.weather && this.weather.night) { W.hemi.intensity = W.T.hemi[2]; W.sun.intensity = W.T.sun[1]; }
+    W.hemi.intensity *= 0.28; W.sun.intensity *= 0.12; W.sky.visible = false;
+    sc.background = this.THERMAL_SKY ||= new THREE.Color('#202020'); sc.fog.color.set('#262626');
+    sc.fog.near *= 2; sc.fog.far *= (this.weather && this.weather.thermalFar) || 1.8;
+    this.effects.smoke.mesh.visible = false;
+    this.renderer.render(sc, cam);
+    this.effects.smoke.mesh.visible = true;
+    W.hemi.intensity = keep[0]; W.sun.intensity = keep[1]; W.sky.visible = true; sc.background = keep[2]; sc.fog.color.setHex(keep[3]);
+    sc.fog.near = keep[4]; sc.fog.far = keep[5];
+    for (const [m, mat] of saved) m.material = mat;
   }
 
   finish(r) {
