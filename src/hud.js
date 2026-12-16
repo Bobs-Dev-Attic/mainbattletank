@@ -8,6 +8,7 @@ import { AMMO } from './ballistics.js';
 import { settings } from './storage.js';
 import { WORLD } from './terrain.js';
 import { SURFACES } from './ground.js';
+import { hueOf } from './thermal.js';
 
 const $ = (id) => document.getElementById(id);
 
@@ -72,6 +73,7 @@ export class Hud {
     this.set('drv-state', c.drv === 'squad' ? 'WITH PLATOON' : c.drv === 'fwd' ? `FORWARD ${Math.round(c.drvSpeed * 100)}%` : c.drv === 'back' ? `REVERSE ${Math.round(c.drvSpeed * 100)}%` : 'STOPPED');
     this.set('zoom-btn', `ZOOM<small>${s === 'gunner' ? ['3X', '10X', '25X'][c.zoom.gunner] : ['WFOV', 'NFOV'][c.zoom.commander] || ''}</small>`);
     $('thermal-btn').classList.toggle('on', c.thermal);
+    this.set('thermal-btn', `THERMAL<small>${c.thermal ? hueOf(c).id : "OFF"}</small>`);
     this.set('fire-btn', s === 'gunner' ? 'FIRE' : s === 'commander' ? '.50' : 'M240');
     $('hurt').classList.toggle('flash', c.hurt > 0.5);
     $('view-btn').classList.toggle('on', c.view === 'outside');
@@ -214,7 +216,7 @@ export class Hud {
     const g = this.game, c = g.crew, st = g.player.st;
     const cx = W / 2, cy = H / 2;
     vignette(x, W, H, c.thermal);
-    const col = c.thermal ? '#ffffff' : '#ff3a2a';
+    const col = c.thermal ? hueOf(c).ink : '#ff3a2a';
     x.strokeStyle = col; x.fillStyle = col; x.lineWidth = 1.6;
     // the aiming cross: a gap in the middle, stadia ticks
     const u = Math.min(W, H) * 0.06;
@@ -228,7 +230,7 @@ export class Hud {
     const rng = c.range ? String(c.range).padStart(4, '0') : '----';
     const gunState = c.loaded ? `${AMMO[c.loaded].name}  READY` : `${AMMO[c.next].name}  LOADING`;
     const zoom = ['3X', '10X', '25X'][c.zoom.gunner];
-    x.fillText(`RNG ${rng}   ${gunState}   ${zoom}${c.thermal ? '   WHT' : ''}`, cx, cy + u * 3.8);
+    x.fillText(`RNG ${rng}   ${gunState}   ${zoom}${c.thermal ? `   ${hueOf(c).id}` : ''}`, cx, cy + u * 3.8);
     if (Math.abs(st.fcsLead || 0) > 0.0004) { x.fillText('LEAD', cx + u * 4.8, cy + 5); }
     if (c.fcs === 'manual' && c.rangeAge < 1.2) x.fillText('LASE', cx - u * 4.8, cy + 5);
     // where the gun really points while the turret catches up
@@ -244,7 +246,7 @@ export class Hud {
     const g = this.game, c = g.crew;
     const cx = W / 2, cy = H / 2;
     vignette(x, W, H, c.thermal, true);
-    const col = c.thermal ? '#ffffff' : '#7dff7a';
+    const col = c.thermal ? hueOf(c).ink : '#7dff7a';
     x.strokeStyle = col; x.fillStyle = col; x.lineWidth = 1.4;
     const u = Math.min(W, H) * 0.05;
     x.strokeRect(cx - u, cy - u * 0.7, u * 2, u * 1.4);
@@ -254,7 +256,7 @@ export class Hud {
     x.font = 'bold 13px monospace'; x.textAlign = 'left';
     const az = ((-c.crowsYaw * 180 / Math.PI) % 360 + 360) % 360;
     x.textAlign = 'center';
-    x.fillText(`AZ ${az.toFixed(0).padStart(3, '0')}  EL ${(c.crowsPitch * 180 / Math.PI).toFixed(1)}   .50 CAL ${c.cal50}   ${['WFOV', 'NFOV'][c.zoom.commander]}${c.thermal ? '  WHT' : ''}`, cx, cy + u * 3.4);
+    x.fillText(`AZ ${az.toFixed(0).padStart(3, '0')}  EL ${(c.crowsPitch * 180 / Math.PI).toFixed(1)}   .50 CAL ${c.cal50}   ${['WFOV', 'NFOV'][c.zoom.commander]}${c.thermal ? `  ${hueOf(c).id}` : ''}`, cx, cy + u * 3.4);
     x.textAlign = 'center';
     if (c.designated && c.designated.alive) x.fillText('TARGET HANDED OFF TO GUNNER', cx, 92);
   }

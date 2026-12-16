@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.51.0
+- The thermal sight now has three hues. Press THERMAL (or T) to switch it on in white-hot, again
+  for green, again for blue, and once more to switch it off. The sight's marks and the readout
+  follow the hue, and the button shows which one you are on.
+
 ## 0.50.0
 - Illumination flares for night missions. From the COMMANDER station a FLARE button (key X) calls
   for a flare over your laser spot, or out ahead of the gun if there is none. A few seconds

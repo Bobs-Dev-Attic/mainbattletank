@@ -19,6 +19,7 @@ import { TrackMarks } from './trackmarks.js';
 import { Precip } from './weather.js';
 import { Mist } from './mist.js';
 import { Flares } from './flares.js';
+import { stepThermal, hueOf } from './thermal.js';
 import { HeatPass } from './heat.js';
 import { Devils } from './devils.js';
 import { Trains } from './railway.js';
@@ -648,7 +649,7 @@ export class Game {
     switch (e) {
       case 'view': if (c.station !== 'squad') { c.view = c.view === 'inside' ? 'outside' : 'inside'; play('ui_click', { vol: 0.4 }); } break;
       case 'zoom': { const z = ZOOMS[c.station]; if (z) { c.zoom[c.station] = (c.zoom[c.station] + 1) % z.length; play('ui_click', { vol: 0.4 }); } break; }
-      case 'thermal': c.thermal = !c.thermal; play('ui_click', { vol: 0.4 }); break;
+      case 'thermal': stepThermal(c); play('ui_click', { vol: 0.4 }); break;
       case 'lase': this.lase(); break;
       case 'ammo': this.cycleAmmo(); break;
       case 'fire': if (c.station === 'gunner') this.gunnerFire(); break;
@@ -1758,8 +1759,11 @@ export class Game {
 
   /** The scene as a thermal sight sees it, from cam (the sights, and the bomb cam's seeker). */
   drawThermal(cam) {
-    // thermal: anything warm glows white; the cold desert stays dark grey
-    const saved = [];
+    // thermal: anything warm glows white (or green, or blue); the cold desert stays dark
+    const hue = hueOf(this.crew);
+    this.HOT.color.set(hue.hot); this.WARM.color.set(hue.warm);
+    const saved = [], lights = [this.world.hemi.color.getHex(), this.world.sun.color.getHex()];
+    this.world.hemi.color.set(hue.light); this.world.sun.color.set(hue.light);
     const swap = (mesh, mat) => { saved.push([mesh, mesh.material]); mesh.material = mat; };
     for (const u of this.units) {
       if (u === this.player) continue;
@@ -1779,13 +1783,14 @@ export class Game {
     // at night the sight sees as well as by day: the picture is the heat, not the light
     if (this.weather && this.weather.night) { W.hemi.intensity = W.T.hemi[2]; W.sun.intensity = W.T.sun[1]; }
     W.hemi.intensity *= 0.28; W.sun.intensity *= 0.12; W.sky.visible = false;
-    sc.background = this.THERMAL_SKY ||= new THREE.Color('#202020'); sc.fog.color.set('#262626');
+    sc.background = (this.THERMAL_SKY ||= new THREE.Color()).set(hue.bg); sc.fog.color.set(hue.fog);
     sc.fog.near *= 2; sc.fog.far *= ((this.weather && this.weather.thermalFar) || 1.8) * (this.climate ? this.climate.thermal : 1);
     this.effects.smoke.mesh.visible = false;
     this.renderer.render(sc, cam);
     this.effects.smoke.mesh.visible = true;
     W.hemi.intensity = keep[0]; W.sun.intensity = keep[1]; W.sky.visible = true; sc.background = keep[2]; sc.fog.color.setHex(keep[3]);
     sc.fog.near = keep[4]; sc.fog.far = keep[5];
+    W.hemi.color.setHex(lights[0]); W.sun.color.setHex(lights[1]);
     for (const [m, mat] of saved) m.material = mat;
   }
 
