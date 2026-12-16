@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.48.0
+- Livestock. Goats and sheep graze the open ground round the villages of Afghanistan, camels and
+  goats those of the desert, and goats the Somali coast. They look up and shuffle off from an
+  engine well before it reaches them, scatter from gunfire and blasts (the herd follows whichever
+  one takes fright), and a tank or a round that kills one costs you points and a CHECK FIRE.
+- New animal sounds: goat bleat, sheep bleat and camel groan.
+
 ## 0.47.0
 - Different kinds of rain and snow, all in the CONDITIONS menu: drizzle (fine, light, barely wets
   the ground), downpour (heavy slanting sheets), sleet (rain and snow together), hail (hard white
