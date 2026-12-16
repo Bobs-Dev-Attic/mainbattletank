@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.55.0
+- Cattle and herdsmen. Cows (black and white, brown or dark) graze round the villages of Somalia
+  and the Balkans, and sheep now graze the Balkan hills as well. They are slow, easily stampeded
+  by an engine or gunfire, and killing one costs points and a CHECK FIRE like the rest of the
+  livestock.
+- Every flock and herd now has its herdsman, a civilian who stays with the animals and moves
+  with them. Do not shoot him.
+- New sound: cow moo.
+
 ## 0.54.0
 - Night operations: a new campaign of three missions fought in the dark.
   - NIGHT PATROL (Bosnia): lead the patrol up the valley road to the village; the ambushes wait

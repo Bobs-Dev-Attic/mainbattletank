@@ -179,6 +179,7 @@ const KIND = {
   boar: { sp: { bolt: 7, go: 2.2, roam: 0.9 }, warn: [60, 35], flee: [40, 22], foot: 22, run: 70, cry: 'boar_grunt', size: [0.85, 0.3], graze: 0.55 },
   goat: { sp: { bolt: 7.5, go: 2, roam: 0.9 }, warn: [80, 40], flee: [45, 20], foot: 12, run: 45, cry: 'goat_bleat', size: [0.85, 0.3], graze: 0.9, stock: true, call: 5 },
   sheep: { sp: { bolt: 6, go: 1.8, roam: 0.8 }, warn: [70, 35], flee: [40, 18], foot: 10, run: 40, cry: 'sheep_bleat', size: [0.9, 0.25], graze: 0.8, stock: true, call: 7 },
+  cow: { sp: { bolt: 5.5, go: 1.6, roam: 0.7 }, warn: [60, 30], flee: [32, 14], foot: 8, run: 35, cry: 'cow_moo', size: [0.95, 0.15], graze: 0.7, stock: true, call: 8 },
   camel: { sp: { bolt: 8, go: 1.9, roam: 0.9 }, warn: [90, 45], flee: [50, 22], foot: 14, run: 60, cry: 'camel_groan', size: [0.95, 0.15], graze: 0.5, stock: true, call: 9 },
 };
 export const LIVESTOCK = Object.keys(KIND).filter((k) => KIND[k].stock);

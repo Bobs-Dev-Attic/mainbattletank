@@ -203,7 +203,7 @@ export class Game {
     if (!T) return;
     const P = this.player.st;
     const wild = T.terrain === 'hills' ? [['deer', 6, [3, 7]], ['boar', 3, [3, 6]]] : [];
-    const stock = this.mission.noStrays ? [] : { highlands: [['goat', 3, [5, 10]], ['sheep', 3, [6, 12]]], desert: [['camel', 2, [2, 4]], ['goat', 2, [4, 8]]], coast: [['goat', 2, [3, 6]]] }[T.terrain] || [];
+    const stock = this.mission.noStrays ? [] : { highlands: [['goat', 3, [5, 10]], ['sheep', 3, [6, 12]]], desert: [['camel', 2, [2, 4]], ['goat', 2, [4, 8]]], coast: [['goat', 2, [3, 6]], ['cow', 2, [3, 6]]], hills: [['sheep', 2, [6, 12]], ['cow', 2, [4, 8]]] }[T.terrain] || [];
     const B = this.world.buildings.filter((b) => !b.wall && b.hw * b.hd > 9);
     for (const [kind, herds, size] of [...wild, ...stock]) {
       const farm = stock.some((e) => e[0] === kind);
@@ -223,6 +223,8 @@ export class Game {
           const dx = x + (Math.random() - 0.5) * 14, dz = z + (Math.random() - 0.5) * 14;
           if (!this.blocked(dx, dz, 0.5, { noUnits: true })) this.dogs.push(new Beast(this, dx, dz, herd, kind));
         }
+        // a herdsman stays with each flock or herd, moving as it moves
+        if (farm) { const s = this.addCivilian(x + 4, z + 3, { outfit: { desert: 'civA', highlands: 'civA', coast: 'civ', hills: 'civB' }[T.terrain] || 'civ' }); s.shepherd = herd; }
         made++;
       }
     }
@@ -561,6 +563,7 @@ export class Game {
     for (const s of this.soldiers) s.update(dt);
     this.separate();
     for (const d of this.dogs) d.update(dt);
+    for (const s of this.soldiers) if (s.shepherd && s.alive && (s.mode === 'idle' || s.mode === 'chat')) s.home = s.shepherd; // the herdsman moves with his herd
     this.gibs.update(dt);
     this.thrown.update(dt);
     this.scav.update(dt);
