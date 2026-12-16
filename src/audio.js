@@ -196,6 +196,9 @@ function makeSynth() {
   synth.bird_song = render(2.5, (t) => { let v = 0; for (let k = 0; k < 5; k++) { const u = t - 0.15 - k * 0.32; if (u > 0 && u < 0.22) v += Math.sin(TAU * (2800 + k * 260 + Math.sin(u * 60) * 300) * u) * 0.28 * Math.sin(Math.PI * u / 0.22); } return v; });
   synth.squirrel_chatter = render(1.2, (t) => { let v = 0; for (let k = 0; k < 7; k++) { const u = t - k * 0.13; if (u > 0 && u < 0.05) v += (noise() * 0.35 + Math.sin(TAU * 1900 * u) * 0.3) * Math.sin(Math.PI * u / 0.05); } return v; });
   synth.boar_grunt = render(1.2, (t) => { const gr = (u) => (u > 0 && u < 0.25 ? (Math.sign(Math.sin(TAU * 95 * u)) * 0.3 + noise() * 0.3) * Math.sin(Math.PI * u / 0.25) : 0); return gr(t) + gr(t - 0.4) * 0.7 + gr(t - 0.7) * 0.5; });
+  synth.goat_bleat = render(1.2, (t) => { const b = (u, f) => (u > 0 && u < 0.4 ? (Math.sign(Math.sin(TAU * (f + Math.sin(u * 55) * 40) * u)) * 0.22 + noise() * 0.06) * Math.sin(Math.PI * u / 0.4) : 0); return b(t, 420) + b(t - 0.45, 380) * 0.8; });
+  synth.sheep_bleat = render(1.5, (t) => { const b = (u) => (u > 0 && u < 0.6 ? Math.sin(TAU * (340 - u * 80 + Math.sin(u * 38) * 30) * u) * 0.3 * Math.sin(Math.PI * u / 0.6) : 0); return b(t) + b(t - 0.7) * 0.8; });
+  synth.camel_groan = render(1.8, (t) => (t < 1.4 ? (Math.sign(Math.sin(TAU * (80 + Math.sin(t * 9) * 12) * t)) * 0.3 + noise() * 0.18) * Math.sin(Math.PI * t / 1.4) : 0));
   synth.dog_yelp = render(0.45, (t) => Math.sin(TAU * (1300 - t * 1500) * t) * 0.5 * Math.sin(Math.PI * Math.min(1, t / 0.4)));
   let cr1 = 0, cr2 = 0;
   synth.crowd_shouting = render(3.5, (t) => { cr1 = cr1 * 0.97 + noise() * 0.03; return cr1 * 6 * (0.6 + 0.4 * Math.sin(t * 7.3) * Math.sin(t * 3.1)) * Math.min(1, t * 3, (3.5 - t) * 2); });

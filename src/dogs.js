@@ -167,16 +167,41 @@ export class Dog {
 // ------------------------------------------------------------------------------------------------
 // The wild things of the Balkan woods: herds of roe deer grazing at the edge of the trees, that lift
 // their heads at the sound of an engine, stare, and bound away for the woods; and wild boar rooting
-// in the undergrowth, that crash off grunting when anything comes close.
+// in the undergrowth, that crash off grunting when anything comes close. And the livestock: goats
+// and sheep in the hills of the highlands, camels in the desert, that graze round a village, shy of
+// an engine but tame about people, and move off a little way rather than bolt for the horizon.
+
+// What each beast does: its gaits (m/s), the distances at which it looks up (warn) and goes (flee)
+// from a vehicle moving / standing and from a man on foot, how far it runs, its cry, its size, how
+// low it grazes, and whether it bounds.
+const KIND = {
+  deer: { sp: { bolt: 11, go: 2.5, roam: 1.1 }, warn: [170, 90], flee: [110, 55], foot: 40, run: 120, cry: 'deer_alarm', size: [0.9, 0.2], graze: 1.25, bound: true },
+  boar: { sp: { bolt: 7, go: 2.2, roam: 0.9 }, warn: [60, 35], flee: [40, 22], foot: 22, run: 70, cry: 'boar_grunt', size: [0.85, 0.3], graze: 0.55 },
+  goat: { sp: { bolt: 7.5, go: 2, roam: 0.9 }, warn: [80, 40], flee: [45, 20], foot: 12, run: 45, cry: 'goat_bleat', size: [0.85, 0.3], graze: 0.9, stock: true, call: 5 },
+  sheep: { sp: { bolt: 6, go: 1.8, roam: 0.8 }, warn: [70, 35], flee: [40, 18], foot: 10, run: 40, cry: 'sheep_bleat', size: [0.9, 0.25], graze: 0.8, stock: true, call: 7 },
+  camel: { sp: { bolt: 8, go: 1.9, roam: 0.9 }, warn: [90, 45], flee: [50, 22], foot: 14, run: 60, cry: 'camel_groan', size: [0.95, 0.15], graze: 0.5, stock: true, call: 9 },
+};
+export const LIVESTOCK = Object.keys(KIND).filter((k) => KIND[k].stock);
 
 export class Beast extends Dog {
   constructor(game, x, z, herd, kind) {
     super(game, x, z, herd, () => makeBeast(kind, Math.floor(rnd() * 3), kind === 'deer' && rnd() < 0.35));
+    const K = this.K = KIND[kind];
     this.dodges = false; // they go long before a vehicle's near (think)
     this.kind = kind; this.barkT = Infinity; this.mode = 'feed'; this.alertT = 0; this.gruntT = 3 + rnd() * 15;
-    this.sp = kind === 'deer' ? { bolt: 11 + rnd() * 2, go: 2.5, roam: 1.1 } : { bolt: 7 + rnd(), go: 2.2, roam: 0.9 };
-    this.cry = kind === 'deer' ? 'deer_alarm' : 'boar_grunt';
-    this.model.scale.setScalar(kind === 'deer' ? 0.9 + rnd() * 0.2 : 0.85 + rnd() * 0.3);
+    this.sp = { ...K.sp, bolt: K.sp.bolt + rnd() * 2 };
+    this.cry = K.cry; this.stock = !!K.stock;
+    this.model.scale.setScalar(K.size[0] + rnd() * K.size[1]);
+  }
+
+  /** Livestock is somebody's living: a kill costs points. */
+  kill(dir) {
+    const was = this.alive;
+    super.kill(dir);
+    if (was && this.stock) {
+      const g = this.game; g.score -= 40;
+      if (g.time - (g.roeAt ?? -99) > 8) { g.roeAt = g.time; g.say('LIVESTOCK KILLED! CHECK FIRE!', 'radio'); }
+    }
   }
 
   /** Gunfire, a blast: away, far, for the trees. */
@@ -189,7 +214,7 @@ export class Beast extends Dog {
 
   bolt(fx, fz) {
     const dx = this.x - (fx ?? this.x + rnd() - 0.5), dz = this.z - (fz ?? this.z + rnd() - 0.5), l = Math.hypot(dx, dz) || 1;
-    const a = Math.atan2(dx / l, dz / l) + (rnd() - 0.5) * 0.6, r = this.kind === 'deer' ? 120 + rnd() * 100 : 70 + rnd() * 50;
+    const a = Math.atan2(dx / l, dz / l) + (rnd() - 0.5) * 0.6, r = this.K.run * (1 + rnd() * 0.8);
     this.dest = { x: this.x + Math.sin(a) * r, z: this.z + Math.cos(a) * r };
     this.mode = 'bolt'; this.alertT = 0; this.fear = Math.max(this.fear, 3);
     // the first to go gives the alarm (a deer's bark, a boar's grunt), and the rest follow
@@ -205,22 +230,22 @@ export class Beast extends Dog {
     const B = this.bones, s = this.speed;
     // grazing: the head right down to the grass; alert: up high, ears to the noise
     const graze = this.mode === 'feed' && s < 0.3 && this.alertT <= 0;
-    const want = this.alertT > 0 ? -0.35 : graze ? (this.kind === 'deer' ? 1.25 : 0.55) + Math.sin(this.t * 3) * 0.05 : s > 5 ? 0.1 : 0;
+    const want = this.alertT > 0 ? -0.35 : graze ? this.K.graze + Math.sin(this.t * 3) * 0.05 : s > 5 ? 0.1 : 0;
     this.headX = (this.headX ?? 0) + (want - (this.headX ?? 0)) * Math.min(1, dt * 4);
     B.head.rotation.x = this.headX;
     B.head.rotation.y = this.alertT > 0 ? Math.sin(this.t * 0.8) * 0.2 : B.head.rotation.y;
     // a deer bounds: the whole body lifts at each stride
-    if (this.kind === 'deer' && s > 5) this.model.position.y = this.y + Math.abs(Math.sin(this.ph)) * 0.35;
+    if (this.K.bound && s > 5) this.model.position.y = this.y + Math.abs(Math.sin(this.ph)) * 0.35;
     this.gruntT -= dt;
-    if (this.kind === 'boar' && this.gruntT <= 0) {
-      this.gruntT = 6 + rnd() * 18;
+    if ((this.kind === 'boar' || this.K.call) && this.gruntT <= 0) {
+      this.gruntT = (this.K.call || 6) + rnd() * 18;
       const cp = this.game.camera.position;
-      if ((cp.x - this.x) ** 2 + (cp.z - this.z) ** 2 < 60 * 60) play('boar_grunt', { at: { x: this.x, y: this.y, z: this.z }, ref: 10, vol: 0.4, rate: 0.85 + rnd() * 0.3 });
+      if ((cp.x - this.x) ** 2 + (cp.z - this.z) ** 2 < 60 * 60) play(this.cry, { at: { x: this.x, y: this.y, z: this.z }, ref: 10, vol: 0.4, rate: 0.85 + rnd() * 0.3 });
     }
   }
 
   think() {
-    const g = this.game, deer = this.kind === 'deer';
+    const g = this.game, K = this.K;
     if (this.mode === 'bolt') return;
     this.modeT = (this.modeT || 0) + 0.75;
     // the herd follows whichever of them took fright
@@ -229,7 +254,7 @@ export class Beast extends Dog {
     for (const u of g.units) {
       if (!u.alive) continue;
       const d = Math.hypot(u.st.x - this.x, u.st.z - this.z), moving = Math.abs(u.st.speed) > 1;
-      const warn = deer ? (moving ? 170 : 90) : (moving ? 60 : 35), flee = deer ? (moving ? 110 : 55) : (moving ? 40 : 22);
+      const warn = K.warn[moving ? 0 : 1], flee = K.flee[moving ? 0 : 1];
       if (d < flee || (this.alertT > 0 && this.modeT > 1.5 + rnd() * 1.5 && d < warn)) { this.bolt(u.st.x, u.st.z); return; }
       if (d < warn) {
         if (this.alertT <= 0) { this.alertT = 1; this.modeT = 0; this.dest = null; this.heading = Math.atan2(u.st.x - this.x, u.st.z - this.z); }
@@ -239,7 +264,7 @@ export class Beast extends Dog {
     // people on foot
     for (const s of g.soldiers) {
       if (!s.alive || Math.abs(s.x - this.x) > 45 || Math.abs(s.z - this.z) > 45) continue;
-      if (Math.hypot(s.x - this.x, s.z - this.z) < (deer ? 40 : 22)) { this.bolt(s.x, s.z); return; }
+      if (Math.hypot(s.x - this.x, s.z - this.z) < K.foot) { this.bolt(s.x, s.z); return; }
     }
     this.alertT = 0;
     if (this.fear > 0.5) return;
