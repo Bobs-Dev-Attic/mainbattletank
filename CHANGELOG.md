@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.37.2
+- The air now decides how much dust you kick up. Dry, hot air and baked ground throw up big
+  clouds behind your tracks and from blasts; damp air makes less, and in rain or snow almost none.
+- Exhaust is visible now: your tank (and the others) puff smoke from the rear grille, harder when
+  they're working. In cold, damp air it's a thick white plume; in desert heat it's a thin haze.
+- Dust devils look different: the swirl is now a shimmer of twisting hot air, and what you see is
+  the spinning dust and debris, narrow at the foot and widening into a cone as it climbs.
+
 ## 0.37.1
 - Calling in artillery (or an air strike) from the PLATOON map now marks the point you picked
   with a target crosshair the moment you tap, and it stays on the map with the strike's state

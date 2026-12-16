@@ -28,7 +28,12 @@ export function climateOf(base, weather) {
   if (spread < 2) vis *= 0.7 + 0.15 * spread;
   const thermal = clamp(1 + (15 - temp) / 60, 0.75, 1.3) * (1 - 0.3 * clamp((hum - 60) / 40, 0, 1));
   const rho = airDensity(temp, hum);
-  return { temp, hum, vis: Math.round(vis * 100) / 100, thermal: Math.round(thermal * 100) / 100, rho, dew: Math.round(temp - spread) };
+  // dust: dry air and hot, baked ground raise plenty; damp air and wet ground keep it down
+  let dust = clamp(1.45 - hum / 70, 0.08, 1.5) * (temp > 24 ? 1 + clamp((temp - 24) / 40, 0, 0.25) : temp < 2 ? 0.5 : 1);
+  if (weather && (weather.precip || weather.wet || weather.snow)) dust *= 0.15;
+  // exhaust: cold, damp air makes it a thick white plume; hot dry air thins it to nothing much
+  const exhaust = clamp(0.55 + (16 - temp) / 22 + clamp((hum - 50) / 100, 0, 0.35), 0.4, 2.2);
+  return { dust: Math.round(dust * 100) / 100, exhaust: Math.round(exhaust * 100) / 100, temp, hum, vis: Math.round(vis * 100) / 100, thermal: Math.round(thermal * 100) / 100, rho, dew: Math.round(temp - spread) };
 }
 
 /** What the crews' morale settles at in this weather (0 to 1; 0.75 is a comfortable day). */

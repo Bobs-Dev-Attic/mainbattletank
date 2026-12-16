@@ -41,4 +41,10 @@ describe('air and the gun', () => {
     expect(hot).toBeGreaterThan(std);
     expect(cold).toBeLessThan(std);
   });
+  it('dust follows dryness and exhaust follows the cold', () => {
+    const desert = climateOf({ temp: 34, hum: 15 }, null), swamp = climateOf({ temp: 31, hum: 78 }, null), frost = climateOf({ temp: -5, hum: 80 }, null);
+    expect(desert.dust).toBeGreaterThan(swamp.dust);
+    expect(climateOf({ temp: 20, hum: 40 }, { precip: 1, hum: 92 }).dust).toBeLessThan(0.3);
+    expect(frost.exhaust).toBeGreaterThan(desert.exhaust * 2);
+  });
 });

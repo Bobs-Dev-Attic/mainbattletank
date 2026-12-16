@@ -221,13 +221,14 @@ const col = (h) => new THREE.Color(h);
 const BLOOD_C = new THREE.Color('#4a0e0a');
 const WHITE = new THREE.Color(1, 1, 1);
 const SPRAY = col('#eef3f2'), MUDWATER = col('#a08a66'), MUD = col('#46392a'), MUD2 = col('#5a4a36');
-const DUST = col('#c7ad80'), DUST2 = col('#b39a70'), SMOKE = col('#6e6a64'), BLACK = col('#2a2826'), GREY = col('#d8d4cc');
+const DUST = col('#c7ad80'), DUST2 = col('#b39a70'), SMOKE = col('#6e6a64'), BLACK = col('#2a2826'), GREY = col('#d8d4cc'), EXH = col('#8a8680'), EXH_COLD = col('#d4d6d8');
 const METAL = [col('#3a3a36'), col('#55524a'), col('#2a2824'), col('#6d6a5e')];
 
 export class Effects {
   constructor(scene, quality, busy = false) {
     this.scene = scene;
     this.q = quality === 'low' ? 0.5 : quality === 'high' ? 1 : 0.75;
+    this.dustK = 1; this.exhaustK = 1; // set per mission from the climate
     const more = busy ? 1.7 : 1; // a burning city needs more smoke and fire
     // smoke and dust: lighter at the crown, darker underneath
     // smoke and dust are see-through: solid puffs of sand-coloured dust look like boulders
@@ -287,8 +288,20 @@ export class Effects {
   // ---- small things -----------------------------------------------------------------------------
 
   dust(x, y, z, vx, vz, size = 1) {
-    if (rnd() > this.q) return;
+    // the air decides how much: dry and hot, a lot; damp or wet, a little (dustK, from the climate)
+    if (rnd() > this.q * Math.min(1, this.dustK)) return;
+    size *= 0.7 + 0.3 * Math.min(1.5, this.dustK);
     this.smoke.spawn({ x, y: y + 0.3, z, vx: vx + (rnd() - 0.5) * 1.5, vy: 0.5 + rnd() * 0.8, vz: vz + (rnd() - 0.5) * 1.5, life: 1.4 + rnd() * 1.4, s0: 0.35 * size, s1: 1.4 * size, color: rnd() < 0.5 ? DUST : DUST2, drag: 1.2, rise: 0.25, spin: 0.4 });
+  }
+
+  /** Exhaust off a tank's rear grille: a thin grey haze when it is warm and dry, a thick white
+   *  plume in cold, damp air; more when the engine is working hard (power 0..1). */
+  exhaust(x, y, z, vx, vz, power = 0.5) {
+    const k = this.exhaustK, cold = Math.min(1, Math.max(0, (k - 0.8) / 1.2));
+    if (rnd() > this.q * Math.min(1, 0.35 + k * 0.4)) return;
+    this.smoke.spawn({ x, y, z, vx: vx + (rnd() - 0.5) * 0.6, vy: 0.6 + rnd() * 0.5, vz: vz + (rnd() - 0.5) * 0.6,
+      life: 0.9 + rnd() * 0.8 + cold * 1.2, s0: 0.25 + power * 0.2, s1: (0.9 + power * 0.8) * (0.6 + k * 0.5),
+      color: cold > 0.4 ? EXH_COLD : EXH, drag: 1.3, rise: 0.5 + cold * 0.4, spin: 0.3 });
   }
 
   /** Water thrown up by a vehicle in a river or stream: muddy spray and drops off the tracks, a

@@ -11,6 +11,8 @@ const FRAG = `
 #include <packing>
 uniform sampler2D tColor; uniform sampler2D tDepth;
 uniform float uTime, uHeat, uHorizon, uNear, uFar, uAspect;
+uniform vec4 uDevA[3]; // dust devils: screen foot (xy) and top (zw)
+uniform vec4 uDevB[3]; // foot width, top width (screen heights), distance, strength
 varying vec2 vUv;
 float hash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
 float noise(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f);
@@ -33,6 +35,26 @@ void main() {
     float pat = smoothstep(0.35, 0.7, noise(vec2(uv.x * 3.5 + uTime * 0.03, 4.0)));
     mir = strip * pat * smoothstep(700.0, 1500.0, dist(uv)) * uHeat;
   }
+  // dust devils: a column of hot air twisting the picture, wider at the top, turning as it rises
+  float dd = 0.0;
+  for (int i = 0; i < 3; i++) {
+    float st = uDevB[i].w;
+    if (st <= 0.0) continue;
+    vec2 a = uDevA[i].xy * vec2(uAspect, 1.0), b = uDevA[i].zw * vec2(uAspect, 1.0), p = uv * vec2(uAspect, 1.0);
+    vec2 ab = b - a; float L = dot(ab, ab);
+    if (L < 1e-6) continue;
+    float t = dot(p - a, ab) / L;
+    vec2 q = a + ab * t;
+    float lat = dot(p - q, vec2(-ab.y, ab.x) / sqrt(L));
+    float w = mix(uDevB[i].x, uDevB[i].y, clamp(t, 0.0, 1.0));
+    float m = (1.0 - smoothstep(0.35, 1.0, abs(lat) / w)) * smoothstep(-0.02, 0.08, t) * (1.0 - smoothstep(0.8, 1.05, t));
+    // the scene behind the column only: not a tank standing in front of it
+    m *= smoothstep(uDevB[i].z - 25.0, uDevB[i].z + 5.0, dist(uv));
+    float ph = t * 26.0 - uTime * 5.0 + lat / w * 2.5;
+    float sw = sin(ph) * 0.5 + sin(ph * 2.3 + uTime * 2.0) * 0.3;
+    o += vec2(sw, cos(ph) * 0.35) * 0.012 * m * st * vec2(1.0 / uAspect, 1.0);
+    dd += m * st;
+  }
   vec3 col = texture2D(tColor, uv + o).rgb;
   if (mir > 0.0) {
     // the sky as seen in it, rippling: sampled from above the horizon
@@ -52,7 +74,7 @@ export class HeatPass {
     this.msaa = quality === 'high' ? 4 : 0;
     this.mat = new THREE.ShaderMaterial({
       vertexShader: VERT, fragmentShader: FRAG, depthTest: false, depthWrite: false,
-      uniforms: { tColor: { value: null }, tDepth: { value: null }, uTime: { value: 0 }, uHeat: { value: 1 }, uHorizon: { value: 0.5 }, uNear: { value: 0.1 }, uFar: { value: 1000 }, uAspect: { value: 1.7 } },
+      uniforms: { tColor: { value: null }, tDepth: { value: null }, uTime: { value: 0 }, uHeat: { value: 1 }, uHorizon: { value: 0.5 }, uNear: { value: 0.1 }, uFar: { value: 1000 }, uAspect: { value: 1.7 }, uDevA: { value: [new THREE.Vector4(), new THREE.Vector4(), new THREE.Vector4()] }, uDevB: { value: [new THREE.Vector4(), new THREE.Vector4(), new THREE.Vector4()] } },
     });
     const g = new THREE.BufferGeometry();
     g.setAttribute('position', new THREE.Float32BufferAttribute([-1, -1, 0, 3, -1, 0, -1, 3, 0], 3));
@@ -75,7 +97,7 @@ export class HeatPass {
   }
 
   /** Draw scene from camera through the haze (heat 0..1: how hot). */
-  render(scene, camera, time, heat) {
+  render(scene, camera, time, heat, devils = []) {
     this.size();
     const r = this.renderer;
     r.setRenderTarget(this.rt);
@@ -89,7 +111,29 @@ export class HeatPass {
     u.tColor.value = this.rt.texture; u.tDepth.value = this.rt.depthTexture;
     u.uTime.value = time % 1000; u.uHeat.value = heat;
     u.uHorizon.value = (this.v.y + 1) / 2; u.uNear.value = camera.near; u.uFar.value = camera.far; u.uAspect.value = camera.aspect;
+    // dust devils' columns of shimmer, as screen segments
+    const A = u.uDevA.value, B = u.uDevB.value, up = this.u ||= new THREE.Vector3(), cr = this.c ||= new THREE.Vector3();
+    cr.setFromMatrixColumn(camera.matrixWorld, 0);
+    for (let i = 0; i < 3; i++) {
+      const d = devils[i];
+      if (!d) { B[i].w = 0; continue; }
+      const gy = d.mesh.position.y + 1;
+      this.v.set(d.x, gy, d.z).applyMatrix4(camera.matrixWorldInverse);
+      const dist = -this.v.z;
+      if (dist < 5) { B[i].w = 0; continue; }
+      this.v.set(d.x, gy, d.z).project(camera); const fx = this.v.x, fy = this.v.y;
+      up.set(d.x, gy + d.H, d.z).project(camera);
+      const wb = this.wide(camera, d.x, gy, d.z, d.R0 * 1.6, cr), wt = this.wide(camera, d.x, gy + d.H, d.z, d.R1 * 1.6, cr);
+      A[i].set((fx + 1) / 2, (fy + 1) / 2, (up.x + 1) / 2, (up.y + 1) / 2);
+      B[i].set(wb, wt, dist, d.k);
+    }
     r.render(this.scene, this.cam);
+  }
+
+  /** A half-width of r metres at a point, as a fraction of the screen height. */
+  wide(camera, x, y, z, r, right) {
+    const p = this.f.set(x + right.x * r, y + right.y * r, z + right.z * r).project(camera), q = this.v.set(x, y, z).project(camera);
+    return Math.max(0.01, Math.hypot((p.x - q.x) * camera.aspect, p.y - q.y) / 2);
   }
 
   dispose() { if (this.rt) { this.rt.depthTexture.dispose(); this.rt.dispose(); this.rt = null; } this.mat.dispose(); }

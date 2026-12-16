@@ -128,6 +128,15 @@ export class Unit {
     this.reload = Math.max(0, this.reload - dt);
     // dust behind the tracks
     const sp = Math.abs(st.speed);
+    // exhaust from the rear grille, thicker the harder it works, near the camera only
+    if (this.alive && (st.x - cam.x) ** 2 + (st.z - cam.z) ** 2 < 300 * 300 && !(st.stall > 0)) {
+      this.exT = (this.exT || 0) - dt * (1.5 + Math.min(1, sp / 8) * 4);
+      if (this.exT <= 0) {
+        this.exT = 0.3;
+        const p = this.world(0.5, this.spec.height * 0.85, -this.spec.length / 2);
+        g.effects.exhaust(p.x, p.y, p.z, -Math.sin(st.heading) * sp * 0.15, -Math.cos(st.heading) * sp * 0.15, Math.min(1, sp / 8));
+      }
+    }
     const dk = DUSTY[this.surf] ?? 1; // mud and wet sand throw up none
     if (sp > 1.5 && dk > 0) {
       this.dustT -= dt * (sp / 6) * dk;
