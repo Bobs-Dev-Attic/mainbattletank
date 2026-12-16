@@ -152,6 +152,14 @@ function makeSynth() {
   l = 0;
   synth.ice_crack = render(2, (t) => { l = l * 0.9 + noise() * 0.1; return (noise() * Math.exp(-t * 40) * 0.8 + Math.sin(TAU * (900 - 700 * Math.min(1, t * 2)) * t) * Math.exp(-t * 5) * 0.3 + l * 3 * Math.exp(-t * 2.2) * Math.min(1, (t - 0.12) * 8) * (t > 0.12 ? 1 : 0)) * Math.min(1, t * 300); });
   l = 0;
+  synth.engine_stall = render(3, (t) => { const f = 900 * Math.exp(-t * 1.6); return (Math.sin(TAU * f * t) * 0.3 * Math.exp(-t * 1.2) + noise() * 0.15 * Math.exp(-t * 2) * (0.5 + 0.5 * Math.sin(t * 40)) + (t > 1.6 && t < 1.65 ? noise() * 0.4 : 0)) * Math.min(1, t * 30); });
+  l = 0;
+  synth.repair_work = render(2, (t) => { const hit = (s) => (t > s ? Math.exp(-(t - s) * 40) * Math.sin(TAU * 1250 * (t - s)) * 0.5 : 0); l = l * 0.7 + noise() * 0.3; return hit(0.1) + hit(0.5) * 0.8 + hit(0.9) * 0.9 + (t > 1.3 ? l * 0.25 * Math.exp(-(t - 1.3) * 2) : 0); });
+  l = 0;
+  synth.barrier_hit = render(1.5, (t) => { l = l * 0.85 + noise() * 0.15; return (Math.sin(TAU * 70 * t) * Math.exp(-t * 9) * 0.7 + l * 1.5 * Math.exp(-t * 6) + noise() * 0.2 * Math.exp(-t * 20) + (t > 0.3 ? noise() * 0.12 * Math.exp(-(t - 0.3) * 8) : 0)) * Math.min(1, t * 400); });
+  l = 0;
+  synth.dust_devil = render(8, (t) => { l = l * 0.97 + noise() * 0.03; const swell = Math.sin(Math.PI * t / 8) ** 2; return (l * 4 * (0.6 + 0.4 * Math.sin(TAU * 0.9 * t)) + noise() * 0.05 * (0.5 + 0.5 * Math.sin(TAU * 7 * t))) * swell; });
+  l = 0;
   synth.thunder_crack = render(5, (t) => { l = l * 0.93 + noise() * 0.07; return (noise() * Math.exp(-t * 30) * 0.9 + l * 6 * (0.5 + 0.5 * Math.abs(Math.sin(t * 9))) * Math.exp(-t * 0.7)) * Math.min(1, t * 400); });
   l = 0;
   synth.thunder_roll = render(8, (t) => { l = l * 0.97 + noise() * 0.03; return l * 9 * Math.sin(Math.PI * Math.min(1, t / 8)) ** 1.5 * (0.6 + 0.4 * Math.abs(Math.sin(t * 5.3))); });

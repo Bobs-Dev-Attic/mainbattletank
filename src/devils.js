@@ -5,6 +5,7 @@
 // wide at the top. It also picks up leaves and fronds and whirls them up. Harmless.
 import * as THREE from 'three';
 import { groundHeight, WORLD } from './terrain.js';
+import { play } from './audio.js';
 
 const PUFFS = 90, FLECKS = 70; // per devil
 
@@ -55,6 +56,7 @@ export class Devils {
     for (let i = 0; i < PUFFS + FLECKS; i++) bits.push({ h: Math.random(), a: Math.random() * 6.28, j: 0.6 + Math.random() * 0.8, w: 0.7 + Math.random() * 0.6, t: Math.random() * 6.28 });
     const mesh = { position: new THREE.Vector3(x, groundHeight(x, z), z) };
     const sp = 2 + Math.random() * 2, h = Math.random() * 6.28;
+    if (Math.hypot(x - cam.x, z - cam.z) < 500) play('dust_devil', { at: { x, y: mesh.position.y + 3, z }, ref: 80, vol: 0.8 });
     this.list.push({ mesh, bits, k: 0, x, z, H, R0, R1, vx: Math.cos(h) * sp, vz: Math.sin(h) * sp, age: 0, life: 70 + Math.random() * 80, spin: 3 + Math.random() * 2, acc: 0, pick: 0 });
   }
 

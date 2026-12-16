@@ -4,7 +4,7 @@ Every sound in the game is synthesized as a placeholder until a recording replac
 one, put a file named after its id in `public/sfx/`: `main_gun.mp3` (or `.ogg`, `.wav`, `.flac`,
 `.m4a`). For variety, give several takes as `main_gun_01.mp3`, `main_gun_02.mp3`…: each time the
 sound plays, one is picked at random. Rebuild (or restart `npm run dev`) and the game uses them;
-the menu says how many of the 229 sounds are recordings.
+the menu says how many of the 247 sounds are recordings.
 
 Making them in ComfyUI: the prompts below are starting points for a text-to-audio model (Stable
 Audio Open, for instance). Tips:
@@ -28,6 +28,24 @@ is still what plays for the old use, but the new weapon only sounds like it unti
 
 | id | since | stood in for | status |
 | --- | --- | --- | --- |
+| `vo_crew_ice_cracking` | 0.38.1 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_crew_morale_broken` | 0.38.1 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_crew_morale_low` | 0.38.1 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_crew_repairs_done` | 0.38.1 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_crew_turret_ok` | 0.38.1 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_crew_track_back` | 0.38.1 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_crew_under_fire` | 0.38.1 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_crew_stop_first` | 0.38.1 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_crew_on_it` | 0.38.1 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_engine_back` | 0.38.1 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_engine_frozen` | 0.38.1 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_engine_overheated` | 0.38.1 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_engine_warn_cold` | 0.38.1 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_engine_warn_hot` | 0.38.1 | nothing (silent, the words show on screen) | needs a recording |
+| `dust_devil` | 0.38.1 | nothing | needs a recording |
+| `barrier_hit` | 0.38.1 | `crush` | needs a recording |
+| `repair_work` | 0.38.1 | nothing | needs a recording |
+| `engine_stall` | 0.38.1 | nothing | needs a recording |
 | `thunder_roll` | 0.27.0 | `wind` | needs a recording |
 | `ice_crack` | 0.37.0 | `crush` | needs a recording |
 | `thunder_crack` | 0.27.0 | `explosion_big` | needs a recording |
@@ -235,6 +253,24 @@ is still what plays for the old use, but the new weapon only sounds like it unti
 | `thunder_crack` | one-shot | 5 s | placeholder | a close lightning strike: a sharp tearing crack and a huge thunderclap, then a long deep rolling rumble across an open valley |
 | `ice_crack` | one-shot | 2 s | placeholder | ice on a frozen river cracking and giving way under a heavy tank: a sharp groaning crack that runs away across the surface, then a heavy splash and plates of ice grinding together |
 | `thunder_roll` | one-shot | 8 s | placeholder | distant thunder, a long low rolling rumble that swells and fades over several seconds, heavy storm, far away |
+| `engine_stall` | one-shot | 3 s | placeholder | M1 Abrams gas turbine engine dying: the jet whine falling away in pitch with a coughing sputter, a last clank, then silence and a metallic tick as it cools, outdoors, close |
+| `repair_work` | one-shot | 2 s | placeholder | two soldiers repairing a tank in the field: a hammer ringing on steel, a wrench ratcheting, a short burst of cutting torch hiss, grunts of effort, outdoors |
+| `barrier_hit` | one-shot | 1.5 s | placeholder | a heavy tank running into a concrete anti-tank barrier: a deep dull concrete thud, steel hull groan, a scrape and a shower of gravel, close |
+| `dust_devil` | one-shot | 8 s | placeholder | a dust devil passing in a desert: a rising and falling hollow whirl of wind with hissing sand and the rattle of small debris, outdoors, no voices |
+| `vo_engine_warn_hot` | voice | 3 s | placeholder | male US Army tank driver over intercom, urgent: "Engine temperature is climbing, ease off!" |
+| `vo_engine_warn_cold` | voice | 3 s | placeholder | male US Army tank driver over intercom, urgent: "The oil is thickening, keep her moving!" |
+| `vo_engine_overheated` | voice | 3.5 s | placeholder | male US Army tank driver over intercom, alarmed: "Engine has overheated! Shutting down to cool!" |
+| `vo_engine_frozen` | voice | 3.5 s | placeholder | male US Army tank driver over intercom, alarmed: "The engine has frozen! Trying to restart!" |
+| `vo_engine_back` | voice | 3 s | placeholder | male US Army tank driver over intercom, relieved: "Engine is back. We are moving." |
+| `vo_crew_on_it` | voice | 2.5 s | placeholder | male US Army tank crewman over intercom: "On it. Hold still." (the crew going out to repair) |
+| `vo_crew_stop_first` | voice | 2.5 s | placeholder | male US Army tank driver over intercom: "We have to stop first." |
+| `vo_crew_under_fire` | voice | 2.5 s | placeholder | male US Army tank crewman over intercom, sharp: "Not while we are under fire!" |
+| `vo_crew_track_back` | voice | 2.5 s | placeholder | male US Army tank driver over intercom, pleased: "The track is back on." |
+| `vo_crew_turret_ok` | voice | 2.5 s | placeholder | male US Army tank gunner over intercom: "Turret drive is working." |
+| `vo_crew_repairs_done` | voice | 3 s | placeholder | male US Army tank crewman over intercom: "Repairs done." (the hull percentage is shown on screen, not spoken) |
+| `vo_crew_morale_low` | voice | 2.5 s | placeholder | male US Army tank crewman over intercom, tired and flat: "Morale is low." |
+| `vo_crew_morale_broken` | voice | 3 s | placeholder | male US Army tank crewman over intercom, near panic: "We can't take much more of this!" |
+| `vo_crew_ice_cracking` | voice | 3 s | placeholder | male US Army tank driver over intercom, shouting: "Ice is cracking under us! Get off it!" |
 | `civ_laugh_m` | one-shot | 1.5 s | placeholder | man laughing heartily at a joke, outdoors in a street, no words |
 | `civ_laugh_f` | one-shot | 1.5 s | placeholder | woman laughing warmly, outdoors in a street, no words |
 | `civ_laugh_kid` | one-shot | 1.5 s | placeholder | children giggling and laughing while playing, outdoors, no words |
