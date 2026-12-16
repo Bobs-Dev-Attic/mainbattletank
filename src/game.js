@@ -288,6 +288,7 @@ export class Game {
     // the air: temperature and humidity, and what they do (climate.js)
     this.climate = climateOf(this.world.T.climate, this.weather);
     AIR.rho = this.climate.rho;
+    this.effects.dustK = this.climate.dust; this.effects.exhaustK = this.climate.exhaust;
     this.moraleBase = moraleBase(this.climate, this.weather);
     this.morale = this.moraleBase;
     this.moraleSaid = 0;
@@ -1642,9 +1643,11 @@ export class Game {
     const want = sight ? 'grayscale(1) contrast(1.25)' : '';
     if (el.style.filter !== want) el.style.filter = want;
     // heat haze and mirage: a hot desert day (the scene goes through a texture to get them)
-    const heat = sight || settings().quality === 'low' ? 0 : (this.world.T.heat || 0) * (this.weather ? this.weather.heat || 0 : 1);
+    const low = sight || settings().quality === 'low';
+    const heat = low ? 0 : (this.world.T.heat || 0) * (this.weather ? this.weather.heat || 0 : 1);
+    const devs = low ? [] : this.devils.shimmer();
     if (sight) this.drawThermal(this.camera);
-    else if (heat > 0) (this.heatPass ||= new HeatPass(this.renderer, settings().quality)).render(this.world.scene, this.camera, performance.now() / 1000, heat);
+    else if (heat > 0 || devs.length) (this.heatPass ||= new HeatPass(this.renderer, settings().quality)).render(this.world.scene, this.camera, performance.now() / 1000, heat, devs);
     else this.renderer.render(this.world.scene, this.camera);
     this.bombcam.render(this.renderer);
   }
