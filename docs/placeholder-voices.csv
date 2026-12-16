@@ -1,0 +1,88 @@
+Id,Voice,Quote
+vo_ds_push,male US Army officer on military radio,The line is broken. Push north to the objective.
+vo_ds_contact,"male soldier on military radio, urgent","Contact! T-72s out of the dust, north-east!"
+vo_ds_wave,"male soldier on military radio, urgent",Another wave! More armour!
+vo_so_converging,"male soldier on military radio, gunfire behind","More of them, converging on the crash site!"
+vo_yu_armour,male soldier on military radio,Armour coming down the valley road! Weapons free!
+vo_yu_more,male soldier on military radio,"More of them, and infantry on the slopes!"
+vo_up,male tank loader shouting,Up!
+vo_a10_guns,"fighter pilot on cockpit radio, calm and clipped","Rolling in. Guns, guns, guns."
+vo_f117_request,tank commander on military radio,"Ghost, Red One. Request precision strike, target marked by laser, over."
+vo_f117_ack,"stealth bomber pilot on cockpit radio, very calm, quiet","Red One, Ghost One-Seven. Copy. Keep your laser on it."
+vo_f117_away,"stealth bomber pilot on cockpit radio, very calm",Bomb away. Nine seconds.
+vo_f117_off,"stealth bomber pilot on cockpit radio, very calm",Shack. Good hits. Ghost is off.
+vo_f117_ready,operations officer on military radio,"Ghost back on station, ready for tasking."
+vo_apache_request,tank commander on military radio,"Longbow, Red One. Request close air support at my laser spot, over."
+vo_apache_ack,"Apache helicopter pilot on radio, rotor noise behind him","Red One, Longbow Six. Copy, on our way."
+vo_apache_on_station,"Apache helicopter pilot on radio, rotor noise behind him",Longbow on station. Engaging.
+vo_apache_rifle,"Apache helicopter gunner on radio, rotor noise behind him, short",Rifle.
+vo_apache_off,"Apache helicopter pilot on radio, rotor noise behind him",Longbow is Winchester. Returning to rearm.
+vo_apache_ready,operations officer on military radio,"Longbow back on station, ready for tasking."
+vo_mlrs_request,tank commander on military radio,"Thunder, Red One. Fire mission, target marked by laser, over."
+vo_mlrs_ack,"rocket artillery radio operator on military radio, flat and calm","Red One, Thunder. Fire mission, copy. Stand by."
+vo_mlrs_shot,rocket artillery radio operator on military radio,"Rockets away, over."
+vo_mlrs_wait,rocket artillery radio operator on military radio,"Negative, launcher is reloading. Wait one."
+vo_mlrs_ready,rocket artillery radio operator on military radio,Thunder is ready for your fire mission.
+vo_bridge_contact,"male soldier on military radio, urgent",Armour on the far bank! They're making for the bridge!
+vo_bridge_more,"male soldier on military radio, urgent",Second group coming down to the bridge!
+vo_bridge_held,"male US Army officer on military radio, relieved","The bridge is ours. Well done, Sabre."
+vo_pass_contact,"male soldier on military radio, urgent",Column in the pass! Hold the choke point!
+vo_pass_more,"male soldier on military radio, urgent","More vehicles behind them, coming up the pass!"
+vo_hind_inbound,"male soldier on military radio, urgent","Helicopters! Hinds inbound, low and fast!"
+vo_hind_down,"male soldier on military radio, elated",Hind down! Splash one!
+vo_hind_missile,"tank commander on intercom, sharp",Missile launch! Missile launch! Break left!
+vo_af_contact,"male soldier on military radio, urgent",Contact! Soviet armour in the valley!
+vo_engine_warn_hot,"male US Army tank driver over intercom, urgent","Engine temperature is climbing, ease off!"
+vo_engine_warn_cold,"male US Army tank driver over intercom, urgent","The oil is thickening, keep her moving!"
+vo_engine_overheated,"male US Army tank driver over intercom, alarmed",Engine has overheated! Shutting down to cool!
+vo_engine_frozen,"male US Army tank driver over intercom, alarmed",The engine has frozen! Trying to restart!
+vo_engine_back,"male US Army tank driver over intercom, relieved",Engine is back. We are moving.
+vo_crew_on_it,male US Army tank crewman over intercom,On it. Hold still.
+vo_crew_stop_first,male US Army tank driver over intercom,We have to stop first.
+vo_crew_under_fire,"male US Army tank crewman over intercom, sharp",Not while we are under fire!
+vo_crew_track_back,"male US Army tank driver over intercom, pleased",The track is back on.
+vo_crew_turret_ok,male US Army tank gunner over intercom,Turret drive is working.
+vo_crew_repairs_done,male US Army tank crewman over intercom,Repairs done.
+vo_crew_morale_low,"male US Army tank crewman over intercom, tired and flat",Morale is low.
+vo_crew_morale_broken,"male US Army tank crewman over intercom, near panic",We can't take much more of this!
+vo_crew_ice_cracking,"male US Army tank driver over intercom, shouting",Ice is cracking under us! Get off it!
+civ_chatter_m_so,"man chatting casually with a neighbour, relaxed, speaking Somali",Suuqa maanta waa mashquul. Qiimuhu wuu kacay.
+civ_chatter_m_bs,"man chatting casually with a neighbour, relaxed, speaking Bosnian","Jesi čuo? Opet nema struje. A cijene, ne pitaj."
+civ_chatter_m_sq,"man chatting casually with a neighbour, relaxed, speaking Albanian",A ke dëgjuar? Prapë s’ka rrymë.
+civ_chatter_m_ar,"man chatting casually with a neighbour, relaxed, speaking Iraqi Arabic",Shlonak? Is-suq il-yom ghali kulish.
+civ_chatter_f_so,"woman chatting with a neighbour, warm, speaking Somali","Carruurtu waa fiican yihiin, Ilaah mahadii."
+civ_chatter_f_bs,"woman chatting with a neighbour, warm, speaking Bosnian","Djeca su dobro, hvala Bogu. Hajde na kafu."
+civ_chatter_f_sq,"woman chatting with a neighbour, warm, speaking Albanian","Fëmijët janë mirë, falë Zotit."
+civ_chatter_f_ar,"woman chatting with a neighbour, warm, speaking Iraqi Arabic","Il-wilid zeinin, il-hamdulillah."
+civ_kids_so,"children shouting to each other while they play, excited, laughing, speaking Somali",Kaalay! Kaalay! Qabo!
+civ_kids_bs,"children shouting to each other while they play, excited, laughing, speaking Bosnian",Hajde! Uhvati me!
+civ_kids_sq,"children shouting to each other while they play, excited, laughing, speaking Albanian",Eja! Më kap!
+civ_kids_ar,"children shouting to each other while they play, excited, laughing, speaking Iraqi Arabic",Ta‘al! Ilzamni!
+civ_run_so,"man shouting urgently to everyone to run, panicked, speaking Somali",Orda! Orda!
+civ_run_bs,"man shouting urgently to everyone to run, panicked, speaking Bosnian",Bježite! Bježite!
+civ_run_sq,"man shouting urgently to everyone to run, panicked, speaking Albanian",Ikni! Ikni!
+civ_run_ar,"man shouting urgently to everyone to run, panicked, speaking Iraqi Arabic","Ihrabu! Yalla, ihrabu!"
+civ_help_so,"wounded man calling for help, desperate, weak, speaking Somali",I caawiya! I caawiya!
+civ_help_bs,"wounded man calling for help, desperate, weak, speaking Bosnian",Upomoć! Pomozite mi!
+civ_help_sq,"wounded man calling for help, desperate, weak, speaking Albanian",Ndihmë! Më ndihmoni!
+civ_help_ar,"wounded man calling for help, desperate, weak, speaking Iraqi Arabic",Sa‘iduni! Sa‘iduni!
+civ_child_so,"mother calling her children inside, frightened, urgent, speaking Somali","Carruurta! Gudaha gala, dhaqso!"
+civ_child_bs,"mother calling her children inside, frightened, urgent, speaking Bosnian","Djeco! Unutra, brzo!"
+civ_child_sq,"mother calling her children inside, frightened, urgent, speaking Albanian","Fëmijë! Brenda, shpejt!"
+civ_child_ar,"mother calling her children inside, frightened, urgent, speaking Iraqi Arabic","Ya wilid! Jawwa, bsur‘a!"
+civ_angry_so,"young man yelling angrily at soldiers, hostile, speaking Somali",Iska taga! Dalkayaga ka baxa!
+civ_angry_bs,"young man yelling angrily at soldiers, hostile, speaking Bosnian",Idite odavde! Odlazite!
+civ_angry_sq,"young man yelling angrily at soldiers, hostile, speaking Albanian",Ikni nga këtu! Largohuni!
+civ_angry_ar,"young man yelling angrily at soldiers, hostile, speaking Iraqi Arabic",Imshu! Itla‘u min hnaa!
+civ_look_so,"curious teenager pointing something out to a friend, excited, speaking Somali",Eeg! Taangi!
+civ_look_bs,"curious teenager pointing something out to a friend, excited, speaking Bosnian","Gledaj, tenk!"
+civ_look_sq,"curious teenager pointing something out to a friend, excited, speaking Albanian","Shiko, tank!"
+civ_look_ar,"curious teenager pointing something out to a friend, excited, speaking Iraqi Arabic",Shuf! Dabbaba!
+civ_god_so,"frightened person praying aloud as explosions go off, speaking Somali",Ilaahow! Ilaahow naga badbaadi!
+civ_god_bs,"frightened person praying aloud as explosions go off, speaking Bosnian","Bože moj! Bože, sačuvaj!"
+civ_god_sq,"frightened person praying aloud as explosions go off, speaking Albanian",O Zot! O Zot i madh!
+civ_god_ar,"frightened person praying aloud as explosions go off, speaking Iraqi Arabic",Ya Allah! Ya Rabb!
+civ_elder_so,"old man muttering wearily to himself as soldiers go by, speaking Somali",Dagaal mar kale…
+civ_elder_bs,"old man muttering wearily to himself as soldiers go by, speaking Bosnian",Opet rat… opet.
+civ_elder_sq,"old man muttering wearily to himself as soldiers go by, speaking Albanian",Përsëri luftë…
+civ_elder_ar,"old man muttering wearily to himself as soldiers go by, speaking Iraqi Arabic",Harb marra thanya…
