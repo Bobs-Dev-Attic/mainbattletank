@@ -105,6 +105,15 @@ export class Parts {
   geometry() {
     const g = mergeGeometries(this.list, false);
     g.computeBoundingSphere();
+    // where each piece sits in the merged vertex list, and its box: breakage.js uses them to knock
+    // pieces off a vehicle (the geometry is non-indexed, so a piece is a run of vertices)
+    let start = 0;
+    g.userData.pieces = this.list.map((c) => {
+      c.computeBoundingBox();
+      const count = c.attributes.position.count, p = { start, count, min: c.boundingBox.min.clone(), max: c.boundingBox.max.clone() };
+      start += count;
+      return p;
+    });
     return g;
   }
   mesh(mat) {

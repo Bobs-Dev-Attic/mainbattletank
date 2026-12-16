@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.41.0
+- Vehicles come apart like buildings do. A hit on any tank, fighting vehicle or truck can knock
+  pieces off it near where it struck (skirt panels, stowage boxes, fenders, drums, lights, hatches,
+  sights, antennas, a truck's doors and bed sides) and they tumble away across the ground. Harder
+  hits knock off more.
+- A kill tears several more pieces off in the explosion, on top of the turret that a tank's
+  ammunition may throw.
+- New sound: part_break, a clang and tearing of metal (placeholder until recorded).
+
 ## 0.40.0
 - Railways: a gravel bed, sleepers and steel rails run down the valley in the desert (west of the
   town) and in the Balkans (west of the village).
