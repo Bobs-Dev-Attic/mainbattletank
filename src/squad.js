@@ -75,6 +75,7 @@ export class Squad {
     this.weaponsFree = true;
     this.speed = 0.7;
     this.seen = new Map(); // enemy → time last seen
+    this.called = new WeakSet(); this.calledAt = -99; // targets a wingman has already called out
     this.members = this.game.units.filter((u) => u.side === 'blue' && !u.convoy);
     this.buttons();
   }
@@ -178,12 +179,29 @@ export class Squad {
     for (const k of ['follow', 'hold']) { const el = document.querySelector(`[data-sq="${k}"]`); if (el) el.classList.toggle('on', this.mode === k); }
   }
 
+  /** A wingman calls a target he has picked up, once each, with its bearing and range from our tank:
+   *  "SABRE 2: TANK, BEARING 045, RANGE 1200, ELEVATION 12." */
+  callOut(u, e) {
+    const g = this.game, P = g.player;
+    if (u === P || !e.alive || !P.alive || this.called.has(e) || g.time - this.calledAt < 4) return;
+    this.called.add(e); this.calledAt = g.time;
+    const st = e.st || e;
+    const brg = Math.round(((Math.atan2(-(st.x - P.st.x), st.z - P.st.z) * 180 / Math.PI) + 360) % 360) % 360;
+    const rng = Math.round(Math.hypot(st.x - P.st.x, st.z - P.st.z) / 10) * 10;
+    const what = e.kind === 'enemyTank' ? 'TANK' : e.kind === 'ifv' ? 'PC' : e.kind === 'hind' ? 'HIND' : e.kind === 'truck' ? 'TECHNICAL' : 'TROOPS';
+    g.say(`${u.name}: ${what}, BEARING ${String(brg).padStart(3, '0')}, RANGE ${rng}, ELEVATION ${Math.round(st.y ?? 0)}.`, 'radio');
+  }
+
   /** Where each member should be. */
   update() {
     const g = this.game, L = this.leader;
     const now = g.time;
     // spotting: whatever any of the platoon is aiming at, or can see near it
-    for (const u of this.members) if (u.alive && u.ai.target) this.seen.set(u.ai.target, now);
+    for (const u of this.members) {
+      if (!u.alive || !u.ai.target) continue;
+      this.seen.set(u.ai.target, now);
+      this.callOut(u, u.ai.target);
+    }
     for (const e of [...g.units, ...g.hinds]) {
       if (e.side !== 'red' || !e.alive) continue;
       const last = this.seen.get(e);

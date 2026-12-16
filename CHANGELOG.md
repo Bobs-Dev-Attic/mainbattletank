@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.34.0
+- The commander now calls the target to the gunner when you designate it from the commander's
+  station: "GUNNER, TANK. BEARING 180, RANGE 200, ELEVATION 90." The bearing is the compass
+  bearing from your tank, the range is in metres, and the elevation is the target's height in
+  metres. It appears on the crew's radio lines as well as the fire command.
+- Your wingmen call out the targets they pick up too, once each, from your tank's point of view:
+  "SABRE 2: TANK, BEARING 045, RANGE 1200, ELEVATION 12."
+
 ## 0.33.0
 - The PLATOON map now zooms (pinch, mouse wheel, or the + and − buttons, up to 8×) and pans
   (drag); CENTRE snaps it back onto your tank. It is sharper close up, too.

@@ -726,6 +726,11 @@ export class Game {
       // (each if recorded), else "Fire!"
       const cmd = tank ? 'vo_gunner_sabot' : pc ? 'vo_gunner_heat_pc' : !best.st ? 'vo_gunner_coax_troops' : 'vo_fire';
       this.voice(cmd === 'vo_gunner_sabot' || hasRecording(cmd) ? cmd : 'vo_fire');
+      // and where he is, as the commander calls it: bearing (compass, 0 north, clockwise), range in metres, elevation (the target's height above the datum, metres)
+      const bx = best.st ? best.st.x : best.x, by = best.st ? best.st.y : best.y, bz = best.st ? best.st.z : best.z;
+      const brg = Math.round(((Math.atan2(-(bx - P.st.x), bz - P.st.z) * 180 / Math.PI) + 360) % 360) % 360;
+      const rng = Math.round(Math.hypot(bx - P.st.x, bz - P.st.z) / 5) * 5;
+      this.say(`GUNNER, ${tank ? 'TANK' : pc ? (best.kind === 'ifv' ? 'PC' : 'TRUCK') : 'TROOPS'}. BEARING ${String(brg).padStart(3, '0')}, RANGE ${rng}, ELEVATION ${Math.round(by)}.`);
       // the gunner answers when the commander has finished, and fires a moment into his answer
       const answer = Math.max(1.1, voiceRemaining() + 0.15);
       P.ai.fireDelay = answer + 1.2;
