@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.59.0
+- Bounding overwatch. When you order the platoon to move and an enemy has been spotted, the
+  wingmen no longer all drive at once: half of them halt, nose to the enemy, and cover the others
+  as they move up, then they swap every dozen seconds or so, so someone always has a gun on the
+  enemy. The wingmen call "BOUNDING OVERWATCH" when it starts. With no enemy about they move
+  together as before.
+
 ## 0.58.0
 - Platoon tactics. Your wingmen now fight the way tank crews do, not just shoot what wanders into
   view:
