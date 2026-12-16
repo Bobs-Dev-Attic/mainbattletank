@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.23.0
+- When a mission is lost, the camera now lifts off and flies a slow bird's-eye circle over what
+  happened: your tank and the fighting round it. The battle carries on without you (your crew
+  keeps shooting), with the sound turned down. The MISSION FAILED panel comes up over the top after
+  a few seconds, so you can watch it play out, then fight again or go back to the menu. A win still
+  freezes the battle behind the debrief.
+
 ## 0.22.0
 - Bomb cam. When an F-117 drops its laser-guided bomb, a window opens at the top of the screen
   with the weapon's own video as it falls: grainy black and white, crosshairs on the laser spot,

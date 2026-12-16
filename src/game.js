@@ -26,7 +26,7 @@ import { AMMO, superElevation, flightTime, armourDamage } from './ballistics.js'
 import { groundHeight } from './terrain.js';
 import { hitBuilding, inFootprint, propBlocks, collapse, clearAlong, liftClear, holeIn, scorch, crumble } from './world.js';
 import { gunWorld } from './vehicle.js';
-import { play, mixLoops, setListener, freshLoops, hasRecording, voiceRemaining } from './audio.js';
+import { play, mixLoops, setListener, freshLoops, hasRecording, voiceRemaining, setDuck } from './audio.js';
 import { settings, recordScore, markWon } from './storage.js';
 
 const wrap = (a) => Math.atan2(Math.sin(a), Math.cos(a));
@@ -90,6 +90,7 @@ export class Game {
   }
 
   clear() {
+    this.after = null; setDuck(1, 0.05);
     for (const u of this.units) this.world.scene.remove(u.model.root);
     for (const s of this.soldiers) this.world.scene.remove(s.model);
     for (const t of this.tossed) this.world.scene.remove(t.obj);
@@ -236,6 +237,7 @@ export class Game {
     this.missionKey = key;
     this.score = 0; this.kills = { enemyTank: 0, ifv: 0, truck: 0, soldier: 0, civilian: 0 }; this.shots = 0; this.hits = 0;
     this.time = 0; this.ended = false; this.paused = false; this.running = true;
+    this.after = null; setDuck(1, 0.05);
     this.msgs = [];
     this.crew = {
       station: 'gunner', view: 'inside',
@@ -317,9 +319,10 @@ export class Game {
     this.time += dt;
     const c = this.crew, P = this.player, st = P.st;
     const inp = this.controls.read(dt);
-    for (const e of this.controls.takeEvents()) this.event(e);
+    for (const e of this.controls.takeEvents()) if (!this.after) this.event(e);
 
-    if (P.alive) this.crewStations(dt, inp);
+    if (P.alive && !this.after) this.crewStations(dt, inp);
+    else if (P.alive) { P.aiDrives = true; P.aiGuns = true; P.holdFire = false; } // the crew carries on without us
     for (const u of this.units) u.update(dt);
     for (const s of this.soldiers) s.update(dt);
     this.separate();
@@ -1350,7 +1353,10 @@ export class Game {
     const at = (o) => o.getWorldPosition(this.v);
     const dirOf = (yaw, pitch) => this.v2.set(Math.sin(yaw) * Math.cos(pitch), Math.sin(pitch), Math.cos(yaw) * Math.cos(pitch));
     cam.up.set(0, 1, 0);
-    if (c.station === 'squad') {
+    if (this.after) {
+      this.aftermathCam(dt);
+      fov = 55;
+    } else if (c.station === 'squad') {
       // over the platoon, looking down: the command map is drawn over it
       const cx = st.x, cz = st.z;
       cam.position.lerp(this.v.set(cx - 90, st.y + 240, cz - 160), Math.min(1, dt * 2));
@@ -1449,11 +1455,40 @@ export class Game {
     for (const [m, mat] of saved) m.material = mat;
   }
 
+  /** A lost mission: the camera lifts off and circles high over what happened, the tank (what's
+   *  left of it) and the fighting round it, while the battle goes on without us, the sound turned
+   *  down, and the debrief comes up over it. */
+  aftermathCam(dt) {
+    const A = this.after, P = this.player, st = P.st, cam = this.camera;
+    A.t += dt;
+    // the middle of it: our tank, drawn toward the fighting near it
+    let cx = 0, cz = 0, n = 0;
+    for (const u of this.units) {
+      if (!u.alive || u === P || Math.hypot(u.st.x - st.x, u.st.z - st.z) > 300) continue;
+      cx += u.st.x; cz += u.st.z; n++;
+    }
+    const wx = n ? 0.35 : 0, tx = st.x + (n ? (cx / n - st.x) * wx : 0), tz = st.z + (n ? (cz / n - st.z) * wx : 0);
+    A.fx += (tx - A.fx) * Math.min(1, dt * 0.8); A.fz += (tz - A.fz) * Math.min(1, dt * 0.8);
+    const fy = groundHeight(A.fx, A.fz);
+    // up and round: the orbit widens and climbs as it goes, then settles
+    const k = 1 - Math.exp(-A.t / 4);
+    const ang = A.a0 + A.t * 0.14, R = 40 + 90 * k, H = 15 + 135 * k + Math.sin(A.t * 0.35) * 8;
+    const pos = this.v2.set(A.fx + Math.sin(ang) * R, Math.max(fy + 25, fy + H), A.fz + Math.cos(ang) * R);
+    if (this.camSnap) { cam.position.copy(pos); this.camSnap = false; } else cam.position.lerp(pos, Math.min(1, dt * 1.6));
+    cam.lookAt(A.fx, fy + 2, A.fz);
+  }
+
   finish(r) {
     this.ended = true; // the battle goes on behind the debrief
+    if (!r.win) {
+      // not paused behind the debrief: the camera flies round the scene, the sound turned down
+      const cam = this.camera, P = this.player.st;
+      this.after = { t: 0, fx: P.x, fz: P.z, a0: Math.atan2(cam.position.x - P.x, cam.position.z - P.z) };
+      setDuck(0.3, 1.2);
+    }
     const best = recordScore(this.missionKey, this.score);
     if (r.win) markWon(this.missionKey);
-    setTimeout(() => this.onEnd && this.onEnd({ ...r, score: this.score, kills: this.kills, best, mission: this.mission.name, shots: this.shots, hits: this.hits, time: this.time }), 1600);
+    setTimeout(() => this.onEnd && this.onEnd({ ...r, score: this.score, kills: this.kills, best, mission: this.mission.name, shots: this.shots, hits: this.hits, time: this.time }), r.win ? 1600 : 3500);
   }
 }
 

@@ -342,7 +342,7 @@ export function initAudio() {
   if (!AC) return;
   try { ctx = new AC({ latencyHint: 'interactive' }); } catch { return; }
   master = ctx.createGain();
-  master.gain.value = volume;
+  master.gain.value = volume * duck;
   const comp = ctx.createDynamicsCompressor();
   comp.threshold.value = -12; comp.ratio.value = 4; comp.attack.value = 0.003; comp.release.value = 0.25;
   master.connect(comp).connect(ctx.destination);
@@ -350,7 +350,16 @@ export function initAudio() {
   for (const id of LOOP_IDS) startLoop(id);
   loadRecordings();
 }
-export function setVolume(v) { volume = v; if (master) master.gain.value = v; }
+let duck = 1; // the battle's sound turned down (1: not): the aftermath of a lost mission
+function applyGain(tc = 0) {
+  if (!master) return;
+  const t = ctx.currentTime;
+  master.gain.cancelScheduledValues(t);
+  if (tc > 0) master.gain.setTargetAtTime(volume * duck, t, tc); else master.gain.setValueAtTime(volume * duck, t);
+}
+export function setVolume(v) { volume = v; applyGain(); }
+/** Turn the whole mix down to f of the volume setting (1 puts it back), over about tc seconds. */
+export function setDuck(f, tc = 0.8) { duck = f; applyGain(tc); }
 export function suspendAudio() { if (ctx && ctx.state === 'running') ctx.suspend(); }
 export function resumeAudio() { if (ctx && ctx.state === 'suspended') ctx.resume(); }
 /** How many of the game's sounds have recordings (for the options screen). */
