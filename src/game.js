@@ -58,6 +58,7 @@ export class Game {
     this.units = []; this.soldiers = []; this.tossed = []; this.dogs = []; this.hinds = [];
     this.gibs = world.gibs = new Gibs(world.scene, this.effects);
     this.tracks = world.tracks = new TrackMarks(world.scene, settings().quality);
+    this.prints = world.prints = new TrackMarks(world.scene, settings().quality, { boot: true });
     this.thrown = new Thrown(this);
     this.scav = new Scavengers(this);
     this.phys = world.phys = physicsReady() ? new Physics(world.scene, settings().quality) : null;
@@ -86,6 +87,7 @@ export class Game {
     this.effects = world.fx ||= new Effects(world.scene, settings().quality, world.buildings.length > 120);
     this.gibs = world.gibs ||= new Gibs(world.scene, this.effects);
     this.tracks = world.tracks ||= new TrackMarks(world.scene, settings().quality);
+    this.prints = world.prints ||= new TrackMarks(world.scene, settings().quality, { boot: true });
     this.phys = world.phys ||= physicsReady() ? new Physics(world.scene, settings().quality) : null;
     if (this.phys) this.phys.host = this;
   }
@@ -107,6 +109,7 @@ export class Game {
     this.bombcam.reset();
     this.effects.clear();
     this.tracks.clear();
+    this.prints.clear();
     if (this.phys) this.phys.clear();
     this.world.reset();
     this.player = null;
@@ -390,6 +393,7 @@ export class Game {
     this.effects.drawTracers(this.combat.rounds, this.camera.position);
     this.effects.update(dt, this.camera.position);
     this.tracks.update(dt);
+    this.prints.update(dt);
     this.cameraUpdate(dt);
     // sound
     const inside = c.view === 'inside' && c.station !== 'squad' && c.station !== 'loader';

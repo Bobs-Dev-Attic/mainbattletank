@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.26.0
+- Footprints: people leave light boot prints as they walk and run, left foot then right. They are
+  deep and dark in mud, plain in sand, faint on roads (gone in a minute), and a sandstorm drifts
+  over the ones in sand. None on bare rock or in water. You'll see them near you; far-off crowds
+  don't draw any.
+- Checked and now covered by tests: house roofs, flat and pitched, are solid. A shell from above
+  knocks a slab through (anyone on the roof drops), and when the walls give way the whole roof
+  falls in and its slabs come to rest in the house.
+
 ## 0.25.0
 - New campaign: AFGHANISTAN · 1987. A new theatre, the Hindu Kush: a long dry valley between bare
   mountains, mud-brick villages, one road, and a narrow pass. Five missions against Soviet

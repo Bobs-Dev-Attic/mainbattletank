@@ -12,6 +12,7 @@ import { PAINT } from './geom.js';
 import { groundHeight, lineOfSight } from './terrain.js';
 import { hitBuilding, inFootprint } from './world.js';
 import { play } from './audio.js';
+import { markLife } from './ground.js';
 
 const rnd = Math.random;
 const TAU = Math.PI * 2, HALF_PI = Math.PI / 2;
@@ -391,6 +392,25 @@ export class Soldier {
     else if (this.perch) this.thinkPerch(dt);
     else this.think(dt);
     this.animate(dt);
+  }
+
+  /** Leave a boot print every pace or so, left foot then right: deep in mud, plain in sand and
+   *  snow, faint on a road, none on rock or indoors; the ones near the player only. */
+  footprint(g, step, gt) {
+    this.pace2 = (this.pace2 || 0) + step;
+    const gap = (gt === 'run' ? 1.5 : gt === 'crouchRun' ? 1.1 : 0.7) * this.size;
+    if (this.pace2 < gap) return;
+    this.pace2 = 0;
+    const P = g.camera.position;
+    if ((this.x - P.x) ** 2 + (this.z - P.z) ** 2 > 140 * 140 || this.y > groundHeight(this.x, this.z) + 0.4) return;
+    const kind = g.world.surface(this.x, this.z);
+    if (kind === 'rock' || (g.world.water(this.x, this.z)?.depth || 0) > 0.1) return;
+    this.foot = -(this.foot || 1);
+    const sx = Math.cos(this.heading) * 0.11 * this.size * this.foot, sz = -Math.sin(this.heading) * 0.11 * this.size * this.foot;
+    const fx = Math.sin(this.heading), fz = Math.cos(this.heading), L = 0.3 * this.size;
+    const x = this.x + sx, z = this.z + sz;
+    const life = markLife(kind, (g.weather && g.weather.dust) || 0);
+    g.prints.lay(x - fx * L / 2, z - fz * L / 2, x + fx * L / 2, z + fz * L / 2, 0.12 * this.size, kind, life || (kind === 'road' ? 60 : 420), kind === 'mud' ? 0.9 : 0.6);
   }
 
   /** A gunman on a roof: up over the parapet to shoot, down behind it when the fire comes. */
@@ -991,6 +1011,7 @@ export class Soldier {
         else {
           this.x = nx; this.z = nz; this.moving = true;
           this.ph += step / (STRIDE[gt] * this.size) * TAU;
+          this.footprint(g, step, gt);
           this.setState(gt, gt === 'crawl' || gt === 'woundedCrawl' ? 0.5 : 0.2);
           // hurdle low rocks and scrub in the way
           if ((gt === 'run' || gt === 'crouchRun') && this.jumpCd <= 0) {

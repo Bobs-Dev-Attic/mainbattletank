@@ -81,6 +81,44 @@ describe('houses built from parts', () => {
     for (const pc of H.roof) expect(pc.state === 'fixed').toBe(false);
   });
 
+  it('roofs are solid: a round from above strikes the roof, and a shell knocks a slab through', () => {
+    for (const roof of ['flat', 'gable']) {
+      const ph = new Physics(new THREE.Scene(), 'medium');
+      ph.host = host();
+      const b = house();
+      if (roof === 'gable') Object.assign(b.plan, { roof: 'gable', rh: 2, roofCol: '#8a4a3a', eave: 0.4, ridge: 10.5, parapet: 0 });
+      const H = ph.convertHouse(b);
+      ph.update(1 / 60, []);
+      const c = Math.cos(b.rot), s = Math.sin(b.rot);
+      const at = (lx, ly, lz) => ({ x: b.x + lx * c + lz * s, y: b.y + ly, z: b.z - lx * s + lz * c });
+      const hit = ph.castRay(at(-2, 9, 2), at(-2, 0, 2));
+      expect(hit && hit.brick.kind, roof).toBe('roof');
+      ph.hitBrick(hit.brick, { size: 120, splash: 4 }, at(-2, b.h, 2), new THREE.Vector3(0, -1, 0));
+      expect(hit.brick.state, roof).not.toBe('fixed');
+      expect(ph.host.holes, roof).toBeGreaterThan(0);
+      // the rest of the roof still holds
+      expect(H.roof.filter((pc) => pc.state === 'fixed').length, roof).toBeGreaterThan(0);
+    }
+  });
+
+  it('a gable roof falls in with the walls, and its slabs come to rest in the house, not through the ground', () => {
+    const ph = new Physics(new THREE.Scene(), 'medium');
+    ph.host = host();
+    const b = house();
+    Object.assign(b.plan, { roof: 'gable', rh: 2, roofCol: '#8a4a3a', eave: 0.4, ridge: 10.5, parapet: 0 });
+    const H = ph.convertHouse(b);
+    ph.fail(H, 0);
+    settle(ph, 5);
+    expect(b.roofUp).toBe(false);
+    expect(ph.host.roofs).toBe(1);
+    for (const pc of H.roof) {
+      expect(pc.state).not.toBe('fixed');
+      const gy = groundHeight(pc.p.x, pc.p.z);
+      expect(pc.p.y).toBeGreaterThan(gy - 0.3);
+      expect(pc.p.y).toBeLessThan(b.y + b.h + 1);
+    }
+  });
+
   it('a two-storey house: the upper storey falls when the lower one gives way', () => {
     const ph = new Physics(new THREE.Scene(), 'high');
     ph.host = host();
