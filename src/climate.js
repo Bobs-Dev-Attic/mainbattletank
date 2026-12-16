@@ -18,10 +18,10 @@ export function airDensity(temp, hum) {
 
 /** theatre: { temp, hum }; weather: the WEATHER entry (dT: degrees off the theatre's, hum: its own
  *  humidity), or none. */
-export function climateOf(base, weather) {
+export function climateOf(base, weather, season) {
   const b = base || { temp: 18, hum: 50 };
-  const temp = Math.round(b.temp + ((weather && weather.dT) || 0));
-  const hum = Math.round(clamp((weather && weather.hum) ?? b.hum, 5, 100));
+  const temp = Math.round(b.temp + (season ? season.dT : 0) + ((weather && weather.dT) || 0));
+  const hum = Math.round(clamp((weather && weather.hum) ?? b.hum + (season ? season.hum : 0), 5, 100));
   // haze from the humidity, and mist where the air is within two degrees of its dew point
   const spread = (100 - hum) / 5; // temperature minus dew point, near enough
   let vis = 1 - clamp((hum - 65) / 35, 0, 1) * 0.4;

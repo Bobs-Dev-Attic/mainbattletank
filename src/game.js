@@ -18,6 +18,7 @@ import { Scavengers } from './scavengers.js';
 import { TrackMarks } from './trackmarks.js';
 import { Precip } from './weather.js';
 import { Mist } from './mist.js';
+import { seasonOf, seasonGround, LeafFall } from './seasons.js';
 import { Flares } from './flares.js';
 import { HUES, stepThermal, hueOf, isNV } from './thermal.js';
 import { NightPass } from './nightvision.js';
@@ -79,6 +80,7 @@ export class Game {
     this.prints = world.prints = new TrackMarks(world.scene, settings().quality, { boot: true });
     this.precip = world.precip = new Precip(world.scene, settings().quality);
     this.mist = world.mist = new Mist(world.scene, settings().quality);
+    this.leafFall = new LeafFall();
     this.devils = world.devils = new Devils(world, settings().quality);
     this.trains = world.trains = new Trains(this, world.railPaths || [], world.scene);
     this.traffic = new Traffic(this); this.traffic.setWorld(world);
@@ -118,6 +120,7 @@ export class Game {
     this.prints = world.prints ||= new TrackMarks(world.scene, settings().quality, { boot: true });
     this.precip = world.precip ||= new Precip(world.scene, settings().quality);
     this.mist = world.mist ||= new Mist(world.scene, settings().quality);
+    this.leafFall = new LeafFall();
     this.devils = world.devils ||= new Devils(world, settings().quality);
     this.trains = world.trains ||= new Trains(this, world.railPaths || [], world.scene);
     this.trains.game = this;
@@ -329,13 +332,16 @@ export class Game {
     const wk = cond === 'briefed' ? this.mission.weather : cond === 'clear' ? null : cond;
     this.weather = wk ? WEATHER[wk] : null;
     // the air: temperature and humidity, and what they do (climate.js)
-    this.climate = climateOf(this.world.T.climate, this.weather);
+    this.season = seasonOf(settings().season);
+    this.climate = climateOf(this.world.T.climate, this.weather, this.season);
+    this.sea = seasonGround(this.season, this.climate.temp);
     AIR.rho = this.climate.rho;
     this.effects.dustK = this.climate.dust; this.effects.exhaustK = this.climate.exhaust;
     this.moraleBase = moraleBase(this.climate, this.weather);
     this.morale = this.moraleBase;
     this.moraleSaid = 0;
-    this.world.setWeather(this.weather, this.climate.vis);
+    this.world.setWeather(this.weather, this.climate.vis * (this.season ? this.season.haze : 1), this.sea);
+    this.leafFall.set(this.season);
     this.ice.set(iceThickness(this.climate.temp));
     this.precip.set(this.weather);
     this.mist.set(this.weather);
@@ -634,6 +640,7 @@ export class Game {
     this.precip.update(dt, this);
     this.mist.update(dt, this.camera.position);
     this.world.treefx.update(dt, this.camera.position);
+    this.leafFall.update(dt, this.camera.position, this.world);
     this.devils.update(dt, this);
     this.trains.update(dt);
     this.cameraUpdate(dt);
