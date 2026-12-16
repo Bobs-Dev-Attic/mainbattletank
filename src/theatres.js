@@ -68,19 +68,19 @@ export const WEATHER = {
   // about; through the thermal sight it might as well be day (see: how far the enemy can see, ×)
   night: { fog: { color: '#0b0f17', near: 25, far: 520 }, sun: 0.07, hemi: 0.14, sky: ['#03050a', '#101622'], night: true, see: 0.3, thermalFar: 6, sunColor: '#9fb4d8' },
   // a dust storm: the wind up, dust blowing, the far side of the valley gone
-  duststorm: { fog: { color: '#c2a67c', near: 30, far: 600 }, sun: 0.65, hemi: 0.9, sky: ['#b89d74', '#c9b08a'], dust: 0.5, see: 0.5, thermalFar: 3 },
+  duststorm: { gale: 2, fog: { color: '#c2a67c', near: 30, far: 600 }, sun: 0.65, hemi: 0.9, sky: ['#b89d74', '#c9b08a'], dust: 0.5, see: 0.5, thermalFar: 3 },
   // fog lying in the valley in the morning
-  fog: { fog: { color: '#c6cbcc', near: 12, far: 320 }, sun: 0.5, hemi: 1.0, sky: ['#bfc5c7', '#c6cbcc'], see: 0.25, thermalFar: 4 },
-  sandstorm: { fog: { color: '#b49a72', near: 20, far: 420 }, sun: 0.45, hemi: 0.8, sky: ['#b49a72', '#b49a72'], dust: 1, see: 0.3, thermalFar: 4 },
+  fog: { gale: 0.4, fog: { color: '#c6cbcc', near: 12, far: 320 }, sun: 0.5, hemi: 1.0, sky: ['#bfc5c7', '#c6cbcc'], see: 0.25, thermalFar: 4 },
+  sandstorm: { gale: 3, fog: { color: '#b49a72', near: 20, far: 420 }, sun: 0.45, hemi: 0.8, sky: ['#b49a72', '#b49a72'], dust: 1, see: 0.3, thermalFar: 4 },
   oilfires: { fog: { color: '#6f655a', near: 120, far: 1300 }, sun: 0.4, hemi: 0.65, sky: ['#2e2b28', '#7c7064'] },
   // rain: a grey wet day; the ground darkens, sand and dirt go to mud, and the rain hisses on the hull
-  rain: { fog: { color: '#8b949a', near: 60, far: 950 }, sun: 0.4, hemi: 0.9, sky: ['#6d767c', '#9aa2a6'], precip: 'rain', amt: 0.65, wet: 1, wind: [-3, -1], see: 0.7, thermalFar: 2.5 },
+  rain: { gale: 1.6, fog: { color: '#8b949a', near: 60, far: 950 }, sun: 0.4, hemi: 0.9, sky: ['#6d767c', '#9aa2a6'], precip: 'rain', amt: 0.65, wet: 1, wind: [-3, -1], see: 0.7, thermalFar: 2.5 },
   // a thunderstorm: black cloud, lashing rain, lightning and the thunder after it
-  thunderstorm: { fog: { color: '#4d545a', near: 30, far: 700 }, sun: 0.22, hemi: 0.6, sky: ['#2c3238', '#586068'], precip: 'rain', amt: 1, wet: 1, lightning: true, wind: [-8, -3], see: 0.55, thermalFar: 3 },
+  thunderstorm: { gale: 3, fog: { color: '#4d545a', near: 30, far: 700 }, sun: 0.22, hemi: 0.6, sky: ['#2c3238', '#586068'], precip: 'rain', amt: 1, wet: 1, lightning: true, wind: [-8, -3], see: 0.55, thermalFar: 3 },
   // snow falling, and lying
-  snow: { fog: { color: '#c9d0d6', near: 40, far: 800 }, sun: 0.55, hemi: 1.05, sky: ['#a8b2bb', '#cfd5da'], precip: 'snow', amt: 0.8, snow: 1, see: 0.6, thermalFar: 2.5 },
+  snow: { gale: 1.2, fog: { color: '#c9d0d6', near: 40, far: 800 }, sun: 0.55, hemi: 1.05, sky: ['#a8b2bb', '#cfd5da'], precip: 'snow', amt: 0.8, snow: 1, see: 0.6, thermalFar: 2.5 },
   // a blizzard: the wind up, the snow driving past, a hundred metres of view
-  blizzard: { fog: { color: '#d3d8dc', near: 15, far: 380 }, sun: 0.5, hemi: 1.05, sky: ['#bcc4ca', '#d3d8dc'], precip: 'snow', amt: 1, snow: 1, wind: [9, 4], see: 0.35, thermalFar: 4 },
+  blizzard: { gale: 3.2, fog: { color: '#d3d8dc', near: 15, far: 380 }, sun: 0.5, hemi: 1.05, sky: ['#bcc4ca', '#d3d8dc'], precip: 'snow', amt: 1, snow: 1, wind: [9, 4], see: 0.35, thermalFar: 4 },
   overcast: { fog: { color: '#a9b0b2', near: 200, far: 1500 }, sun: 0.55, hemi: 1.05, sky: ['#8f99a3', '#b4b9ba'] },
   dusk: { fog: { color: '#a07d62', near: 200, far: 1400 }, sun: 0.6, hemi: 0.8, sky: ['#3e4e73', '#d08a5a'] },
 };

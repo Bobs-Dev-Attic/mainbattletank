@@ -269,6 +269,7 @@ export class Game {
     this.weather = wk ? WEATHER[wk] : null;
     this.world.setWeather(this.weather);
     this.precip.set(this.weather);
+    this.world.treefx.attach(this);
     for (const f of this.world.fires) this.effects.fireSource(f.x, f.y, f.z, f.size, f.smoke);
     // each mission's own state starts afresh
     this.civAt = {};
@@ -400,6 +401,7 @@ export class Game {
     this.tracks.update(dt);
     this.prints.update(dt);
     this.precip.update(dt, this);
+    this.world.treefx.update(dt, this.camera.position);
     this.cameraUpdate(dt);
     // sound
     const inside = c.view === 'inside' && c.station !== 'squad' && c.station !== 'loader';
@@ -1241,8 +1243,7 @@ export class Game {
       if (p.hp <= 0 && p.state !== 'broken') this.breakRock(p);
     } else if (p.kind === 'palm') {
       this.chips(P, WOOD, heavy ? 8 : 2, heavy ? 0.2 : 0.06);
-      p.hp -= heavy ? ammo.dmg : ammo.dmg;
-      if (p.hp <= 0 && p.state === 'ok') { this.world.setProp(p, 'fallen', dir); play('crush', { at: P, ref: 30, vol: 0.7 }); }
+      this.world.treefx.hit(p, ammo, P, dir);
     }
   }
 
@@ -1266,8 +1267,7 @@ export class Game {
         }
         if (d < r * 0.7 && p.state === 'ok') this.world.setProp(p, 'flat');
       } else if (p.kind === 'palm') {
-        if (d < r * 1.3) this.world.burn(p);
-        if (d < r * 0.9 && p.state === 'ok') this.world.setProp(p, 'fallen', Math.atan2(p.x - P.x, p.z - P.z));
+        if (d < r * 1.3) this.world.treefx.blast(p, d, r, Math.atan2(p.x - P.x, p.z - P.z));
       } else if (p.kind === 'rock' && p.state !== 'broken') {
         p.hp -= dmg * Math.max(0, 1 - d / (r * 1.3));
         if (p.hp <= 0) this.breakRock(p);

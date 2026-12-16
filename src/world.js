@@ -7,6 +7,7 @@ import { WORLD, GRID, groundHeight, groundNormal, vertexHeight, FLATS, setTerrai
 import { surfaceKind } from './ground.js';
 import { Parts, PAINT, box, cyl, loft } from './geom.js';
 import { THEATRES } from './theatres.js';
+import { TreeFx, TREE_MAT } from './treefx.js';
 import { buildCity, cityClutter, buildVillage, forest, river, riverLevel, RIVER_HALF, streams, nearStream, sea, wallSet, setWall, bridgeModels } from './city.js';
 
 const seeded = (seed) => { let s = seed; return () => ((s = Math.imul(s ^ (s >>> 15), 2246822507) + 0x9e3779b9 | 0) >>> 0) / 4294967296; };
@@ -167,7 +168,12 @@ export function createWorld(renderer, quality, theatre = 'desert') {
   const inTown = (x, z) => Math.hypot(x - FLATS[0].x, z - FLATS[0].z) < FLATS[0].r + 10;
   function scatter(kind, geo, count, place, crush, solid = 0) {
     const list = [];
-    const m = new THREE.InstancedMesh(geo, PAINT, count);
+    // trees sway in the wind (treefx.js): their own material, and a per-tree switch for it
+    const tree = kind === 'palm';
+    const ig = tree ? geo.clone() : geo;
+    if (tree) ig.setAttribute('aSway', new THREE.InstancedBufferAttribute(new Float32Array(count).fill(1), 1));
+    const m = new THREE.InstancedMesh(ig, tree ? TREE_MAT : PAINT, count);
+    if (tree) m.userData = { plain: geo, style: geo.userData.style || 'palm' };
     m.instanceColor = new THREE.InstancedBufferAttribute(new Float32Array(count * 3).fill(1), 3);
     let n = 0;
     for (let tries = 0; n < count && tries < count * 20; tries++) {
@@ -246,7 +252,7 @@ export function createWorld(renderer, quality, theatre = 'desert') {
     const palmG = new Parts();
     palmG.add(cyl(0.16, 0.24, 7, 6, 'y', { y: 3.5, rz: 0.06 }), '#7a6448');
     for (let k = 0; k < 7; k++) { const a = (k / 7) * Math.PI * 2; palmG.add(box(0.5, 0.06, 2.8, { x: Math.sin(a) * 1.2, y: 6.9, z: Math.cos(a) * 1.2, ry: a, rx: 0.35 }), '#5e7038'); }
-    scatter('palm', palmG.geometry(), T.palms === false ? 0 : 80, () => {
+    scatter('palm', Object.assign(palmG.geometry(), { userData: { style: 'palm' } }), T.palms === false ? 0 : 80, () => {
       const a = rnd() * Math.PI * 2, d = 60 + rnd() * 220;
       const x = Math.cos(a) * d, z = Math.sin(a) * d * 0.9;
       if (roadDist(x, z) < 9) return null;
@@ -295,13 +301,16 @@ export function createWorld(renderer, quality, theatre = 'desert') {
       // tip over about a level axis at right angles to the push, pivoting on the foot
       const a = dir ?? rnd() * Math.PI * 2;
       tipAxis.set(Math.cos(a), 0, -Math.sin(a));
-      q.copy(p.rot).premultiply(tipQ.setFromAxisAngle(tipAxis, Math.PI / 2 * (0.86 + rnd() * 0.08)));
-      sv.setScalar(p.s);
+      q.copy(p.rot).premultiply(tipQ.setFromAxisAngle(tipAxis, p.fallAng ?? Math.PI / 2 * (0.86 + rnd() * 0.08)));
+      sv.setScalar(p.s); p.fallAng = undefined;
+    } else if (state === 'gone') { sv.setScalar(0.0001); // a tree being felled or split: it's drawn by treefx.js
     } else if (state === 'broken') { q.copy(p.rot); sv.set(p.s * 1.25, p.s * 0.32, p.s * 1.25); pv.y = p.y - 0.1; }
     mtx.compose(pv, q, sv);
     p.mesh.setMatrixAt(p.i, mtx);
     p.mesh.instanceMatrix.needsUpdate = true;
     p.alive = state === 'ok';
+    const sway = p.mesh.geometry.attributes.aSway;
+    if (sway) { sway.array[p.i] = state === 'ok' ? 1 : 0; sway.needsUpdate = true; }
     if (p.solid) p.solid.r = state === 'broken' ? p.solid.r0 * 0.35 : p.solid.r0;
   }
   function burn(p) {
@@ -317,7 +326,8 @@ export function createWorld(renderer, quality, theatre = 'desert') {
     for (const c of propsNear(x, z, r + 2)) {
       if (c.state !== 'ok' || Math.hypot(c.x - x, c.z - z) > r + c.r) continue;
       if (c.kind === 'rock') { if (c.s < 1.05) { setProp(c, 'broken'); hit.push(c); } continue; }
-      setProp(c, c.kind === 'palm' ? 'fallen' : 'flat', Math.atan2(c.x - x, c.z - z));
+      if (c.kind === 'palm') treefx.fell(c, Math.atan2(c.x - x, c.z - z), 1.3);
+      else setProp(c, 'flat', Math.atan2(c.x - x, c.z - z));
       hit.push(c);
     }
     return hit;
@@ -415,6 +425,7 @@ export function createWorld(renderer, quality, theatre = 'desert') {
 
   /** Put the town and the scrub back as they were, for a new battle. */
   function reset() {
+    treefx.reset();
     for (const b of buildings) {
       if (b.rubble) { scene.remove(b.rubble); b.rubble = null; }
       b.alive = true; b.hp = b.hp0;
@@ -429,13 +440,14 @@ export function createWorld(renderer, quality, theatre = 'desert') {
     for (const b of buildings) resetDamage(scene, b);
   }
   for (const b of buildings) b.hp0 = b.hp;
+  const treefx = new TreeFx({ scene, setProp, propsNear, burn }, rnd);
 
   // in a big town, only the houses near enough to see are drawn
   const cull = buildings.length > 120 ? (quality === 'low' ? 420 : 620) : 0;
   let cullT = 0;
   const world = {
     scene, sun, hemi, ground, crush, buildings, shadows, reset, sky, fogCol, solids, props, propsNear, setProp, burn,
-    theatre, roads: T.roads, fires, T, wet: 0, snow: 0,
+    theatre, roads: T.roads, fires, T, wet: 0, snow: 0, treefx,
     // the river for the maps: its course, its width, and the fords across it (each a line from
     // bank to bank)
     river: T.river ? riverMap() : null,
@@ -449,6 +461,7 @@ export function createWorld(renderer, quality, theatre = 'desert') {
       stars.visible = moon.visible = !!(w && w.night);
       hemi.intensity = world.hemiBase = T.hemi[2] * ((w && w.hemi) ?? 1);
       world.sunBase = sun.intensity;
+      treefx.setGale((w && w.gale) || 1);
       world.wet = (w && w.wet) || 0; world.snow = (w && w.snow) || 0;
       paintGround(world.wet, world.snow);
       if (w && w.sky) paintSky(w.sky[0], w.sky[1]); else paintSky(T.sky.top, T.sky.horizon);
