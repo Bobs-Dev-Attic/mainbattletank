@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.50.0
+- Illumination flares for night missions. From the COMMANDER station a FLARE button (key X) calls
+  for a flare over your laser spot, or out ahead of the gun if there is none. A few seconds
+  later it bursts high over the spot and drifts down on its parachute for about forty seconds,
+  lighting the ground below almost as bright as day; then it gutters out. Reload is forty seconds.
+- Anyone standing in the glow can be seen by both sides: the enemy's poor night sight is
+  cancelled where the flare lights them, so use it to spot a ridge, but remember it shows you too.
+- New sounds: flare launch and flare burst.
+
 ## 0.49.0
 - Mist and fog. New CONDITIONS: MIST (a light morning haze), DENSE FOG (a few tens of metres of
   view) and FREEZING FOG (rime on everything, a white-grey world). The existing FOG gets the same

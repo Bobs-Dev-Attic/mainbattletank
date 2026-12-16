@@ -18,6 +18,7 @@ import { Scavengers } from './scavengers.js';
 import { TrackMarks } from './trackmarks.js';
 import { Precip } from './weather.js';
 import { Mist } from './mist.js';
+import { Flares } from './flares.js';
 import { HeatPass } from './heat.js';
 import { Devils } from './devils.js';
 import { Trains } from './railway.js';
@@ -90,6 +91,7 @@ export class Game {
     this.fixers = new RepairCrew(this);
     this.hud = new Hud(this);
     this.support = new Support(this);
+    this.flares = new Flares(this);
     this.bombcam = new BombCam(this);
     this.running = false; this.paused = false; this.ended = false;
     this.onEnd = null; this.onPause = null;
@@ -137,6 +139,7 @@ export class Game {
     this.scav.clear();
     this.combat.clear();
     this.support.clear();
+    this.flares.clear();
     this.bombcam.reset();
     this.effects.clear();
     this.tracks.clear();
@@ -241,7 +244,8 @@ export class Game {
    *  (our side's thermal sights see much further than the enemy's); a gun's flash gives a firer
    *  away at once. */
   seen(u, d, side, range) {
-    const w = this.weather, f = (w && w.see ? (side === 'blue' ? Math.min(1, w.see * 3) : w.see) : 1) * (this.climate ? this.climate.vis : 1);
+    const w = this.weather, lit = this.flares && this.flares.lit(u.st ? u.st.x : u.x, u.st ? u.st.z : u.z);
+    const f = (w && w.see && !lit ? (side === 'blue' ? Math.min(1, w.see * 3) : w.see) : 1) * (this.climate ? this.climate.vis : 1);
     if (d <= range * f) return true;
     return this.time - (u.firedAt ?? -1e9) < 4 && d <= range * Math.min(1, f * 3);
   }
@@ -354,6 +358,7 @@ export class Game {
     this.squad.reset();
     this.recon.set(this.mission.recon);
     this.support.reset(this.mission.support || false);
+    this.flares.reset(!!(this.weather && this.weather.night));
     this.setStation(this.mission.station || 'gunner');
     freshLoops();
     play('engine_start', { vol: 0.8 });
@@ -575,6 +580,7 @@ export class Game {
     }
     this.squad.update();
     this.support.update(dt);
+    this.flares.update(dt);
     this.bombcam.update(dt);
     this.collisions(dt);
     this.combat.update(dt);
@@ -648,6 +654,7 @@ export class Game {
       case 'fire': if (c.station === 'gunner') this.gunnerFire(); break;
       case 'designate': this.designate(); break;
       case 'arty': this.support.call('arty'); break;
+      case 'flare': this.flares.call(); break;
       case 'air': this.support.pick(); play('ui_click', { vol: 0.4 }); break;
       case 'drv:fwd': this.driverStep(1); break;
       case 'drv:stop': c.drv = 'stop'; this.voice('vo_driver_stop'); break;
