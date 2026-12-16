@@ -153,7 +153,7 @@ export const CAMPAIGN_MISSIONS = {
   ds_breach: {
     name: 'THE BREACH',
     brief: '24 February 1991, G-Day. The engineers have cut the berm. Destroy the dug-in tanks and fighting vehicles behind it, then push north through the town to the objective.',
-    theatre: 'desert', weather: 'dusk', station: 'gunner', support: true,
+    theatre: 'desert', weather: 'dusk', station: 'gunner', recon: 'plane', support: true,
     setup(g) {
       platoon(g, 0, -980, 0);
       for (const [x, z] of [[-1100, 900], [900, 1250], [1250, 250], [-1300, -200]]) { const f = g.effects.fireSource(x, groundHeight(x, z) + 2, z, 3.5, 'black'); f.far = true; }
@@ -181,7 +181,7 @@ export const CAMPAIGN_MISSIONS = {
   ds_storm: {
     name: 'SANDSTORM',
     brief: '26 February 1991. A Republican Guard brigade counterattacks out of a sandstorm. You can barely see 400 m: use the thermal sight (THM), which sees through the dust, and hold the line.',
-    theatre: 'desert', weather: 'sandstorm', station: 'gunner', support: true,
+    theatre: 'desert', weather: 'sandstorm', station: 'gunner', recon: 'helo', support: true,
     setup(g) {
       platoon(g, 150, -520, 0.3, 3);
       g.squad.mode = 'hold'; g.squad.formation = 'line';
@@ -203,7 +203,7 @@ export const CAMPAIGN_MISSIONS = {
   ds_oilfield: {
     name: 'THE OIL FIELDS',
     brief: '27 February 1991. The retreating army has set the wells alight; the sky is black at noon. Clear the Guard tanks hiding among the burning wellheads.',
-    theatre: 'desert', weather: 'oilfires', station: 'gunner', support: true,
+    theatre: 'desert', weather: 'oilfires', station: 'gunner', recon: 'plane', support: true,
     setup(g) {
       platoon(g, -350, -720, 0.5, 6);
       for (let k = 0; k < 12; k++) oilWell(g, -250 + rnd() * 1000, 50 + rnd() * 900);
@@ -227,7 +227,7 @@ export const CAMPAIGN_MISSIONS = {
   so_market: {
     name: 'THE MARKET ROAD',
     brief: 'Mogadishu, 3 October 1993. Drive from the airfield compound into the city by the main road, through the market to the crossroads. Gunmen on the rooftops, RPGs in the alleys, crowds in the street: watch your fire.',
-    theatre: 'mogadishu', station: 'commander', support: true,
+    theatre: 'mogadishu', station: 'commander', recon: 'helo', support: true,
     setup(g) {
       const c = FLATS[1];
       platoon(g, c.x - 30, c.z, headTo(c.x, c.z, 520, -380), 2);
@@ -257,7 +257,7 @@ export const CAMPAIGN_MISSIONS = {
   so_crash: {
     name: 'THE CRASH SITE',
     brief: 'A helicopter is down at the crossroads and the crew are pinned. Hold the ground round it for five minutes while the militia come from every street.',
-    theatre: 'mogadishu', station: 'gunner', support: true,
+    theatre: 'mogadishu', station: 'gunner', recon: 'helo', support: true,
     setup(g) {
       const site = { x: -160, z: 60 };
       crashedHelicopter(g, site.x + 8, site.z + 14);
@@ -293,7 +293,7 @@ export const CAMPAIGN_MISSIONS = {
   so_mile: {
     name: 'THE RUN TO THE STADIUM',
     brief: 'Morning, 4 October. Break out from the crash site and lead the column through the city to the safety of the stadium. Every rooftop on the way has a gunman.',
-    theatre: 'mogadishu', station: 'commander', support: true,
+    theatre: 'mogadishu', station: 'commander', recon: 'helo', support: true,
     setup(g) {
       platoon(g, -160, 60, headTo(-160, 60, -420, 220), 3);
       g.squad.formation = 'column';
@@ -321,7 +321,7 @@ export const CAMPAIGN_MISSIONS = {
   yu_checkpoint: {
     name: 'CHECKPOINT ALPHA',
     brief: 'Bosnia, 1996. Your section holds the checkpoint on the valley road; refugees are on the move. A militia that hasn\'t heard of the peace is coming down the valley with armour. Mind the civilians.',
-    theatre: 'balkans', weather: 'overcast', station: 'gunner', support: true,
+    theatre: 'balkans', weather: 'overcast', station: 'gunner', recon: 'scouts', support: true,
     setup(g) {
       const c = FLATS[2];
       platoon(g, c.x, c.z, 0, 2);
@@ -347,7 +347,7 @@ export const CAMPAIGN_MISSIONS = {
   yu_convoy: {
     name: 'THE VALLEY ROAD',
     brief: 'Bosnia, 1996. Escort the aid convoy (four white trucks) up the valley road to the village. Ambushes are likely; the trucks halt when armour is close ahead. Two must get through.',
-    theatre: 'balkans', weather: 'overcast', station: 'commander', support: true,
+    theatre: 'balkans', weather: 'overcast', station: 'commander', recon: 'scouts', support: true,
     setup(g) {
       platoon(g, 0, -1010, 0, 2);
       g.road = [[0, -700], [10, -380], [-40, -100], [-170, 120]];
@@ -395,7 +395,7 @@ export const CAMPAIGN_MISSIONS = {
   yu_village: {
     name: 'THE VILLAGE ON THE HILL',
     brief: 'Kosovo, 1999. A paramilitary unit with armour holds the village and is burning it. Clear it, and spare the people still hiding there.',
-    theatre: 'balkans', weather: 'overcast', station: 'gunner', support: true, lang: 'sq', // Kosovo
+    theatre: 'balkans', weather: 'overcast', station: 'gunner', recon: 'scouts', support: true, lang: 'sq', // Kosovo
     setup(g) {
       platoon(g, -60, -320, headTo(-60, -320, FLATS[0].x, FLATS[0].z), 1);
       const v = FLATS[0];
@@ -555,7 +555,7 @@ export const CAMPAIGN_MISSIONS = {
   yu_bridge: {
     name: 'THE STONE BRIDGE',
     brief: 'Bosnia. The old stone bridge north of the checkpoint is the only crossing for twenty kilometres. A militia with armour is coming down off the eastern hills to take it. Hold the west bank: if enemy armour gets across, the valley is open.',
-    theatre: 'balkans', weather: 'rain', station: 'gunner', support: true,
+    theatre: 'balkans', weather: 'rain', station: 'gunner', recon: 'scouts', support: true,
     setup(g) {
       const b = (g.bridge = bridges()[0]);
       const x = b.x - 70, z = b.z0 - 20;
@@ -582,7 +582,7 @@ export const CAMPAIGN_MISSIONS = {
   yu_bridge2: {
     name: 'THE LOWER BRIDGE',
     brief: 'The militia has swung south and is coming for the lower bridge, out of the western hills. This time you have the guns (ARTY) and the A-10 and Apache to help. Hold the east bank; don\'t let anything cross.',
-    theatre: 'balkans', weather: 'thunderstorm', station: 'commander', support: { arty: 'paladin', air: ['a10', 'apache'] },
+    theatre: 'balkans', weather: 'thunderstorm', station: 'commander', recon: 'drone', support: { arty: 'paladin', air: ['a10', 'apache'] },
     setup(g) {
       const b = (g.bridge = bridges()[1]);
       platoon(g, b.x + 70, b.z0 + 15, -Math.PI / 2, 3);
@@ -608,7 +608,7 @@ export const CAMPAIGN_MISSIONS = {
   yu_pass: {
     name: 'THE HIGH PASS',
     brief: 'The valley road climbs to a narrow pass at its northern end. A column is coming through it, armour, trucks and infantry, and the pass is the one place it can be stopped. Hold the choke point at the head of the valley; if they break through to the south, it is over.',
-    theatre: 'balkans', weather: 'snow', station: 'gunner', support: true,
+    theatre: 'balkans', weather: 'snow', station: 'gunner', recon: 'drone', support: true,
     setup(g) {
       platoon(g, -20, 760, Math.PI, 3);
       g.squad.mode = 'hold'; g.squad.formation = 'line';
@@ -633,7 +633,7 @@ export const CAMPAIGN_MISSIONS = {
   af_valley: {
     name: 'THE VALLEY OF TANKS',
     brief: 'The Hindu Kush, 1987. A Soviet motor-rifle regiment is coming down the valley road with T-72s and BMPs and its infantry behind. Hold the valley floor from the rocks above the road and break them.',
-    theatre: 'afghanistan', station: 'gunner', support: true,
+    theatre: 'afghanistan', station: 'gunner', recon: 'drone', support: true,
     setup(g) {
       platoon(g, 20, -520, 0, 3);
       g.squad.mode = 'hold'; g.squad.formation = 'line';
@@ -686,7 +686,7 @@ export const CAMPAIGN_MISSIONS = {
   af_pass: {
     name: 'THE LION\'S PASS',
     brief: 'The valley narrows to a pass, and the Soviets must come through it. Hold the south end. Tanks and BMPs will come up the road with Hinds overhead: kill the gunships first, then the armour. Don\'t let anything through.',
-    theatre: 'afghanistan', station: 'gunner', support: true,
+    theatre: 'afghanistan', station: 'gunner', recon: 'drone', support: true,
     setup(g) {
       platoon(g, 10, 170, Math.PI, 3);
       g.squad.mode = 'hold'; g.squad.formation = 'line';
@@ -710,7 +710,7 @@ export const CAMPAIGN_MISSIONS = {
   af_convoy: {
     name: 'THE SUPPLY ROAD',
     brief: 'A Soviet supply convoy is coming down the valley road through the pass: six trucks, tanks and BMPs as escort, a pair of Hinds overhead. Ambush it as it comes through. Destroy every truck before any gets away south.',
-    theatre: 'afghanistan', station: 'commander', support: true,
+    theatre: 'afghanistan', station: 'commander', recon: 'drone', support: true,
     setup(g) {
       platoon(g, -150, 230, 0, 3);
       g.squad.mode = 'hold';
@@ -742,7 +742,7 @@ export const CAMPAIGN_MISSIONS = {
   af_firebase: {
     name: 'OPERATION MAGISTRAL',
     brief: 'The Soviets hold the village at the centre of the valley as a firebase: dug-in tanks, BMPs, technicals and infantry on the roofs, and the Hinds are parked there. Drive up the valley, break the firebase and shoot down the gunships when they lift. Spare the villagers.',
-    theatre: 'afghanistan', weather: 'snow', station: 'gunner', support: true,
+    theatre: 'afghanistan', weather: 'snow', station: 'gunner', recon: 'drone', support: true,
     setup(g) {
       platoon(g, 0, -760, 0, 6);
       for (const [k, x, z] of [['enemyTank', -70, 70], ['enemyTank', 80, 90], ['enemyTank', 10, 140], ['ifv', -110, 20], ['ifv', 120, 30], ['ifv', -20, 20]]) enemy(g, k, x, z, null, Math.PI).holdFire = true;
