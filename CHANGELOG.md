@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.57.3
+- Wingmen drive round obstacles. Your platoon's tanks (and everyone else's computer drivers) now look
+  ahead for anti-tank barriers, boulders, walls and houses, and ground too steep to climb, and
+  steer round them instead of driving into them. They slow down for the turn, and stick with the
+  detour for a moment so they don't dither. Enemy tanks still plough through ordinary houses.
+
 ## 0.57.2
 - Behind the scenes: the spoken-lines spreadsheet now has an English translation of each
   Somali, Bosnian, Albanian and Iraqi Arabic line. No change to the game itself.
