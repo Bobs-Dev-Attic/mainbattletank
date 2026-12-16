@@ -7,6 +7,7 @@ import * as THREE from 'three';
 import { SPECS, createVehicle, drive, aimTurret, gunWorld, hullToWorld } from './vehicle.js';
 import { AbramsModel, EnemyTankModel, IfvModel, TruckModel } from './models.js';
 import { CivModel } from './civmodels.js';
+import { addLights, hasLights } from './vehiclelights.js';
 import { groundHeight, lineOfSight } from './terrain.js';
 import { AMMO, superElevation, flightTime } from './ballistics.js';
 import { hitBuilding } from './world.js';
@@ -62,6 +63,7 @@ export class Unit {
     if (CIVS.has(kind)) this.civ = { variant: o.variant, paint: o.paint, trailer: o.trailer, armed: !!o.armed };
     this.model = this.civ ? new CivModel(this.spec, kind, o.variant, o.paint, o.trailer, !!o.armed) : kind === 'abrams' ? new AbramsModel() : kind === 'enemyTank' ? new EnemyTankModel(this.spec) : kind === 'ifv' ? new IfvModel(this.spec) : new TruckModel(this.spec, this.variant, this.paint);
     game.world.scene.add(this.model.root);
+    if (game.weather && game.weather.night && hasLights(kind) && (this.civ || side !== 'red')) this.lights = addLights(this.model.root, this.spec); // (lit at night: the traffic and our own trucks; the armies run dark)
     this.hp = this.spec.hp; this.maxHp = this.spec.hp;
     this.alive = true; this.wreckHittable = false;
     this.arms = this.variant ? TECHNICALS[this.variant].arms : ARMS[kind] || ARMS.truck;
@@ -93,6 +95,7 @@ export class Unit {
 
   update(dt) {
     const g = this.game, st = this.st;
+    if (this.lights && !this.alive) { this.lights.parent.remove(this.lights); this.lights = null; }
     if (!this.alive) {
       // a wreck coasts to a stop
       this.input.throttle = 0; this.input.steer = 0; this.input.brake = true;

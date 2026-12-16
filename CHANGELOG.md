@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.54.0
+- Night operations: a new campaign of three missions fought in the dark.
+  - NIGHT PATROL (Bosnia): lead the patrol up the valley road to the village; the ambushes wait
+    unlit and open fire when you get close.
+  - THE FUEL DEPOT (Iraq): four tankers under the guns of a tank company; each one burns like a
+    torch when it goes.
+  - BLACKOUT (Mogadishu): the power is out and the streets are black, with fires the only light.
+  Use the thermal and night sights, and call a FLARE (key X) from the commander's station.
+- Traffic now has its lights on at night: headlamps with a beam out along the road, red tail
+  lamps. The armies' tanks and fighting vehicles run dark.
+
 ## 0.53.0
 - A heat-map thermal view. THERMAL now steps off, WHT (white-hot), HEAT, GRN, BLU, off. HEAT is
   the same heat picture drawn as a gradient from cold to hot: the cold ground is deep blue and

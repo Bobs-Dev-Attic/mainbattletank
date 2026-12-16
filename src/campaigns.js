@@ -14,6 +14,7 @@ export const CAMPAIGNS = [
   { id: 'somalia', name: 'SOMALIA · 1993', intro: 'Mogadishu, October 1993. What if the armour had been there: a city of alleys and rooftops, RPGs on every corner, crowds in the streets.', missions: ['so_market', 'so_crash', 'so_mile'] },
   { id: 'yugo', name: 'YUGOSLAVIA · 1996–99', intro: 'Bosnia and Kosovo with IFOR and KFOR. Keep the peace in the valleys, and fight when it breaks.', missions: ['yu_checkpoint', 'yu_convoy', 'yu_village', 'yu_bridge', 'yu_bridge2', 'yu_pass'] },
   { id: 'afghan', name: 'AFGHANISTAN · 1987', intro: 'The Hindu Kush, 1987. What if American armour had been there: the Soviet 40th Army\'s tanks and fighting vehicles in the valleys, and the Mi-24 Hind gunships hunting overhead. Shoot the helicopters down.', missions: ['af_valley', 'af_hind', 'af_pass', 'af_convoy', 'af_firebase'] },
+  { id: 'night', name: 'NIGHT OPERATIONS', intro: 'After dark. Moonlight, gun flashes and fires are all there is to see by: the thermal and night sights, and the commander\'s illumination flares (FLARE, key X), are what you fight with. The roads still have traffic, with its lights on.', missions: ['no_patrol', 'no_raid', 'no_blackout'] },
   { id: 'arms', name: 'COMBINED ARMS', intro: 'Each mission gives you one kind of fire support, and not much ammunition for the gun: lase the target from the commander\'s station and call it in.', missions: ['ca_steel', 'ca_thunder', 'ca_hawg', 'ca_ghost', 'ca_longbow'] },
 ];
 
@@ -781,5 +782,83 @@ export const CAMPAIGN_MISSIONS = {
     },
     objective: (g) => `ENEMY ${aliveRed(g)}  ·  HINDS ${g.hinds.filter((h) => h.alive).length}  ·  CIVILIANS KILLED ${g.kills.civilian || 0}/8`,
     marks: () => [{ x: 0, z: 60, r: 170, label: 'THE FIREBASE', color: '#ff6a50' }],
+  },
+
+  // ---- Night operations ---------------------------------------------------------------------
+  no_patrol: {
+    name: 'NIGHT PATROL',
+    brief: 'Bosnia, 1996, an hour past midnight. Lead the patrol up the valley road to the village without lights. The road has traffic, lit up like a Christmas tree; the ambushes will not be. Use the thermal and night sights, and call a FLARE from the commander\'s station over anything you cannot make out.',
+    theatre: 'balkans', weather: 'night', station: 'commander', recon: 'scouts',
+    setup(g) {
+      platoon(g, 0, -1010, 0, 2);
+      g.squad.formation = 'column';
+      // waiting in the dark: armour hull down at the bends, RPG teams on the slopes, holding fire till we are close
+      for (const [x, z] of [[-150, -560], [160, -320], [-170, -60]]) squadOf(g, x, z, 5, 3, { outfit: 'balkan', mgs: 1 });
+      enemy(g, 'enemyTank', -260, -240, null, 1.2).holdFire = true;
+      enemy(g, 'ifv', 140, -80, null, -1.5).holdFire = true;
+      enemy(g, 'truck', 150, -450, null, -1.6, { variant: 'zu23' }).holdFire = true;
+      enemy(g, 'truck', -110, -150, null, 1.4, { variant: 'spg9' }).holdFire = true;
+      townsfolk(g, FLATS[0].x, FLATS[0].z, 100, 10, 0, 'civB');
+      waypoints(g, [{ x: 0, z: -700, r: 50, label: 'THE FORD ROAD' }, { x: 10, z: -380, r: 50, label: 'THE BEND' }, { x: -40, z: -100, r: 50, label: 'THE SLOPES' }, { x: FLATS[0].x, z: FLATS[0].z, r: 60, label: 'THE VILLAGE' }]);
+    },
+    update(g) {
+      const dead = playerDead(g) || roeCheck(g, 6);
+      if (dead) return dead;
+      if (!g.awake && (g.shots > 0 || dist(g.player.st, { x: 0, z: -300 }) < 330)) { g.awake = true; for (const u of g.units) if (u.side === 'red') u.holdFire = false; }
+      if (wpStep(g)) return { win: true, text: 'The patrol reached the village. Whoever was waiting in the dark was not waiting for a flare.' };
+      return null;
+    },
+    objective: (g) => `${(g.wps[g.wpI] || {}).label || 'DONE'}  ·  ENEMY ${aliveRed(g)}  ·  CIVILIANS KILLED ${g.kills.civilian || 0}/6`,
+    marks: wpMarks, cue: wpCue,
+  },
+
+  no_raid: {
+    name: 'THE FUEL DEPOT',
+    brief: 'Iraq, 1991, night. An enemy fuel depot lies in the desert ahead: four tanker trucks under the guns of a tank company. Take out the tankers; each one burns like a torch. The enemy\'s night sights are poor, but a flare lights you up too.',
+    theatre: 'desert', traffic: 0, weather: 'night', station: 'gunner', recon: 'plane', support: true,
+    setup(g) {
+      platoon(g, 0, -900, 0, 2);
+      g.squad.mode = 'hold';
+      g.depot = [];
+      for (const [x, z] of [[-60, 120], [-20, 140], [30, 110], [75, 150]]) { const u = enemy(g, 'truck', x, z, null, 0, { variant: 'hmg' }); u.name = 'TANKER'; u.holdFire = true; g.depot.push(u); }
+      for (const [x, z] of [[-140, 60], [140, 70], [10, 220], [-70, 230], [100, 230]]) enemy(g, x % 2 ? 'enemyTank' : 'ifv', x, z, null, Math.PI).holdFire = true;
+      for (const [x, z] of [[-30, 90], [60, 100], [20, 180]]) squadOf(g, x, z, 5, 2);
+    },
+    update(g) {
+      const dead = playerDead(g);
+      if (dead) return dead;
+      if (!g.awake && (g.shots > 3 || g.depot.some((u) => !u.alive))) { g.awake = true; for (const u of g.units) if (u.side === 'red') u.holdFire = false; }
+      if (g.depot.every((u) => !u.alive)) return { win: true, text: 'The depot is a lake of fire. The enemy division will not be moving tomorrow.' };
+      return null;
+    },
+    objective: (g) => `TANKERS: ${g.depot.filter((u) => u.alive).length}/4  ·  ENEMY ${aliveRed(g)}`,
+    marks: () => [{ x: 10, z: 130, r: 90, label: 'FUEL DEPOT', color: '#ff6a50' }],
+  },
+
+  no_blackout: {
+    name: 'BLACKOUT',
+    brief: 'Mogadishu, a night in October. The power is out, the streets are black, and the militia know them. Drive to the crossroads through the dark city: rooftop gunmen, RPGs in the alleys, and crowds you cannot see. A flare shows the street; so does a burning wreck.',
+    theatre: 'mogadishu', weather: 'night', station: 'commander', recon: 'helo',
+    setup(g) {
+      const c = FLATS[1];
+      platoon(g, c.x - 30, c.z, headTo(c.x, c.z, 520, -380), 2);
+      g.squad.formation = 'column';
+      const route = [[520, -380], [200, -300], [0, -120], [-160, 60]];
+      for (const [x, z] of route) {
+        squadOf(g, ...street(g, x, z, 90), 4, 2, { outfit: 'militia', mgs: 1 });
+        roofGunmen(g, x, z, 140, 6, 0.45, 'militia');
+      }
+      for (const [x, z] of [[100, -200], [-100, 0]]) { const [px, pz] = street(g, x, z, 50); enemy(g, 'truck', px, pz, null); }
+      townsfolk(g, 0, -120, 120, 16, 0.4);
+      dogs(g, 0, 0, 350, 4);
+      // fires in the streets, the only light there is
+      for (const [x, z] of [[300, -330], [90, -190], [-60, -40]]) { const [px, pz] = street(g, x, z, 40); g.effects.fireSource(px, groundHeight(px, pz) + 0.8, pz, 1.6, 'black'); }
+      waypoints(g, [{ x: 520, z: -380, r: 45, label: 'THE AIRFIELD ROAD' }, { x: 200, z: -300, r: 45, label: 'THE CITY EDGE' }, { x: 0, z: -120, r: 40, label: 'THE MARKET' }, { x: -160, z: 60, r: 40, label: 'THE CROSSROADS' }]);
+    },
+    update(g) {
+      return playerDead(g) || roeCheck(g, 8) || (wpStep(g) && { win: true, text: 'At the crossroads. The dark city did its worst, and the armour came through.' }) || null;
+    },
+    objective: (g) => `${(g.wps[g.wpI] || {}).label || 'DONE'}  ·  CIVILIANS KILLED ${g.kills.civilian || 0}/8`,
+    marks: wpMarks, cue: wpCue,
   },
 };
