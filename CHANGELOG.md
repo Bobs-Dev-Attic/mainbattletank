@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.57.1
+- Behind the scenes: a spreadsheet of every spoken line still waiting for a recording (who says it and
+  the words), for making the voice recordings. No change to the game itself.
+
 ## 0.57.0
 - Seasons. A new SEASON row on the menu, under CONDITIONS: spring, summer, autumn or winter (or as
   the mission is briefed). Spring is thaw and rain: bright new leaves and mud on the low ground.
