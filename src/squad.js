@@ -9,10 +9,10 @@ import { hasRecording, voiceRemaining } from './audio.js';
 
 // slots: (right, forward) metres from the leader, in the leader's heading
 const FORMATIONS = {
-  wedge: { name: 'WEDGE', slots: [[0, 0], [-40, -35], [40, -35], [0, -70]] },
-  line: { name: 'LINE', slots: [[0, 0], [-45, 0], [45, 0], [90, 0]] },
-  column: { name: 'COLUMN', slots: [[0, 0], [0, -40], [0, -80], [0, -120]] },
-  echelon: { name: 'ECHELON R', slots: [[0, 0], [38, -30], [76, -60], [114, -90]] },
+  wedge: { name: 'WEDGE', slots: [[0, 0], [-40, -35], [40, -35], [0, -70], [-80, -70], [80, -70]] },
+  line: { name: 'LINE', slots: [[0, 0], [-45, 0], [45, 0], [90, 0], [-90, 0], [135, 0]] },
+  column: { name: 'COLUMN', slots: [[0, 0], [0, -40], [0, -80], [0, -120], [0, -160], [0, -200]] },
+  echelon: { name: 'ECHELON R', slots: [[0, 0], [38, -30], [76, -60], [114, -90], [152, -120], [190, -150]] },
 };
 const ORDER = ['wedge', 'line', 'column', 'echelon'];
 

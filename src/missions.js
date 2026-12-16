@@ -8,10 +8,10 @@ import { CAMPAIGNS, CAMPAIGN_MISSIONS } from './campaigns.js';
 
 const rnd = Math.random;
 
-/** The platoon: the player's tank and three wingmen in a wedge behind it. */
+/** The platoon: the player's tank and its wingmen in a wedge behind it (one to six tanks, as the mission calls for). */
 export function platoon(g, x, z, h, count = 4) {
-  const slots = [[0, 0], [-40, -35], [40, -35], [0, -70]];
-  const names = ['SABRE 1', 'SABRE 2', 'SABRE 3', 'SABRE 4'];
+  const slots = [[0, 0], [-40, -35], [40, -35], [0, -70], [-80, -70], [80, -70]];
+  const names = ['SABRE 1', 'SABRE 2', 'SABRE 3', 'SABRE 4', 'SABRE 5', 'SABRE 6'];
   for (let i = 0; i < count; i++) {
     const [r, f] = slots[i];
     const ux = x + Math.sin(h) * f - Math.cos(h) * r, uz = z + Math.cos(h) * f + Math.sin(h) * r;
@@ -272,7 +272,7 @@ export const MISSIONS = {
     brief: 'Clear the town. Infantry with RPGs, technicals and fighting vehicles hold it, and there may be a tank. Use HE and the machine guns on the infantry.',
     station: 'commander',
     setup(g) {
-      platoon(g, 0, -620, 0);
+      platoon(g, 0, -620, 0, 3);
       g.squad.formation = 'wedge';
       for (const [x, z] of [[-60, -150], [80, -120], [0, 60], [-150, 40], [140, 90], [-40, 180], [60, -40]]) squadOf(g, x, z, 4, 1 + (rnd() < 0.5 ? 1 : 0));
       townsfolk(g, 26); // the people who live there, still in the streets
