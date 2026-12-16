@@ -393,6 +393,16 @@ export class Squad {
       c.restore();
       if (e.alive && fresh) { c.fillStyle = '#ffb0a0'; c.font = '9px monospace'; c.textAlign = 'center'; c.fillText(e.kind === 'enemyTank' ? 'TANK' : e.kind === 'ifv' ? 'IFV' : 'TECH', mx, my + 15); }
     }
+    // strikes called: the point picked, as a target mark with its state
+    const tm = g.support.targets();
+    if (this.picked && g.time - this.picked.t < 6 && !tm.length) tm.push({ x: this.picked.x, z: this.picked.z, label: this.picked.label, color: '#ff6a2a' });
+    for (const o of tm) {
+      const [mx, my] = this.toMap(L, o.x, o.z), pulse = 1 + 0.15 * Math.sin(g.time * 6);
+      c.strokeStyle = o.color; c.fillStyle = o.color; c.lineWidth = 2;
+      c.beginPath(); c.arc(mx, my, 11 * pulse, 0, Math.PI * 2); c.moveTo(mx - 18, my); c.lineTo(mx - 6, my); c.moveTo(mx + 6, my); c.lineTo(mx + 18, my); c.moveTo(mx, my - 18); c.lineTo(mx, my - 6); c.moveTo(mx, my + 6); c.lineTo(mx, my + 18); c.stroke();
+      c.beginPath(); c.arc(mx, my, 2.5, 0, Math.PI * 2); c.fill();
+      c.font = 'bold 10px monospace'; c.textAlign = 'left'; c.fillText(o.label, mx + 14, my + 26);
+    }
     // the eyes aloft or out ahead
     if (g.recon.at) {
       const [dx, dy] = this.toMap(L, g.recon.at.x, g.recon.at.z);
@@ -432,6 +442,7 @@ export class Squad {
     if (this.tool === 'strike' && this.fire) {
       const f = this.fire;
       this.tool = 'add'; this.fire = null;
+      this.picked = { x: p.x, z: p.z, t: g.time, label: f.kind === 'arty' ? 'FIRE MISSION' : 'AIR STRIKE' }; // marked on the map at once
       g.support.call(f.kind, f.type, { x: p.x, z: p.z, y: groundHeight(p.x, p.z), map: true });
     } else if (this.tool === 'del') {
       let best = -1, bd = 26;
