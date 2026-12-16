@@ -143,14 +143,15 @@ export function createWorld(renderer, quality, theatre = 'desert') {
   gGeo.computeVertexNormals();
   // the ground as built, to be darkened by rain or whitened by snow (setWeather)
   const baseC = Float32Array.from(Cc);
-  let wetNow = 0, snowNow = 0;
-  function paintGround(wet, snow) {
-    if (wet === wetNow && snow === snowNow) return;
-    wetNow = wet; snowNow = snow;
+  let wetNow = 0, snowNow = 0, tintNow = null;
+  function paintGround(wet, snow, tint = null) {
+    if (wet === wetNow && snow === snowNow && tint === tintNow) return;
+    wetNow = wet; snowNow = snow; tintNow = tint;
+    const [tr, tg, tb] = tint || [1, 1, 1];
     const a = gGeo.attributes.color, nrm = gGeo.attributes.normal;
     for (let i = 0; i < a.count; i++) {
       const sn = snow * Math.min(1, Math.max(0, (nrm.getY(i) - 0.62) / 0.26)) * 0.92, k = 1 - 0.3 * wet;
-      const r = baseC[i * 3] * k, g = baseC[i * 3 + 1] * k, b = baseC[i * 3 + 2] * k, lum = 0.94 + (r + g + b) * 0.06;
+      const r = baseC[i * 3] * k * tr, g = baseC[i * 3 + 1] * k * tg, b = baseC[i * 3 + 2] * k * tb, lum = 0.94 + (r + g + b) * 0.06;
       a.setXYZ(i, r + (0.9 * lum - r) * sn, g + (0.93 * lum - g) * sn, b + (0.97 * lum - b) * sn);
     }
     a.needsUpdate = true;
@@ -462,7 +463,7 @@ export function createWorld(renderer, quality, theatre = 'desert') {
     river: T.river ? riverMap() : null,
     lakes: T.river ? LAKES : [],
     /** A mission's weather (theatres.js WEATHER), or null for the theatre's own. */
-    setWeather(w, vis = 1) {
+    setWeather(w, vis = 1, sea = null) {
       const f0 = (w && w.fog) || T.fog;
       const f = { color: f0.color, near: f0.near * vis, far: f0.far * vis }; // (humid air hazes the view: climate.js)
       fogCol.set(f.color); scene.fog.color.copy(fogCol);
@@ -473,8 +474,9 @@ export function createWorld(renderer, quality, theatre = 'desert') {
       hemi.intensity = world.hemiBase = T.hemi[2] * ((w && w.hemi) ?? 1);
       world.sunBase = sun.intensity;
       treefx.setGale((w && w.gale) || 1);
-      world.wet = (w && w.wet) || 0; world.snow = (w && w.snow) || 0; world.glaze = (w && w.glaze) || 0; world.slush = !!(w && w.slush);
-      paintGround(world.wet, world.snow);
+      world.wet = Math.max((w && w.wet) || 0, sea ? sea.wet : 0); world.snow = Math.max((w && w.snow) || 0, sea ? sea.snow : 0); world.glaze = (w && w.glaze) || 0; world.slush = !!(w && w.slush);
+      paintGround(world.wet, world.snow, sea ? sea.ground : null);
+      const lc = sea ? sea.leaf : [1, 1, 1]; TREE_MAT.color.setRGB(lc[0], lc[1], lc[2]);
       tracks.setWeather(world.wet, world.snow);
       if (w && w.sky) paintSky(w.sky[0], w.sky[1]); else paintSky(T.sky.top, T.sky.horizon);
       if (peaks) peaks.paint((w && w.sky && w.sky[1]) || T.sky.horizon, f.far);

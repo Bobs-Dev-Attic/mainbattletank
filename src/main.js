@@ -16,6 +16,7 @@ import { initAudio, setVolume, suspendAudio, resumeAudio, recordingCount, mixLoo
 import { AbramsModel } from './models.js';
 import { SPECS, createVehicle, drive, aimTurret } from './vehicle.js';
 import { groundHeight, FLATS } from './terrain.js';
+import { SEASONS } from './seasons.js';
 import { currentBuild, latestRelease, downloadOnly, downloadAndInstall, installDownloaded, canSelfUpdate, updatesOffered, appVersion, installedSigner } from './updater.js';
 
 const $ = (id) => document.getElementById(id);
@@ -103,8 +104,23 @@ function buildConditions() {
   }
 }
 
+function buildSeasons() {
+  const box = $('season-chips'), cur = settings().season || 'briefed';
+  box.innerHTML = '';
+  const all = [['briefed', { name: 'AS BRIEFED', note: "The theatre's own time of year." }], ...Object.entries(SEASONS)];
+  for (const [k, s] of all) {
+    const b = document.createElement('button');
+    b.textContent = s.name;
+    b.className = k === cur ? 'on' : '';
+    b.addEventListener('click', () => { saveSettings({ season: k }); buildSeasons(); });
+    box.appendChild(b);
+    if (k === cur) $('season-note').textContent = s.note;
+  }
+}
+
 function buildMenu() {
   buildConditions();
+  buildSeasons();
   const rec = records(), done = won();
   const list = $('missions');
   list.innerHTML = '';

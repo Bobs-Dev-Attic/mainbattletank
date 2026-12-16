@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.57.0
+- Seasons. A new SEASON row on the menu, under CONDITIONS: spring, summer, autumn or winter (or as
+  the mission is briefed). Spring is thaw and rain: bright new leaves and mud on the low ground.
+  Summer is hot and dry, with a pale dusty ground and a haze that shortens the view. Autumn turns
+  the leaves red and gold and they fall as you drive past. Winter is bitter cold: dark bare trees,
+  ice forming on rivers and lakes, and snow lying wherever it is cold enough. Each season also
+  changes the temperature, which affects ice, your crew's morale and the air your gun fires through.
+  In a hot theatre a "winter" is only cool, so no snow lies there.
+
 ## 0.56.0
 - Mist and the sights. The banks of ground mist no longer show in the thermal views (white-hot
   and heat map): heat shows through mist, so a man standing in a mist-filled valley is as plain as
