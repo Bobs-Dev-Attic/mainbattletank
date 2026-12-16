@@ -1804,9 +1804,11 @@ export class Game {
     sc.background = (this.THERMAL_SKY ||= new THREE.Color()).set(hue.bg); sc.fog.color.set(hue.fog);
     sc.fog.near *= 2; sc.fog.far *= ((this.weather && this.weather.thermalFar) || 1.8) * (this.climate ? this.climate.thermal : 1);
     this.effects.smoke.mesh.visible = false;
+    this.mist.show(false); // (heat shows through mist)
     if (hue.palette) (this.nightPass ||= new NightPass(this.renderer)).palette(() => this.renderer.render(sc, cam));
     else this.renderer.render(sc, cam);
     this.effects.smoke.mesh.visible = true;
+    this.mist.show(true);
     W.hemi.intensity = keep[0]; W.sun.intensity = keep[1]; W.sky.visible = true; sc.background = keep[2]; sc.fog.color.setHex(keep[3]);
     sc.fog.near = keep[4]; sc.fog.far = keep[5];
     W.hemi.color.setHex(lights[0]); W.sun.color.setHex(lights[1]);

@@ -65,6 +65,10 @@ export class Mist {
     }
   }
 
+  /** Show or hide the banks (a thermal sight sees the ground and the bodies through mist, so it
+   *  draws the scene without them; a light-amplifying sight sees them). */
+  show(on) { if (this.level) for (const p of this.puffs) p.sprite.visible = on; }
+
   clear() {
     for (const p of this.puffs) { this.scene.remove(p.sprite); p.sprite.material.dispose(); }
     this.puffs = [];
