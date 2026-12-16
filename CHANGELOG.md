@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.45.0
+- Motorcycles and bicycles share the roads (a rider on each, leaning into the turns), and in the
+  Balkans, Somalia and Afghanistan so do horse carts and big canvas-topped wagons, drawn by one or
+  two horses whose legs swing at a walk and a trot, loaded with hay, sacks, barrels or a driver's
+  goods. Carts and bicycles stay off the highway.
+- They are the same road traffic as the trucks: they brake for what is ahead, take hits, lose
+  pieces and can be crushed, and shooting one costs you points and draws a CHECK FIRE.
+
 ## 0.44.0
 - The Balkan woods are alive. Songbirds sit in the tops of the trees and sing; they burst out in a
   cloud at an engine, a gunshot or a blast, wheel over the wood for a while and settle in the trees

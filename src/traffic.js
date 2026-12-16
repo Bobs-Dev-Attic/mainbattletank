@@ -5,19 +5,24 @@
 // else) when they are stuck or have driven out of the world.
 import { walk, pathAt } from './railway.js';
 import { CIV_PAINT, TRAILER_PAINT } from './civmodels.js';
+import { SPECS } from './vehicle.js';
 
 const wrap = (a) => Math.atan2(Math.sin(a), Math.cos(a));
 const clamp = (v, a, b) => (v < a ? a : v > b ? b : v);
 const pick = (a) => a[Math.floor(Math.random() * a.length)];
 
 /** What drives where: [kind, weight], with the variants an 18-wheeler can pull. */
-const MIX = [['pickup', 5], ['boxtruck', 3], ['semi', 3], ['humvee', 3]];
+const MIX = [['pickup', 5], ['boxtruck', 3], ['semi', 3], ['humvee', 3], ['motorcycle', 2], ['bicycle', 2]];
+/** The country theatres add the horse-drawn: carts and wagons about the villages and valleys. */
+const RURAL = [['horsecart', 4], ['wagon', 2]];
+const SLOW = new Set(['bicycle', 'horsecart', 'wagon']); // not on the highway
 const SEMI = ['van', 'van', 'tanker', 'flatbed'];
 
 export class Traffic {
   constructor(game) {
     this.game = game;
     this.paths = [];
+    this.mix = MIX;
     this.cars = []; // { u, path, dir, s, cruise, lane, stuck }
     this.count = 0;
     this.t = 0;
@@ -31,6 +36,7 @@ export class Traffic {
       const path = walk(pts, 6);
       if (path.length > 40) this.paths.push({ path, len: path[path.length - 1].s, cruise, lane });
     };
+    this.mix = T.terrain === 'desert' ? MIX : [...MIX, ...RURAL];
     for (const r of T.roads || []) add(r, 10, 2.1);
     for (const h of T.highways || []) add(h.pts, 22, (h.width || 12) / 4);
   }
@@ -68,11 +74,13 @@ export class Traffic {
   }
 
   add(pa, s, dir, x, z, heading) {
-    const [kind] = (() => { let w = Math.random() * 14; for (const m of MIX) { w -= m[1]; if (w <= 0) return m; } return MIX[0]; })();
-    const variant = kind === 'semi' ? pick(SEMI) : 'van';
+    const mix = pa.cruise > 15 ? this.mix.filter((m) => !SLOW.has(m[0])) : this.mix;
+    const [kind] = (() => { let w = Math.random() * mix.reduce((a, m) => a + m[1], 0); for (const m of mix) { w -= m[1]; if (w <= 0) return m; } return mix[0]; })();
+    const variant = kind === 'semi' ? pick(SEMI) : kind === 'horsecart' || kind === 'wagon' ? null : 'van';
     const u = this.game.addUnit(kind, 'civ', x, z, heading, null, { variant, paint: pick(CIV_PAINT), trailer: pick(TRAILER_PAINT) });
     u.aiDrives = false; u.aiGuns = false;
-    const cruise = pa.cruise * (0.8 + Math.random() * 0.3) * (kind === 'semi' ? 0.9 : kind === 'pickup' || kind === 'humvee' ? 1.1 : 1);
+    const S = SPECS[kind];
+    const cruise = Math.min(S.vmax * 0.85, pa.cruise * (0.8 + Math.random() * 0.3) * (kind === 'semi' ? 0.9 : kind === 'pickup' || kind === 'humvee' ? 1.1 : 1));
     u.st.speed = cruise * 0.7;
     this.cars.push({ u, path: pa.path, len: pa.len, dir, s, cruise, lane: pa.lane, stuck: 0 });
   }
