@@ -22,6 +22,15 @@ describe('road traffic', () => {
     expect(hw).toBeTruthy();
     expect(hw.len).toBeGreaterThan(500);
   });
+  it('has light and horse-drawn traffic that cannot tip over on a slope', () => {
+    for (const k of ['motorcycle', 'bicycle', 'horsecart', 'wagon']) {
+      const S = SPECS[k];
+      expect(S.wheeled && S.civ).toBe(true);
+      expect(Math.atan2(S.wheelX, S.cgH)).toBeGreaterThan(0.6); // tipping angle, rad
+    }
+    expect(SPECS.wagon.horses).toBe(2);
+    expect(SPECS.bicycle.vmax).toBeLessThan(SPECS.motorcycle.vmax);
+  });
   it('is busy on the roads, but not in the Desert Storm battles', () => {
     expect(THEATRES.desert.traffic).toBeGreaterThan(0);
   });

@@ -65,6 +65,25 @@ SPECS.humvee = {
   ...CIV, turretRate: 2.2, gunRate: 1.4, gunMin: -0.2, gunMax: 0.9, name: 'Humvee', mass: 2600, power: 0.14e6, vmax: 29, vrev: 6, accel: 3, brake: 7, yawMax: 0.5, yawAtSpeed: 0.3, trackB: 1.8, cgH: 0.75,
   wheelX: 0.95, wheelZ: [1.45, -1.45], wheelR: 0.4, rest: 0.4, up: 0.15, down: 0.15, zeta: 0.4, hp: 55, climb: 0.6, length: 4.7, width: 2.2, height: 1.9,
 };
+// Light and slow traffic: a motorcycle, a bicycle (one wheel track: they cannot tip over, they
+// lean) and the horse-drawn cart and wagon (the horses are the front "wheel" pair).
+const LIGHT = { ...CIV, quiet: false, wheelX: 0.3, cgH: 0.3, trackB: 0.6, up: 0.1, down: 0.1, zeta: 0.5, climb: 0.35 };
+SPECS.motorcycle = {
+  ...LIGHT, name: 'Motorcycle', mass: 260, power: 0.04e6, vmax: 26, vrev: 2, accel: 3.5, brake: 6, yawMax: 0.7, yawAtSpeed: 0.5,
+  wheelZ: [0.65, -0.65], wheelR: 0.33, rest: 0.33, hp: 14, length: 2.1, width: 0.8, height: 1.7, single: true,
+};
+SPECS.bicycle = {
+  ...LIGHT, name: 'Bicycle', mass: 95, power: 0.0006e6, vmax: 6.5, vrev: 1, accel: 1.1, brake: 3.5, yawMax: 0.7, yawAtSpeed: 0.5, quiet: true,
+  wheelZ: [0.52, -0.52], wheelR: 0.33, rest: 0.33, hp: 8, length: 1.8, width: 0.6, height: 1.75, single: true,
+};
+SPECS.horsecart = {
+  ...CIV, name: 'Horse Cart', mass: 900, power: 0.012e6, vmax: 5.5, vrev: 1.5, accel: 0.9, brake: 3.5, yawMax: 0.45, yawAtSpeed: 0.3, quiet: true, horses: 1,
+  trackB: 1.5, cgH: 0.9, wheelX: 0.75, wheelZ: [-1.0, 2.1], wheelR: 0.5, rest: 0.5, up: 0.15, down: 0.15, zeta: 0.5, hp: 28, climb: 0.5, length: 4.8, width: 1.7, height: 2.1,
+};
+SPECS.wagon = {
+  ...CIV, name: 'Wagon', mass: 1800, power: 0.02e6, vmax: 4.8, vrev: 1.5, accel: 0.7, brake: 3.5, yawMax: 0.35, yawAtSpeed: 0.2, quiet: true, horses: 2,
+  trackB: 1.7, cgH: 1.2, wheelX: 0.9, wheelZ: [-1.7, 0.4, 3.4], wheelR: 0.55, rest: 0.55, up: 0.15, down: 0.15, zeta: 0.5, hp: 45, climb: 0.5, length: 7.6, width: 2.2, height: 2.9,
+};
 SPECS.boxtruck = {
   ...CIV, name: 'Truck', mass: 8500, power: 0.2e6, vmax: 23, vrev: 5, accel: 1.6, brake: 6, yawMax: 0.4, yawAtSpeed: 0.2, trackB: 1.9, cgH: 1.4,
   wheelX: 1.0, wheelZ: [3.0, -2.2], wheelR: 0.5, rest: 0.5, up: 0.15, down: 0.15, zeta: 0.4, hp: 70, climb: 0.55, length: 8.4, width: 2.5, height: 3.6,

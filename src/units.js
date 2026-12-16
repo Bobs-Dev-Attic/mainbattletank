@@ -37,8 +37,8 @@ export const TECHNICALS = {
 const TRUCK_PAINT = ['#d9d2bf', '#b8a27a', '#8a3a2a', '#5e6a4a', '#3e5a78', '#9a9488'];
 
 // how wide a track's (or a tyre's) print is, m
-const TREAD = { abrams: 0.64, enemyTank: 0.58, ifv: 0.45, truck: 0.3, pickup: 0.25, humvee: 0.3, boxtruck: 0.3, semi: 0.35 };
-const CIVS = new Set(['humvee', 'pickup', 'boxtruck', 'semi']);
+const TREAD = { abrams: 0.64, enemyTank: 0.58, ifv: 0.45, truck: 0.3, pickup: 0.25, humvee: 0.3, motorcycle: 0.12, bicycle: 0.06, horsecart: 0.12, wagon: 0.14, boxtruck: 0.3, semi: 0.35 };
+const CIVS = new Set(['motorcycle', 'bicycle', 'horsecart', 'wagon', 'humvee', 'pickup', 'boxtruck', 'semi']);
 // how much dust each ground throws up behind a vehicle
 const DUSTY = { sand: 1.3, packed: 1, road: 0.7, rock: 0.5, gravel: 0.2, grass: 0.25, wetsand: 0, mud: 0 };
 
@@ -133,7 +133,7 @@ export class Unit {
     // dust behind the tracks
     const sp = Math.abs(st.speed);
     // exhaust from the rear grille, thicker the harder it works, near the camera only
-    if (this.alive && (st.x - cam.x) ** 2 + (st.z - cam.z) ** 2 < 300 * 300 && !(st.stall > 0)) {
+    if (this.alive && !this.spec.quiet && (st.x - cam.x) ** 2 + (st.z - cam.z) ** 2 < 300 * 300 && !(st.stall > 0)) {
       this.exT = (this.exT || 0) - dt * (1.5 + Math.min(1, sp / 8) * 4);
       if (this.exT <= 0) {
         this.exT = 0.3;
