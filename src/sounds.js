@@ -165,6 +165,34 @@ export const SOUNDS = [
   { id: 'vo_apache_off', sec: 3, voice: true, prompt: 'Apache helicopter pilot on radio, rotor noise behind him: "Longbow is Winchester. Returning to rearm."' },
   { id: 'vo_apache_ready', sec: 2.5, voice: true, prompt: 'operations officer on military radio: "Longbow back on station, ready for tasking."' },
   { id: 'vo_air_wait', sec: 2.5, voice: true, prompt: 'operations officer on military radio: "Negative, no air available. Wait one."' },
+  // ---- 0.24.0: rocket artillery, and the weapons that used to borrow other sounds ----
+  // since: the version that added it; was: what it stood in for before (a recording of that sound
+  // may be playing where this one is wanted: record this and it takes over)
+  { id: 'mlrs_launch', sec: 4, since: '0.24.0', was: 'rpg_launch', prompt: 'M270 MLRS rocket launcher firing a ripple salvo of twelve rockets, a rolling series of deep whooshing roars and cracks, each rocket rushing away, long echo across open ground, heard from a few hundred metres' },
+  { id: 'atgm_launch', sec: 2.5, since: '0.24.0', was: 'rpg_launch', prompt: 'anti-tank guided missile launching from a helicopter, a sharp pop then a hissing rocket motor rushing away into the distance, outdoors' },
+  { id: 'zu23_shot', sec: 0.6, since: '0.24.0', was: 'autocannon', prompt: 'single shot of a ZU-23-2 twin 23mm anti-aircraft gun firing at ground targets, sharp, fast and hard, a double crack, outdoors, medium distance' },
+  { id: 'm230_shot', sec: 0.5, since: '0.24.0', was: 'autocannon', prompt: 'single shot of the 30mm M230 chain gun on an Apache helicopter, a hard thudding bang, outdoors, medium distance' },
+  { id: 'bomb_blast', sec: 7, since: '0.24.0', was: 'explosion_big', prompt: 'enormous explosion of a 2,000 pound laser-guided bomb, a deep thunderous blast and shock wave, rolling roar, rubble and debris raining down for seconds, heard from half a kilometre' },
+  { id: 'vo_mlrs_request', sec: 3.5, voice: true, since: '0.24.0', prompt: 'tank commander on military radio: "Thunder, Red One. Fire mission, target marked by laser, over."' },
+  { id: 'vo_mlrs_ack', sec: 3, voice: true, since: '0.24.0', prompt: 'rocket artillery radio operator on military radio, flat and calm: "Red One, Thunder. Fire mission, copy. Stand by."' },
+  { id: 'vo_mlrs_shot', sec: 2, voice: true, since: '0.24.0', prompt: 'rocket artillery radio operator on military radio: "Rockets away, over." (the launcher has fired)' },
+  { id: 'vo_mlrs_wait', sec: 3, voice: true, since: '0.24.0', prompt: 'rocket artillery radio operator on military radio: "Negative, launcher is reloading. Wait one."' },
+  { id: 'vo_mlrs_ready', sec: 2.5, voice: true, since: '0.24.0', prompt: 'rocket artillery radio operator on military radio: "Thunder is ready for your fire mission."' },
+  // ---- 0.24.0: the bridges and the passes ----
+  { id: 'vo_bridge_contact', sec: 3, voice: true, since: '0.24.0', prompt: 'male soldier on military radio, urgent: "Armour on the far bank! They\'re making for the bridge!", radio filter' },
+  { id: 'vo_bridge_more', sec: 2.5, voice: true, since: '0.24.0', prompt: 'male soldier on military radio, urgent: "Second group coming down to the bridge!", radio filter' },
+  { id: 'vo_bridge_held', sec: 3, voice: true, since: '0.24.0', prompt: 'male US Army officer on military radio, relieved: "The bridge is ours. Well done, Sabre."' },
+  { id: 'vo_pass_contact', sec: 3, voice: true, since: '0.24.0', prompt: 'male soldier on military radio, urgent: "Column in the pass! Hold the choke point!", radio filter' },
+  { id: 'vo_pass_more', sec: 2.5, voice: true, since: '0.24.0', prompt: 'male soldier on military radio, urgent: "More vehicles behind them, coming up the pass!", radio filter' },
+  // ---- 0.25.0: Afghanistan: the Hinds, and the missiles ----
+  { id: 'hind_rotor', sec: 4, since: '0.25.0', was: 'heli_rotor', prompt: 'Soviet Mi-24 Hind attack helicopter flying low past, heavy slow rotor blade thump and a whining turbine, closer and louder than a distant Apache, outdoors' },
+  { id: 'hind_rockets', sec: 3, since: '0.25.0', was: 'rpg_launch', prompt: 'S-8 rocket pod on a helicopter firing a salvo of twenty unguided rockets, a ripping rolling whoosh of rocket motors, outdoors, close then fading' },
+  { id: 'hind_crash', sec: 6, since: '0.25.0', was: 'explosion_big', prompt: 'a helicopter hit and crashing: a whining engine and failing rotor, then the tearing crash of the rotor blades striking the ground, a heavy impact and a burst of fire, debris scattering, outdoors, close' },
+  { id: 'missile_warning', sec: 2, since: '0.25.0', prompt: 'tank missile launch warning alarm, a rapid urgent electronic beeping, intercom, short' },
+  { id: 'vo_hind_inbound', sec: 3, voice: true, since: '0.25.0', prompt: 'male soldier on military radio, urgent: "Helicopters! Hinds inbound, low and fast!", radio filter' },
+  { id: 'vo_hind_down', sec: 2, voice: true, since: '0.25.0', prompt: 'male soldier on military radio, elated: "Hind down! Splash one!", radio filter' },
+  { id: 'vo_hind_missile', sec: 2, voice: true, since: '0.25.0', prompt: 'tank commander on intercom, sharp: "Missile launch! Missile launch! Break left!"' },
+  { id: 'vo_af_contact', sec: 3, voice: true, since: '0.25.0', prompt: 'male soldier on military radio, urgent: "Contact! Soviet armour in the valley!", radio filter' },
 ];
 
 // ---- civilians (src/infantry.js thinkCiv, game.civVoice) ----

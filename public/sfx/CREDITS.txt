@@ -83,7 +83,11 @@ vo_up_sabot_01…02.mp3          vo_up 5, 9
 vo_wing_hit_01…04.mp3          vo_wing_hit 1, 2, 3, 4
 vo_wing_kill_01…04.mp3         vo_wing_kill 1, 2, 3, 4
 
-Fire support (prepared the same way; vo_laser_on has no clean take yet):
+Fire support (prepared the same way):
+vo_on_the_way_heat_01…03.mp3  vo_on_the_way_heat_00002…4: "HEAT, on the way!" Added as supplied (not trimmed or
+                           levelled), 1.7-3.6 s.
+vo_laser_on_01…05.mp3          vo_laser_on_00005…9: "Laser on. Target marked." Added as supplied (not trimmed or
+                           levelled), 2.2-3.6 s.
 vo_arty_request_01…04.mp3      vo_arty_request 1, 2, 3, 4
 vo_arty_ack_01…04.mp3          vo_arty_ack 1, 2, 3, 4
 vo_arty_shot_01…03.mp3         vo_arty_shot 1, 2, 4

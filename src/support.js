@@ -15,7 +15,12 @@ import { groundHeight, lineOfSight } from './terrain.js';
 import { play, hasRecording, voiceRemaining } from './audio.js';
 import { AMMO } from './ballistics.js';
 
-const ARTY = { lay: [10, 18], flight: 7, rounds: 6, gap: [0.5, 0.9], spread: 28, radius: 16, dmg: 900, reload: 60 };
+// the batteries a mission can give the commander: the 155 mm guns ("Steel", M109 Paladins) and the
+// rocket launchers ("Rolling Thunder", M270 MLRS: a dozen rockets in a few seconds over a wide patch)
+export const BATTERIES = {
+  paladin: { id: 'paladin', name: 'ARTY', long: 'M109 PALADIN', call: 'STEEL', lay: [10, 18], flight: 7, rounds: 6, gap: [0.5, 0.9], spread: 28, radius: 16, dmg: 900, reload: 60 },
+  mlrs: { id: 'mlrs', name: 'MLRS', long: 'M270 MLRS', call: 'THUNDER', lay: [14, 22], flight: 10, rounds: 12, gap: [0.12, 0.3], spread: 42, radius: 24, dmg: 900, reload: 110 },
+};
 const AIR = { goRound: 10, tries: 2, speed: 190 };
 /** The aircraft: callsign, how long they take to come, to rearm, and what they bring. */
 export const AIRCRAFT = {
@@ -31,7 +36,7 @@ export const BOMB = { fall: 9, radius: 34, dmg: 3600, miss: [30, 70] };
 const HELO = { standoff: 700, side: 90, alt: 35, speed: 70, stay: 30, hellfires: 4, bursts: 12, reach: 160 };
 const DANGER_CLOSE = 150; // m from a friendly tank
 // strike kills are credited to the battery or the aircraft: they score, but the crew doesn't call them
-const STEEL = { side: 'blue', name: 'STEEL', support: true };
+const BYBAT = Object.fromEntries(Object.entries(BATTERIES).map(([k, b]) => [k, { side: 'blue', name: b.call, support: true }]));
 const BY = Object.fromEntries(Object.entries(AIRCRAFT).map(([k, a]) => [k, { side: 'blue', name: a.call, support: true }]));
 const STATE = { ready: 'READY', laying: 'LAYING', flight: 'SHOT', inbound: 'INBOUND', run: 'RUN IN', off: 'OFF TARGET', falling: 'BOMB AWAY', station: 'ON STATION', leave: 'RTB' };
 const rand = ([a, b]) => a + Math.random() * (b - a);
@@ -45,20 +50,28 @@ export class Support {
     this.helo = null;
   }
 
+  /** enabled: false, true (the guns and all three aircraft) or { arty: 'paladin' | 'mlrs' | false,
+   *  air: [the aircraft available] } for a mission built round one kind of support. */
   reset(enabled) {
     this.clear();
-    this.enabled = enabled;
+    this.enabled = !!enabled;
+    const cfg = enabled && enabled !== true ? enabled : {};
+    this.bat = BATTERIES[cfg.arty || 'paladin'];
+    this.hasArty = cfg.arty !== false;
+    this.allowed = cfg.air || Object.keys(AIRCRAFT);
     this.arty = { state: 'ready' };
     this.air = { state: 'ready' };
     this.rearm = { a10: 0, f117: 0, apache: 0 };
     this.queue = [];
-    for (const id of ['arty-btn', 'air-btn']) document.getElementById(id).classList.toggle('hidden', !enabled);
+    document.getElementById('arty-btn').classList.toggle('hidden', !enabled || !this.hasArty);
+    document.getElementById('air-btn').classList.toggle('hidden', !enabled || !this.allowed.length);
+    for (const k in AIRCRAFT) { const b = document.getElementById(`air-${k}`); if (b) b.classList.toggle('hidden', !this.allowed.includes(k)); }
     this.pick(false);
   }
 
   /** Show (or hide) the choice of aircraft by the AIR button. */
   pick(on = !this.picking) {
-    this.picking = on && this.enabled;
+    this.picking = on && this.enabled && this.allowed.length > 0;
     const el = document.getElementById('air-pick');
     if (el) el.classList.toggle('hidden', !this.picking);
   }
@@ -83,8 +96,10 @@ export class Support {
     const g = this.game;
     if (!this.enabled) { g.say('NO FIRE SUPPORT ON THIS RANGE.'); return; }
     this.pick(false);
+    if (kind === 'arty' ? !this.hasArty : !this.allowed.includes(type)) { g.say('NOT AVAILABLE ON THIS MISSION.'); return; }
     const S = kind === 'arty' ? this.arty : this.air, AC = AIRCRAFT[type];
-    if (kind === 'arty' && S.state === 'reload') { this.line(`STEEL: GUNS RELOADING. WAIT ONE. (${mmss(S.t)})`, 'vo_arty_wait'); return; }
+    const B = this.bat;
+    if (kind === 'arty' && S.state === 'reload') { this.line(`${B.call}: ${B.id === 'mlrs' ? 'LAUNCHER RELOADING' : 'GUNS RELOADING'}. WAIT ONE. (${mmss(S.t)})`, B.id === 'paladin' ? 'vo_arty_wait' : 'vo_mlrs_wait'); return; }
     if (kind === 'air' && this.rearm[type] > 0) { this.line(`${AC.call}: REARMING. NO AIR AVAILABLE. WAIT ONE. (${mmss(this.rearm[type])})`, 'vo_air_wait'); return; }
     if (S.state !== 'ready') { g.say(kind === 'arty' ? 'FIRE MISSION ALREADY UNDER WAY.' : `${AIRCRAFT[S.type].call} IS ALREADY ON TASK.`); return; }
     const spot = this.laserSpot();
@@ -92,9 +107,10 @@ export class Support {
     if (!spot) { g.say('NO LASER RETURN.'); return; }
     this.line('LASING. TARGET MARKED.', 'vo_laser_on');
     if (kind === 'arty') {
-      this.line('STEEL, RED ONE. FIRE MISSION, TARGET MARKED BY LASER, OVER.', 'vo_arty_request');
-      this.line('RED ONE, STEEL. FIRE MISSION, COPY. STAND BY.', 'vo_arty_ack', 1.2);
-      this.arty = { state: 'laying', t: rand(ARTY.lay), spot, kills: this.kills(), ring: this.mark(spot, ARTY.spread + ARTY.radius, '#ff6a2a', 'ARTY') };
+      const plain = B.id === 'paladin';
+      this.line(`${B.call}, RED ONE. FIRE MISSION, TARGET MARKED BY LASER, OVER.`, plain ? 'vo_arty_request' : 'vo_mlrs_request');
+      this.line(`RED ONE, ${B.call}. FIRE MISSION, COPY. STAND BY.`, plain ? 'vo_arty_ack' : 'vo_mlrs_ack', 1.2);
+      this.arty = { state: 'laying', t: rand(B.lay), spot, kills: this.kills(), ring: this.mark(spot, B.spread + B.radius, '#ff6a2a', B.name) };
     } else {
       if (type === 'a10') {
         this.line('HAWG, RED ONE. REQUEST AIR STRIKE, TARGET MARKED BY LASER, OVER.', 'vo_air_request');
@@ -173,26 +189,27 @@ export class Support {
     this.updateHelo(dt);
     for (const r of this.rings) r.material.opacity = 0.35 + 0.25 * Math.sin(g.time * 5);
     const A = this.air;
-    g.hud.set('arty-btn', `ARTY<small>${this.arty.state === 'reload' ? mmss(this.arty.t) : STATE[this.arty.state]}</small>`);
-    g.hud.set('air-btn', `AIR<small>${A.state !== 'ready' ? `${AIRCRAFT[A.type].name} ${STATE[A.state]}` : this.picking ? 'CHOOSE' : Object.values(this.rearm).some((t) => t <= 0) ? 'READY' : mmss(Math.min(...Object.values(this.rearm)))}</small>`);
-    if (this.picking) for (const k in AIRCRAFT) g.hud.set(`air-${k}`, `${AIRCRAFT[k].name}<small>${this.airLabel(k)}</small>`);
+    g.hud.set('arty-btn', `${this.bat.name}<small>${this.arty.state === 'reload' ? mmss(this.arty.t) : STATE[this.arty.state]}</small>`);
+    g.hud.set('air-btn', `AIR<small>${A.state !== 'ready' ? `${AIRCRAFT[A.type].name} ${STATE[A.state]}` : this.picking ? 'CHOOSE' : this.allowed.some((k) => this.rearm[k] <= 0) ? 'READY' : mmss(Math.min(...this.allowed.map((k) => this.rearm[k])))}</small>`);
+    if (this.picking) for (const k of this.allowed) g.hud.set(`air-${k}`, `${AIRCRAFT[k].name}<small>${this.airLabel(k)}</small>`);
   }
 
   updateArty(dt) {
-    const A = this.arty;
+    const A = this.arty, B = this.bat, plain = B.id === 'paladin';
     if (A.state === 'ready') return;
     A.t -= dt;
     if (A.state === 'laying' && A.t <= 0) {
       // the battery fires: the guns far off behind us, and the shells' time of flight
-      this.line('SHOT, OVER.', 'vo_arty_shot');
-      for (let i = 0; i < 3; i++) setTimeout(() => this.game.running && play('main_gun_distant', { vol: 0.45, rate: 0.8 }), i * 450);
-      A.state = 'flight'; A.t = ARTY.flight;
-      let t = ARTY.flight;
+      this.line(plain ? 'SHOT, OVER.' : 'ROCKETS AWAY, OVER.', plain ? 'vo_arty_shot' : 'vo_mlrs_shot');
+      if (plain) for (let i = 0; i < 3; i++) setTimeout(() => this.game.running && play('main_gun_distant', { vol: 0.45, rate: 0.8 }), i * 450);
+      else play('mlrs_launch', { vol: 0.55 });
+      A.state = 'flight'; A.t = B.flight;
+      let t = B.flight;
       A.shells = [];
-      for (let i = 0; i < ARTY.rounds; i++) {
-        const a = Math.random() * Math.PI * 2, r = Math.sqrt(Math.random()) * ARTY.spread;
+      for (let i = 0; i < B.rounds; i++) {
+        const a = Math.random() * Math.PI * 2, r = Math.sqrt(Math.random()) * B.spread;
         A.shells.push({ t, x: A.spot.x + Math.cos(a) * r, z: A.spot.z + Math.sin(a) * r });
-        t += rand(ARTY.gap);
+        t += rand(B.gap);
       }
       A.splash = false;
     } else if (A.state === 'flight') {
@@ -200,18 +217,18 @@ export class Support {
       if (!A.splash && A.t <= 5) { A.splash = true; this.line('SPLASH, OVER.', 'vo_arty_splash'); }
       for (const s of A.shells) {
         s.t -= dt;
-        if (!s.whistle && s.t <= 1.4) { s.whistle = true; play('shell_incoming', { at: { x: s.x, y: groundHeight(s.x, s.z) + 20, z: s.z }, ref: 80 }); }
-        if (!s.done && s.t <= 0) { s.done = true; this.impact(s.x, s.z, ARTY.radius, ARTY.dmg, 1.6, STEEL); }
+        if (!s.whistle && s.t <= 1.4 && (plain || Math.random() < 0.3)) { s.whistle = true; play('shell_incoming', { at: { x: s.x, y: groundHeight(s.x, s.z) + 20, z: s.z }, ref: 80 }); }
+        if (!s.done && s.t <= 0) { s.done = true; this.impact(s.x, s.z, B.radius, B.dmg, plain ? 1.6 : 1.3, BYBAT[B.id]); }
       }
       if (A.shells.every((s) => s.done)) {
         this.line('ROUNDS COMPLETE, OVER.', 'vo_arty_complete', 1);
         if (this.kills() > A.kills) this.line('GOOD EFFECT ON TARGET. END OF MISSION.', 'vo_arty_effect');
         this.unmark(A.ring);
-        this.arty = { state: 'reload', t: ARTY.reload };
+        this.arty = { state: 'reload', t: B.reload };
       }
     } else if (A.state === 'reload' && A.t <= 0) {
       this.arty = { state: 'ready' };
-      this.line('STEEL IS READY FOR YOUR FIRE MISSION.', 'vo_arty_ready');
+      this.line(`${B.call} IS READY FOR YOUR FIRE MISSION.`, plain ? 'vo_arty_ready' : 'vo_mlrs_ready');
     }
   }
 
@@ -310,7 +327,7 @@ export class Support {
     const g = this.game;
     const P = new THREE.Vector3(x, groundHeight(x, z) + 0.3, z);
     g.effects.explosion(P, size);
-    play(size > 2 ? 'explosion_big' : 'explosion_small', { at: P, ref: size > 2 ? 120 : 60 });
+    play(size >= 4 ? 'bomb_blast' : size > 2 ? 'explosion_big' : 'explosion_small', { at: P, ref: size > 2 ? 120 : 60 });
     g.nearby(P, size > 2 ? 260 : 150, size > 2 ? 120 : 60);
     g.suppress(P, r * 2.5, 3, 'blue');
     g.blast(P, r, dmg, by);
@@ -453,7 +470,7 @@ export class Support {
         H.hellfires--; H.fireT = 3.5;
         this.heloShoot(H, H.target, 'hellfire', 0);
         this.line('RIFLE.', 'vo_apache_rifle');
-        play('rpg_launch', { at: o, ref: 80, rate: 0.8 });
+        play('atgm_launch', { at: o, ref: 80 });
       } else if (H.bursts > 0) { H.bursts--; H.burst = 15; H.burstT = 0; }
     } else if (H.bursts > 0) { H.bursts--; H.burst = 12; H.burstT = 0; }
     if (!H.hellfires && !H.bursts && H.burst === 0) H.out = true;
@@ -498,7 +515,7 @@ export class Support {
     const dir = new THREE.Vector3(tx - p.x, ty - p.y, tz - p.z).normalize();
     this.game.combat.fire(BY.apache, key, p, dir, spread);
     this.game.effects.smallFlash(p, dir);
-    if (key === 'm230') play('autocannon', { at: p, ref: 60, vol: 0.7, rate: 1.2 });
+    if (key === 'm230') play('m230_shot', { at: p, ref: 60, vol: 0.7 });
   }
 }
 
