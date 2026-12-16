@@ -84,6 +84,11 @@ vo_wing_hit_01…04.mp3          vo_wing_hit 1, 2, 3, 4
 vo_wing_kill_01…04.mp3         vo_wing_kill 1, 2, 3, 4
 
 Fire support (prepared the same way):
+brick_debris_01…05.mp3      brick_debris_00001…5: cut to the first 2.5 s, 0.5 s fade out, peak -3 dB.
+rock_clank_01…04.mp3        rock_clank_00001, 2, 4, 5 (take 3 had no clear clank): cut from where the sound starts, 1.2 s, 0.3 s fade out, peak -3 dB.
+bottle_smash_01…04.mp3      bottle_smash_00002…5 (take 1 had no clear smash): cut from where the sound starts, 1.3 s, 0.3 s fade out, peak -3 dB.
+radio_01…05.mp3              radio_00001…5: radio squelch. Takes 2-5 cut to their first 0.6 s, take 1 to its burst
+                           at 3.95 s (the rest was silence), 0.15 s fade out, peak -3 dB, 32 kHz.
 vo_up_heat_01…03.mp3         vo_up_heat_00019, 21, 22: "HEAT up!" Added as supplied (not trimmed or levelled).
 vo_sabot_low_01…05.mp3       vo_sabot_low_00010…14: sabot running low. Added as supplied (not trimmed or
                            levelled), 2.2-3.4 s.
