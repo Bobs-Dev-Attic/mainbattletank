@@ -40,7 +40,7 @@ const TRUCK_PAINT = ['#d9d2bf', '#b8a27a', '#8a3a2a', '#5e6a4a', '#3e5a78', '#9a
 const TREAD = { abrams: 0.64, enemyTank: 0.58, ifv: 0.45, truck: 0.3, pickup: 0.25, humvee: 0.3, motorcycle: 0.12, bicycle: 0.06, horsecart: 0.12, wagon: 0.14, boxtruck: 0.3, semi: 0.35 };
 const CIVS = new Set(['motorcycle', 'bicycle', 'horsecart', 'wagon', 'humvee', 'pickup', 'boxtruck', 'semi']);
 // how much dust each ground throws up behind a vehicle
-const DUSTY = { sand: 1.3, packed: 1, road: 0.7, rock: 0.5, gravel: 0.2, grass: 0.25, wetsand: 0, mud: 0 };
+const DUSTY = { ice: 0, slush: 0, sand: 1.3, packed: 1, road: 0.7, rock: 0.5, gravel: 0.2, grass: 0.25, wetsand: 0, mud: 0 };
 
 export class Unit {
   /** o: { variant (a technical's weapon: 'hmg', 'zu23' or 'spg9'; the enemy's are mixed if not

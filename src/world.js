@@ -473,7 +473,7 @@ export function createWorld(renderer, quality, theatre = 'desert') {
       hemi.intensity = world.hemiBase = T.hemi[2] * ((w && w.hemi) ?? 1);
       world.sunBase = sun.intensity;
       treefx.setGale((w && w.gale) || 1);
-      world.wet = (w && w.wet) || 0; world.snow = (w && w.snow) || 0;
+      world.wet = (w && w.wet) || 0; world.snow = (w && w.snow) || 0; world.glaze = (w && w.glaze) || 0; world.slush = !!(w && w.slush);
       paintGround(world.wet, world.snow);
       tracks.setWeather(world.wet, world.snow);
       if (w && w.sky) paintSky(w.sky[0], w.sky[1]); else paintSky(T.sky.top, T.sky.horizon);
@@ -484,7 +484,7 @@ export function createWorld(renderer, quality, theatre = 'desert') {
     surface(x, z) {
       const h = groundHeight(x, z), rd = roadDist(x, z);
       return surfaceKind({
-        rain: world.wet, snow: world.snow > 0.5, flora: T.flora, road: rd, ny: groundNormal(x, z)[1], h,
+        rain: world.wet, snow: world.snow > 0.5, glaze: world.glaze > 0.5, slush: world.slush, flora: T.flora, road: rd, ny: groundNormal(x, z)[1], h,
         town: rd < 12 || FLATS.some((f) => (x - f.x) ** 2 + (z - f.z) ** 2 < (f.r + 6) ** 2),
         wet: !!T.sea && h < 1.4,
         water: !!T.river && (Math.abs(x - riverX(z)) < 40 || nearStream(x, z, 4) || !!lakeIn(x, z, 1.1)),

@@ -39,24 +39,25 @@ function rainMaterial() {
 function snowMaterial() {
   return new THREE.ShaderMaterial({
     transparent: true, depthWrite: false, fog: false,
-    uniforms: { uTime: { value: 0 }, uCam: { value: new THREE.Vector3() }, uVel: { value: new THREE.Vector3(1.5, -1.6, 0.6) }, uScale: { value: 400 } },
+    uniforms: { uTime: { value: 0 }, uCam: { value: new THREE.Vector3() }, uVel: { value: new THREE.Vector3(1.5, -1.6, 0.6) }, uScale: { value: 400 }, uFlake: { value: 1 }, uSway: { value: 0.9 }, uTint: { value: new THREE.Vector3(0.96, 0.97, 1.0) }, uHard: { value: 0 } },
     vertexShader: `${COMMON}
-      attribute vec3 aSeed; uniform float uScale; varying float vA;
+      attribute vec3 aSeed; uniform float uScale; uniform float uFlake; uniform float uSway; varying float vA;
       void main() {
         vec3 w = place(aSeed);
-        w.x += sin(uTime * 0.8 + aSeed.y * 40.0) * 0.9;
-        w.z += cos(uTime * 0.6 + aSeed.x * 40.0) * 0.9;
+        w.x += sin(uTime * 0.8 + aSeed.y * 40.0) * uSway;
+        w.z += cos(uTime * 0.6 + aSeed.x * 40.0) * uSway;
         vec4 mv = viewMatrix * vec4(w, 1.0);
         float d = -mv.z;
         vA = (1.0 - smoothstep(35.0, 65.0, distance(w, uCam))) * smoothstep(0.3, 2.0, d);
-        gl_PointSize = clamp(uScale * (0.05 + aSeed.z * 0.05) / max(d, 0.5), 1.0, 14.0);
+        gl_PointSize = clamp(uFlake * uScale * (0.05 + aSeed.z * 0.05) / max(d, 0.5), 1.0, 18.0);
         gl_Position = projectionMatrix * mv;
       }`,
-    fragmentShader: `varying float vA;
+    fragmentShader: `uniform vec3 uTint; uniform float uHard; varying float vA;
       void main() {
         float r = length(gl_PointCoord - 0.5) * 2.0;
         if (r > 1.0) discard;
-        gl_FragColor = vec4(0.96, 0.97, 1.0, vA * (1.0 - r * r) * 0.9);
+        // snow is soft-edged; a hailstone is a hard little pellet
+        gl_FragColor = vec4(uTint, vA * mix(1.0 - r * r, 1.0 - r * 0.3, uHard) * 0.9);
       }`,
   });
 }
@@ -98,7 +99,15 @@ export class Precip {
     sg.setAttribute('aSeed', new THREE.BufferAttribute(seed, 3));
     this.snowMat = snowMaterial();
     this.snow = new THREE.Points(sg, this.snowMat);
-    for (const m of [this.rain, this.snow]) { m.frustumCulled = false; m.visible = false; m.renderOrder = 5; scene.add(m); }
+    // hail: hard bluish pellets, fast
+    const hg = new THREE.BufferGeometry();
+    hg.setAttribute('position', new THREE.BufferAttribute(new Float32Array(N * 3), 3));
+    hg.setAttribute('aSeed', new THREE.BufferAttribute(seed.map((v, i) => (i % 3 === 2 ? v : (v * 7.31) % 1)), 3));
+    this.hailMat = snowMaterial();
+    this.hailMat.uniforms.uTint.value.set(0.86, 0.92, 1);
+    this.hailMat.uniforms.uHard.value = 1; this.hailMat.uniforms.uFlake.value = 0.5; this.hailMat.uniforms.uSway.value = 0;
+    this.hail = new THREE.Points(hg, this.hailMat);
+    for (const m of [this.rain, this.snow, this.hail]) { m.frustumCulled = false; m.visible = false; m.renderOrder = 5; scene.add(m); }
     this.kind = null; this.amt = 0; this.t = 0;
     // lightning: the flash, the bolt, the thunder on its way
     this.flash = 0; this.nextBolt = 5; this.pending = [];
@@ -124,27 +133,36 @@ export class Precip {
     this.amt = this.kind ? w.amt ?? 1 : 0;
     this.lightning = !!(w && w.lightning);
     this.wind = (w && w.wind) || [0, 0];
-    this.rain.visible = this.kind === 'rain';
-    this.snow.visible = this.kind === 'snow';
+    // the kinds: rain, snow, sleet (rain and wet snow together) and hail (pellets among the rain);
+    // w.look shapes them: the streak's length and strength and speed, the flake's size, fall and sway
+    const L = (w && w.look) || {}, k = this.kind;
     const n = Math.round(this.N * this.amt);
-    this.rain.geometry.setDrawRange(0, n * 2);
-    this.snow.geometry.setDrawRange(0, n);
-    const v = this.rainMat.uniforms.uVel.value;
-    v.set(this.wind[0], -22, this.wind[1]);
-    this.snowMat.uniforms.uVel.value.set(1.5 + this.wind[0] * 0.5, -1.6, 0.6 + this.wind[1] * 0.5);
+    const nr = k === 'rain' ? n : k === 'sleet' ? Math.round(n * 0.55) : k === 'hail' ? Math.round(n * 0.6) : 0;
+    const ns = k === 'snow' ? n : k === 'sleet' ? n - nr : 0, nh = k === 'hail' ? n - nr : 0;
+    this.rain.visible = nr > 0; this.snow.visible = ns > 0; this.hail.visible = nh > 0;
+    this.rain.geometry.setDrawRange(0, nr * 2);
+    this.snow.geometry.setDrawRange(0, ns);
+    this.hail.geometry.setDrawRange(0, nh);
+    this.rainMat.uniforms.uVel.value.set(this.wind[0], -(L.speed ?? 22), this.wind[1]);
+    this.rainMat.uniforms.uLen.value = L.len ?? 0.9;
+    this.rainMat.uniforms.uAlpha.value = L.alpha ?? 0.32;
+    this.snowMat.uniforms.uVel.value.set(1.5 + this.wind[0] * 0.5, -(L.fall ?? 1.6), 0.6 + this.wind[1] * 0.5);
+    this.snowMat.uniforms.uFlake.value = L.flake ?? 1;
+    this.snowMat.uniforms.uSway.value = L.sway ?? 0.9;
+    this.hailMat.uniforms.uVel.value.set(this.wind[0] * 0.6, -26, this.wind[1] * 0.6);
     for (const r of this.rings) { this.scene.remove(r.m); r.m.geometry.dispose(); r.m.material.dispose(); }
     this.rings = [];
     this.nextBolt = 4 + Math.random() * 6;
     this.pending.length = 0; this.flash = 0; this.bolt.visible = false;
-    this.level = this.kind === 'rain' ? this.amt : 0;
+    this.level = k === 'rain' ? this.amt * (L.loud ?? 1) : k === 'sleet' ? this.amt * 0.6 : k === 'hail' ? Math.min(1, this.amt * 1.1) : 0;
     if (this.veil) this.veil.style.opacity = 0;
   }
 
   update(dt, game) {
     this.t = (this.t + dt) % 4000;
     const cam = game.camera.position;
-    for (const m of [this.rainMat, this.snowMat]) { m.uniforms.uTime.value = this.t; m.uniforms.uCam.value.copy(cam); }
-    this.snowMat.uniforms.uScale.value = innerHeight * 0.7;
+    for (const m of [this.rainMat, this.snowMat, this.hailMat]) { m.uniforms.uTime.value = this.t; m.uniforms.uCam.value.copy(cam); }
+    this.snowMat.uniforms.uScale.value = this.hailMat.uniforms.uScale.value = innerHeight * 0.7;
     // thunder in the air
     for (let i = this.pending.length - 1; i >= 0; i--) {
       const p = this.pending[i];

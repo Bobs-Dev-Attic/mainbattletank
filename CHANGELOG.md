@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.47.0
+- Different kinds of rain and snow, all in the CONDITIONS menu: drizzle (fine, light, barely wets
+  the ground), downpour (heavy slanting sheets), sleet (rain and snow together), hail (hard white
+  pellets bouncing off everything), freezing rain (it glazes the ground with ice), flurries
+  (light, swirling flakes) and heavy wet snow (big flakes falling fast).
+- New ground: SLUSH under sleet and wet snow, slower and looser than dry snow, and glazed ICE
+  under freezing rain, where tracks barely grip at all. Drive and brake gently.
+
 ## 0.46.0
 - Lakes. Three lakes lie in the side valleys of the Balkans, up to two metres deep: tanks can wade
   the shallows but the middle is deep water. They show on the map and the minimap.
