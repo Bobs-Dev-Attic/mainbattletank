@@ -933,6 +933,28 @@ export class Game {
     }
   }
 
+  /** Lightning strikes the ground at P: a vehicle it hits is damaged (and the crew shaken), one
+   *  near it is burnt by the arc, whoever's on foot close by is killed or thrown, and the people
+   *  about are terrified. The shock wave (weather.js) does the rest as it spreads. */
+  lightningStrike(P) {
+    for (const u of [...this.units, ...this.hinds]) {
+      if (!u.alive) continue;
+      const d = Math.hypot(u.st.x - P.x, u.st.z - P.z);
+      if (u.air && d > 8) continue;
+      const reach = 4 + u.spec.width / 2;
+      if (d < reach) {
+        this.damageUnit(u, 130 + Math.random() * 130, null, { through: true, face: 'top', ammo: AMMO.he, p: P });
+        if (u === this.player) { this.crew.shake = 1.2; this.crew.hurt = Math.max(this.crew.hurt || 0, 0.5); }
+        if (u.alive) this.effects.burn(u.model.turret, 14, 0.7, 30);
+      } else if (d < 16) this.damageUnit(u, 30 * (1 - d / 16), null, { through: true, face: 'top', ammo: AMMO.he, p: P });
+    }
+    this.shockwave(P, 5, 400, null); // killed outright within a few metres
+    this.suppress(P, 25, 6, null, P);
+    this.effects.explosion(P, 0.7, { secondary: 0, scar: true });
+    const near = Math.hypot(this.camera.position.x - P.x, this.camera.position.z - P.z) < 160;
+    if (near) { this.crew.shake = Math.max(this.crew.shake || 0, 0.5); play('thunder_crack', { vol: 1 }); }
+  }
+
   /** Rounds striking near soldiers of the other side (side: the shooter's) pin them down. */
   suppress(P, rad, amt, side, from) {
     this.scav.scare(P, rad * 3 + 12);

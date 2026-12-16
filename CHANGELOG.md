@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.30.0
+- Lightning now strikes vehicles. In a thunderstorm, roughly one bolt in three goes for a tank or
+  truck (or a helicopter, if it's low): a direct hit does 130 to 260 damage, shakes the crew hard
+  and leaves the vehicle burning for a while; one close by gets burnt by the arc. Anyone on foot
+  within a few metres is killed outright.
+- Every strike sends out a SHOCK WAVE, a visible shimmering shell of air racing outwards: it throws
+  people down as it passes, shakes the trees it reaches (leaves and big fronds stream off them),
+  and flings loose leaves and scraps across the ground. People nearby are terrified, and a strike
+  close to you shakes the cab and cracks right overhead.
+
 ## 0.29.0
 - The desert is a desert. SAND DUNES roll across the open ground either side of the valley: long
   crests with a gentle windward slope and a steep slip face, up to eight metres high, easy going
