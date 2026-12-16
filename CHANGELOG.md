@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.28.0
+- Trees are alive. Palms, pines and broadleaf trees sway in the wind: the crown leans downwind and
+  the leaves and fronds flutter, harder in a gust and much harder in a storm, a sandstorm or a
+  blizzard. A gust tears leaves and big palm fronds off the trees near you and blows them downwind.
+- Shoot a tree and leaves, fronds and twigs fly off it. A heavy round that kills a tree high on the
+  trunk SPLITS it: the stump stays standing and the crown tumbles away. Blasts and tanks push trees
+  over, and now they topple, crashing down with a bounce and a cloud of dust, instead of just lying
+  down.
+- Trees catch fire from shell blasts and lightning: the crown burns with black smoke, burning
+  fronds drop off, the fire spreads to neighbouring trees, and the burnt tree finally falls.
+  (A dozen can burn at once.)
+
 ## 0.27.0
 - Weather: RAIN, THUNDERSTORM, SNOW and BLIZZARD, on the menu's conditions (and in some missions:
   rain and a thunderstorm at the Bosnian bridges, snow in the mountain passes).

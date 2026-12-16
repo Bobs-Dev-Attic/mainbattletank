@@ -277,11 +277,12 @@ export function buildVillage(ctx) {
  *  blown over, burnt), green scrub and grey rock. */
 export function forest(ctx) {
   const { rnd, roadDist, scatter, quality } = ctx;
+  const styled = (parts, style) => Object.assign(parts.geometry(), { userData: { style } });
   const pine = new Parts();
   pine.add(cyl(0.18, 0.26, 3, 6, 'y', { y: 1.5 }), '#5a4636');
   for (let k = 0; k < 3; k++) pine.add(new THREE.ConeGeometry(2.4 - k * 0.6, 3.2, 7).translate(0, 3 + k * 2, 0), k % 2 ? '#2f4a30' : '#36553a');
   const k = quality === 'low' ? 0.55 : 1;
-  scatter('palm', pine.geometry(), Math.round(1600 * k), () => {
+  scatter('palm', styled(pine, 'pine'), Math.round(1600 * k), () => {
     const x = (rnd() - 0.5) * 2900, z = (rnd() - 0.5) * 2900;
     const y = groundHeight(x, z);
     if (y < 14 + rnd() * 20 || roadDist(x, z) < 9 || ctx.hit(x, z, 6) || Math.hypot(x - FLATS[0].x, z - FLATS[0].z) < FLATS[0].r) return null;
@@ -291,7 +292,7 @@ export function forest(ctx) {
   tree.add(cyl(0.2, 0.3, 3.4, 6, 'y', { y: 1.7 }), '#5e4a38');
   tree.add(new THREE.IcosahedronGeometry(2.6, 0).scale(1, 0.85, 1).translate(0, 4.6, 0), '#4f6a34');
   tree.add(new THREE.IcosahedronGeometry(1.7, 0).translate(1.2, 5.6, 0.6), '#5a7a3c');
-  scatter('palm', tree.geometry(), Math.round(260 * k), () => {
+  scatter('palm', styled(tree, 'broad'), Math.round(260 * k), () => {
     const z = (rnd() - 0.5) * 2800, x = riverX(z) + (rnd() - 0.5) * 520;
     if (roadDist(x, z) < 9 || ctx.hit(x, z, 6) || Math.abs(x - riverX(z)) < 22) return null;
     return { x, z, s: 0.8 + rnd() * 0.5 };
@@ -310,8 +311,8 @@ export function forest(ctx) {
     return { x, z, s: 0.75 + rnd() * 0.6 };
   };
   if (woods.length) {
-    scatter('palm', pine.geometry(), Math.round(1100 * k), () => inWood(true), 0.5);
-    scatter('palm', tree.geometry(), Math.round(900 * k), () => inWood(false), 0.5);
+    scatter('palm', styled(pine, 'pine'), Math.round(1100 * k), () => inWood(true), 0.5);
+    scatter('palm', styled(tree, 'broad'), Math.round(900 * k), () => inWood(false), 0.5);
   }
   const bush = new Parts();
   bush.add(new THREE.IcosahedronGeometry(0.9, 0).scale(1, 0.7, 1).translate(0, 0.5, 0), '#4f6a34');
