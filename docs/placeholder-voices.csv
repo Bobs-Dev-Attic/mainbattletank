@@ -1,88 +1,88 @@
-Id,Voice,Quote,Language,Sound
-vo_ds_push,male US Army officer on military radio,The line is broken. Push north to the objective.,English,radio filter
-vo_ds_contact,"male soldier on military radio, urgent","Contact! T-72s out of the dust, north-east!",English,"radio filter, wind"
-vo_ds_wave,"male soldier on military radio, urgent",Another wave! More armour!,English,radio filter
-vo_so_converging,"male soldier on military radio, gunfire behind","More of them, converging on the crash site!",English,radio filter
-vo_yu_armour,male soldier on military radio,Armour coming down the valley road! Weapons free!,English,radio filter
-vo_yu_more,male soldier on military radio,"More of them, and infantry on the slopes!",English,radio filter
-vo_up,male tank loader shouting,Up!,English,over intercom
-vo_a10_guns,"fighter pilot on cockpit radio, calm and clipped","Rolling in. Guns, guns, guns.",English,
-vo_f117_request,tank commander on military radio,"Ghost, Red One. Request precision strike, target marked by laser, over.",English,
-vo_f117_ack,"stealth bomber pilot on cockpit radio, very calm, quiet","Red One, Ghost One-Seven. Copy. Keep your laser on it.",English,
-vo_f117_away,"stealth bomber pilot on cockpit radio, very calm",Bomb away. Nine seconds.,English,
-vo_f117_off,"stealth bomber pilot on cockpit radio, very calm",Shack. Good hits. Ghost is off.,English,
-vo_f117_ready,operations officer on military radio,"Ghost back on station, ready for tasking.",English,
-vo_apache_request,tank commander on military radio,"Longbow, Red One. Request close air support at my laser spot, over.",English,
-vo_apache_ack,"Apache helicopter pilot on radio, rotor noise behind him","Red One, Longbow Six. Copy, on our way.",English,
-vo_apache_on_station,"Apache helicopter pilot on radio, rotor noise behind him",Longbow on station. Engaging.,English,
-vo_apache_rifle,"Apache helicopter gunner on radio, rotor noise behind him, short",Rifle.,English,a Hellfire missile launched
-vo_apache_off,"Apache helicopter pilot on radio, rotor noise behind him",Longbow is Winchester. Returning to rearm.,English,
-vo_apache_ready,operations officer on military radio,"Longbow back on station, ready for tasking.",English,
-vo_mlrs_request,tank commander on military radio,"Thunder, Red One. Fire mission, target marked by laser, over.",English,
-vo_mlrs_ack,"rocket artillery radio operator on military radio, flat and calm","Red One, Thunder. Fire mission, copy. Stand by.",English,
-vo_mlrs_shot,rocket artillery radio operator on military radio,"Rockets away, over.",English,the launcher has fired
-vo_mlrs_wait,rocket artillery radio operator on military radio,"Negative, launcher is reloading. Wait one.",English,
-vo_mlrs_ready,rocket artillery radio operator on military radio,Thunder is ready for your fire mission.,English,
-vo_bridge_contact,"male soldier on military radio, urgent",Armour on the far bank! They're making for the bridge!,English,radio filter
-vo_bridge_more,"male soldier on military radio, urgent",Second group coming down to the bridge!,English,radio filter
-vo_bridge_held,"male US Army officer on military radio, relieved","The bridge is ours. Well done, Sabre.",English,
-vo_pass_contact,"male soldier on military radio, urgent",Column in the pass! Hold the choke point!,English,radio filter
-vo_pass_more,"male soldier on military radio, urgent","More vehicles behind them, coming up the pass!",English,radio filter
-vo_hind_inbound,"male soldier on military radio, urgent","Helicopters! Hinds inbound, low and fast!",English,radio filter
-vo_hind_down,"male soldier on military radio, elated",Hind down! Splash one!,English,radio filter
-vo_hind_missile,"tank commander on intercom, sharp",Missile launch! Missile launch! Break left!,English,
-vo_af_contact,"male soldier on military radio, urgent",Contact! Soviet armour in the valley!,English,radio filter
-vo_engine_warn_hot,"male US Army tank driver over intercom, urgent","Engine temperature is climbing, ease off!",English,
-vo_engine_warn_cold,"male US Army tank driver over intercom, urgent","The oil is thickening, keep her moving!",English,
-vo_engine_overheated,"male US Army tank driver over intercom, alarmed",Engine has overheated! Shutting down to cool!,English,
-vo_engine_frozen,"male US Army tank driver over intercom, alarmed",The engine has frozen! Trying to restart!,English,
-vo_engine_back,"male US Army tank driver over intercom, relieved",Engine is back. We are moving.,English,
-vo_crew_on_it,male US Army tank crewman over intercom,On it. Hold still.,English,the crew going out to repair
-vo_crew_stop_first,male US Army tank driver over intercom,We have to stop first.,English,
-vo_crew_under_fire,"male US Army tank crewman over intercom, sharp",Not while we are under fire!,English,
-vo_crew_track_back,"male US Army tank driver over intercom, pleased",The track is back on.,English,
-vo_crew_turret_ok,male US Army tank gunner over intercom,Turret drive is working.,English,
-vo_crew_repairs_done,male US Army tank crewman over intercom,Repairs done.,English,"the hull percentage is shown on screen, not spoken"
-vo_crew_morale_low,"male US Army tank crewman over intercom, tired and flat",Morale is low.,English,
-vo_crew_morale_broken,"male US Army tank crewman over intercom, near panic",We can't take much more of this!,English,
-vo_crew_ice_cracking,"male US Army tank driver over intercom, shouting",Ice is cracking under us! Get off it!,English,
-civ_chatter_m_so,"man chatting casually with a neighbour, relaxed",Suuqa maanta waa mashquul. Qiimuhu wuu kacay.,Somali,"outdoors, a city street"
-civ_chatter_m_bs,"man chatting casually with a neighbour, relaxed","Jesi čuo? Opet nema struje. A cijene, ne pitaj.",Bosnian,"outdoors, a city street"
-civ_chatter_m_sq,"man chatting casually with a neighbour, relaxed",A ke dëgjuar? Prapë s’ka rrymë.,Albanian,"outdoors, a city street"
-civ_chatter_m_ar,"man chatting casually with a neighbour, relaxed",Shlonak? Is-suq il-yom ghali kulish.,Iraqi Arabic,"outdoors, a city street"
-civ_chatter_f_so,"woman chatting with a neighbour, warm","Carruurtu waa fiican yihiin, Ilaah mahadii.",Somali,"outdoors, a city street"
-civ_chatter_f_bs,"woman chatting with a neighbour, warm","Djeca su dobro, hvala Bogu. Hajde na kafu.",Bosnian,"outdoors, a city street"
-civ_chatter_f_sq,"woman chatting with a neighbour, warm","Fëmijët janë mirë, falë Zotit.",Albanian,"outdoors, a city street"
-civ_chatter_f_ar,"woman chatting with a neighbour, warm","Il-wilid zeinin, il-hamdulillah.",Iraqi Arabic,"outdoors, a city street"
-civ_kids_so,"children shouting to each other while they play, excited, laughing",Kaalay! Kaalay! Qabo!,Somali,"outdoors, a city street"
-civ_kids_bs,"children shouting to each other while they play, excited, laughing",Hajde! Uhvati me!,Bosnian,"outdoors, a city street"
-civ_kids_sq,"children shouting to each other while they play, excited, laughing",Eja! Më kap!,Albanian,"outdoors, a city street"
-civ_kids_ar,"children shouting to each other while they play, excited, laughing",Ta‘al! Ilzamni!,Iraqi Arabic,"outdoors, a city street"
-civ_run_so,"man shouting urgently to everyone to run, panicked",Orda! Orda!,Somali,"outdoors, a city street"
-civ_run_bs,"man shouting urgently to everyone to run, panicked",Bježite! Bježite!,Bosnian,"outdoors, a city street"
-civ_run_sq,"man shouting urgently to everyone to run, panicked",Ikni! Ikni!,Albanian,"outdoors, a city street"
-civ_run_ar,"man shouting urgently to everyone to run, panicked","Ihrabu! Yalla, ihrabu!",Iraqi Arabic,"outdoors, a city street"
-civ_help_so,"wounded man calling for help, desperate, weak",I caawiya! I caawiya!,Somali,"outdoors, a city street"
-civ_help_bs,"wounded man calling for help, desperate, weak",Upomoć! Pomozite mi!,Bosnian,"outdoors, a city street"
-civ_help_sq,"wounded man calling for help, desperate, weak",Ndihmë! Më ndihmoni!,Albanian,"outdoors, a city street"
-civ_help_ar,"wounded man calling for help, desperate, weak",Sa‘iduni! Sa‘iduni!,Iraqi Arabic,"outdoors, a city street"
-civ_child_so,"mother calling her children inside, frightened, urgent","Carruurta! Gudaha gala, dhaqso!",Somali,"outdoors, a city street"
-civ_child_bs,"mother calling her children inside, frightened, urgent","Djeco! Unutra, brzo!",Bosnian,"outdoors, a city street"
-civ_child_sq,"mother calling her children inside, frightened, urgent","Fëmijë! Brenda, shpejt!",Albanian,"outdoors, a city street"
-civ_child_ar,"mother calling her children inside, frightened, urgent","Ya wilid! Jawwa, bsur‘a!",Iraqi Arabic,"outdoors, a city street"
-civ_angry_so,"young man yelling angrily at soldiers, hostile",Iska taga! Dalkayaga ka baxa!,Somali,"outdoors, a city street"
-civ_angry_bs,"young man yelling angrily at soldiers, hostile",Idite odavde! Odlazite!,Bosnian,"outdoors, a city street"
-civ_angry_sq,"young man yelling angrily at soldiers, hostile",Ikni nga këtu! Largohuni!,Albanian,"outdoors, a city street"
-civ_angry_ar,"young man yelling angrily at soldiers, hostile",Imshu! Itla‘u min hnaa!,Iraqi Arabic,"outdoors, a city street"
-civ_look_so,"curious teenager pointing something out to a friend, excited",Eeg! Taangi!,Somali,"outdoors, a city street"
-civ_look_bs,"curious teenager pointing something out to a friend, excited","Gledaj, tenk!",Bosnian,"outdoors, a city street"
-civ_look_sq,"curious teenager pointing something out to a friend, excited","Shiko, tank!",Albanian,"outdoors, a city street"
-civ_look_ar,"curious teenager pointing something out to a friend, excited",Shuf! Dabbaba!,Iraqi Arabic,"outdoors, a city street"
-civ_god_so,frightened person praying aloud as explosions go off,Ilaahow! Ilaahow naga badbaadi!,Somali,"outdoors, a city street"
-civ_god_bs,frightened person praying aloud as explosions go off,"Bože moj! Bože, sačuvaj!",Bosnian,"outdoors, a city street"
-civ_god_sq,frightened person praying aloud as explosions go off,O Zot! O Zot i madh!,Albanian,"outdoors, a city street"
-civ_god_ar,frightened person praying aloud as explosions go off,Ya Allah! Ya Rabb!,Iraqi Arabic,"outdoors, a city street"
-civ_elder_so,old man muttering wearily to himself as soldiers go by,Dagaal mar kale…,Somali,"outdoors, a city street"
-civ_elder_bs,old man muttering wearily to himself as soldiers go by,Opet rat… opet.,Bosnian,"outdoors, a city street"
-civ_elder_sq,old man muttering wearily to himself as soldiers go by,Përsëri luftë…,Albanian,"outdoors, a city street"
-civ_elder_ar,old man muttering wearily to himself as soldiers go by,Harb marra thanya…,Iraqi Arabic,"outdoors, a city street"
+Id,Voice,Quote,Language,Sound,Translation
+vo_ds_push,male US Army officer on military radio,The line is broken. Push north to the objective.,English,radio filter,
+vo_ds_contact,"male soldier on military radio, urgent","Contact! T-72s out of the dust, north-east!",English,"radio filter, wind",
+vo_ds_wave,"male soldier on military radio, urgent",Another wave! More armour!,English,radio filter,
+vo_so_converging,"male soldier on military radio, gunfire behind","More of them, converging on the crash site!",English,radio filter,
+vo_yu_armour,male soldier on military radio,Armour coming down the valley road! Weapons free!,English,radio filter,
+vo_yu_more,male soldier on military radio,"More of them, and infantry on the slopes!",English,radio filter,
+vo_up,male tank loader shouting,Up!,English,over intercom,
+vo_a10_guns,"fighter pilot on cockpit radio, calm and clipped","Rolling in. Guns, guns, guns.",English,,
+vo_f117_request,tank commander on military radio,"Ghost, Red One. Request precision strike, target marked by laser, over.",English,,
+vo_f117_ack,"stealth bomber pilot on cockpit radio, very calm, quiet","Red One, Ghost One-Seven. Copy. Keep your laser on it.",English,,
+vo_f117_away,"stealth bomber pilot on cockpit radio, very calm",Bomb away. Nine seconds.,English,,
+vo_f117_off,"stealth bomber pilot on cockpit radio, very calm",Shack. Good hits. Ghost is off.,English,,
+vo_f117_ready,operations officer on military radio,"Ghost back on station, ready for tasking.",English,,
+vo_apache_request,tank commander on military radio,"Longbow, Red One. Request close air support at my laser spot, over.",English,,
+vo_apache_ack,"Apache helicopter pilot on radio, rotor noise behind him","Red One, Longbow Six. Copy, on our way.",English,,
+vo_apache_on_station,"Apache helicopter pilot on radio, rotor noise behind him",Longbow on station. Engaging.,English,,
+vo_apache_rifle,"Apache helicopter gunner on radio, rotor noise behind him, short",Rifle.,English,a Hellfire missile launched,
+vo_apache_off,"Apache helicopter pilot on radio, rotor noise behind him",Longbow is Winchester. Returning to rearm.,English,,
+vo_apache_ready,operations officer on military radio,"Longbow back on station, ready for tasking.",English,,
+vo_mlrs_request,tank commander on military radio,"Thunder, Red One. Fire mission, target marked by laser, over.",English,,
+vo_mlrs_ack,"rocket artillery radio operator on military radio, flat and calm","Red One, Thunder. Fire mission, copy. Stand by.",English,,
+vo_mlrs_shot,rocket artillery radio operator on military radio,"Rockets away, over.",English,the launcher has fired,
+vo_mlrs_wait,rocket artillery radio operator on military radio,"Negative, launcher is reloading. Wait one.",English,,
+vo_mlrs_ready,rocket artillery radio operator on military radio,Thunder is ready for your fire mission.,English,,
+vo_bridge_contact,"male soldier on military radio, urgent",Armour on the far bank! They're making for the bridge!,English,radio filter,
+vo_bridge_more,"male soldier on military radio, urgent",Second group coming down to the bridge!,English,radio filter,
+vo_bridge_held,"male US Army officer on military radio, relieved","The bridge is ours. Well done, Sabre.",English,,
+vo_pass_contact,"male soldier on military radio, urgent",Column in the pass! Hold the choke point!,English,radio filter,
+vo_pass_more,"male soldier on military radio, urgent","More vehicles behind them, coming up the pass!",English,radio filter,
+vo_hind_inbound,"male soldier on military radio, urgent","Helicopters! Hinds inbound, low and fast!",English,radio filter,
+vo_hind_down,"male soldier on military radio, elated",Hind down! Splash one!,English,radio filter,
+vo_hind_missile,"tank commander on intercom, sharp",Missile launch! Missile launch! Break left!,English,,
+vo_af_contact,"male soldier on military radio, urgent",Contact! Soviet armour in the valley!,English,radio filter,
+vo_engine_warn_hot,"male US Army tank driver over intercom, urgent","Engine temperature is climbing, ease off!",English,,
+vo_engine_warn_cold,"male US Army tank driver over intercom, urgent","The oil is thickening, keep her moving!",English,,
+vo_engine_overheated,"male US Army tank driver over intercom, alarmed",Engine has overheated! Shutting down to cool!,English,,
+vo_engine_frozen,"male US Army tank driver over intercom, alarmed",The engine has frozen! Trying to restart!,English,,
+vo_engine_back,"male US Army tank driver over intercom, relieved",Engine is back. We are moving.,English,,
+vo_crew_on_it,male US Army tank crewman over intercom,On it. Hold still.,English,the crew going out to repair,
+vo_crew_stop_first,male US Army tank driver over intercom,We have to stop first.,English,,
+vo_crew_under_fire,"male US Army tank crewman over intercom, sharp",Not while we are under fire!,English,,
+vo_crew_track_back,"male US Army tank driver over intercom, pleased",The track is back on.,English,,
+vo_crew_turret_ok,male US Army tank gunner over intercom,Turret drive is working.,English,,
+vo_crew_repairs_done,male US Army tank crewman over intercom,Repairs done.,English,"the hull percentage is shown on screen, not spoken",
+vo_crew_morale_low,"male US Army tank crewman over intercom, tired and flat",Morale is low.,English,,
+vo_crew_morale_broken,"male US Army tank crewman over intercom, near panic",We can't take much more of this!,English,,
+vo_crew_ice_cracking,"male US Army tank driver over intercom, shouting",Ice is cracking under us! Get off it!,English,,
+civ_chatter_m_so,"man chatting casually with a neighbour, relaxed",Suuqa maanta waa mashquul. Qiimuhu wuu kacay.,Somali,"outdoors, a city street",The market's busy today. Prices have gone up.
+civ_chatter_m_bs,"man chatting casually with a neighbour, relaxed","Jesi čuo? Opet nema struje. A cijene, ne pitaj.",Bosnian,"outdoors, a city street","Did you hear? No electricity again. And the prices, don't ask."
+civ_chatter_m_sq,"man chatting casually with a neighbour, relaxed",A ke dëgjuar? Prapë s’ka rrymë.,Albanian,"outdoors, a city street",Did you hear? There's no power again.
+civ_chatter_m_ar,"man chatting casually with a neighbour, relaxed",Shlonak? Is-suq il-yom ghali kulish.,Iraqi Arabic,"outdoors, a city street",How are you? The market is very expensive today.
+civ_chatter_f_so,"woman chatting with a neighbour, warm","Carruurtu waa fiican yihiin, Ilaah mahadii.",Somali,"outdoors, a city street","The children are well, thank God."
+civ_chatter_f_bs,"woman chatting with a neighbour, warm","Djeca su dobro, hvala Bogu. Hajde na kafu.",Bosnian,"outdoors, a city street","The children are well, thank God. Come on, let's have coffee."
+civ_chatter_f_sq,"woman chatting with a neighbour, warm","Fëmijët janë mirë, falë Zotit.",Albanian,"outdoors, a city street","The children are well, thank God."
+civ_chatter_f_ar,"woman chatting with a neighbour, warm","Il-wilid zeinin, il-hamdulillah.",Iraqi Arabic,"outdoors, a city street","The children are fine, praise God."
+civ_kids_so,"children shouting to each other while they play, excited, laughing",Kaalay! Kaalay! Qabo!,Somali,"outdoors, a city street",Come on! Catch me!
+civ_kids_bs,"children shouting to each other while they play, excited, laughing",Hajde! Uhvati me!,Bosnian,"outdoors, a city street",Come on! Catch me!
+civ_kids_sq,"children shouting to each other while they play, excited, laughing",Eja! Më kap!,Albanian,"outdoors, a city street",Come on! Catch me!
+civ_kids_ar,"children shouting to each other while they play, excited, laughing",Ta‘al! Ilzamni!,Iraqi Arabic,"outdoors, a city street",Come on! Catch me!
+civ_run_so,"man shouting urgently to everyone to run, panicked",Orda! Orda!,Somali,"outdoors, a city street",Run! Run!
+civ_run_bs,"man shouting urgently to everyone to run, panicked",Bježite! Bježite!,Bosnian,"outdoors, a city street",Run! Run!
+civ_run_sq,"man shouting urgently to everyone to run, panicked",Ikni! Ikni!,Albanian,"outdoors, a city street",Run! Run!
+civ_run_ar,"man shouting urgently to everyone to run, panicked","Ihrabu! Yalla, ihrabu!",Iraqi Arabic,"outdoors, a city street",Run! Run!
+civ_help_so,"wounded man calling for help, desperate, weak",I caawiya! I caawiya!,Somali,"outdoors, a city street",Help! Help me!
+civ_help_bs,"wounded man calling for help, desperate, weak",Upomoć! Pomozite mi!,Bosnian,"outdoors, a city street",Help! Help me!
+civ_help_sq,"wounded man calling for help, desperate, weak",Ndihmë! Më ndihmoni!,Albanian,"outdoors, a city street",Help! Help me!
+civ_help_ar,"wounded man calling for help, desperate, weak",Sa‘iduni! Sa‘iduni!,Iraqi Arabic,"outdoors, a city street",Help! Help me!
+civ_child_so,"mother calling her children inside, frightened, urgent","Carruurta! Gudaha gala, dhaqso!",Somali,"outdoors, a city street","Children! Inside, quick!"
+civ_child_bs,"mother calling her children inside, frightened, urgent","Djeco! Unutra, brzo!",Bosnian,"outdoors, a city street","Children! Inside, quick!"
+civ_child_sq,"mother calling her children inside, frightened, urgent","Fëmijë! Brenda, shpejt!",Albanian,"outdoors, a city street","Children! Inside, quick!"
+civ_child_ar,"mother calling her children inside, frightened, urgent","Ya wilid! Jawwa, bsur‘a!",Iraqi Arabic,"outdoors, a city street","Children! Inside, quick!"
+civ_angry_so,"young man yelling angrily at soldiers, hostile",Iska taga! Dalkayaga ka baxa!,Somali,"outdoors, a city street",Go away! Get out (of our country)!
+civ_angry_bs,"young man yelling angrily at soldiers, hostile",Idite odavde! Odlazite!,Bosnian,"outdoors, a city street",Go away! Get out (of our country)!
+civ_angry_sq,"young man yelling angrily at soldiers, hostile",Ikni nga këtu! Largohuni!,Albanian,"outdoors, a city street",Go away! Get out (of our country)!
+civ_angry_ar,"young man yelling angrily at soldiers, hostile",Imshu! Itla‘u min hnaa!,Iraqi Arabic,"outdoors, a city street",Go away! Get out (of our country)!
+civ_look_so,"curious teenager pointing something out to a friend, excited",Eeg! Taangi!,Somali,"outdoors, a city street",Look! A tank!
+civ_look_bs,"curious teenager pointing something out to a friend, excited","Gledaj, tenk!",Bosnian,"outdoors, a city street",Look! A tank!
+civ_look_sq,"curious teenager pointing something out to a friend, excited","Shiko, tank!",Albanian,"outdoors, a city street",Look! A tank!
+civ_look_ar,"curious teenager pointing something out to a friend, excited",Shuf! Dabbaba!,Iraqi Arabic,"outdoors, a city street",Look! A tank!
+civ_god_so,frightened person praying aloud as explosions go off,Ilaahow! Ilaahow naga badbaadi!,Somali,"outdoors, a city street",Oh God! God save us!
+civ_god_bs,frightened person praying aloud as explosions go off,"Bože moj! Bože, sačuvaj!",Bosnian,"outdoors, a city street",Oh God! God save us!
+civ_god_sq,frightened person praying aloud as explosions go off,O Zot! O Zot i madh!,Albanian,"outdoors, a city street",Oh God! God save us!
+civ_god_ar,frightened person praying aloud as explosions go off,Ya Allah! Ya Rabb!,Iraqi Arabic,"outdoors, a city street",Oh God! God save us!
+civ_elder_so,old man muttering wearily to himself as soldiers go by,Dagaal mar kale…,Somali,"outdoors, a city street",War again…
+civ_elder_bs,old man muttering wearily to himself as soldiers go by,Opet rat… opet.,Bosnian,"outdoors, a city street",War again…
+civ_elder_sq,old man muttering wearily to himself as soldiers go by,Përsëri luftë…,Albanian,"outdoors, a city street",War again…
+civ_elder_ar,old man muttering wearily to himself as soldiers go by,Harb marra thanya…,Iraqi Arabic,"outdoors, a city street",War again…

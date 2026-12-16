@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.57.2
+- Behind the scenes: the spoken-lines spreadsheet now has an English translation of each
+  Somali, Bosnian, Albanian and Iraqi Arabic line. No change to the game itself.
+
 ## 0.57.1
 - Behind the scenes: a spreadsheet of every spoken line still waiting for a recording (who says it and
   the words), for making the voice recordings. No change to the game itself.
