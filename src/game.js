@@ -20,6 +20,7 @@ import { Precip } from './weather.js';
 import { HeatPass } from './heat.js';
 import { Devils } from './devils.js';
 import { Trains } from './railway.js';
+import { knockOff, tidy } from './breakage.js';
 import { WEATHER } from './theatres.js';
 import { Physics, physicsReady } from './physics.js';
 import { Squad } from './squad.js';
@@ -1000,7 +1001,29 @@ export class Game {
         }
       } else if (dmg > 2 && info.ammo.size >= 85) play('ricochet', { vol: 0.8 });
     }
+    // a real blow knocks pieces off: skirts, stowage, lights, hatches, a truck's doors and bed sides
+    if (dmg > 3) this.breakVehicle(u, info && info.p ? info.p : new THREE.Vector3(u.st.x, u.st.y + 1.2, u.st.z), dmg);
     if (u.hp <= 0) this.destroy(u, by, info);
+  }
+
+  /** Knock pieces off a vehicle near the world point P: more of them the harder the blow against
+   *  what the vehicle is made of; `more` adds some for a kill's explosion. */
+  breakVehicle(u, P, dmg, more = 0) {
+    const k = Math.min(1, dmg / u.maxHp);
+    if (!more && Math.random() > Math.min(1, 0.2 + k * 5)) return;
+    const n = Math.min(8, 1 + Math.floor(k * 7) + more);
+    let got = 0;
+    for (let i = 0; i < n; i++) {
+      const piece = knockOff(u.model, P, 1.6 + k * 5 + more * 0.8, this.world.scene, this.tossed, 1 + k * 3);
+      if (!piece) break;
+      got++;
+      if (i < 2) this.effects.sparks(piece.obj.position, { x: 0, y: 1, z: 0 }, 6);
+    }
+    if (got) {
+      this.effects.puffAt(P.x, P.y, P.z, 1.2);
+      play('part_break', { at: P, ref: 40, vol: 0.7 + k });
+    }
+    tidy(this.tossed, this.world.scene);
   }
 
   /** A vehicle rolled over (vehicle.js): out of action, its crew climbing out; no score to anyone. */
@@ -1024,6 +1047,7 @@ export class Game {
     this.effects.burn(u.model.turret, u.kind === 'truck' ? 40 : 90, u.kind === 'truck' ? 0.7 : 1.2);
     play('explosion_big', { at: p, ref: 80 });
     u.st.mobility = 0;
+    this.breakVehicle(u, p, u.maxHp, 3 + Math.floor(Math.random() * 3)); // the explosion tears bits off
     // a tank's ammunition may go up and throw the turret
     if (u.kind === 'enemyTank' && (info.through ? Math.random() < 0.45 : false)) {
       const t = u.model.turret;
