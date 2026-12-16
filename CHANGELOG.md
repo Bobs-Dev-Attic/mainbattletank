@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.49.0
+- Mist and fog. New CONDITIONS: MIST (a light morning haze), DENSE FOG (a few tens of metres of
+  view) and FREEZING FOG (rime on everything, a white-grey world). The existing FOG gets the same
+  treatment.
+- In all of them soft banks of mist now lie in the low ground and drift with the wind, thickest
+  in the valleys and thin on the ridges, so you can climb out of the murk onto high ground.
+
 ## 0.48.0
 - Livestock. Goats and sheep graze the open ground round the villages of Afghanistan, camels and
   goats those of the desert, and goats the Somali coast. They look up and shuffle off from an

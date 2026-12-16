@@ -17,6 +17,7 @@ import { Thrown, throwVelocity } from './thrown.js';
 import { Scavengers } from './scavengers.js';
 import { TrackMarks } from './trackmarks.js';
 import { Precip } from './weather.js';
+import { Mist } from './mist.js';
 import { HeatPass } from './heat.js';
 import { Devils } from './devils.js';
 import { Trains } from './railway.js';
@@ -74,6 +75,7 @@ export class Game {
     this.tracks = world.tracks = new TrackMarks(world.scene, settings().quality);
     this.prints = world.prints = new TrackMarks(world.scene, settings().quality, { boot: true });
     this.precip = world.precip = new Precip(world.scene, settings().quality);
+    this.mist = world.mist = new Mist(world.scene, settings().quality);
     this.devils = world.devils = new Devils(world, settings().quality);
     this.trains = world.trains = new Trains(this, world.railPaths || [], world.scene);
     this.traffic = new Traffic(this); this.traffic.setWorld(world);
@@ -111,6 +113,7 @@ export class Game {
     this.tracks = world.tracks ||= new TrackMarks(world.scene, settings().quality);
     this.prints = world.prints ||= new TrackMarks(world.scene, settings().quality, { boot: true });
     this.precip = world.precip ||= new Precip(world.scene, settings().quality);
+    this.mist = world.mist ||= new Mist(world.scene, settings().quality);
     this.devils = world.devils ||= new Devils(world, settings().quality);
     this.trains = world.trains ||= new Trains(this, world.railPaths || [], world.scene);
     this.trains.game = this;
@@ -139,6 +142,7 @@ export class Game {
     this.tracks.clear();
     this.prints.clear();
     this.precip.set(null);
+    this.mist.set(null);
     this.devils.set(null);
     this.trains.reset();
     this.traffic.clear();
@@ -326,6 +330,7 @@ export class Game {
     this.world.setWeather(this.weather, this.climate.vis);
     this.ice.set(iceThickness(this.climate.temp));
     this.precip.set(this.weather);
+    this.mist.set(this.weather);
     this.devils.set(this.weather);
     this.world.treefx.attach(this);
     for (const f of this.world.fires) this.effects.fireSource(f.x, f.y, f.z, f.size, f.smoke);
@@ -616,6 +621,7 @@ export class Game {
     this.tracks.update(dt);
     this.prints.update(dt);
     this.precip.update(dt, this);
+    this.mist.update(dt, this.camera.position);
     this.world.treefx.update(dt, this.camera.position);
     this.devils.update(dt, this);
     this.trains.update(dt);

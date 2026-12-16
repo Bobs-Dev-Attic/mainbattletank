@@ -88,7 +88,13 @@ export const WEATHER = {
   // a dust storm: the wind up, dust blowing, the far side of the valley gone
   duststorm: { dT: -4, hum: 12, gale: 2, fog: { color: '#c2a67c', near: 30, far: 600 }, sun: 0.65, hemi: 0.9, sky: ['#b89d74', '#c9b08a'], dust: 0.5, see: 0.5, thermalFar: 3 },
   // fog lying in the valley in the morning
-  fog: { dT: -8, hum: 98, gale: 0.4, fog: { color: '#c6cbcc', near: 12, far: 320 }, sun: 0.5, hemi: 1.0, sky: ['#bfc5c7', '#c6cbcc'], see: 0.25, thermalFar: 4 },
+  fog: { dT: -8, hum: 98, gale: 0.4, fog: { color: '#c6cbcc', near: 12, far: 320 }, sun: 0.5, hemi: 1.0, sky: ['#bfc5c7', '#c6cbcc'], mist: 0.8, see: 0.25, thermalFar: 4 },
+  // mist: a light morning haze, banks of it lying in the low ground
+  mist: { dT: -5, hum: 94, gale: 0.3, fog: { color: '#cdd2d2', near: 60, far: 900 }, sun: 0.65, hemi: 1.0, sky: ['#b6bec2', '#cdd2d2'], mist: 1, see: 0.7, thermalFar: 2.5 },
+  // dense fog: a few tens of metres, banks piled in the hollows; they are on you before you see them
+  densefog: { dT: -9, hum: 100, gale: 0.2, fog: { color: '#bfc4c5', near: 4, far: 140 }, sun: 0.4, hemi: 1.0, sky: ['#b3b9bb', '#bfc4c5'], mist: 1, see: 0.12, thermalFar: 5 },
+  // freezing fog: fog that freezes to rime on every surface, white ground and a grey-white world
+  freezingfog: { dT: -18, hum: 100, gale: 0.2, fog: { color: '#d2d8dc', near: 8, far: 220 }, sun: 0.45, hemi: 1.05, sky: ['#c3cacf', '#d2d8dc'], mist: 0.9, snow: 0.4, wet: 0.2, see: 0.18, thermalFar: 4.5 },
   sandstorm: { dT: 2, hum: 10, gale: 3, fog: { color: '#b49a72', near: 20, far: 420 }, sun: 0.45, hemi: 0.8, sky: ['#b49a72', '#b49a72'], dust: 1, see: 0.3, thermalFar: 4 },
   oilfires: { dT: 6, hum: 20, heat: 0.35, fog: { color: '#6f655a', near: 120, far: 1300 }, sun: 0.4, hemi: 0.65, sky: ['#2e2b28', '#7c7064'] },
   // rain: a grey wet day; the ground darkens, sand and dirt go to mud, and the rain hisses on the hull
