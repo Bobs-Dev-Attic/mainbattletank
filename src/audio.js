@@ -199,6 +199,8 @@ function makeSynth() {
   synth.goat_bleat = render(1.2, (t) => { const b = (u, f) => (u > 0 && u < 0.4 ? (Math.sign(Math.sin(TAU * (f + Math.sin(u * 55) * 40) * u)) * 0.22 + noise() * 0.06) * Math.sin(Math.PI * u / 0.4) : 0); return b(t, 420) + b(t - 0.45, 380) * 0.8; });
   synth.sheep_bleat = render(1.5, (t) => { const b = (u) => (u > 0 && u < 0.6 ? Math.sin(TAU * (340 - u * 80 + Math.sin(u * 38) * 30) * u) * 0.3 * Math.sin(Math.PI * u / 0.6) : 0); return b(t) + b(t - 0.7) * 0.8; });
   synth.camel_groan = render(1.8, (t) => (t < 1.4 ? (Math.sign(Math.sin(TAU * (80 + Math.sin(t * 9) * 12) * t)) * 0.3 + noise() * 0.18) * Math.sin(Math.PI * t / 1.4) : 0));
+  synth.flare_launch = render(1.6, (t) => (noise() * 0.5 * Math.exp(-t * 14) + Math.sin(TAU * 70 * t) * 0.5 * Math.exp(-t * 9)) + (t > 0.15 ? noise() * 0.12 * Math.min(1, (t - 0.15) * 3) * Math.exp(-(t - 0.15) * 2.5) : 0));
+  synth.flare_pop = render(1.4, (t) => noise() * 0.4 * Math.exp(-t * 30) + noise() * 0.1 * Math.min(1, t * 6) * Math.exp(-t * 1.6) * (0.6 + 0.4 * Math.sin(t * 90)));
   synth.dog_yelp = render(0.45, (t) => Math.sin(TAU * (1300 - t * 1500) * t) * 0.5 * Math.sin(Math.PI * Math.min(1, t / 0.4)));
   let cr1 = 0, cr2 = 0;
   synth.crowd_shouting = render(3.5, (t) => { cr1 = cr1 * 0.97 + noise() * 0.03; return cr1 * 6 * (0.6 + 0.4 * Math.sin(t * 7.3) * Math.sin(t * 3.1)) * Math.min(1, t * 3, (3.5 - t) * 2); });

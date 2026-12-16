@@ -70,6 +70,8 @@ export const SOUNDS = [
   { id: 'goat_bleat', sec: 1.2, since: '0.48.0', prompt: 'a goat bleating, a rough nasal meh-eh-eh, outdoors on a hillside, close' },
   { id: 'sheep_bleat', sec: 1.5, since: '0.48.0', prompt: 'a sheep bleating twice, a flock in the distance, open hillside, outdoors' },
   { id: 'camel_groan', sec: 1.8, since: '0.48.0', prompt: 'a camel groaning and grumbling, a deep gurgling roar, desert, close' },
+  { id: 'flare_launch', sec: 1.6, since: '0.50.0', prompt: 'a distant mortar thump firing an illumination round, a dull boom with a short rising whoosh, outdoors at night' },
+  { id: 'flare_pop', sec: 1.4, since: '0.50.0', prompt: 'a flare shell bursting high overhead, a soft pop followed by a long sputtering hiss, outdoors at night' },
   { id: 'dog_yelp', sec: 0.6, prompt: 'dog yelping in pain once, sharp high cry, outdoors' },
   { id: 'crowd_shouting', sec: 4, prompt: 'angry crowd of men shouting and jeering in a city street, many voices, no clear words, outdoors' },
   { id: 'crowd_panic', sec: 3, prompt: 'crowd panicking and scattering, screams and shouts, running feet, city street, outdoors' },
