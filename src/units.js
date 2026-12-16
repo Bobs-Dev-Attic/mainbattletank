@@ -14,6 +14,7 @@ import { hitBuilding } from './world.js';
 import { traction, markLife } from './ground.js';
 import { play } from './audio.js';
 import { moraleSlack } from './climate.js';
+import { knownThreats, pickPosition } from './tactics.js';
 
 const wrap = (a) => Math.atan2(Math.sin(a), Math.cos(a));
 const clamp = (v, a, b) => (v < a ? a : v > b ? b : v);
@@ -259,7 +260,8 @@ export class Unit {
       if (d > range || !g.seen(u, d, this.side, range)) continue;
       // threats first: tanks, then fighting vehicles
       const w = u.kind === 'abrams' || u.kind === 'enemyTank' ? 1 : u.kind === 'ifv' ? 1.3 : 1.8;
-      const score = d * w;
+      let score = d * w;
+      if (this.side === 'blue' && g.squad && g.squad.members.some((m) => m !== this && m.alive && m.ai.target === u)) score *= 0.8; // focus fire
       if (score < bestScore && this.canSee(u.st.x, u.st.y + 1.6, u.st.z)) { best = u; bestScore = score; }
     }
     // helicopters (our side shoots at the enemy's)
@@ -362,6 +364,58 @@ export class Unit {
     this.input.brake = false;
   }
 
+  /** The wingman's fighting tactics (tactics.js). True while they have the wheel. */
+  tactics(dt) {
+    const g = this.game, ai = this.ai;
+    if (this.kind !== 'abrams' || this === g.player || this.holdFire || !g.squad) { ai.pos = null; ai.halt = 0; return false; }
+    ai.tacT = (ai.tacT || 0) - dt; ai.haltCool = (ai.haltCool || 0) - dt;
+    const anchor = this.dest || (ai.anchor ||= { x: this.st.x, z: this.st.z });
+    if (this.dest) ai.anchor = null;
+    const t = ai.target && ai.target.alive && ai.target.st ? ai.target : null;
+    // on the way to a firing position
+    if (ai.pos) {
+      if (!ai.pos.for.alive || g.time > ai.pos.until) ai.pos = null;
+      else {
+        const d = this.steerTo(ai.pos.x, ai.pos.z, 0.6, 4);
+        if (d < 5) { ai.halt = 4 + Math.random() * 3; ai.shots = 0; ai.pos = null; }
+        return true;
+      }
+    }
+    // stopped to fire: the nose toward the threat, a little off square
+    if (ai.halt > 0) {
+      ai.halt -= dt;
+      const tgt = t || (knownThreats(this, this.arms.range)[0] || {}).unit;
+      if (!tgt || !tgt.alive) { ai.halt = 0; return false; }
+      const bearing = Math.atan2(tgt.st.x - this.st.x, tgt.st.z - this.st.z);
+      this.face(bearing + (ai.obl ??= (Math.random() < 0.5 ? -0.3 : 0.3)));
+      this.input.brake = Math.abs(this.st.speed) > 0.5;
+      if (ai.halt <= 0) ai.haltCool = 7;
+      return true;
+    }
+    if (t) {
+      // two rounds from one place and it's time to move
+      if ((ai.shots || 0) >= 2 && ai.tacT <= 0) {
+        const th = { unit: t, x: t.st.x, y: t.st.y + t.spec.height * 0.6, z: t.st.z, d: Math.hypot(t.st.x - this.st.x, t.st.z - this.st.z) };
+        const p = pickPosition(this, th, anchor, { minMove: 25, spin: Math.random() });
+        ai.shots = 0; ai.tacT = 5;
+        if (p) { ai.pos = { ...p, for: t, until: g.time + 14 }; return true; }
+      }
+      // about to fire: stop for it
+      if (ai.fireDelay < 1.5 && ai.haltCool <= 0 && (t.kind === 'enemyTank' || t.kind === 'ifv')) { ai.halt = 3 + Math.random() * 2; ai.obl = null; }
+      return false;
+    }
+    // a threat the platoon knows of that we can't see: find somewhere with a line to it
+    if (ai.tacT <= 0) {
+      ai.tacT = 3;
+      const th = knownThreats(this, this.arms.range)[0];
+      if (th && !this.canSee(th.x, th.y, th.z)) {
+        const p = pickPosition(this, th, anchor, { spin: Math.random() });
+        if (p) { ai.pos = { ...p, for: th.unit, until: g.time + 18 }; return true; }
+      }
+    }
+    return false;
+  }
+
   think(dt) {
     // stuck against something it can't climb: back off, turning, then try again
     if (this.ai.press > 2) { this.ai.press = 0; this.ai.backT = 2.5; this.ai.backSteer = Math.random() < 0.5 ? -1 : 1; }
@@ -373,6 +427,7 @@ export class Unit {
     const t = this.ai.target;
     const engaging = t && !this.holdFire;
     if (this.side === 'blue') {
+      if (this.tactics(dt)) return;
       if (this.dest) {
         const d = Math.hypot(this.dest.x - this.st.x, this.dest.z - this.st.z);
         if (d > 7) this.steerTo(this.dest.x, this.dest.z, this.dest.speed ?? 0.7, 6);
@@ -465,6 +520,7 @@ export class Unit {
     }
     if (this.reload <= 0) {
       this.game.fireGun(this, key);
+      this.ai.shots = (this.ai.shots || 0) + 1;
       this.reload = arms.reload * (0.9 + Math.random() * 0.3) * (this.side === 'blue' ? moraleSlack(this.game.morale ?? 0.75) : 1);
       this.ai.fireDelay = 0.5;
     }

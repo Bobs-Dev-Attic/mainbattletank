@@ -1,5 +1,20 @@
 # Changelog
 
+## 0.58.0
+- Platoon tactics. Your wingmen now fight the way tank crews do, not just shoot what wanders into
+  view:
+  - **Finding a line of sight.** When the platoon knows where an enemy is but a wingman can't see
+    it, he looks for a firing position nearby that has a clear line, and drives there.
+  - **Hull down.** He prefers a spot where the ground hides the hull and only the turret shows.
+  - **Halt to fire.** Facing an enemy tank, he stops to shoot (the gunnery is much better
+    stopped) and points the nose at it, a little off square, since the front armour is the thick one.
+  - **Shoot and scoot.** After a couple of rounds from one place he moves to another position, so
+    return fire finds nothing there.
+  - **Focus fire.** The platoon prefers to concentrate on the target a team-mate is already
+    engaging.
+  Wingmen stay within about 80 m of their station while they do this, and HOLD FIRE still keeps
+  them quiet and in their column.
+
 ## 0.57.3
 - Wingmen drive round obstacles. Your platoon's tanks (and everyone else's computer drivers) now look
   ahead for anti-tank barriers, boulders, walls and houses, and ground too steep to climb, and
