@@ -183,7 +183,7 @@ export const CAMPAIGN_MISSIONS = {
     brief: '26 February 1991. A Republican Guard brigade counterattacks out of a sandstorm. You can barely see 400 m: use the thermal sight (THM), which sees through the dust, and hold the line.',
     theatre: 'desert', weather: 'sandstorm', station: 'gunner', support: true,
     setup(g) {
-      platoon(g, 150, -520, 0.3);
+      platoon(g, 150, -520, 0.3, 3);
       g.squad.mode = 'hold'; g.squad.formation = 'line';
     },
     update(g, dt) {
@@ -205,7 +205,7 @@ export const CAMPAIGN_MISSIONS = {
     brief: '27 February 1991. The retreating army has set the wells alight; the sky is black at noon. Clear the Guard tanks hiding among the burning wellheads.',
     theatre: 'desert', weather: 'oilfires', station: 'gunner', support: true,
     setup(g) {
-      platoon(g, -350, -720, 0.5);
+      platoon(g, -350, -720, 0.5, 6);
       for (let k = 0; k < 12; k++) oilWell(g, -250 + rnd() * 1000, 50 + rnd() * 900);
       for (let k = 0; k < 6; k++) {
         const x = -150 + rnd() * 800, z = 150 + rnd() * 700;
@@ -230,7 +230,7 @@ export const CAMPAIGN_MISSIONS = {
     theatre: 'mogadishu', station: 'commander', support: true,
     setup(g) {
       const c = FLATS[1];
-      platoon(g, c.x - 30, c.z, headTo(c.x, c.z, 520, -380));
+      platoon(g, c.x - 30, c.z, headTo(c.x, c.z, 520, -380), 2);
       g.squad.formation = 'column';
       const route = [[520, -380], [200, -300], [0, -120], [-160, 60]];
       for (const [x, z] of route) {
@@ -295,7 +295,7 @@ export const CAMPAIGN_MISSIONS = {
     brief: 'Morning, 4 October. Break out from the crash site and lead the column through the city to the safety of the stadium. Every rooftop on the way has a gunman.',
     theatre: 'mogadishu', station: 'commander', support: true,
     setup(g) {
-      platoon(g, -160, 60, headTo(-160, 60, -420, 220));
+      platoon(g, -160, 60, headTo(-160, 60, -420, 220), 3);
       g.squad.formation = 'column';
       const route = [[-300, 140], [-420, 220], [-600, 300]];
       for (const [x, z] of route) {
@@ -397,7 +397,7 @@ export const CAMPAIGN_MISSIONS = {
     brief: 'Kosovo, 1999. A paramilitary unit with armour holds the village and is burning it. Clear it, and spare the people still hiding there.',
     theatre: 'balkans', weather: 'overcast', station: 'gunner', support: true, lang: 'sq', // Kosovo
     setup(g) {
-      platoon(g, -60, -320, headTo(-60, -320, FLATS[0].x, FLATS[0].z));
+      platoon(g, -60, -320, headTo(-60, -320, FLATS[0].x, FLATS[0].z), 1);
       const v = FLATS[0];
       enemy(g, 'enemyTank', v.x + 60, v.z - 70, null, Math.PI);
       enemy(g, 'enemyTank', v.x - 90, v.z - 20, null, Math.PI);
@@ -659,7 +659,7 @@ export const CAMPAIGN_MISSIONS = {
     brief: 'The Hinds are out. Mi-24 gunships hunt tanks in this valley with rockets, a guided missile and a heavy machine gun, and they stand off a few hundred metres to do it. They are thinly armoured: one hit from the main gun brings a Hind down. Shoot down all of them.',
     theatre: 'afghanistan', weather: 'overcast', station: 'gunner', support: { arty: false, air: ['apache'] },
     setup(g) {
-      platoon(g, 0, -200, 0, 2);
+      platoon(g, 0, -200, 0, 1);
       g.squad.mode = 'hold'; g.squad.formation = 'line';
       g.hindWave = 0; g.hindT = 12;
       for (const [x, z] of [[-90, -40], [120, 40]]) enemy(g, 'truck', x, z, null, 0, { variant: 'zu23' }).holdFire = false;
@@ -744,7 +744,7 @@ export const CAMPAIGN_MISSIONS = {
     brief: 'The Soviets hold the village at the centre of the valley as a firebase: dug-in tanks, BMPs, technicals and infantry on the roofs, and the Hinds are parked there. Drive up the valley, break the firebase and shoot down the gunships when they lift. Spare the villagers.',
     theatre: 'afghanistan', weather: 'snow', station: 'gunner', support: true,
     setup(g) {
-      platoon(g, 0, -760, 0, 4);
+      platoon(g, 0, -760, 0, 6);
       for (const [k, x, z] of [['enemyTank', -70, 70], ['enemyTank', 80, 90], ['enemyTank', 10, 140], ['ifv', -110, 20], ['ifv', 120, 30], ['ifv', -20, 20]]) enemy(g, k, x, z, null, Math.PI).holdFire = true;
       enemy(g, 'truck', 60, 60, null, Math.PI, { variant: 'zu23' }).holdFire = true;
       enemy(g, 'truck', -60, 100, null, Math.PI, { variant: 'hmg' }).holdFire = true;

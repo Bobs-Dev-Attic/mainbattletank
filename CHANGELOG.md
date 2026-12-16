@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.32.0
+- Platoons now come in all sizes, from a lone tank to six. Six tanks (SABRE 1 to 6) go into THE OIL
+  FIELDS and OPERATION MAGISTRAL; HIND HUNT and THE VILLAGE ON THE HILL are a single tank (so when
+  you're hit there is nobody to take over); the others run two or three, and THE BREACH keeps four.
+  The formations (wedge, line, column, echelon) now have places for all six, and the Bosnia
+  "Hold the Bridge" style missions run with three.
+
 ## 0.31.0
 - The mission is now lost only when EVERY tank of the platoon is knocked out (or rolled over), not
   just yours. If your own tank goes, a moment later you take over the nearest tank still
