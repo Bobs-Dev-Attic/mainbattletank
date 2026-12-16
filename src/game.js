@@ -22,6 +22,7 @@ import { Devils } from './devils.js';
 import { Trains } from './railway.js';
 import { Traffic } from './traffic.js';
 import { Depot } from './allies.js';
+import { Fauna } from './fauna.js';
 import { knockOff, tidy } from './breakage.js';
 import { WEATHER } from './theatres.js';
 import { Physics, physicsReady } from './physics.js';
@@ -76,6 +77,7 @@ export class Game {
     this.devils = world.devils = new Devils(world, settings().quality);
     this.trains = world.trains = new Trains(this, world.railPaths || [], world.scene);
     this.traffic = new Traffic(this); this.traffic.setWorld(world);
+    this.fauna = new Fauna(this);
     this.thrown = new Thrown(this);
     this.scav = new Scavengers(this);
     this.phys = world.phys = physicsReady() ? new Physics(world.scene, settings().quality) : null;
@@ -113,6 +115,7 @@ export class Game {
     this.trains = world.trains ||= new Trains(this, world.railPaths || [], world.scene);
     this.trains.game = this;
     this.traffic = new Traffic(this); this.traffic.setWorld(world);
+    this.fauna = new Fauna(this);
     this.phys = world.phys ||= physicsReady() ? new Physics(world.scene, settings().quality) : null;
     if (this.phys) this.phys.host = this;
   }
@@ -139,6 +142,7 @@ export class Game {
     this.devils.set(null);
     this.trains.reset();
     this.traffic.clear();
+    this.fauna.clear();
     this.depots = [];
     this.recon.clear();
     this.ice.clear();
@@ -320,6 +324,7 @@ export class Game {
       const m0 = this.mission.marks;
       this.mission = { ...this.mission, marks: (q) => [...(m0 ? m0(q) : []), ...q.depots.map((d) => d.mark())] };
     }
+    this.fauna.reset();
     this.traffic.reset(this.mission.traffic ?? this.world.T.traffic ?? 0);
     if (!this.player) throw new Error('mission made no player');
     this.strays();
@@ -525,6 +530,7 @@ export class Game {
     else if (P.alive) { P.aiDrives = true; P.aiGuns = true; P.holdFire = false; } // the crew carries on without us
     this.traffic.update(dt);
     for (const d of this.depots) d.update(dt);
+    this.fauna.update(dt);
     for (const u of this.units) u.update(dt);
     for (const h of this.hinds) h.update(dt);
     for (const s of this.soldiers) s.update(dt);
@@ -1143,6 +1149,7 @@ export class Game {
   gunfire(pos, ammo) {
     const big = ammo.size >= 85, R = big ? 140 : ammo.size >= 12 ? 70 : 45, amt = big ? 2.2 : ammo.size >= 12 ? 0.12 : 0.07;
     this.scav.scare(pos, R);
+    this.fauna.scare(pos, R);
     // dogs (and the wild things) bolt from shooting nearby, the more the louder
     const da = big ? 2.5 : ammo.size >= 12 ? 0.9 : 0.5;
     for (const d of this.dogs) {
@@ -1198,6 +1205,7 @@ export class Game {
   /** Rounds striking near soldiers of the other side (side: the shooter's) pin them down. */
   suppress(P, rad, amt, side, from) {
     this.scav.scare(P, rad * 3 + 12);
+    this.fauna.scare(P, rad * 3 + 12);
     for (const d of this.dogs) if (d.alive && Math.abs(d.x - P.x) < rad * 2 && Math.abs(d.z - P.z) < rad * 2) d.scare(amt, from && from.x, from && from.z);
     for (const s of this.soldiers) {
       if (!s.alive || s.side === side) continue;
