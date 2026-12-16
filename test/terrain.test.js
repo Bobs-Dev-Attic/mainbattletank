@@ -87,4 +87,17 @@ describe('river ice', () => {
     for (let x = -1400; x <= 1400; x += 50) for (let z = -1400; z <= 1400; z += 50) mx = Math.max(mx, T.groundHeight(x, z));
     expect(mx).toBeGreaterThan(30);
   });
+  it('wheel ruts and tank tracks follow the roads', async () => {
+    const { trackLines } = await import('../src/roadtracks.js');
+    const road = [[0, -500], [0, 0], [100, 400]];
+    let n = 7; const rnd = () => ((n = (n * 16807) % 2147483647) / 2147483647);
+    const lines = trackLines([road], rnd, 3);
+    expect(lines.some((l) => l.kind === 'rut')).toBe(true);
+    expect(lines.some((l) => l.kind === 'tread')).toBe(true);
+    for (const l of lines) for (const [x, z] of l.pts.filter((_, i) => i % 20 === 0)) {
+      const d = z < 0 ? Math.abs(x) : Math.min(...[[0, 0, 100, 400]].map(([ax, az, bx, bz]) => Math.abs((bz - az) * (x - ax) - (bx - ax) * (z - az)) / Math.hypot(bx - ax, bz - az)));
+      expect(d).toBeLessThan(3);
+    }
+    expect(trackLines([road], rnd, 3, () => true)).toHaveLength(0);
+  });
 });

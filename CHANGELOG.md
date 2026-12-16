@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.39.0
+- Roads and tracks are worn: every road now has two wheel ruts that wander a little and swap
+  sides, and here and there you can see where tanks have been through, broad strips of chevron
+  tread. They follow the ground, go dark and muddy in rain and pale in snow, and stay out of
+  the river.
+
 ## 0.38.1
 - New sounds for engine trouble (the engine dying when it overheats or freezes, and starting again),
   the crew hammering at repairs, a tank hitting a concrete barrier, and a dust devil passing.
