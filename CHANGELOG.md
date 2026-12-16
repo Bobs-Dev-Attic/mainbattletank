@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.52.0
+- Night vision that looks like the real thing. The THERMAL button still steps white, green, blue,
+  off, but the green and blue are now light-amplifying night sights, not heat pictures:
+  - GRN is first-generation night vision: bright green phosphor, a swarm of scintillating grain,
+    a bright centre fading dim at the edges, and bright lights (flares, muzzle flashes) bloom out.
+  - BLU is a starlight scope: a cold blue picture drawn in big, chunky pixel blocks with a faint
+    scan flicker.
+  - WHT is still the heat picture: warm vehicles and men glow, smoke and haze don't hide them.
+  They see by light, so use them at night; by day they are dimmed so the picture isn't blown out.
+
 ## 0.51.0
 - The thermal sight now has three hues. Press THERMAL (or T) to switch it on in white-hot, again
   for green, again for blue, and once more to switch it off. The sight's marks and the readout
