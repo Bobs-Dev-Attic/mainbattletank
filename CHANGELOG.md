@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.24.3
+- Real recordings for splashing through water, stones landing and bouncing, a thrown stone
+  whooshing, and breaking glass (several takes of each, picked at random).
+
 ## 0.24.2
 - More real sound recordings: the radio squelch, bricks and masonry falling, stones clanking off
   armour and bottles smashing now use real takes (several of each, picked at random).
