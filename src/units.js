@@ -24,6 +24,7 @@ const ARMS = {
   enemyTank: { main: 'e125', he: 'e125he', reload: 7.5, range: 2200, mg: 'e127', mgRange: 900 },
   ifv: { main: 'e30', burst: 5, reload: 2.6, range: 1600, mg: 'e30', mgRange: 1400 },
   truck: { main: 'e127', burst: 12, reload: 2.2, range: 900, mg: 'e127', mgRange: 900 },
+  humvee: { main: 'cal50', burst: 12, reload: 2, range: 1000, mg: 'cal50', mgRange: 1000 },
 };
 /** A technical's weapon in its bed: the DShK, a twin 23 mm anti-aircraft gun turned on the ground,
  *  or a recoilless rifle that can hurt a tank. */
@@ -58,8 +59,8 @@ export class Unit {
     this.name = name || (this.variant ? TECHNICALS[this.variant].name : this.spec.name);
     this.st = createVehicle(this.spec, x, z, heading, groundHeight);
     this.st.aimYaw = heading;
-    if (CIVS.has(kind)) this.civ = { variant: o.variant, paint: o.paint, trailer: o.trailer };
-    this.model = this.civ ? new CivModel(this.spec, kind, o.variant, o.paint, o.trailer) : kind === 'abrams' ? new AbramsModel() : kind === 'enemyTank' ? new EnemyTankModel(this.spec) : kind === 'ifv' ? new IfvModel(this.spec) : new TruckModel(this.spec, this.variant, this.paint);
+    if (CIVS.has(kind)) this.civ = { variant: o.variant, paint: o.paint, trailer: o.trailer, armed: !!o.armed };
+    this.model = this.civ ? new CivModel(this.spec, kind, o.variant, o.paint, o.trailer, !!o.armed) : kind === 'abrams' ? new AbramsModel() : kind === 'enemyTank' ? new EnemyTankModel(this.spec) : kind === 'ifv' ? new IfvModel(this.spec) : new TruckModel(this.spec, this.variant, this.paint);
     game.world.scene.add(this.model.root);
     this.hp = this.spec.hp; this.maxHp = this.spec.hp;
     this.alive = true; this.wreckHittable = false;

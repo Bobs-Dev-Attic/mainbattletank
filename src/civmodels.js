@@ -4,7 +4,7 @@
 // the physics goes, so the whole rig is a single long vehicle.
 import * as THREE from 'three';
 import { Parts, PAINT, BURNT, box, cyl, profile } from './geom.js';
-import { VehicleModel, C, setRot, roadWheelGeom, blob } from './models.js';
+import { VehicleModel, C, setRot, roadWheelGeom, blob, anchor } from './models.js';
 
 export const TRAILER_PAINT = ['#e8e6de', '#d7d9dc', '#c9cfd4', '#b44a3a', '#3f6f9e', '#d8c068'];
 export const CIV_PAINT = ['#c9c4b4', '#a63a2c', '#2f5a86', '#d8b23a', '#4d6a46', '#8f9296', '#e8e4da', '#6b4a32'];
@@ -12,7 +12,7 @@ export const CIV_PAINT = ['#c9c4b4', '#a63a2c', '#2f5a86', '#d8b23a', '#4d6a46',
 /** A civilian vehicle: kind 'pickup' | 'boxtruck' | 'semi'; variant (semi only): 'van' | 'tanker' |
  *  'flatbed'; paint the cab's colour. */
 export class CivModel extends VehicleModel {
-  constructor(spec, kind, variant = 'van', paint = '#a63a2c', trailerPaint = '#e8e6de') {
+  constructor(spec, kind, variant = 'van', paint = '#a63a2c', trailerPaint = '#e8e6de', armed = false) {
     super();
     this.spec = spec; this.kind = kind; this.variant = variant;
     const hp = new Parts();
@@ -23,6 +23,20 @@ export class CivModel extends VehicleModel {
     this.addMesh(this.hull, hp);
     this.hull.add(blob(spec.width + 0.8, spec.length + 1));
     this.hull.add(this.turret); this.turret.add(this.gun);
+    this.turret.position.set(0, 2.0, -0.3);
+    this.muzzle = anchor(this.gun, 0, 0, 1.1);
+    if (armed && kind === 'humvee') {
+      // the gunner's ring and a .50 on a pintle
+      const tp = new Parts();
+      tp.add(cyl(0.55, 0.55, 0.3, 10, 'y', { y: -0.1 }), C.dark);
+      tp.add(box(0.7, 0.55, 0.06, { y: 0.25, z: 0.5 }), C.dark); // the shield
+      this.turret.add(tp.mesh(PAINT));
+      const gp = new Parts();
+      gp.add(box(0.14, 0.18, 0.7, { y: 0.1, z: 0.2 }), C.steel);
+      gp.add(cyl(0.035, 0.035, 0.9, 6, 'z', { y: 0.12, z: 0.85 }), C.black);
+      this.gun.add(gp.mesh(PAINT));
+      this.gun.position.set(0, 0.35, 0.1);
+    }
     const n = spec.wheelZ.length * 2;
     this.wheels = new THREE.InstancedMesh(roadWheelGeom(spec.wheelR, kind === 'semi' ? 0.42 : 0.3, C.steel, kind === 'semi'), PAINT, n);
     this.wheels.instanceMatrix.setUsage(THREE.DynamicDrawUsage);

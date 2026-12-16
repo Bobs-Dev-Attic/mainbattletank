@@ -9,7 +9,7 @@ describe('road traffic', () => {
       const S = SPECS[k];
       expect(S.wheeled && S.civ).toBe(true);
       expect(S.wheelZ.length).toBeGreaterThanOrEqual(2);
-      expect(S.turretRate).toBe(0);
+      if (k !== 'humvee') expect(S.turretRate).toBe(0);
     }
     expect(SPECS.semi.length).toBeGreaterThan(SPECS.boxtruck.length);
     expect(SPECS.semi.mass).toBeGreaterThan(SPECS.pickup.mass * 5);
