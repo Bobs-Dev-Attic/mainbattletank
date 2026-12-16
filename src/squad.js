@@ -4,7 +4,7 @@
 // formation, the player's own tank too when its computer driver has the wheel), HOLD, and
 // WEAPONS FREE or HOLD FIRE. The map shows the ground, the town and roads, the platoon, and the
 // enemy wherever the platoon has seen him.
-import { WORLD, GRID, vertexHeight } from './terrain.js';
+import { WORLD, GRID, vertexHeight, groundHeight } from './terrain.js';
 import { hasRecording, voiceRemaining } from './audio.js';
 
 // slots: (right, forward) metres from the leader, in the leader's heading
@@ -21,7 +21,44 @@ export class Squad {
     this.game = game;
     this.canvas = document.getElementById('map');
     this.ctx = this.canvas.getContext('2d');
-    this.canvas.addEventListener('pointerdown', (e) => this.tap(e));
+    this.ptrs = new Map();
+    this.canvas.addEventListener('pointerdown', (e) => {
+      try { this.canvas.setPointerCapture(e.pointerId); } catch { /* no such pointer */ }
+      this.ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY, x0: e.clientX, y0: e.clientY, moved: false });
+      if (this.ptrs.size === 2) this.pinch = this.pinchDist();
+    });
+    this.canvas.addEventListener('pointermove', (e) => {
+      const p = this.ptrs.get(e.pointerId);
+      if (!p) return;
+      const dx = e.clientX - p.x, dy = e.clientY - p.y;
+      p.x = e.clientX; p.y = e.clientY;
+      if (this.ptrs.size >= 2) {
+        const d = this.pinchDist();
+        if (this.pinch) this.zoomBy(d / this.pinch);
+        this.pinch = d;
+        for (const q of this.ptrs.values()) q.moved = true;
+      } else {
+        if (!p.moved && Math.hypot(p.x - p.x0, p.y - p.y0) < 8) return;
+        p.moved = true;
+        const L = this.layout();
+        this.view.cx += dx / L.k; this.view.cz += dy / L.k;
+        this.clampView();
+      }
+      if (this.game.crew.station === 'squad') this.draw();
+    });
+    const up = (e) => {
+      const p = this.ptrs.get(e.pointerId);
+      if (!p) return;
+      this.ptrs.delete(e.pointerId);
+      this.pinch = 0;
+      if (e.type === 'pointerup' && !p.moved && this.ptrs.size === 0) this.tap(e);
+    };
+    this.canvas.addEventListener('pointerup', up);
+    this.canvas.addEventListener('pointercancel', up);
+    this.canvas.addEventListener('wheel', (e) => { e.preventDefault(); this.zoomBy(e.deltaY < 0 ? 1.25 : 0.8); this.draw(); }, { passive: false });
+    for (const b of document.querySelectorAll('[data-mp]')) {
+      b.addEventListener('pointerdown', (e) => { e.preventDefault(); this.game.controls.push(`mp:${b.dataset.mp}`); });
+    }
     for (const b of document.querySelectorAll('[data-sq]')) {
       b.addEventListener('pointerdown', (e) => { e.preventDefault(); this.game.controls.push(`sq:${b.dataset.sq}`); });
     }
@@ -31,6 +68,10 @@ export class Squad {
     this.formation = 'wedge';
     this.mode = 'follow'; // 'follow' | 'move' | 'hold'
     this.wp = null;
+    this.route = []; // the waypoints the platoon is working through: [{ x, z, heading }]
+    this.tool = 'add'; // what a tap on the map does: 'add' a waypoint, 'del' one, or 'strike'
+    this.fire = null;
+    this.view = { zoom: 1, cx: 0, cz: 0 };
     this.weaponsFree = true;
     this.speed = 0.7;
     this.seen = new Map(); // enemy → time last seen
@@ -46,8 +87,8 @@ export class Squad {
   command(c) {
     const g = this.game;
     if (c === 'formation') { this.formation = ORDER[(ORDER.indexOf(this.formation) + 1) % ORDER.length]; this.call(`PLATOON, ${FORMATIONS[this.formation].name}.`, `vo_plt_${this.formation}`); }
-    else if (c === 'follow') { this.mode = 'follow'; this.wp = null; if (g.crew.drv === 'squad') g.crew.drv = 'stop'; this.call('PLATOON, FOLLOW ME.', 'vo_plt_follow'); this.ack(); }
-    else if (c === 'hold') { this.mode = 'hold'; this.wp = null; if (g.crew.drv === 'squad') g.crew.drv = 'stop'; this.call('PLATOON, HALT. HOLD HERE.', 'vo_plt_hold'); this.ack(); }
+    else if (c === 'follow') { this.mode = 'follow'; this.wp = null; this.route = []; if (g.crew.drv === 'squad') g.crew.drv = 'stop'; this.call('PLATOON, FOLLOW ME.', 'vo_plt_follow'); this.ack(); }
+    else if (c === 'hold') { this.mode = 'hold'; this.wp = null; this.route = []; if (g.crew.drv === 'squad') g.crew.drv = 'stop'; this.call('PLATOON, HALT. HOLD HERE.', 'vo_plt_hold'); this.ack(); }
     else if (c === 'weapons') { this.weaponsFree = !this.weaponsFree; this.call(this.weaponsFree ? 'PLATOON, WEAPONS FREE.' : 'PLATOON, HOLD FIRE.', this.weaponsFree ? 'vo_plt_weapons_free' : 'vo_plt_hold_fire'); this.ack(); }
     else if (c === 'speed') { this.speed = this.speed > 0.8 ? 0.45 : this.speed > 0.5 ? 1 : 0.7; this.call(`PLATOON, ${this.speed > 0.8 ? 'FULL SPEED' : this.speed > 0.5 ? 'NORMAL SPEED' : 'SLOW'}.`, this.speed > 0.8 ? 'vo_plt_speed' : null); }
     else if (c === 'lead') g.cycleLead();
@@ -58,6 +99,58 @@ export class Squad {
       g.say(g.crew.drv === 'squad' ? 'DRIVER: MOVING WITH THE PLATOON.' : 'DRIVER: STOPPING.');
     }
     this.buttons();
+  }
+
+  pinchDist() { const [a, b] = [...this.ptrs.values()]; return a && b ? Math.hypot(a.x - b.x, a.y - b.y) : 0; }
+
+  zoomBy(f) { this.view.zoom = Math.max(1, Math.min(8, this.view.zoom * f)); this.clampView(); }
+
+  clampView() {
+    const v = this.view, lim = WORLD.size * 0.45 * (1 - 1 / v.zoom);
+    v.cx = Math.max(-lim, Math.min(lim, v.cx)); v.cz = Math.max(-lim, Math.min(lim, v.cz));
+  }
+
+  /** The map's own buttons: zoom, centre, waypoint tools, the mission's route, and calling strikes. */
+  mapCmd(c) {
+    const g = this.game;
+    if (c === 'zin') this.zoomBy(1.6);
+    else if (c === 'zout') this.zoomBy(1 / 1.6);
+    else if (c === 'center') { this.view.cx = g.player.st.x; this.view.cz = g.player.st.z; this.clampView(); }
+    else if (c === 'add' || c === 'del') { this.tool = c; this.fire = null; }
+    else if (c === 'clear') { if (this.route.length) this.command('follow'); else g.say('NO WAYPOINTS SET.'); }
+    else if (c === 'objective') this.objective();
+    else if (c === 'arty' || c === 'a10' || c === 'f117' || c === 'apache') {
+      const S = g.support;
+      if (!S.enabled) { g.say('NO FIRE SUPPORT ON THIS MISSION.'); }
+      else if (c === 'arty' ? !S.hasArty : !S.allowed.includes(c)) g.say('NOT AVAILABLE ON THIS MISSION.');
+      else if (this.tool === 'strike' && this.fire && this.fire.type === c) { this.tool = 'add'; this.fire = null; }
+      else { this.tool = 'strike'; this.fire = c === 'arty' ? { kind: 'arty' } : { kind: 'air', type: c }; g.say('TAP THE MAP WHERE THE STRIKE SHOULD LAND.'); }
+    }
+    this.buttons();
+    if (g.crew.station === 'squad') this.draw();
+  }
+
+  /** The mission's own waypoints (or its objective) as the platoon's route. */
+  objective() {
+    const g = this.game;
+    const pts = g.wps ? g.wps.slice(g.wpI) : (g.mission.marks ? g.mission.marks(g).filter((m) => !m.color && !/BASE|FIRING|GATE/.test(m.label)) : []);
+    if (!pts.length) { g.say('NO OBJECTIVE ROUTE ON THIS MISSION.'); return; }
+    this.route = [];
+    for (const w of pts.slice(0, 8)) this.route.push({ x: w.x, z: w.z });
+    this.routeSet();
+    this.call(`PLATOON, MOVE TO THE OBJECTIVE, ${this.route.length} LEGS.`, 'vo_plt_move');
+    this.ack();
+  }
+
+  /** Headings along the route, and the platoon moving to its first waypoint. */
+  routeSet() {
+    const g = this.game, alive = this.members.filter((u) => u.alive);
+    if (!this.route.length) { this.wp = null; if (this.mode === 'move') this.mode = 'follow'; return; }
+    let px = alive.reduce((s, u) => s + u.st.x, 0) / (alive.length || 1), pz = alive.reduce((s, u) => s + u.st.z, 0) / (alive.length || 1);
+    for (const w of this.route) { w.heading = Math.atan2(w.x - px, w.z - pz); px = w.x; pz = w.z; }
+    this.wp = this.route[0];
+    this.mode = 'move';
+    void g;
   }
 
   /** An order over the radio: spoken if recorded, else the squelch. */
@@ -78,6 +171,10 @@ export class Squad {
     set('weapons', this.weaponsFree ? 'WEAPONS<small>FREE</small>' : 'WEAPONS<small>HOLD</small>');
     set('speed', `SPEED<small>${this.speed > 0.8 ? 'FULL' : this.speed > 0.5 ? 'NORMAL' : 'SLOW'}</small>`);
     set('self', `OUR TANK<small>${this.game.crew && this.game.crew.drv === 'squad' ? 'GOES TOO' : 'STAYS'}</small>`);
+    const S = g.support;
+    const vis = { arty: S.enabled && S.hasArty, a10: S.enabled && S.allowed.includes('a10'), f117: S.enabled && S.allowed.includes('f117'), apache: S.enabled && S.allowed.includes('apache') };
+    for (const k in vis) { const el = document.querySelector(`[data-mp="${k}"]`); if (el) { el.classList.toggle('hidden', !vis[k]); el.classList.toggle('on', this.tool === 'strike' && !!this.fire && (this.fire.type || 'arty') === k); } }
+    for (const k of ['add', 'del']) { const el = document.querySelector(`[data-mp="${k}"]`); if (el) el.classList.toggle('on', this.tool === k); }
     for (const k of ['follow', 'hold']) { const el = document.querySelector(`[data-sq="${k}"]`); if (el) el.classList.toggle('on', this.mode === k); }
   }
 
@@ -108,6 +205,12 @@ export class Squad {
         u.dest.speed = Math.min(1, this.speed * (d > 60 ? 1.4 : 1));
       });
     } else if (this.mode === 'move' && this.wp) {
+      // arrived at a waypoint: on to the next
+      if (this.route.length > 1) {
+        const movers = this.members.filter((u) => u.alive && (u !== L || g.crew.drv === 'squad'));
+        const d = movers.length ? movers.reduce((m, u) => m + Math.hypot(this.wp.x - u.st.x, this.wp.z - u.st.z), 0) / movers.length : 1e9;
+        if (d < 45) { this.route.shift(); this.wp = this.route[0]; g.say(`PLATOON, NEXT WAYPOINT. ${this.route.length} TO GO.`, 'radio'); }
+      }
       const h = this.wp.heading;
       this.members.forEach((u, i) => {
         if (u === L && g.crew.drv !== 'squad') return;
@@ -133,15 +236,16 @@ export class Squad {
     if (c.width !== Math.round(w * dpr)) { c.width = Math.round(w * dpr); c.height = Math.round(h * dpr); }
     const size = Math.min(w, h);
     // the map shows the playable area (the outer hills cut off)
-    const span = WORLD.size * 0.9;
-    return { dpr, w, h, size, ox: (w - size) / 2, oy: (h - size) / 2, k: size / span, span };
+    const span = WORLD.size * 0.9, v = this.view;
+    return { dpr, w, h, size, ox: (w - size) / 2, oy: (h - size) / 2, k: size / span * v.zoom, span, cx: v.cx, cz: v.cz };
   }
-  toMap(L, x, z) { return [L.ox + (L.span / 2 - x) * L.k, L.oy + (L.span / 2 - z) * L.k]; } // north (+z) up, east (-x) right
-  fromMap(L, mx, my) { return { x: L.span / 2 - (mx - L.ox) / L.k, z: L.span / 2 - (my - L.oy) / L.k }; }
+  // north (+z) up, east (-x) right; the view is centred on (cx, cz) and zoomed
+  toMap(L, x, z) { return [L.ox + L.size / 2 + (L.cx - x) * L.k, L.oy + L.size / 2 + (L.cz - z) * L.k]; }
+  fromMap(L, mx, my) { return { x: L.cx - (mx - L.ox - L.size / 2) / L.k, z: L.cz - (my - L.oy - L.size / 2) / L.k }; }
 
   background() {
     // shaded relief, rendered once
-    const n = 256, cv = document.createElement('canvas');
+    const n = 512, cv = document.createElement('canvas');
     cv.width = cv.height = n;
     const g = cv.getContext('2d');
     const img = g.createImageData(n, n);
@@ -170,8 +274,11 @@ export class Squad {
     c.clearRect(0, 0, L.w, L.h);
     c.fillStyle = 'rgba(10,14,8,0.82)';
     c.fillRect(0, 0, L.w, L.h);
+    c.save();
+    c.beginPath(); c.rect(L.ox, L.oy, L.size, L.size); c.clip();
     c.globalAlpha = 0.95;
-    c.drawImage(this.game.world.mapBg, L.ox, L.oy, L.size, L.size);
+    const [bx0, by0] = this.toMap(L, L.span / 2, L.span / 2);
+    c.drawImage(this.game.world.mapBg, bx0, by0, L.span * L.k, L.span * L.k);
     c.globalAlpha = 1;
     // grid: 1 km squares
     c.strokeStyle = 'rgba(40,50,30,0.35)'; c.lineWidth = 1;
@@ -224,11 +331,32 @@ export class Squad {
       c.fillStyle = o.color || '#ffd24a'; c.font = 'bold 11px monospace'; c.textAlign = 'center';
       c.fillText(o.label, mx, my - (o.r || 60) * L.k - 4);
     }
-    // waypoint and the slots round it
-    if (this.mode === 'move' && this.wp) {
-      const [mx, my] = this.toMap(L, this.wp.x, this.wp.z);
-      c.strokeStyle = '#7fd0ff'; c.lineWidth = 2;
-      c.beginPath(); c.moveTo(mx - 8, my - 8); c.lineTo(mx + 8, my + 8); c.moveTo(mx + 8, my - 8); c.lineTo(mx - 8, my + 8); c.stroke();
+    // the mission's own waypoints, all of them, in order
+    if (g.wps && g.wpI < g.wps.length) {
+      const pts = g.wps.slice(g.wpI);
+      c.strokeStyle = 'rgba(255,210,74,0.7)'; c.lineWidth = 1.5; c.setLineDash([2, 5]);
+      c.beginPath();
+      const [fx, fy] = this.toMap(L, g.player.st.x, g.player.st.z); c.moveTo(fx, fy);
+      for (const w of pts) { const [mx, my] = this.toMap(L, w.x, w.z); c.lineTo(mx, my); }
+      c.stroke(); c.setLineDash([]);
+      pts.forEach((w, i) => {
+        const [mx, my] = this.toMap(L, w.x, w.z);
+        c.fillStyle = '#ffd24a'; c.beginPath(); c.moveTo(mx, my - 7); c.lineTo(mx + 7, my); c.lineTo(mx, my + 7); c.lineTo(mx - 7, my); c.closePath(); c.fill();
+        if (i > 0 || !g.mission.marks) { c.font = 'bold 10px monospace'; c.textAlign = 'left'; c.fillText(w.label || `OBJ ${g.wpI + i + 1}`, mx + 10, my + 3); }
+      });
+    }
+    // the route the platoon was sent on, and the slots round the first waypoint
+    if (this.mode === 'move' && this.route.length) {
+      c.strokeStyle = '#7fd0ff'; c.fillStyle = '#7fd0ff'; c.lineWidth = 2;
+      c.setLineDash([6, 4]); c.beginPath();
+      const [fx, fy] = this.toMap(L, g.player.st.x, g.player.st.z); c.moveTo(fx, fy);
+      for (const w of this.route) { const [mx, my] = this.toMap(L, w.x, w.z); c.lineTo(mx, my); }
+      c.stroke(); c.setLineDash([]);
+      this.route.forEach((w, i) => {
+        const [mx, my] = this.toMap(L, w.x, w.z);
+        c.beginPath(); c.moveTo(mx - 7, my - 7); c.lineTo(mx + 7, my + 7); c.moveTo(mx + 7, my - 7); c.lineTo(mx - 7, my + 7); c.stroke();
+        c.font = 'bold 11px monospace'; c.textAlign = 'left'; c.fillText(String(i + 1), mx + 9, my - 6);
+      });
       c.setLineDash([4, 4]);
       for (const u of this.members) if (u.alive && u.dest) { const [ax, ay] = this.toMap(L, u.st.x, u.st.z), [bx, by] = this.toMap(L, u.dest.x, u.dest.z); c.beginPath(); c.moveTo(ax, ay); c.lineTo(bx, by); c.stroke(); }
       c.setLineDash([]);
@@ -258,29 +386,48 @@ export class Squad {
       c.fillStyle = '#e8f4ff'; c.font = 'bold 10px monospace'; c.textAlign = 'center';
       c.fillText(`${i + 1}`, mx, my + 19);
     });
+    c.restore();
     // a scale and north
+    const len = [50, 100, 200, 500, 1000, 2000].find((m) => m * L.k >= 50) || 2000;
     c.fillStyle = '#e8edd8'; c.font = '10px monospace'; c.textAlign = 'left';
     const [sx, sy] = [L.ox + 10, L.oy + L.size - 12];
-    c.fillRect(sx, sy, 500 * L.k, 2); c.fillText('500 m', sx, sy - 4);
+    c.fillRect(sx, sy, len * L.k, 2); c.fillText(`${len} m  ·  x${L.k / (L.size / L.span) < 1.05 ? '1' : (L.k / (L.size / L.span)).toFixed(1)}`, sx, sy - 4);
     c.textAlign = 'center'; c.fillText('N ▲', L.ox + L.size - 18, L.oy + 16);
-    c.fillStyle = '#ffe08a'; c.font = 'bold 11px monospace'; c.textAlign = 'center';
-    c.fillText(this.mode === 'move' ? 'TAP THE MAP TO MOVE THE PLATOON' : 'TAP THE MAP TO SEND THE PLATOON', L.w / 2, L.oy + 16);
+    c.fillStyle = this.tool === 'strike' ? '#ff9a6a' : '#ffe08a'; c.font = 'bold 11px monospace'; c.textAlign = 'center';
+    c.fillText(this.tool === 'strike' ? `TAP THE MAP TO CALL THE ${this.fire.kind === 'arty' ? 'FIRE MISSION' : 'AIR STRIKE'}` : this.tool === 'del' ? 'TAP A WAYPOINT TO REMOVE IT' : 'TAP TO ADD A WAYPOINT · DRAG TO PAN · PINCH TO ZOOM', L.w / 2, L.oy + 16);
   }
 
   tap(e) {
-    if (this.game.crew.station !== 'squad') return;
+    const g = this.game;
+    if (g.crew.station !== 'squad') return;
     const r = this.canvas.getBoundingClientRect();
     const L = this.layout();
     const mx = e.clientX - r.left, my = e.clientY - r.top;
     if (mx < L.ox || mx > L.ox + L.size || my < L.oy || my > L.oy + L.size) return;
     const p = this.fromMap(L, mx, my);
-    const alive = this.members.filter((u) => u.alive);
-    const cx = alive.reduce((s, u) => s + u.st.x, 0) / alive.length, cz = alive.reduce((s, u) => s + u.st.z, 0) / alive.length;
-    this.wp = { x: p.x, z: p.z, heading: Math.atan2(p.x - cx, p.z - cz) };
-    this.mode = 'move';
-    this.call(`PLATOON, MOVE TO GRID ${gridRef(p.x, p.z)}.`, 'vo_plt_move');
-    this.ack();
+    if (this.tool === 'strike' && this.fire) {
+      const f = this.fire;
+      this.tool = 'add'; this.fire = null;
+      g.support.call(f.kind, f.type, { x: p.x, z: p.z, y: groundHeight(p.x, p.z), map: true });
+    } else if (this.tool === 'del') {
+      let best = -1, bd = 26;
+      this.route.forEach((w, i) => { const [wx, wy] = this.toMap(L, w.x, w.z), d = Math.hypot(wx - mx, wy - my); if (d < bd) { bd = d; best = i; } });
+      if (best < 0) { g.say('NO WAYPOINT THERE.'); }
+      else {
+        this.route.splice(best, 1);
+        this.routeSet();
+        g.say(this.route.length ? `WAYPOINT REMOVED. ${this.route.length} LEFT.` : 'LAST WAYPOINT REMOVED. PLATOON FOLLOWING.');
+      }
+    } else {
+      if (this.route.length >= 8) { g.say('EIGHT WAYPOINTS IS THE MOST.'); return; }
+      const first = !this.route.length;
+      this.route.push({ x: p.x, z: p.z });
+      this.routeSet();
+      if (first) { this.call(`PLATOON, MOVE TO GRID ${gridRef(p.x, p.z)}.`, 'vo_plt_move'); this.ack(); }
+      else g.say(`WAYPOINT ${this.route.length} ADDED, GRID ${gridRef(p.x, p.z)}.`, 'radio');
+    }
     this.buttons();
+    this.draw();
   }
 }
 

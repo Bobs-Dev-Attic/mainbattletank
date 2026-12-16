@@ -529,7 +529,7 @@ export class Game {
       case 'drv:fwd': this.driverStep(1); break;
       case 'drv:stop': c.drv = 'stop'; this.voice('vo_driver_stop'); break;
       case 'drv:back': this.driverStep(-1); break;
-      default: if (e.startsWith('sq:')) this.squad.command(e.slice(3)); else if (e.startsWith('air:')) this.support.call('air', e.slice(4));
+      default: if (e.startsWith('sq:')) this.squad.command(e.slice(3)); else if (e.startsWith('mp:')) this.squad.mapCmd(e.slice(3)); else if (e.startsWith('air:')) this.support.call('air', e.slice(4));
     }
   }
 

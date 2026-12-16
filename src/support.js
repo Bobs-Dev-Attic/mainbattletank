@@ -92,7 +92,7 @@ export class Support {
   line(text, id, delay = 0) { this.queue.push({ text, id, at: this.game.time + delay }); }
 
   /** Call for fire: kind 'arty', or 'air' with the aircraft (type: 'a10', 'f117', 'apache'). */
-  call(kind, type) {
+  call(kind, type, at) {
     const g = this.game;
     if (!this.enabled) { g.say('NO FIRE SUPPORT ON THIS RANGE.'); return; }
     this.pick(false);
@@ -102,10 +102,12 @@ export class Support {
     if (kind === 'arty' && S.state === 'reload') { this.line(`${B.call}: ${B.id === 'mlrs' ? 'LAUNCHER RELOADING' : 'GUNS RELOADING'}. WAIT ONE. (${mmss(S.t)})`, B.id === 'paladin' ? 'vo_arty_wait' : 'vo_mlrs_wait'); return; }
     if (kind === 'air' && this.rearm[type] > 0) { this.line(`${AC.call}: REARMING. NO AIR AVAILABLE. WAIT ONE. (${mmss(this.rearm[type])})`, 'vo_air_wait'); return; }
     if (S.state !== 'ready') { g.say(kind === 'arty' ? 'FIRE MISSION ALREADY UNDER WAY.' : `${AIRCRAFT[S.type].call} IS ALREADY ON TASK.`); return; }
-    const spot = this.laserSpot();
-    play('laser', { vol: 0.5 });
+    // from the map the target is a grid reference, not lased: it lands a little wide, and needs no laser held on it
+    const spot = at ? { x: at.x + (Math.random() - 0.5) * 50, z: at.z + (Math.random() - 0.5) * 50, map: true } : this.laserSpot();
+    if (spot && at) spot.y = groundHeight(spot.x, spot.z);
+    if (!at) play('laser', { vol: 0.5 });
     if (!spot) { g.say('NO LASER RETURN.'); return; }
-    this.line('LASING. TARGET MARKED.', 'vo_laser_on');
+    this.line(at ? 'TARGET MARKED ON THE MAP.' : 'LASING. TARGET MARKED.', at ? null : 'vo_laser_on');
     if (kind === 'arty') {
       const plain = B.id === 'paladin';
       this.line(`${B.call}, RED ONE. FIRE MISSION, TARGET MARKED BY LASER, OVER.`, plain ? 'vo_arty_request' : 'vo_mlrs_request');
@@ -147,6 +149,7 @@ export class Support {
 
   /** Is the laser still on the spot (within a few metres, more at long range)? */
   held(spot) {
+    if (spot.map) return true;
     const p = this.laserSpot();
     if (!p) return false;
     const P = this.game.player.st;
