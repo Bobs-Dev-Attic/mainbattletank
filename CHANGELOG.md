@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.24.1
+- New voice recordings: "Laser on, target marked", "HEAT, on the way!", "HEAT up!" and the
+  sabot-running-low call now have real takes (several of each, picked at random).
+
 ## 0.24.0
 - Play any mission. Every campaign mission is open from the start, no more winning the one
   before to unlock the next.
