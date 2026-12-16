@@ -5,6 +5,17 @@ import { SPECS, createVehicle, drive } from '../src/vehicle.js';
 const base = { flora: 'desert', road: 100, ny: 1, h: 0, town: false, wet: false, water: false };
 
 describe('ground', () => {
+  it('rain turns sand and dirt to mud; snow covers all but rock and water', () => {
+    expect(surfaceKind({ ...base, rain: 1 })).toBe('wetsand');
+    expect(surfaceKind({ ...base, rain: 1, town: true })).toBe('mud');
+    expect(surfaceKind({ ...base, rain: 1, road: 2 })).toBe('road');
+    expect(surfaceKind({ ...base, snow: true })).toBe('snow');
+    expect(surfaceKind({ ...base, snow: true, road: 2 })).toBe('snow');
+    expect(surfaceKind({ ...base, snow: true, ny: 0.7 })).toBe('rock');
+    expect(surfaceKind({ ...base, snow: true, water: true })).toBe('mud');
+    expect(SURFACES.snow.grip).toBeLessThan(SURFACES.packed.grip);
+  });
+
   it('tells the surfaces apart', () => {
     expect(surfaceKind(base)).toBe('sand');
     expect(surfaceKind({ ...base, road: 2 })).toBe('road');

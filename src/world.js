@@ -136,6 +136,20 @@ export function createWorld(renderer, quality, theatre = 'desert') {
   gGeo.setAttribute('position', new THREE.Float32BufferAttribute(P, 3));
   gGeo.setAttribute('color', new THREE.Float32BufferAttribute(Cc, 3));
   gGeo.computeVertexNormals();
+  // the ground as built, to be darkened by rain or whitened by snow (setWeather)
+  const baseC = Float32Array.from(Cc);
+  let wetNow = 0, snowNow = 0;
+  function paintGround(wet, snow) {
+    if (wet === wetNow && snow === snowNow) return;
+    wetNow = wet; snowNow = snow;
+    const a = gGeo.attributes.color, nrm = gGeo.attributes.normal;
+    for (let i = 0; i < a.count; i++) {
+      const sn = snow * Math.min(1, Math.max(0, (nrm.getY(i) - 0.62) / 0.26)) * 0.92, k = 1 - 0.3 * wet;
+      const r = baseC[i * 3] * k, g = baseC[i * 3 + 1] * k, b = baseC[i * 3 + 2] * k, lum = 0.94 + (r + g + b) * 0.06;
+      a.setXYZ(i, r + (0.9 * lum - r) * sn, g + (0.93 * lum - g) * sn, b + (0.97 * lum - b) * sn);
+    }
+    a.needsUpdate = true;
+  }
   const ground = new THREE.Mesh(gGeo, new THREE.MeshLambertMaterial({ vertexColors: true, flatShading: true }));
   ground.receiveShadow = shadows;
   scene.add(ground);
@@ -421,7 +435,7 @@ export function createWorld(renderer, quality, theatre = 'desert') {
   let cullT = 0;
   const world = {
     scene, sun, hemi, ground, crush, buildings, shadows, reset, sky, fogCol, solids, props, propsNear, setProp, burn,
-    theatre, roads: T.roads, fires, T,
+    theatre, roads: T.roads, fires, T, wet: 0, snow: 0,
     // the river for the maps: its course, its width, and the fords across it (each a line from
     // bank to bank)
     river: T.river ? riverMap() : null,
@@ -433,7 +447,10 @@ export function createWorld(renderer, quality, theatre = 'desert') {
       sun.intensity = T.sun[1] * ((w && w.sun) ?? 1);
       sun.color.set((w && w.sunColor) || T.sun[0]);
       stars.visible = moon.visible = !!(w && w.night);
-      hemi.intensity = T.hemi[2] * ((w && w.hemi) ?? 1);
+      hemi.intensity = world.hemiBase = T.hemi[2] * ((w && w.hemi) ?? 1);
+      world.sunBase = sun.intensity;
+      world.wet = (w && w.wet) || 0; world.snow = (w && w.snow) || 0;
+      paintGround(world.wet, world.snow);
       if (w && w.sky) paintSky(w.sky[0], w.sky[1]); else paintSky(T.sky.top, T.sky.horizon);
       if (peaks) peaks.paint((w && w.sky && w.sky[1]) || T.sky.horizon, f.far);
     },
@@ -442,7 +459,7 @@ export function createWorld(renderer, quality, theatre = 'desert') {
     surface(x, z) {
       const h = groundHeight(x, z), rd = roadDist(x, z);
       return surfaceKind({
-        flora: T.flora, road: rd, ny: groundNormal(x, z)[1], h,
+        rain: world.wet, snow: world.snow > 0.5, flora: T.flora, road: rd, ny: groundNormal(x, z)[1], h,
         town: rd < 12 || FLATS.some((f) => (x - f.x) ** 2 + (z - f.z) ** 2 < (f.r + 6) ** 2),
         wet: !!T.sea && h < 1.4,
         water: !!T.river && (Math.abs(x - riverX(z)) < 40 || nearStream(x, z, 4)),

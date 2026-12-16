@@ -74,6 +74,10 @@ const CONDITIONS = [
   ['duststorm', 'DUST STORM', 'The wind up and dust blowing: you see half as far, and so do they.'],
   ['sandstorm', 'SANDSTORM', 'A wall of sand: a few hundred metres at best. Use the thermal sight.'],
   ['fog', 'FOG', 'Thick fog: they loom out of it at close range. Use the thermal sight.'],
+  ['rain', 'RAIN', 'A wet grey day: the ground turns to mud and the tracks bog down; they see you a little less well.'],
+  ['thunderstorm', 'THUNDERSTORM', 'Black cloud and lashing rain, lightning and thunder. The flashes show everything for an instant.'],
+  ['snow', 'SNOW', 'Snow falling and lying: white ground, slippery going, and your tracks show dark behind you.'],
+  ['blizzard', 'BLIZZARD', 'Driving snow and a hundred metres of view. Use the thermal sight.'],
   ['night', 'NIGHT', 'Moonlight and gun flashes. Your thermal sight sees as by day; theirs is far worse, until you fire.'],
 ];
 function buildConditions() {

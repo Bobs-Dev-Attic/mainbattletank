@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.27.0
+- Weather: RAIN, THUNDERSTORM, SNOW and BLIZZARD, on the menu's conditions (and in some missions:
+  rain and a thunderstorm at the Bosnian bridges, snow in the mountain passes).
+- Rain streaks past, the ground darkens, and sand and dirt turn to mud: tracks bog down and leave
+  deep marks, and the rain hisses on the hull (quieter inside). Enemies see you a little less well.
+- Thunderstorm: black cloud, lashing rain, lightning that lights the whole battlefield for an
+  instant, jagged bolts to the ground, and the thunder arriving seconds after the flash, the way
+  sound does. A bolt that lands near trees scorches them.
+- Snow: flakes drift down, the ground goes white (steep rock stays bare), the going is slippery,
+  and tank tracks and footprints show dark on it. A blizzard drives it sideways and cuts the view
+  to a hundred metres: use the thermal sight.
+- New sounds to record: rain (a loop), thunder_crack and thunder_roll (see docs/SOUNDS.md).
+
 ## 0.26.0
 - Footprints: people leave light boot prints as they walk and run, left foot then right. They are
   deep and dark in mud, plain in sand, faint on roads (gone in a minute), and a sandstorm drifts

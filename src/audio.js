@@ -146,6 +146,12 @@ function makeSynth() {
   synth.m230_shot = shot(0.3, 0.7, 80, 45);
   l = 0;
   synth.bomb_blast = render(7, (t) => { l = l * 0.97 + noise() * 0.03; return (l * 9 + Math.sin(TAU * 38 * t) * 0.5) * Math.exp(-t * 0.9) * Math.min(1, t * 60) + noise() * Math.exp(-t * 6) * 0.5; });
+  l = 0; a = 0; b = 0;
+  synth.rain = render(L * 2, () => { a = a * 0.6 + noise() * 0.4; b = b * 0.97 + noise() * 0.03; return a * 0.35 + b * 1.2; });
+  l = 0;
+  synth.thunder_crack = render(5, (t) => { l = l * 0.93 + noise() * 0.07; return (noise() * Math.exp(-t * 30) * 0.9 + l * 6 * (0.5 + 0.5 * Math.abs(Math.sin(t * 9))) * Math.exp(-t * 0.7)) * Math.min(1, t * 400); });
+  l = 0;
+  synth.thunder_roll = render(8, (t) => { l = l * 0.97 + noise() * 0.03; return l * 9 * Math.sin(Math.PI * Math.min(1, t / 8)) ** 1.5 * (0.6 + 0.4 * Math.abs(Math.sin(t * 5.3))); });
   l = 0;
   synth.hind_rotor = render(4, (t) => { l = l * 0.88 + noise() * 0.12; const ph = (t * 3.6) % 1; return l * 3 * Math.exp(-ph * 7) + Math.sin(TAU * 380 * t) * 0.02 + l * 0.4; });
   l = 0;
@@ -266,7 +272,7 @@ export function freshLoops() {
 export const hasRecording = (id) => !!recs[id];
 
 // ---- loops -------------------------------------------------------------------------------------
-const LOOP_IDS = ['turbine_idle', 'turbine_drive', 'tracks', 'turret_traverse', 'interior_hum', 'wind'];
+const LOOP_IDS = ['turbine_idle', 'turbine_drive', 'tracks', 'turret_traverse', 'interior_hum', 'wind', 'rain'];
 function startLoop(id) {
   const gain = ctx.createGain(); gain.gain.value = 0;
   const filt = ctx.createBiquadFilter(); filt.type = 'lowpass'; filt.frequency.value = 18000;
@@ -301,7 +307,9 @@ export function mixLoops(m) {
   set('tracks', Math.min(1, sp * 3) * (0.35 + sp * 0.5) * (inside ? 0.7 : 1), 0.4 + sp * 1.3);
   set('turret_traverse', Math.min(1, m.slew / 0.5) * (inside ? 0.45 : 0.1), 0.8 + Math.min(1, m.slew) * 0.4);
   set('interior_hum', inside * 0.22, 1);
-  set('wind', (m.open ? 0.25 : 0.05) * (1 - inside * 0.7) + sp * 0.1, 1);
+  set('wind', (m.open ? 0.25 : 0.05) * (1 - inside * 0.7) + sp * 0.1 + (m.snowy ? 0.2 : 0), 1);
+  set('rain', (m.rain || 0) * (inside ? 0.3 : 0.7), 1);
+  loops.rain.filt.frequency.setTargetAtTime(inside ? 1800 : 16000, t, 0.1);
   // the hull muffles the outside
   for (const id of ['turbine_idle', 'turbine_drive', 'tracks']) loops[id].filt.frequency.setTargetAtTime(inside ? 2200 : 16000, t, 0.1);
   function set(id, g, rate) {

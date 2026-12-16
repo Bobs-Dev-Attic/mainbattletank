@@ -16,6 +16,7 @@ import { Dog, Beast } from './dogs.js';
 import { Thrown, throwVelocity } from './thrown.js';
 import { Scavengers } from './scavengers.js';
 import { TrackMarks } from './trackmarks.js';
+import { Precip } from './weather.js';
 import { WEATHER } from './theatres.js';
 import { Physics, physicsReady } from './physics.js';
 import { Squad } from './squad.js';
@@ -59,6 +60,7 @@ export class Game {
     this.gibs = world.gibs = new Gibs(world.scene, this.effects);
     this.tracks = world.tracks = new TrackMarks(world.scene, settings().quality);
     this.prints = world.prints = new TrackMarks(world.scene, settings().quality, { boot: true });
+    this.precip = world.precip = new Precip(world.scene, settings().quality);
     this.thrown = new Thrown(this);
     this.scav = new Scavengers(this);
     this.phys = world.phys = physicsReady() ? new Physics(world.scene, settings().quality) : null;
@@ -88,6 +90,7 @@ export class Game {
     this.gibs = world.gibs ||= new Gibs(world.scene, this.effects);
     this.tracks = world.tracks ||= new TrackMarks(world.scene, settings().quality);
     this.prints = world.prints ||= new TrackMarks(world.scene, settings().quality, { boot: true });
+    this.precip = world.precip ||= new Precip(world.scene, settings().quality);
     this.phys = world.phys ||= physicsReady() ? new Physics(world.scene, settings().quality) : null;
     if (this.phys) this.phys.host = this;
   }
@@ -110,6 +113,7 @@ export class Game {
     this.effects.clear();
     this.tracks.clear();
     this.prints.clear();
+    this.precip.set(null);
     if (this.phys) this.phys.clear();
     this.world.reset();
     this.player = null;
@@ -264,6 +268,7 @@ export class Game {
     const wk = cond === 'briefed' ? this.mission.weather : cond === 'clear' ? null : cond;
     this.weather = wk ? WEATHER[wk] : null;
     this.world.setWeather(this.weather);
+    this.precip.set(this.weather);
     for (const f of this.world.fires) this.effects.fireSource(f.x, f.y, f.z, f.size, f.smoke);
     // each mission's own state starts afresh
     this.civAt = {};
@@ -394,11 +399,12 @@ export class Game {
     this.effects.update(dt, this.camera.position);
     this.tracks.update(dt);
     this.prints.update(dt);
+    this.precip.update(dt, this);
     this.cameraUpdate(dt);
     // sound
     const inside = c.view === 'inside' && c.station !== 'squad' && c.station !== 'loader';
     setListener(this.camera.position.x, this.camera.position.y, this.camera.position.z, inside);
-    mixLoops({ running: P.alive, rpm: st.rpm, speed: st.speed, slew: st.turretSlew, inside, open: c.station === 'loader' || c.view === 'outside' });
+    mixLoops({ running: P.alive, rpm: st.rpm, speed: st.speed, slew: st.turretSlew, inside, open: c.station === 'loader' || c.view === 'outside', rain: this.precip.level, snowy: this.weather && this.weather.snow ? 1 : 0 });
     this.hud.update(dt, inp);
     this.render();
   }

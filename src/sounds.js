@@ -193,6 +193,10 @@ export const SOUNDS = [
   { id: 'vo_hind_down', sec: 2, voice: true, since: '0.25.0', prompt: 'male soldier on military radio, elated: "Hind down! Splash one!", radio filter' },
   { id: 'vo_hind_missile', sec: 2, voice: true, since: '0.25.0', prompt: 'tank commander on intercom, sharp: "Missile launch! Missile launch! Break left!"' },
   { id: 'vo_af_contact', sec: 3, voice: true, since: '0.25.0', prompt: 'male soldier on military radio, urgent: "Contact! Soviet armour in the valley!", radio filter' },
+  // ---- weather (0.27.0) ----
+  { id: 'rain', loop: true, sec: 10, since: '0.27.0', was: 'wind', prompt: 'steady heavy rain falling on a tank hull and wet ground, hiss of drops, patter on steel, no thunder, seamless loop' },
+  { id: 'thunder_crack', sec: 5, since: '0.27.0', was: 'explosion_big', prompt: 'a close lightning strike: a sharp tearing crack and a huge thunderclap, then a long deep rolling rumble across an open valley' },
+  { id: 'thunder_roll', sec: 8, since: '0.27.0', was: 'wind', prompt: 'distant thunder, a long low rolling rumble that swells and fades over several seconds, heavy storm, far away' },
 ];
 
 // ---- civilians (src/infantry.js thinkCiv, game.civVoice) ----
