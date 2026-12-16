@@ -160,6 +160,10 @@ function makeSynth() {
   l = 0;
   synth.dust_devil = render(8, (t) => { l = l * 0.97 + noise() * 0.03; const swell = Math.sin(Math.PI * t / 8) ** 2; return (l * 4 * (0.6 + 0.4 * Math.sin(TAU * 0.9 * t)) + noise() * 0.05 * (0.5 + 0.5 * Math.sin(TAU * 7 * t))) * swell; });
   l = 0;
+  synth.train_horn = render(4, (t) => { const env = (t < 1.2 ? 1 : t < 1.5 ? 0 : t < 2.7 ? 1 : t < 3 ? 0 : t < 3.4 ? 1 : 0) * Math.min(1, Math.min(t % 1.5 + 0.05, 3.9 - t) * 10); return (Math.sin(TAU * 311 * t) * 0.35 + Math.sin(TAU * 392 * t) * 0.3 + Math.sin(TAU * 622 * t) * 0.1 + noise() * 0.02) * env; });
+  l = 0;
+  synth.train_pass = render(10, (t) => { const sw = Math.sin(Math.PI * t / 10) ** 1.5; const clack = Math.exp(-((t * 7.5) % 1) * 18) * Math.sin(TAU * 140 * t) * 0.5; l = l * 0.95 + noise() * 0.05; return (clack + l * 2.2 + Math.sin(TAU * 52 * t) * 0.18) * sw; });
+  l = 0;
   synth.thunder_crack = render(5, (t) => { l = l * 0.93 + noise() * 0.07; return (noise() * Math.exp(-t * 30) * 0.9 + l * 6 * (0.5 + 0.5 * Math.abs(Math.sin(t * 9))) * Math.exp(-t * 0.7)) * Math.min(1, t * 400); });
   l = 0;
   synth.thunder_roll = render(8, (t) => { l = l * 0.97 + noise() * 0.03; return l * 9 * Math.sin(Math.PI * Math.min(1, t / 8)) ** 1.5 * (0.6 + 0.4 * Math.abs(Math.sin(t * 5.3))); });

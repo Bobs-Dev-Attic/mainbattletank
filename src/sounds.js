@@ -198,6 +198,9 @@ export const SOUNDS = [
   { id: 'thunder_crack', sec: 5, since: '0.27.0', was: 'explosion_big', prompt: 'a close lightning strike: a sharp tearing crack and a huge thunderclap, then a long deep rolling rumble across an open valley' },
   { id: 'ice_crack', sec: 2, since: '0.37.0', was: 'crush', prompt: 'ice on a frozen river cracking and giving way under a heavy tank: a sharp groaning crack that runs away across the surface, then a heavy splash and plates of ice grinding together' },
   { id: 'thunder_roll', sec: 8, since: '0.27.0', was: 'wind', prompt: 'distant thunder, a long low rolling rumble that swells and fades over several seconds, heavy storm, far away' },
+  // ---- railways (0.40.0) ----
+  { id: 'train_horn', sec: 4, since: '0.40.0', prompt: 'a freight locomotive air horn: two long deep blasts and a short one, a loud two-tone chord, outdoors, echoing across open ground' },
+  { id: 'train_pass', sec: 10, since: '0.40.0', prompt: 'a long freight train passing close on steel rails: the diesel engine throbbing and then the clatter of wagon wheels over rail joints, rhythmic clack-clack, flanges squealing, fading away' },
   // ---- engine trouble, repairs, barriers, dust devils (0.38.1) ----
   { id: 'engine_stall', sec: 3, since: '0.38.1', prompt: 'M1 Abrams gas turbine engine dying: the jet whine falling away in pitch with a coughing sputter, a last clank, then silence and a metallic tick as it cools, outdoors, close' },
   { id: 'repair_work', sec: 2, since: '0.38.1', prompt: 'two soldiers repairing a tank in the field: a hammer ringing on steel, a wrench ratcheting, a short burst of cutting torch hiss, grunts of effort, outdoors' },
