@@ -61,6 +61,23 @@ function snowMaterial() {
   });
 }
 
+/** The shock wave of a strike: a thin shell of shimmering air, racing outwards and fading. */
+function shockMaterial() {
+  return new THREE.ShaderMaterial({
+    transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide, fog: false,
+    uniforms: { uA: { value: 1 }, uTime: { value: 0 } },
+    vertexShader: `varying vec3 vN; varying vec3 vV; varying vec3 vP;
+      void main() { vN = normalize(normalMatrix * normal); vec4 mv = modelViewMatrix * vec4(position, 1.0); vV = normalize(-mv.xyz); vP = position;
+        gl_Position = projectionMatrix * mv; }`,
+    fragmentShader: `uniform float uA; uniform float uTime; varying vec3 vN; varying vec3 vV; varying vec3 vP;
+      void main() {
+        float rim = pow(1.0 - abs(dot(normalize(vN), normalize(vV))), 1.4);
+        float rip = 0.55 + 0.45 * sin(vP.y * 9.0 + vP.x * 6.0 + uTime * 40.0) * sin(vP.z * 7.0 - uTime * 25.0);
+        gl_FragColor = vec4(vec3(0.8, 0.9, 1.0), rim * rip * uA * 0.5);
+      }`,
+  });
+}
+
 export class Precip {
   constructor(scene, quality) {
     this.scene = scene;
@@ -90,6 +107,15 @@ export class Precip {
     this.boltT = 0;
     this.veil = null;
     this.level = 0; // how hard it's raining, for the sound
+    this.rings = [];
+  }
+
+  /** The shock wave from a strike at P: it's seen, and it throws people down and shakes the trees. */
+  ring(P) {
+    const m = new THREE.Mesh(new THREE.SphereGeometry(1, 28, 14), shockMaterial());
+    m.position.set(P.x, P.y, P.z); m.renderOrder = 6;
+    this.scene.add(m);
+    this.rings.push({ m, P: { x: P.x, y: P.y, z: P.z }, t: 0, R: 1 });
   }
 
   /** A mission's weather (theatres.js WEATHER) or null. */
@@ -106,6 +132,8 @@ export class Precip {
     const v = this.rainMat.uniforms.uVel.value;
     v.set(this.wind[0], -22, this.wind[1]);
     this.snowMat.uniforms.uVel.value.set(1.5 + this.wind[0] * 0.5, -1.6, 0.6 + this.wind[1] * 0.5);
+    for (const r of this.rings) { this.scene.remove(r.m); r.m.geometry.dispose(); r.m.material.dispose(); }
+    this.rings = [];
     this.nextBolt = 4 + Math.random() * 6;
     this.pending.length = 0; this.flash = 0; this.bolt.visible = false;
     this.level = this.kind === 'rain' ? this.amt : 0;
@@ -139,6 +167,20 @@ export class Precip {
       this.veil.style.opacity = String(Math.min(0.5, f * 0.5));
       this.veilOn = this.flash > 0;
     }
+    // shock waves: expanding to 50 m in under a second, throwing down whoever it passes
+    for (let i = this.rings.length - 1; i >= 0; i--) {
+      const r = this.rings[i], R0 = r.R;
+      r.t += dt; r.R = 1 + r.t * 80;
+      const fade = Math.max(0, 1 - r.t / 0.65);
+      r.m.scale.setScalar(r.R); r.m.material.uniforms.uA.value = fade; r.m.material.uniforms.uTime.value = this.t;
+      game.world.treefx.shock(r.P, R0, r.R, fade);
+      for (const s of game.soldiers) {
+        if (!s.model.visible) continue;
+        const d = Math.hypot(s.cx - r.P.x, s.cy - r.P.y, s.cz - r.P.z);
+        if (d >= R0 && d < r.R && d < 40) s.blast(r.P, 24, d, 0);
+      }
+      if (r.t > 0.65) { this.scene.remove(r.m); r.m.geometry.dispose(); r.m.material.dispose(); this.rings.splice(i, 1); }
+    }
     if (this.bolt.visible) {
       this.boltT -= dt;
       this.boltMat.opacity = this.boltT > 0 ? 0.55 + 0.45 * Math.sin(this.t * 120) ** 2 : 0;
@@ -148,14 +190,20 @@ export class Precip {
 
   /** A bolt to the ground a few hundred metres out (or a flash in the cloud), and its thunder. */
   strike(game, cam) {
-    const a = Math.random() * Math.PI * 2, d = 120 + Math.random() * 1100;
-    const x = cam.x + Math.cos(a) * d, z = cam.z + Math.sin(a) * d;
+    const a = Math.random() * Math.PI * 2;
+    let d = 120 + Math.random() * 1100;
+    let x = cam.x + Math.cos(a) * d, z = cam.z + Math.sin(a) * d;
+    // some bolts find a vehicle (the tallest, most exposed things about)
+    if (Math.random() < 0.3) {
+      const cand = [...game.units, ...game.hinds].filter((u) => u.alive && Math.hypot(u.st.x - cam.x, u.st.z - cam.z) < 1000);
+      if (cand.length) { const u = cand[Math.floor(Math.random() * cand.length)]; x = u.st.x; z = u.st.z; d = Math.hypot(x - cam.x, z - cam.z); }
+    }
     const sheet = Math.random() < 0.3; // only a glow in the cloud
     this.flash = sheet ? 0.55 : 1;
     this.veilOn = true;
     const delay = d / 343;
     const near = d < 420;
-    this.pending.push({ t: delay, id: near ? 'thunder_crack' : 'thunder_roll', vol: Math.max(0.25, Math.min(1, 380 / d)) });
+    if (sheet || d >= 160) this.pending.push({ t: delay, id: near ? 'thunder_crack' : 'thunder_roll', vol: Math.max(0.25, Math.min(1, 380 / d)) });
     if (sheet) return;
     // the bolt: down from the cloud in jagged steps, with a fork or two
     const y0 = groundHeight(x, z);
@@ -180,7 +228,9 @@ export class Precip {
     }
     this.bolt.visible = true; this.boltT = 0.22;
     // where it lands: trees catch and fall, scrub is scorched
-    if (d < 900) game.damageProps(new THREE.Vector3(x, y0, z), 7, 250);
-    if (d < 500) game.effects.puffAt(x, y0 + 0.5, z, 4);
+    const P = new THREE.Vector3(x, y0, z);
+    if (d < 900) game.damageProps(P, 7, 250);
+    game.lightningStrike(P);
+    this.ring(P);
   }
 }

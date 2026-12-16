@@ -73,7 +73,7 @@ export class TreeFx {
   constructor(world, rnd) {
     this.w = world; this.rnd = rnd;
     this.pieces = []; this.cursor = 0;
-    this.falling = []; this.burning = []; this.crowns = []; this.stumps = [];
+    this.falling = []; this.burning = []; this.crowns = []; this.stumps = []; this.kicks = new Map();
     this.gale = 1; this.t = 0; this.gustT = 0; this.fx = null; this.dir = { x: 0.8, z: 0.6 };
     this.wood = new THREE.MeshLambertMaterial({ color: '#7a6448' });
   }
@@ -111,6 +111,28 @@ export class TreeFx {
     }
   }
   crownAt(p) { const st = STYLE[p.mesh.userData.style] || STYLE.palm; return { x: p.x, y: p.y + st.top * p.s * 0.85, z: p.z, st }; }
+
+  /** A shock wave has swept from P past radius a to b: trees in the band are shaken hard and shed
+   *  leaves and fronds, and loose pieces in it are flung outwards. power 0..1. */
+  shock(P, a, b, power) {
+    for (const p of this.w.propsNear(P.x, P.z, b + 2)) {
+      if (p.kind !== 'palm' || p.state !== 'ok') continue;
+      const d = Math.hypot(p.x - P.x, p.z - P.z);
+      if (d < a || d >= b) continue;
+      const k = power * (1 - Math.min(1, d / 70));
+      this.kicks.set(p, Math.max(this.kicks.get(p) || 0, k));
+      const dx = (p.x - P.x) / (d || 1), dz = (p.z - P.z) / (d || 1);
+      this.burst(p, this.crownAt(p), 3 + Math.round(k * 10), dx, dz, 1 + k * 2, p.burnt);
+    }
+    for (const pc of this.pieces) {
+      if (!pc.mesh.visible) continue;
+      const m = pc.mesh.position, d = Math.hypot(m.x - P.x, m.z - P.z);
+      if (d < a || d >= b) continue;
+      const k = power * (1 - Math.min(1, d / 70)), h = d || 1;
+      pc.landed = false; pc.t = 0;
+      pc.v.x += (m.x - P.x) / h * 14 * k; pc.v.z += (m.z - P.z) / h * 14 * k; pc.v.y += 4 * k + 1;
+    }
+  }
 
   // ---- what happens to a tree ----------------------------------------------------------------
   /** A round strikes tree p at P, heading dir {x, z}: leaves fly; a heavy hit splits or fells it. */
@@ -217,6 +239,13 @@ export class TreeFx {
         this.burst(p, C, str > 2 ? 3 : 1, this.dir.x, this.dir.z, 1.4 + str, p.burnt);
       }
     }
+    // trees shaken by a shock wave: the sway is turned up and dies away
+    for (const [p, k] of this.kicks) {
+      const sway = p.mesh.geometry.attributes.aSway, nk = k * Math.exp(-dt * 1.4);
+      if (nk < 0.03 || p.state !== 'ok') { this.kicks.delete(p); if (sway && p.state === 'ok') { sway.array[p.i] = 1; sway.needsUpdate = true; } continue; }
+      this.kicks.set(p, nk);
+      if (sway) { sway.array[p.i] = 1 + nk * 5; sway.needsUpdate = true; }
+    }
     // loose leaves, fronds and branches
     const wx = this.dir.x * str * 3.5, wz = this.dir.z * str * 3.5;
     for (const pc of this.pieces) {
@@ -292,6 +321,6 @@ export class TreeFx {
     for (const s of this.stumps) { this.w.scene.remove(s); s.geometry.dispose(); }
     for (const pc of this.pieces) pc.mesh.visible = false;
     for (const p of this.burning) p.burning = null;
-    this.falling = []; this.crowns = []; this.stumps = []; this.burning = [];
+    this.falling = []; this.crowns = []; this.stumps = []; this.burning = []; this.kicks.clear();
   }
 }
