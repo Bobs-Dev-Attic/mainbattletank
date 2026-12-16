@@ -20,6 +20,7 @@ import { Precip } from './weather.js';
 import { HeatPass } from './heat.js';
 import { Devils } from './devils.js';
 import { Trains } from './railway.js';
+import { Traffic } from './traffic.js';
 import { knockOff, tidy } from './breakage.js';
 import { WEATHER } from './theatres.js';
 import { Physics, physicsReady } from './physics.js';
@@ -73,6 +74,7 @@ export class Game {
     this.precip = world.precip = new Precip(world.scene, settings().quality);
     this.devils = world.devils = new Devils(world, settings().quality);
     this.trains = world.trains = new Trains(this, world.railPaths || [], world.scene);
+    this.traffic = new Traffic(this); this.traffic.setWorld(world);
     this.thrown = new Thrown(this);
     this.scav = new Scavengers(this);
     this.phys = world.phys = physicsReady() ? new Physics(world.scene, settings().quality) : null;
@@ -109,6 +111,7 @@ export class Game {
     this.devils = world.devils ||= new Devils(world, settings().quality);
     this.trains = world.trains ||= new Trains(this, world.railPaths || [], world.scene);
     this.trains.game = this;
+    this.traffic = new Traffic(this); this.traffic.setWorld(world);
     this.phys = world.phys ||= physicsReady() ? new Physics(world.scene, settings().quality) : null;
     if (this.phys) this.phys.host = this;
   }
@@ -134,6 +137,7 @@ export class Game {
     this.precip.set(null);
     this.devils.set(null);
     this.trains.reset();
+    this.traffic.clear();
     this.recon.clear();
     this.ice.clear();
     this.fixers.clear();
@@ -308,6 +312,7 @@ export class Game {
     this.civAt = {};
     for (const k of ['wave', 'waveI', 'waveT', 'pushed', 'lineAwake', 'halted', 'wps', 'wpI', 'site', 'trucks', 'road', 'timeLimit']) this[k] = undefined;
     this.mission.setup(this);
+    this.traffic.reset(this.mission.traffic ?? this.world.T.traffic ?? 0);
     if (!this.player) throw new Error('mission made no player');
     this.strays();
     this.wildlife();
@@ -510,6 +515,7 @@ export class Game {
 
     if (P.alive && !this.after) this.crewStations(dt, inp);
     else if (P.alive) { P.aiDrives = true; P.aiGuns = true; P.holdFire = false; } // the crew carries on without us
+    this.traffic.update(dt);
     for (const u of this.units) u.update(dt);
     for (const h of this.hinds) h.update(dt);
     for (const s of this.soldiers) s.update(dt);
@@ -1059,6 +1065,16 @@ export class Game {
       this.world.scene.add(obj);
       this.tossed.push({ obj, v: new THREE.Vector3((Math.random() - 0.5) * 6, 12 + Math.random() * 8, (Math.random() - 0.5) * 6), w: new THREE.Vector3(Math.random() * 3, Math.random() * 2, Math.random() * 3) });
       this.effects.explosion(p, 2);
+    }
+    if (u.side === 'civ') {
+      // a civilian vehicle: shooting it is a crime, and a tanker of fuel goes up
+      if (u.civ.variant === 'tanker') { this.effects.explosion(p, 2.2, { smoulder: 90 }); this.effects.burn(u.model.hull, 90, 1.6); this.shockwave(p, 14, 200, by); }
+      if (by && by.side === 'blue') {
+        this.kills.civilian = (this.kills.civilian || 0) + 1;
+        this.score -= 200;
+        if (this.time - (this.roeAt ?? -99) > 8) { this.roeAt = this.time; this.say(u.kind === 'humvee' ? 'FRIENDLY VEHICLE DESTROYED! CHECK FIRE!' : 'CIVILIAN VEHICLE DESTROYED! CHECK FIRE!', 'radio'); }
+      }
+      return;
     }
     if (u === this.player) { this.report('THE TANK IS KNOCKED OUT! BAIL OUT!', 'vo_knocked_out'); return; }
     if (u.side === 'red') {

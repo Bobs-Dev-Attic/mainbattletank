@@ -7,7 +7,7 @@ import * as THREE from 'three';
 import { Parts, PAINT, BURNT, box, cyl, profile, loft, gear } from './geom.js';
 import { beltPath, beltPoint, gearLoop, RUNNING_GEAR } from './tracks.js';
 
-const C = {
+export const C = {
   tan: '#b49c6c', tan2: '#a68f61', tan3: '#c4ad7c', dark: '#3b3a35', black: '#141414', glass: '#1a2733',
   olive: '#5f5b3b', brown: '#6d5a3a', rubber: '#242422', metal: '#7d7a70', steel: '#4a4944', light: '#fff3c0',
   red: '#a8281e', green: '#56603f', green2: '#4a5336', green3: '#6a7350', khaki: '#8a7b57', white: '#d9d2bf',
@@ -16,7 +16,7 @@ const C = {
 // ------------------------------------------------------------------------------------------------
 // Running gear: wheels, sprockets and track links, instanced, for any tracked vehicle.
 
-function roadWheelGeom(r, w, color, dual = true) {
+export function roadWheelGeom(r, w, color, dual = true) {
   const p = new Parts();
   const disc = (xo) => {
     p.add(cyl(r, r, w, 12, 'x', { x: xo }), C.rubber); // rubber tyre
@@ -131,7 +131,7 @@ export class RunningGear {
   setMaterial(m) { for (const x of [this.wheels, this.sprockets, this.links]) x.material = m; }
 }
 
-function setRot(im, i, x, y, z, ang, s = 1) {
+export function setRot(im, i, x, y, z, ang, s = 1) {
   const a = im.instanceMatrix.array, o = i * 16;
   const c = Math.cos(ang) * s, sn = Math.sin(ang) * s;
   a[o] = s; a[o + 1] = 0; a[o + 2] = 0; a[o + 3] = 0;
@@ -143,11 +143,11 @@ function setRot(im, i, x, y, z, ang, s = 1) {
 // ------------------------------------------------------------------------------------------------
 // Shared helpers
 
-function anchor(parent, x, y, z) { const o = new THREE.Object3D(); o.position.set(x, y, z); parent.add(o); return o; }
+export function anchor(parent, x, y, z) { const o = new THREE.Object3D(); o.position.set(x, y, z); parent.add(o); return o; }
 
 /** A blob shadow under a vehicle (cheap, and it grounds the low-poly look). */
 let blobTex = null;
-function blob(w, l) {
+export function blob(w, l) {
   if (!blobTex) {
     const c = document.createElement('canvas'); c.width = c.height = 64;
     const g = c.getContext('2d');
@@ -163,7 +163,7 @@ function blob(w, l) {
 }
 
 /** A vehicle model's common shape: root (hull pose) → hull, gear, turret → gun. */
-class VehicleModel {
+export class VehicleModel {
   constructor() {
     this.root = new THREE.Group();
     this.root.rotation.order = 'YXZ';

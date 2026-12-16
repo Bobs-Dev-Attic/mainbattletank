@@ -55,6 +55,25 @@ export const SPECS = {
   },
 };
 
+// Civilian road vehicles (traffic.js): small and large trucks, and the 18-wheeler.
+const CIV = { turretRate: 0, gunRate: 0, gunMin: 0, gunMax: 0, wheeled: true, civ: true, armor: { front: 0.01, side: 0.01, rear: 0.01, top: 0.01 } };
+SPECS.pickup = {
+  ...CIV, name: 'Pickup', mass: 2400, power: 0.12e6, vmax: 27, vrev: 6, accel: 3, brake: 7, yawMax: 0.5, yawAtSpeed: 0.3, trackB: 1.7, cgH: 0.8,
+  wheelX: 0.86, wheelZ: [1.6, -1.4], wheelR: 0.38, rest: 0.38, up: 0.15, down: 0.15, zeta: 0.4, hp: 40, climb: 0.5, length: 5.3, width: 2.0, height: 1.8,
+};
+SPECS.humvee = {
+  ...CIV, name: 'Humvee', mass: 2600, power: 0.14e6, vmax: 29, vrev: 6, accel: 3, brake: 7, yawMax: 0.5, yawAtSpeed: 0.3, trackB: 1.8, cgH: 0.75,
+  wheelX: 0.95, wheelZ: [1.45, -1.45], wheelR: 0.4, rest: 0.4, up: 0.15, down: 0.15, zeta: 0.4, hp: 55, climb: 0.6, length: 4.7, width: 2.2, height: 1.9,
+};
+SPECS.boxtruck = {
+  ...CIV, name: 'Truck', mass: 8500, power: 0.2e6, vmax: 23, vrev: 5, accel: 1.6, brake: 6, yawMax: 0.4, yawAtSpeed: 0.2, trackB: 1.9, cgH: 1.4,
+  wheelX: 1.0, wheelZ: [3.0, -2.2], wheelR: 0.5, rest: 0.5, up: 0.15, down: 0.15, zeta: 0.4, hp: 70, climb: 0.55, length: 8.4, width: 2.5, height: 3.6,
+};
+SPECS.semi = {
+  ...CIV, name: '18-Wheeler', mass: 30000, power: 0.45e6, vmax: 25, vrev: 4, accel: 0.9, brake: 5, yawMax: 0.28, yawAtSpeed: 0.12, trackB: 1.9, cgH: 1.5,
+  wheelX: 1.0, wheelZ: [7.6, 3.4, 2.1, -6.8, -8.1], wheelR: 0.5, rest: 0.5, up: 0.15, down: 0.15, zeta: 0.45, hp: 110, climb: 0.5, length: 19.6, width: 2.6, height: 4.1,
+};
+
 export function createVehicle(spec, x, z, heading, ground) {
   const n = spec.wheelZ.length;
   const st = {

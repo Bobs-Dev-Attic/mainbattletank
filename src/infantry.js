@@ -938,7 +938,7 @@ export class Soldier {
     const reach = this.rpg ? 450 : this.mg ? 800 : 600;
     let best = null, bd = reach;
     for (const u of g.units) {
-      if (!u.alive || u.side === this.side || u.inert) continue;
+      if (!u.alive || u.side === this.side || u.side === 'civ' || u.inert) continue;
       const d = Math.hypot(u.st.x - this.x, u.st.z - this.z);
       if (d < bd && g.seen(u, d, this.side, reach) && lineOfSight(this.ex, this.ey, this.ez, u.st.x, u.st.y + 1.5, u.st.z)) { best = u; bd = d; }
     }

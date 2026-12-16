@@ -153,7 +153,7 @@ export const CAMPAIGN_MISSIONS = {
   ds_breach: {
     name: 'THE BREACH',
     brief: '24 February 1991, G-Day. The engineers have cut the berm. Destroy the dug-in tanks and fighting vehicles behind it, then push north through the town to the objective.',
-    theatre: 'desert', weather: 'dusk', station: 'gunner', recon: 'plane', support: true,
+    theatre: 'desert', traffic: 0, weather: 'dusk', station: 'gunner', recon: 'plane', support: true,
     setup(g) {
       platoon(g, 0, -980, 0);
       for (const [x, z] of [[-1100, 900], [900, 1250], [1250, 250], [-1300, -200]]) { const f = g.effects.fireSource(x, groundHeight(x, z) + 2, z, 3.5, 'black'); f.far = true; }
@@ -181,7 +181,7 @@ export const CAMPAIGN_MISSIONS = {
   ds_storm: {
     name: 'SANDSTORM',
     brief: '26 February 1991. A Republican Guard brigade counterattacks out of a sandstorm. You can barely see 400 m: use the thermal sight (THM), which sees through the dust, and hold the line.',
-    theatre: 'desert', weather: 'sandstorm', station: 'gunner', recon: 'helo', support: true,
+    theatre: 'desert', traffic: 0, weather: 'sandstorm', station: 'gunner', recon: 'helo', support: true,
     setup(g) {
       platoon(g, 150, -520, 0.3, 3);
       g.squad.mode = 'hold'; g.squad.formation = 'line';
@@ -203,7 +203,7 @@ export const CAMPAIGN_MISSIONS = {
   ds_oilfield: {
     name: 'THE OIL FIELDS',
     brief: '27 February 1991. The retreating army has set the wells alight; the sky is black at noon. Clear the Guard tanks hiding among the burning wellheads.',
-    theatre: 'desert', weather: 'oilfires', station: 'gunner', recon: 'plane', support: true,
+    theatre: 'desert', traffic: 0, weather: 'oilfires', station: 'gunner', recon: 'plane', support: true,
     setup(g) {
       platoon(g, -350, -720, 0.5, 6);
       for (let k = 0; k < 12; k++) oilWell(g, -250 + rnd() * 1000, 50 + rnd() * 900);
@@ -426,7 +426,7 @@ export const CAMPAIGN_MISSIONS = {
   ca_steel: {
     name: 'STEEL RAIN',
     brief: 'The Guard has dug a company of tanks in along a ridge, and you have only a few rounds for the gun. Your battalion\'s 155 mm guns (Paladins, "Steel") are the answer: lase them from the commander\'s station (CDR) and call in ARTY. Artillery only.',
-    theatre: 'desert', weather: 'dusk', station: 'commander', support: { arty: 'paladin', air: [] },
+    theatre: 'desert', traffic: 0, weather: 'dusk', station: 'commander', support: { arty: 'paladin', air: [] },
     setup(g) {
       platoon(g, 0, -980, 0, 2);
       g.squad.mode = 'hold';
@@ -449,7 +449,7 @@ export const CAMPAIGN_MISSIONS = {
   ca_thunder: {
     name: 'ROLLING THUNDER',
     brief: 'A whole Guard battalion is massing in the open, tanks and troop carriers nose to tail, waiting for the order to attack. A single MLRS salvo, a dozen rockets over a wide patch, can break it up before it moves. Call in ARTY (the rocket launcher). MLRS only.',
-    theatre: 'desert', weather: 'dusk', station: 'commander', support: { arty: 'mlrs', air: [] },
+    theatre: 'desert', traffic: 0, weather: 'dusk', station: 'commander', support: { arty: 'mlrs', air: [] },
     setup(g) {
       platoon(g, 100, -980, 0, 2);
       g.squad.mode = 'hold';
@@ -482,7 +482,7 @@ export const CAMPAIGN_MISSIONS = {
   ca_hawg: {
     name: 'WARTHOG',
     brief: 'A counterattack, three waves of armour down the valley, and your platoon is thin. The A-10 is your answer: lase a target and call in AIR, and the Warthog walks its cannon through the column. Keep your laser on the spot as it comes in. A-10 only.',
-    theatre: 'desert', weather: 'dusk', station: 'commander', support: { arty: false, air: ['a10'] },
+    theatre: 'desert', traffic: 0, weather: 'dusk', station: 'commander', support: { arty: false, air: ['a10'] },
     setup(g) {
       platoon(g, 0, -560, 0, 3);
       g.squad.mode = 'hold'; g.squad.formation = 'line';
@@ -505,7 +505,7 @@ export const CAMPAIGN_MISSIONS = {
   ca_ghost: {
     name: 'NIGHTHAWK',
     brief: 'Night. An enemy command post, three command vehicles in a cluster in the town, is under tanks and guns. One F-117 can put a single 2,000 lb laser-guided bomb on it: lase the spot, call it in, and keep the laser on it till the bomb lands. Use the thermal sight (THM). F-117 only.',
-    theatre: 'desert', weather: 'night', station: 'gunner', support: { arty: false, air: ['f117'] },
+    theatre: 'desert', traffic: 0, weather: 'night', station: 'gunner', support: { arty: false, air: ['f117'] },
     setup(g) {
       platoon(g, 0, -820, 0, 2);
       g.squad.mode = 'hold';
