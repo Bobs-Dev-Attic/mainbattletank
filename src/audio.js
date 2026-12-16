@@ -193,6 +193,8 @@ function makeSynth() {
   synth.crow_caw = render(1.2, (t) => { const c = (u) => (u > 0 && u < 0.3 ? (Math.sign(Math.sin(TAU * (620 - u * 500) * u)) * 0.25 + noise() * 0.15) * Math.sin(Math.PI * u / 0.3) : 0); return c(t) + c(t - 0.5); });
   synth.flies_buzz = render(2.5, (t) => (Math.sin(TAU * (215 + Math.sin(t * 7) * 25) * t) * 0.25 + Math.sin(TAU * (330 + Math.sin(t * 5.3) * 40) * t) * 0.18) * (0.6 + 0.4 * Math.sin(t * 3.7)) * Math.min(1, t * 4, (2.5 - t) * 4) * 0.6);
   synth.deer_alarm = render(0.9, (t) => (t < 0.35 ? (noise() * 0.5 + Math.sin(TAU * (380 - t * 300) * t) * 0.35) * Math.sin(Math.PI * t / 0.35) : 0));
+  synth.bird_song = render(2.5, (t) => { let v = 0; for (let k = 0; k < 5; k++) { const u = t - 0.15 - k * 0.32; if (u > 0 && u < 0.22) v += Math.sin(TAU * (2800 + k * 260 + Math.sin(u * 60) * 300) * u) * 0.28 * Math.sin(Math.PI * u / 0.22); } return v; });
+  synth.squirrel_chatter = render(1.2, (t) => { let v = 0; for (let k = 0; k < 7; k++) { const u = t - k * 0.13; if (u > 0 && u < 0.05) v += (noise() * 0.35 + Math.sin(TAU * 1900 * u) * 0.3) * Math.sin(Math.PI * u / 0.05); } return v; });
   synth.boar_grunt = render(1.2, (t) => { const gr = (u) => (u > 0 && u < 0.25 ? (Math.sign(Math.sin(TAU * 95 * u)) * 0.3 + noise() * 0.3) * Math.sin(Math.PI * u / 0.25) : 0); return gr(t) + gr(t - 0.4) * 0.7 + gr(t - 0.7) * 0.5; });
   synth.dog_yelp = render(0.45, (t) => Math.sin(TAU * (1300 - t * 1500) * t) * 0.5 * Math.sin(Math.PI * Math.min(1, t / 0.4)));
   let cr1 = 0, cr2 = 0;

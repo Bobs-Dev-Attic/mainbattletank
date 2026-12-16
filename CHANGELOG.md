@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.44.0
+- The Balkan woods are alive. Songbirds sit in the tops of the trees and sing; they burst out in a
+  cloud at an engine, a gunshot or a blast, wheel over the wood for a while and settle in the trees
+  again when it is quiet. A tree that falls or burns sends its birds up.
+- Squirrels forage round the foot of the trees, sitting up to nibble, and dash for the trunk and run
+  up it, out of sight, when you come close. They come back down when it is quiet.
+- Two new sounds, bird_song and squirrel_chatter (placeholders until recorded). The roe deer and
+  wild boar were already there.
+
 ## 0.43.0
 - Supply points. Desert Storm (The Breach, The Oil Field), The High Pass and Operation Magistral
   now start with one of ours behind your lines: a supply truck, an armed Humvee, and engineers and

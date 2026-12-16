@@ -64,6 +64,8 @@ export const SOUNDS = [
   { id: 'crow_caw', sec: 1.2, prompt: 'a carrion crow cawing twice, harsh, outdoors, some distance away' },
   { id: 'flies_buzz', sec: 2.5, prompt: 'a swarm of flies buzzing close by, droning and darting, outdoors, quiet background' },
   { id: 'deer_alarm', sec: 1, prompt: 'a roe deer barking in alarm, a single hoarse gruff bark, forest edge, some distance away' },
+  { id: 'bird_song', sec: 2.5, since: '0.44.0', prompt: 'a songbird singing a short bright trill and chirps in a forest, close, quiet background of leaves' },
+  { id: 'squirrel_chatter', sec: 1.2, since: '0.44.0', prompt: 'a squirrel chattering and scolding, rapid dry clicking chirps, forest, close' },
   { id: 'boar_grunt', sec: 1.2, prompt: 'a wild boar grunting and snorting while rooting in leaves, low guttural, close, forest' },
   { id: 'dog_yelp', sec: 0.6, prompt: 'dog yelping in pain once, sharp high cry, outdoors' },
   { id: 'crowd_shouting', sec: 4, prompt: 'angry crowd of men shouting and jeering in a city street, many voices, no clear words, outdoors' },
