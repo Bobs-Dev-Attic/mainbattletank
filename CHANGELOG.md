@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.37.1
+- Calling in artillery (or an air strike) from the PLATOON map now marks the point you picked
+  with a target crosshair the moment you tap, and it stays on the map with the strike's state
+  (LAYING, SHOT, INBOUND, RUN IN, BOMB AWAY…) until it's done.
+
 ## 0.37.0
 - The river freezes in hard cold. Below about -2°C the Balkan river is covered in ice, thicker the
   colder it gets (about 6 cm at -2, 60 cm at -11), and you can drive and walk on it.

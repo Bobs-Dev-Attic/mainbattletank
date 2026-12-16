@@ -358,6 +358,14 @@ export class Support {
   }
 
   /** For the sights' cues and the platoon map. */
+  /** The spots of strikes under way, for the platoon map: { x, z, label }. */
+  targets() {
+    const out = [];
+    if (this.enabled && this.arty && this.arty.spot && this.arty.state !== 'ready' && this.arty.state !== 'reload') out.push({ x: this.arty.spot.x, z: this.arty.spot.z, label: `${this.bat.name} · ${STATE[this.arty.state] || this.arty.state}`, color: '#ff6a2a' });
+    if (this.enabled && this.air && this.air.spot && this.air.state !== 'ready') out.push({ x: this.air.spot.x, z: this.air.spot.z, label: `${AIRCRAFT[this.air.type].name} · ${STATE[this.air.state] || this.air.state}`, color: '#ffd24a' });
+    return out;
+  }
+
   marks() {
     return this.rings.map((m) => ({ x: m.userData.x, y: m.userData.y + 4, z: m.userData.z, r: m.userData.r, color: m.userData.color, label: m.userData.label }));
   }
