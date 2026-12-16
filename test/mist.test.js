@@ -15,3 +15,18 @@ describe('mist', () => {
     expect(WEATHER.densefog.see).toBeLessThan(WEATHER.mist.see);
   });
 });
+
+describe('mist and the thermal sight', () => {
+  it('can be hidden for the heat picture and shown again', async () => {
+    const { Mist } = await import('../src/mist.js');
+    const m = new Mist({ remove() {} }, 'high');
+    m.level = 1;
+    m.puffs = [{ sprite: { visible: true } }, { sprite: { visible: true } }];
+    m.show(false);
+    expect(m.puffs.every((p) => !p.sprite.visible)).toBe(true);
+    m.show(true);
+    expect(m.puffs.every((p) => p.sprite.visible)).toBe(true);
+    m.level = 0; m.show(false); // no mist about: nothing to touch
+    expect(m.puffs.every((p) => p.sprite.visible)).toBe(true);
+  });
+});

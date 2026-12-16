@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.56.0
+- Mist and the sights. The banks of ground mist no longer show in the thermal views (white-hot
+  and heat map): heat shows through mist, so a man standing in a mist-filled valley is as plain as
+  on a clear night. The light-amplifying sights (green and blue) still see the mist, as they would.
+
 ## 0.55.0
 - Cattle and herdsmen. Cows (black and white, brown or dark) graze round the villages of Somalia
   and the Balkans, and sheep now graze the Balkan hills as well. They are slow, easily stampeded
