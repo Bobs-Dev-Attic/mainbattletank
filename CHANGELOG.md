@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.22.0
+- Bomb cam. When an F-117 drops its laser-guided bomb, a window opens at the top of the screen
+  with the weapon's own video as it falls: grainy black and white, crosshairs on the laser spot,
+  time to impact, height and laser status ticking down, the ground rushing up until it hits. Then
+  a white flash and the picture breaks up into static.
+- Take your laser off the spot and the picture drifts off the target with the bomb (the readout
+  flashes NO LSR), and it lands where it's drifted to.
+
 ## 0.21.1
 - Wild dogs get out of the way. A dog in the path of a vehicle bearing down on it now breaks
   across, well clear of the tracks, before it arrives (earlier for faster vehicles) and barks as it
