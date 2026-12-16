@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.29.0
+- The desert is a desert. SAND DUNES roll across the open ground either side of the valley: long
+  crests with a gentle windward slope and a steep slip face, up to eight metres high, easy going
+  for a tank but good at hiding one. (The town and the gunnery range stay flat.)
+- HEAT HAZE: on a clear hot day the far ground wobbles and shimmers under the horizon, more the
+  farther away it is, and out at the horizon patches of MIRAGE ripple along it, pale blue like
+  water with the sky in it. It fades in the dusk and the oil smoke, and is off in storms, fog,
+  rain and at night. (Not on the LOW graphics setting; the thermal sight sees straight through it.)
+- DUST DEVILS: tall spinning columns of dust wander across the desert on clear days, throwing up
+  dust at their foot and whirling leaves, fronds and scraps up into the sky. Harmless, and a good
+  way to spot the wind.
+
 ## 0.28.0
 - Trees are alive. Palms, pines and broadleaf trees sway in the wind: the crown leans downwind and
   the leaves and fronds flutter, harder in a gust and much harder in a storm, a sandstorm or a

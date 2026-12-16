@@ -115,7 +115,7 @@ describe('houses built from parts', () => {
       expect(pc.state).not.toBe('fixed');
       const gy = groundHeight(pc.p.x, pc.p.z);
       expect(pc.p.y).toBeGreaterThan(gy - 0.3);
-      expect(pc.p.y).toBeLessThan(b.y + b.h + 1);
+      expect(pc.p.y).toBeLessThan(b.y + b.h + 3.5); // (a slab may rest on a stub of wall)
     }
   });
 

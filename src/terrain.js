@@ -32,6 +32,19 @@ function fbm(x, z, seed, oct) {
 
 // ---- the theatres' ground ------------------------------------------------------------------
 
+/** Sand dunes: long crests across the wind, each with a gentle windward slope and a steeper slip
+ *  face, bent and broken up by noise, in patches. Gone from the valley floor where the town and the
+ *  range are. Crests are 160 m apart and up to 8 m high: easy going for a tank, but they hide one. */
+function dunes(x, z, valley) {
+  const c = Math.cos(0.5), s = Math.sin(0.5);
+  const u = (x * c + z * s) / 160, w = (-x * s + z * c) / 260;
+  const f = u + (fbm(x / 300 + 4, z / 300, 31, 2) - 0.5) * 3 + Math.sin(w * 2.1) * 0.8;
+  const t = f - Math.floor(f);
+  const saw = t < 0.72 ? Math.pow(t / 0.72, 1.3) : 1 - (t - 0.72) / 0.28; // long rise, short fall
+  const patch = smooth(Math.min(1, Math.max(0, (fbm(x / 900 + 2, z / 900, 37, 2) - 0.3) / 0.18)));
+  return saw * 8 * patch * Math.pow(1 - valley, 1.5);
+}
+
 /** The desert: rolling steppe with ridges and wadis, a long flat valley down the middle. */
 function desertHeight(x, z) {
   const s = 7;
@@ -43,7 +56,7 @@ function desertHeight(x, z) {
   const v = Math.exp(-((x * 0.0012) ** 2) - ((z * 0.0007) ** 2) * 0.25);
   let h = base + ridge * (1 - v * 0.9) + bumps * (1 - v * 0.6);
   h = h * (1 - v * 0.92) + v * 2;
-  return h + edges(x, z, true);
+  return h + dunes(x, z, v) + edges(x, z, true);
 }
 
 /** A coast: a low sandy plain for the city, dunes inland to the north, the sea to the south. */
