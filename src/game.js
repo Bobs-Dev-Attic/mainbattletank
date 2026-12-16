@@ -17,6 +17,8 @@ import { Thrown, throwVelocity } from './thrown.js';
 import { Scavengers } from './scavengers.js';
 import { TrackMarks } from './trackmarks.js';
 import { Precip } from './weather.js';
+import { HeatPass } from './heat.js';
+import { Devils } from './devils.js';
 import { WEATHER } from './theatres.js';
 import { Physics, physicsReady } from './physics.js';
 import { Squad } from './squad.js';
@@ -61,6 +63,7 @@ export class Game {
     this.tracks = world.tracks = new TrackMarks(world.scene, settings().quality);
     this.prints = world.prints = new TrackMarks(world.scene, settings().quality, { boot: true });
     this.precip = world.precip = new Precip(world.scene, settings().quality);
+    this.devils = world.devils = new Devils(world, settings().quality);
     this.thrown = new Thrown(this);
     this.scav = new Scavengers(this);
     this.phys = world.phys = physicsReady() ? new Physics(world.scene, settings().quality) : null;
@@ -91,6 +94,7 @@ export class Game {
     this.tracks = world.tracks ||= new TrackMarks(world.scene, settings().quality);
     this.prints = world.prints ||= new TrackMarks(world.scene, settings().quality, { boot: true });
     this.precip = world.precip ||= new Precip(world.scene, settings().quality);
+    this.devils = world.devils ||= new Devils(world, settings().quality);
     this.phys = world.phys ||= physicsReady() ? new Physics(world.scene, settings().quality) : null;
     if (this.phys) this.phys.host = this;
   }
@@ -114,6 +118,7 @@ export class Game {
     this.tracks.clear();
     this.prints.clear();
     this.precip.set(null);
+    this.devils.set(null);
     if (this.phys) this.phys.clear();
     this.world.reset();
     this.player = null;
@@ -269,6 +274,7 @@ export class Game {
     this.weather = wk ? WEATHER[wk] : null;
     this.world.setWeather(this.weather);
     this.precip.set(this.weather);
+    this.devils.set(this.weather);
     this.world.treefx.attach(this);
     for (const f of this.world.fires) this.effects.fireSource(f.x, f.y, f.z, f.size, f.smoke);
     // each mission's own state starts afresh
@@ -402,6 +408,7 @@ export class Game {
     this.prints.update(dt);
     this.precip.update(dt, this);
     this.world.treefx.update(dt, this.camera.position);
+    this.devils.update(dt, this);
     this.cameraUpdate(dt);
     // sound
     const inside = c.view === 'inside' && c.station !== 'squad' && c.station !== 'loader';
@@ -1434,7 +1441,10 @@ export class Game {
     const el = this.renderer.domElement;
     const want = sight ? 'grayscale(1) contrast(1.25)' : '';
     if (el.style.filter !== want) el.style.filter = want;
+    // heat haze and mirage: a hot desert day (the scene goes through a texture to get them)
+    const heat = sight || settings().quality === 'low' ? 0 : (this.world.T.heat || 0) * (this.weather ? this.weather.heat || 0 : 1);
     if (sight) this.drawThermal(this.camera);
+    else if (heat > 0) (this.heatPass ||= new HeatPass(this.renderer, settings().quality)).render(this.world.scene, this.camera, performance.now() / 1000, heat);
     else this.renderer.render(this.world.scene, this.camera);
     this.bombcam.render(this.renderer);
   }

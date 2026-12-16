@@ -4,7 +4,7 @@
 export const THEATRES = {
   // the desert of the training area, the battles and Desert Storm
   desert: {
-    terrain: 'desert', name: 'DESERT',
+    terrain: 'desert', name: 'DESERT', heat: 1, devils: 3,
     ground: { a: '#c9ad78', b: '#bda06b', low: '#a59a68', rock: '#9b8464', road: '#a68a62', crest: '#d6bd8c' },
     sky: { top: '#5f8cbf', horizon: '#d8cdb4' }, fog: { color: '#cdbfa2', near: 300, far: 2300 },
     hemi: ['#e4ecf4', '#8a7450', 1.25], sun: ['#fff0d8', 2.7],
@@ -72,7 +72,7 @@ export const WEATHER = {
   // fog lying in the valley in the morning
   fog: { gale: 0.4, fog: { color: '#c6cbcc', near: 12, far: 320 }, sun: 0.5, hemi: 1.0, sky: ['#bfc5c7', '#c6cbcc'], see: 0.25, thermalFar: 4 },
   sandstorm: { gale: 3, fog: { color: '#b49a72', near: 20, far: 420 }, sun: 0.45, hemi: 0.8, sky: ['#b49a72', '#b49a72'], dust: 1, see: 0.3, thermalFar: 4 },
-  oilfires: { fog: { color: '#6f655a', near: 120, far: 1300 }, sun: 0.4, hemi: 0.65, sky: ['#2e2b28', '#7c7064'] },
+  oilfires: { heat: 0.35, fog: { color: '#6f655a', near: 120, far: 1300 }, sun: 0.4, hemi: 0.65, sky: ['#2e2b28', '#7c7064'] },
   // rain: a grey wet day; the ground darkens, sand and dirt go to mud, and the rain hisses on the hull
   rain: { gale: 1.6, fog: { color: '#8b949a', near: 60, far: 950 }, sun: 0.4, hemi: 0.9, sky: ['#6d767c', '#9aa2a6'], precip: 'rain', amt: 0.65, wet: 1, wind: [-3, -1], see: 0.7, thermalFar: 2.5 },
   // a thunderstorm: black cloud, lashing rain, lightning and the thunder after it
@@ -82,5 +82,5 @@ export const WEATHER = {
   // a blizzard: the wind up, the snow driving past, a hundred metres of view
   blizzard: { gale: 3.2, fog: { color: '#d3d8dc', near: 15, far: 380 }, sun: 0.5, hemi: 1.05, sky: ['#bcc4ca', '#d3d8dc'], precip: 'snow', amt: 1, snow: 1, wind: [9, 4], see: 0.35, thermalFar: 4 },
   overcast: { fog: { color: '#a9b0b2', near: 200, far: 1500 }, sun: 0.55, hemi: 1.05, sky: ['#8f99a3', '#b4b9ba'] },
-  dusk: { fog: { color: '#a07d62', near: 200, far: 1400 }, sun: 0.6, hemi: 0.8, sky: ['#3e4e73', '#d08a5a'] },
+  dusk: { heat: 0.5, fog: { color: '#a07d62', near: 200, far: 1400 }, sun: 0.6, hemi: 0.8, sky: ['#3e4e73', '#d08a5a'] },
 };
