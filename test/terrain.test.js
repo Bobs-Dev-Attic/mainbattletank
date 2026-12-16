@@ -77,4 +77,14 @@ describe('river ice', () => {
     ICE.on = false; ICE.broken.clear();
     expect(riverLevel(z)).toBeGreaterThan(bed);
   });
+  it('craters are bowls with a rim, and the great dunes stand tall', async () => {
+    const T = await import('../src/terrain.js');
+    T.setTerrain('desert');
+    const cs = T.craters();
+    expect(cs.length).toBeGreaterThan(10);
+    for (const c of cs) { expect(c.r).toBeGreaterThan(10); }
+    let mx = 0;
+    for (let x = -1400; x <= 1400; x += 50) for (let z = -1400; z <= 1400; z += 50) mx = Math.max(mx, T.groundHeight(x, z));
+    expect(mx).toBeGreaterThan(30);
+  });
 });

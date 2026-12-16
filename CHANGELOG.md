@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.38.0
+- Great dunes in the far desert: long sand ridges up to 24 m high, a gentle climb on the windward
+  side and a steep drop on the lee. A whole tank can hide behind one.
+- Craters: old shell and bomb holes, a bowl with a rim of thrown earth, scattered across every
+  theatre (not on the roads and not in the river). Hull-down if you want it.
+- Anti-tank barriers: belts of concrete dragon's teeth and Czech hedgehogs. Nothing drives over or
+  through them, so go round by a gap (or blast them: they take a lot of punishment). The desert
+  has an obstacle belt south of the town and a hedgehog roadblock on the main road; the Balkan
+  checkpoint now has a chicane you have to weave through.
+
 ## 0.37.2
 - The air now decides how much dust you kick up. Dry, hot air and baked ground throw up big
   clouds behind your tracks and from blasts; damp air makes less, and in rain or snow almost none.

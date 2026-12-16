@@ -1519,7 +1519,14 @@ export class Game {
         }
       }
       if (b) {
-        if (b.wall && this.phys && Math.abs(A.speed) > 1.5) {
+        if (b.barrier) {
+          // anti-tank barriers: nothing drives over or through them, it has to go round
+          const back = Math.sign(A.speed) || 1;
+          A.x -= Math.sin(A.heading) * back * Math.max(0.4, Math.abs(A.speed) * dt * 1.8);
+          A.z -= Math.cos(A.heading) * back * Math.max(0.4, Math.abs(A.speed) * dt * 1.8);
+          if (Math.abs(A.speed) > 2 && a === this.player) { this.crew.shake = 0.5; play('crush', { vol: 0.6 }); }
+          A.speed *= -0.2;
+        } else if (b.wall && this.phys && Math.abs(A.speed) > 1.5) {
           // driving into a wall: it turns to brickwork, and the hull ploughs the bricks out ahead
           const f = Math.sign(A.speed), fx = Math.sin(A.heading) * f, fz = Math.cos(A.heading) * f;
           this.wallBreak(b, new THREE.Vector3(A.x + fx * a.spec.length * 0.5, A.y + 1, A.z + fz * a.spec.length * 0.5), 0, { x: fx * Math.abs(A.speed) * 1.5, z: fz * Math.abs(A.speed) * 1.5 });
