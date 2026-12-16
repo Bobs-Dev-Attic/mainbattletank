@@ -62,7 +62,7 @@ SPECS.pickup = {
   wheelX: 0.86, wheelZ: [1.6, -1.4], wheelR: 0.38, rest: 0.38, up: 0.15, down: 0.15, zeta: 0.4, hp: 40, climb: 0.5, length: 5.3, width: 2.0, height: 1.8,
 };
 SPECS.humvee = {
-  ...CIV, name: 'Humvee', mass: 2600, power: 0.14e6, vmax: 29, vrev: 6, accel: 3, brake: 7, yawMax: 0.5, yawAtSpeed: 0.3, trackB: 1.8, cgH: 0.75,
+  ...CIV, turretRate: 2.2, gunRate: 1.4, gunMin: -0.2, gunMax: 0.9, name: 'Humvee', mass: 2600, power: 0.14e6, vmax: 29, vrev: 6, accel: 3, brake: 7, yawMax: 0.5, yawAtSpeed: 0.3, trackB: 1.8, cgH: 0.75,
   wheelX: 0.95, wheelZ: [1.45, -1.45], wheelR: 0.4, rest: 0.4, up: 0.15, down: 0.15, zeta: 0.4, hp: 55, climb: 0.6, length: 4.7, width: 2.2, height: 1.9,
 };
 SPECS.boxtruck = {

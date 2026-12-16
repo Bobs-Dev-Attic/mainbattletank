@@ -4,6 +4,7 @@
 import { groundHeight, FLATS, bridges, bridgeLocal } from './terrain.js';
 import { hitBuilding, collapse } from './world.js';
 import { Parts, PAINT, box, cyl } from './geom.js';
+import { alliedColumn, driveColumn } from './allies.js';
 import { townsfolk as desertFolk, platoon as platoonAt, enemy, squadOf, aliveRed, playerDead, mmss, radioCall } from './missions.js';
 
 const rnd = Math.random;
@@ -156,6 +157,7 @@ export const CAMPAIGN_MISSIONS = {
     theatre: 'desert', traffic: 0, weather: 'dusk', station: 'gunner', recon: 'plane', support: true,
     setup(g) {
       platoon(g, 0, -980, 0);
+      g.addDepot(-70, -1040, 0);
       for (const [x, z] of [[-1100, 900], [900, 1250], [1250, 250], [-1300, -200]]) { const f = g.effects.fireSource(x, groundHeight(x, z) + 2, z, 3.5, 'black'); f.far = true; }
       // the dug-in line: hulls down, turrets south
       // the dug-in line: hulls down, turrets south, holding their fire till we close or they're found
@@ -206,6 +208,7 @@ export const CAMPAIGN_MISSIONS = {
     theatre: 'desert', traffic: 0, weather: 'oilfires', station: 'gunner', recon: 'plane', support: true,
     setup(g) {
       platoon(g, -350, -720, 0.5, 6);
+      g.addDepot(-420, -770, 0.5);
       for (let k = 0; k < 12; k++) oilWell(g, -250 + rnd() * 1000, 50 + rnd() * 900);
       for (let k = 0; k < 6; k++) {
         const x = -150 + rnd() * 800, z = 150 + rnd() * 700;
@@ -346,12 +349,15 @@ export const CAMPAIGN_MISSIONS = {
 
   yu_convoy: {
     name: 'THE VALLEY ROAD',
-    brief: 'Bosnia, 1996. Escort the aid convoy (four white trucks) up the valley road to the village. Ambushes are likely; the trucks halt when armour is close ahead. Two must get through.',
+    brief: 'Bosnia, 1996. Escort the aid convoy (four white trucks) up the valley road to the village. Two of our armed Humvees go with it. Ambushes are likely; the trucks halt when armour is close ahead. Two must get through.',
     theatre: 'balkans', weather: 'overcast', station: 'commander', recon: 'scouts', support: true,
     setup(g) {
       platoon(g, 0, -1010, 0, 2);
       g.road = [[0, -700], [10, -380], [-40, -100], [-170, 120]];
       g.trucks = [];
+      // two of our armed Humvees go with them, one in front and one behind
+      g.escort = [...alliedColumn(g, g.road, 7, -1018, 0, [{ kind: 'humvee', armed: true, name: 'ESCORT 1' }]), ...alliedColumn(g, g.road, 7, -1150, 0, [{ kind: 'humvee', armed: true, name: 'ESCORT 2' }])];
+      g.eState = {};
       for (let i = 0; i < 4; i++) {
         const u = g.addUnit('truck', 'blue', 4, -1050 - i * 22, 0, `AID ${i + 1}`);
         u.convoy = true; u.aiGuns = false; u.model.turret.visible = false; u.roadI = 0;
@@ -384,6 +390,7 @@ export const CAMPAIGN_MISSIONS = {
         u.dest = danger ? null : { x: w[0], z: w[1], speed: 0.42 };
         u.aiDrives = true;
       });
+      driveColumn(g, g.escort, g.road, g.eState, 0.45);
       const there = alive.filter((u) => dist(u.st, FLATS[0]) < 80).length;
       if (there >= 2) return { win: true, text: `${there} trucks reached the village. The aid gets through.` };
       return null;
@@ -611,6 +618,7 @@ export const CAMPAIGN_MISSIONS = {
     theatre: 'balkans', weather: 'snow', station: 'gunner', recon: 'drone', support: true,
     setup(g) {
       platoon(g, -20, 760, Math.PI, 3);
+      g.addDepot(-70, 690, Math.PI);
       g.squad.mode = 'hold'; g.squad.formation = 'line';
     },
     update(g, dt) {
@@ -745,6 +753,7 @@ export const CAMPAIGN_MISSIONS = {
     theatre: 'afghanistan', weather: 'snow', station: 'gunner', recon: 'drone', support: true,
     setup(g) {
       platoon(g, 0, -760, 0, 6);
+      g.addDepot(-60, -820, 0);
       for (const [k, x, z] of [['enemyTank', -70, 70], ['enemyTank', 80, 90], ['enemyTank', 10, 140], ['ifv', -110, 20], ['ifv', 120, 30], ['ifv', -20, 20]]) enemy(g, k, x, z, null, Math.PI).holdFire = true;
       enemy(g, 'truck', 60, 60, null, Math.PI, { variant: 'zu23' }).holdFire = true;
       enemy(g, 'truck', -60, 100, null, Math.PI, { variant: 'hmg' }).holdFire = true;

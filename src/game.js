@@ -21,6 +21,7 @@ import { HeatPass } from './heat.js';
 import { Devils } from './devils.js';
 import { Trains } from './railway.js';
 import { Traffic } from './traffic.js';
+import { Depot } from './allies.js';
 import { knockOff, tidy } from './breakage.js';
 import { WEATHER } from './theatres.js';
 import { Physics, physicsReady } from './physics.js';
@@ -67,7 +68,7 @@ export class Game {
     window.addEventListener('resize', () => { this.camera.aspect = innerWidth / innerHeight; this.camera.updateProjectionMatrix(); });
     this.effects = world.fx = new Effects(world.scene, settings().quality, world.buildings.length > 120);
     this.combat = new Combat(this);
-    this.units = []; this.soldiers = []; this.tossed = []; this.dogs = []; this.hinds = [];
+    this.units = []; this.soldiers = []; this.tossed = []; this.dogs = []; this.hinds = []; this.depots = [];
     this.gibs = world.gibs = new Gibs(world.scene, this.effects);
     this.tracks = world.tracks = new TrackMarks(world.scene, settings().quality);
     this.prints = world.prints = new TrackMarks(world.scene, settings().quality, { boot: true });
@@ -138,6 +139,7 @@ export class Game {
     this.devils.set(null);
     this.trains.reset();
     this.traffic.clear();
+    this.depots = [];
     this.recon.clear();
     this.ice.clear();
     this.fixers.clear();
@@ -153,8 +155,10 @@ export class Game {
     return u;
   }
   /** An enemy Mi-24 Hind helicopter (hind.js). */
+  /** A supply point of our own, where a stopped tank is repaired and rearmed (allies.js). */
+  addDepot(x, z, h, left) { const d = new Depot(this, x, z, h, left); this.depots.push(d); return d; }
   addHind(x, z, o) { const h = new Hind(this, x, z, o); this.hinds.push(h); return h; }
-  addSoldier(x, z, rpg, o) { const s = new Soldier(this, x, z, rpg, 'red', o); this.soldiers.push(s); return s; }
+  addSoldier(x, z, rpg, o) { const s = new Soldier(this, x, z, rpg, (o && o.side) || 'red', o); this.soldiers.push(s); return s; }
   addCivilian(x, z, o = {}) { const s = new Soldier(this, x, z, false, 'civ', { outfit: 'civ', ...o, civ: true }); this.soldiers.push(s); return s; }
   /** Wild dogs in every town and village: a pack or two in each cluster of houses the mission
    *  hasn't already given dogs, none right by the tank at the start. */
@@ -312,6 +316,10 @@ export class Game {
     this.civAt = {};
     for (const k of ['wave', 'waveI', 'waveT', 'pushed', 'lineAwake', 'halted', 'wps', 'wpI', 'site', 'trucks', 'road', 'timeLimit']) this[k] = undefined;
     this.mission.setup(this);
+    if (this.depots.length) {
+      const m0 = this.mission.marks;
+      this.mission = { ...this.mission, marks: (q) => [...(m0 ? m0(q) : []), ...q.depots.map((d) => d.mark())] };
+    }
     this.traffic.reset(this.mission.traffic ?? this.world.T.traffic ?? 0);
     if (!this.player) throw new Error('mission made no player');
     this.strays();
@@ -516,6 +524,7 @@ export class Game {
     if (P.alive && !this.after) this.crewStations(dt, inp);
     else if (P.alive) { P.aiDrives = true; P.aiGuns = true; P.holdFire = false; } // the crew carries on without us
     this.traffic.update(dt);
+    for (const d of this.depots) d.update(dt);
     for (const u of this.units) u.update(dt);
     for (const h of this.hinds) h.update(dt);
     for (const s of this.soldiers) s.update(dt);
@@ -1104,6 +1113,12 @@ export class Game {
         this.score -= 150;
         if (this.time - (this.roeAt ?? -99) > 8) { this.roeAt = this.time; this.say('CIVILIAN CASUALTIES! CHECK FIRE!', 'radio'); }
       }
+      return;
+    }
+    if (s.side === 'blue') {
+      // one of ours: shooting our own side is a crime
+      if (by && by.side === 'blue') { this.score -= 250; if (this.time - (this.roeAt ?? -99) > 8) { this.roeAt = this.time; this.say('FRIENDLY FIRE! CHECK FIRE!', 'radio'); } }
+      else this.radioCall('A SUPPORT SOLDIER IS DOWN!', null);
       return;
     }
     this.kills.soldier++;

@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.43.0
+- Supply points. Desert Storm (The Breach, The Oil Field), The High Pass and Operation Magistral
+  now start with one of ours behind your lines: a supply truck, an armed Humvee, and engineers and
+  medics. Stop within about 35 m, with no enemy close and nobody firing on you, and they come
+  over and mend the hull and the tracks and the turret drive, and refill the main gun's rounds and
+  the machine guns. Each supply point serves three times, and shows on the map in blue.
+- Allied armed Humvees (a .50 on a ring mount) escort the aid trucks in The Valley Road, one in
+  front and one behind, and halt with the column when armour is close ahead.
+- Shooting our own side now costs you: friendly fire on a support soldier takes 250 points and a
+  CHECK FIRE; the radio calls it when one of them goes down.
+
 ## 0.42.0
 - Road traffic. Pickups, box trucks, 18-wheelers (dry vans, fuel tankers and flatbeds hauling
   containers) and Humvees now drive the roads and highways, on the right, braking for what is in
