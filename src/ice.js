@@ -4,7 +4,7 @@
 // break it up too. A broken tile is open water again, so whatever was on it goes in. The ground
 // under the ice is raised to it in terrain.js (ICE) so vehicles and men stand on it.
 import * as THREE from 'three';
-import { ICE, TILE, iceKey, riverX, riverLevel, RIVER_HALF, iceAt, terrainId } from './terrain.js';
+import { ICE, TILE, iceKey, riverX, riverLevel, RIVER_HALF, iceAt, terrainId, LAKES, lakeNorm, waterLevel } from './terrain.js';
 import { play } from './audio.js';
 
 /** Ice thickness (m) the cold makes: none above -2 °C. */
@@ -43,7 +43,7 @@ export class Ice {
   set(thick) {
     this.clear();
     const g = this.game;
-    if (!g.world.T.river || terrainId() !== 'hills' || thick <= 0.03) return;
+    if (terrainId() !== 'hills' || thick <= 0.03) return;
     this.thick = thick;
     ICE.on = true;
     const pts = [];
@@ -54,12 +54,22 @@ export class Ice {
         if (Math.abs(xc - riverX(zc)) < RIVER_HALF) pts.push([xc, zc]);
       }
     }
+    // and the lakes: every tile whose middle is inside one
+    for (const L of LAKES) {
+      const R = Math.max(L.rx, L.rz);
+      for (let tz = Math.floor((L.z - R) / TILE); tz <= Math.ceil((L.z + R) / TILE); tz++) {
+        for (let tx = Math.floor((L.x - R) / TILE); tx <= Math.ceil((L.x + R) / TILE); tx++) {
+          const xc = (tx + 0.5) * TILE, zc = (tz + 0.5) * TILE;
+          if (lakeNorm(L, xc, zc) < 0.96) pts.push([xc, zc, L.level]);
+        }
+      }
+    }
     const geo = new THREE.PlaneGeometry(TILE, TILE).rotateX(-Math.PI / 2);
     const mat = new THREE.MeshLambertMaterial({ color: 0xffffff, map: crackTexture(), transparent: true, opacity: 0.93 });
     const mesh = new THREE.InstancedMesh(geo, mat, pts.length);
     const m = new THREE.Matrix4(), col = new THREE.Color();
-    pts.forEach(([x, z], i) => {
-      m.makeTranslation(x, riverLevel(z) + 0.06, z);
+    pts.forEach(([x, z, lv], i) => {
+      m.makeTranslation(x, (lv ?? riverLevel(z)) + 0.06, z);
       mesh.setMatrixAt(i, m);
       mesh.setColorAt(i, col.setHSL(0.55, 0.3, 0.86 + ((i * 2654435761) % 100) / 1400));
       this.index.set(iceKey(x, z), i);
@@ -93,7 +103,7 @@ export class Ice {
     }
     if (n) {
       this.mesh.instanceMatrix.needsUpdate = true;
-      const g = this.game, y = riverLevel(z) + 0.1;
+      const g = this.game, y = (waterLevel(x, z) ?? riverLevel(z)) + 0.1;
       g.effects.splash(x, y, z, 0, 0, 1.2 + Math.min(2, n * 0.1));
       g.effects.bricksFrom({ x, y, z }, '#dbe9ef', Math.min(14, 3 + n), 6, null, 0.12);
       play('ice_crack', { at: { x, y, z }, ref: 60, vol: 1 });
@@ -103,7 +113,7 @@ export class Ice {
 
   /** An explosion: it breaks ice up to its size (thicker ice takes a bigger one). */
   blast(P, r, dmg) {
-    if (!this.mesh || Math.abs(P.y - riverLevel(P.z)) > 4) return;
+    if (!this.mesh || Math.abs(P.y - (waterLevel(P.x, P.z) ?? -999)) > 4) return;
     if (dmg * r < this.thick * 350) return;
     this.breakAt(P.x, P.z, Math.min(r, 8 + this.thick * 6) * 0.8);
   }

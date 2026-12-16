@@ -341,8 +341,8 @@ export class Game {
     play('engine_start', { vol: 0.8 });
     this.say(this.mission.brief.split('.')[0].toUpperCase() + '.', 'radio');
     const C = this.climate;
-    if (C.temp <= -5) setTimeout(() => this.running && this.say(`CREW: ${C.temp}°C OUT THERE. KEEP MOVING OR THE ENGINE WILL FREEZE.${this.ice.thick > 0 ? ' THE RIVER IS FROZEN, ' + Math.round(this.ice.thick * 100) + ' CM OF ICE.' : ''}`), 4000);
-    else if (this.ice.thick > 0 && C.temp > -5) setTimeout(() => this.running && this.say(`CREW: THE RIVER HAS FROZEN, ABOUT ${Math.round(this.ice.thick * 100)} CM OF ICE. DON'T TRUST IT.`), 4000);
+    if (C.temp <= -5) setTimeout(() => this.running && this.say(`CREW: ${C.temp}°C OUT THERE. KEEP MOVING OR THE ENGINE WILL FREEZE.${this.ice.thick > 0 ? ' THE RIVER AND THE LAKES ARE FROZEN, ' + Math.round(this.ice.thick * 100) + ' CM OF ICE.' : ''}`), 4000);
+    else if (this.ice.thick > 0 && C.temp > -5) setTimeout(() => this.running && this.say(`CREW: THE RIVER AND THE LAKES HAVE FROZEN, ABOUT ${Math.round(this.ice.thick * 100)} CM OF ICE. DON'T TRUST IT.`), 4000);
     else if (C.temp >= 38) setTimeout(() => this.running && this.say(`CREW: ${C.temp}°C. WATCH THE ENGINE TEMPERATURE.`), 4000);
     else if (C.vis < 0.75) setTimeout(() => this.running && this.say(`CREW: ${C.hum}% HUMIDITY. THE AIR IS THICK, VISIBILITY IS DOWN.`), 4000);
   }

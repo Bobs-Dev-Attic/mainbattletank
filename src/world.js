@@ -3,7 +3,7 @@
 // a Balkan village: city.js) whose houses fall down when shot or driven into, scrub and trees that
 // tanks flatten, rocks, the assembly area and the gunnery range.
 import * as THREE from 'three';
-import { WORLD, GRID, groundHeight, groundNormal, vertexHeight, FLATS, setTerrain, riverX, fordAt, FORDS, bridges } from './terrain.js';
+import { WORLD, GRID, groundHeight, groundNormal, vertexHeight, FLATS, setTerrain, riverX, fordAt, FORDS, bridges, LAKES, lakeIn } from './terrain.js';
 import { surfaceKind } from './ground.js';
 import { Parts, PAINT, box, cyl, loft } from './geom.js';
 import { trackLines, RoadTracks } from './roadtracks.js';
@@ -11,7 +11,7 @@ import { buildHighways, buildRails } from './railway.js';
 import { buildBarriers } from './barriers.js';
 import { THEATRES } from './theatres.js';
 import { TreeFx, TREE_MAT } from './treefx.js';
-import { buildCity, cityClutter, buildVillage, forest, river, riverLevel, RIVER_HALF, streams, nearStream, sea, wallSet, setWall, bridgeModels } from './city.js';
+import { buildCity, cityClutter, buildVillage, forest, river, lakes, riverLevel, RIVER_HALF, streams, nearStream, sea, wallSet, setWall, bridgeModels } from './city.js';
 
 const seeded = (seed) => { let s = seed; return () => ((s = Math.imul(s ^ (s >>> 15), 2246822507) + 0x9e3779b9 | 0) >>> 0) / 4294967296; };
 let rnd = seeded(12345);
@@ -232,7 +232,7 @@ export function createWorld(renderer, quality, theatre = 'desert') {
   const fires = []; // fires burning from the start: { x, y, z, size, smoke }
   const ctx = {
     scene, buildings, walls, fires, rnd, roadDist, quality, shadows, scatter, decor, lots: [],
-    hit: (x, z, r) => !!(hitBuilding(buildings, x, z, r) || hitBuilding(walls, x, z, r) || (T.river && nearStream(x, z, r))),
+    hit: (x, z, r) => !!(hitBuilding(buildings, x, z, r) || hitBuilding(walls, x, z, r) || (T.river && (nearStream(x, z, r) || !!lakeIn(x, z, 1.25 + r / 60)))),
   };
   if (T.river) streams(ctx);
   if (T.town === 'city') { buildCity(ctx); cityClutter(ctx); }
@@ -279,7 +279,7 @@ export function createWorld(renderer, quality, theatre = 'desert') {
     }, 0, 1.4);
   }
   if (T.sea) sea(scene);
-  if (T.river) { river(scene); bridgeModels(scene); }
+  if (T.river) { river(scene); bridgeModels(scene); lakes(scene); }
 
   /** The props within r of (x, z). */
   function propsNear(x, z, r) {
@@ -460,6 +460,7 @@ export function createWorld(renderer, quality, theatre = 'desert') {
     // the river for the maps: its course, its width, and the fords across it (each a line from
     // bank to bank)
     river: T.river ? riverMap() : null,
+    lakes: T.river ? LAKES : [],
     /** A mission's weather (theatres.js WEATHER), or null for the theatre's own. */
     setWeather(w, vis = 1) {
       const f0 = (w && w.fog) || T.fog;
@@ -486,7 +487,7 @@ export function createWorld(renderer, quality, theatre = 'desert') {
         rain: world.wet, snow: world.snow > 0.5, flora: T.flora, road: rd, ny: groundNormal(x, z)[1], h,
         town: rd < 12 || FLATS.some((f) => (x - f.x) ** 2 + (z - f.z) ** 2 < (f.r + 6) ** 2),
         wet: !!T.sea && h < 1.4,
-        water: !!T.river && (Math.abs(x - riverX(z)) < 40 || nearStream(x, z, 4)),
+        water: !!T.river && (Math.abs(x - riverX(z)) < 40 || nearStream(x, z, 4) || !!lakeIn(x, z, 1.1)),
         ford: !!T.river && Math.abs(x - riverX(z)) < 40 && fordAt(z) > 0.45,
       });
     },
@@ -500,6 +501,8 @@ export function createWorld(renderer, quality, theatre = 'desert') {
         const lv = riverLevel(z);
         if (lv > h) return { level: lv, depth: lv - h };
       }
+      const L = lakeIn(x, z, 1);
+      if (L && L.level > h) return { level: L.level, depth: L.level - h };
       if (nearStream(x, z, 1.5)) return { level: h + 0.22, depth: 0.22 };
       return null;
     },
