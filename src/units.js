@@ -284,21 +284,58 @@ export class Unit {
   // ---------------------------------------------------------------------------------------------
   // Driving
 
+  /** Would this vehicle be stopped, or hurt, at (x, z)? A barrier, a boulder, a wall or house it can't
+   *  go through (a tank ploughs through houses, but a wingman keeps out of them), or ground too
+   *  steep to climb. */
+  blockedAt(x, z, r) {
+    const g = this.game, w = g.world, tank = this.kind === 'abrams' || this.kind === 'enemyTank';
+    const b = hitBuilding(w.buildings, x, z, r);
+    if (b && (b.barrier || !tank || this.side === 'blue')) return true;
+    if (!tank && g.phys && g.phys.solidAt(x, z, r, { vehicle: true })) return true;
+    for (const p of w.propsNear(x, z, r + 3)) {
+      if (p.kind !== 'rock' || !p.solid || p.state === 'flat') continue;
+      const q = p.solid;
+      if (Math.hypot(q.x - x, q.z - z) < q.r + r && q.r > 0.5) return true;
+    }
+    // ground too steep to climb: a rise of more than 1.8 m over the last 4 m toward the point
+    const dx = x - this.st.x, dz = z - this.st.z, dd = Math.hypot(dx, dz) || 1;
+    return groundHeight(x, z) - groundHeight(x - dx / dd * 4, z - dz / dd * 4) > 1.8;
+  }
+
   /** Inputs to drive toward a point; returns the distance left. */
   steerTo(x, z, speed, arrive = 8) {
     const st = this.st;
     const dx = x - st.x, dz = z - st.z;
     const d = Math.hypot(dx, dz);
     let want = Math.atan2(dx, dz);
-    // feel ahead for buildings and steer round them
-    const probe = 10 + Math.abs(st.speed) * 1.2;
-    const px = st.x + Math.sin(st.heading) * probe, pz = st.z + Math.cos(st.heading) * probe;
-    const ph = this.game.phys, tank = this.kind === 'abrams' || this.kind === 'enemyTank';
-    // a building, or what's left of one (physics.js): only a tank goes through
-    const b = tank ? null : hitBuilding(this.game.world.buildings, px, pz, 3) || (ph && ph.solidAt(px, pz, 3, { vehicle: true }));
-    if (b) {
-      const side = Math.sign((b.x - st.x) * Math.cos(st.heading) - (b.z - st.z) * Math.sin(st.heading)) || 1;
-      want = st.heading + side * 0.9;
+    // feel ahead for what is in the way (buildings, barriers, boulders, a face too steep to climb)
+    // and go round it: the way it is turning is kept for a moment so it doesn't dither
+    const probe = 12 + Math.abs(st.speed) * 1.5, hw = this.spec.width * 0.6;
+    const clearAlong = (ang) => {
+      const h = st.heading + ang;
+      for (const f of [0.4, 0.7, 1]) if (this.blockedAt(st.x + Math.sin(h) * probe * f, st.z + Math.cos(h) * probe * f, hw)) return false;
+      return true;
+    };
+    const ai = this.ai;
+    ai.dodgeT = Math.max(0, (ai.dodgeT || 0) - 1 / 30);
+    let caution = 1;
+    if (!clearAlong(0)) {
+      if (!ai.dodgeT) {
+        // the side that is nearer the way we want to go, if it's clear
+        const pref = Math.sign(wrap(want - st.heading)) || (Math.random() < 0.5 ? -1 : 1);
+        ai.dodge = 0;
+        for (const ang of [0.5, 0.9, 1.3, 1.7]) {
+          if (clearAlong(pref * ang)) { ai.dodge = pref * ang; break; }
+          if (clearAlong(-pref * ang)) { ai.dodge = -pref * ang; break; }
+        }
+        if (!ai.dodge) ai.dodge = pref * 1.7;
+        ai.dodgeT = 1;
+      }
+      want = st.heading + ai.dodge;
+      caution = 0.5;
+    } else if (ai.dodgeT > 0 && ai.dodge) {
+      // past it: keep the turn a moment longer so the hull's corner clears it
+      if (!clearAlong(wrap(want - st.heading))) want = st.heading + ai.dodge * 0.6;
     }
     // keep clear of the others
     for (const u of this.game.units) {
@@ -313,7 +350,7 @@ export class Unit {
     const err = wrap(want - st.heading);
     this.input.steer = clamp(-err * 2.2, -1, 1);
     const slow = d < arrive * 3 ? clamp(d / (arrive * 3), 0.15, 1) : 1;
-    this.input.throttle = d < arrive ? 0 : speed * slow * clamp(1 - Math.abs(err) / 1.4, 0, 1);
+    this.input.throttle = d < arrive ? 0 : speed * slow * caution * clamp(1 - Math.abs(err) / 1.4, 0, 1);
     this.input.brake = d < arrive;
     return d;
   }
