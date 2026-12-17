@@ -4,6 +4,7 @@
 // quiet a while they come back out. At night most stay in. Cars, motorbikes and carts stand parked
 // by the houses (real vehicles: they can be shot up or crushed). A house shot at sends its people
 // out cursing (game.js residents); a house brought down leaves a survivor or two crawling out.
+import { freeGPU } from './gpu.js';
 import { CIV_PAINT } from './civmodels.js';
 import { Market } from './market.js';
 import { play } from './audio.js';
@@ -138,7 +139,7 @@ export class TownLife {
       }
       // ridden right out of the town: gone, and someone else sets off somewhere out of sight
       const cam = g.camera.position;
-      if (Math.hypot(st.x - cam.x, st.z - cam.z) > 900) { g.world.scene.remove(u.model.root); g.units = g.units.filter((o) => o !== u); this.riders.splice(i, 1); }
+      if (Math.hypot(st.x - cam.x, st.z - cam.z) > 900) { g.world.scene.remove(u.model.root); freeGPU(u.model.root); g.units = g.units.filter((o) => o !== u); this.riders.splice(i, 1); }
     }
     if (!scared && this.riders.length < this.rideCount && Math.random() < dt * 0.1) this.ride();
   }
@@ -267,7 +268,7 @@ export class TownLife {
   goInside(s, b) {
     const g = this.game;
     s.leaveChat?.();
-    g.world.scene.remove(s.model);
+    g.world.scene.remove(s.model); freeGPU(s.model);
     g.soldiers = g.soldiers.filter((o) => o !== s);
     for (const o of g.soldiers) if (o.follow === s) o.follow = null;
     b.folk = (b.folk || 0) + 1;

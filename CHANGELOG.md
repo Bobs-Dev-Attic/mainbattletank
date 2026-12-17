@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.76.6
+- Fixed a crash after playing several missions in a row: the game never gave back the graphics
+  memory used by the tanks, helicopters, soldiers and civilians of a finished mission, so a phone
+  ran out of it a few missions in (often just as a battle ended). Each mission now frees it.
+
 ## 0.76.5
 - The bearing compass is much wider and shows more of the horizon. On phones, where the station
   buttons fill the top right, it sits just below them instead of being squeezed between them.

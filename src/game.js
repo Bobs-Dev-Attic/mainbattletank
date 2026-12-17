@@ -6,6 +6,7 @@
 // or the PLATOON command map. The computer crew mans every other seat: the driver follows the
 // commander's orders or the platoon's, the gunner engages designated targets (and anything else
 // when the platoon's weapons are free), and the loader keeps the gun loaded.
+import { gpuParts, freeGone } from './gpu.js';
 import * as THREE from 'three';
 import { Effects } from './effects.js';
 import { Combat } from './combat.js';
@@ -157,6 +158,8 @@ export class Game {
   }
 
   clear() {
+    // what the battle put in the scene, to free on the graphics card once it is all gone
+    const before = gpuParts(this.world.scene);
     this.after = null; setDuck(1, 0.05);
     for (const u of this.units) this.world.scene.remove(u.model.root);
     for (const h of this.hinds) this.world.scene.remove(h.model.root);
@@ -195,6 +198,7 @@ export class Game {
     this.fixers.clear();
     if (this.phys) this.phys.clear();
     this.world.reset();
+    freeGone(before, this.world.scene);
     this.player = null;
     this.renderer.domElement.style.filter = '';
   }
