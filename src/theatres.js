@@ -102,9 +102,9 @@ export const WEATHER = {
   // a thunderstorm: black cloud, lashing rain, lightning and the thunder after it
   thunderstorm: { dT: -3, hum: 95, gale: 3, fog: { color: '#4d545a', near: 30, far: 700 }, sun: 0.22, hemi: 0.6, sky: ['#2c3238', '#586068'], precip: 'rain', amt: 1, wet: 1, lightning: true, wind: [-8, -3], see: 0.55, thermalFar: 3 },
   // snow falling, and lying
-  snow: { dT: -16, hum: 88, gale: 1.2, fog: { color: '#c9d0d6', near: 40, far: 800 }, sun: 0.55, hemi: 1.05, sky: ['#a8b2bb', '#cfd5da'], precip: 'snow', amt: 0.8, snow: 1, see: 0.6, thermalFar: 2.5 },
+  snow: { dT: -16, hum: 88, gale: 1.2, fog: { color: '#c9d0d6', near: 40, far: 800 }, sun: 0.55, hemi: 1.05, sky: ['#a8b2bb', '#cfd5da'], precip: 'snow', amt: 0.8, snow: 1, whiteout: 0.2, see: 0.6, thermalFar: 2.5 },
   // a blizzard: the wind up, the snow driving past, a hundred metres of view
-  blizzard: { dT: -26, hum: 85, gale: 3.2, fog: { color: '#d3d8dc', near: 15, far: 380 }, sun: 0.5, hemi: 1.05, sky: ['#bcc4ca', '#d3d8dc'], precip: 'snow', amt: 1, snow: 1, wind: [9, 4], see: 0.35, thermalFar: 4 },
+  blizzard: { dT: -26, hum: 85, gale: 3.2, fog: { color: '#d3d8dc', near: 15, far: 380 }, sun: 0.5, hemi: 1.05, sky: ['#bcc4ca', '#d3d8dc'], precip: 'snow', amt: 1, snow: 1, wind: [9, 4], whiteout: 1, see: 0.35, thermalFar: 4 },
   // ---- more kinds of rain and snow ----
   // drizzle: a fine, slow mist of rain; damp, not drenching
   drizzle: { dT: -3, hum: 88, gale: 0.7, fog: { color: '#a3abb0', near: 90, far: 1250 }, sun: 0.5, hemi: 0.95, sky: ['#7f898f', '#a9b0b2'], precip: 'rain', amt: 0.5, wet: 0.7, wind: [-1, 0], look: { len: 0.35, alpha: 0.2, speed: 9, loud: 0.45 }, see: 0.85, thermalFar: 2 },
@@ -119,7 +119,7 @@ export const WEATHER = {
   // flurries: a few big flakes drifting down, nothing lying
   flurries: { dT: -14, hum: 75, gale: 0.8, fog: { color: '#cdd3d8', near: 120, far: 1300 }, sun: 0.65, hemi: 1.1, sky: ['#aab4bd', '#d3d8dc'], precip: 'snow', amt: 0.3, snow: 0.35, look: { flake: 1.5, fall: 1.0, sway: 1.6 }, see: 0.9, thermalFar: 2 },
   // heavy wet snow: big flakes falling fast and sticking, the going slushy
-  wetsnow: { dT: -14, hum: 95, gale: 1.3, fog: { color: '#bfc6cb', near: 30, far: 650 }, sun: 0.4, hemi: 1.0, sky: ['#9aa4ac', '#c4cacf'], precip: 'snow', amt: 1, snow: 0.9, slush: 1, look: { flake: 2.0, fall: 2.6, sway: 0.5 }, see: 0.45, thermalFar: 3 },
+  wetsnow: { dT: -14, hum: 95, gale: 1.3, fog: { color: '#bfc6cb', near: 30, far: 650 }, sun: 0.4, hemi: 1.0, sky: ['#9aa4ac', '#c4cacf'], precip: 'snow', amt: 1, snow: 0.9, slush: 1, whiteout: 0.45, look: { flake: 2.0, fall: 2.6, sway: 0.5 }, see: 0.45, thermalFar: 3 },
   overcast: { dT: -3, hum: 70, fog: { color: '#a9b0b2', near: 200, far: 1500 }, sun: 0.55, hemi: 1.05, sky: ['#8f99a3', '#b4b9ba'] },
   dusk: { dT: -6, heat: 0.5, fog: { color: '#a07d62', near: 200, far: 1400 }, sun: 0.6, hemi: 0.8, sky: ['#3e4e73', '#d08a5a'] },
 };

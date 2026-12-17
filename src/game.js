@@ -166,7 +166,7 @@ export class Game {
     this.tracks.clear();
     this.prints.clear();
     this.precip.set(null);
-    this.dustVeil.set(0);
+    this.dustVeil.set(null);
     this.mist.set(null);
     this.devils.set(null);
     this.trains.reset();
@@ -361,7 +361,7 @@ export class Game {
     this.leafFall.set(this.season);
     this.ice.set(iceThickness(this.climate.temp));
     this.precip.set(this.weather);
-    this.dustVeil.set((this.weather && this.weather.dust) || 0);
+    this.dustVeil.set(this.weather);
     this.mist.set(this.weather);
     this.devils.set(this.weather);
     this.world.treefx.attach(this);

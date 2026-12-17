@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.68.1
+- Blizzards and heavy snow now get the same treatment as sandstorms, in white: soft, blurry
+  horizontal streaks of driven snow race across the view in gusts. A full blizzard nearly whites
+  out the screen, heavy wet snow is thick, and ordinary snow gets a light veil. The thermal sight
+  sees through it.
+
 ## 0.68.0
 - Real dust and sandstorms. Dust and sand storms now sweep soft, blurry horizontal streaks of blown
   sand across your whole view, in gusts, over a tan haze, with long streaks racing through the air
