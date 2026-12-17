@@ -1,13 +1,7 @@
 Id,Voice,Quote,Language,Sound,Translation,Seconds
-vo_yu_armour,male soldier on military radio,Armour coming down the valley road! Weapons free!,English,radio filter,,3.0
 vo_yu_more,male soldier on military radio,"More of them, and infantry on the slopes!",English,radio filter,,2.5
 vo_up,male tank loader shouting,Up!,English,over intercom,,0.7
 vo_a10_guns,"fighter pilot on cockpit radio, calm and clipped","Rolling in. Guns, guns, guns.",English,,,2.0
-vo_apache_request,tank commander on military radio,"Longbow, Red One. Request close air support at my laser spot, over.",English,,,3.5
-vo_apache_ack,"Apache helicopter pilot on radio, rotor noise behind him","Red One, Longbow Six. Copy, on our way.",English,,,2.5
-vo_apache_on_station,"Apache helicopter pilot on radio, rotor noise behind him",Longbow on station. Engaging.,English,,,1.8
-vo_apache_rifle,"Apache helicopter gunner on radio, rotor noise behind him, short",Rifle.,English,a Hellfire missile launched,,0.7
-vo_apache_off,"Apache helicopter pilot on radio, rotor noise behind him",Longbow is Winchester. Returning to rearm.,English,,,2.4
 vo_apache_ready,operations officer on military radio,"Longbow back on station, ready for tasking.",English,,,2.5
 vo_mlrs_request,tank commander on military radio,"Thunder, Red One. Fire mission, target marked by laser, over.",English,,,3.5
 vo_mlrs_ack,"rocket artillery radio operator on military radio, flat and calm","Red One, Thunder. Fire mission, copy. Stand by.",English,,,3.0
@@ -80,9 +74,6 @@ civ_elder_so,old man muttering wearily to himself as soldiers go by,Dagaal mar k
 civ_elder_bs,old man muttering wearily to himself as soldiers go by,Opet rat… opet.,Bosnian,"outdoors, a city street",War again…,1.6
 civ_elder_sq,old man muttering wearily to himself as soldiers go by,Përsëri luftë…,Albanian,"outdoors, a city street",War again…,1.1
 civ_elder_ar,old man muttering wearily to himself as soldiers go by,Harb marra thanya…,Iraqi Arabic,"outdoors, a city street",War again…,1.5
-vo_bearing_000,"male US Army tank commander over intercom, urgent and clipped",Bearing zero-zero-zero!,English,tank intercom,,1.7
-vo_bearing_005,"male US Army tank commander over intercom, urgent and clipped",Bearing zero-zero-five!,English,tank intercom,,1.7
-vo_bearing_010,"male US Army tank commander over intercom, urgent and clipped",Bearing zero-one-zero!,English,tank intercom,,1.7
 vo_bearing_015,"male US Army tank commander over intercom, urgent and clipped",Bearing zero-one-five!,English,tank intercom,,1.7
 vo_bearing_020,"male US Army tank commander over intercom, urgent and clipped",Bearing zero-two-zero!,English,tank intercom,,1.7
 vo_bearing_025,"male US Army tank commander over intercom, urgent and clipped",Bearing zero-two-five!,English,tank intercom,,1.7

@@ -97,9 +97,9 @@ is still what plays for the old use, but the new weapon only sounds like it unti
 | `vo_bearing_025` | 0.75.1 | nothing (silent, the words show on screen) | needs a recording |
 | `vo_bearing_020` | 0.75.1 | nothing (silent, the words show on screen) | needs a recording |
 | `vo_bearing_015` | 0.75.1 | nothing (silent, the words show on screen) | needs a recording |
-| `vo_bearing_010` | 0.75.1 | nothing (silent, the words show on screen) | needs a recording |
-| `vo_bearing_005` | 0.75.1 | nothing (silent, the words show on screen) | needs a recording |
-| `vo_bearing_000` | 0.75.1 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_bearing_010` | 0.75.1 | nothing (silent, the words show on screen) | ✅ recorded |
+| `vo_bearing_005` | 0.75.1 | nothing (silent, the words show on screen) | ✅ recorded |
+| `vo_bearing_000` | 0.75.1 | nothing (silent, the words show on screen) | ✅ recorded |
 | `vo_avlb_coming` | 0.75.0 | nothing (silent, the words show on screen) | needs a recording |
 | `bridge_clank` | 0.75.0 | nothing | needs a recording |
 | `avlb_launch` | 0.75.0 | nothing | needs a recording |
@@ -268,7 +268,7 @@ is still what plays for the old use, but the new weapon only sounds like it unti
 | `vo_ds_contact` | voice | 2.5 s | ✅ vo_ds_contact_01.mp3, vo_ds_contact_02.mp3, vo_ds_contact_03.mp3, vo_ds_contact_04.mp3, vo_ds_contact_05.mp3 | male soldier on military radio, urgent: "Contact! T-72s out of the dust, north-east!", radio filter, wind |
 | `vo_ds_wave` | voice | 2 s | ✅ vo_ds_wave_01.mp3, vo_ds_wave_02.mp3, vo_ds_wave_03.mp3, vo_ds_wave_04.mp3, vo_ds_wave_05.mp3 | male soldier on military radio, urgent: "Another wave! More armour!", radio filter |
 | `vo_so_converging` | voice | 2.5 s | ✅ vo_so_converging_01.mp3, vo_so_converging_02.mp3, vo_so_converging_03.mp3, vo_so_converging_04.mp3, vo_so_converging_05.mp3 | male soldier on military radio, gunfire behind: "More of them, converging on the crash site!", radio filter |
-| `vo_yu_armour` | voice | 3 s | placeholder | male soldier on military radio: "Armour coming down the valley road! Weapons free!", radio filter |
+| `vo_yu_armour` | voice | 3 s | ✅ vo_yu_armour_01.mp3, vo_yu_armour_02.mp3, vo_yu_armour_03.mp3, vo_yu_armour_04.mp3, vo_yu_armour_05.mp3 | male soldier on military radio: "Armour coming down the valley road! Weapons free!", radio filter |
 | `vo_yu_more` | voice | 2.5 s | placeholder | male soldier on military radio: "More of them, and infantry on the slopes!", radio filter |
 | `vo_identified` | voice | 1 s | ✅ vo_identified_01.mp3 | male soldier over tank intercom: "Identified!" |
 | `vo_up` | voice | 1 s | placeholder | male tank loader shouting: "Up!" over intercom |
@@ -330,11 +330,11 @@ is still what plays for the old use, but the new weapon only sounds like it unti
 | `vo_f117_away` | voice | 2 s | ✅ vo_f117_away_01.mp3, vo_f117_away_02.mp3, vo_f117_away_03.mp3, vo_f117_away_04.mp3, vo_f117_away_05.mp3 | stealth bomber pilot on cockpit radio, very calm: "Bomb away. Nine seconds." |
 | `vo_f117_off` | voice | 2 s | ✅ vo_f117_off_01.mp3, vo_f117_off_02.mp3, vo_f117_off_03.mp3, vo_f117_off_04.mp3, vo_f117_off_05.mp3 | stealth bomber pilot on cockpit radio, very calm: "Shack. Good hits. Ghost is off." |
 | `vo_f117_ready` | voice | 2.5 s | ✅ vo_f117_ready_01.mp3, vo_f117_ready_02.mp3, vo_f117_ready_03.mp3, vo_f117_ready_04.mp3, vo_f117_ready_05.mp3 | operations officer on military radio: "Ghost back on station, ready for tasking." |
-| `vo_apache_request` | voice | 3.5 s | placeholder | tank commander on military radio: "Longbow, Red One. Request close air support at my laser spot, over." |
-| `vo_apache_ack` | voice | 2.5 s | placeholder | Apache helicopter pilot on radio, rotor noise behind him: "Red One, Longbow Six. Copy, on our way." |
-| `vo_apache_on_station` | voice | 2 s | placeholder | Apache helicopter pilot on radio, rotor noise behind him: "Longbow on station. Engaging." |
-| `vo_apache_rifle` | voice | 1 s | placeholder | Apache helicopter gunner on radio, rotor noise behind him, short: "Rifle." (a Hellfire missile launched) |
-| `vo_apache_off` | voice | 3 s | placeholder | Apache helicopter pilot on radio, rotor noise behind him: "Longbow is Winchester. Returning to rearm." |
+| `vo_apache_request` | voice | 3.5 s | ✅ vo_apache_request_01.mp3, vo_apache_request_02.mp3, vo_apache_request_03.mp3, vo_apache_request_04.mp3, vo_apache_request_05.mp3 | tank commander on military radio: "Longbow, Red One. Request close air support at my laser spot, over." |
+| `vo_apache_ack` | voice | 2.5 s | ✅ vo_apache_ack_01.mp3, vo_apache_ack_02.mp3, vo_apache_ack_03.mp3, vo_apache_ack_04.mp3, vo_apache_ack_05.mp3 | Apache helicopter pilot on radio, rotor noise behind him: "Red One, Longbow Six. Copy, on our way." |
+| `vo_apache_on_station` | voice | 2 s | ✅ vo_apache_on_station_01.mp3, vo_apache_on_station_02.mp3, vo_apache_on_station_03.mp3, vo_apache_on_station_04.mp3, vo_apache_on_station_05.mp3 | Apache helicopter pilot on radio, rotor noise behind him: "Longbow on station. Engaging." |
+| `vo_apache_rifle` | voice | 1 s | ✅ vo_apache_rifle_01.mp3, vo_apache_rifle_02.mp3, vo_apache_rifle_03.mp3, vo_apache_rifle_04.mp3, vo_apache_rifle_05.mp3 | Apache helicopter gunner on radio, rotor noise behind him, short: "Rifle." (a Hellfire missile launched) |
+| `vo_apache_off` | voice | 3 s | ✅ vo_apache_off_01.mp3, vo_apache_off_02.mp3, vo_apache_off_03.mp3, vo_apache_off_04.mp3, vo_apache_off_05.mp3 | Apache helicopter pilot on radio, rotor noise behind him: "Longbow is Winchester. Returning to rearm." |
 | `vo_apache_ready` | voice | 2.5 s | placeholder | operations officer on military radio: "Longbow back on station, ready for tasking." |
 | `vo_air_wait` | voice | 2.5 s | ✅ vo_air_wait_01.mp3, vo_air_wait_02.mp3, vo_air_wait_03.mp3, vo_air_wait_04.mp3 | operations officer on military radio: "Negative, no air available. Wait one." |
 | `mlrs_launch` | one-shot | 4 s | placeholder | M270 MLRS rocket launcher firing a ripple salvo of twelve rockets, a rolling series of deep whooshing roars and cracks, each rocket rushing away, long echo across open ground, heard from a few hundred metres |
@@ -457,9 +457,9 @@ is still what plays for the old use, but the new weapon only sounds like it unti
 | `civ_elder_bs` | voice | 2.5 s | placeholder | old man muttering wearily to himself as soldiers go by, speaking Bosnian: "Opet rat… opet.", outdoors, a city street |
 | `civ_elder_sq` | voice | 2.5 s | placeholder | old man muttering wearily to himself as soldiers go by, speaking Albanian: "Përsëri luftë…", outdoors, a city street |
 | `civ_elder_ar` | voice | 2.5 s | placeholder | old man muttering wearily to himself as soldiers go by, speaking Iraqi Arabic: "Harb marra thanya…", outdoors, a city street |
-| `vo_bearing_000` | voice | 1.8 s | placeholder | male US Army tank commander over intercom, urgent and clipped: "Bearing zero-zero-zero!" (said straight after "Contact front!": which way the enemy fire came from, in degrees) |
-| `vo_bearing_005` | voice | 1.8 s | placeholder | male US Army tank commander over intercom, urgent and clipped: "Bearing zero-zero-five!" (said straight after "Contact front!": which way the enemy fire came from, in degrees) |
-| `vo_bearing_010` | voice | 1.8 s | placeholder | male US Army tank commander over intercom, urgent and clipped: "Bearing zero-one-zero!" (said straight after "Contact front!": which way the enemy fire came from, in degrees) |
+| `vo_bearing_000` | voice | 1.8 s | ✅ vo_bearing_000_01.mp3, vo_bearing_000_02.mp3, vo_bearing_000_03.mp3, vo_bearing_000_04.mp3, vo_bearing_000_05.mp3 | male US Army tank commander over intercom, urgent and clipped: "Bearing zero-zero-zero!" (said straight after "Contact front!": which way the enemy fire came from, in degrees) |
+| `vo_bearing_005` | voice | 1.8 s | ✅ vo_bearing_005_01.mp3, vo_bearing_005_02.mp3, vo_bearing_005_03.mp3, vo_bearing_005_04.mp3, vo_bearing_005_05.mp3 | male US Army tank commander over intercom, urgent and clipped: "Bearing zero-zero-five!" (said straight after "Contact front!": which way the enemy fire came from, in degrees) |
+| `vo_bearing_010` | voice | 1.8 s | ✅ vo_bearing_010_01.mp3, vo_bearing_010_02.mp3, vo_bearing_010_03.mp3, vo_bearing_010_04.mp3, vo_bearing_010_05.mp3 | male US Army tank commander over intercom, urgent and clipped: "Bearing zero-one-zero!" (said straight after "Contact front!": which way the enemy fire came from, in degrees) |
 | `vo_bearing_015` | voice | 1.8 s | placeholder | male US Army tank commander over intercom, urgent and clipped: "Bearing zero-one-five!" (said straight after "Contact front!": which way the enemy fire came from, in degrees) |
 | `vo_bearing_020` | voice | 1.8 s | placeholder | male US Army tank commander over intercom, urgent and clipped: "Bearing zero-two-zero!" (said straight after "Contact front!": which way the enemy fire came from, in degrees) |
 | `vo_bearing_025` | voice | 1.8 s | placeholder | male US Army tank commander over intercom, urgent and clipped: "Bearing zero-two-five!" (said straight after "Contact front!": which way the enemy fire came from, in degrees) |
