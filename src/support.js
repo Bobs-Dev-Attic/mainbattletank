@@ -330,6 +330,7 @@ export class Support {
     const g = this.game;
     const P = new THREE.Vector3(x, groundHeight(x, z) + 0.3, z);
     g.effects.explosion(P, size);
+    g.holes.dig(x, z, size * 3.2 + (size >= 4 ? 4 : 0)); // a crater: rim radius 5 m for a shell, 17 for the bomb
     play(size >= 4 ? 'bomb_blast' : size > 2 ? 'explosion_big' : 'explosion_small', { at: P, ref: size > 2 ? 120 : 60 });
     g.nearby(P, size > 2 ? 260 : 150, size > 2 ? 120 : 60);
     g.suppress(P, r * 2.5, 3, 'blue');

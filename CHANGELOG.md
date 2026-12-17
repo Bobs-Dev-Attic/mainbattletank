@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.63.0
+- Shell craters. Artillery, rockets and the F-117's bomb now dig real holes: a scorched bowl with a
+  low rim of thrown earth, about 5 m across for a shell and much bigger for the bomb. The ground
+  really is lower there, so a tank that drives in sinks and tilts, and one parked under a landing
+  shell drops into the hole. The holes stay for the rest of the mission (the oldest 40 are filled
+  back in), along with the burn scars and smouldering ground the blasts already left.
+
 ## 0.62.0
 - Minefields. The engineers missed some: in The Breach there are now two anti-tank minefields south
   of the dug-in line, either side of the lane north. The mines show as dark discs half-buried in the
