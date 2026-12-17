@@ -1,10 +1,4 @@
 Id,Voice,Quote,Language,Sound,Translation,Seconds
-vo_enemy_wavering,"male US Army tank commander over intercom, focused",They're wavering. Keep the pressure on!,English,tank intercom,,2.4
-vo_enemy_breaking,"male US Army tank commander over intercom, excited",They're breaking! The enemy is running!,English,tank intercom,,2.4
-vo_enemy_pulling_back,male soldier on military radio,Enemy armour is pulling back!,English,radio filter,,2.0
-vo_enemy_surrender_vehicle,"male soldier on military radio, urgent",White flag! The crew is surrendering! Cease fire on that vehicle!,English,radio filter,,3.5
-vo_enemy_surrender,"male soldier on military radio, urgent",Hands up out there! Infantry surrendering! Check your fire!,English,radio filter,,3.0
-vo_check_fire_pow,"male US Army officer on military radio, shouting, angry",Cease fire! Cease fire! They were surrendering!,English,radio filter,,2.5
 civ_chatter_m_so,"man chatting casually with a neighbour, relaxed",Suuqa maanta waa mashquul. Qiimuhu wuu kacay.,Somali,"outdoors, a city street",The market's busy today. Prices have gone up.,3.1
 civ_chatter_m_bs,"man chatting casually with a neighbour, relaxed","Jesi čuo? Opet nema struje. A cijene, ne pitaj.",Bosnian,"outdoors, a city street","Did you hear? No electricity again. And the prices, don't ask.",4.0
 civ_chatter_m_sq,"man chatting casually with a neighbour, relaxed",A ke dëgjuar? Prapë s’ka rrymë.,Albanian,"outdoors, a city street",Did you hear? There's no power again.,2.7

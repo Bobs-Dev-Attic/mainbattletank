@@ -100,12 +100,12 @@ is still what plays for the old use, but the new weapon only sounds like it unti
 | `vo_bearing_010` | 0.75.1 | nothing (silent, the words show on screen) | ✅ recorded |
 | `vo_bearing_005` | 0.75.1 | nothing (silent, the words show on screen) | ✅ recorded |
 | `vo_bearing_000` | 0.75.1 | nothing (silent, the words show on screen) | ✅ recorded |
-| `vo_check_fire_pow` | 0.76.0 | nothing (silent, the words show on screen) | needs a recording |
-| `vo_enemy_surrender` | 0.76.0 | nothing (silent, the words show on screen) | needs a recording |
-| `vo_enemy_surrender_vehicle` | 0.76.0 | nothing (silent, the words show on screen) | needs a recording |
-| `vo_enemy_pulling_back` | 0.76.0 | nothing (silent, the words show on screen) | needs a recording |
-| `vo_enemy_breaking` | 0.76.0 | nothing (silent, the words show on screen) | needs a recording |
-| `vo_enemy_wavering` | 0.76.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_check_fire_pow` | 0.76.0 | nothing (silent, the words show on screen) | ✅ recorded |
+| `vo_enemy_surrender` | 0.76.0 | nothing (silent, the words show on screen) | ✅ recorded |
+| `vo_enemy_surrender_vehicle` | 0.76.0 | nothing (silent, the words show on screen) | ✅ recorded |
+| `vo_enemy_pulling_back` | 0.76.0 | nothing (silent, the words show on screen) | ✅ recorded |
+| `vo_enemy_breaking` | 0.76.0 | nothing (silent, the words show on screen) | ✅ recorded |
+| `vo_enemy_wavering` | 0.76.0 | nothing (silent, the words show on screen) | ✅ recorded |
 | `vo_avlb_coming` | 0.75.0 | nothing (silent, the words show on screen) | ✅ recorded |
 | `bridge_clank` | 0.75.0 | nothing | needs a recording |
 | `avlb_launch` | 0.75.0 | nothing | needs a recording |
@@ -409,12 +409,12 @@ is still what plays for the old use, but the new weapon only sounds like it unti
 | `avlb_launch` | one-shot | 6 s | placeholder | an armoured bridge-launching vehicle unfolding its scissor bridge: a loud hydraulic whine rising and falling, heavy steel hinges groaning, chains and clanks, diesel engine idling under it, outdoors, close |
 | `bridge_clank` | one-shot | 2 s | placeholder | a huge steel military bridge section set down onto stone, a deep heavy metallic clang and thud, a rattle of steel, short ring, outdoors, close |
 | `vo_avlb_coming` | voice | 3 s | ✅ vo_avlb_coming_01.mp3, vo_avlb_coming_02.mp3, vo_avlb_coming_03.mp3, vo_avlb_coming_04.mp3, vo_avlb_coming_05.mp3 | male soldier on military radio: "Bridge layer coming up the road behind you. Keep their heads down!", radio filter |
-| `vo_enemy_wavering` | voice | 2.5 s | placeholder | male US Army tank commander over intercom, focused: "They're wavering. Keep the pressure on!" |
-| `vo_enemy_breaking` | voice | 2.5 s | placeholder | male US Army tank commander over intercom, excited: "They're breaking! The enemy is running!" |
-| `vo_enemy_pulling_back` | voice | 2 s | placeholder | male soldier on military radio: "Enemy armour is pulling back!", radio filter |
-| `vo_enemy_surrender_vehicle` | voice | 3.5 s | placeholder | male soldier on military radio, urgent: "White flag! The crew is surrendering! Cease fire on that vehicle!", radio filter |
-| `vo_enemy_surrender` | voice | 3 s | placeholder | male soldier on military radio, urgent: "Hands up out there! Infantry surrendering! Check your fire!", radio filter |
-| `vo_check_fire_pow` | voice | 2.5 s | placeholder | male US Army officer on military radio, shouting, angry: "Cease fire! Cease fire! They were surrendering!", radio filter |
+| `vo_enemy_wavering` | voice | 2.5 s | ✅ vo_enemy_wavering_01.mp3, vo_enemy_wavering_02.mp3, vo_enemy_wavering_03.mp3, vo_enemy_wavering_04.mp3, vo_enemy_wavering_05.mp3 | male US Army tank commander over intercom, focused: "They're wavering. Keep the pressure on!" |
+| `vo_enemy_breaking` | voice | 2.5 s | ✅ vo_enemy_breaking_01.mp3, vo_enemy_breaking_02.mp3, vo_enemy_breaking_03.mp3, vo_enemy_breaking_04.mp3, vo_enemy_breaking_05.mp3 | male US Army tank commander over intercom, excited: "They're breaking! The enemy is running!" |
+| `vo_enemy_pulling_back` | voice | 2 s | ✅ vo_enemy_pulling_back_01.mp3, vo_enemy_pulling_back_02.mp3, vo_enemy_pulling_back_03.mp3, vo_enemy_pulling_back_04.mp3, vo_enemy_pulling_back_05.mp3 | male soldier on military radio: "Enemy armour is pulling back!", radio filter |
+| `vo_enemy_surrender_vehicle` | voice | 3.5 s | ✅ vo_enemy_surrender_vehicle_01.mp3, vo_enemy_surrender_vehicle_02.mp3, vo_enemy_surrender_vehicle_03.mp3, vo_enemy_surrender_vehicle_04.mp3, vo_enemy_surrender_vehicle_05.mp3 | male soldier on military radio, urgent: "White flag! The crew is surrendering! Cease fire on that vehicle!", radio filter |
+| `vo_enemy_surrender` | voice | 3 s | ✅ vo_enemy_surrender_01.mp3, vo_enemy_surrender_02.mp3, vo_enemy_surrender_03.mp3, vo_enemy_surrender_04.mp3, vo_enemy_surrender_05.mp3 | male soldier on military radio, urgent: "Hands up out there! Infantry surrendering! Check your fire!", radio filter |
+| `vo_check_fire_pow` | voice | 2.5 s | ✅ vo_check_fire_pow_01.mp3, vo_check_fire_pow_02.mp3, vo_check_fire_pow_03.mp3, vo_check_fire_pow_04.mp3, vo_check_fire_pow_05.mp3 | male US Army officer on military radio, shouting, angry: "Cease fire! Cease fire! They were surrendering!", radio filter |
 | `civ_laugh_m` | one-shot | 1.5 s | placeholder | man laughing heartily at a joke, outdoors in a street, no words |
 | `civ_laugh_f` | one-shot | 1.5 s | placeholder | woman laughing warmly, outdoors in a street, no words |
 | `civ_laugh_kid` | one-shot | 1.5 s | placeholder | children giggling and laughing while playing, outdoors, no words |

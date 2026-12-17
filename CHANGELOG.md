@@ -18,7 +18,9 @@
   - the crew's morale calls ("Morale is low", "We can't take much more of this!") and the
     shout when the ice cracks under the tank;
   - the bridge-demolition calls (sappers on the bridge, charge set) and the bridge layer coming
-    up behind you.
+    up behind you;
+  - every enemy-morale call: the enemy wavering, breaking and pulling back, vehicle crews and
+    infantry surrendering, and "Cease fire! They were surrendering!"
 
 ## 0.76.3
 - Balkans: the call "More of them, and infantry on the slopes!" is recorded, five takes.
