@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.75.3
+- Real voices for the Apache: the call for close air support, "copy, on our way", "on station,
+  engaging", "Rifle" with each Hellfire, and "Winchester, returning to rearm" are now recorded,
+  five takes each.
+- Recorded radio call in the Balkans: "Armour coming down the valley road! Weapons free!"
+- The crew's bearing call is now spoken for bearings 000, 005 and 010. The rest stay on-screen
+  until they're recorded.
+
 ## 0.75.2
 - Real voices for the F-117 strike: the call for the strike, the pilot's "keep your laser on it",
   "bomb away", "good hits, Ghost is off" and "Ghost back on station" are now recorded, five takes
