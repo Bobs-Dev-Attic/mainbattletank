@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.76.5
+- The bearing compass is much wider and shows more of the horizon. On phones, where the station
+  buttons fill the top right, it sits just below them instead of being squeezed between them.
+- MENU on the mission debrief always takes you back to the menu, even if something goes wrong
+  while the battle is being cleared away.
+
 ## 0.76.4
 - More recorded voices, five takes each:
   - the loader's "Up!";

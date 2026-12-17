@@ -166,14 +166,17 @@ async function startMission(k) {
 }
 function toMenu() {
   game.running = false;
-  game.clear();
-  setTerrain('desert');
-  game.setWorld(world);
+  game.paused = false;
   mode = 'menu';
   keepOn(false);
-  buildMenu();
+  // the menu comes up whatever happens: a fault tidying the battle away must not leave the
+  // player stuck on the debrief with a button that does nothing
+  const tryTo = (f) => { try { f(); } catch (e) { console.error('toMenu', e); } };
+  tryTo(() => game.clear());
+  tryTo(() => { setTerrain('desert'); game.setWorld(world); });
+  tryTo(buildMenu);
   show('menu');
-  resetShowcase();
+  tryTo(resetShowcase);
 }
 function pause() {
   if (mode !== 'battle' || game.ended) return;
