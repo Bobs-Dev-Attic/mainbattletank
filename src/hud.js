@@ -356,19 +356,23 @@ export class Hud {
     const yaw = c.station === 'commander' ? c.crowsYaw : c.station === 'gunner' ? st.aimYaw : c.station === 'driver' ? st.heading : st.heading + st.turretYaw + c.loaderYaw;
     // bearing: 0 north (+z), clockwise toward east (-x)
     const brg = ((-yaw * 180 / Math.PI) % 360 + 360) % 360;
-    const w = Math.min(320, W * 0.34), cx = W / 2, y = 22;
+    // keep the tape clear of the station tabs at the top right (on narrow screens they reach the middle)
+    const tabs = document.getElementById('stations'), tl = tabs ? tabs.getBoundingClientRect().left : W;
+    const cx = W / 2, y = 14, w = Math.max(120, Math.min(320, W * 0.34, (tl - 8 - cx) * 2));
     x.save();
-    x.beginPath(); x.rect(cx - w / 2, y - 14, w, 30); x.clip();
+    // a dark band behind the tape, tall enough for the tick labels (they were clipped at the bottom)
+    x.fillStyle = 'rgba(0,0,0,0.35)'; x.fillRect(cx - w / 2, y - 2, w, 25);
+    x.beginPath(); x.rect(cx - w / 2, y - 14, w, 38); x.clip();
     x.strokeStyle = 'rgba(240,235,210,0.8)'; x.fillStyle = 'rgba(240,235,210,0.9)'; x.lineWidth = 1;
-    x.font = '10px monospace'; x.textAlign = 'center';
+    x.font = '10px monospace'; x.textAlign = 'center'; x.textBaseline = 'alphabetic';
     const pxPerDeg = w / 90;
     for (let d = Math.floor(brg - 50); d <= brg + 50; d++) {
       if (d % 5) continue;
       const sx = cx + (d - brg) * pxPerDeg;
       const dd = ((d % 360) + 360) % 360;
       line(x, sx, y, sx, y + (dd % 15 ? 4 : 8));
-      if (dd % 45 === 0) x.fillText(['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW'][dd / 45], sx, y + 18);
-      else if (dd % 15 === 0) x.fillText(String(dd), sx, y + 18);
+      if (dd % 45 === 0) x.fillText(['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW'][dd / 45], sx, y + 19);
+      else if (dd % 15 === 0) x.fillText(String(dd).padStart(3, '0'), sx, y + 19);
     }
     x.restore();
     x.fillStyle = '#ffd24a';
