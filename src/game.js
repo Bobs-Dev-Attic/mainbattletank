@@ -24,6 +24,7 @@ import { Smoke } from './smoke.js';
 import { Mines } from './mines.js';
 import { ShellHoles } from './shellholes.js';
 import { Wildfire } from './wildfire.js';
+import { DustVeil } from './duststreaks.js';
 import { HUES, stepThermal, hueOf, isNV } from './thermal.js';
 import { NightPass } from './nightvision.js';
 import { HeatPass } from './heat.js';
@@ -105,6 +106,7 @@ export class Game {
     this.mines = new Mines(this);
     this.holes = new ShellHoles(this);
     this.wildfire = new Wildfire(this);
+    this.dustVeil = new DustVeil();
     this.bombcam = new BombCam(this);
     this.running = false; this.paused = false; this.ended = false;
     this.onEnd = null; this.onPause = null;
@@ -164,6 +166,7 @@ export class Game {
     this.tracks.clear();
     this.prints.clear();
     this.precip.set(null);
+    this.dustVeil.set(0);
     this.mist.set(null);
     this.devils.set(null);
     this.trains.reset();
@@ -358,6 +361,7 @@ export class Game {
     this.leafFall.set(this.season);
     this.ice.set(iceThickness(this.climate.temp));
     this.precip.set(this.weather);
+    this.dustVeil.set((this.weather && this.weather.dust) || 0);
     this.mist.set(this.weather);
     this.devils.set(this.weather);
     this.world.treefx.attach(this);
@@ -665,6 +669,7 @@ export class Game {
     this.tracks.update(dt);
     this.prints.update(dt);
     this.precip.update(dt, this);
+    this.dustVeil.update(dt, this);
     this.mist.update(dt, this.camera.position);
     this.world.treefx.update(dt, this.camera.position);
     this.leafFall.update(dt, this.camera.position, this.world);

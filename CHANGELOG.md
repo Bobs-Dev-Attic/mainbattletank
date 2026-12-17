@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.68.0
+- Real dust and sandstorms. Dust and sand storms now sweep soft, blurry horizontal streaks of blown
+  sand across your whole view, in gusts, over a tan haze, with long streaks racing through the air
+  around the tank. The worse the storm, the thicker the veil. The thermal sight sees through it, so
+  switch to thermal to pick out targets.
+
 ## 0.67.0
 - Smarter enemy. When a force has two or more tanks, one may swing wide to take you from the flank
   instead of trading rounds head-on: you'll hear "A TANK IS SWINGING WIDE FOR OUR FLANK". And in The
