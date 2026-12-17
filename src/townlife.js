@@ -147,6 +147,7 @@ export class TownLife {
   /** Shooting near the town (game.js gunfire): people head indoors. */
   noise(pos) {
     if (this.houses.some((b) => Math.abs(b.x - pos.x) < 200 && Math.abs(b.z - pos.z) < 200)) { this.alarm = this.game.time; this.alarmAt = { x: pos.x, z: pos.z }; }
+    if (this.market.near(pos.x, pos.z, 90)) this.market.scatter(pos);
   }
 
   /** Everyone outdoors who could go in (not a shepherd, not the dead, not one mobbing the tank). */
