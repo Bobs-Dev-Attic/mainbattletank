@@ -264,10 +264,10 @@ is still what plays for the old use, but the new weapon only sounds like it unti
 | `vo_range_gates` | voice | 2 s | ✅ vo_range_gates_01.mp3, vo_range_gates_02.mp3, vo_range_gates_03.mp3, vo_range_gates_04.mp3 | range safety officer on radio, calm and firm: "Drive through the orange gates.", radio filter |
 | `vo_range_fire` | voice | 2 s | ✅ vo_range_fire_01.mp3, vo_range_fire_02.mp3, vo_range_fire_03.mp3, vo_range_fire_04.mp3 | range safety officer on radio, firm: "Firing point. Stop and engage.", radio filter |
 | `vo_range_clear` | voice | 2 s | ✅ vo_range_clear_01.mp3, vo_range_clear_02.mp3, vo_range_clear_03.mp3, vo_range_clear_04.mp3 | range safety officer on radio, approving: "Targets down. Drive on.", radio filter |
-| `vo_ds_push` | voice | 2.5 s | placeholder | male US Army officer on military radio: "The line is broken. Push north to the objective.", radio filter |
-| `vo_ds_contact` | voice | 2.5 s | placeholder | male soldier on military radio, urgent: "Contact! T-72s out of the dust, north-east!", radio filter, wind |
-| `vo_ds_wave` | voice | 2 s | placeholder | male soldier on military radio, urgent: "Another wave! More armour!", radio filter |
-| `vo_so_converging` | voice | 2.5 s | placeholder | male soldier on military radio, gunfire behind: "More of them, converging on the crash site!", radio filter |
+| `vo_ds_push` | voice | 2.5 s | ✅ vo_ds_push_01.mp3, vo_ds_push_02.mp3, vo_ds_push_03.mp3, vo_ds_push_04.mp3, vo_ds_push_05.mp3 | male US Army officer on military radio: "The line is broken. Push north to the objective.", radio filter |
+| `vo_ds_contact` | voice | 2.5 s | ✅ vo_ds_contact_01.mp3, vo_ds_contact_02.mp3, vo_ds_contact_03.mp3, vo_ds_contact_04.mp3, vo_ds_contact_05.mp3 | male soldier on military radio, urgent: "Contact! T-72s out of the dust, north-east!", radio filter, wind |
+| `vo_ds_wave` | voice | 2 s | ✅ vo_ds_wave_01.mp3, vo_ds_wave_02.mp3, vo_ds_wave_03.mp3, vo_ds_wave_04.mp3, vo_ds_wave_05.mp3 | male soldier on military radio, urgent: "Another wave! More armour!", radio filter |
+| `vo_so_converging` | voice | 2.5 s | ✅ vo_so_converging_01.mp3, vo_so_converging_02.mp3, vo_so_converging_03.mp3, vo_so_converging_04.mp3, vo_so_converging_05.mp3 | male soldier on military radio, gunfire behind: "More of them, converging on the crash site!", radio filter |
 | `vo_yu_armour` | voice | 3 s | placeholder | male soldier on military radio: "Armour coming down the valley road! Weapons free!", radio filter |
 | `vo_yu_more` | voice | 2.5 s | placeholder | male soldier on military radio: "More of them, and infantry on the slopes!", radio filter |
 | `vo_identified` | voice | 1 s | ✅ vo_identified_01.mp3 | male soldier over tank intercom: "Identified!" |
@@ -325,11 +325,11 @@ is still what plays for the old use, but the new weapon only sounds like it unti
 | `vo_air_off` | voice | 1.5 s | ✅ vo_air_off_01.mp3, vo_air_off_02.mp3, vo_air_off_03.mp3, vo_air_off_04.mp3 | fighter pilot on cockpit radio: "Off target, good hits." |
 | `vo_air_ready` | voice | 2.5 s | ✅ vo_air_ready_01.mp3, vo_air_ready_02.mp3 | operations officer on military radio: "Hawg flight back on station, ready for tasking." |
 | `vo_a10_guns` | voice | 2 s | placeholder | fighter pilot on cockpit radio, calm and clipped: "Rolling in. Guns, guns, guns." |
-| `vo_f117_request` | voice | 3.5 s | placeholder | tank commander on military radio: "Ghost, Red One. Request precision strike, target marked by laser, over." |
-| `vo_f117_ack` | voice | 3 s | placeholder | stealth bomber pilot on cockpit radio, very calm, quiet: "Red One, Ghost One-Seven. Copy. Keep your laser on it." |
-| `vo_f117_away` | voice | 2 s | placeholder | stealth bomber pilot on cockpit radio, very calm: "Bomb away. Nine seconds." |
-| `vo_f117_off` | voice | 2 s | placeholder | stealth bomber pilot on cockpit radio, very calm: "Shack. Good hits. Ghost is off." |
-| `vo_f117_ready` | voice | 2.5 s | placeholder | operations officer on military radio: "Ghost back on station, ready for tasking." |
+| `vo_f117_request` | voice | 3.5 s | ✅ vo_f117_request_01.mp3, vo_f117_request_02.mp3, vo_f117_request_03.mp3, vo_f117_request_04.mp3, vo_f117_request_05.mp3 | tank commander on military radio: "Ghost, Red One. Request precision strike, target marked by laser, over." |
+| `vo_f117_ack` | voice | 3 s | ✅ vo_f117_ack_01.mp3, vo_f117_ack_02.mp3, vo_f117_ack_03.mp3, vo_f117_ack_04.mp3, vo_f117_ack_05.mp3 | stealth bomber pilot on cockpit radio, very calm, quiet: "Red One, Ghost One-Seven. Copy. Keep your laser on it." |
+| `vo_f117_away` | voice | 2 s | ✅ vo_f117_away_01.mp3, vo_f117_away_02.mp3, vo_f117_away_03.mp3, vo_f117_away_04.mp3, vo_f117_away_05.mp3 | stealth bomber pilot on cockpit radio, very calm: "Bomb away. Nine seconds." |
+| `vo_f117_off` | voice | 2 s | ✅ vo_f117_off_01.mp3, vo_f117_off_02.mp3, vo_f117_off_03.mp3, vo_f117_off_04.mp3, vo_f117_off_05.mp3 | stealth bomber pilot on cockpit radio, very calm: "Shack. Good hits. Ghost is off." |
+| `vo_f117_ready` | voice | 2.5 s | ✅ vo_f117_ready_01.mp3, vo_f117_ready_02.mp3, vo_f117_ready_03.mp3, vo_f117_ready_04.mp3, vo_f117_ready_05.mp3 | operations officer on military radio: "Ghost back on station, ready for tasking." |
 | `vo_apache_request` | voice | 3.5 s | placeholder | tank commander on military radio: "Longbow, Red One. Request close air support at my laser spot, over." |
 | `vo_apache_ack` | voice | 2.5 s | placeholder | Apache helicopter pilot on radio, rotor noise behind him: "Red One, Longbow Six. Copy, on our way." |
 | `vo_apache_on_station` | voice | 2 s | placeholder | Apache helicopter pilot on radio, rotor noise behind him: "Longbow on station. Engaging." |
