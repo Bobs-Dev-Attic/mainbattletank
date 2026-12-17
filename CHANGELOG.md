@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.72.1
+- Vehicles on a bridge span when it collapses now take real damage when they hit the river bed:
+  the further they fall and the lighter they are, the worse it is. A tank survives with a thrown
+  track and a battering; a truck or car is usually wrecked. If it's your tank, the driver tells you.
+
 ## 0.72.0
 - Bridges can be brought down. Each of the three spans of the stone bridges takes damage on its own:
   shells and bombs chip and blacken the stone, then the parapets fall into the river, then the span
