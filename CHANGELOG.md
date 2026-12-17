@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.63.1
+- Craters, finished off. Heavy explosive and HEAT tank rounds that hit the ground now leave small
+  craters of their own. Rocks, scrub and palms where a hole is dug are broken, flattened or thrown
+  down instead of hanging over it, and the earth round a crater takes on the colour of the ground
+  it's in, so it sits properly in snow and wet ground.
+
 ## 0.63.0
 - Shell craters. Artillery, rockets and the F-117's bomb now dig real holes: a scorched bowl with a
   low rim of thrown earth, about 5 m across for a shell and much bigger for the bomb. The ground

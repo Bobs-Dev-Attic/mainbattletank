@@ -7,7 +7,7 @@ import * as THREE from 'three';
 import { groundHeight, addDent, dropDent, clearDents, dentProfile } from './terrain.js';
 import { hitBuilding } from './world.js';
 
-const MAX = 40, SEG = 24;
+const MAX = 60, SEG = 24;
 const RINGS = [0, 0.2, 0.4, 0.55, 0.7, 0.8, 0.9, 1, 1.08, 1.16, 1.25, 1.4, 1.6, 1.9];
 const WIPE = new THREE.ShaderMaterial({
   vertexShader: 'void main(){ gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); gl_Position.z = gl_Position.w * 0.99999; }',
@@ -33,10 +33,10 @@ export class ShellHoles {
   /** Dig a hole of rim radius r at (x, z), unless a building or the sea is there. */
   dig(x, z, r) {
     const g = this.game, w = g.world;
-    r = Math.min(16, Math.max(2.5, r));
+    r = Math.min(16, Math.max(1.6, r));
     if (hitBuilding(w.buildings, x, z, r)) return;
     if (this.list.length >= MAX) { this.remove(this.list.shift()); dropDent(); }
-    const k = this.list.length, tone = (w.groundTone || EARTH);
+    const k = this.list.length;
     const pos = [], col = [], idx = [], c = new THREE.Color();
     for (let i = 0; i < RINGS.length; i++) {
       for (let j = 0; j < SEG; j++) {
@@ -44,7 +44,8 @@ export class ShellHoles {
         const vx = x + Math.cos(a) * d, vz = z + Math.sin(a) * d;
         pos.push(vx - x, groundHeight(vx, vz) + dentProfile(r, d) - groundHeight(x, z), vz - z);
         const q = RINGS[i];
-        if (q < 1) c.copy(DARK).lerp(EARTH, Math.max(0, (q - 0.45) / 0.55)); else c.copy(EARTH).lerp(tone, Math.min(1, (q - 1) / 0.9));
+        const tone = w.groundColorAt(vx, vz), earth = c.copy(EARTH).lerp(tone, 0.35).clone();
+        if (q < 1) c.copy(DARK).lerp(earth, Math.max(0, (q - 0.45) / 0.55)); else c.copy(earth).lerp(tone, Math.min(1, (q - 1) / 0.9));
         c.offsetHSL(0, 0, (Math.random() - 0.5) * 0.04);
         col.push(c.r, c.g, c.b);
       }
@@ -69,6 +70,13 @@ export class ShellHoles {
     root.add(wipe, bowl);
     w.scene.add(root);
     addDent(x, z, r);
+    // what stood where the ground went: scrub is flattened, rocks broken, palms thrown down
+    for (const p of w.propsNear(x, z, r * 1.9)) {
+      if (p.state !== 'ok' || Math.hypot(p.x - x, p.z - z) > r * 1.9) continue;
+      if (p.kind === 'rock') g.breakRock(p);
+      else if (p.kind === 'palm') w.treefx.fell(p, Math.atan2(p.x - x, p.z - z), 1.3);
+      else w.setProp(p, 'flat');
+    }
     this.list.push({ mesh: root, x, z, r });
     // a parked vehicle over the new hole has the ground fall away: wake it so it settles
     for (const u of g.units) if (u.alive && u.st && Math.hypot(u.st.x - x, u.st.z - z) < r * 1.9 + 6) u.st.vy = -0.02;
