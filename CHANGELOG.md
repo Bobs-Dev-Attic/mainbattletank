@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.70.0
+- People live in the houses now. Every house has a family inside: now and then someone steps out of
+  the door to go about the day, and others wander home and go in, so the streets ebb and flow.
+- When shooting starts near a town, people in the street run for the nearest door and stay inside
+  until it's been quiet for a while. At night most stay indoors.
+- Shoot up a house with the machine guns, not just the main gun, and the people inside come running
+  out. Bring a house down and one or two survivors crawl out of the rubble, hurt.
+- Cars, motorbikes, bicycles and horse carts stand parked beside the houses. They're real vehicles:
+  they can be shot up, set alight or crushed under the tracks.
+
 ## 0.69.0
 - Life in the towns. Shoot or blast a house and the people inside come running out of the door,
   shouting curses at you: the hot-headed shake their fists and may throw a stone before they bolt,

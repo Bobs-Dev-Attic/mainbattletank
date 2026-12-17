@@ -25,6 +25,7 @@ import { Mines } from './mines.js';
 import { ShellHoles } from './shellholes.js';
 import { Wildfire } from './wildfire.js';
 import { DustVeil } from './duststreaks.js';
+import { TownLife } from './townlife.js';
 import { HUES, stepThermal, hueOf, isNV } from './thermal.js';
 import { NightPass } from './nightvision.js';
 import { HeatPass } from './heat.js';
@@ -107,6 +108,7 @@ export class Game {
     this.holes = new ShellHoles(this);
     this.wildfire = new Wildfire(this);
     this.dustVeil = new DustVeil();
+    this.town = new TownLife(this);
     this.bombcam = new BombCam(this);
     this.running = false; this.paused = false; this.ended = false;
     this.onEnd = null; this.onPause = null;
@@ -171,6 +173,7 @@ export class Game {
     this.devils.set(null);
     this.trains.reset();
     this.traffic.clear();
+    this.town.clear();
     this.fauna.clear();
     this.depots = [];
     this.recon.clear();
@@ -430,6 +433,7 @@ export class Game {
     if (!this.player) throw new Error('mission made no player');
     this.strays();
     this.wildlife();
+    this.town.reset();
     this.townLife();
     const st = this.player.st;
     this.crew.crowsYaw = st.heading; this.crew.lastAimYaw = st.aimYaw;
@@ -633,6 +637,7 @@ export class Game {
     if (P.alive && !this.after) this.crewStations(dt, inp);
     else if (P.alive) { P.aiDrives = true; P.aiGuns = true; P.holdFire = false; } // the crew carries on without us
     this.traffic.update(dt);
+    this.town.update(dt);
     for (const d of this.depots) d.update(dt);
     this.fauna.update(dt);
     for (const u of this.units) u.update(dt);
@@ -1275,6 +1280,7 @@ export class Game {
     const big = ammo.size >= 85, R = big ? 140 : ammo.size >= 12 ? 70 : 45, amt = big ? 2.2 : ammo.size >= 12 ? 0.12 : 0.07;
     this.scav.scare(pos, R);
     this.fauna.scare(pos, R);
+    this.town.noise(pos);
     // dogs (and the wild things) bolt from shooting nearby, the more the louder
     const da = big ? 2.5 : ammo.size >= 12 ? 0.9 : 0.5;
     for (const d of this.dogs) {
@@ -1436,7 +1442,9 @@ export class Game {
    *  darkening; past 60 % the top crumbles off; at nothing left it falls into a heap. */
   damageBuilding(b, dmg, P, hole = 0) {
     if (!b.alive) return;
-    if (dmg >= 8) this.residents(b);
+    // a shell, or a burst or two of machine-gun fire, and the people inside come out
+    b.hitAcc = (b.hitAcc || 0) + dmg;
+    if (b.hitAcc >= 8) { b.hitAcc = 0; this.residents(b); }
     if (b.wall && this.phys) {
       // a wall: a shell (or enough bullets) and it turns to brickwork, the bricks at the hit flying
       b.hp -= dmg;
@@ -1496,6 +1504,14 @@ export class Game {
     return true;
   }
 
+  /** A house down with people in it: one or two crawl out of the rubble, hurt. */
+  survivors(b) {
+    for (const sd of this.town.collapsed(b)) {
+      this.hurtSoldier(sd, 2 + Math.random() * 3, null, { dir: { x: sd.x - b.x, y: 0, z: sd.z - b.z }, loc: 0.1 + Math.random() * 0.3, ammo: FRAG, p: { x: sd.cx, y: sd.cy, z: sd.cz } });
+      if (sd.alive) this.civVoice(sd, 'wail');
+    }
+  }
+
   /** A house built from parts comes right down. */
   houseDown(b, at) {
     const H = b.house;
@@ -1507,6 +1523,7 @@ export class Game {
     this.chips(new THREE.Vector3(b.x, b.y + b.h * 0.6, b.z), col, 16, 0.3, 8);
     fx.smoulder(b.x, b.z, 25, 0.8);
     play('brick_debris', { at, ref: 40, vol: 0.8 });
+    this.survivors(b);
     for (const sd of this.soldiers) {
       if (!sd.alive || !inFootprint(b, sd.x, sd.z, 1.8)) continue;
       if (sd.perch && sd.perch.b === b) sd.fallFromRoof();
@@ -1559,6 +1576,7 @@ export class Game {
       if (this.houseHit(b, P, 400)) return;
     }
     collapse(this.world.scene, b);
+    this.survivors(b);
     this.effects.clearMarks(b);
     const at = P || new THREE.Vector3(b.x, b.y + 2, b.z);
     const col = new THREE.Color(b.color), fx = this.effects;
