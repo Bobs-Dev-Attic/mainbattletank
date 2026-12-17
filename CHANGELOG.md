@@ -5,9 +5,10 @@
   Arabic:
   - men chatting (all four languages);
   - women chatting (all four languages);
+  - cries for help (Arabic);
   - parents calling children inside (all four languages);
   - "Get out of here!" (all four languages);
-  - calling on God (Somali, Bosnian, Arabic);
+  - calling on God (all four languages);
   - elders lamenting the war (all four languages).
 
 ## 0.76.6
