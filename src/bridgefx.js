@@ -25,6 +25,7 @@ export class BridgeFX {
     this.stone = [];
     this.foot = [];
     this.debris = [];
+    this.falls = [];
     this.t = 0;
     this.v = new THREE.Vector3();
   }
@@ -41,7 +42,7 @@ export class BridgeFX {
   reset() {
     mendBridges();
     for (const d of this.debris) this.world.scene.remove(d.mesh);
-    this.debris = [];
+    this.debris = []; this.falls = [];
     for (const B of this.stone) for (const s of B.sections) {
       s.hp = HP; s.down = false; s.cracked = false;
       s.group.visible = true; s.group.position.set(0, 0, 0);
@@ -128,12 +129,39 @@ export class BridgeFX {
     play('collapse', { at: P, ref: 120, vol: 1 });
     play('brick_debris', { at: P, ref: 60, vol: 1 });
     g.say?.('THE BRIDGE IS DOWN!', 'radio');
+    // the vehicles on it go down with it: the fall hurts them, when they land (fallen())
+    for (const u of g.units) {
+      if (!u.alive || !u.st) continue;
+      const l = bridgeLocal(b, u.st.x, u.st.z);
+      if (l.s > s.a - u.spec.length / 3 && l.s < s.c + u.spec.length / 3 && Math.abs(l.t) < b.width / 2 + 1 && u.st.y > s.bed + 3) {
+        const h = u.st.y - Math.max(s.bed, B.water - 1);
+        this.falls.push({ u, h, t: Math.sqrt((2 * h) / 9.8) + 0.15, by });
+      }
+    }
     // the people on it fall with it
     for (const o of g.soldiers) {
       if (!o.alive) continue;
       const l = bridgeLocal(b, o.x, o.z);
       if (l.s > s.a && l.s < s.c && Math.abs(l.t) < b.width / 2 + 0.5 && o.y > s.bed + 3) g.hurtSoldier(o, 10 + Math.random() * 10, by, { dir: { x: 0, y: -1, z: 0 }, loc: Math.random(), p: { x: o.x, y: o.y + 1, z: o.z } });
     }
+  }
+
+  /** A vehicle lands after falling h metres with a span: the heavier and the further it fell, the
+   *  worse (a tank's wrecked suspension and a thrown track; a soft vehicle smashed), the water
+   *  breaking the fall a little. Whoever brought the span down is to blame. */
+  landed(f) {
+    const g = this.game, u = f.u;
+    if (!u.alive) return;
+    const st = u.st, soft = u.spec.mass < 20000;
+    const k = Math.min(1, (f.h / 12) * (soft ? 1.6 : 1));
+    const p = { x: st.x, y: st.y + 1, z: st.z };
+    g.effects.splash(st.x, st.y + 0.5, st.z, 0, 0, 1.6);
+    for (let i = 0; i < 6; i++) g.effects.dust(st.x + (Math.random() - 0.5) * 4, st.y, st.z + (Math.random() - 0.5) * 4, (Math.random() - 0.5) * 3, (Math.random() - 0.5) * 3, 1.6);
+    play('impact_ground', { at: p, ref: 60, vol: 1 });
+    play('water_splash', { at: p, ref: 40, vol: 1 });
+    if (st.mobility > 0.45) st.mobility = soft ? 0 : 0.45; // a thrown track, broken axles
+    g.damageUnit(u, u.maxHp * k * (0.55 + Math.random() * 0.25), f.by && f.by.side === 'blue' && u.side === 'blue' ? null : f.by, { through: true, face: 'top', ammo: { size: 0 }, p });
+    if (u === g.player && u.alive) { g.crew.shake = 1.6; g.vibrate?.([250, 60, 150]); g.say('DRIVER: WE WENT DOWN WITH THE BRIDGE! TRACK DAMAGED!', 'radio'); }
   }
 
   /** A falling block of masonry or a plank: tumbling down, a splash where it hits the water, and
@@ -266,6 +294,13 @@ export class BridgeFX {
         const x = s.a + Math.random() * (s.c - s.a);
         this.chunk(this.at(B, x, s.deck - 2.5, (Math.random() - 0.5) * B.b.width), [0.5, 0.4, 0.5], B, s, { x: 0, y: 0, z: 0 }, s.stone);
       }
+    }
+    // vehicles that went down with a span hit the bottom
+    for (let i = this.falls.length - 1; i >= 0; i--) {
+      const f = this.falls[i];
+      if ((f.t -= dt) > 0) continue;
+      this.falls.splice(i, 1);
+      this.landed(f);
     }
     // the falling pieces
     for (let i = this.debris.length - 1; i >= 0; i--) {
