@@ -1,5 +1,27 @@
 # Changelog
 
+## 0.76.4
+- More recorded voices, five takes each:
+  - the loader's "Up!";
+  - the Apache's "back on station, ready for tasking";
+  - the rocket artillery's whole exchange: request, acknowledgement, "rockets away", reloading
+    and ready;
+  - the bridge mission's calls: armour on the far bank, the second group, and "the bridge is ours";
+  - the pass mission's calls: the column in the pass and more vehicles behind them;
+  - Afghanistan: "Contact! Soviet armour in the valley!", the Hinds inbound, missile-launch and
+    "Hind down!" calls;
+  - the driver's engine calls: running hot, the oil thickening in the cold, overheated, frozen and
+    "Engine is back";
+  - the crew's repair replies: "On it", "We have to stop first" and "Not while we are under
+    fire!", and their reports when the track is back on, the turret drive works and repairs are
+    done;
+  - the crew's morale calls ("Morale is low", "We can't take much more of this!") and the
+    shout when the ice cracks under the tank;
+  - the bridge-demolition calls (sappers on the bridge, charge set) and the bridge layer coming
+    up behind you;
+  - every enemy-morale call: the enemy wavering, breaking and pulling back, vehicle crews and
+    infantry surrendering, and "Cease fire! They were surrendering!"
+
 ## 0.76.3
 - Balkans: the call "More of them, and infantry on the slopes!" is recorded, five takes.
 - The A-10's gun-run call is recorded, five takes.

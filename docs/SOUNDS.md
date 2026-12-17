@@ -100,19 +100,19 @@ is still what plays for the old use, but the new weapon only sounds like it unti
 | `vo_bearing_010` | 0.75.1 | nothing (silent, the words show on screen) | ✅ recorded |
 | `vo_bearing_005` | 0.75.1 | nothing (silent, the words show on screen) | ✅ recorded |
 | `vo_bearing_000` | 0.75.1 | nothing (silent, the words show on screen) | ✅ recorded |
-| `vo_check_fire_pow` | 0.76.0 | nothing (silent, the words show on screen) | needs a recording |
-| `vo_enemy_surrender` | 0.76.0 | nothing (silent, the words show on screen) | needs a recording |
-| `vo_enemy_surrender_vehicle` | 0.76.0 | nothing (silent, the words show on screen) | needs a recording |
-| `vo_enemy_pulling_back` | 0.76.0 | nothing (silent, the words show on screen) | needs a recording |
-| `vo_enemy_breaking` | 0.76.0 | nothing (silent, the words show on screen) | needs a recording |
-| `vo_enemy_wavering` | 0.76.0 | nothing (silent, the words show on screen) | needs a recording |
-| `vo_avlb_coming` | 0.75.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_check_fire_pow` | 0.76.0 | nothing (silent, the words show on screen) | ✅ recorded |
+| `vo_enemy_surrender` | 0.76.0 | nothing (silent, the words show on screen) | ✅ recorded |
+| `vo_enemy_surrender_vehicle` | 0.76.0 | nothing (silent, the words show on screen) | ✅ recorded |
+| `vo_enemy_pulling_back` | 0.76.0 | nothing (silent, the words show on screen) | ✅ recorded |
+| `vo_enemy_breaking` | 0.76.0 | nothing (silent, the words show on screen) | ✅ recorded |
+| `vo_enemy_wavering` | 0.76.0 | nothing (silent, the words show on screen) | ✅ recorded |
+| `vo_avlb_coming` | 0.75.0 | nothing (silent, the words show on screen) | ✅ recorded |
 | `bridge_clank` | 0.75.0 | nothing | needs a recording |
 | `avlb_launch` | 0.75.0 | nothing | needs a recording |
 | `demolition` | 0.74.0 | `explosion_big` | needs a recording |
 | `fuse_hiss` | 0.74.0 | nothing | needs a recording |
-| `vo_charge_set` | 0.74.0 | nothing (silent, the words show on screen) | needs a recording |
-| `vo_sappers` | 0.74.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_charge_set` | 0.74.0 | nothing (silent, the words show on screen) | ✅ recorded |
+| `vo_sappers` | 0.74.0 | nothing (silent, the words show on screen) | ✅ recorded |
 | `moped_horn` | 0.72.4 | nothing | needs a recording |
 | `moped_pass` | 0.72.4 | nothing | needs a recording |
 | `bike_bell` | 0.72.4 | nothing | needs a recording |
@@ -124,20 +124,20 @@ is still what plays for the old use, but the new weapon only sounds like it unti
 | `big_splash` | 0.72.4 | `water_splash` | needs a recording |
 | `bridge_fall` | 0.72.4 | `collapse` | needs a recording |
 | `bridge_creak` | 0.72.4 | nothing | needs a recording |
-| `vo_crew_ice_cracking` | 0.38.1 | nothing (silent, the words show on screen) | needs a recording |
-| `vo_crew_morale_broken` | 0.38.1 | nothing (silent, the words show on screen) | needs a recording |
-| `vo_crew_morale_low` | 0.38.1 | nothing (silent, the words show on screen) | needs a recording |
-| `vo_crew_repairs_done` | 0.38.1 | nothing (silent, the words show on screen) | needs a recording |
-| `vo_crew_turret_ok` | 0.38.1 | nothing (silent, the words show on screen) | needs a recording |
-| `vo_crew_track_back` | 0.38.1 | nothing (silent, the words show on screen) | needs a recording |
-| `vo_crew_under_fire` | 0.38.1 | nothing (silent, the words show on screen) | needs a recording |
-| `vo_crew_stop_first` | 0.38.1 | nothing (silent, the words show on screen) | needs a recording |
-| `vo_crew_on_it` | 0.38.1 | nothing (silent, the words show on screen) | needs a recording |
-| `vo_engine_back` | 0.38.1 | nothing (silent, the words show on screen) | needs a recording |
-| `vo_engine_frozen` | 0.38.1 | nothing (silent, the words show on screen) | needs a recording |
-| `vo_engine_overheated` | 0.38.1 | nothing (silent, the words show on screen) | needs a recording |
-| `vo_engine_warn_cold` | 0.38.1 | nothing (silent, the words show on screen) | needs a recording |
-| `vo_engine_warn_hot` | 0.38.1 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_crew_ice_cracking` | 0.38.1 | nothing (silent, the words show on screen) | ✅ recorded |
+| `vo_crew_morale_broken` | 0.38.1 | nothing (silent, the words show on screen) | ✅ recorded |
+| `vo_crew_morale_low` | 0.38.1 | nothing (silent, the words show on screen) | ✅ recorded |
+| `vo_crew_repairs_done` | 0.38.1 | nothing (silent, the words show on screen) | ✅ recorded |
+| `vo_crew_turret_ok` | 0.38.1 | nothing (silent, the words show on screen) | ✅ recorded |
+| `vo_crew_track_back` | 0.38.1 | nothing (silent, the words show on screen) | ✅ recorded |
+| `vo_crew_under_fire` | 0.38.1 | nothing (silent, the words show on screen) | ✅ recorded |
+| `vo_crew_stop_first` | 0.38.1 | nothing (silent, the words show on screen) | ✅ recorded |
+| `vo_crew_on_it` | 0.38.1 | nothing (silent, the words show on screen) | ✅ recorded |
+| `vo_engine_back` | 0.38.1 | nothing (silent, the words show on screen) | ✅ recorded |
+| `vo_engine_frozen` | 0.38.1 | nothing (silent, the words show on screen) | ✅ recorded |
+| `vo_engine_overheated` | 0.38.1 | nothing (silent, the words show on screen) | ✅ recorded |
+| `vo_engine_warn_cold` | 0.38.1 | nothing (silent, the words show on screen) | ✅ recorded |
+| `vo_engine_warn_hot` | 0.38.1 | nothing (silent, the words show on screen) | ✅ recorded |
 | `dust_devil` | 0.38.1 | nothing | needs a recording |
 | `barrier_hit` | 0.38.1 | `crush` | needs a recording |
 | `repair_work` | 0.38.1 | nothing | needs a recording |
@@ -149,24 +149,24 @@ is still what plays for the old use, but the new weapon only sounds like it unti
 | `ice_crack` | 0.37.0 | `crush` | needs a recording |
 | `thunder_crack` | 0.27.0 | `explosion_big` | needs a recording |
 | `rain` | 0.27.0 | `wind` | needs a recording |
-| `vo_af_contact` | 0.25.0 | nothing (silent, the words show on screen) | needs a recording |
-| `vo_hind_missile` | 0.25.0 | nothing (silent, the words show on screen) | needs a recording |
-| `vo_hind_down` | 0.25.0 | nothing (silent, the words show on screen) | needs a recording |
-| `vo_hind_inbound` | 0.25.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_af_contact` | 0.25.0 | nothing (silent, the words show on screen) | ✅ recorded |
+| `vo_hind_missile` | 0.25.0 | nothing (silent, the words show on screen) | ✅ recorded |
+| `vo_hind_down` | 0.25.0 | nothing (silent, the words show on screen) | ✅ recorded |
+| `vo_hind_inbound` | 0.25.0 | nothing (silent, the words show on screen) | ✅ recorded |
 | `missile_warning` | 0.25.0 | nothing | needs a recording |
 | `hind_crash` | 0.25.0 | `explosion_big` | needs a recording |
 | `hind_rockets` | 0.25.0 | `rpg_launch` | needs a recording |
 | `hind_rotor` | 0.25.0 | `heli_rotor` | needs a recording |
-| `vo_pass_more` | 0.24.0 | nothing (silent, the words show on screen) | needs a recording |
-| `vo_pass_contact` | 0.24.0 | nothing (silent, the words show on screen) | needs a recording |
-| `vo_bridge_held` | 0.24.0 | nothing (silent, the words show on screen) | needs a recording |
-| `vo_bridge_more` | 0.24.0 | nothing (silent, the words show on screen) | needs a recording |
-| `vo_bridge_contact` | 0.24.0 | nothing (silent, the words show on screen) | needs a recording |
-| `vo_mlrs_ready` | 0.24.0 | nothing (silent, the words show on screen) | needs a recording |
-| `vo_mlrs_wait` | 0.24.0 | nothing (silent, the words show on screen) | needs a recording |
-| `vo_mlrs_shot` | 0.24.0 | nothing (silent, the words show on screen) | needs a recording |
-| `vo_mlrs_ack` | 0.24.0 | nothing (silent, the words show on screen) | needs a recording |
-| `vo_mlrs_request` | 0.24.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_pass_more` | 0.24.0 | nothing (silent, the words show on screen) | ✅ recorded |
+| `vo_pass_contact` | 0.24.0 | nothing (silent, the words show on screen) | ✅ recorded |
+| `vo_bridge_held` | 0.24.0 | nothing (silent, the words show on screen) | ✅ recorded |
+| `vo_bridge_more` | 0.24.0 | nothing (silent, the words show on screen) | ✅ recorded |
+| `vo_bridge_contact` | 0.24.0 | nothing (silent, the words show on screen) | ✅ recorded |
+| `vo_mlrs_ready` | 0.24.0 | nothing (silent, the words show on screen) | ✅ recorded |
+| `vo_mlrs_wait` | 0.24.0 | nothing (silent, the words show on screen) | ✅ recorded |
+| `vo_mlrs_shot` | 0.24.0 | nothing (silent, the words show on screen) | ✅ recorded |
+| `vo_mlrs_ack` | 0.24.0 | nothing (silent, the words show on screen) | ✅ recorded |
+| `vo_mlrs_request` | 0.24.0 | nothing (silent, the words show on screen) | ✅ recorded |
 | `bomb_blast` | 0.24.0 | `explosion_big` | needs a recording |
 | `m230_shot` | 0.24.0 | `autocannon` | needs a recording |
 | `zu23_shot` | 0.24.0 | `autocannon` | needs a recording |
@@ -277,7 +277,7 @@ is still what plays for the old use, but the new weapon only sounds like it unti
 | `vo_yu_armour` | voice | 3 s | ✅ vo_yu_armour_01.mp3, vo_yu_armour_02.mp3, vo_yu_armour_03.mp3, vo_yu_armour_04.mp3, vo_yu_armour_05.mp3 | male soldier on military radio: "Armour coming down the valley road! Weapons free!", radio filter |
 | `vo_yu_more` | voice | 2.5 s | ✅ vo_yu_more_02.mp3, vo_yu_more_03.mp3, vo_yu_more_04.mp3, vo_yu_more_05.mp3, vo_yu_more_06.mp3 | male soldier on military radio: "More of them, and infantry on the slopes!", radio filter |
 | `vo_identified` | voice | 1 s | ✅ vo_identified_01.mp3 | male soldier over tank intercom: "Identified!" |
-| `vo_up` | voice | 1 s | placeholder | male tank loader shouting: "Up!" over intercom |
+| `vo_up` | voice | 1 s | ✅ vo_up_06.mp3, vo_up_07.mp3, vo_up_08.mp3, vo_up_09.mp3, vo_up_10.mp3 | male tank loader shouting: "Up!" over intercom |
 | `vo_up_sabot` | voice | 1.2 s | ✅ vo_up_sabot_01.mp3, vo_up_sabot_02.mp3 | male tank loader shouting: "Sabot up!" over intercom (used instead of "Up!" when a sabot round is loaded) |
 | `vo_up_heat` | voice | 1.2 s | ✅ vo_up_heat_01.mp3, vo_up_heat_02.mp3, vo_up_heat_03.mp3, vo_up_heat_19.mp3, vo_up_heat_21.mp3, vo_up_heat_22.mp3 | male tank loader shouting: "HEAT up!" over intercom (used instead of "Up!" when a HEAT round is loaded) |
 | `vo_up_he` | voice | 1.2 s | ✅ vo_up_he_01.mp3, vo_up_he_02.mp3, vo_up_he_03.mp3, vo_up_he_04.mp3, vo_up_he_05.mp3, vo_up_he_06.mp3 | male tank loader shouting: "HE up!" over intercom (used instead of "Up!" when an HE round is loaded) |
@@ -341,31 +341,31 @@ is still what plays for the old use, but the new weapon only sounds like it unti
 | `vo_apache_on_station` | voice | 2 s | ✅ vo_apache_on_station_01.mp3, vo_apache_on_station_02.mp3, vo_apache_on_station_03.mp3, vo_apache_on_station_04.mp3, vo_apache_on_station_05.mp3 | Apache helicopter pilot on radio, rotor noise behind him: "Longbow on station. Engaging." |
 | `vo_apache_rifle` | voice | 1 s | ✅ vo_apache_rifle_01.mp3, vo_apache_rifle_02.mp3, vo_apache_rifle_03.mp3, vo_apache_rifle_04.mp3, vo_apache_rifle_05.mp3 | Apache helicopter gunner on radio, rotor noise behind him, short: "Rifle." (a Hellfire missile launched) |
 | `vo_apache_off` | voice | 3 s | ✅ vo_apache_off_01.mp3, vo_apache_off_02.mp3, vo_apache_off_03.mp3, vo_apache_off_04.mp3, vo_apache_off_05.mp3 | Apache helicopter pilot on radio, rotor noise behind him: "Longbow is Winchester. Returning to rearm." |
-| `vo_apache_ready` | voice | 2.5 s | placeholder | operations officer on military radio: "Longbow back on station, ready for tasking." |
+| `vo_apache_ready` | voice | 2.5 s | ✅ vo_apache_ready_06.mp3, vo_apache_ready_07.mp3, vo_apache_ready_08.mp3, vo_apache_ready_09.mp3, vo_apache_ready_10.mp3 | operations officer on military radio: "Longbow back on station, ready for tasking." |
 | `vo_air_wait` | voice | 2.5 s | ✅ vo_air_wait_01.mp3, vo_air_wait_02.mp3, vo_air_wait_03.mp3, vo_air_wait_04.mp3 | operations officer on military radio: "Negative, no air available. Wait one." |
 | `mlrs_launch` | one-shot | 4 s | placeholder | M270 MLRS rocket launcher firing a ripple salvo of twelve rockets, a rolling series of deep whooshing roars and cracks, each rocket rushing away, long echo across open ground, heard from a few hundred metres |
 | `atgm_launch` | one-shot | 2.5 s | placeholder | anti-tank guided missile launching from a helicopter, a sharp pop then a hissing rocket motor rushing away into the distance, outdoors |
 | `zu23_shot` | one-shot | 0.6 s | placeholder | single shot of a ZU-23-2 twin 23mm anti-aircraft gun firing at ground targets, sharp, fast and hard, a double crack, outdoors, medium distance |
 | `m230_shot` | one-shot | 0.5 s | placeholder | single shot of the 30mm M230 chain gun on an Apache helicopter, a hard thudding bang, outdoors, medium distance |
 | `bomb_blast` | one-shot | 7 s | placeholder | enormous explosion of a 2,000 pound laser-guided bomb, a deep thunderous blast and shock wave, rolling roar, rubble and debris raining down for seconds, heard from half a kilometre |
-| `vo_mlrs_request` | voice | 3.5 s | placeholder | tank commander on military radio: "Thunder, Red One. Fire mission, target marked by laser, over." |
-| `vo_mlrs_ack` | voice | 3 s | placeholder | rocket artillery radio operator on military radio, flat and calm: "Red One, Thunder. Fire mission, copy. Stand by." |
-| `vo_mlrs_shot` | voice | 2 s | placeholder | rocket artillery radio operator on military radio: "Rockets away, over." (the launcher has fired) |
-| `vo_mlrs_wait` | voice | 3 s | placeholder | rocket artillery radio operator on military radio: "Negative, launcher is reloading. Wait one." |
-| `vo_mlrs_ready` | voice | 2.5 s | placeholder | rocket artillery radio operator on military radio: "Thunder is ready for your fire mission." |
-| `vo_bridge_contact` | voice | 3 s | placeholder | male soldier on military radio, urgent: "Armour on the far bank! They're making for the bridge!", radio filter |
-| `vo_bridge_more` | voice | 2.5 s | placeholder | male soldier on military radio, urgent: "Second group coming down to the bridge!", radio filter |
-| `vo_bridge_held` | voice | 3 s | placeholder | male US Army officer on military radio, relieved: "The bridge is ours. Well done, Sabre." |
-| `vo_pass_contact` | voice | 3 s | placeholder | male soldier on military radio, urgent: "Column in the pass! Hold the choke point!", radio filter |
-| `vo_pass_more` | voice | 2.5 s | placeholder | male soldier on military radio, urgent: "More vehicles behind them, coming up the pass!", radio filter |
+| `vo_mlrs_request` | voice | 3.5 s | ✅ vo_mlrs_request_06.mp3, vo_mlrs_request_07.mp3, vo_mlrs_request_08.mp3, vo_mlrs_request_09.mp3, vo_mlrs_request_10.mp3 | tank commander on military radio: "Thunder, Red One. Fire mission, target marked by laser, over." |
+| `vo_mlrs_ack` | voice | 3 s | ✅ vo_mlrs_ack_06.mp3, vo_mlrs_ack_07.mp3, vo_mlrs_ack_08.mp3, vo_mlrs_ack_09.mp3, vo_mlrs_ack_10.mp3 | rocket artillery radio operator on military radio, flat and calm: "Red One, Thunder. Fire mission, copy. Stand by." |
+| `vo_mlrs_shot` | voice | 2 s | ✅ vo_mlrs_shot_06.mp3, vo_mlrs_shot_07.mp3, vo_mlrs_shot_08.mp3, vo_mlrs_shot_09.mp3, vo_mlrs_shot_10.mp3 | rocket artillery radio operator on military radio: "Rockets away, over." (the launcher has fired) |
+| `vo_mlrs_wait` | voice | 3 s | ✅ vo_mlrs_wait_05.mp3, vo_mlrs_wait_06.mp3, vo_mlrs_wait_07.mp3, vo_mlrs_wait_08.mp3, vo_mlrs_wait_09.mp3 | rocket artillery radio operator on military radio: "Negative, launcher is reloading. Wait one." |
+| `vo_mlrs_ready` | voice | 2.5 s | ✅ vo_mlrs_ready_01.mp3, vo_mlrs_ready_02.mp3, vo_mlrs_ready_03.mp3, vo_mlrs_ready_04.mp3, vo_mlrs_ready_05.mp3 | rocket artillery radio operator on military radio: "Thunder is ready for your fire mission." |
+| `vo_bridge_contact` | voice | 3 s | ✅ vo_bridge_contact_01.mp3, vo_bridge_contact_02.mp3, vo_bridge_contact_03.mp3, vo_bridge_contact_04.mp3, vo_bridge_contact_05.mp3 | male soldier on military radio, urgent: "Armour on the far bank! They're making for the bridge!", radio filter |
+| `vo_bridge_more` | voice | 2.5 s | ✅ vo_bridge_more_01.mp3, vo_bridge_more_02.mp3, vo_bridge_more_03.mp3, vo_bridge_more_04.mp3, vo_bridge_more_05.mp3 | male soldier on military radio, urgent: "Second group coming down to the bridge!", radio filter |
+| `vo_bridge_held` | voice | 3 s | ✅ vo_bridge_held_01.mp3, vo_bridge_held_02.mp3, vo_bridge_held_03.mp3, vo_bridge_held_04.mp3, vo_bridge_held_05.mp3 | male US Army officer on military radio, relieved: "The bridge is ours. Well done, Sabre." |
+| `vo_pass_contact` | voice | 3 s | ✅ vo_pass_contact_01.mp3, vo_pass_contact_02.mp3, vo_pass_contact_03.mp3, vo_pass_contact_04.mp3, vo_pass_contact_05.mp3 | male soldier on military radio, urgent: "Column in the pass! Hold the choke point!", radio filter |
+| `vo_pass_more` | voice | 2.5 s | ✅ vo_pass_more_01.mp3, vo_pass_more_02.mp3, vo_pass_more_03.mp3, vo_pass_more_04.mp3, vo_pass_more_05.mp3 | male soldier on military radio, urgent: "More vehicles behind them, coming up the pass!", radio filter |
 | `hind_rotor` | one-shot | 4 s | placeholder | Soviet Mi-24 Hind attack helicopter flying low past, heavy slow rotor blade thump and a whining turbine, closer and louder than a distant Apache, outdoors |
 | `hind_rockets` | one-shot | 3 s | placeholder | S-8 rocket pod on a helicopter firing a salvo of twenty unguided rockets, a ripping rolling whoosh of rocket motors, outdoors, close then fading |
 | `hind_crash` | one-shot | 6 s | placeholder | a helicopter hit and crashing: a whining engine and failing rotor, then the tearing crash of the rotor blades striking the ground, a heavy impact and a burst of fire, debris scattering, outdoors, close |
 | `missile_warning` | one-shot | 2 s | placeholder | tank missile launch warning alarm, a rapid urgent electronic beeping, intercom, short |
-| `vo_hind_inbound` | voice | 3 s | placeholder | male soldier on military radio, urgent: "Helicopters! Hinds inbound, low and fast!", radio filter |
-| `vo_hind_down` | voice | 2 s | placeholder | male soldier on military radio, elated: "Hind down! Splash one!", radio filter |
-| `vo_hind_missile` | voice | 2 s | placeholder | tank commander on intercom, sharp: "Missile launch! Missile launch! Break left!" |
-| `vo_af_contact` | voice | 3 s | placeholder | male soldier on military radio, urgent: "Contact! Soviet armour in the valley!", radio filter |
+| `vo_hind_inbound` | voice | 3 s | ✅ vo_hind_inbound_01.mp3, vo_hind_inbound_02.mp3, vo_hind_inbound_03.mp3, vo_hind_inbound_04.mp3, vo_hind_inbound_05.mp3 | male soldier on military radio, urgent: "Helicopters! Hinds inbound, low and fast!", radio filter |
+| `vo_hind_down` | voice | 2 s | ✅ vo_hind_down_01.mp3, vo_hind_down_02.mp3, vo_hind_down_03.mp3, vo_hind_down_04.mp3, vo_hind_down_05.mp3 | male soldier on military radio, elated: "Hind down! Splash one!", radio filter |
+| `vo_hind_missile` | voice | 2 s | ✅ vo_hind_missile_01.mp3, vo_hind_missile_02.mp3, vo_hind_missile_03.mp3, vo_hind_missile_04.mp3, vo_hind_missile_05.mp3 | tank commander on intercom, sharp: "Missile launch! Missile launch! Break left!" |
+| `vo_af_contact` | voice | 3 s | ✅ vo_af_contact_01.mp3, vo_af_contact_02.mp3, vo_af_contact_03.mp3, vo_af_contact_04.mp3, vo_af_contact_05.mp3 | male soldier on military radio, urgent: "Contact! Soviet armour in the valley!", radio filter |
 | `rain` | loop | 10 s | placeholder | steady heavy rain falling on a tank hull and wet ground, hiss of drops, patter on steel, no thunder, seamless loop |
 | `thunder_crack` | one-shot | 5 s | placeholder | a close lightning strike: a sharp tearing crack and a huge thunderclap, then a long deep rolling rumble across an open valley |
 | `ice_crack` | one-shot | 2 s | placeholder | ice on a frozen river cracking and giving way under a heavy tank: a sharp groaning crack that runs away across the surface, then a heavy splash and plates of ice grinding together |
@@ -377,20 +377,20 @@ is still what plays for the old use, but the new weapon only sounds like it unti
 | `repair_work` | one-shot | 2 s | placeholder | two soldiers repairing a tank in the field: a hammer ringing on steel, a wrench ratcheting, a short burst of cutting torch hiss, grunts of effort, outdoors |
 | `barrier_hit` | one-shot | 1.5 s | placeholder | a heavy tank running into a concrete anti-tank barrier: a deep dull concrete thud, steel hull groan, a scrape and a shower of gravel, close |
 | `dust_devil` | one-shot | 8 s | placeholder | a dust devil passing in a desert: a rising and falling hollow whirl of wind with hissing sand and the rattle of small debris, outdoors, no voices |
-| `vo_engine_warn_hot` | voice | 3 s | placeholder | male US Army tank driver over intercom, urgent: "Engine temperature is climbing, ease off!" |
-| `vo_engine_warn_cold` | voice | 3 s | placeholder | male US Army tank driver over intercom, urgent: "The oil is thickening, keep her moving!" |
-| `vo_engine_overheated` | voice | 3.5 s | placeholder | male US Army tank driver over intercom, alarmed: "Engine has overheated! Shutting down to cool!" |
-| `vo_engine_frozen` | voice | 3.5 s | placeholder | male US Army tank driver over intercom, alarmed: "The engine has frozen! Trying to restart!" |
-| `vo_engine_back` | voice | 3 s | placeholder | male US Army tank driver over intercom, relieved: "Engine is back. We are moving." |
-| `vo_crew_on_it` | voice | 2.5 s | placeholder | male US Army tank crewman over intercom: "On it. Hold still." (the crew going out to repair) |
-| `vo_crew_stop_first` | voice | 2.5 s | placeholder | male US Army tank driver over intercom: "We have to stop first." |
-| `vo_crew_under_fire` | voice | 2.5 s | placeholder | male US Army tank crewman over intercom, sharp: "Not while we are under fire!" |
-| `vo_crew_track_back` | voice | 2.5 s | placeholder | male US Army tank driver over intercom, pleased: "The track is back on." |
-| `vo_crew_turret_ok` | voice | 2.5 s | placeholder | male US Army tank gunner over intercom: "Turret drive is working." |
-| `vo_crew_repairs_done` | voice | 3 s | placeholder | male US Army tank crewman over intercom: "Repairs done." (the hull percentage is shown on screen, not spoken) |
-| `vo_crew_morale_low` | voice | 2.5 s | placeholder | male US Army tank crewman over intercom, tired and flat: "Morale is low." |
-| `vo_crew_morale_broken` | voice | 3 s | placeholder | male US Army tank crewman over intercom, near panic: "We can't take much more of this!" |
-| `vo_crew_ice_cracking` | voice | 3 s | placeholder | male US Army tank driver over intercom, shouting: "Ice is cracking under us! Get off it!" |
+| `vo_engine_warn_hot` | voice | 3 s | ✅ vo_engine_warn_hot_01.mp3, vo_engine_warn_hot_02.mp3, vo_engine_warn_hot_03.mp3, vo_engine_warn_hot_04.mp3, vo_engine_warn_hot_05.mp3 | male US Army tank driver over intercom, urgent: "Engine temperature is climbing, ease off!" |
+| `vo_engine_warn_cold` | voice | 3 s | ✅ vo_engine_warn_cold_01.mp3, vo_engine_warn_cold_02.mp3, vo_engine_warn_cold_03.mp3, vo_engine_warn_cold_04.mp3, vo_engine_warn_cold_05.mp3 | male US Army tank driver over intercom, urgent: "The oil is thickening, keep her moving!" |
+| `vo_engine_overheated` | voice | 3.5 s | ✅ vo_engine_overheated_01.mp3, vo_engine_overheated_02.mp3, vo_engine_overheated_03.mp3, vo_engine_overheated_04.mp3, vo_engine_overheated_05.mp3 | male US Army tank driver over intercom, alarmed: "Engine has overheated! Shutting down to cool!" |
+| `vo_engine_frozen` | voice | 3.5 s | ✅ vo_engine_frozen_01.mp3, vo_engine_frozen_02.mp3, vo_engine_frozen_03.mp3, vo_engine_frozen_04.mp3, vo_engine_frozen_05.mp3 | male US Army tank driver over intercom, alarmed: "The engine has frozen! Trying to restart!" |
+| `vo_engine_back` | voice | 3 s | ✅ vo_engine_back_01.mp3, vo_engine_back_02.mp3, vo_engine_back_03.mp3, vo_engine_back_04.mp3, vo_engine_back_05.mp3 | male US Army tank driver over intercom, relieved: "Engine is back. We are moving." |
+| `vo_crew_on_it` | voice | 2.5 s | ✅ vo_crew_on_it_01.mp3, vo_crew_on_it_02.mp3, vo_crew_on_it_03.mp3, vo_crew_on_it_04.mp3, vo_crew_on_it_05.mp3 | male US Army tank crewman over intercom: "On it. Hold still." (the crew going out to repair) |
+| `vo_crew_stop_first` | voice | 2.5 s | ✅ vo_crew_stop_first_01.mp3, vo_crew_stop_first_02.mp3, vo_crew_stop_first_03.mp3, vo_crew_stop_first_04.mp3, vo_crew_stop_first_05.mp3 | male US Army tank driver over intercom: "We have to stop first." |
+| `vo_crew_under_fire` | voice | 2.5 s | ✅ vo_crew_under_fire_01.mp3, vo_crew_under_fire_02.mp3, vo_crew_under_fire_03.mp3, vo_crew_under_fire_04.mp3, vo_crew_under_fire_05.mp3 | male US Army tank crewman over intercom, sharp: "Not while we are under fire!" |
+| `vo_crew_track_back` | voice | 2.5 s | ✅ vo_crew_track_back_01.mp3, vo_crew_track_back_02.mp3, vo_crew_track_back_03.mp3, vo_crew_track_back_04.mp3, vo_crew_track_back_05.mp3 | male US Army tank driver over intercom, pleased: "The track is back on." |
+| `vo_crew_turret_ok` | voice | 2.5 s | ✅ vo_crew_turret_ok_01.mp3, vo_crew_turret_ok_02.mp3, vo_crew_turret_ok_03.mp3, vo_crew_turret_ok_04.mp3, vo_crew_turret_ok_05.mp3 | male US Army tank gunner over intercom: "Turret drive is working." |
+| `vo_crew_repairs_done` | voice | 3 s | ✅ vo_crew_repairs_done_01.mp3, vo_crew_repairs_done_02.mp3, vo_crew_repairs_done_03.mp3, vo_crew_repairs_done_04.mp3, vo_crew_repairs_done_05.mp3 | male US Army tank crewman over intercom: "Repairs done." (the hull percentage is shown on screen, not spoken) |
+| `vo_crew_morale_low` | voice | 2.5 s | ✅ vo_crew_morale_low_01.mp3, vo_crew_morale_low_02.mp3, vo_crew_morale_low_03.mp3, vo_crew_morale_low_04.mp3, vo_crew_morale_low_05.mp3 | male US Army tank crewman over intercom, tired and flat: "Morale is low." |
+| `vo_crew_morale_broken` | voice | 3 s | ✅ vo_crew_morale_broken_01.mp3, vo_crew_morale_broken_02.mp3, vo_crew_morale_broken_03.mp3, vo_crew_morale_broken_04.mp3, vo_crew_morale_broken_05.mp3 | male US Army tank crewman over intercom, near panic: "We can't take much more of this!" |
+| `vo_crew_ice_cracking` | voice | 3 s | ✅ vo_crew_ice_cracking_01.mp3, vo_crew_ice_cracking_02.mp3, vo_crew_ice_cracking_03.mp3, vo_crew_ice_cracking_04.mp3, vo_crew_ice_cracking_05.mp3 | male US Army tank driver over intercom, shouting: "Ice is cracking under us! Get off it!" |
 | `bridge_creak` | one-shot | 3 s | placeholder | a damaged old stone arch bridge groaning under strain, deep grinding of masonry, stones cracking and shifting, grit trickling, outdoors, close |
 | `bridge_fall` | one-shot | 6 s | placeholder | a stone bridge span collapsing into a river, a thunderous crack, huge blocks of masonry tumbling and crashing into deep water, enormous splashes, rumble fading, outdoors |
 | `big_splash` | one-shot | 2 s | placeholder | a huge heavy object plunging into a river, deep whoomp of water, big splash and spray falling back, outdoors, close |
@@ -402,19 +402,19 @@ is still what plays for the old use, but the new weapon only sounds like it unti
 | `bike_bell` | one-shot | 1 s | placeholder | an old bicycle bell ringing twice, bright ding-ding, outdoors in a street, close |
 | `moped_pass` | one-shot | 3 s | placeholder | a small two-stroke motorbike buzzing past in a town street, nasal rasping engine, doppler as it goes by, outdoors |
 | `moped_horn` | one-shot | 0.8 s | placeholder | a small motorbike horn, a thin nasal beep beep, outdoors, close |
-| `vo_sappers` | voice | 2.5 s | placeholder | male soldier on military radio, urgent: "Sappers on the bridge! They're going to blow it!", radio filter |
-| `vo_charge_set` | voice | 2.5 s | placeholder | male soldier on military radio, alarmed: "Charge is set on the bridge! Hit it, or get clear!", radio filter |
+| `vo_sappers` | voice | 2.5 s | ✅ vo_sappers_01.mp3, vo_sappers_02.mp3, vo_sappers_03.mp3, vo_sappers_04.mp3, vo_sappers_05.mp3 | male soldier on military radio, urgent: "Sappers on the bridge! They're going to blow it!", radio filter |
+| `vo_charge_set` | voice | 2.5 s | ✅ vo_charge_set_01.mp3, vo_charge_set_02.mp3, vo_charge_set_03.mp3, vo_charge_set_04.mp3, vo_charge_set_05.mp3 | male soldier on military radio, alarmed: "Charge is set on the bridge! Hit it, or get clear!", radio filter |
 | `fuse_hiss` | one-shot | 2 s | placeholder | a demolition time fuse lit: a sharp click and pop, then a fizzing, sputtering hiss of burning safety fuse, close, outdoors |
 | `demolition` | one-shot | 6 s | placeholder | a large demolition charge detonating on a stone bridge, an enormous sharp blast and concussion, masonry blown apart, heavy stones raining down into a river, long echo down a valley |
 | `avlb_launch` | one-shot | 6 s | placeholder | an armoured bridge-launching vehicle unfolding its scissor bridge: a loud hydraulic whine rising and falling, heavy steel hinges groaning, chains and clanks, diesel engine idling under it, outdoors, close |
 | `bridge_clank` | one-shot | 2 s | placeholder | a huge steel military bridge section set down onto stone, a deep heavy metallic clang and thud, a rattle of steel, short ring, outdoors, close |
-| `vo_avlb_coming` | voice | 3 s | placeholder | male soldier on military radio: "Bridge layer coming up the road behind you. Keep their heads down!", radio filter |
-| `vo_enemy_wavering` | voice | 2.5 s | placeholder | male US Army tank commander over intercom, focused: "They're wavering. Keep the pressure on!" |
-| `vo_enemy_breaking` | voice | 2.5 s | placeholder | male US Army tank commander over intercom, excited: "They're breaking! The enemy is running!" |
-| `vo_enemy_pulling_back` | voice | 2 s | placeholder | male soldier on military radio: "Enemy armour is pulling back!", radio filter |
-| `vo_enemy_surrender_vehicle` | voice | 3.5 s | placeholder | male soldier on military radio, urgent: "White flag! The crew is surrendering! Cease fire on that vehicle!", radio filter |
-| `vo_enemy_surrender` | voice | 3 s | placeholder | male soldier on military radio, urgent: "Hands up out there! Infantry surrendering! Check your fire!", radio filter |
-| `vo_check_fire_pow` | voice | 2.5 s | placeholder | male US Army officer on military radio, shouting, angry: "Cease fire! Cease fire! They were surrendering!", radio filter |
+| `vo_avlb_coming` | voice | 3 s | ✅ vo_avlb_coming_01.mp3, vo_avlb_coming_02.mp3, vo_avlb_coming_03.mp3, vo_avlb_coming_04.mp3, vo_avlb_coming_05.mp3 | male soldier on military radio: "Bridge layer coming up the road behind you. Keep their heads down!", radio filter |
+| `vo_enemy_wavering` | voice | 2.5 s | ✅ vo_enemy_wavering_01.mp3, vo_enemy_wavering_02.mp3, vo_enemy_wavering_03.mp3, vo_enemy_wavering_04.mp3, vo_enemy_wavering_05.mp3 | male US Army tank commander over intercom, focused: "They're wavering. Keep the pressure on!" |
+| `vo_enemy_breaking` | voice | 2.5 s | ✅ vo_enemy_breaking_01.mp3, vo_enemy_breaking_02.mp3, vo_enemy_breaking_03.mp3, vo_enemy_breaking_04.mp3, vo_enemy_breaking_05.mp3 | male US Army tank commander over intercom, excited: "They're breaking! The enemy is running!" |
+| `vo_enemy_pulling_back` | voice | 2 s | ✅ vo_enemy_pulling_back_01.mp3, vo_enemy_pulling_back_02.mp3, vo_enemy_pulling_back_03.mp3, vo_enemy_pulling_back_04.mp3, vo_enemy_pulling_back_05.mp3 | male soldier on military radio: "Enemy armour is pulling back!", radio filter |
+| `vo_enemy_surrender_vehicle` | voice | 3.5 s | ✅ vo_enemy_surrender_vehicle_01.mp3, vo_enemy_surrender_vehicle_02.mp3, vo_enemy_surrender_vehicle_03.mp3, vo_enemy_surrender_vehicle_04.mp3, vo_enemy_surrender_vehicle_05.mp3 | male soldier on military radio, urgent: "White flag! The crew is surrendering! Cease fire on that vehicle!", radio filter |
+| `vo_enemy_surrender` | voice | 3 s | ✅ vo_enemy_surrender_01.mp3, vo_enemy_surrender_02.mp3, vo_enemy_surrender_03.mp3, vo_enemy_surrender_04.mp3, vo_enemy_surrender_05.mp3 | male soldier on military radio, urgent: "Hands up out there! Infantry surrendering! Check your fire!", radio filter |
+| `vo_check_fire_pow` | voice | 2.5 s | ✅ vo_check_fire_pow_01.mp3, vo_check_fire_pow_02.mp3, vo_check_fire_pow_03.mp3, vo_check_fire_pow_04.mp3, vo_check_fire_pow_05.mp3 | male US Army officer on military radio, shouting, angry: "Cease fire! Cease fire! They were surrendering!", radio filter |
 | `civ_laugh_m` | one-shot | 1.5 s | placeholder | man laughing heartily at a joke, outdoors in a street, no words |
 | `civ_laugh_f` | one-shot | 1.5 s | placeholder | woman laughing warmly, outdoors in a street, no words |
 | `civ_laugh_kid` | one-shot | 1.5 s | placeholder | children giggling and laughing while playing, outdoors, no words |
