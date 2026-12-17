@@ -164,6 +164,8 @@ export const CAMPAIGN_MISSIONS = {
       // the dug-in line: hulls down, turrets south, holding their fire till we close or they're found
       for (const [k, x, z] of [['enemyTank', -260, -230], ['enemyTank', -90, -260], ['ifv', 60, -240], ['enemyTank', 200, -250], ['ifv', 330, -210], ['enemyTank', 450, -180]]) enemy(g, k, x, z, null, Math.PI).holdFire = true;
       for (const [x, z] of [[-180, -220], [120, -230], [380, -200]]) squadOf(g, x, z, 5, 2);
+      // minefields the engineers missed, either side of the lane north
+      g.mines.field(-170, -600, 38, 28); g.mines.field(230, -520, 34, 24);
       desertFolk(g, 18); // the town on the way north
       waypoints(g, [{ x: 0, z: 420, r: 70, label: 'OBJECTIVE NORTH' }]);
     },

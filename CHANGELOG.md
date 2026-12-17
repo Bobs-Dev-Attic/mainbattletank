@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.62.0
+- Minefields. The engineers missed some: in The Breach there are now two anti-tank minefields south
+  of the dug-in line, either side of the lane north. The mines show as dark discs half-buried in the
+  sand, and the commander calls the field out as you close on it. Roll over one and it blows a
+  track and hits you hard from underneath: repair the track (stop and hold the repair key) or limp
+  on. Your wingmen know where the fields are and drive round them. Enemy vehicles don't, and one
+  that strays in is just as likely to be blown.
+
 ## 0.61.1
 - Enemy tanks pop smoke too. A tank that has taken a bad beating fires a salvo of smoke toward you
   and backs away behind it, once. Hold your fire on the screen and wait for it to thin, or move to
