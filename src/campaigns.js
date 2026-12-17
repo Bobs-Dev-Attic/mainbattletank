@@ -191,6 +191,7 @@ export const CAMPAIGN_MISSIONS = {
       platoon(g, 150, -520, 0.3, 3);
       g.squad.mode = 'hold'; g.squad.formation = 'line';
       // the engineers' minefields across the northern approaches: the Guard will drive into them
+      g.support.setBattery(330, 1350); // their guns, far back: after the first barrage the radar marks them
       g.mines.field(180, -250, 40, 26); g.mines.field(60, -100, 36, 22); g.mines.field(340, -60, 40, 24);
     },
     update(g, dt) {

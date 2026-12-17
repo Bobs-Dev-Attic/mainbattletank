@@ -44,6 +44,12 @@ export class Smoke {
     play('smoke_launch', { at: { x, y: groundHeight(x, z) + 2, z }, ref: 40, vol: 0.8 });
   }
 
+  /** One round of smoke from the guns lands at (x, z): a single cloud. */
+  burst(x, z) {
+    this.clouds.push({ x, z, y: groundHeight(x, z), age: 0, acc: 0 });
+    play('smoke_launch', { at: { x, y: groundHeight(x, z) + 2, z }, ref: 80, vol: 0.9, rate: 0.7 });
+  }
+
   /** Does the screen block the line between two points on the ground? */
   blocks(ax, az, bx, bz) {
     for (const c of this.clouds) if (c.age > BUILD && c.age < LIFE && crosses(ax, az, bx, bz, c.x, c.z, R * 0.9)) return true;

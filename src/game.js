@@ -678,6 +678,7 @@ export class Game {
       case 'fire': if (c.station === 'gunner') this.gunnerFire(); break;
       case 'designate': this.designate(); break;
       case 'arty': this.support.call('arty'); break;
+      case 'screen': this.support.call('arty', undefined, undefined, 'smoke'); break;
       case 'flare': this.flares.call(); break;
       case 'smoke': this.smoke.call(); break;
       case 'air': this.support.pick(); play('ui_click', { vol: 0.4 }); break;

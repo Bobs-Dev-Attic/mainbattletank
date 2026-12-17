@@ -38,6 +38,7 @@ const DANGER_CLOSE = 150; // m from a friendly tank
 // strike kills are credited to the battery or the aircraft: they score, but the crew doesn't call them
 const BYBAT = Object.fromEntries(Object.entries(BATTERIES).map(([k, b]) => [k, { side: 'blue', name: b.call, support: true }]));
 const BY = Object.fromEntries(Object.entries(AIRCRAFT).map(([k, a]) => [k, { side: 'blue', name: a.call, support: true }]));
+const FOE = { side: 'red', name: 'ENEMY ARTILLERY', support: true };
 const STATE = { ready: 'READY', laying: 'LAYING', flight: 'SHOT', inbound: 'INBOUND', run: 'RUN IN', off: 'OFF TARGET', falling: 'BOMB AWAY', station: 'ON STATION', leave: 'RTB' };
 const rand = ([a, b]) => a + Math.random() * (b - a);
 const mmss = (t) => `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, '0')}`;
@@ -53,7 +54,9 @@ export class Support {
   /** enabled: false, true (the guns and all three aircraft) or { arty: 'paladin' | 'mlrs' | false,
    *  air: [the aircraft available] } for a mission built round one kind of support. */
   reset(enabled) {
+    const foe = this.foe; // (a mission's setup may have set an enemy battery)
     this.clear();
+    this.foe = foe;
     this.enabled = !!enabled;
     const cfg = enabled && enabled !== true ? enabled : {};
     this.bat = BATTERIES[cfg.arty || 'paladin'];
@@ -64,6 +67,8 @@ export class Support {
     this.rearm = { a10: 0, f117: 0, apache: 0 };
     this.queue = [];
     document.getElementById('arty-btn').classList.toggle('hidden', !enabled || !this.hasArty);
+    document.getElementById('screen-btn').classList.toggle('hidden', !enabled || !this.hasArty || this.bat.id !== 'paladin');
+    this.last = null;
     document.getElementById('air-btn').classList.toggle('hidden', !enabled || !this.allowed.length);
     for (const k in AIRCRAFT) { const b = document.getElementById(`air-${k}`); if (b) b.classList.toggle('hidden', !this.allowed.includes(k)); }
     this.pick(false);
@@ -83,6 +88,7 @@ export class Support {
     this.jet = null;
     if (this.helo) this.game.world.scene.remove(this.helo.obj);
     this.helo = null;
+    this.foe = null;
   }
 
   // ---------------------------------------------------------------------------------------------
@@ -92,7 +98,7 @@ export class Support {
   line(text, id, delay = 0) { this.queue.push({ text, id, at: this.game.time + delay }); }
 
   /** Call for fire: kind 'arty', or 'air' with the aircraft (type: 'a10', 'f117', 'apache'). */
-  call(kind, type, at) {
+  call(kind, type, at, shell = 'he') {
     const g = this.game;
     if (!this.enabled) { g.say('NO FIRE SUPPORT ON THIS RANGE.'); return; }
     this.pick(false);
@@ -103,16 +109,26 @@ export class Support {
     if (kind === 'air' && this.rearm[type] > 0) { this.line(`${AC.call}: REARMING. NO AIR AVAILABLE. WAIT ONE. (${mmss(this.rearm[type])})`, 'vo_air_wait'); return; }
     if (S.state !== 'ready') { g.say(kind === 'arty' ? 'FIRE MISSION ALREADY UNDER WAY.' : `${AIRCRAFT[S.type].call} IS ALREADY ON TASK.`); return; }
     // from the map the target is a grid reference, not lased: it lands a little wide, and needs no laser held on it
-    const spot = at ? { x: at.x + (Math.random() - 0.5) * 50, z: at.z + (Math.random() - 0.5) * 50, map: true } : this.laserSpot();
+    let spot = at ? { x: at.x + (Math.random() - 0.5) * 50, z: at.z + (Math.random() - 0.5) * 50, map: true } : this.laserSpot();
     if (spot && at) spot.y = groundHeight(spot.x, spot.z);
     if (!at) play('laser', { vol: 0.5 });
+    // no return, but a target was fired on a moment ago: repeat it, adjusted a little
+    if (!spot && kind === 'arty' && this.last && g.time - this.last.t < 180) {
+      const l = this.last;
+      spot = { x: l.x + (Math.random() - 0.5) * 30, z: l.z + (Math.random() - 0.5) * 30, map: true };
+      spot.y = groundHeight(spot.x, spot.z);
+      this.line(`${B.call}, RED ONE. REPEAT, ADJUST FIRE, DROP TWENTY, OVER.`, null);
+      at = true; // (no laser on this one)
+    }
     if (!spot) { g.say('NO LASER RETURN.'); return; }
-    this.line(at ? 'TARGET MARKED ON THE MAP.' : 'LASING. TARGET MARKED.', at ? null : 'vo_laser_on');
+    if (at !== true) this.line(at ? 'TARGET MARKED ON THE MAP.' : 'LASING. TARGET MARKED.', at ? null : 'vo_laser_on');
     if (kind === 'arty') {
       const plain = B.id === 'paladin';
       this.line(`${B.call}, RED ONE. FIRE MISSION, TARGET MARKED BY LASER, OVER.`, plain ? 'vo_arty_request' : 'vo_mlrs_request');
       this.line(`RED ONE, ${B.call}. FIRE MISSION, COPY. STAND BY.`, plain ? 'vo_arty_ack' : 'vo_mlrs_ack', 1.2);
-      this.arty = { state: 'laying', t: rand(B.lay), spot, kills: this.kills(), ring: this.mark(spot, B.spread + B.radius, '#ff6a2a', B.name) };
+      this.last = { x: spot.x, z: spot.z, t: g.time };
+      if (shell === 'smoke') this.line('STEEL, RED ONE. SCREEN, SMOKE IN EFFECT, OVER.', null);
+      this.arty = { state: 'laying', shell, t: rand(B.lay), spot, kills: this.kills(), ring: this.mark(spot, B.spread + B.radius, shell === 'smoke' ? '#cfd8dc' : '#ff6a2a', shell === 'smoke' ? 'SMOKE' : B.name) };
     } else {
       if (type === 'a10') {
         this.line('HAWG, RED ONE. REQUEST AIR STRIKE, TARGET MARKED BY LASER, OVER.', 'vo_air_request');
@@ -128,7 +144,7 @@ export class Support {
       this.air = { type, state: 'inbound', t: rand(AC.inbound), spot, tries: 0, kills: this.kills(), ring: this.mark(spot, r, '#ffd24a', AC.name) };
       if (type === 'apache') this.launchHelo(spot, this.air.t);
     }
-    if (this.dangerClose(spot)) this.line('DANGER CLOSE! BUTTON UP!', 'vo_danger_close');
+    if (shell !== 'smoke' && this.dangerClose(spot)) this.line('DANGER CLOSE! BUTTON UP!', 'vo_danger_close');
   }
 
   /** Where the laser strikes: from the commander's sight at his station, else the gunner's. */
@@ -190,6 +206,7 @@ export class Support {
     this.updateAir(dt);
     this.updateJet(dt);
     this.updateHelo(dt);
+    this.updateFoe(dt);
     for (const r of this.rings) r.material.opacity = 0.35 + 0.25 * Math.sin(g.time * 5);
     const A = this.air;
     g.hud.set('arty-btn', `${this.bat.name}<small>${this.arty.state === 'reload' ? mmss(this.arty.t) : STATE[this.arty.state]}</small>`);
@@ -198,7 +215,7 @@ export class Support {
   }
 
   updateArty(dt) {
-    const A = this.arty, B = this.bat, plain = B.id === 'paladin';
+    const A = this.arty, B = this.bat, plain = B.id === 'paladin', g = this.game;
     if (A.state === 'ready') return;
     A.t -= dt;
     if (A.state === 'laying' && A.t <= 0) {
@@ -221,6 +238,7 @@ export class Support {
       for (const s of A.shells) {
         s.t -= dt;
         if (!s.whistle && s.t <= 1.4 && (plain || Math.random() < 0.3)) { s.whistle = true; play('shell_incoming', { at: { x: s.x, y: groundHeight(s.x, s.z) + 20, z: s.z }, ref: 80 }); }
+        if (!s.done && s.t <= 0 && A.shell === 'smoke') { s.done = true; g.smoke.burst(s.x, s.z); }
         if (!s.done && s.t <= 0) { s.done = true; this.impact(s.x, s.z, B.radius, B.dmg, plain ? 1.6 : 1.3, BYBAT[B.id]); }
       }
       if (A.shells.every((s) => s.done)) {
@@ -325,9 +343,45 @@ export class Support {
     g.blast(P, GUN.radius, GUN.dmg, by);
   }
 
+  /** An enemy battery somewhere out of sight shells our tanks every minute or two. It can only be
+   *  stopped by calling our own guns down on it: the radar gives its grid after the first
+   *  barrage, and it shows on the PLATOON map. */
+  setBattery(x, z) { this.foe = { x, z, alive: true, located: false, next: 50 + Math.random() * 40, volley: null }; }
+
+  updateFoe(dt) {
+    const F = this.foe, g = this.game;
+    if (!F || !F.alive || !g.player.alive) return;
+    if (!F.volley) {
+      F.next -= dt;
+      if (F.next > 0) return;
+      const P = g.player.st, a = Math.random() * Math.PI * 2, r = Math.random() * 60;
+      F.volley = { t: 9, shells: Array.from({ length: 5 }, (_, i) => ({ t: 9 + i * 0.9, x: P.x + Math.cos(a) * r + (Math.random() - 0.5) * 40, z: P.z + Math.sin(a) * r + (Math.random() - 0.5) * 40 })) };
+      g.say('INCOMING! ENEMY ARTILLERY! GET OUT OF HERE!', 'radio');
+      play('shell_incoming', { vol: 0.9 });
+      return;
+    }
+    const V = F.volley;
+    V.t -= dt;
+    for (const s of V.shells) {
+      s.t -= dt;
+      if (!s.done && s.t <= 0) { s.done = true; this.impact(s.x, s.z, 14, 600, 1.5, FOE); }
+    }
+    if (V.shells.every((s) => s.done)) {
+      F.volley = null; F.next = 70 + Math.random() * 60;
+      if (!F.located) { F.located = true; this.line(`COUNTER-BATTERY RADAR: ENEMY GUNS LOCATED, MARKED ON YOUR MAP. CALL FIRE ON THEM!`, null); }
+    }
+  }
+
   /** A shell or a bomb lands. */
   impact(x, z, r, dmg, size, by) {
     const g = this.game;
+    const F = this.foe;
+    if (F && F.alive && by && by.side === 'blue' && Math.hypot(F.x - x, F.z - z) < 60 + r) {
+      F.alive = false;
+      this.line('COUNTER-BATTERY: EFFECTIVE. THE ENEMY GUNS ARE SILENT.', null, 2);
+      g.score += 300;
+      for (let k = 0; k < 3; k++) g.effects.explosion(new THREE.Vector3(F.x + (Math.random() - 0.5) * 30, groundHeight(F.x, F.z) + 0.3, F.z + (Math.random() - 0.5) * 30), 1.2);
+    }
     const P = new THREE.Vector3(x, groundHeight(x, z) + 0.3, z);
     g.effects.explosion(P, size);
     g.holes.dig(x, z, size * 3.2 + (size >= 4 ? 4 : 0)); // a crater: rim radius 5 m for a shell, 17 for the bomb
@@ -364,6 +418,7 @@ export class Support {
     const out = [];
     if (this.enabled && this.arty && this.arty.spot && this.arty.state !== 'ready' && this.arty.state !== 'reload') out.push({ x: this.arty.spot.x, z: this.arty.spot.z, label: `${this.bat.name} · ${STATE[this.arty.state] || this.arty.state}`, color: '#ff6a2a' });
     if (this.enabled && this.air && this.air.spot && this.air.state !== 'ready') out.push({ x: this.air.spot.x, z: this.air.spot.z, label: `${AIRCRAFT[this.air.type].name} · ${STATE[this.air.state] || this.air.state}`, color: '#ffd24a' });
+    if (this.foe && this.foe.alive && this.foe.located) out.push({ x: this.foe.x, z: this.foe.z, label: 'ENEMY BATTERY', color: '#ff3a3a' });
     return out;
   }
 
