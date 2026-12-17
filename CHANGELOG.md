@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.75.9
+- Fixed: the compass at the top of the screen cut off the bearing numbers in the gunner's sight
+  (and the other stations). The tape now has a dark band behind it, shows bearings as three
+  figures (015, 030 …) to match the crew's bearing calls, and stays clear of the crew-station tabs
+  on narrow screens.
+
 ## 0.75.8
 - Bearing 095 is now spoken too, so every bearing call from 000 to 220 is voiced.
 
