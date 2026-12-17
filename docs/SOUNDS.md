@@ -4,7 +4,7 @@ Every sound in the game is synthesized as a placeholder until a recording replac
 one, put a file named after its id in `public/sfx/`: `main_gun.mp3` (or `.ogg`, `.wav`, `.flac`,
 `.m4a`). For variety, give several takes as `main_gun_01.mp3`, `main_gun_02.mp3`…: each time the
 sound plays, one is picked at random. Rebuild (or restart `npm run dev`) and the game uses them;
-the menu says how many of the 259 sounds are recordings.
+the menu says how many of the 270 sounds are recordings.
 
 Making them in ComfyUI: the prompts below are starting points for a text-to-audio model (Stable
 Audio Open, for instance). Tips:
@@ -28,6 +28,17 @@ is still what plays for the old use, but the new weapon only sounds like it unti
 
 | id | since | stood in for | status |
 | --- | --- | --- | --- |
+| `moped_horn` | 0.72.4 | nothing | needs a recording |
+| `moped_pass` | 0.72.4 | nothing | needs a recording |
+| `bike_bell` | 0.72.4 | nothing | needs a recording |
+| `market_chatter` | 0.72.4 | nothing | needs a recording |
+| `stall_crush` | 0.72.4 | `crush` | needs a recording |
+| `plank_break` | 0.72.4 | `crush` | needs a recording |
+| `rope_snap` | 0.72.4 | nothing | needs a recording |
+| `metal_crunch` | 0.72.4 | `impact_ground` | needs a recording |
+| `big_splash` | 0.72.4 | `water_splash` | needs a recording |
+| `bridge_fall` | 0.72.4 | `collapse` | needs a recording |
+| `bridge_creak` | 0.72.4 | nothing | needs a recording |
 | `vo_crew_ice_cracking` | 0.38.1 | nothing (silent, the words show on screen) | needs a recording |
 | `vo_crew_morale_broken` | 0.38.1 | nothing (silent, the words show on screen) | needs a recording |
 | `vo_crew_morale_low` | 0.38.1 | nothing (silent, the words show on screen) | needs a recording |
@@ -295,6 +306,17 @@ is still what plays for the old use, but the new weapon only sounds like it unti
 | `vo_crew_morale_low` | voice | 2.5 s | placeholder | male US Army tank crewman over intercom, tired and flat: "Morale is low." |
 | `vo_crew_morale_broken` | voice | 3 s | placeholder | male US Army tank crewman over intercom, near panic: "We can't take much more of this!" |
 | `vo_crew_ice_cracking` | voice | 3 s | placeholder | male US Army tank driver over intercom, shouting: "Ice is cracking under us! Get off it!" |
+| `bridge_creak` | one-shot | 3 s | placeholder | a damaged old stone arch bridge groaning under strain, deep grinding of masonry, stones cracking and shifting, grit trickling, outdoors, close |
+| `bridge_fall` | one-shot | 6 s | placeholder | a stone bridge span collapsing into a river, a thunderous crack, huge blocks of masonry tumbling and crashing into deep water, enormous splashes, rumble fading, outdoors |
+| `big_splash` | one-shot | 2 s | placeholder | a huge heavy object plunging into a river, deep whoomp of water, big splash and spray falling back, outdoors, close |
+| `metal_crunch` | one-shot | 2 s | placeholder | a heavy armoured vehicle crashing down onto rocks after a fall, deep metal crunch and slam, steel groaning, water sloshing, close |
+| `rope_snap` | one-shot | 1 s | placeholder | a thick hemp rope snapping under load, a sharp twang and whip crack, then creaking wood, outdoors, close |
+| `plank_break` | one-shot | 1 s | placeholder | a wooden plank splintering and breaking, sharp crack of dry timber, splinters, outdoors, close |
+| `stall_crush` | one-shot | 2 s | placeholder | a market stall smashed flat by a vehicle: wooden poles snapping, canvas tearing, crates and fruit and pots spilling and clattering onto the street, close |
+| `market_chatter` | one-shot | 6 s | placeholder | a busy open-air market in a small town, many voices talking and haggling, vendors calling out, no clear words, footsteps, a few clinks, outdoors |
+| `bike_bell` | one-shot | 1 s | placeholder | an old bicycle bell ringing twice, bright ding-ding, outdoors in a street, close |
+| `moped_pass` | one-shot | 3 s | placeholder | a small two-stroke motorbike buzzing past in a town street, nasal rasping engine, doppler as it goes by, outdoors |
+| `moped_horn` | one-shot | 0.8 s | placeholder | a small motorbike horn, a thin nasal beep beep, outdoors, close |
 | `civ_laugh_m` | one-shot | 1.5 s | placeholder | man laughing heartily at a joke, outdoors in a street, no words |
 | `civ_laugh_f` | one-shot | 1.5 s | placeholder | woman laughing warmly, outdoors in a street, no words |
 | `civ_laugh_kid` | one-shot | 1.5 s | placeholder | children giggling and laughing while playing, outdoors, no words |

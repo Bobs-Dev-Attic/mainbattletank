@@ -231,6 +231,18 @@ export const SOUNDS = [
   { id: 'vo_crew_morale_low', sec: 2.5, voice: true, since: '0.38.1', prompt: 'male US Army tank crewman over intercom, tired and flat: "Morale is low."' },
   { id: 'vo_crew_morale_broken', sec: 3, voice: true, since: '0.38.1', prompt: 'male US Army tank crewman over intercom, near panic: "We can\'t take much more of this!"' },
   { id: 'vo_crew_ice_cracking', sec: 3, voice: true, since: '0.38.1', prompt: 'male US Army tank driver over intercom, shouting: "Ice is cracking under us! Get off it!"' },
+  // ---- 0.72.4: bridges, markets and riders ----
+  { id: 'bridge_creak', sec: 3, since: '0.72.4', prompt: 'a damaged old stone arch bridge groaning under strain, deep grinding of masonry, stones cracking and shifting, grit trickling, outdoors, close' },
+  { id: 'bridge_fall', sec: 6, since: '0.72.4', was: 'collapse', prompt: 'a stone bridge span collapsing into a river, a thunderous crack, huge blocks of masonry tumbling and crashing into deep water, enormous splashes, rumble fading, outdoors' },
+  { id: 'big_splash', sec: 2, since: '0.72.4', was: 'water_splash', prompt: 'a huge heavy object plunging into a river, deep whoomp of water, big splash and spray falling back, outdoors, close' },
+  { id: 'metal_crunch', sec: 2, since: '0.72.4', was: 'impact_ground', prompt: 'a heavy armoured vehicle crashing down onto rocks after a fall, deep metal crunch and slam, steel groaning, water sloshing, close' },
+  { id: 'rope_snap', sec: 1, since: '0.72.4', prompt: 'a thick hemp rope snapping under load, a sharp twang and whip crack, then creaking wood, outdoors, close' },
+  { id: 'plank_break', sec: 1, since: '0.72.4', was: 'crush', prompt: 'a wooden plank splintering and breaking, sharp crack of dry timber, splinters, outdoors, close' },
+  { id: 'stall_crush', sec: 2, since: '0.72.4', was: 'crush', prompt: 'a market stall smashed flat by a vehicle: wooden poles snapping, canvas tearing, crates and fruit and pots spilling and clattering onto the street, close' },
+  { id: 'market_chatter', sec: 6, since: '0.72.4', prompt: 'a busy open-air market in a small town, many voices talking and haggling, vendors calling out, no clear words, footsteps, a few clinks, outdoors' },
+  { id: 'bike_bell', sec: 1, since: '0.72.4', prompt: 'an old bicycle bell ringing twice, bright ding-ding, outdoors in a street, close' },
+  { id: 'moped_pass', sec: 3, since: '0.72.4', prompt: 'a small two-stroke motorbike buzzing past in a town street, nasal rasping engine, doppler as it goes by, outdoors' },
+  { id: 'moped_horn', sec: 0.8, since: '0.72.4', prompt: 'a small motorbike horn, a thin nasal beep beep, outdoors, close' },
 ];
 
 // ---- civilians (src/infantry.js thinkCiv, game.civVoice) ----

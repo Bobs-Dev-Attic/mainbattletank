@@ -114,7 +114,7 @@ export class Market {
     g.effects.bricksFrom(P, new THREE.Color(WOOD), 8, 4, dir, 0.1);
     g.effects.bricksFrom(P, new THREE.Color(pick(GOODS)), 6, 3, dir, 0.05);
     g.effects.dust(s.x, y, s.z, 0, 0, 1.2);
-    play('crush', { at: P, ref: 30, vol: 0.6 });
+    play('stall_crush', { at: P, ref: 30, vol: 0.9 });
     this.scatter(from || P);
   }
 
@@ -148,7 +148,7 @@ export class Market {
     if (this.near(P.x, P.z, 70 + r * 2)) this.scatter(P);
   }
 
-  update() {
+  update(dt = 0.016) {
     if (!this.stalls.length) return;
     const g = this.game;
     // anything heavy driving into a stall flattens it
@@ -158,6 +158,17 @@ export class Market {
       if (u.spec.mass > 20000 && this.near(u.st.x, u.st.z, 22)) this.scatter(u.st); // a tank rolling into the market
       const r = u.spec.length / 2 + 1.3;
       for (const s of this.stalls) if (s.alive && (s.x - u.st.x) ** 2 + (s.z - u.st.z) ** 2 < r * r) this.wreck(s, u.st);
+    }
+    // the hum of the market, while there's a crowd in it and you're near enough to hear
+    this.chatT = (this.chatT || 0) - dt;
+    if (this.chatT <= 0) {
+      this.chatT = 5.2 + Math.random() * 1.5;
+      const cam = g.camera.position;
+      if (Math.hypot(cam.x - this.at.x, cam.z - this.at.z) < 110 && g.time - this.fled > 60) {
+        let n = 0;
+        for (const s of g.soldiers) if (s.alive && s.market && s.mode !== 'flee') n++;
+        if (n >= 5) play('market_chatter', { at: { x: this.at.x, y: groundHeight(this.at.x, this.at.z) + 1.5, z: this.at.z }, ref: 25, vol: Math.min(1, 0.4 + n / 30) });
+      }
     }
     // stallholders mind their stalls
     for (const s of g.soldiers) {

@@ -175,6 +175,22 @@ function makeSynth() {
   synth.hind_rockets = render(3, (t) => { l = l * 0.7 + noise() * 0.3; return l * 1.2 * (t < 1.6 ? Math.min(1, t * 20) : Math.exp(-(t - 1.6) * 3)) * (0.7 + 0.3 * Math.sin(TAU * 55 * t)); });
   l = 0;
   synth.hind_crash = render(6, (t) => { l = l * 0.9 + noise() * 0.1; const whine = t < 1.5 ? Math.sin(TAU * (900 - 300 * t) * t) * 0.15 : 0; return whine + (t > 1.5 ? l * 7 * Math.exp(-(t - 1.5) * 1.3) * (0.6 + 0.4 * Math.abs(Math.sin(t * 25))) : 0); });
+  // 0.72.4: bridges, markets and riders
+  l = 0;
+  synth.bridge_creak = render(3, (t) => { l = l * 0.96 + noise() * 0.04; const grind = Math.sin(TAU * (55 + Math.sin(t * 2.3) * 12) * t) * 0.25; let c = 0; for (let k = 0; k < 4; k++) { const u = t - 0.4 - k * 0.62; if (u > 0) c += noise() * 0.5 * Math.exp(-u * 45); } return (grind + l * 5 + c) * Math.sin(Math.PI * t / 3); });
+  l = 0;
+  synth.bridge_fall = render(6, (t) => { l = l * 0.97 + noise() * 0.03; const crack = noise() * Math.exp(-t * 18) * 0.9; let sp = 0; for (let k = 0; k < 6; k++) { const u = t - 0.6 - k * 0.55 - (k % 2) * 0.2; if (u > 0) sp += (noise() * 0.5 + Math.sin(TAU * 60 * u) * 0.5) * Math.exp(-u * 4) * Math.exp(-k * 0.15); } return crack + l * 7 * Math.exp(-t * 0.5) + sp; });
+  l = 0;
+  synth.big_splash = render(2, (t) => { l = l * 0.85 + noise() * 0.15; return Math.sin(TAU * (90 - t * 30) * t) * 0.6 * Math.exp(-t * 7) + l * 2.5 * Math.exp(-t * 2) * Math.min(1, t * 30); });
+  synth.metal_crunch = render(2, (t) => { let v = Math.sin(TAU * 48 * t) * 0.7 * Math.exp(-t * 6); for (let k = 0; k < 5; k++) { const u = t - k * 0.09; if (u > 0) v += clang0(u, 180 + k * 70, 310 + k * 55, 14) * 0.45; } return v; });
+  synth.rope_snap = render(1, (t) => noise() * 0.9 * Math.exp(-t * 60) + Math.sin(TAU * (240 - t * 120) * t) * 0.35 * Math.exp(-t * 7));
+  synth.plank_break = render(1, (t) => { let v = 0; for (let k = 0; k < 5; k++) { const u = t - k * 0.04; if (u > 0) v += noise() * 0.6 * Math.exp(-u * 70) + Math.sin(TAU * (700 - k * 90) * u) * 0.2 * Math.exp(-u * 30); } return v; });
+  synth.stall_crush = render(2, (t) => { let v = noise() * 0.3 * Math.exp(-t * 4); for (let k = 0; k < 9; k++) { const u = t - k * 0.13 - (k % 3) * 0.04; if (u > 0) v += (k % 2 ? noise() * 0.5 * Math.exp(-u * 50) : clang0(u, 600 + k * 120, 950 + k * 80, 40) * 0.4); } return v; });
+  l = 0;
+  synth.market_chatter = render(6, (t) => { l = l * 0.9 + noise() * 0.1; let v = 0; for (let k = 0; k < 5; k++) v += Math.sin(TAU * (140 + k * 47 + Math.sin(t * (3 + k)) * 25) * t) * Math.max(0, Math.sin(t * (2.1 + k * 0.7) + k)) * 0.07; return (v + l * 0.9) * Math.min(1, t * 2, (6 - t) * 2); });
+  synth.bike_bell = render(1, (t) => { const d = (u) => (u > 0 ? (Math.sin(TAU * 2600 * u) * 0.35 + Math.sin(TAU * 4100 * u) * 0.15) * Math.exp(-u * 9) : 0); return d(t) + d(t - 0.22); });
+  synth.moped_pass = render(3, (t) => { const f = 110 * (t < 1.5 ? 1.08 : 0.92); const sw = Math.exp(-((t - 1.5) ** 2) * 1.6); return (Math.sign(Math.sin(TAU * f * t)) * 0.18 + noise() * 0.08) * sw; });
+  synth.moped_horn = render(0.8, (t) => ((t < 0.25 || (t > 0.38 && t < 0.62)) ? Math.sign(Math.sin(TAU * 420 * t)) * 0.2 : 0));
   synth.missile_warning = render(2, (t) => (Math.floor(t * 8) % 2 === 0 ? Math.sin(TAU * 1400 * t) * 0.35 : 0) * (t < 1.8 ? 1 : 0));
   l = 0;
   synth.collapse = render(3, (t) => { l = l * 0.95 + noise() * 0.05; return l * 6 * Math.exp(-t * 1.2) * (0.6 + 0.4 * Math.abs(Math.sin(t * 17))); });

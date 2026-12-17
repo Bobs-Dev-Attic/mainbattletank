@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.72.4
+- New sounds, with stand-in versions until real recordings are made:
+  - A damaged bridge groans and grinds while it sags in the wind.
+  - A span thunders down into the river, and big blocks hit the water with a deep plunge.
+  - A vehicle that falls with a bridge lands with a crunch of steel and a heavy splash.
+  - Footbridge planks splinter, and their ropes snap.
+  - Flattening a market stall sounds like snapping poles, ripping canvas and spilled goods.
+  - A busy market hums with voices while the crowd is there.
+  - Cyclists ring their bells and motorbikes toot at people in the way, and motorbikes buzz as they ride past.
+
 ## 0.72.3
 - Motorbike and bicycle riders find their way round town better. They look ahead and pick a clear
   line around walls, carts and parked cars. If they get wedged anyway, they back out and try another
