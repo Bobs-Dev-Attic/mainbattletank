@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.76.7
+- Civilians now speak with recorded voices, five takes each, in Somali, Bosnian, Albanian and
+  Arabic: chatting in the street, children at play, calls to run, cries for help, parents calling
+  their children in, anger at the tank, prayers, and elders lamenting another war. Every voice line
+  in the game is now recorded.
+
 ## 0.76.6
 - Fixed a crash after playing several missions in a row: the game never gave back the graphics
   memory used by the tanks, helicopters, soldiers and civilians of a finished mission, so a phone
