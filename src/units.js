@@ -246,6 +246,7 @@ export class Unit {
 
   canSee(tx, ty, tz) {
     const st = this.st;
+    if (this.game.smoke && this.game.smoke.blocks(st.x, st.z, tx, tz)) return false; // a smoke screen
     return lineOfSight(st.x, st.y + this.spec.height + 0.3, st.z, tx, ty, tz);
   }
 
@@ -372,6 +373,18 @@ export class Unit {
     const anchor = this.dest || (ai.anchor ||= { x: this.st.x, z: this.st.z });
     if (this.dest) ai.anchor = null;
     const t = ai.target && ai.target.alive && ai.target.st ? ai.target : null;
+    // hurt and under fire: pop smoke between us and the enemy, and back away behind it
+    if (t && !ai.pos && this.hp < this.maxHp * 0.55 && (this.smokeLeft ??= 2) > 0 && g.time - (ai.smokeAt ?? -99) > 25) {
+      const bearing = Math.atan2(t.st.x - this.st.x, t.st.z - this.st.z);
+      g.smoke.launch(this.st.x, this.st.z, bearing);
+      this.smokeLeft--; ai.smokeAt = g.time;
+      const back = bearing + Math.PI;
+      if (!this.blockedAt(this.st.x + Math.sin(back) * 60, this.st.z + Math.cos(back) * 60, this.spec.width * 0.6)) {
+        ai.pos = { x: this.st.x + Math.sin(back) * 60, z: this.st.z + Math.cos(back) * 60, for: t, until: g.time + 10 };
+      }
+      g.say('SMOKE, SMOKE. WINGMAN IS BREAKING CONTACT.', 'radio');
+      return true;
+    }
     // on the way to a firing position
     if (ai.pos) {
       if (!ai.pos.for.alive || g.time > ai.pos.until) ai.pos = null;

@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.61.0
+- Smoke grenades. A new SMOKE button (key K) fires a salvo of three smoke grenades out along your
+  gun. They bloom into a wall of white smoke over a couple of seconds and hang for about 40 s,
+  drifting with the wind. Nothing can see through it, so enemy tanks lose you and you lose them.
+  You carry 4 salvos a mission, with a short wait between them.
+- Wingmen use smoke too. A badly hurt wingman pops smoke toward the enemy, calls "SMOKE, SMOKE,"
+  and backs away to break contact.
+
 ## 0.60.2
 - Dogs get jointed legs too, and every four-footed animal now moves the same way. A dog's legs bend
   at the knee and the hock with paws on the ends, and the hind legs stand bent as a real dog's do.

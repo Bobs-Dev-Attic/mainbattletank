@@ -4,7 +4,7 @@ Every sound in the game is synthesized as a placeholder until a recording replac
 one, put a file named after its id in `public/sfx/`: `main_gun.mp3` (or `.ogg`, `.wav`, `.flac`,
 `.m4a`). For variety, give several takes as `main_gun_01.mp3`, `main_gun_02.mp3`…: each time the
 sound plays, one is picked at random. Rebuild (or restart `npm run dev`) and the game uses them;
-the menu says how many of the 258 sounds are recordings.
+the menu says how many of the 259 sounds are recordings.
 
 Making them in ComfyUI: the prompts below are starting points for a text-to-audio model (Stable
 Audio Open, for instance). Tips:
@@ -77,6 +77,7 @@ is still what plays for the old use, but the new weapon only sounds like it unti
 | `atgm_launch` | 0.24.0 | `rpg_launch` | needs a recording |
 | `mlrs_launch` | 0.24.0 | `rpg_launch` | needs a recording |
 | `cow_moo` | 0.55.0 | nothing | needs a recording |
+| `smoke_launch` | 0.61.0 | nothing | needs a recording |
 | `flare_pop` | 0.50.0 | nothing | needs a recording |
 | `flare_launch` | 0.50.0 | nothing | needs a recording |
 | `camel_groan` | 0.48.0 | nothing | needs a recording |
@@ -148,6 +149,7 @@ is still what plays for the old use, but the new weapon only sounds like it unti
 | `camel_groan` | one-shot | 1.8 s | placeholder | a camel groaning and grumbling, a deep gurgling roar, desert, close |
 | `flare_launch` | one-shot | 1.6 s | placeholder | a distant mortar thump firing an illumination round, a dull boom with a short rising whoosh, outdoors at night |
 | `flare_pop` | one-shot | 1.4 s | placeholder | a flare shell bursting high overhead, a soft pop followed by a long sputtering hiss, outdoors at night |
+| `smoke_launch` | one-shot | 1.5 s | placeholder | a tank firing smoke grenades, a rapid series of dull thumps then a hiss of smoke grenades bursting, outdoors |
 | `cow_moo` | one-shot | 1.8 s | placeholder | a cow mooing, a long low lowing call, a field in the countryside, close |
 | `dog_yelp` | one-shot | 0.6 s | ✅ dog_yelp_01.mp3, dog_yelp_02.mp3, dog_yelp_03.mp3, dog_yelp_04.mp3, dog_yelp_05.mp3 | dog yelping in pain once, sharp high cry, outdoors |
 | `crowd_shouting` | one-shot | 4 s | ✅ crowd_shouting_01.mp3, crowd_shouting_02.mp3, crowd_shouting_03.mp3, crowd_shouting_04.mp3, crowd_shouting_05.mp3, crowd_shouting_06.mp3, crowd_shouting_07.mp3, crowd_shouting_08.mp3, crowd_shouting_09.mp3, crowd_shouting_10.mp3, crowd_shouting_11.mp3, crowd_shouting_12.mp3, crowd_shouting_13.mp3, crowd_shouting_14.mp3, crowd_shouting_15.mp3 | angry crowd of men shouting and jeering in a city street, many voices, no clear words, outdoors |

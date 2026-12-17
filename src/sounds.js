@@ -72,6 +72,7 @@ export const SOUNDS = [
   { id: 'camel_groan', sec: 1.8, since: '0.48.0', prompt: 'a camel groaning and grumbling, a deep gurgling roar, desert, close' },
   { id: 'flare_launch', sec: 1.6, since: '0.50.0', prompt: 'a distant mortar thump firing an illumination round, a dull boom with a short rising whoosh, outdoors at night' },
   { id: 'flare_pop', sec: 1.4, since: '0.50.0', prompt: 'a flare shell bursting high overhead, a soft pop followed by a long sputtering hiss, outdoors at night' },
+  { id: 'smoke_launch', sec: 1.5, since: '0.61.0', prompt: 'a tank firing smoke grenades, a rapid series of dull thumps then a hiss of smoke grenades bursting, outdoors' },
   { id: 'cow_moo', sec: 1.8, since: '0.55.0', prompt: 'a cow mooing, a long low lowing call, a field in the countryside, close' },
   { id: 'dog_yelp', sec: 0.6, prompt: 'dog yelping in pain once, sharp high cry, outdoors' },
   { id: 'crowd_shouting', sec: 4, prompt: 'angry crowd of men shouting and jeering in a city street, many voices, no clear words, outdoors' },
