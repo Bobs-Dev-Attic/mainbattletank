@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.73.0
+- Dust, sand and snow storms have depth now. Streaks of blown sand or snow race past through the
+  world along the wind, close ones whipping by and far ones blurring into the haze. Soft clouds of
+  dust or spindrift roll low over the ground.
+- The storm blows from somewhere. The streaks on the screen cross the way the wind does, left to
+  right or right to left as you turn, and thin out when you face straight into it or away from it.
+  The wind shifts and gusts, and the storm turns with it.
+- The thermal sight still sees through all of it.
+
 ## 0.72.4
 - New sounds, with stand-in versions until real recordings are made:
   - A damaged bridge groans and grinds while it sags in the wind.

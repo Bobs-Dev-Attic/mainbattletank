@@ -25,6 +25,7 @@ import { Mines } from './mines.js';
 import { ShellHoles } from './shellholes.js';
 import { Wildfire } from './wildfire.js';
 import { DustVeil } from './duststreaks.js';
+import { StormFX } from './stormfx.js';
 import { TownLife } from './townlife.js';
 import { BridgeFX } from './bridgefx.js';
 import { HUES, stepThermal, hueOf, isNV } from './thermal.js';
@@ -110,6 +111,7 @@ export class Game {
     this.holes = new ShellHoles(this);
     this.wildfire = new Wildfire(this);
     this.dustVeil = new DustVeil();
+    this.storm = null;
     this.town = new TownLife(this);
     this.bridgefx = new BridgeFX(this); this.bridgefx.setWorld(this.world);
     this.bombcam = new BombCam(this);
@@ -173,6 +175,7 @@ export class Game {
     this.prints.clear();
     this.precip.set(null);
     this.dustVeil.set(null);
+    if (this.storm) this.storm.set(null);
     this.mist.set(null);
     this.devils.set(null);
     this.trains.reset();
@@ -420,6 +423,9 @@ export class Game {
     this.ice.set(iceThickness(this.climate.temp));
     this.precip.set(this.weather);
     this.dustVeil.set(this.weather);
+    if (!this.world.storm) this.world.storm = new StormFX(this.world.scene, settings().quality);
+    this.storm = this.world.storm;
+    this.storm.set(this.weather);
     this.mist.set(this.weather);
     this.devils.set(this.weather);
     this.world.treefx.attach(this);
@@ -732,6 +738,7 @@ export class Game {
     this.tracks.update(dt);
     this.prints.update(dt);
     this.precip.update(dt, this);
+    if (this.storm) this.storm.update(dt, this);
     this.dustVeil.update(dt, this);
     this.mist.update(dt, this.camera.position);
     this.world.treefx.update(dt, this.camera.position);

@@ -70,7 +70,7 @@ export class DustVeil {
     if (this.amount > 0 && kind !== this.kind) {
       this.root.replaceChildren(...this.build(kind));
       this.layers = this.build(kind);
-      this.kind = kind;
+      this.kind = kind; this.dirn = '';
     }
     this.root.style.display = this.amount > 0 ? 'block' : 'none';
   }
@@ -84,6 +84,11 @@ export class DustVeil {
     const gust = 0.75 + 0.25 * Math.sin(this.t * 0.7) * Math.sin(this.t * 0.23 + 1);
     const k = thermal ? 0.15 : 1;
     this.root.style.background = `rgba(${this.haze},${(0.1 * this.amount * gust * k).toFixed(3)})`;
-    this.layers.forEach((d, i) => { d.style.opacity = (Math.min(1, +d.dataset.base * this.amount * 1.6 * (0.8 + 0.4 * gust * (i + 1) / 3)) * k).toFixed(3); });
+    // the streaks race across the way the wind crosses the view: left to right or right to left,
+    // and fewer of them when it blows head-on (the streaks in the world, stormfx.js, show that)
+    const ac = game.storm ? game.storm.across(game.camera) : 1;
+    const dirn = ac < 0 ? 'reverse' : 'normal', side = 0.45 + 0.55 * Math.min(1, Math.abs(ac) * 1.4);
+    if (dirn !== this.dirn) { this.dirn = dirn; for (const d of this.layers) d.style.animationDirection = dirn; }
+    this.layers.forEach((d, i) => { d.style.opacity = (Math.min(1, +d.dataset.base * this.amount * 1.6 * (0.8 + 0.4 * gust * (i + 1) / 3)) * k * side).toFixed(3); });
   }
 }
