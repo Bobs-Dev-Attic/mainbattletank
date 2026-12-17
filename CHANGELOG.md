@@ -2,17 +2,9 @@
 
 ## 0.76.7
 - Civilians now speak with recorded voices, five takes each, in Somali, Bosnian, Albanian and
-  Arabic:
-  - men chatting (all four languages);
-  - women chatting (all four languages);
-  - children playing (all four languages);
-  - "Run!" (all four languages);
-  - cries for help (all four languages);
-  - parents calling children inside (all four languages);
-  - "Get out of here!" (all four languages);
-  - "Look, a tank!" (all four languages);
-  - calling on God (all four languages);
-  - elders lamenting the war (all four languages).
+  Arabic: chatting in the street, children at play, calls to run, cries for help, parents calling
+  their children in, anger at the tank, prayers, and elders lamenting another war. Every voice line
+  in the game is now recorded.
 
 ## 0.76.6
 - Fixed a crash after playing several missions in a row: the game never gave back the graphics
