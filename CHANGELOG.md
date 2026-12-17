@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.64.1
+- Smoke for more than the tanks. Enemy infantry can't see through a smoke screen any more, so you
+  can cover a run across open ground. A badly hurt enemy fighting vehicle pops smoke and backs away
+  just as a tank does, and an allied column that halts under fire has its lead vehicle screen the
+  road ahead.
+
 ## 0.64.0
 - More minefields. Sandstorm now has three of them across the northern approaches, so the Guard's
   tanks can drive into them out of the dust, and the Valley of Tanks has two on the valley road
