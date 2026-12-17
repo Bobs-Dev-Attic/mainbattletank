@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.66.0
+- Grass fires. Shells, burning wrecks and flares that land among dry scrub now set it alight, and
+  the fire creeps from bush to bush, quicker downwind, leaving black scars and smouldering ground
+  where it has been. Rain and snow put it out and keep it from taking hold. A fire can't run away:
+  only a few dozen bushes can burn at once.
+
 ## 0.65.0
 - Fire support, three new things.
   - SCREEN (key C, commander station): call the guns to lay a smoke screen instead of high
