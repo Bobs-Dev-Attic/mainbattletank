@@ -1,5 +1,6 @@
 // The missions. Each sets out the platoon and the enemy, says what's to be done, and decides
 // when it is won or lost.
+import { freeGPU } from './gpu.js';
 import { lineOfSight, groundHeight, FLATS } from './terrain.js';
 import { hitBuilding } from './world.js';
 import { Parts, PAINT, box } from './geom.js';
@@ -326,7 +327,7 @@ export const MISSIONS = {
       // an enemy that reaches the base is through the line: it counts against you and leaves the field
       for (const u of g.units) {
         if (u.side === 'red' && u.alive && Math.hypot(u.st.x, u.st.z + 1050) < 160) {
-          g.breach++; u.alive = false; g.world.scene.remove(u.model.root);
+          g.breach++; u.alive = false; g.world.scene.remove(u.model.root); freeGPU(u.model.root);
           radioCall(g, 'ENEMY VEHICLE THROUGH THE LINE!', 'vo_breakthrough', 'warning');
         }
       }

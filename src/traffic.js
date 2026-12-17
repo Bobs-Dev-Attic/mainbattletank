@@ -3,6 +3,7 @@
 // hits, lose parts, burn and leave wrecks like anything else; they never shoot, and nobody
 // shoots at them on purpose. They brake for what is ahead, and give up (are replaced somewhere
 // else) when they are stuck or have driven out of the world.
+import { freeGPU } from './gpu.js';
 import { walk, pathAt } from './railway.js';
 import { CIV_PAINT, TRAILER_PAINT } from './civmodels.js';
 import { SPECS } from './vehicle.js';
@@ -157,7 +158,7 @@ export class Traffic {
 
   retire(i) {
     const c = this.cars[i], g = this.game;
-    g.world.scene.remove(c.u.model.root);
+    g.world.scene.remove(c.u.model.root); freeGPU(c.u.model.root);
     g.units = g.units.filter((u) => u !== c.u);
     this.cars.splice(i, 1);
   }

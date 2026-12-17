@@ -13,6 +13,7 @@
 //  - the surrendered are out of the fight (side 'pow'): our guns leave them alone, they don't count
 //    as enemy left, and shooting one is a crime (game.js).
 
+import { freeGPU } from './gpu.js';
 import * as THREE from 'three';
 
 /** What the enemy in each kind of country starts with (and drifts back toward). */
@@ -144,6 +145,7 @@ export class EnemyMorale {
     x.alive = false; x.left = true; x.side = 'gone';
     const g = this.game, obj = x.st ? x.model.root : x.model;
     if (obj && obj.parent) obj.parent.remove(obj);
+    freeGPU(obj);
     const list = x.st ? g.units : g.soldiers, i = list.indexOf(x);
     if (i >= 0) list.splice(i, 1);
   }
