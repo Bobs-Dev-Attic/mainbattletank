@@ -21,6 +21,7 @@ import { Mist } from './mist.js';
 import { seasonOf, seasonGround, LeafFall } from './seasons.js';
 import { Flares } from './flares.js';
 import { Smoke } from './smoke.js';
+import { Mines } from './mines.js';
 import { HUES, stepThermal, hueOf, isNV } from './thermal.js';
 import { NightPass } from './nightvision.js';
 import { HeatPass } from './heat.js';
@@ -98,6 +99,7 @@ export class Game {
     this.support = new Support(this);
     this.flares = new Flares(this);
     this.smoke = new Smoke(this);
+    this.mines = new Mines(this);
     this.bombcam = new BombCam(this);
     this.running = false; this.paused = false; this.ended = false;
     this.onEnd = null; this.onPause = null;
@@ -148,6 +150,7 @@ export class Game {
     this.support.clear();
     this.flares.clear();
     this.smoke.clouds = [];
+    this.mines.clear();
     this.bombcam.reset();
     this.effects.clear();
     this.tracks.clear();
@@ -597,6 +600,7 @@ export class Game {
     this.support.update(dt);
     this.flares.update(dt);
     this.smoke.update(dt);
+    this.mines.update();
     this.bombcam.update(dt);
     this.collisions(dt);
     this.combat.update(dt);
