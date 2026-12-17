@@ -430,6 +430,13 @@ export class Squad {
       c.restore();
       if (e.alive && fresh) { c.fillStyle = '#ffb0a0'; c.font = '9px monospace'; c.textAlign = 'center'; c.fillText(e.kind === 'enemyTank' ? 'TANK' : e.kind === 'ifv' ? 'IFV' : 'TECH', mx, my + 15); }
     }
+    // the minefields the platoon knows of
+    for (const f of g.mines.fields) {
+      const [mx, my] = this.toMap(L, f.x, f.z), pr = Math.max(6, f.r * Math.abs(this.toMap(L, f.x + 1, f.z)[0] - mx));
+      c.strokeStyle = '#ffd24a'; c.fillStyle = 'rgba(255,210,74,0.18)'; c.lineWidth = 1.5; c.setLineDash([4, 3]);
+      c.beginPath(); c.arc(mx, my, pr, 0, Math.PI * 2); c.fill(); c.stroke(); c.setLineDash([]);
+      c.fillStyle = '#ffd24a'; c.font = 'bold 9px monospace'; c.textAlign = 'center'; c.fillText('MINES', mx, my + 3);
+    }
     // strikes called: the point picked, as a target mark with its state
     const tm = g.support.targets();
     if (this.picked && g.time - this.picked.t < 6 && !tm.length) tm.push({ x: this.picked.x, z: this.picked.z, label: this.picked.label, color: '#ff6a2a' });
