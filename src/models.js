@@ -745,7 +745,13 @@ function dogGeom(v) {
     [box(0.04, 0.09, 0.04, { x: 0.05, y: 0.77, z: 0.36 }), b, 'head'], [box(0.04, 0.09, 0.04, { x: -0.05, y: 0.77, z: 0.36 }), b, 'head'], // ears
     [box(0.04, 0.04, 0.28, { y: 0.6, z: -0.44, rx: -0.5 }), a, 'tail'],
   ];
-  for (const [l, x, z] of [['fl', 0.08, 0.22], ['fr', -0.08, 0.22], ['bl', 0.08, -0.22], ['br', -0.08, -0.22]]) parts.push([box(0.06, 0.42, 0.07, { x, y: 0.22, z }), l[0] === 'f' ? a : b, l]);
+  // two-piece legs: a thigh down to the knee (the hock, behind), then the lower leg and paw
+  for (const [l, x, z] of [['fl', 0.08, 0.22], ['fr', -0.08, 0.22], ['bl', 0.08, -0.22], ['br', -0.08, -0.22]]) {
+    const col = l[0] === 'f' ? a : b, hind = l[0] === 'b';
+    parts.push([box(hind ? 0.075 : 0.065, 0.22, hind ? 0.095 : 0.075, { x, y: 0.31, z }), col, l]);
+    parts.push([box(0.045, 0.19, 0.05, { x, y: 0.105, z }), col, l + '2']);
+    parts.push([box(0.06, 0.035, 0.11, { x, y: 0.018, z: z + 0.025 }), '#2a2622', l + '2']); // the paw
+  }
   const p = new Parts();
   for (const [g, c, bn] of parts) {
     p.add(g, c);

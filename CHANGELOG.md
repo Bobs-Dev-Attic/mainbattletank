@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.60.2
+- Dogs get jointed legs too, and every four-footed animal now moves the same way. A dog's legs bend
+  at the knee and the hock with paws on the ends, and the hind legs stand bent as a real dog's do.
+  Dogs, deer, boar, goats, sheep, cows and camels all share one set of gaits: a four-beat walk, a
+  diagonal trot and a bounding gallop, with the stride lengthening as they speed up.
+
 ## 0.60.1
 - Livelier legs on the wildlife and livestock. Deer, boar, goats, sheep, cows and camels now have
   legs that bend at the knee and hock, with hooves. They walk with the proper four-beat step, one
