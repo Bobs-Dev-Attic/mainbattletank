@@ -330,7 +330,7 @@ is still what plays for the old use, but the new weapon only sounds like it unti
 | `vo_air_lost_spot` | voice | 2 s | ✅ vo_air_lost_spot_01.mp3, vo_air_lost_spot_02.mp3, vo_air_lost_spot_03.mp3, vo_air_lost_spot_04.mp3 | fighter pilot on cockpit radio, urgent: "Lost the spot! Keep your laser on!" |
 | `vo_air_off` | voice | 1.5 s | ✅ vo_air_off_01.mp3, vo_air_off_02.mp3, vo_air_off_03.mp3, vo_air_off_04.mp3 | fighter pilot on cockpit radio: "Off target, good hits." |
 | `vo_air_ready` | voice | 2.5 s | ✅ vo_air_ready_01.mp3, vo_air_ready_02.mp3 | operations officer on military radio: "Hawg flight back on station, ready for tasking." |
-| `vo_a10_guns` | voice | 2 s | placeholder | fighter pilot on cockpit radio, calm and clipped: "Rolling in. Guns, guns, guns." |
+| `vo_a10_guns` | voice | 2 s | ✅ vo_a10_guns_01.mp3, vo_a10_guns_02.mp3, vo_a10_guns_03.mp3, vo_a10_guns_04.mp3, vo_a10_guns_05.mp3 | fighter pilot on cockpit radio, calm and clipped: "Rolling in. Guns, guns, guns." |
 | `vo_f117_request` | voice | 3.5 s | ✅ vo_f117_request_01.mp3, vo_f117_request_02.mp3, vo_f117_request_03.mp3, vo_f117_request_04.mp3, vo_f117_request_05.mp3 | tank commander on military radio: "Ghost, Red One. Request precision strike, target marked by laser, over." |
 | `vo_f117_ack` | voice | 3 s | ✅ vo_f117_ack_01.mp3, vo_f117_ack_02.mp3, vo_f117_ack_03.mp3, vo_f117_ack_04.mp3, vo_f117_ack_05.mp3 | stealth bomber pilot on cockpit radio, very calm, quiet: "Red One, Ghost One-Seven. Copy. Keep your laser on it." |
 | `vo_f117_away` | voice | 2 s | ✅ vo_f117_away_01.mp3, vo_f117_away_02.mp3, vo_f117_away_03.mp3, vo_f117_away_04.mp3, vo_f117_away_05.mp3 | stealth bomber pilot on cockpit radio, very calm: "Bomb away. Nine seconds." |

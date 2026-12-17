@@ -1,6 +1,5 @@
 Id,Voice,Quote,Language,Sound,Translation,Seconds
 vo_up,male tank loader shouting,Up!,English,over intercom,,0.7
-vo_a10_guns,"fighter pilot on cockpit radio, calm and clipped","Rolling in. Guns, guns, guns.",English,,,2.0
 vo_apache_ready,operations officer on military radio,"Longbow back on station, ready for tasking.",English,,,2.5
 vo_mlrs_request,tank commander on military radio,"Thunder, Red One. Fire mission, target marked by laser, over.",English,,,3.5
 vo_mlrs_ack,"rocket artillery radio operator on military radio, flat and calm","Red One, Thunder. Fire mission, copy. Stand by.",English,,,3.0
