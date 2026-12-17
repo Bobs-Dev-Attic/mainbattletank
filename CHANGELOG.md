@@ -5,8 +5,9 @@
   Arabic:
   - men chatting (all four languages);
   - women chatting (all four languages);
-  - parents calling children inside (Bosnian, Arabic);
-  - "Get out of here!" (all four languages).
+  - parents calling children inside (all four languages);
+  - "Get out of here!" (all four languages);
+  - elders lamenting the war (Somali, Bosnian, Arabic).
 
 ## 0.76.6
 - Fixed a crash after playing several missions in a row: the game never gave back the graphics
