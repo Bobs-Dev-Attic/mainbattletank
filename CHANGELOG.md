@@ -1,10 +1,14 @@
 # Changelog
 
 ## 0.76.4
-- More recorded voices, five takes each: the loader's "Up!", the Apache's "back on station,
-ready for tasking",
-the rocket artillery's whole exchange (request, acknowledgement,
-"rockets away", reloading and ready), and the bridge mission's first two contact calls.
+- More recorded voices, five takes each:
+  - the loader's "Up!";
+  - the Apache's "back on station, ready for tasking";
+  - the rocket artillery's whole exchange: request, acknowledgement, "rockets away", reloading
+    and ready;
+  - the bridge mission's calls: armour on the far bank, the second group, and "the bridge is ours";
+  - the pass mission's calls: the column in the pass and more vehicles behind them;
+  - the crew's warning "Helicopters! Hinds inbound, low and fast!"
 
 ## 0.76.3
 - Balkans: the call "More of them, and infantry on the slopes!" is recorded, five takes.

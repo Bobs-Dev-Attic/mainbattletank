@@ -1,8 +1,4 @@
 Id,Voice,Quote,Language,Sound,Translation,Seconds
-vo_pass_contact,"male soldier on military radio, urgent",Column in the pass! Hold the choke point!,English,radio filter,,3.0
-vo_pass_more,"male soldier on military radio, urgent","More vehicles behind them, coming up the pass!",English,radio filter,,2.5
-vo_hind_inbound,"male soldier on military radio, urgent","Helicopters! Hinds inbound, low and fast!",English,radio filter,,2.6
-vo_hind_down,"male soldier on military radio, elated",Hind down! Splash one!,English,radio filter,,1.8
 vo_hind_missile,"tank commander on intercom, sharp",Missile launch! Missile launch! Break left!,English,,,2.0
 vo_af_contact,"male soldier on military radio, urgent",Contact! Soviet armour in the valley!,English,radio filter,,2.4
 vo_engine_warn_hot,"male US Army tank driver over intercom, urgent","Engine temperature is climbing, ease off!",English,,,2.4

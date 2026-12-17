@@ -151,14 +151,14 @@ is still what plays for the old use, but the new weapon only sounds like it unti
 | `rain` | 0.27.0 | `wind` | needs a recording |
 | `vo_af_contact` | 0.25.0 | nothing (silent, the words show on screen) | needs a recording |
 | `vo_hind_missile` | 0.25.0 | nothing (silent, the words show on screen) | needs a recording |
-| `vo_hind_down` | 0.25.0 | nothing (silent, the words show on screen) | needs a recording |
-| `vo_hind_inbound` | 0.25.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_hind_down` | 0.25.0 | nothing (silent, the words show on screen) | ✅ recorded |
+| `vo_hind_inbound` | 0.25.0 | nothing (silent, the words show on screen) | ✅ recorded |
 | `missile_warning` | 0.25.0 | nothing | needs a recording |
 | `hind_crash` | 0.25.0 | `explosion_big` | needs a recording |
 | `hind_rockets` | 0.25.0 | `rpg_launch` | needs a recording |
 | `hind_rotor` | 0.25.0 | `heli_rotor` | needs a recording |
-| `vo_pass_more` | 0.24.0 | nothing (silent, the words show on screen) | needs a recording |
-| `vo_pass_contact` | 0.24.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_pass_more` | 0.24.0 | nothing (silent, the words show on screen) | ✅ recorded |
+| `vo_pass_contact` | 0.24.0 | nothing (silent, the words show on screen) | ✅ recorded |
 | `vo_bridge_held` | 0.24.0 | nothing (silent, the words show on screen) | ✅ recorded |
 | `vo_bridge_more` | 0.24.0 | nothing (silent, the words show on screen) | ✅ recorded |
 | `vo_bridge_contact` | 0.24.0 | nothing (silent, the words show on screen) | ✅ recorded |
@@ -356,14 +356,14 @@ is still what plays for the old use, but the new weapon only sounds like it unti
 | `vo_bridge_contact` | voice | 3 s | ✅ vo_bridge_contact_01.mp3, vo_bridge_contact_02.mp3, vo_bridge_contact_03.mp3, vo_bridge_contact_04.mp3, vo_bridge_contact_05.mp3 | male soldier on military radio, urgent: "Armour on the far bank! They're making for the bridge!", radio filter |
 | `vo_bridge_more` | voice | 2.5 s | ✅ vo_bridge_more_01.mp3, vo_bridge_more_02.mp3, vo_bridge_more_03.mp3, vo_bridge_more_04.mp3, vo_bridge_more_05.mp3 | male soldier on military radio, urgent: "Second group coming down to the bridge!", radio filter |
 | `vo_bridge_held` | voice | 3 s | ✅ vo_bridge_held_01.mp3, vo_bridge_held_02.mp3, vo_bridge_held_03.mp3, vo_bridge_held_04.mp3, vo_bridge_held_05.mp3 | male US Army officer on military radio, relieved: "The bridge is ours. Well done, Sabre." |
-| `vo_pass_contact` | voice | 3 s | placeholder | male soldier on military radio, urgent: "Column in the pass! Hold the choke point!", radio filter |
-| `vo_pass_more` | voice | 2.5 s | placeholder | male soldier on military radio, urgent: "More vehicles behind them, coming up the pass!", radio filter |
+| `vo_pass_contact` | voice | 3 s | ✅ vo_pass_contact_01.mp3, vo_pass_contact_02.mp3, vo_pass_contact_03.mp3, vo_pass_contact_04.mp3, vo_pass_contact_05.mp3 | male soldier on military radio, urgent: "Column in the pass! Hold the choke point!", radio filter |
+| `vo_pass_more` | voice | 2.5 s | ✅ vo_pass_more_01.mp3, vo_pass_more_02.mp3, vo_pass_more_03.mp3, vo_pass_more_04.mp3, vo_pass_more_05.mp3 | male soldier on military radio, urgent: "More vehicles behind them, coming up the pass!", radio filter |
 | `hind_rotor` | one-shot | 4 s | placeholder | Soviet Mi-24 Hind attack helicopter flying low past, heavy slow rotor blade thump and a whining turbine, closer and louder than a distant Apache, outdoors |
 | `hind_rockets` | one-shot | 3 s | placeholder | S-8 rocket pod on a helicopter firing a salvo of twenty unguided rockets, a ripping rolling whoosh of rocket motors, outdoors, close then fading |
 | `hind_crash` | one-shot | 6 s | placeholder | a helicopter hit and crashing: a whining engine and failing rotor, then the tearing crash of the rotor blades striking the ground, a heavy impact and a burst of fire, debris scattering, outdoors, close |
 | `missile_warning` | one-shot | 2 s | placeholder | tank missile launch warning alarm, a rapid urgent electronic beeping, intercom, short |
-| `vo_hind_inbound` | voice | 3 s | placeholder | male soldier on military radio, urgent: "Helicopters! Hinds inbound, low and fast!", radio filter |
-| `vo_hind_down` | voice | 2 s | placeholder | male soldier on military radio, elated: "Hind down! Splash one!", radio filter |
+| `vo_hind_inbound` | voice | 3 s | ✅ vo_hind_inbound_01.mp3, vo_hind_inbound_02.mp3, vo_hind_inbound_03.mp3, vo_hind_inbound_04.mp3, vo_hind_inbound_05.mp3 | male soldier on military radio, urgent: "Helicopters! Hinds inbound, low and fast!", radio filter |
+| `vo_hind_down` | voice | 2 s | ✅ vo_hind_down_01.mp3, vo_hind_down_02.mp3, vo_hind_down_03.mp3, vo_hind_down_04.mp3, vo_hind_down_05.mp3 | male soldier on military radio, elated: "Hind down! Splash one!", radio filter |
 | `vo_hind_missile` | voice | 2 s | placeholder | tank commander on intercom, sharp: "Missile launch! Missile launch! Break left!" |
 | `vo_af_contact` | voice | 3 s | placeholder | male soldier on military radio, urgent: "Contact! Soviet armour in the valley!", radio filter |
 | `rain` | loop | 10 s | placeholder | steady heavy rain falling on a tank hull and wet ground, hiss of drops, patter on steel, no thunder, seamless loop |
