@@ -20,6 +20,7 @@ import { Precip } from './weather.js';
 import { Mist } from './mist.js';
 import { seasonOf, seasonGround, LeafFall } from './seasons.js';
 import { Flares } from './flares.js';
+import { Smoke } from './smoke.js';
 import { HUES, stepThermal, hueOf, isNV } from './thermal.js';
 import { NightPass } from './nightvision.js';
 import { HeatPass } from './heat.js';
@@ -96,6 +97,7 @@ export class Game {
     this.hud = new Hud(this);
     this.support = new Support(this);
     this.flares = new Flares(this);
+    this.smoke = new Smoke(this);
     this.bombcam = new BombCam(this);
     this.running = false; this.paused = false; this.ended = false;
     this.onEnd = null; this.onPause = null;
@@ -145,6 +147,7 @@ export class Game {
     this.combat.clear();
     this.support.clear();
     this.flares.clear();
+    this.smoke.clouds = [];
     this.bombcam.reset();
     this.effects.clear();
     this.tracks.clear();
@@ -369,6 +372,7 @@ export class Game {
     this.recon.set(this.mission.recon);
     this.support.reset(this.mission.support || false);
     this.flares.reset(!!(this.weather && this.weather.night));
+    this.smoke.reset();
     this.setStation(this.mission.station || 'gunner');
     freshLoops();
     play('engine_start', { vol: 0.8 });
@@ -592,6 +596,7 @@ export class Game {
     this.squad.update();
     this.support.update(dt);
     this.flares.update(dt);
+    this.smoke.update(dt);
     this.bombcam.update(dt);
     this.collisions(dt);
     this.combat.update(dt);
@@ -667,6 +672,7 @@ export class Game {
       case 'designate': this.designate(); break;
       case 'arty': this.support.call('arty'); break;
       case 'flare': this.flares.call(); break;
+      case 'smoke': this.smoke.call(); break;
       case 'air': this.support.pick(); play('ui_click', { vol: 0.4 }); break;
       case 'drv:fwd': this.driverStep(1); break;
       case 'drv:stop': c.drv = 'stop'; this.voice('vo_driver_stop'); break;
