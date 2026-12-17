@@ -800,6 +800,8 @@ export class Soldier {
     const t = this.target;
     if (t) this.threat = { x: t.st.x, z: t.st.z };
     if (this.mode !== 'down' && this.dodge()) return;
+    // an engineer on his way to blow a bridge (sappers.js) does as his job tells him
+    if (this.sapper && this.mode !== 'down' && this.game.sappers && this.game.sappers.drive(this, dt)) return;
     // under fire too heavy to bear, wounded or with comrades falling round him, a man breaks and
     // falls back (and rallies in cover farther off, after a while)
     if (this.broken && (this.brokenT -= dt) <= 0) this.broken = false;

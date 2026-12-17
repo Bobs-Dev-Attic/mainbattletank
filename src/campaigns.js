@@ -5,6 +5,7 @@ import { groundHeight, FLATS, bridges, bridgeLocal } from './terrain.js';
 import { hitBuilding, collapse } from './world.js';
 import { Parts, PAINT, box, cyl } from './geom.js';
 import { alliedColumn, driveColumn } from './allies.js';
+import { nearEnd } from './sappers.js';
 import { townsfolk as desertFolk, platoon as platoonAt, enemy, squadOf, aliveRed, playerDead, mmss, radioCall, ambush } from './missions.js';
 
 const rnd = Math.random;
@@ -12,7 +13,7 @@ const rnd = Math.random;
 export const CAMPAIGNS = [
   { id: 'storm', name: 'DESERT STORM · 1991', intro: 'Iraq and Kuwait, February 1991. Through the berm, through the Republican Guard, through the burning oil fields.', missions: ['ds_breach', 'ds_storm', 'ds_oilfield'] },
   { id: 'somalia', name: 'SOMALIA · 1993', intro: 'Mogadishu, October 1993. What if the armour had been there: a city of alleys and rooftops, RPGs on every corner, crowds in the streets.', missions: ['so_market', 'so_crash', 'so_mile'] },
-  { id: 'yugo', name: 'YUGOSLAVIA · 1996–99', intro: 'Bosnia and Kosovo with IFOR and KFOR. Keep the peace in the valleys, and fight when it breaks.', missions: ['yu_checkpoint', 'yu_convoy', 'yu_village', 'yu_bridge', 'yu_bridge2', 'yu_pass'] },
+  { id: 'yugo', name: 'YUGOSLAVIA · 1996–99', intro: 'Bosnia and Kosovo with IFOR and KFOR. Keep the peace in the valleys, and fight when it breaks.', missions: ['yu_checkpoint', 'yu_convoy', 'yu_village', 'yu_bridge', 'yu_demolition', 'yu_bridge2', 'yu_pass'] },
   { id: 'afghan', name: 'AFGHANISTAN · 1987', intro: 'The Hindu Kush, 1987. What if American armour had been there: the Soviet 40th Army\'s tanks and fighting vehicles in the valleys, and the Mi-24 Hind gunships hunting overhead. Shoot the helicopters down.', missions: ['af_valley', 'af_hind', 'af_pass', 'af_convoy', 'af_firebase'] },
   { id: 'night', name: 'NIGHT OPERATIONS', intro: 'After dark. Moonlight, gun flashes and fires are all there is to see by: the thermal and night sights, and the commander\'s illumination flares (FLARE, key X), are what you fight with. The roads still have traffic, with its lights on.', missions: ['no_patrol', 'no_raid', 'no_blackout'] },
   { id: 'arms', name: 'COMBINED ARMS', intro: 'Each mission gives you one kind of fire support, and not much ammunition for the gun: lase the target from the commander\'s station and call it in.', missions: ['ca_steel', 'ca_thunder', 'ca_hawg', 'ca_ghost', 'ca_longbow'] },
@@ -593,6 +594,44 @@ export const CAMPAIGN_MISSIONS = {
     },
     objective: (g) => `WAVE ${g.waveI || 0}/3  ·  ENEMY ${aliveRed(g)}  ·  HOLD THE BRIDGE`,
     marks: (g) => [{ x: g.bridge.x, z: g.bridge.z0, r: 50, label: 'THE STONE BRIDGE' }],
+  },
+
+  yu_demolition: {
+    name: 'THE DEMOLITION',
+    brief: 'Bosnia. The militia is pulling back over the stone bridge, and their engineers have orders to blow it behind them. IFOR needs that bridge standing. Sapper teams will run out onto the spans with charges: kill them before the charge is set, or put an HE round on a charge once it is. Four teams are expected. Don\'t lose a span.',
+    theatre: 'balkans', weather: 'overcast', station: 'gunner', recon: 'scouts', support: true,
+    setup(g) {
+      const b = (g.bridge = bridges()[0]);
+      platoon(g, b.x - 260, b.z0 - 15, Math.PI / 2, 3);
+      g.squad.mode = 'hold'; g.squad.formation = 'line';
+      g.demo = { B: g.bridgefx.stone.find((B) => Math.abs(B.b.z0 - b.z0) < 1 && Math.abs(B.b.x - b.x) < 1) || g.bridgefx.stone[0], next: 18, sent: 0, of: 4 };
+    },
+    update(g, dt) {
+      const dead = playerDead(g);
+      if (dead) return dead;
+      const D = g.demo, b = g.bridge;
+      if (D.B.sections.some((s) => s.span && s.down)) return { win: false, text: 'They blew the bridge. The advance stops at the river.' };
+      // the sapper teams, one after another, from the far bank
+      if (D.sent < D.of && (D.next -= dt) <= 0) {
+        D.sent++; D.next = 50 + rnd() * 15;
+        const e = nearEnd(D.B, b.x + 400, b.z0), p = g.sappers.at(D.B, e.end + e.sign * (80 + rnd() * 30), 0, (rnd() - 0.5) * 60);
+        g.sappers.send(D.B, p.x, p.z, { outfit: rnd() < 0.5 ? 'balkan' : 'irregular' });
+        if (D.sent === 1) radioCall(g, 'ENEMY ENGINEERS MOVING DOWN TO THE BRIDGE! STOP THEM!', 'vo_sappers');
+      }
+      // and a rearguard to cover them
+      waves(g, [
+        { t: 10, kinds: ['enemyTank', 'truck:hmg', 'ifv'], from: { x: b.x + 520, z: b.z0 - 40 }, to: { x: b.x + 120, z: b.z0 }, squads: [{ x: b.x + 160, z: b.z0 + 30, outfit: 'balkan', n: 5, rpgs: 2 }], outfit: 'balkan', call: 'ARMOUR ON THE FAR BANK, COVERING THE BRIDGE!', voice: 'vo_bridge_contact' },
+        { t: 110, kinds: ['enemyTank', 'truck:zu23', 'ifv'], from: { x: b.x + 560, z: b.z0 + 40 }, to: { x: b.x + 140, z: b.z0 }, squads: [{ x: b.x + 180, z: b.z0 - 30, outfit: 'irregular', n: 5, rpgs: 2, mgs: 1 }], outfit: 'irregular', call: 'MORE OF THEM COMING DOWN TO THE BRIDGE!', voice: 'vo_bridge_more' },
+      ], dt);
+      const busy = g.sappers.teams.length || g.sappers.charges.length;
+      if (D.sent >= D.of && !busy && aliveRed(g, (u) => !!u.st) === 0) return { win: true, text: 'The bridge stands. The engineers never got their charges off.' };
+      return null;
+    },
+    objective: (g) => {
+      const D = g.demo, st = g.sappers.status();
+      return `SAPPER TEAMS ${D ? D.sent : 0}/${D ? D.of : 4}  ·  STOPPED ${g.sappers.stopped}  ·  ENEMY ${aliveRed(g)}${st ? '  ·  ' + st : ''}`;
+    },
+    marks: (g) => [{ x: g.bridge.x, z: g.bridge.z0, r: 50, label: 'SAVE THE BRIDGE' }],
   },
 
   yu_bridge2: {

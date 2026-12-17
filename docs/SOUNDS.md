@@ -4,7 +4,7 @@ Every sound in the game is synthesized as a placeholder until a recording replac
 one, put a file named after its id in `public/sfx/`: `main_gun.mp3` (or `.ogg`, `.wav`, `.flac`,
 `.m4a`). For variety, give several takes as `main_gun_01.mp3`, `main_gun_02.mp3`…: each time the
 sound plays, one is picked at random. Rebuild (or restart `npm run dev`) and the game uses them;
-the menu says how many of the 270 sounds are recordings.
+the menu says how many of the 274 sounds are recordings.
 
 Making them in ComfyUI: the prompts below are starting points for a text-to-audio model (Stable
 Audio Open, for instance). Tips:
@@ -28,6 +28,10 @@ is still what plays for the old use, but the new weapon only sounds like it unti
 
 | id | since | stood in for | status |
 | --- | --- | --- | --- |
+| `demolition` | 0.74.0 | `explosion_big` | needs a recording |
+| `fuse_hiss` | 0.74.0 | nothing | needs a recording |
+| `vo_charge_set` | 0.74.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_sappers` | 0.74.0 | nothing (silent, the words show on screen) | needs a recording |
 | `moped_horn` | 0.72.4 | nothing | needs a recording |
 | `moped_pass` | 0.72.4 | nothing | needs a recording |
 | `bike_bell` | 0.72.4 | nothing | needs a recording |
@@ -317,6 +321,10 @@ is still what plays for the old use, but the new weapon only sounds like it unti
 | `bike_bell` | one-shot | 1 s | placeholder | an old bicycle bell ringing twice, bright ding-ding, outdoors in a street, close |
 | `moped_pass` | one-shot | 3 s | placeholder | a small two-stroke motorbike buzzing past in a town street, nasal rasping engine, doppler as it goes by, outdoors |
 | `moped_horn` | one-shot | 0.8 s | placeholder | a small motorbike horn, a thin nasal beep beep, outdoors, close |
+| `vo_sappers` | voice | 2.5 s | placeholder | male soldier on military radio, urgent: "Sappers on the bridge! They're going to blow it!", radio filter |
+| `vo_charge_set` | voice | 2.5 s | placeholder | male soldier on military radio, alarmed: "Charge is set on the bridge! Hit it, or get clear!", radio filter |
+| `fuse_hiss` | one-shot | 2 s | placeholder | a demolition time fuse lit: a sharp click and pop, then a fizzing, sputtering hiss of burning safety fuse, close, outdoors |
+| `demolition` | one-shot | 6 s | placeholder | a large demolition charge detonating on a stone bridge, an enormous sharp blast and concussion, masonry blown apart, heavy stones raining down into a river, long echo down a valley |
 | `civ_laugh_m` | one-shot | 1.5 s | placeholder | man laughing heartily at a joke, outdoors in a street, no words |
 | `civ_laugh_f` | one-shot | 1.5 s | placeholder | woman laughing warmly, outdoors in a street, no words |
 | `civ_laugh_kid` | one-shot | 1.5 s | placeholder | children giggling and laughing while playing, outdoors, no words |
