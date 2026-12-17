@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.68.2
+- Spray off the tracks. Driving hard or spinning on the spot in mud, snow or slush now throws it up:
+  clods and drops of wet mud, a white powder cloud and flakes in snow, grey slop in slush. It's
+  thrown back off each track (and out to the side in a pivot turn), more the harder you dig in.
+
 ## 0.68.1
 - Blizzards and heavy snow now get the same treatment as sandstorms, in white: soft, blurry
   horizontal streaks of driven snow race across the view in gusts. A full blizzard nearly whites

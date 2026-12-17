@@ -220,6 +220,7 @@ function markGeom() {
 const col = (h) => new THREE.Color(h);
 const BLOOD_C = new THREE.Color('#4a0e0a');
 const WHITE = new THREE.Color(1, 1, 1);
+const SNOW_W = col('#f2f6fa'), SLUSH_C = col('#7d7f7a');
 const SPRAY = col('#eef3f2'), MUDWATER = col('#a08a66'), MUD = col('#46392a'), MUD2 = col('#5a4a36');
 const DUST = col('#c7ad80'), DUST2 = col('#b39a70'), SMOKE = col('#6e6a64'), BLACK = col('#2a2826'), GREY = col('#d8d4cc'), EXH = col('#8a8680'), EXH_COLD = col('#d4d6d8');
 const METAL = [col('#3a3a36'), col('#55524a'), col('#2a2824'), col('#6d6a5e')];
@@ -324,6 +325,25 @@ export class Effects {
       // (sunk so only a low cap shows above the surface, even at its widest)
       this.smoke.spawn({ x: x + (rnd() - 0.5), y: y - 2 * size + 0.05, z: z + (rnd() - 0.5), vx: vx * 0.15, vy: 0, vz: vz * 0.15,
         life: 3 + rnd() * 2.5, s0: 0.7 * size, s1: 2 * size, color: rnd() < 0.5 ? MUDWATER : MUD2, drag: 1.5, rise: 0, spin: 0.15 });
+    }
+  }
+
+  /** Spray thrown off spinning tracks in mud, snow or slush: wet clods and drops in mud, a white
+   *  powder cloud with flakes in snow, a grey-brown slop in slush. (vx, vz): the way it's thrown;
+   *  power 0..1 how hard the tracks are digging. */
+  spray(x, y, z, vx, vz, kind, power = 0.5) {
+    const snow = kind === 'snow', slush = kind === 'slush';
+    const n = Math.max(1, Math.round((2 + 6 * power) * this.q));
+    for (let k = 0; k < n; k++) {
+      const a = rnd() * 6.28, out = 0.6 + rnd() * 2.2 * power;
+      this.debris.spawn({ x: x + (rnd() - 0.5) * 0.6, y: y + 0.15, z: z + (rnd() - 0.5) * 0.6,
+        vx: vx + Math.cos(a) * out, vy: 2.5 + rnd() * 4.5 * power, vz: vz + Math.sin(a) * out,
+        life: 0.6 + rnd() * 0.7, s0: (snow ? 0.05 : 0.07) + rnd() * 0.1 * power,
+        color: snow ? SNOW_W : slush ? SLUSH_C : rnd() < 0.5 ? MUD : MUD2, grav: snow ? 6 : 9.8, drag: snow ? 1 : 0.5, spin: 6, shard: true });
+    }
+    if (rnd() < (snow ? 0.8 : 0.3) * power * this.q) {
+      this.smoke.spawn({ x, y: y + 0.3, z, vx: vx * 0.7 + (rnd() - 0.5) * 1.5, vy: 1 + rnd() * 1.4 * power, vz: vz * 0.7 + (rnd() - 0.5) * 1.5,
+        life: 0.7 + rnd() * 0.8, s0: 0.3 * (0.5 + power), s1: (snow ? 1.6 : 0.9) * (0.5 + power), color: snow ? SNOW_W : slush ? SLUSH_C : MUD2, drag: 2, rise: 0.2, spin: 0.4 });
     }
   }
 

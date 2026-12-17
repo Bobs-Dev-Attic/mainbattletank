@@ -123,6 +123,7 @@ export class Unit {
       if (this.wet) this.muddy = 60; // the tracks come out caked: 60 m of muddy prints and clods
     }
     this.wading(g, st, dt);
+    this.spray(g, st, dt);
     drive(st, this.input, dt, this.ground);
     this.rollover(g, st);
     this.bumped(g, st, dt);
@@ -219,6 +220,31 @@ export class Unit {
     } else if (this.muddy > 0 && Math.abs(st.speed) > 2.5 && Math.random() < dt * Math.abs(st.speed) * 0.5) {
       const sx = Math.random() < 0.5 ? 1 : -1, p = this.world(sx * this.spec.wheelX, 0, -fwd * half);
       g.effects.clods(p.x, p.y, p.z, -vx * 0.3, -vz * 0.3, 2);
+    }
+  }
+
+  /** Mud, snow or slush thrown off the tracks: harder the faster it goes or the harder it spins
+   *  on the spot (a pivot turn, or a bogged track clawing at the ground). */
+  spray(g, st, dt) {
+    const kind = this.surf;
+    if (!(kind === 'mud' || kind === 'snow' || kind === 'slush') || this.wet || !this.alive || this.spec.quiet) return;
+    const power = Math.min(1, Math.abs(st.speed) / 9 + Math.abs(st.yawRate) * 0.9);
+    if (power < 0.15) return;
+    const cam = g.camera.position;
+    if ((st.x - cam.x) ** 2 + (st.z - cam.z) ** 2 > 220 * 220) return;
+    this.sprayT = (this.sprayT ?? 0) - dt * (1 + power * 4);
+    if (this.sprayT > 0) return;
+    this.sprayT = 0.2;
+    const ch = Math.cos(st.heading), sh = Math.sin(st.heading), wx = this.spec.wheelX, half = this.spec.length / 2;
+    const fx = Math.sin(st.heading), fz = Math.cos(st.heading);
+    const yaw = st.yawRate || 0;
+    for (const sx of [1, -1]) {
+      // each track throws its muck backwards off the sprocket; in a pivot, one track runs forward
+      // and one back, so it's thrown out to the side and back
+      const trk = st.speed + sx * -yaw * wx, dir = trk >= 0 ? -1 : 1;
+      const px = st.x + sx * wx * ch + dir * half * 0.85 * fx, pz = st.z - sx * wx * sh + dir * half * 0.85 * fz;
+      const k = Math.min(1, Math.abs(trk) / 6 + 0.1) * power;
+      g.effects.spray(px, groundHeight(px, pz), pz, dir * fx * (2 + 6 * k) + sx * ch * 1.5, dir * fz * (2 + 6 * k) - sx * sh * 1.5, kind, k);
     }
   }
 
