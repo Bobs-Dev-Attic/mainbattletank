@@ -9,7 +9,7 @@
   - cries for help (all four languages);
   - parents calling children inside (all four languages);
   - "Get out of here!" (all four languages);
-  - "Look, a tank!" (Arabic);
+  - "Look, a tank!" (Somali, Bosnian, Arabic);
   - calling on God (all four languages);
   - elders lamenting the war (all four languages).
 
