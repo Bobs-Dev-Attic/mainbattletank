@@ -275,7 +275,7 @@ is still what plays for the old use, but the new weapon only sounds like it unti
 | `vo_ds_wave` | voice | 2 s | ✅ vo_ds_wave_01.mp3, vo_ds_wave_02.mp3, vo_ds_wave_03.mp3, vo_ds_wave_04.mp3, vo_ds_wave_05.mp3 | male soldier on military radio, urgent: "Another wave! More armour!", radio filter |
 | `vo_so_converging` | voice | 2.5 s | ✅ vo_so_converging_01.mp3, vo_so_converging_02.mp3, vo_so_converging_03.mp3, vo_so_converging_04.mp3, vo_so_converging_05.mp3 | male soldier on military radio, gunfire behind: "More of them, converging on the crash site!", radio filter |
 | `vo_yu_armour` | voice | 3 s | ✅ vo_yu_armour_01.mp3, vo_yu_armour_02.mp3, vo_yu_armour_03.mp3, vo_yu_armour_04.mp3, vo_yu_armour_05.mp3 | male soldier on military radio: "Armour coming down the valley road! Weapons free!", radio filter |
-| `vo_yu_more` | voice | 2.5 s | placeholder | male soldier on military radio: "More of them, and infantry on the slopes!", radio filter |
+| `vo_yu_more` | voice | 2.5 s | ✅ vo_yu_more_02.mp3, vo_yu_more_03.mp3, vo_yu_more_04.mp3, vo_yu_more_05.mp3, vo_yu_more_06.mp3 | male soldier on military radio: "More of them, and infantry on the slopes!", radio filter |
 | `vo_identified` | voice | 1 s | ✅ vo_identified_01.mp3 | male soldier over tank intercom: "Identified!" |
 | `vo_up` | voice | 1 s | placeholder | male tank loader shouting: "Up!" over intercom |
 | `vo_up_sabot` | voice | 1.2 s | ✅ vo_up_sabot_01.mp3, vo_up_sabot_02.mp3 | male tank loader shouting: "Sabot up!" over intercom (used instead of "Up!" when a sabot round is loaded) |
