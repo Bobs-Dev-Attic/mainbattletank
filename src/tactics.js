@@ -39,7 +39,7 @@ export function knownThreats(u, maxRange) {
 export function pickPosition(u, threat, anchor, opts = {}) {
   const st = u.st, g = u.game, maxFrom = opts.maxFrom ?? 80, minMove = opts.minMove ?? 0;
   const others = g.units.filter((o) => o !== u && o.alive && o.side === u.side && o.st);
-  const rivals = knownThreats(u, 3000).filter((r) => r.unit !== threat.unit).slice(0, 3);
+  const rivals = u.side === 'blue' ? knownThreats(u, 3000).filter((r) => r.unit !== threat.unit).slice(0, 3) : [];
   const hw = u.spec.width * 0.6;
   let best = null, bestScore = -Infinity;
   for (const r of [18, 32, 50, 70]) {
