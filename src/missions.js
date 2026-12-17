@@ -72,6 +72,13 @@ export const mmss = (t) => `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).p
 
 
 // a radio call: the text and squelch (or buzzer) now, then the recorded voice where there is one
+/** An ambush: these units hold their fire, hidden, until the player's tank comes within r of any
+ *  of them, or one is hit, and then all open up together. */
+export function ambush(g, units, call, id, r = 190) {
+  for (const u of units) u.holdFire = true;
+  (g.ambushes ||= []).push({ units, call, id, r, sprung: false });
+}
+
 export function radioCall(g, text, id, cue = 'radio') {
   g.say(text, cue);
   if (hasRecording(id)) setTimeout(() => g.running && play(id, { vol: 0.9 }), 450);

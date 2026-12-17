@@ -484,6 +484,17 @@ export class Unit {
           return;
         }
       }
+      // with company, a tank may swing wide to take the target from the flank, once
+      if (!this.flanked && (ai.shots || 0) >= 1 && ai.tacT <= 0 && this.game.units.filter((u) => u.side === 'red' && u.alive && u.kind === 'enemyTank').length >= 2 && Math.random() < 0.35) {
+        this.flanked = true; ai.tacT = 10;
+        const dx = this.st.x - t.st.x, dz = this.st.z - t.st.z, d = Math.hypot(dx, dz), a0 = Math.atan2(dx, dz) + (Math.random() < 0.5 ? 1 : -1) * 1.15, rr = Math.min(d, 380) * 0.9;
+        const fx = t.st.x + Math.sin(a0) * rr, fz = t.st.z + Math.cos(a0) * rr;
+        if (d > 90 && !this.blockedAt(fx, fz, this.spec.width * 0.6) && !this.blockedAt((fx + this.st.x) / 2, (fz + this.st.z) / 2, this.spec.width * 0.6)) {
+          ai.pos = { x: fx, z: fz, for: t, until: this.game.time + 20 }; ai.shots = 0; ai.halt = 0;
+          if (t === this.game.player && d < 800) this.game.say('CONTACT! A TANK IS SWINGING WIDE FOR OUR FLANK!', 'radio');
+          return;
+        }
+      }
       if ((ai.shots || 0) >= 2 && ai.tacT <= 0) {
         ai.shots = 0; ai.tacT = 8;
         const th = { unit: t, x: t.st.x, y: t.st.y + t.spec.height * 0.6, z: t.st.z, d: Math.hypot(t.st.x - this.st.x, t.st.z - this.st.z) };

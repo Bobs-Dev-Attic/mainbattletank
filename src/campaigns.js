@@ -5,7 +5,7 @@ import { groundHeight, FLATS, bridges, bridgeLocal } from './terrain.js';
 import { hitBuilding, collapse } from './world.js';
 import { Parts, PAINT, box, cyl } from './geom.js';
 import { alliedColumn, driveColumn } from './allies.js';
-import { townsfolk as desertFolk, platoon as platoonAt, enemy, squadOf, aliveRed, playerDead, mmss, radioCall } from './missions.js';
+import { townsfolk as desertFolk, platoon as platoonAt, enemy, squadOf, aliveRed, playerDead, mmss, radioCall, ambush } from './missions.js';
 
 const rnd = Math.random;
 
@@ -216,11 +216,14 @@ export const CAMPAIGN_MISSIONS = {
       platoon(g, -350, -720, 0.5, 6);
       g.addDepot(-420, -770, 0.5);
       for (let k = 0; k < 12; k++) oilWell(g, -250 + rnd() * 1000, 50 + rnd() * 900);
+      const hid = [];
       for (let k = 0; k < 6; k++) {
         const x = -150 + rnd() * 800, z = 150 + rnd() * 700;
-        enemy(g, k < 4 ? 'enemyTank' : 'ifv', x, z, [{ x: x + (rnd() - 0.5) * 300, z: z + (rnd() - 0.5) * 300, speed: 0.3 }, { x, z, speed: 0.3 }]);
+        hid.push(enemy(g, k < 4 ? 'enemyTank' : 'ifv', x, z, [{ x: x + (rnd() - 0.5) * 300, z: z + (rnd() - 0.5) * 300, speed: 0.3 }, { x, z, speed: 0.3 }]));
       }
-      for (let k = 0; k < 3; k++) squadOf(g, -100 + rnd() * 700, 200 + rnd() * 600, 5, 2);
+      for (let k = 0; k < 3; k++) hid.push(...squadOf(g, -100 + rnd() * 700, 200 + rnd() * 600, 5, 2));
+      // they sit among the burning wells and say nothing till we are on top of them
+      ambush(g, hid, 'AMBUSH! THEY WERE HIDING IN THE SMOKE! CONTACT ALL ROUND!', null, 230);
     },
     update(g) {
       const dead = playerDead(g);

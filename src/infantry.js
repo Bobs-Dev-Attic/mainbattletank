@@ -935,6 +935,7 @@ export class Soldier {
   /** Look for a vehicle to shoot at. */
   scan() {
     const g = this.game;
+    if (this.holdFire) { this.target = null; return; } // lying in ambush
     const reach = this.rpg ? 450 : this.mg ? 800 : 600;
     let best = null, bd = reach;
     for (const u of g.units) {

@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.67.0
+- Smarter enemy. When a force has two or more tanks, one may swing wide to take you from the flank
+  instead of trading rounds head-on: you'll hear "A TANK IS SWINGING WIDE FOR OUR FLANK". And in The
+  Oil Fields the Guard are lying in ambush among the burning wells: tanks, fighting vehicles and
+  infantry all hold their fire, hidden, until you're on top of them or one of them is hit, and then
+  they all open up at once.
+
 ## 0.66.0
 - Grass fires. Shells, burning wrecks and flares that land among dry scrub now set it alight, and
   the fire creeps from bush to bush, quicker downwind, leaving black scars and smouldering ground
