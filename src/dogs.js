@@ -61,8 +61,10 @@ export class Dog {
       this.fall = Math.min(1, this.fall + dt * 4);
       this.model.rotation.set(0, this.heading, this.side * Math.PI / 2 * this.fall);
       this.model.position.set(this.x, this.y + 0.12 * this.fall, this.z);
-      for (const l of ['fl', 'fr', 'bl', 'br']) B[l].rotation.x = (l[0] === 'f' ? -0.5 : 0.4) * this.fall;
-      B.head.rotation.x = 0.3 * this.fall;
+      // (each lies a little differently: the legs set at their own angles)
+      this.pose ??= { fl: (rnd() - 0.5) * 0.9, fr: (rnd() - 0.5) * 0.9, bl: (rnd() - 0.5) * 0.9, br: (rnd() - 0.5) * 0.9, head: (rnd() - 0.5) * 0.6 };
+      for (const l of ['fl', 'fr', 'bl', 'br']) B[l].rotation.x = ((l[0] === 'f' ? -0.5 : 0.4) + this.pose[l]) * this.fall;
+      B.head.rotation.x = (0.3 + this.pose.head) * this.fall;
       if (B.fl2) for (const l of ['fl2', 'fr2', 'bl2', 'br2']) B[l].rotation.x = 0.4 * this.fall; // the knees fold as it goes down
       if (this.deadT > 40) this.model.visible = false;
       return;
