@@ -32,9 +32,9 @@ export function stallParts() {
 }
 
 export class Market {
-  constructor(game) { this.game = game; this.stalls = []; this.at = null; this.day = false; }
+  constructor(game) { this.game = game; this.stalls = []; this.at = null; this.day = false; this.fled = -1e9; }
 
-  clear() { this.stalls = []; this.at = null; }
+  clear() { this.stalls = []; this.at = null; this.fled = -1e9; }
 
   /** Lay out a market among the houses (a town of eight or more), and people it. */
   reset(houses) {
@@ -115,11 +115,37 @@ export class Market {
     g.effects.bricksFrom(P, new THREE.Color(pick(GOODS)), 6, 3, dir, 0.05);
     g.effects.dust(s.x, y, s.z, 0, 0, 1.2);
     play('crush', { at: P, ref: 30, vol: 0.6 });
+    this.scatter(from || P);
   }
+
+  /** Something frightening at the market (a stall smashed, a blast or gunfire close by, a tank
+   *  rolling in): everyone there runs, screaming, away from it; stallholders leave their stalls,
+   *  and the market stays empty (they go home, and in: townlife.js) until long after. */
+  scatter(from) {
+    if (!this.at) return;
+    const g = this.game;
+    if (g.time - this.fled < 2) return;
+    this.fled = g.time;
+    for (const o of g.soldiers) {
+      if (!o.alive || !o.market) continue;
+      if (Math.abs(o.x - this.at.x) > 45 || Math.abs(o.z - this.at.z) > 45) continue;
+      o.vendor = null; o.market = false; o.dest = null;
+      o.threat = { x: from.x + (Math.random() - 0.5), z: from.z + (Math.random() - 0.5) };
+      o.supp = Math.max(o.supp, 2.2 + Math.random());
+      // home: somewhere well away from here
+      o.home = { x: o.x + (o.x - from.x) * 3, z: o.z + (o.z - from.z) * 3 };
+      // most of them just run for it, scattering every way but toward the trouble; a few dive flat
+      if (Math.random() < 0.85) { g.panic(o); if (Math.random() < 0.4) g.civVoice(o, 'scream'); o.fleeFrom(); o.fleeLeft = 45 + Math.random() * 40; o.gait = 'run'; } else o.takeFright(false);
+    }
+  }
+
+  /** Is (x, z) within reach of the market (for gunfire and blasts that should empty it)? */
+  near(x, z, r) { return !!this.at && Math.hypot(x - this.at.x, z - this.at.z) < r; }
 
   /** A blast at P (radius r): stalls inside it are blown flat. */
   blast(P, r) {
     for (const s of this.stalls) if (s.alive && Math.hypot(s.x - P.x, s.z - P.z) < r * 0.8 + 1.5) this.wreck(s, P);
+    if (this.near(P.x, P.z, 70 + r * 2)) this.scatter(P);
   }
 
   update() {
@@ -129,6 +155,7 @@ export class Market {
     for (const u of g.units) {
       if (!u.alive || Math.abs(u.st.speed) < 1 || u.spec.mass < 1500) continue;
       if (Math.abs(u.st.x - this.at.x) > 30 || Math.abs(u.st.z - this.at.z) > 30) continue;
+      if (u.spec.mass > 20000 && this.near(u.st.x, u.st.z, 22)) this.scatter(u.st); // a tank rolling into the market
       const r = u.spec.length / 2 + 1.3;
       for (const s of this.stalls) if (s.alive && (s.x - u.st.x) ** 2 + (s.z - u.st.z) ** 2 < r * r) this.wreck(s, u.st);
     }

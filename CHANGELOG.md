@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.72.2
+- Market crowds scatter. Gunfire near the market, a shell landing close by, a stall being flattened
+  or a tank rolling into the square sends the whole crowd running. Vendors abandon their stalls,
+  shoppers bolt down the side streets screaming, and a few drop flat or cower where they are.
+
 ## 0.72.1
 - Vehicles on a bridge span when it collapses now take real damage when they hit the river bed:
   the further they fall and the lighter they are, the worse it is. A tank survives with a thrown
