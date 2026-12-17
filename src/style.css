@@ -56,6 +56,8 @@ body.menu #ver-tag { display: none; } /* the menu shows the version by the title
 #mg-state { color: #cfcbb0; margin-top: 2px; }
 
 #objective { position: absolute; top: 46px; left: 50%; transform: translateX(-50%); font: 12px monospace; letter-spacing: 1px; color: #ecebdc; text-shadow: 0 1px 3px #000c; white-space: nowrap; }
+#hud.compass-low #objective { top: 84px; }
+#hud.compass-low #msgs { top: 102px; }
 #msgs { position: absolute; top: 64px; left: 50%; transform: translateX(-50%); font: bold 12px monospace; letter-spacing: 1px; color: #ffe08a; text-shadow: 0 1px 3px #000; text-align: center; white-space: nowrap; }
 #warn { position: absolute; top: 34%; left: 50%; transform: translateX(-50%); font: bold 18px monospace; color: #ff5a3c; letter-spacing: 3px; text-shadow: 0 0 6px #000; animation: blink 0.6s steps(2) infinite; white-space: nowrap; }
 @keyframes blink { 50% { opacity: 0.35; } }

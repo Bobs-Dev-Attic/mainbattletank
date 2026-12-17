@@ -357,17 +357,22 @@ export class Hud {
     const yaw = c.station === 'commander' ? c.crowsYaw : c.station === 'gunner' ? st.aimYaw : c.station === 'driver' ? st.heading : st.heading + st.turretYaw + c.loaderYaw;
     // bearing: 0 north (+z), clockwise toward east (-x)
     const brg = ((-yaw * 180 / Math.PI) % 360 + 360) % 360;
-    // keep the tape clear of the station tabs at the top right (on narrow screens they reach the middle)
-    const tabs = document.getElementById('stations'), tl = tabs ? tabs.getBoundingClientRect().left : W;
-    const cx = W / 2, y = 14, w = Math.max(120, Math.min(320, W * 0.34, (tl - 8 - cx) * 2));
+    // a wide tape at the top centre; where the station tabs reach the middle (narrow screens) it
+    // drops below them, as wide, and the objective lines move down to make room
+    const tabs = document.getElementById('stations'), tr = tabs && tabs.getBoundingClientRect();
+    const cx = W / 2, room = tr && tr.width ? (tr.left - 8 - cx) * 2 : W;
+    const low = room < 340;
+    const y = low ? tr.bottom + 13 : 14, w = Math.min(low ? W * 0.52 : room, W * 0.6, 560);
+    if (low !== this.compassLow) { this.compassLow = low; document.getElementById('hud').classList.toggle('compass-low', low); }
     x.save();
-    // a dark band behind the tape, tall enough for the tick labels (they were clipped at the bottom)
+    // a dark band behind the tape, tall enough for the tick labels
     x.fillStyle = 'rgba(0,0,0,0.35)'; x.fillRect(cx - w / 2, y - 2, w, 25);
     x.beginPath(); x.rect(cx - w / 2, y - 14, w, 38); x.clip();
     x.strokeStyle = 'rgba(240,235,210,0.8)'; x.fillStyle = 'rgba(240,235,210,0.9)'; x.lineWidth = 1;
     x.font = '10px monospace'; x.textAlign = 'center'; x.textBaseline = 'alphabetic';
-    const pxPerDeg = w / 90;
-    for (let d = Math.floor(brg - 50); d <= brg + 50; d++) {
+    // about four pixels a degree: the wider the tape, the more of the horizon it shows
+    const pxPerDeg = Math.max(3.4, w / 120), half = w / 2 / pxPerDeg + 5;
+    for (let d = Math.floor(brg - half); d <= brg + half; d++) {
       if (d % 5) continue;
       const sx = cx + (d - brg) * pxPerDeg;
       const dd = ((d % 360) + 360) % 360;
