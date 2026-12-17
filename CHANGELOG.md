@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.72.3
+- Motorbike and bicycle riders find their way round town better. They look ahead and pick a clear
+  line around walls, carts and parked cars. If they get wedged anyway, they back out and try another
+  way, and after a few goes they give up on that place and head somewhere else.
+- Riders keep away from danger: they swing wide of tanks and armour, give soldiers room, and turn
+  away from where the shooting is instead of riding through it.
+
 ## 0.72.2
 - Market crowds scatter. Gunfire near the market, a shell landing close by, a stall being flattened
   or a tank rolling into the square sends the whole crowd running. Vendors abandon their stalls,
