@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.75.7
+- More bearing calls are spoken: 190 to 220. Every bearing from 000 to 220 is now voiced except
+  095.
+
 ## 0.75.6
 - More bearing calls are spoken: 105 to 185. With the earlier ones, every bearing from 000 to 185
   is now voiced except 095.
