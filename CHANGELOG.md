@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.76.1
+- More bearing calls are spoken: 325 to 330.
+
 ## 0.76.0
 - The enemy has morale now. It starts from who you're fighting (Soviet regulars hold longest, then
   the Balkan militias, Somali gunmen, and Iraqi conscripts break first) and falls with every man and
