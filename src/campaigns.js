@@ -13,7 +13,7 @@ const rnd = Math.random;
 export const CAMPAIGNS = [
   { id: 'storm', name: 'DESERT STORM · 1991', intro: 'Iraq and Kuwait, February 1991. Through the berm, through the Republican Guard, through the burning oil fields.', missions: ['ds_breach', 'ds_storm', 'ds_oilfield'] },
   { id: 'somalia', name: 'SOMALIA · 1993', intro: 'Mogadishu, October 1993. What if the armour had been there: a city of alleys and rooftops, RPGs on every corner, crowds in the streets.', missions: ['so_market', 'so_crash', 'so_mile'] },
-  { id: 'yugo', name: 'YUGOSLAVIA · 1996–99', intro: 'Bosnia and Kosovo with IFOR and KFOR. Keep the peace in the valleys, and fight when it breaks.', missions: ['yu_checkpoint', 'yu_convoy', 'yu_village', 'yu_bridge', 'yu_demolition', 'yu_bridge2', 'yu_pass'] },
+  { id: 'yugo', name: 'YUGOSLAVIA · 1996–99', intro: 'Bosnia and Kosovo with IFOR and KFOR. Keep the peace in the valleys, and fight when it breaks.', missions: ['yu_checkpoint', 'yu_convoy', 'yu_village', 'yu_bridge', 'yu_demolition', 'yu_crossing', 'yu_bridge2', 'yu_pass'] },
   { id: 'afghan', name: 'AFGHANISTAN · 1987', intro: 'The Hindu Kush, 1987. What if American armour had been there: the Soviet 40th Army\'s tanks and fighting vehicles in the valleys, and the Mi-24 Hind gunships hunting overhead. Shoot the helicopters down.', missions: ['af_valley', 'af_hind', 'af_pass', 'af_convoy', 'af_firebase'] },
   { id: 'night', name: 'NIGHT OPERATIONS', intro: 'After dark. Moonlight, gun flashes and fires are all there is to see by: the thermal and night sights, and the commander\'s illumination flares (FLARE, key X), are what you fight with. The roads still have traffic, with its lights on.', missions: ['no_patrol', 'no_raid', 'no_blackout'] },
   { id: 'arms', name: 'COMBINED ARMS', intro: 'Each mission gives you one kind of fire support, and not much ammunition for the gun: lase the target from the commander\'s station and call it in.', missions: ['ca_steel', 'ca_thunder', 'ca_hawg', 'ca_ghost', 'ca_longbow'] },
@@ -632,6 +632,48 @@ export const CAMPAIGN_MISSIONS = {
       return `SAPPER TEAMS ${D ? D.sent : 0}/${D ? D.of : 4}  ·  STOPPED ${g.sappers.stopped}  ·  ENEMY ${aliveRed(g)}${st ? '  ·  ' + st : ''}`;
     },
     marks: (g) => [{ x: g.bridge.x, z: g.bridge.z0, r: 50, label: 'SAVE THE BRIDGE' }],
+  },
+
+  yu_crossing: {
+    name: 'THE GAP',
+    brief: 'Bosnia. The militia blew the middle span of the lower bridge, and is dug in on the far bank. An AVLB bridge layer is coming up behind you to put a 24 m bridge across the gap. It has no gun and thin armour, and it has to drive out onto the bridge in full view: cover it, knock out whatever is shooting at it, and once the bridge is in, cross and clear the far bank.',
+    theatre: 'balkans', weather: 'overcast', station: 'gunner', recon: 'drone', support: true,
+    setup(g) {
+      const b = (g.bridge = bridges()[1]);
+      const B = g.bridgefx.stone.find((x) => Math.abs(x.b.z0 - b.z0) < 1 && Math.abs(x.b.x - b.x) < 1) || g.bridgefx.stone[1];
+      const span = B.sections.filter((s) => s.span)[1]; // the middle one
+      g.bridgefx.wrecked(B, span);
+      platoon(g, b.x + 110, b.z0 + 10, -Math.PI / 2, 3);
+      g.squad.mode = 'hold'; g.squad.formation = 'line';
+      g.gap = { B, span, sendT: 25, job: null, crossed: false };
+    },
+    update(g, dt) {
+      const dead = playerDead(g);
+      if (dead) return dead;
+      const G = g.gap, b = g.bridge;
+      if (!G.job && (G.sendT -= dt) <= 0) {
+        G.job = g.avlbs.send(G.B, G.span, b.x + 210, b.z0 + 6);
+        radioCall(g, 'BRIDGE LAYER COMING UP THE ROAD BEHIND YOU. KEEP THEIR HEADS DOWN!', 'vo_avlb_coming');
+      }
+      if (G.job && !G.job.u.alive && !G.job.laid) return { win: false, text: 'The bridge layer is burning. There is no way across the river.' };
+      waves(g, [
+        { t: 5, kinds: ['enemyTank', 'truck:spg9', 'ifv'], from: { x: b.x - 450, z: b.z0 - 30 }, to: { x: b.x - 110, z: b.z0 }, squads: [{ x: b.x - 90, z: b.z0 + 35, outfit: 'balkan', n: 6, rpgs: 3, mgs: 1 }, { x: b.x - 80, z: b.z0 - 40, outfit: 'irregular', n: 5, rpgs: 2 }], outfit: 'balkan', call: 'ENEMY ON THE FAR BANK, DUG IN ROUND THE BRIDGE!', voice: 'vo_bridge_contact' },
+        { t: 120, kinds: ['enemyTank', 'enemyTank', 'truck:zu23', 'ifv'], from: { x: b.x - 560, z: b.z0 + 40 }, to: { x: b.x - 120, z: b.z0 }, squads: [{ x: b.x - 300, z: b.z0 - 20, outfit: 'irregular', n: 6, rpgs: 3, mgs: 1 }], outfit: 'irregular', call: 'MORE OF THEM COMING DOWN TO THE FAR BANK!', voice: 'vo_bridge_more' },
+      ], dt);
+      // across, and the far bank clear
+      const P = g.player.st;
+      if (G.job && G.job.laid && bridgeLocal(b, P.x, P.z).s < -45) {
+        if (!G.crossed) { G.crossed = true; g.say('ACROSS THE RIVER! CLEAR THE BANK!', 'radio'); }
+        if (g.waveI >= 2 && aliveRed(g, (u) => !!u.st) === 0) return { win: true, text: 'Over the gap and the far bank is ours. The engineers will have a proper bridge up by morning.' };
+      }
+      return null;
+    },
+    objective: (g) => {
+      const G = g.gap, j = G && G.job;
+      const st = !j ? 'BRIDGE LAYER ON THE WAY' : j.laid ? (G.crossed ? 'ACROSS' : 'BRIDGE IN: CROSS') : j.state === 'launch' ? `LAUNCHING ${Math.round(j.p * 100)}%` : 'BRIDGE LAYER MOVING UP';
+      return `${st}  ·  ENEMY ${aliveRed(g)}`;
+    },
+    marks: (g) => [{ x: g.bridge.x, z: g.bridge.z0, r: 40, label: 'THE GAP' }],
   },
 
   yu_bridge2: {

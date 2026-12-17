@@ -147,6 +147,17 @@ export class BridgeFX {
     }
   }
 
+  /** A span that was already down when we got there (a mission's setting): gone, quietly, with
+   *  its rubble lying in the river. */
+  wrecked(B, s) {
+    s.hp = 0; s.down = true; s.cracked = true; s.group.visible = false;
+    dropSpan(s.bridge, s.a, s.c);
+    for (let x = s.a + 1.5; x < s.c; x += 3) {
+      const p = this.at(B, x, B.water + 0.2, (Math.random() - 0.5) * B.b.width * 0.7);
+      this.chunk(p, [2.4, 1.6, 2.6], B, s, { x: 0, y: -1, z: 0 }, s.stone, 0);
+    }
+  }
+
   /** A vehicle lands after falling h metres with a span: the heavier and the further it fell, the
    *  worse (a tank's wrecked suspension and a thrown track; a soft vehicle smashed), the water
    *  breaking the fall a little. Whoever brought the span down is to blame. */

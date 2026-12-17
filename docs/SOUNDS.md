@@ -4,7 +4,7 @@ Every sound in the game is synthesized as a placeholder until a recording replac
 one, put a file named after its id in `public/sfx/`: `main_gun.mp3` (or `.ogg`, `.wav`, `.flac`,
 `.m4a`). For variety, give several takes as `main_gun_01.mp3`, `main_gun_02.mp3`…: each time the
 sound plays, one is picked at random. Rebuild (or restart `npm run dev`) and the game uses them;
-the menu says how many of the 274 sounds are recordings.
+the menu says how many of the 277 sounds are recordings.
 
 Making them in ComfyUI: the prompts below are starting points for a text-to-audio model (Stable
 Audio Open, for instance). Tips:
@@ -28,6 +28,9 @@ is still what plays for the old use, but the new weapon only sounds like it unti
 
 | id | since | stood in for | status |
 | --- | --- | --- | --- |
+| `vo_avlb_coming` | 0.75.0 | nothing (silent, the words show on screen) | needs a recording |
+| `bridge_clank` | 0.75.0 | nothing | needs a recording |
+| `avlb_launch` | 0.75.0 | nothing | needs a recording |
 | `demolition` | 0.74.0 | `explosion_big` | needs a recording |
 | `fuse_hiss` | 0.74.0 | nothing | needs a recording |
 | `vo_charge_set` | 0.74.0 | nothing (silent, the words show on screen) | needs a recording |
@@ -325,6 +328,9 @@ is still what plays for the old use, but the new weapon only sounds like it unti
 | `vo_charge_set` | voice | 2.5 s | placeholder | male soldier on military radio, alarmed: "Charge is set on the bridge! Hit it, or get clear!", radio filter |
 | `fuse_hiss` | one-shot | 2 s | placeholder | a demolition time fuse lit: a sharp click and pop, then a fizzing, sputtering hiss of burning safety fuse, close, outdoors |
 | `demolition` | one-shot | 6 s | placeholder | a large demolition charge detonating on a stone bridge, an enormous sharp blast and concussion, masonry blown apart, heavy stones raining down into a river, long echo down a valley |
+| `avlb_launch` | one-shot | 6 s | placeholder | an armoured bridge-launching vehicle unfolding its scissor bridge: a loud hydraulic whine rising and falling, heavy steel hinges groaning, chains and clanks, diesel engine idling under it, outdoors, close |
+| `bridge_clank` | one-shot | 2 s | placeholder | a huge steel military bridge section set down onto stone, a deep heavy metallic clang and thud, a rattle of steel, short ring, outdoors, close |
+| `vo_avlb_coming` | voice | 3 s | placeholder | male soldier on military radio: "Bridge layer coming up the road behind you. Keep their heads down!", radio filter |
 | `civ_laugh_m` | one-shot | 1.5 s | placeholder | man laughing heartily at a joke, outdoors in a street, no words |
 | `civ_laugh_f` | one-shot | 1.5 s | placeholder | woman laughing warmly, outdoors in a street, no words |
 | `civ_laugh_kid` | one-shot | 1.5 s | placeholder | children giggling and laughing while playing, outdoors, no words |

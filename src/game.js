@@ -27,6 +27,7 @@ import { Wildfire } from './wildfire.js';
 import { DustVeil } from './duststreaks.js';
 import { StormFX } from './stormfx.js';
 import { Sappers } from './sappers.js';
+import { Avlbs } from './avlb.js';
 import { TownLife } from './townlife.js';
 import { BridgeFX } from './bridgefx.js';
 import { HUES, stepThermal, hueOf, isNV } from './thermal.js';
@@ -116,6 +117,7 @@ export class Game {
     this.town = new TownLife(this);
     this.bridgefx = new BridgeFX(this); this.bridgefx.setWorld(this.world);
     this.sappers = new Sappers(this);
+    this.avlbs = new Avlbs(this);
     this.bombcam = new BombCam(this);
     this.running = false; this.paused = false; this.ended = false;
     this.onEnd = null; this.onPause = null;
@@ -435,6 +437,10 @@ export class Game {
     // each mission's own state starts afresh
     this.civAt = {};
     for (const k of ['wave', 'waveI', 'waveT', 'pushed', 'lineAwake', 'halted', 'wps', 'wpI', 'site', 'trucks', 'road', 'timeLimit']) this[k] = undefined;
+    // the bridges whole again before the mission sets its scene (it may start with one down)
+    this.bridgefx.reset();
+    this.sappers.reset();
+    this.avlbs.reset();
     this.mission.setup(this);
     if (this.depots.length) {
       const m0 = this.mission.marks;
@@ -446,8 +452,6 @@ export class Game {
     this.strays();
     this.wildlife();
     this.town.reset();
-    this.bridgefx.reset();
-    this.sappers.reset();
     this.townLife();
     const st = this.player.st;
     this.crew.crowsYaw = st.heading; this.crew.lastAimYaw = st.aimYaw;
@@ -654,6 +658,7 @@ export class Game {
     this.town.update(dt);
     this.bridgefx.update(dt);
     this.sappers.update(dt);
+    this.avlbs.update(dt);
     for (const d of this.depots) d.update(dt);
     this.fauna.update(dt);
     for (const u of this.units) u.update(dt);

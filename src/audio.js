@@ -195,6 +195,10 @@ function makeSynth() {
   synth.fuse_hiss = render(2, (t) => (t < 0.03 ? noise() * 0.8 : noise() * 0.22 * (0.7 + 0.3 * Math.sin(t * 90 + Math.sin(t * 13) * 4))) * Math.min(1, (2 - t) * 4));
   l = 0;
   synth.demolition = render(6, (t) => { l = l * 0.96 + noise() * 0.04; let v = noise() * Math.exp(-t * 14) + Math.sin(TAU * 38 * t) * Math.exp(-t * 3) * 0.8 + l * 7 * Math.exp(-t * 0.7); for (let k = 0; k < 8; k++) { const u = t - 1 - k * 0.4 - (k % 3) * 0.13; if (u > 0) v += noise() * 0.35 * Math.exp(-u * 20) * Math.exp(-k * 0.2); } return v; });
+  // 0.75.0: the bridge layer
+  l = 0;
+  synth.avlb_launch = render(6, (t) => { l = l * 0.9 + noise() * 0.1; const whine = Math.sin(TAU * (320 + 120 * Math.sin(t * 0.9)) * t) * 0.12; let c = 0; for (let k = 0; k < 4; k++) { const u = t - 0.7 - k * 1.3; if (u > 0) c += clang0(u, 220 + k * 40, 380 + k * 30, 18) * 0.35; } return (whine + l * 0.8 + c) * Math.min(1, t * 3, (6 - t) * 2); });
+  synth.bridge_clank = render(2, (t) => Math.sin(TAU * 55 * t) * 0.7 * Math.exp(-t * 5) + clang0(t, 260, 410, 6) * 0.5 + clang0(Math.max(0, t - 0.15), 520, 790, 12) * 0.25);
   synth.missile_warning = render(2, (t) => (Math.floor(t * 8) % 2 === 0 ? Math.sin(TAU * 1400 * t) * 0.35 : 0) * (t < 1.8 ? 1 : 0));
   l = 0;
   synth.collapse = render(3, (t) => { l = l * 0.95 + noise() * 0.05; return l * 6 * Math.exp(-t * 1.2) * (0.6 + 0.4 * Math.abs(Math.sin(t * 17))); });

@@ -175,7 +175,22 @@ export function bridges() { return BRIDGES.map(bridgeOf); }
 /** A span knocked down (bridgefx.js): no deck between a and c (s along bridge i) any more. */
 export function dropSpan(i, a, c) { (BRIDGES[i].fallen ||= []).push([a, c]); }
 /** Every bridge whole again (a new mission). */
-export function mendBridges() { for (const B of BRIDGES) B.fallen = []; }
+export function mendBridges() { for (const B of BRIDGES) B.fallen = []; LAID.length = 0; }
+/** Bridges laid by the bridge layer (avlb.js): from (x, z) along (dx, dz) for len m, w wide, its
+ *  deck from height y0 at the near end to y1 at the far end. */
+export const LAID = [];
+export function layBridge(x, z, dx, dz, len, w, y0, y1) { LAID.push({ x, z, dx, dz, len, w, y0, y1 }); }
+/** The laid bridge's deck at (x, z), or null: and nothing under it (y well below) is on it. */
+export function laidAt(x, z, y) {
+  for (const L of LAID) {
+    const rx = x - L.x, rz = z - L.z, s = rx * L.dx + rz * L.dz, t = -rx * L.dz + rz * L.dx;
+    if (s < 0 || s > L.len || Math.abs(t) > L.w / 2) continue;
+    const deck = L.y0 + (L.y1 - L.y0) * (s / L.len) + 0.62;
+    if (y !== undefined && y < deck - 1.6) continue;
+    return deck;
+  }
+  return null;
+}
 /** Along a bridge's axis: s (m from its middle) and t (m across), from a point. */
 export function bridgeLocal(b, x, z) {
   const rx = x - b.x, rz = z - b.z0;
@@ -372,6 +387,10 @@ export function vertexHeight(i, j) {
  *  Each cell is split along its (i, j)–(i+1, j+1) diagonal. */
 export function groundHeight(x, z, y) {
   let h = gridHeight(x, z) + (DENTS.length ? dentDelta(x, z) : 0);
+  if (LAID.length) {
+    const d = laidAt(x, z, y);
+    if (d !== null && d >= h - 0.3) h = d;
+  }
   if (active !== 'hills') return h;
   // a bridge is solid: its deck, its ramps' earth fill and its piers stand up out of the ground
   // as high as the deck, the parapets higher still; only under the arches does something down in

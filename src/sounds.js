@@ -248,6 +248,10 @@ export const SOUNDS = [
   { id: 'vo_charge_set', sec: 2.5, voice: true, since: '0.74.0', prompt: 'male soldier on military radio, alarmed: "Charge is set on the bridge! Hit it, or get clear!", radio filter' },
   { id: 'fuse_hiss', sec: 2, since: '0.74.0', prompt: 'a demolition time fuse lit: a sharp click and pop, then a fizzing, sputtering hiss of burning safety fuse, close, outdoors' },
   { id: 'demolition', sec: 6, since: '0.74.0', was: 'explosion_big', prompt: 'a large demolition charge detonating on a stone bridge, an enormous sharp blast and concussion, masonry blown apart, heavy stones raining down into a river, long echo down a valley' },
+  // ---- 0.75.0: the bridge layer ----
+  { id: 'avlb_launch', sec: 6, since: '0.75.0', prompt: 'an armoured bridge-launching vehicle unfolding its scissor bridge: a loud hydraulic whine rising and falling, heavy steel hinges groaning, chains and clanks, diesel engine idling under it, outdoors, close' },
+  { id: 'bridge_clank', sec: 2, since: '0.75.0', prompt: 'a huge steel military bridge section set down onto stone, a deep heavy metallic clang and thud, a rattle of steel, short ring, outdoors, close' },
+  { id: 'vo_avlb_coming', sec: 3, voice: true, since: '0.75.0', prompt: 'male soldier on military radio: "Bridge layer coming up the road behind you. Keep their heads down!", radio filter' },
 ];
 
 // ---- civilians (src/infantry.js thinkCiv, game.civVoice) ----
