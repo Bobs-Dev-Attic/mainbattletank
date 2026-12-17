@@ -52,7 +52,7 @@ export class TownLife {
       const kind = pick(RIDES[g.world.T.terrain] || RIDES.desert);
       const u = g.addUnit(kind, 'civ', x, z, d.out, null, { variant: 'van', paint: pick(CIV_PAINT) });
       u.aiDrives = false; u.aiGuns = false; u.townRider = true;
-      const r = { u, dest: null, stuck: 0, wait: 0, cruise: u.spec.vmax * (kind === 'bicycle' ? 0.7 : 0.4) * (0.8 + Math.random() * 0.4) };
+      const r = { u, dest: null, stuck: 0, wait: 0, back: 0, backSteer: 0, tries: 0, probe: 0, aim: d.out, clear: 1, cruise: u.spec.vmax * (kind === 'bicycle' ? 0.7 : 0.4) * (0.8 + Math.random() * 0.4) };
       this.newDest(r);
       this.riders.push(r);
       return r;
@@ -87,8 +87,18 @@ export class TownLife {
         r.dest = { x: st.x + (ax / l) * 250, z: st.z + (az / l) * 250 }; r.fleeing = true; r.wait = 0;
       } else if (!scared && r.fleeing) { r.fleeing = false; this.newDest(r); }
       if (r.wait > 0) { r.wait -= dt; u.input.throttle = 0; u.input.brake = true; u.input.steer = 0; continue; }
-      const err = wrap(Math.atan2(r.dest.x - st.x, r.dest.z - st.z) - st.heading), dist = Math.hypot(r.dest.x - st.x, r.dest.z - st.z);
-      let want = (r.fleeing ? u.spec.vmax * 0.9 : r.cruise) * (1 - Math.min(0.7, Math.abs(err) * 0.8));
+      if (r.back > 0) {
+        // backing out of where it's wedged, wheel turned the other way
+        r.back -= dt; u.input.throttle = -0.6; u.input.brake = false; u.input.steer = r.backSteer;
+        if (r.back <= 0) r.probe = 0;
+        continue;
+      }
+      const dist = Math.hypot(r.dest.x - st.x, r.dest.z - st.z);
+      r.probe -= dt;
+      if (r.probe <= 0) { r.probe = 0.25; r.aim = this.lineFor(r, scared); }
+      const err = wrap(r.aim - st.heading);
+      let want = (r.fleeing ? u.spec.vmax * 0.9 : r.cruise) * (1 - Math.min(0.7, Math.abs(err) * 0.8)) * r.clear;
+      want = Math.max(want, 1.5); // always edge on, even round a tight turn
       if (dist < 15) want = Math.min(want, 2 + dist * 0.3);
       // slow for people in the way
       const hx = Math.sin(st.heading), hz = Math.cos(st.heading);
@@ -102,16 +112,55 @@ export class TownLife {
       u.input.steer = Math.max(-1, Math.min(1, -err * 1.8));
       u.input.throttle = want <= 0.1 ? 0 : Math.max(0, Math.min(1, want / u.spec.vmax + (want - st.speed) * 0.2));
       u.input.brake = st.speed > want + 2;
-      r.stuck = Math.abs(st.speed) < 0.5 ? r.stuck + dt : Math.max(0, r.stuck - dt);
-      if (dist < 5 || r.stuck > 5) {
-        if (dist < 5 && !r.fleeing && Math.random() < 0.4) r.wait = 4 + Math.random() * 10; // stops a while at the door
-        r.stuck = 0; this.newDest(r);
+      // wedged against something: back off and try another line; give up on the place after a few goes
+      const held = want <= 1.05; // waiting for someone to cross isn't being stuck
+      r.stuck = !held && Math.abs(st.speed) < 0.4 ? r.stuck + dt : Math.max(0, r.stuck - dt * 2);
+      if (held) r.held = (r.held || 0) + dt; else r.held = 0;
+      if (r.stuck > 1.2 || r.held > 8) {
+        r.held = 0;
+        r.stuck = 0; r.tries++;
+        r.back = 1 + Math.random() * 0.8; r.backSteer = u.input.steer > 0 ? -1 : 1;
+        if (r.tries >= 3) { r.tries = 0; this.newDest(r); }
+      }
+      if (dist < 5) {
+        if (!r.fleeing && Math.random() < 0.4) r.wait = 4 + Math.random() * 10; // stops a while at the door
+        r.tries = 0; this.newDest(r);
       }
       // ridden right out of the town: gone, and someone else sets off somewhere out of sight
       const cam = g.camera.position;
       if (Math.hypot(st.x - cam.x, st.z - cam.z) > 900) { g.world.scene.remove(u.model.root); g.units = g.units.filter((o) => o !== u); this.riders.splice(i, 1); }
     }
     if (!scared && this.riders.length < this.rideCount && Math.random() < dt * 0.1) this.ride();
+  }
+
+  /** Which way to ride: towards the destination, bent away from danger (tanks, soldiers, the
+   *  shooting), then the nearest heading to that with clear road ahead. Also sets r.clear, how
+   *  far ahead is open (1 clear, lower to slow down). */
+  lineFor(r, scared) {
+    const g = this.game, st = r.u.st;
+    let vx = r.dest.x - st.x, vz = r.dest.z - st.z;
+    const l0 = Math.hypot(vx, vz) || 1; vx /= l0; vz /= l0;
+    const push = (x, z, R, w) => {
+      const dx = st.x - x, dz = st.z - z, d = Math.hypot(dx, dz);
+      if (d > R || d < 0.01) return;
+      const k = w * (1 - d / R) * (1 - d / R) * 4; vx += (dx / d) * k; vz += (dz / d) * k;
+    };
+    for (const u of g.units) {
+      if (!u.alive || u.civ || u.side === 'civ' || u === r.u || u.air) continue;
+      const big = u.spec.mass > 20000;
+      push(u.st.x, u.st.z, big ? 60 : 35, big ? 2.4 : 0.8);
+    }
+    for (const s of g.soldiers) if (s.alive && !s.civ) push(s.x, s.z, 25, 0.5);
+    if (scared && this.alarmAt) push(this.alarmAt.x, this.alarmAt.z, 120, 2);
+    const base = Math.atan2(vx, vz);
+    const clearAt = (h, d) => !this.game.blocked(st.x + Math.sin(h) * d, st.z + Math.cos(h) * d, 0.9);
+    const offs = [0, 0.35, -0.35, 0.7, -0.7, 1.1, -1.1, 1.6, -1.6, 2.2, -2.2];
+    for (const o of offs) {
+      const h = base + o;
+      if (clearAt(h, 3) && clearAt(h, 6)) { r.clear = clearAt(h, 10) ? 1 : 0.6; return h; }
+    }
+    r.clear = 0.35;
+    return base;
   }
 
   /** Where a house's door is: the middle of the side with open ground in front (worked out once). */
