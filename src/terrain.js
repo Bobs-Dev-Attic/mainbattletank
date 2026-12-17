@@ -290,6 +290,32 @@ function craterSet(id) {
 }
 CRATERS = craterSet('desert');
 
+// ---- shell holes: craters dug during a mission, on top of the sampled ground --------------------
+
+const DENTS = [];
+/** The profile of a hole of rim radius r at distance d from its centre: a bowl and a low rim. */
+export function dentProfile(r, d) {
+  const q = d / r, depth = Math.min(3, r * 0.2);
+  let h = 0;
+  if (q < 1) h -= depth * (1 - q * q);
+  if (q > 0.7 && q < 1.9) h += depth * 0.3 * Math.exp(-(((q - 1.15) / 0.3) ** 2));
+  return h;
+}
+function dentDelta(x, z) {
+  let d = 0;
+  for (const c of DENTS) {
+    const dx = x - c.x, dz = z - c.z;
+    if (Math.abs(dx) > c.r * 1.9 || Math.abs(dz) > c.r * 1.9) continue;
+    d += dentProfile(c.r, Math.hypot(dx, dz));
+  }
+  return d;
+}
+/** Dig a hole: the ground height (groundHeight) now has it. */
+export function addDent(x, z, r) { DENTS.push({ x, z, r }); }
+/** Fill the oldest hole back in. */
+export function dropDent() { DENTS.shift(); }
+export function clearDents() { DENTS.length = 0; }
+
 /** The raw, smooth height function (metres), for the active theatre. */
 export function rawHeight(x, z) { return profile.height(x, z) + craterDelta(x, z); }
 
@@ -340,7 +366,7 @@ export function vertexHeight(i, j) {
 /** The drawn ground's height at (x, z): the triangle under the point, exactly as meshed.
  *  Each cell is split along its (i, j)–(i+1, j+1) diagonal. */
 export function groundHeight(x, z, y) {
-  let h = gridHeight(x, z);
+  let h = gridHeight(x, z) + (DENTS.length ? dentDelta(x, z) : 0);
   if (active !== 'hills') return h;
   // a bridge is solid: its deck, its ramps' earth fill and its piers stand up out of the ground
   // as high as the deck, the parapets higher still; only under the arches does something down in

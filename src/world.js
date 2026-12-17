@@ -158,6 +158,7 @@ export function createWorld(renderer, quality, theatre = 'desert') {
   }
   const ground = new THREE.Mesh(gGeo, new THREE.MeshLambertMaterial({ vertexColors: true, flatShading: true }));
   ground.receiveShadow = shadows;
+  ground.renderOrder = -5; // (shell holes draw over it, game.js shellholes)
   scene.add(ground);
 
   // ---- scrub, rocks and palms (instanced) ----
@@ -456,7 +457,7 @@ export function createWorld(renderer, quality, theatre = 'desert') {
   const cull = buildings.length > 120 ? (quality === 'low' ? 420 : 620) : 0;
   let cullT = 0;
   const world = {
-    railPaths, roadTracks: tracks, scene, sun, hemi, ground, crush, buildings, shadows, reset, sky, fogCol, solids, props, propsNear, setProp, burn,
+    railPaths, roadTracks: tracks, scene, sun, hemi, ground, groundTone: sand, crush, buildings, shadows, reset, sky, fogCol, solids, props, propsNear, setProp, burn,
     theatre, roads: T.roads, fires, T, wet: 0, snow: 0, treefx,
     // the river for the maps: its course, its width, and the fords across it (each a line from
     // bank to bank)
