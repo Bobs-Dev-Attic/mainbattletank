@@ -95,8 +95,8 @@ is still what plays for the old use, but the new weapon only sounds like it unti
 | `vo_bearing_035` | 0.75.1 | nothing (silent, the words show on screen) | needs a recording |
 | `vo_bearing_030` | 0.75.1 | nothing (silent, the words show on screen) | needs a recording |
 | `vo_bearing_025` | 0.75.1 | nothing (silent, the words show on screen) | needs a recording |
-| `vo_bearing_020` | 0.75.1 | nothing (silent, the words show on screen) | needs a recording |
-| `vo_bearing_015` | 0.75.1 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_bearing_020` | 0.75.1 | nothing (silent, the words show on screen) | ✅ recorded |
+| `vo_bearing_015` | 0.75.1 | nothing (silent, the words show on screen) | ✅ recorded |
 | `vo_bearing_010` | 0.75.1 | nothing (silent, the words show on screen) | ✅ recorded |
 | `vo_bearing_005` | 0.75.1 | nothing (silent, the words show on screen) | ✅ recorded |
 | `vo_bearing_000` | 0.75.1 | nothing (silent, the words show on screen) | ✅ recorded |
@@ -460,8 +460,8 @@ is still what plays for the old use, but the new weapon only sounds like it unti
 | `vo_bearing_000` | voice | 1.8 s | ✅ vo_bearing_000_01.mp3, vo_bearing_000_02.mp3, vo_bearing_000_03.mp3, vo_bearing_000_04.mp3, vo_bearing_000_05.mp3 | male US Army tank commander over intercom, urgent and clipped: "Bearing zero-zero-zero!" (said straight after "Contact front!": which way the enemy fire came from, in degrees) |
 | `vo_bearing_005` | voice | 1.8 s | ✅ vo_bearing_005_01.mp3, vo_bearing_005_02.mp3, vo_bearing_005_03.mp3, vo_bearing_005_04.mp3, vo_bearing_005_05.mp3 | male US Army tank commander over intercom, urgent and clipped: "Bearing zero-zero-five!" (said straight after "Contact front!": which way the enemy fire came from, in degrees) |
 | `vo_bearing_010` | voice | 1.8 s | ✅ vo_bearing_010_01.mp3, vo_bearing_010_02.mp3, vo_bearing_010_03.mp3, vo_bearing_010_04.mp3, vo_bearing_010_05.mp3 | male US Army tank commander over intercom, urgent and clipped: "Bearing zero-one-zero!" (said straight after "Contact front!": which way the enemy fire came from, in degrees) |
-| `vo_bearing_015` | voice | 1.8 s | placeholder | male US Army tank commander over intercom, urgent and clipped: "Bearing zero-one-five!" (said straight after "Contact front!": which way the enemy fire came from, in degrees) |
-| `vo_bearing_020` | voice | 1.8 s | placeholder | male US Army tank commander over intercom, urgent and clipped: "Bearing zero-two-zero!" (said straight after "Contact front!": which way the enemy fire came from, in degrees) |
+| `vo_bearing_015` | voice | 1.8 s | ✅ vo_bearing_015_01.mp3, vo_bearing_015_02.mp3, vo_bearing_015_03.mp3, vo_bearing_015_04.mp3, vo_bearing_015_05.mp3 | male US Army tank commander over intercom, urgent and clipped: "Bearing zero-one-five!" (said straight after "Contact front!": which way the enemy fire came from, in degrees) |
+| `vo_bearing_020` | voice | 1.8 s | ✅ vo_bearing_020_01.mp3, vo_bearing_020_02.mp3, vo_bearing_020_03.mp3, vo_bearing_020_04.mp3, vo_bearing_020_05.mp3 | male US Army tank commander over intercom, urgent and clipped: "Bearing zero-two-zero!" (said straight after "Contact front!": which way the enemy fire came from, in degrees) |
 | `vo_bearing_025` | voice | 1.8 s | placeholder | male US Army tank commander over intercom, urgent and clipped: "Bearing zero-two-five!" (said straight after "Contact front!": which way the enemy fire came from, in degrees) |
 | `vo_bearing_030` | voice | 1.8 s | placeholder | male US Army tank commander over intercom, urgent and clipped: "Bearing zero-three-zero!" (said straight after "Contact front!": which way the enemy fire came from, in degrees) |
 | `vo_bearing_035` | voice | 1.8 s | placeholder | male US Army tank commander over intercom, urgent and clipped: "Bearing zero-three-five!" (said straight after "Contact front!": which way the enemy fire came from, in degrees) |

@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.75.4
+- The crew's bearing call is now spoken for 015 and 020 as well (000 to 020 so far).
+
 ## 0.75.3
 - Real voices for the Apache: the call for close air support, "copy, on our way", "on station,
   engaging", "Rifle" with each Hellfire, and "Winchester, returning to rearm" are now recorded,
