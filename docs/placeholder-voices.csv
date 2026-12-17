@@ -1,12 +1,4 @@
 Id,Voice,Quote,Language,Sound,Translation,Seconds
-civ_chatter_m_so,"man chatting casually with a neighbour, relaxed",Suuqa maanta waa mashquul. Qiimuhu wuu kacay.,Somali,"outdoors, a city street",The market's busy today. Prices have gone up.,3.1
-civ_chatter_m_bs,"man chatting casually with a neighbour, relaxed","Jesi čuo? Opet nema struje. A cijene, ne pitaj.",Bosnian,"outdoors, a city street","Did you hear? No electricity again. And the prices, don't ask.",4.0
-civ_chatter_m_sq,"man chatting casually with a neighbour, relaxed",A ke dëgjuar? Prapë s’ka rrymë.,Albanian,"outdoors, a city street",Did you hear? There's no power again.,2.7
-civ_chatter_m_ar,"man chatting casually with a neighbour, relaxed",Shlonak? Is-suq il-yom ghali kulish.,Iraqi Arabic,"outdoors, a city street",How are you? The market is very expensive today.,3.1
-civ_chatter_f_so,"woman chatting with a neighbour, warm","Carruurtu waa fiican yihiin, Ilaah mahadii.",Somali,"outdoors, a city street","The children are well, thank God.",2.7
-civ_chatter_f_bs,"woman chatting with a neighbour, warm","Djeca su dobro, hvala Bogu. Hajde na kafu.",Bosnian,"outdoors, a city street","The children are well, thank God. Come on, let's have coffee.",3.6
-civ_chatter_f_sq,"woman chatting with a neighbour, warm","Fëmijët janë mirë, falë Zotit.",Albanian,"outdoors, a city street","The children are well, thank God.",2.4
-civ_chatter_f_ar,"woman chatting with a neighbour, warm","Il-wilid zeinin, il-hamdulillah.",Iraqi Arabic,"outdoors, a city street","The children are fine, praise God.",2.4
 civ_kids_so,"children shouting to each other while they play, excited, laughing",Kaalay! Kaalay! Qabo!,Somali,"outdoors, a city street",Come on! Catch me!,1.7
 civ_kids_bs,"children shouting to each other while they play, excited, laughing",Hajde! Uhvati me!,Bosnian,"outdoors, a city street",Come on! Catch me!,1.6
 civ_kids_sq,"children shouting to each other while they play, excited, laughing",Eja! Më kap!,Albanian,"outdoors, a city street",Come on! Catch me!,1.6
@@ -20,13 +12,7 @@ civ_help_bs,"wounded man calling for help, desperate, weak",Upomoć! Pomozite mi
 civ_help_sq,"wounded man calling for help, desperate, weak",Ndihmë! Më ndihmoni!,Albanian,"outdoors, a city street",Help! Help me!,1.6
 civ_help_ar,"wounded man calling for help, desperate, weak",Sa‘iduni! Sa‘iduni!,Iraqi Arabic,"outdoors, a city street",Help! Help me!,1.2
 civ_child_so,"mother calling her children inside, frightened, urgent","Carruurta! Gudaha gala, dhaqso!",Somali,"outdoors, a city street","Children! Inside, quick!",2.0
-civ_child_bs,"mother calling her children inside, frightened, urgent","Djeco! Unutra, brzo!",Bosnian,"outdoors, a city street","Children! Inside, quick!",1.7
 civ_child_sq,"mother calling her children inside, frightened, urgent","Fëmijë! Brenda, shpejt!",Albanian,"outdoors, a city street","Children! Inside, quick!",1.7
-civ_child_ar,"mother calling her children inside, frightened, urgent","Ya wilid! Jawwa, bsur‘a!",Iraqi Arabic,"outdoors, a city street","Children! Inside, quick!",2.0
-civ_angry_so,"young man yelling angrily at soldiers, hostile",Iska taga! Dalkayaga ka baxa!,Somali,"outdoors, a city street",Go away! Get out (of our country)!,2.0
-civ_angry_bs,"young man yelling angrily at soldiers, hostile",Idite odavde! Odlazite!,Bosnian,"outdoors, a city street",Go away! Get out (of our country)!,1.6
-civ_angry_sq,"young man yelling angrily at soldiers, hostile",Ikni nga këtu! Largohuni!,Albanian,"outdoors, a city street",Go away! Get out (of our country)!,2.0
-civ_angry_ar,"young man yelling angrily at soldiers, hostile",Imshu! Itla‘u min hnaa!,Iraqi Arabic,"outdoors, a city street",Go away! Get out (of our country)!,2.0
 civ_look_so,"curious teenager pointing something out to a friend, excited",Eeg! Taangi!,Somali,"outdoors, a city street",Look! A tank!,1.2
 civ_look_bs,"curious teenager pointing something out to a friend, excited","Gledaj, tenk!",Bosnian,"outdoors, a city street",Look! A tank!,1.2
 civ_look_sq,"curious teenager pointing something out to a friend, excited","Shiko, tank!",Albanian,"outdoors, a city street",Look! A tank!,1.2

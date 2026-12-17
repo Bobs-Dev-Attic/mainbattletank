@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.76.7
+- Civilians now speak with recorded voices, five takes each, in Somali, Bosnian, Albanian and
+  Arabic:
+  - men chatting (all four languages);
+  - women chatting (all four languages);
+  - parents calling children inside (Bosnian, Arabic);
+  - "Get out of here!" (all four languages).
+
 ## 0.76.6
 - Fixed a crash after playing several missions in a row: the game never gave back the graphics
   memory used by the tanks, helicopters, soldiers and civilians of a finished mission, so a phone
