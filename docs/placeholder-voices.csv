@@ -1,7 +1,4 @@
 Id,Voice,Quote,Language,Sound,Translation,Seconds
-vo_crew_morale_broken,"male US Army tank crewman over intercom, near panic",We can't take much more of this!,English,,,2.7
-vo_crew_ice_cracking,"male US Army tank driver over intercom, shouting",Ice is cracking under us! Get off it!,English,,,3.0
-vo_sappers,"male soldier on military radio, urgent",Sappers on the bridge! They're going to blow it!,English,radio filter,,2.5
 vo_charge_set,"male soldier on military radio, alarmed","Charge is set on the bridge! Hit it, or get clear!",English,radio filter,,2.5
 vo_avlb_coming,male soldier on military radio,Bridge layer coming up the road behind you. Keep their heads down!,English,radio filter,,3.0
 vo_enemy_wavering,"male US Army tank commander over intercom, focused",They're wavering. Keep the pressure on!,English,tank intercom,,2.4

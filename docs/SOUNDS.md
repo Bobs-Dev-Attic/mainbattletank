@@ -112,7 +112,7 @@ is still what plays for the old use, but the new weapon only sounds like it unti
 | `demolition` | 0.74.0 | `explosion_big` | needs a recording |
 | `fuse_hiss` | 0.74.0 | nothing | needs a recording |
 | `vo_charge_set` | 0.74.0 | nothing (silent, the words show on screen) | needs a recording |
-| `vo_sappers` | 0.74.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_sappers` | 0.74.0 | nothing (silent, the words show on screen) | ✅ recorded |
 | `moped_horn` | 0.72.4 | nothing | needs a recording |
 | `moped_pass` | 0.72.4 | nothing | needs a recording |
 | `bike_bell` | 0.72.4 | nothing | needs a recording |
@@ -124,8 +124,8 @@ is still what plays for the old use, but the new weapon only sounds like it unti
 | `big_splash` | 0.72.4 | `water_splash` | needs a recording |
 | `bridge_fall` | 0.72.4 | `collapse` | needs a recording |
 | `bridge_creak` | 0.72.4 | nothing | needs a recording |
-| `vo_crew_ice_cracking` | 0.38.1 | nothing (silent, the words show on screen) | needs a recording |
-| `vo_crew_morale_broken` | 0.38.1 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_crew_ice_cracking` | 0.38.1 | nothing (silent, the words show on screen) | ✅ recorded |
+| `vo_crew_morale_broken` | 0.38.1 | nothing (silent, the words show on screen) | ✅ recorded |
 | `vo_crew_morale_low` | 0.38.1 | nothing (silent, the words show on screen) | ✅ recorded |
 | `vo_crew_repairs_done` | 0.38.1 | nothing (silent, the words show on screen) | ✅ recorded |
 | `vo_crew_turret_ok` | 0.38.1 | nothing (silent, the words show on screen) | ✅ recorded |
@@ -389,8 +389,8 @@ is still what plays for the old use, but the new weapon only sounds like it unti
 | `vo_crew_turret_ok` | voice | 2.5 s | ✅ vo_crew_turret_ok_01.mp3, vo_crew_turret_ok_02.mp3, vo_crew_turret_ok_03.mp3, vo_crew_turret_ok_04.mp3, vo_crew_turret_ok_05.mp3 | male US Army tank gunner over intercom: "Turret drive is working." |
 | `vo_crew_repairs_done` | voice | 3 s | ✅ vo_crew_repairs_done_01.mp3, vo_crew_repairs_done_02.mp3, vo_crew_repairs_done_03.mp3, vo_crew_repairs_done_04.mp3, vo_crew_repairs_done_05.mp3 | male US Army tank crewman over intercom: "Repairs done." (the hull percentage is shown on screen, not spoken) |
 | `vo_crew_morale_low` | voice | 2.5 s | ✅ vo_crew_morale_low_01.mp3, vo_crew_morale_low_02.mp3, vo_crew_morale_low_03.mp3, vo_crew_morale_low_04.mp3, vo_crew_morale_low_05.mp3 | male US Army tank crewman over intercom, tired and flat: "Morale is low." |
-| `vo_crew_morale_broken` | voice | 3 s | placeholder | male US Army tank crewman over intercom, near panic: "We can't take much more of this!" |
-| `vo_crew_ice_cracking` | voice | 3 s | placeholder | male US Army tank driver over intercom, shouting: "Ice is cracking under us! Get off it!" |
+| `vo_crew_morale_broken` | voice | 3 s | ✅ vo_crew_morale_broken_01.mp3, vo_crew_morale_broken_02.mp3, vo_crew_morale_broken_03.mp3, vo_crew_morale_broken_04.mp3, vo_crew_morale_broken_05.mp3 | male US Army tank crewman over intercom, near panic: "We can't take much more of this!" |
+| `vo_crew_ice_cracking` | voice | 3 s | ✅ vo_crew_ice_cracking_01.mp3, vo_crew_ice_cracking_02.mp3, vo_crew_ice_cracking_03.mp3, vo_crew_ice_cracking_04.mp3, vo_crew_ice_cracking_05.mp3 | male US Army tank driver over intercom, shouting: "Ice is cracking under us! Get off it!" |
 | `bridge_creak` | one-shot | 3 s | placeholder | a damaged old stone arch bridge groaning under strain, deep grinding of masonry, stones cracking and shifting, grit trickling, outdoors, close |
 | `bridge_fall` | one-shot | 6 s | placeholder | a stone bridge span collapsing into a river, a thunderous crack, huge blocks of masonry tumbling and crashing into deep water, enormous splashes, rumble fading, outdoors |
 | `big_splash` | one-shot | 2 s | placeholder | a huge heavy object plunging into a river, deep whoomp of water, big splash and spray falling back, outdoors, close |
@@ -402,7 +402,7 @@ is still what plays for the old use, but the new weapon only sounds like it unti
 | `bike_bell` | one-shot | 1 s | placeholder | an old bicycle bell ringing twice, bright ding-ding, outdoors in a street, close |
 | `moped_pass` | one-shot | 3 s | placeholder | a small two-stroke motorbike buzzing past in a town street, nasal rasping engine, doppler as it goes by, outdoors |
 | `moped_horn` | one-shot | 0.8 s | placeholder | a small motorbike horn, a thin nasal beep beep, outdoors, close |
-| `vo_sappers` | voice | 2.5 s | placeholder | male soldier on military radio, urgent: "Sappers on the bridge! They're going to blow it!", radio filter |
+| `vo_sappers` | voice | 2.5 s | ✅ vo_sappers_01.mp3, vo_sappers_02.mp3, vo_sappers_03.mp3, vo_sappers_04.mp3, vo_sappers_05.mp3 | male soldier on military radio, urgent: "Sappers on the bridge! They're going to blow it!", radio filter |
 | `vo_charge_set` | voice | 2.5 s | placeholder | male soldier on military radio, alarmed: "Charge is set on the bridge! Hit it, or get clear!", radio filter |
 | `fuse_hiss` | one-shot | 2 s | placeholder | a demolition time fuse lit: a sharp click and pop, then a fizzing, sputtering hiss of burning safety fuse, close, outdoors |
 | `demolition` | one-shot | 6 s | placeholder | a large demolition charge detonating on a stone bridge, an enormous sharp blast and concussion, masonry blown apart, heavy stones raining down into a river, long echo down a valley |

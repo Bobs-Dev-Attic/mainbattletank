@@ -14,7 +14,9 @@
     "Engine is back";
   - the crew's repair replies: "On it", "We have to stop first" and "Not while we are under
     fire!", and their reports when the track is back on, the turret drive works and repairs are
-    done.
+    done;
+  - the crew's morale calls ("Morale is low", "We can't take much more of this!") and the
+    shout when the ice cracks under the tank.
 
 ## 0.76.3
 - Balkans: the call "More of them, and infantry on the slopes!" is recorded, five takes.
