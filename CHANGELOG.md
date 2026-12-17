@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.75.1
+- The crew calls the bearing. When an enemy gun opens up, "CONTACT FRONT!" is followed by the
+  direction it came from, to the nearest 5° (0 is north, as on the compass), e.g. "BEARING 275!".
+  It's shown on screen, and spoken once the recordings are in: 72 new intercom lines, one for every
+  5°, said the radio way ("two-seven-five").
+- For voice recording: docs/placeholder-voices.csv now updates itself with every unrecorded voice
+  line, including the new sapper, bridge-layer and bearing calls. A new Seconds column suggests how
+  long each line should take to say.
+
 ## 0.75.0
 - The AVLB bridge layer: a turretless tank with a 24 m scissor bridge folded on its back. It drives
   up the road and out along the broken bridge to the edge of the gap, squares up and launches. The

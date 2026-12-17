@@ -308,6 +308,17 @@ for (const [what, how, sec, words] of CIV_LINES) {
   }
 }
 
+// ---- 0.75.1: the bearing to a contact, called on the intercom after "Contact front!", every 5°
+// (0 north, clockwise), spoken the radio way, digit by digit ----
+const DIGITS = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'niner'];
+/** The id for the bearing nearest b degrees (to 5°). */
+export const bearingId = (b) => `vo_bearing_${String(((Math.round(b / 5) * 5) % 360 + 360) % 360).padStart(3, '0')}`;
+/** A bearing as it's spoken: 275 → "two-seven-five". */
+export const bearingWords = (b) => String(b).padStart(3, '0').split('').map((d) => DIGITS[+d]).join('-');
+for (let b = 0; b < 360; b += 5) {
+  SOUNDS.push({ id: `vo_bearing_${String(b).padStart(3, '0')}`, sec: 1.8, voice: true, since: '0.75.1', prompt: `male US Army tank commander over intercom, urgent and clipped: "Bearing ${bearingWords(b)}!" (said straight after "Contact front!": which way the enemy fire came from, in degrees)` });
+}
+
 export const SOUND_IDS = new Set(SOUNDS.map((s) => s.id));
 
 /** The recordings present for each sound, from the build's list of files in public/sfx/. */

@@ -55,6 +55,7 @@ import { groundHeight } from './terrain.js';
 import { hitBuilding, inFootprint, propBlocks, collapse, clearAlong, liftClear, holeIn, scorch, crumble } from './world.js';
 import { gunWorld, SPECS } from './vehicle.js';
 import { AIR } from './ballistics.js';
+import { bearingId } from './sounds.js';
 import { play, mixLoops, setListener, freshLoops, hasRecording, voiceRemaining, setDuck } from './audio.js';
 import { settings, recordScore, markWon } from './storage.js';
 
@@ -1003,7 +1004,18 @@ export class Game {
     // an enemy gun opening up gets "Contact front!", unless the crew is already talking
     if (u.side === 'red') {
       const since = this.time - (this.contactAt ?? -1e9);
-      if (since > 45 || since < 0) { this.contactAt = this.time; if (voiceRemaining() < 0.3) this.voice('vo_contact'); }
+      if (since > 45 || since < 0) {
+        this.contactAt = this.time;
+        if (voiceRemaining() < 0.3) {
+          this.voice('vo_contact');
+          // and which way: the bearing from us to the gun, to the nearest 5°
+          const P = this.player && this.player.st;
+          if (P && u.st) {
+            const brg = ((-Math.atan2(u.st.x - P.x, u.st.z - P.z) * 180 / Math.PI) % 360 + 360) % 360, id = bearingId(brg);
+            setTimeout(() => { if (this.running) this.say(`BEARING ${id.slice(-3)}!`, hasRecording(id) ? id : null); }, (voiceRemaining() + 0.15) * 1000);
+          }
+        }
+      }
     }
     if (mine) {
       if (!c.loaded) return false;
