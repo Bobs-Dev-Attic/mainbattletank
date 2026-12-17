@@ -436,6 +436,26 @@ export class Unit {
       } else { this.input.throttle = 0; this.input.steer = 0; this.input.brake = true; }
       return;
     }
+    // the enemy's tanks shoot and scoot too: after a couple of rounds from one place they slip to
+    // another firing position (hull-down if the ground has one), then go on with the route
+    if (this.kind === 'enemyTank' && engaging && t.st) {
+      const ai = this.ai;
+      ai.tacT = (ai.tacT || 0) - dt;
+      if (ai.pos) {
+        if (!ai.pos.for.alive || this.game.time > ai.pos.until) ai.pos = null;
+        else {
+          const d = this.steerTo(ai.pos.x, ai.pos.z, 0.6, 4);
+          if (d < 5) { ai.pos = null; ai.halt = 3 + Math.random() * 3; ai.shots = 0; }
+          return;
+        }
+      }
+      if ((ai.shots || 0) >= 2 && ai.tacT <= 0) {
+        ai.shots = 0; ai.tacT = 8;
+        const th = { unit: t, x: t.st.x, y: t.st.y + t.spec.height * 0.6, z: t.st.z, d: Math.hypot(t.st.x - this.st.x, t.st.z - this.st.z) };
+        const p = pickPosition(this, th, { x: this.st.x, z: this.st.z }, { minMove: 25, maxFrom: 90, spin: Math.random() });
+        if (p) { ai.pos = { ...p, for: t, until: this.game.time + 12 }; ai.halt = 0; return; }
+      }
+    } else this.ai.pos = null;
     // the enemy: drive the route; tanks and fighting vehicles halt to shoot
     if (engaging && (this.kind !== 'truck' || this.variant === 'spg9') && this.ai.fireDelay < 1.5) {
       this.ai.halt = 3 + Math.random() * 3;

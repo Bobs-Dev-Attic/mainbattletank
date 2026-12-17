@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.60.0
+- Smarter enemy tanks. Enemy tanks now shoot and scoot as your wingmen do: after a couple of rounds
+  from one spot they slip to another firing position (hull-down where the ground allows) before
+  firing again, so sitting still and trading shots with one is a bad idea. Move after you fire.
+
 ## 0.59.0
 - Bounding overwatch. When you order the platoon to move and an enemy has been spotted, the
   wingmen no longer all drive at once: half of them halt, nose to the enemy, and cover the others
