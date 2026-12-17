@@ -93,6 +93,12 @@ export function driveColumn(g, list, road, state, speed = 0.42) {
   if (!alive.length) return;
   const lead = alive.reduce((a, b) => (b.roadI > a.roadI ? b : a));
   const danger = g.units.some((u) => u.side === 'red' && u.alive && dist(u.st, lead.st) < 320);
+  // the column halts under fire: the lead vehicle pops smoke between it and the enemy, once
+  if (state && danger && !state.halted && !state.smoked && g.smoke) {
+    const e = g.units.filter((u) => u.side === 'red' && u.alive).reduce((a, b) => (dist(b.st, lead.st) < dist(a.st, lead.st) ? b : a));
+    state.smoked = true;
+    g.smoke.launch(lead.st.x, lead.st.z, Math.atan2(e.st.x - lead.st.x, e.st.z - lead.st.z));
+  }
   if (state && danger !== state.halted) { state.halted = danger; g.say(danger ? 'ALLIED COLUMN HALTED: CONTACT AHEAD!' : 'ALLIED COLUMN MOVING.', 'radio'); }
   for (const u of alive) {
     const w = road[u.roadI];

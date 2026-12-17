@@ -452,6 +452,18 @@ export class Unit {
     }
     // the enemy's tanks shoot and scoot too: after a couple of rounds from one place they slip to
     // another firing position (hull-down if the ground has one), then go on with the route
+    // a badly hurt fighting vehicle screens itself with smoke too, and backs away behind it
+    if (this.kind === 'ifv' && engaging && t.st && !this.ai.pos && !this.smoked && this.hp < this.maxHp * 0.5 && this.game.smoke) {
+      this.smoked = true;
+      const bearing = Math.atan2(t.st.x - this.st.x, t.st.z - this.st.z), back = bearing + Math.PI;
+      this.game.smoke.launch(this.st.x, this.st.z, bearing);
+      const bx = this.st.x + Math.sin(back) * 50, bz = this.st.z + Math.cos(back) * 50;
+      if (!this.blockedAt(bx, bz, this.spec.width * 0.6)) this.ai.pos = { x: bx, z: bz, for: t, until: this.game.time + 10 };
+    }
+    if (this.kind === 'ifv' && this.ai.pos) {
+      if (!this.ai.pos.for.alive || this.game.time > this.ai.pos.until) this.ai.pos = null;
+      else { if (this.steerTo(this.ai.pos.x, this.ai.pos.z, 0.6, 4) < 5) this.ai.pos = null; return; }
+    }
     if (this.kind === 'enemyTank' && engaging && t.st) {
       const ai = this.ai;
       ai.tacT = (ai.tacT || 0) - dt;
