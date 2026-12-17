@@ -1,17 +1,8 @@
 Id,Voice,Quote,Language,Sound,Translation,Seconds
-vo_ds_push,male US Army officer on military radio,The line is broken. Push north to the objective.,English,radio filter,,2.5
-vo_ds_contact,"male soldier on military radio, urgent","Contact! T-72s out of the dust, north-east!",English,"radio filter, wind",,2.5
-vo_ds_wave,"male soldier on military radio, urgent",Another wave! More armour!,English,radio filter,,1.8
-vo_so_converging,"male soldier on military radio, gunfire behind","More of them, converging on the crash site!",English,radio filter,,2.5
 vo_yu_armour,male soldier on military radio,Armour coming down the valley road! Weapons free!,English,radio filter,,3.0
 vo_yu_more,male soldier on military radio,"More of them, and infantry on the slopes!",English,radio filter,,2.5
 vo_up,male tank loader shouting,Up!,English,over intercom,,0.7
 vo_a10_guns,"fighter pilot on cockpit radio, calm and clipped","Rolling in. Guns, guns, guns.",English,,,2.0
-vo_f117_request,tank commander on military radio,"Ghost, Red One. Request precision strike, target marked by laser, over.",English,,,3.5
-vo_f117_ack,"stealth bomber pilot on cockpit radio, very calm, quiet","Red One, Ghost One-Seven. Copy. Keep your laser on it.",English,,,3.0
-vo_f117_away,"stealth bomber pilot on cockpit radio, very calm",Bomb away. Nine seconds.,English,,,1.8
-vo_f117_off,"stealth bomber pilot on cockpit radio, very calm",Shack. Good hits. Ghost is off.,English,,,2.0
-vo_f117_ready,operations officer on military radio,"Ghost back on station, ready for tasking.",English,,,2.5
 vo_apache_request,tank commander on military radio,"Longbow, Red One. Request close air support at my laser spot, over.",English,,,3.5
 vo_apache_ack,"Apache helicopter pilot on radio, rotor noise behind him","Red One, Longbow Six. Copy, on our way.",English,,,2.5
 vo_apache_on_station,"Apache helicopter pilot on radio, rotor noise behind him",Longbow on station. Engaging.,English,,,1.8

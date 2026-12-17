@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.75.2
+- Real voices for the F-117 strike: the call for the strike, the pilot's "keep your laser on it",
+  "bomb away", "good hits, Ghost is off" and "Ghost back on station" are now recorded, five takes
+  each, picked at random.
+- Real radio calls in Desert Storm ("push north", "contact, T-72s out of the dust", "another
+  wave") and the crash-site rescue ("more of them, converging on the crash site").
+
 ## 0.75.1
 - The crew calls the bearing. When an enemy gun opens up, "CONTACT FRONT!" is followed by the
   direction it came from, to the nearest 5° (0 is north, as on the compass), e.g. "BEARING 275!".
