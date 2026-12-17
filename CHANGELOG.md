@@ -5,6 +5,7 @@
   Arabic:
   - men chatting (all four languages);
   - women chatting (all four languages);
+  - children playing (Bosnian, Arabic);
   - cries for help (all four languages);
   - parents calling children inside (all four languages);
   - "Get out of here!" (all four languages);
