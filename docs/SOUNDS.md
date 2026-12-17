@@ -136,8 +136,8 @@ is still what plays for the old use, but the new weapon only sounds like it unti
 | `vo_engine_back` | 0.38.1 | nothing (silent, the words show on screen) | needs a recording |
 | `vo_engine_frozen` | 0.38.1 | nothing (silent, the words show on screen) | needs a recording |
 | `vo_engine_overheated` | 0.38.1 | nothing (silent, the words show on screen) | needs a recording |
-| `vo_engine_warn_cold` | 0.38.1 | nothing (silent, the words show on screen) | needs a recording |
-| `vo_engine_warn_hot` | 0.38.1 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_engine_warn_cold` | 0.38.1 | nothing (silent, the words show on screen) | ✅ recorded |
+| `vo_engine_warn_hot` | 0.38.1 | nothing (silent, the words show on screen) | ✅ recorded |
 | `dust_devil` | 0.38.1 | nothing | needs a recording |
 | `barrier_hit` | 0.38.1 | `crush` | needs a recording |
 | `repair_work` | 0.38.1 | nothing | needs a recording |
@@ -149,8 +149,8 @@ is still what plays for the old use, but the new weapon only sounds like it unti
 | `ice_crack` | 0.37.0 | `crush` | needs a recording |
 | `thunder_crack` | 0.27.0 | `explosion_big` | needs a recording |
 | `rain` | 0.27.0 | `wind` | needs a recording |
-| `vo_af_contact` | 0.25.0 | nothing (silent, the words show on screen) | needs a recording |
-| `vo_hind_missile` | 0.25.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_af_contact` | 0.25.0 | nothing (silent, the words show on screen) | ✅ recorded |
+| `vo_hind_missile` | 0.25.0 | nothing (silent, the words show on screen) | ✅ recorded |
 | `vo_hind_down` | 0.25.0 | nothing (silent, the words show on screen) | ✅ recorded |
 | `vo_hind_inbound` | 0.25.0 | nothing (silent, the words show on screen) | ✅ recorded |
 | `missile_warning` | 0.25.0 | nothing | needs a recording |
@@ -364,8 +364,8 @@ is still what plays for the old use, but the new weapon only sounds like it unti
 | `missile_warning` | one-shot | 2 s | placeholder | tank missile launch warning alarm, a rapid urgent electronic beeping, intercom, short |
 | `vo_hind_inbound` | voice | 3 s | ✅ vo_hind_inbound_01.mp3, vo_hind_inbound_02.mp3, vo_hind_inbound_03.mp3, vo_hind_inbound_04.mp3, vo_hind_inbound_05.mp3 | male soldier on military radio, urgent: "Helicopters! Hinds inbound, low and fast!", radio filter |
 | `vo_hind_down` | voice | 2 s | ✅ vo_hind_down_01.mp3, vo_hind_down_02.mp3, vo_hind_down_03.mp3, vo_hind_down_04.mp3, vo_hind_down_05.mp3 | male soldier on military radio, elated: "Hind down! Splash one!", radio filter |
-| `vo_hind_missile` | voice | 2 s | placeholder | tank commander on intercom, sharp: "Missile launch! Missile launch! Break left!" |
-| `vo_af_contact` | voice | 3 s | placeholder | male soldier on military radio, urgent: "Contact! Soviet armour in the valley!", radio filter |
+| `vo_hind_missile` | voice | 2 s | ✅ vo_hind_missile_01.mp3, vo_hind_missile_02.mp3, vo_hind_missile_03.mp3, vo_hind_missile_04.mp3, vo_hind_missile_05.mp3 | tank commander on intercom, sharp: "Missile launch! Missile launch! Break left!" |
+| `vo_af_contact` | voice | 3 s | ✅ vo_af_contact_01.mp3, vo_af_contact_02.mp3, vo_af_contact_03.mp3, vo_af_contact_04.mp3, vo_af_contact_05.mp3 | male soldier on military radio, urgent: "Contact! Soviet armour in the valley!", radio filter |
 | `rain` | loop | 10 s | placeholder | steady heavy rain falling on a tank hull and wet ground, hiss of drops, patter on steel, no thunder, seamless loop |
 | `thunder_crack` | one-shot | 5 s | placeholder | a close lightning strike: a sharp tearing crack and a huge thunderclap, then a long deep rolling rumble across an open valley |
 | `ice_crack` | one-shot | 2 s | placeholder | ice on a frozen river cracking and giving way under a heavy tank: a sharp groaning crack that runs away across the surface, then a heavy splash and plates of ice grinding together |
@@ -377,8 +377,8 @@ is still what plays for the old use, but the new weapon only sounds like it unti
 | `repair_work` | one-shot | 2 s | placeholder | two soldiers repairing a tank in the field: a hammer ringing on steel, a wrench ratcheting, a short burst of cutting torch hiss, grunts of effort, outdoors |
 | `barrier_hit` | one-shot | 1.5 s | placeholder | a heavy tank running into a concrete anti-tank barrier: a deep dull concrete thud, steel hull groan, a scrape and a shower of gravel, close |
 | `dust_devil` | one-shot | 8 s | placeholder | a dust devil passing in a desert: a rising and falling hollow whirl of wind with hissing sand and the rattle of small debris, outdoors, no voices |
-| `vo_engine_warn_hot` | voice | 3 s | placeholder | male US Army tank driver over intercom, urgent: "Engine temperature is climbing, ease off!" |
-| `vo_engine_warn_cold` | voice | 3 s | placeholder | male US Army tank driver over intercom, urgent: "The oil is thickening, keep her moving!" |
+| `vo_engine_warn_hot` | voice | 3 s | ✅ vo_engine_warn_hot_01.mp3, vo_engine_warn_hot_02.mp3, vo_engine_warn_hot_03.mp3, vo_engine_warn_hot_04.mp3, vo_engine_warn_hot_05.mp3 | male US Army tank driver over intercom, urgent: "Engine temperature is climbing, ease off!" |
+| `vo_engine_warn_cold` | voice | 3 s | ✅ vo_engine_warn_cold_01.mp3, vo_engine_warn_cold_02.mp3, vo_engine_warn_cold_03.mp3, vo_engine_warn_cold_04.mp3, vo_engine_warn_cold_05.mp3 | male US Army tank driver over intercom, urgent: "The oil is thickening, keep her moving!" |
 | `vo_engine_overheated` | voice | 3.5 s | placeholder | male US Army tank driver over intercom, alarmed: "Engine has overheated! Shutting down to cool!" |
 | `vo_engine_frozen` | voice | 3.5 s | placeholder | male US Army tank driver over intercom, alarmed: "The engine has frozen! Trying to restart!" |
 | `vo_engine_back` | voice | 3 s | placeholder | male US Army tank driver over intercom, relieved: "Engine is back. We are moving." |

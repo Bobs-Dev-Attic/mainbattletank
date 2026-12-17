@@ -8,7 +8,9 @@
     and ready;
   - the bridge mission's calls: armour on the far bank, the second group, and "the bridge is ours";
   - the pass mission's calls: the column in the pass and more vehicles behind them;
-  - the crew's warning "Helicopters! Hinds inbound, low and fast!"
+  - Afghanistan: "Contact! Soviet armour in the valley!", the Hinds inbound, missile-launch and
+    "Hind down!" calls;
+  - the driver's warning that the engine temperature is climbing.
 
 ## 0.76.3
 - Balkans: the call "More of them, and infantry on the slopes!" is recorded, five takes.

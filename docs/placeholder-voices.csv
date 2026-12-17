@@ -1,8 +1,4 @@
 Id,Voice,Quote,Language,Sound,Translation,Seconds
-vo_hind_missile,"tank commander on intercom, sharp",Missile launch! Missile launch! Break left!,English,,,2.0
-vo_af_contact,"male soldier on military radio, urgent",Contact! Soviet armour in the valley!,English,radio filter,,2.4
-vo_engine_warn_hot,"male US Army tank driver over intercom, urgent","Engine temperature is climbing, ease off!",English,,,2.4
-vo_engine_warn_cold,"male US Army tank driver over intercom, urgent","The oil is thickening, keep her moving!",English,,,2.8
 vo_engine_overheated,"male US Army tank driver over intercom, alarmed",Engine has overheated! Shutting down to cool!,English,,,2.8
 vo_engine_frozen,"male US Army tank driver over intercom, alarmed",The engine has frozen! Trying to restart!,English,,,2.8
 vo_engine_back,"male US Army tank driver over intercom, relieved",Engine is back. We are moving.,English,,,2.4
