@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.74.0
+- Enemy engineers blow bridges. Sapper teams run down to their end of a stone bridge. Two riflemen
+  dig in at the bank to cover, and the man with the charge runs out onto the nearest span, kneels
+  and sets it. If he's shot, one of the others runs out to finish the job. Once the charge is set,
+  a fuse burns for thirty seconds (a red light blinking on the deck, faster near the end), then the
+  span goes up and crashes into the river.
+- You can stop them: kill the sapper before the charge is set, or put an HE round on the charge to
+  blow it off the bridge into the water. The radio and the objective line tell you what's happening.
+- New mission in the Yugoslavia campaign, THE DEMOLITION: the militia is pulling back over the
+  stone bridge, and four sapper teams are coming to blow it behind them while a rearguard covers
+  them. Lose a span and the mission fails.
+- New sounds, with stand-ins for now: the fuse lighting and hissing, the demolition blast, and two
+  radio calls.
+
 ## 0.73.0
 - Dust, sand and snow storms have depth now. Streaks of blown sand or snow race past through the
   world along the wind, close ones whipping by and far ones blurring into the haze. Soft clouds of

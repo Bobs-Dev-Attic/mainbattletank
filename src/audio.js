@@ -191,6 +191,10 @@ function makeSynth() {
   synth.bike_bell = render(1, (t) => { const d = (u) => (u > 0 ? (Math.sin(TAU * 2600 * u) * 0.35 + Math.sin(TAU * 4100 * u) * 0.15) * Math.exp(-u * 9) : 0); return d(t) + d(t - 0.22); });
   synth.moped_pass = render(3, (t) => { const f = 110 * (t < 1.5 ? 1.08 : 0.92); const sw = Math.exp(-((t - 1.5) ** 2) * 1.6); return (Math.sign(Math.sin(TAU * f * t)) * 0.18 + noise() * 0.08) * sw; });
   synth.moped_horn = render(0.8, (t) => ((t < 0.25 || (t > 0.38 && t < 0.62)) ? Math.sign(Math.sin(TAU * 420 * t)) * 0.2 : 0));
+  // 0.74.0: sappers
+  synth.fuse_hiss = render(2, (t) => (t < 0.03 ? noise() * 0.8 : noise() * 0.22 * (0.7 + 0.3 * Math.sin(t * 90 + Math.sin(t * 13) * 4))) * Math.min(1, (2 - t) * 4));
+  l = 0;
+  synth.demolition = render(6, (t) => { l = l * 0.96 + noise() * 0.04; let v = noise() * Math.exp(-t * 14) + Math.sin(TAU * 38 * t) * Math.exp(-t * 3) * 0.8 + l * 7 * Math.exp(-t * 0.7); for (let k = 0; k < 8; k++) { const u = t - 1 - k * 0.4 - (k % 3) * 0.13; if (u > 0) v += noise() * 0.35 * Math.exp(-u * 20) * Math.exp(-k * 0.2); } return v; });
   synth.missile_warning = render(2, (t) => (Math.floor(t * 8) % 2 === 0 ? Math.sin(TAU * 1400 * t) * 0.35 : 0) * (t < 1.8 ? 1 : 0));
   l = 0;
   synth.collapse = render(3, (t) => { l = l * 0.95 + noise() * 0.05; return l * 6 * Math.exp(-t * 1.2) * (0.6 + 0.4 * Math.abs(Math.sin(t * 17))); });

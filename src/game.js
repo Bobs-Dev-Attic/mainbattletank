@@ -26,6 +26,7 @@ import { ShellHoles } from './shellholes.js';
 import { Wildfire } from './wildfire.js';
 import { DustVeil } from './duststreaks.js';
 import { StormFX } from './stormfx.js';
+import { Sappers } from './sappers.js';
 import { TownLife } from './townlife.js';
 import { BridgeFX } from './bridgefx.js';
 import { HUES, stepThermal, hueOf, isNV } from './thermal.js';
@@ -114,6 +115,7 @@ export class Game {
     this.storm = null;
     this.town = new TownLife(this);
     this.bridgefx = new BridgeFX(this); this.bridgefx.setWorld(this.world);
+    this.sappers = new Sappers(this);
     this.bombcam = new BombCam(this);
     this.running = false; this.paused = false; this.ended = false;
     this.onEnd = null; this.onPause = null;
@@ -445,6 +447,7 @@ export class Game {
     this.wildlife();
     this.town.reset();
     this.bridgefx.reset();
+    this.sappers.reset();
     this.townLife();
     const st = this.player.st;
     this.crew.crowsYaw = st.heading; this.crew.lastAimYaw = st.aimYaw;
@@ -650,6 +653,7 @@ export class Game {
     this.traffic.update(dt);
     this.town.update(dt);
     this.bridgefx.update(dt);
+    this.sappers.update(dt);
     for (const d of this.depots) d.update(dt);
     this.fauna.update(dt);
     for (const u of this.units) u.update(dt);
@@ -1436,6 +1440,7 @@ export class Game {
     this.ice.blast(P, r, dmg);
     this.bridgefx.blast(P, r, dmg, by);
     this.bridgefx.footBlast(P, r);
+    this.sappers.blast(P, r);
     if (this.phys) this.phys.blast(P, Math.min(r * 0.5, 6), 3 + dmg / 50); // brickwork already down
     // buildings: the blast's share, by how close the nearest wall is
     for (const b of this.world.buildings) {

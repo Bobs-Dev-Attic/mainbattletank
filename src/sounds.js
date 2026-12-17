@@ -243,6 +243,11 @@ export const SOUNDS = [
   { id: 'bike_bell', sec: 1, since: '0.72.4', prompt: 'an old bicycle bell ringing twice, bright ding-ding, outdoors in a street, close' },
   { id: 'moped_pass', sec: 3, since: '0.72.4', prompt: 'a small two-stroke motorbike buzzing past in a town street, nasal rasping engine, doppler as it goes by, outdoors' },
   { id: 'moped_horn', sec: 0.8, since: '0.72.4', prompt: 'a small motorbike horn, a thin nasal beep beep, outdoors, close' },
+  // ---- 0.74.0: enemy sappers ----
+  { id: 'vo_sappers', sec: 2.5, voice: true, since: '0.74.0', prompt: 'male soldier on military radio, urgent: "Sappers on the bridge! They\'re going to blow it!", radio filter' },
+  { id: 'vo_charge_set', sec: 2.5, voice: true, since: '0.74.0', prompt: 'male soldier on military radio, alarmed: "Charge is set on the bridge! Hit it, or get clear!", radio filter' },
+  { id: 'fuse_hiss', sec: 2, since: '0.74.0', prompt: 'a demolition time fuse lit: a sharp click and pop, then a fizzing, sputtering hiss of burning safety fuse, close, outdoors' },
+  { id: 'demolition', sec: 6, since: '0.74.0', was: 'explosion_big', prompt: 'a large demolition charge detonating on a stone bridge, an enormous sharp blast and concussion, masonry blown apart, heavy stones raining down into a river, long echo down a valley' },
 ];
 
 // ---- civilians (src/infantry.js thinkCiv, game.civVoice) ----
