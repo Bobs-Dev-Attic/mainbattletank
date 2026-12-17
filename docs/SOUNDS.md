@@ -133,9 +133,9 @@ is still what plays for the old use, but the new weapon only sounds like it unti
 | `vo_crew_under_fire` | 0.38.1 | nothing (silent, the words show on screen) | needs a recording |
 | `vo_crew_stop_first` | 0.38.1 | nothing (silent, the words show on screen) | needs a recording |
 | `vo_crew_on_it` | 0.38.1 | nothing (silent, the words show on screen) | needs a recording |
-| `vo_engine_back` | 0.38.1 | nothing (silent, the words show on screen) | needs a recording |
-| `vo_engine_frozen` | 0.38.1 | nothing (silent, the words show on screen) | needs a recording |
-| `vo_engine_overheated` | 0.38.1 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_engine_back` | 0.38.1 | nothing (silent, the words show on screen) | ✅ recorded |
+| `vo_engine_frozen` | 0.38.1 | nothing (silent, the words show on screen) | ✅ recorded |
+| `vo_engine_overheated` | 0.38.1 | nothing (silent, the words show on screen) | ✅ recorded |
 | `vo_engine_warn_cold` | 0.38.1 | nothing (silent, the words show on screen) | ✅ recorded |
 | `vo_engine_warn_hot` | 0.38.1 | nothing (silent, the words show on screen) | ✅ recorded |
 | `dust_devil` | 0.38.1 | nothing | needs a recording |
@@ -379,9 +379,9 @@ is still what plays for the old use, but the new weapon only sounds like it unti
 | `dust_devil` | one-shot | 8 s | placeholder | a dust devil passing in a desert: a rising and falling hollow whirl of wind with hissing sand and the rattle of small debris, outdoors, no voices |
 | `vo_engine_warn_hot` | voice | 3 s | ✅ vo_engine_warn_hot_01.mp3, vo_engine_warn_hot_02.mp3, vo_engine_warn_hot_03.mp3, vo_engine_warn_hot_04.mp3, vo_engine_warn_hot_05.mp3 | male US Army tank driver over intercom, urgent: "Engine temperature is climbing, ease off!" |
 | `vo_engine_warn_cold` | voice | 3 s | ✅ vo_engine_warn_cold_01.mp3, vo_engine_warn_cold_02.mp3, vo_engine_warn_cold_03.mp3, vo_engine_warn_cold_04.mp3, vo_engine_warn_cold_05.mp3 | male US Army tank driver over intercom, urgent: "The oil is thickening, keep her moving!" |
-| `vo_engine_overheated` | voice | 3.5 s | placeholder | male US Army tank driver over intercom, alarmed: "Engine has overheated! Shutting down to cool!" |
-| `vo_engine_frozen` | voice | 3.5 s | placeholder | male US Army tank driver over intercom, alarmed: "The engine has frozen! Trying to restart!" |
-| `vo_engine_back` | voice | 3 s | placeholder | male US Army tank driver over intercom, relieved: "Engine is back. We are moving." |
+| `vo_engine_overheated` | voice | 3.5 s | ✅ vo_engine_overheated_01.mp3, vo_engine_overheated_02.mp3, vo_engine_overheated_03.mp3, vo_engine_overheated_04.mp3, vo_engine_overheated_05.mp3 | male US Army tank driver over intercom, alarmed: "Engine has overheated! Shutting down to cool!" |
+| `vo_engine_frozen` | voice | 3.5 s | ✅ vo_engine_frozen_01.mp3, vo_engine_frozen_02.mp3, vo_engine_frozen_03.mp3, vo_engine_frozen_04.mp3, vo_engine_frozen_05.mp3 | male US Army tank driver over intercom, alarmed: "The engine has frozen! Trying to restart!" |
+| `vo_engine_back` | voice | 3 s | ✅ vo_engine_back_01.mp3, vo_engine_back_02.mp3, vo_engine_back_03.mp3, vo_engine_back_04.mp3, vo_engine_back_05.mp3 | male US Army tank driver over intercom, relieved: "Engine is back. We are moving." |
 | `vo_crew_on_it` | voice | 2.5 s | placeholder | male US Army tank crewman over intercom: "On it. Hold still." (the crew going out to repair) |
 | `vo_crew_stop_first` | voice | 2.5 s | placeholder | male US Army tank driver over intercom: "We have to stop first." |
 | `vo_crew_under_fire` | voice | 2.5 s | placeholder | male US Army tank crewman over intercom, sharp: "Not while we are under fire!" |

@@ -10,7 +10,8 @@
   - the pass mission's calls: the column in the pass and more vehicles behind them;
   - Afghanistan: "Contact! Soviet armour in the valley!", the Hinds inbound, missile-launch and
     "Hind down!" calls;
-  - the driver's warning that the engine temperature is climbing.
+  - the driver's engine calls: running hot, the oil thickening in the cold, overheated and
+    frozen.
 
 ## 0.76.3
 - Balkans: the call "More of them, and infantry on the slopes!" is recorded, five takes.
