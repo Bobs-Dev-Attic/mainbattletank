@@ -6,6 +6,7 @@
 // out cursing (game.js residents); a house brought down leaves a survivor or two crawling out.
 import { CIV_PAINT } from './civmodels.js';
 import { Market } from './market.js';
+import { play } from './audio.js';
 
 const QUIET = 40; // seconds of quiet before people come back out
 const PARKED = { desert: ['pickup', 'pickup', 'motorcycle'], highlands: ['pickup', 'motorcycle', 'horsecart'], coast: ['pickup', 'motorcycle', 'bicycle'], hills: ['pickup', 'bicycle', 'horsecart'] };
@@ -107,7 +108,16 @@ export class TownLife {
         const dx = s.x - st.x, dz = s.z - st.z;
         if (dx * dx + dz * dz > 100) continue;
         const along = dx * hx + dz * hz, across = dx * hz - dz * hx;
-        if (along > 0 && along < 8 && Math.abs(across) < 1.6) want = Math.min(want, 1);
+        if (along > 0 && along < 8 && Math.abs(across) < 1.6) { want = Math.min(want, 1); r.ring = true; }
+      }
+      // a ring of the bell or a toot of the horn at someone in the way; a motorbike buzzing past you
+      r.honkT = (r.honkT || 0) - dt; r.passT = (r.passT || 0) - dt;
+      const at = { x: st.x, y: st.y + 1, z: st.z }, bike = u.kind === 'bicycle';
+      if (r.ring && r.honkT <= 0) { r.honkT = 4 + Math.random() * 4; play(bike ? 'bike_bell' : 'moped_horn', { at, ref: 20, vol: 0.8 }); }
+      r.ring = false;
+      if (!bike && r.passT <= 0 && st.speed > 5) {
+        const cam = g.camera.position, dc = Math.hypot(st.x - cam.x, st.z - cam.z);
+        if (dc < 35) { r.passT = 6 + Math.random() * 4; play('moped_pass', { at, ref: 20, vol: 0.9 }); }
       }
       u.input.steer = Math.max(-1, Math.min(1, -err * 1.8));
       u.input.throttle = want <= 0.1 ? 0 : Math.max(0, Math.min(1, want / u.spec.vmax + (want - st.speed) * 0.2));

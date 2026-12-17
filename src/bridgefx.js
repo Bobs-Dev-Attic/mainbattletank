@@ -50,7 +50,7 @@ export class BridgeFX {
       for (const p of s.parapets) p.visible = true;
     }
     for (const F of this.foot) {
-      F.broken.fill(false); F.gone = false; F.goT = 0;
+      F.broken.fill(false); F.gone = false; F.goT = 0; F.snapped = false;
       for (const r of F.ropes) r.visible = true;
     }
   }
@@ -84,6 +84,7 @@ export class BridgeFX {
     if (f < 0.3 && !s.cracked) {
       s.cracked = true;
       play('brick_debris', { at: P, ref: 50, vol: 0.7 });
+      play('bridge_creak', { at: P, ref: 70, vol: 1 });
       g.say?.('THE BRIDGE IS BREAKING UP!', 'radio');
     }
     if (s.hp <= 0) this.collapse(B, s, by);
@@ -126,7 +127,7 @@ export class BridgeFX {
     }
     const P = this.at(B, mid, s.deck, 0);
     for (let i = 0; i < 18; i++) g.effects.dust(P.x + (Math.random() - 0.5) * L, s.deck - Math.random() * 4, P.z + (Math.random() - 0.5) * w, (Math.random() - 0.5) * 3, (Math.random() - 0.5) * 3, 2.6);
-    play('collapse', { at: P, ref: 120, vol: 1 });
+    play('bridge_fall', { at: P, ref: 120, vol: 1 });
     play('brick_debris', { at: P, ref: 60, vol: 1 });
     g.say?.('THE BRIDGE IS DOWN!', 'radio');
     // the vehicles on it go down with it: the fall hurts them, when they land (fallen())
@@ -157,8 +158,8 @@ export class BridgeFX {
     const p = { x: st.x, y: st.y + 1, z: st.z };
     g.effects.splash(st.x, st.y + 0.5, st.z, 0, 0, 1.6);
     for (let i = 0; i < 6; i++) g.effects.dust(st.x + (Math.random() - 0.5) * 4, st.y, st.z + (Math.random() - 0.5) * 4, (Math.random() - 0.5) * 3, (Math.random() - 0.5) * 3, 1.6);
-    play('impact_ground', { at: p, ref: 60, vol: 1 });
-    play('water_splash', { at: p, ref: 40, vol: 1 });
+    play('metal_crunch', { at: p, ref: 60, vol: 1 });
+    play('big_splash', { at: p, ref: 50, vol: 1 });
     if (st.mobility > 0.45) st.mobility = soft ? 0 : 0.45; // a thrown track, broken axles
     g.damageUnit(u, u.maxHp * k * (0.55 + Math.random() * 0.25), f.by && f.by.side === 'blue' && u.side === 'blue' ? null : f.by, { through: true, face: 'top', ammo: { size: 0 }, p });
     if (u === g.player && u.alive) { g.crew.shake = 1.6; g.vibrate?.([250, 60, 150]); g.say('DRIVER: WE WENT DOWN WITH THE BRIDGE! TRACK DAMAGED!', 'radio'); }
@@ -173,7 +174,7 @@ export class BridgeFX {
     m.rotation.y = Math.atan2(-B.b.dz, B.b.dx);
     m.castShadow = true;
     this.world.scene.add(m);
-    this.debris.push({ mesh: m, v: { ...v }, w: { x: (Math.random() - 0.5) * 2, z: (Math.random() - 0.5) * 2 }, delay, wet: false, wood,
+    this.debris.push({ mesh: m, v: { ...v }, w: { x: (Math.random() - 0.5) * 2, z: (Math.random() - 0.5) * 2 }, delay, wet: false, wood, big: !wood && size[0] * size[1] * size[2] > 4,
       water: B.water, floor: s.bed + size[1] * 0.4, life: wood ? 25 : Infinity });
   }
 
@@ -253,7 +254,7 @@ export class BridgeFX {
         const p = this.point(F, (i + 0.5) / NP, 0, 0);
         if (Math.hypot(p.x - P.x, p.y - P.y, p.z - P.z) < r * 0.8 + 1.5) { this.dropPlank(F, i, P); hit++; }
       }
-      if (hit) { play('crush', { at: P, ref: 30, vol: 0.5 }); F.goT = 0.4; }
+      if (hit) { play('plank_break', { at: P, ref: 30, vol: 0.8 }); if (!F.snapped) { F.snapped = true; play('rope_snap', { at: P, ref: 40, vol: 0.9 }); } F.goT = 0.4; }
     }
   }
 
@@ -278,7 +279,7 @@ export class BridgeFX {
           // the planks next to a gap go next
           const next = F.broken.findIndex((b, i) => !b && (F.broken[i - 1] || F.broken[i + 1]));
           if (next >= 0) this.dropPlank(F, next, null);
-          else { F.gone = true; for (const r of F.ropes) r.visible = false; }
+          else { F.gone = true; for (const r of F.ropes) r.visible = false; play('rope_snap', { at: this.point(F, 0.5, 0, 0), ref: 40, vol: 1 }); }
         }
       }
       if ((F.z - cam.z) ** 2 + (F.ends[0].x - cam.x) ** 2 > 600 * 600) continue;
@@ -290,6 +291,7 @@ export class BridgeFX {
     for (const B of this.stone) for (const s of B.sections) {
       if (!s.cracked || s.down) continue;
       s.group.position.y = -0.18 + Math.sin(this.t * 1.3 + s.a) * 0.03 * (0.4 + str);
+      if (Math.random() < dt * (0.08 + str * 0.1)) play('bridge_creak', { at: this.at(B, (s.a + s.c) / 2, s.deck, 0), ref: 50, vol: 0.6 + str * 0.3 });
       if (Math.random() < dt * (0.3 + str * 0.4)) {
         const x = s.a + Math.random() * (s.c - s.a);
         this.chunk(this.at(B, x, s.deck - 2.5, (Math.random() - 0.5) * B.b.width), [0.5, 0.4, 0.5], B, s, { x: 0, y: 0, z: 0 }, s.stone);
@@ -315,7 +317,7 @@ export class BridgeFX {
       if (inWater && !d.wet) {
         d.wet = true; d.v.y *= 0.3; d.v.x *= 0.4; d.v.z *= 0.4;
         g.effects.splash(m.position.x, d.water, m.position.z, 0, 0, d.wood ? 0.4 : 1.6);
-        if (!d.wood && Math.random() < 0.3) play('water_splash', { at: m.position, ref: 40, vol: 0.8 });
+        if (!d.wood && Math.random() < 0.3) play(d.big ? 'big_splash' : 'water_splash', { at: m.position, ref: 40, vol: 0.8 });
       }
       d.v.y -= (inWater ? (d.wood ? -2 : 3) : 9.8) * dt;
       m.position.x += d.v.x * dt; m.position.y += d.v.y * dt; m.position.z += d.v.z * dt;
