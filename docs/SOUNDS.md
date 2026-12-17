@@ -4,7 +4,7 @@ Every sound in the game is synthesized as a placeholder until a recording replac
 one, put a file named after its id in `public/sfx/`: `main_gun.mp3` (or `.ogg`, `.wav`, `.flac`,
 `.m4a`). For variety, give several takes as `main_gun_01.mp3`, `main_gun_02.mp3`…: each time the
 sound plays, one is picked at random. Rebuild (or restart `npm run dev`) and the game uses them;
-the menu says how many of the 349 sounds are recordings.
+the menu says how many of the 355 sounds are recordings.
 
 Making them in ComfyUI: the prompts below are starting points for a text-to-audio model (Stable
 Audio Open, for instance). Tips:
@@ -35,52 +35,52 @@ is still what plays for the old use, but the new weapon only sounds like it unti
 | `vo_bearing_335` | 0.75.1 | nothing (silent, the words show on screen) | needs a recording |
 | `vo_bearing_330` | 0.75.1 | nothing (silent, the words show on screen) | needs a recording |
 | `vo_bearing_325` | 0.75.1 | nothing (silent, the words show on screen) | needs a recording |
-| `vo_bearing_320` | 0.75.1 | nothing (silent, the words show on screen) | needs a recording |
-| `vo_bearing_315` | 0.75.1 | nothing (silent, the words show on screen) | needs a recording |
-| `vo_bearing_310` | 0.75.1 | nothing (silent, the words show on screen) | needs a recording |
-| `vo_bearing_305` | 0.75.1 | nothing (silent, the words show on screen) | needs a recording |
-| `vo_bearing_300` | 0.75.1 | nothing (silent, the words show on screen) | needs a recording |
-| `vo_bearing_295` | 0.75.1 | nothing (silent, the words show on screen) | needs a recording |
-| `vo_bearing_290` | 0.75.1 | nothing (silent, the words show on screen) | needs a recording |
-| `vo_bearing_285` | 0.75.1 | nothing (silent, the words show on screen) | needs a recording |
-| `vo_bearing_280` | 0.75.1 | nothing (silent, the words show on screen) | needs a recording |
-| `vo_bearing_275` | 0.75.1 | nothing (silent, the words show on screen) | needs a recording |
-| `vo_bearing_270` | 0.75.1 | nothing (silent, the words show on screen) | needs a recording |
-| `vo_bearing_265` | 0.75.1 | nothing (silent, the words show on screen) | needs a recording |
-| `vo_bearing_260` | 0.75.1 | nothing (silent, the words show on screen) | needs a recording |
-| `vo_bearing_255` | 0.75.1 | nothing (silent, the words show on screen) | needs a recording |
-| `vo_bearing_250` | 0.75.1 | nothing (silent, the words show on screen) | needs a recording |
-| `vo_bearing_245` | 0.75.1 | nothing (silent, the words show on screen) | needs a recording |
-| `vo_bearing_240` | 0.75.1 | nothing (silent, the words show on screen) | needs a recording |
-| `vo_bearing_235` | 0.75.1 | nothing (silent, the words show on screen) | needs a recording |
-| `vo_bearing_230` | 0.75.1 | nothing (silent, the words show on screen) | needs a recording |
-| `vo_bearing_225` | 0.75.1 | nothing (silent, the words show on screen) | needs a recording |
-| `vo_bearing_220` | 0.75.1 | nothing (silent, the words show on screen) | needs a recording |
-| `vo_bearing_215` | 0.75.1 | nothing (silent, the words show on screen) | needs a recording |
-| `vo_bearing_210` | 0.75.1 | nothing (silent, the words show on screen) | needs a recording |
-| `vo_bearing_205` | 0.75.1 | nothing (silent, the words show on screen) | needs a recording |
-| `vo_bearing_200` | 0.75.1 | nothing (silent, the words show on screen) | needs a recording |
-| `vo_bearing_195` | 0.75.1 | nothing (silent, the words show on screen) | needs a recording |
-| `vo_bearing_190` | 0.75.1 | nothing (silent, the words show on screen) | needs a recording |
-| `vo_bearing_185` | 0.75.1 | nothing (silent, the words show on screen) | needs a recording |
-| `vo_bearing_180` | 0.75.1 | nothing (silent, the words show on screen) | needs a recording |
-| `vo_bearing_175` | 0.75.1 | nothing (silent, the words show on screen) | needs a recording |
-| `vo_bearing_170` | 0.75.1 | nothing (silent, the words show on screen) | needs a recording |
-| `vo_bearing_165` | 0.75.1 | nothing (silent, the words show on screen) | needs a recording |
-| `vo_bearing_160` | 0.75.1 | nothing (silent, the words show on screen) | needs a recording |
-| `vo_bearing_155` | 0.75.1 | nothing (silent, the words show on screen) | needs a recording |
-| `vo_bearing_150` | 0.75.1 | nothing (silent, the words show on screen) | needs a recording |
-| `vo_bearing_145` | 0.75.1 | nothing (silent, the words show on screen) | needs a recording |
-| `vo_bearing_140` | 0.75.1 | nothing (silent, the words show on screen) | needs a recording |
-| `vo_bearing_135` | 0.75.1 | nothing (silent, the words show on screen) | needs a recording |
-| `vo_bearing_130` | 0.75.1 | nothing (silent, the words show on screen) | needs a recording |
-| `vo_bearing_125` | 0.75.1 | nothing (silent, the words show on screen) | needs a recording |
-| `vo_bearing_120` | 0.75.1 | nothing (silent, the words show on screen) | needs a recording |
-| `vo_bearing_115` | 0.75.1 | nothing (silent, the words show on screen) | needs a recording |
-| `vo_bearing_110` | 0.75.1 | nothing (silent, the words show on screen) | needs a recording |
-| `vo_bearing_105` | 0.75.1 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_bearing_320` | 0.75.1 | nothing (silent, the words show on screen) | ✅ recorded |
+| `vo_bearing_315` | 0.75.1 | nothing (silent, the words show on screen) | ✅ recorded |
+| `vo_bearing_310` | 0.75.1 | nothing (silent, the words show on screen) | ✅ recorded |
+| `vo_bearing_305` | 0.75.1 | nothing (silent, the words show on screen) | ✅ recorded |
+| `vo_bearing_300` | 0.75.1 | nothing (silent, the words show on screen) | ✅ recorded |
+| `vo_bearing_295` | 0.75.1 | nothing (silent, the words show on screen) | ✅ recorded |
+| `vo_bearing_290` | 0.75.1 | nothing (silent, the words show on screen) | ✅ recorded |
+| `vo_bearing_285` | 0.75.1 | nothing (silent, the words show on screen) | ✅ recorded |
+| `vo_bearing_280` | 0.75.1 | nothing (silent, the words show on screen) | ✅ recorded |
+| `vo_bearing_275` | 0.75.1 | nothing (silent, the words show on screen) | ✅ recorded |
+| `vo_bearing_270` | 0.75.1 | nothing (silent, the words show on screen) | ✅ recorded |
+| `vo_bearing_265` | 0.75.1 | nothing (silent, the words show on screen) | ✅ recorded |
+| `vo_bearing_260` | 0.75.1 | nothing (silent, the words show on screen) | ✅ recorded |
+| `vo_bearing_255` | 0.75.1 | nothing (silent, the words show on screen) | ✅ recorded |
+| `vo_bearing_250` | 0.75.1 | nothing (silent, the words show on screen) | ✅ recorded |
+| `vo_bearing_245` | 0.75.1 | nothing (silent, the words show on screen) | ✅ recorded |
+| `vo_bearing_240` | 0.75.1 | nothing (silent, the words show on screen) | ✅ recorded |
+| `vo_bearing_235` | 0.75.1 | nothing (silent, the words show on screen) | ✅ recorded |
+| `vo_bearing_230` | 0.75.1 | nothing (silent, the words show on screen) | ✅ recorded |
+| `vo_bearing_225` | 0.75.1 | nothing (silent, the words show on screen) | ✅ recorded |
+| `vo_bearing_220` | 0.75.1 | nothing (silent, the words show on screen) | ✅ recorded |
+| `vo_bearing_215` | 0.75.1 | nothing (silent, the words show on screen) | ✅ recorded |
+| `vo_bearing_210` | 0.75.1 | nothing (silent, the words show on screen) | ✅ recorded |
+| `vo_bearing_205` | 0.75.1 | nothing (silent, the words show on screen) | ✅ recorded |
+| `vo_bearing_200` | 0.75.1 | nothing (silent, the words show on screen) | ✅ recorded |
+| `vo_bearing_195` | 0.75.1 | nothing (silent, the words show on screen) | ✅ recorded |
+| `vo_bearing_190` | 0.75.1 | nothing (silent, the words show on screen) | ✅ recorded |
+| `vo_bearing_185` | 0.75.1 | nothing (silent, the words show on screen) | ✅ recorded |
+| `vo_bearing_180` | 0.75.1 | nothing (silent, the words show on screen) | ✅ recorded |
+| `vo_bearing_175` | 0.75.1 | nothing (silent, the words show on screen) | ✅ recorded |
+| `vo_bearing_170` | 0.75.1 | nothing (silent, the words show on screen) | ✅ recorded |
+| `vo_bearing_165` | 0.75.1 | nothing (silent, the words show on screen) | ✅ recorded |
+| `vo_bearing_160` | 0.75.1 | nothing (silent, the words show on screen) | ✅ recorded |
+| `vo_bearing_155` | 0.75.1 | nothing (silent, the words show on screen) | ✅ recorded |
+| `vo_bearing_150` | 0.75.1 | nothing (silent, the words show on screen) | ✅ recorded |
+| `vo_bearing_145` | 0.75.1 | nothing (silent, the words show on screen) | ✅ recorded |
+| `vo_bearing_140` | 0.75.1 | nothing (silent, the words show on screen) | ✅ recorded |
+| `vo_bearing_135` | 0.75.1 | nothing (silent, the words show on screen) | ✅ recorded |
+| `vo_bearing_130` | 0.75.1 | nothing (silent, the words show on screen) | ✅ recorded |
+| `vo_bearing_125` | 0.75.1 | nothing (silent, the words show on screen) | ✅ recorded |
+| `vo_bearing_120` | 0.75.1 | nothing (silent, the words show on screen) | ✅ recorded |
+| `vo_bearing_115` | 0.75.1 | nothing (silent, the words show on screen) | ✅ recorded |
+| `vo_bearing_110` | 0.75.1 | nothing (silent, the words show on screen) | ✅ recorded |
+| `vo_bearing_105` | 0.75.1 | nothing (silent, the words show on screen) | ✅ recorded |
 | `vo_bearing_100` | 0.75.1 | nothing (silent, the words show on screen) | ✅ recorded |
-| `vo_bearing_095` | 0.75.1 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_bearing_095` | 0.75.1 | nothing (silent, the words show on screen) | ✅ recorded |
 | `vo_bearing_090` | 0.75.1 | nothing (silent, the words show on screen) | ✅ recorded |
 | `vo_bearing_085` | 0.75.1 | nothing (silent, the words show on screen) | ✅ recorded |
 | `vo_bearing_080` | 0.75.1 | nothing (silent, the words show on screen) | ✅ recorded |
@@ -100,6 +100,12 @@ is still what plays for the old use, but the new weapon only sounds like it unti
 | `vo_bearing_010` | 0.75.1 | nothing (silent, the words show on screen) | ✅ recorded |
 | `vo_bearing_005` | 0.75.1 | nothing (silent, the words show on screen) | ✅ recorded |
 | `vo_bearing_000` | 0.75.1 | nothing (silent, the words show on screen) | ✅ recorded |
+| `vo_check_fire_pow` | 0.76.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_enemy_surrender` | 0.76.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_enemy_surrender_vehicle` | 0.76.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_enemy_pulling_back` | 0.76.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_enemy_breaking` | 0.76.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_enemy_wavering` | 0.76.0 | nothing (silent, the words show on screen) | needs a recording |
 | `vo_avlb_coming` | 0.75.0 | nothing (silent, the words show on screen) | needs a recording |
 | `bridge_clank` | 0.75.0 | nothing | needs a recording |
 | `avlb_launch` | 0.75.0 | nothing | needs a recording |
@@ -213,8 +219,8 @@ is still what plays for the old use, but the new weapon only sounds like it unti
 | `bullet_ping` | one-shot | 0.5 s | ✅ bullet_ping_01.mp3, bullet_ping_02.mp3, bullet_ping_03.mp3, bullet_ping_04.mp3, bullet_ping_05.mp3, bullet_ping_06.mp3, bullet_ping_07.mp3, bullet_ping_08.mp3, bullet_ping_09.mp3, bullet_ping_10.mp3, bullet_ping_11.mp3, bullet_ping_12.mp3, bullet_ping_13.mp3, bullet_ping_14.mp3, bullet_ping_15.mp3, bullet_ping_16.mp3 | bullets hitting steel armour plate, sharp metallic pings and sparks |
 | `round_pass` | one-shot | 1 s | ✅ round_pass_01.mp3, round_pass_02.mp3, round_pass_03.mp3, round_pass_04.mp3, round_pass_05.mp3 | supersonic tank round passing close overhead, sharp crack and whoosh |
 | `brick_debris` | one-shot | 1.5 s | ✅ brick_debris_01.mp3, brick_debris_02.mp3, brick_debris_03.mp3, brick_debris_04.mp3, brick_debris_05.mp3 | brick wall bursting apart, bricks and chunks of masonry tumbling and clattering onto the ground, dust, close |
-| `rock_clank` | one-shot | 0.8 s | ✅ rock_clank_01.mp3, rock_clank_02.mp3, rock_clank_03.mp3, rock_clank_04.mp3 | a thrown stone hitting the steel armour of a tank, sharp hollow clank then the stone clattering off, outdoors, close |
-| `bottle_smash` | one-shot | 1 s | ✅ bottle_smash_01.mp3, bottle_smash_02.mp3, bottle_smash_03.mp3, bottle_smash_04.mp3 | a thrown glass bottle smashing against steel, bright crash and shards tinkling down, outdoors, close |
+| `rock_clank` | one-shot | 0.8 s | ✅ rock_clank_01.mp3, rock_clank_02.mp3, rock_clank_03.mp3, rock_clank_04.mp3, rock_clank_05.mp3 | a thrown stone hitting the steel armour of a tank, sharp hollow clank then the stone clattering off, outdoors, close |
+| `bottle_smash` | one-shot | 1 s | ✅ bottle_smash_01.mp3, bottle_smash_02.mp3, bottle_smash_03.mp3, bottle_smash_04.mp3, bottle_smash_05.mp3 | a thrown glass bottle smashing against steel, bright crash and shards tinkling down, outdoors, close |
 | `water_splash` | one-shot | 1.2 s | ✅ water_splash_01.mp3, water_splash_02.mp3, water_splash_03.mp3, water_splash_04.mp3, water_splash_05.mp3 | heavy tank tracks churning through a shallow muddy river, water splashing and sloshing, mud sucking, outdoors |
 | `rock_clatter` | one-shot | 0.6 s | ✅ rock_clatter_01.mp3, rock_clatter_02.mp3, rock_clatter_03.mp3, rock_clatter_04.mp3, rock_clatter_05.mp3 | a thrown stone landing on hard dusty ground and bouncing, small dry clatter, outdoors |
 | `throw_whoosh` | one-shot | 0.4 s | ✅ throw_whoosh_01.mp3, throw_whoosh_02.mp3, throw_whoosh_03.mp3, throw_whoosh_04.mp3, throw_whoosh_05.mp3 | a stone thrown hard by hand, short swish of the arm and the stone whirring away, close |
@@ -273,9 +279,9 @@ is still what plays for the old use, but the new weapon only sounds like it unti
 | `vo_identified` | voice | 1 s | ✅ vo_identified_01.mp3 | male soldier over tank intercom: "Identified!" |
 | `vo_up` | voice | 1 s | placeholder | male tank loader shouting: "Up!" over intercom |
 | `vo_up_sabot` | voice | 1.2 s | ✅ vo_up_sabot_01.mp3, vo_up_sabot_02.mp3 | male tank loader shouting: "Sabot up!" over intercom (used instead of "Up!" when a sabot round is loaded) |
-| `vo_up_heat` | voice | 1.2 s | ✅ vo_up_heat_01.mp3, vo_up_heat_02.mp3, vo_up_heat_03.mp3 | male tank loader shouting: "HEAT up!" over intercom (used instead of "Up!" when a HEAT round is loaded) |
+| `vo_up_heat` | voice | 1.2 s | ✅ vo_up_heat_01.mp3, vo_up_heat_02.mp3, vo_up_heat_03.mp3, vo_up_heat_19.mp3, vo_up_heat_21.mp3, vo_up_heat_22.mp3 | male tank loader shouting: "HEAT up!" over intercom (used instead of "Up!" when a HEAT round is loaded) |
 | `vo_up_he` | voice | 1.2 s | ✅ vo_up_he_01.mp3, vo_up_he_02.mp3, vo_up_he_03.mp3, vo_up_he_04.mp3, vo_up_he_05.mp3, vo_up_he_06.mp3 | male tank loader shouting: "HE up!" over intercom (used instead of "Up!" when an HE round is loaded) |
-| `vo_sabot_low` | voice | 1.5 s | ✅ vo_sabot_low_01.mp3, vo_sabot_low_02.mp3, vo_sabot_low_03.mp3, vo_sabot_low_04.mp3, vo_sabot_low_05.mp3 | male tank loader over intercom: "Sabot low!" (said when only three sabot rounds are left) |
+| `vo_sabot_low` | voice | 1.5 s | ✅ vo_sabot_low_01.mp3, vo_sabot_low_02.mp3, vo_sabot_low_03.mp3, vo_sabot_low_04.mp3, vo_sabot_low_05.mp3, vo_sabot_low_10.mp3, vo_sabot_low_11.mp3, vo_sabot_low_12.mp3, vo_sabot_low_13.mp3, vo_sabot_low_14.mp3 | male tank loader over intercom: "Sabot low!" (said when only three sabot rounds are left) |
 | `vo_heat_low` | voice | 1.5 s | ✅ vo_heat_low_01.mp3, vo_heat_low_02.mp3 | male tank loader over intercom: "HEAT low!" (said when only three HEAT rounds are left) |
 | `vo_he_low` | voice | 1.5 s | ✅ vo_he_low_01.mp3, vo_he_low_02.mp3, vo_he_low_03.mp3 | male tank loader over intercom: "HE low!" (said when only three HE rounds are left) |
 | `vo_sabot_out` | voice | 1.5 s | ✅ vo_sabot_out_01.mp3 | male tank loader over intercom: "Sabot out!" (the last sabot round is in the breech; the racks are empty) |
@@ -284,11 +290,11 @@ is still what plays for the old use, but the new weapon only sounds like it unti
 | `vo_fire` | voice | 1 s | ✅ vo_fire_01.mp3, vo_fire_02.mp3, vo_fire_03.mp3, vo_fire_04.mp3, vo_fire_05.mp3, vo_fire_06.mp3, vo_fire_07.mp3, vo_fire_08.mp3, vo_fire_09.mp3, vo_fire_10.mp3 | male tank commander shouting "Fire!" over intercom |
 | `vo_on_the_way` | voice | 1.2 s | ✅ vo_on_the_way_01.mp3, vo_on_the_way_02.mp3, vo_on_the_way_03.mp3, vo_on_the_way_04.mp3 | male tank gunner shouting "On the way!" over intercom |
 | `vo_on_the_way_sabot` | voice | 1.5 s | ✅ vo_on_the_way_sabot_01.mp3, vo_on_the_way_sabot_02.mp3, vo_on_the_way_sabot_03.mp3, vo_on_the_way_sabot_04.mp3, vo_on_the_way_sabot_05.mp3 | male tank gunner shouting "Sabot, on the way!" over intercom (used instead of "On the way!" when firing sabot) |
-| `vo_on_the_way_heat` | voice | 1.5 s | ✅ vo_on_the_way_heat_01.mp3, vo_on_the_way_heat_02.mp3, vo_on_the_way_heat_03.mp3 | male tank gunner shouting "HEAT, on the way!" over intercom (used instead of "On the way!" when firing HEAT) |
+| `vo_on_the_way_heat` | voice | 1.5 s | ✅ vo_on_the_way_heat_01.mp3, vo_on_the_way_heat_02.mp3, vo_on_the_way_heat_03.mp3, vo_on_the_way_heat_04.mp3 | male tank gunner shouting "HEAT, on the way!" over intercom (used instead of "On the way!" when firing HEAT) |
 | `vo_on_the_way_he` | voice | 1.5 s | ✅ vo_on_the_way_he_01.mp3, vo_on_the_way_he_02.mp3, vo_on_the_way_he_03.mp3 | male tank gunner shouting "HE, on the way!" over intercom (used instead of "On the way!" when firing HE) |
-| `vo_target` | voice | 1 s | ✅ vo_target_01.mp3, vo_target_02.mp3, vo_target_03.mp3 | male tank commander over intercom: "Target! Cease fire." |
-| `vo_contact` | voice | 1.5 s | ✅ vo_contact_01.mp3, vo_contact_02.mp3, vo_contact_03.mp3 | male soldier on radio: "Contact front!", military radio filter, urgent |
-| `vo_hit` | voice | 1.2 s | ✅ vo_hit_01.mp3, vo_hit_02.mp3, vo_hit_03.mp3 | male tank crewman shouting "We're hit!" over intercom, urgent |
+| `vo_target` | voice | 1 s | ✅ vo_target_01.mp3, vo_target_02.mp3, vo_target_03.mp3, vo_target_04.mp3 | male tank commander over intercom: "Target! Cease fire." |
+| `vo_contact` | voice | 1.5 s | ✅ vo_contact_01.mp3, vo_contact_02.mp3, vo_contact_03.mp3, vo_contact_04.mp3 | male soldier on radio: "Contact front!", military radio filter, urgent |
+| `vo_hit` | voice | 1.2 s | ✅ vo_hit_01.mp3, vo_hit_02.mp3, vo_hit_03.mp3, vo_hit_04.mp3 | male tank crewman shouting "We're hit!" over intercom, urgent |
 | `vo_driver_move` | voice | 1.2 s | ✅ vo_driver_move_01.mp3, vo_driver_move_02.mp3, vo_driver_move_03.mp3, vo_driver_move_04.mp3, vo_driver_move_05.mp3, vo_driver_move_06.mp3, vo_driver_move_07.mp3, vo_driver_move_08.mp3, vo_driver_move_09.mp3 | male tank commander over intercom: "Driver, move out." |
 | `vo_driver_stop` | voice | 1 s | ✅ vo_driver_stop_01.mp3, vo_driver_stop_02.mp3, vo_driver_stop_03.mp3, vo_driver_stop_04.mp3, vo_driver_stop_05.mp3, vo_driver_stop_06.mp3, vo_driver_stop_07.mp3, vo_driver_stop_08.mp3, vo_driver_stop_09.mp3 | male tank commander over intercom: "Driver, stop." |
 | `vo_driver_back` | voice | 1.2 s | ✅ vo_driver_back_01.mp3, vo_driver_back_02.mp3, vo_driver_back_03.mp3, vo_driver_back_04.mp3 | male tank commander over intercom: "Driver, back up." |
@@ -306,7 +312,7 @@ is still what plays for the old use, but the new weapon only sounds like it unti
 | `vo_plt_speed` | voice | 1.5 s | ✅ vo_plt_speed_01.mp3, vo_plt_speed_02.mp3 | male tank platoon leader on military radio: "Platoon, pick up the pace." (when the platoon goes to full speed) |
 | `vo_wing_kill` | voice | 1.5 s | ✅ vo_wing_kill_01.mp3, vo_wing_kill_02.mp3, vo_wing_kill_03.mp3, vo_wing_kill_04.mp3 | male tank wingman on military radio, steady: "Sabre, target destroyed." (a wingman's kill) |
 | `vo_wing_hit` | voice | 2 s | ✅ vo_wing_hit_01.mp3, vo_wing_hit_02.mp3, vo_wing_hit_03.mp3, vo_wing_hit_04.mp3 | male tank wingman on military radio, urgent: "Sabre's hit. We're out of action." (a wingman knocked out) |
-| `vo_laser_on` | voice | 1.5 s | ✅ vo_laser_on_01.mp3, vo_laser_on_02.mp3, vo_laser_on_03.mp3, vo_laser_on_04.mp3, vo_laser_on_05.mp3 | tank commander on intercom, calm: "Laser on. Target marked." |
+| `vo_laser_on` | voice | 1.5 s | ✅ vo_laser_on_01.mp3, vo_laser_on_02.mp3, vo_laser_on_03.mp3, vo_laser_on_04.mp3, vo_laser_on_05.mp3, vo_laser_on_06.mp3, vo_laser_on_07.mp3, vo_laser_on_08.mp3, vo_laser_on_09.mp3 | tank commander on intercom, calm: "Laser on. Target marked." |
 | `vo_arty_request` | voice | 3.5 s | ✅ vo_arty_request_01.mp3, vo_arty_request_02.mp3, vo_arty_request_03.mp3, vo_arty_request_04.mp3 | tank commander on military radio: "Steel, Red One. Fire mission, target marked by laser, over." |
 | `vo_arty_ack` | voice | 3 s | ✅ vo_arty_ack_01.mp3, vo_arty_ack_02.mp3, vo_arty_ack_03.mp3, vo_arty_ack_04.mp3 | artillery radio operator on military radio, flat and calm: "Red One, Steel. Fire mission, copy. Stand by." |
 | `vo_arty_shot` | voice | 1.5 s | ✅ vo_arty_shot_01.mp3, vo_arty_shot_02.mp3, vo_arty_shot_03.mp3 | artillery radio operator on military radio: "Shot, over." (the guns have fired) |
@@ -403,6 +409,12 @@ is still what plays for the old use, but the new weapon only sounds like it unti
 | `avlb_launch` | one-shot | 6 s | placeholder | an armoured bridge-launching vehicle unfolding its scissor bridge: a loud hydraulic whine rising and falling, heavy steel hinges groaning, chains and clanks, diesel engine idling under it, outdoors, close |
 | `bridge_clank` | one-shot | 2 s | placeholder | a huge steel military bridge section set down onto stone, a deep heavy metallic clang and thud, a rattle of steel, short ring, outdoors, close |
 | `vo_avlb_coming` | voice | 3 s | placeholder | male soldier on military radio: "Bridge layer coming up the road behind you. Keep their heads down!", radio filter |
+| `vo_enemy_wavering` | voice | 2.5 s | placeholder | male US Army tank commander over intercom, focused: "They're wavering. Keep the pressure on!" |
+| `vo_enemy_breaking` | voice | 2.5 s | placeholder | male US Army tank commander over intercom, excited: "They're breaking! The enemy is running!" |
+| `vo_enemy_pulling_back` | voice | 2 s | placeholder | male soldier on military radio: "Enemy armour is pulling back!", radio filter |
+| `vo_enemy_surrender_vehicle` | voice | 3.5 s | placeholder | male soldier on military radio, urgent: "White flag! The crew is surrendering! Cease fire on that vehicle!", radio filter |
+| `vo_enemy_surrender` | voice | 3 s | placeholder | male soldier on military radio, urgent: "Hands up out there! Infantry surrendering! Check your fire!", radio filter |
+| `vo_check_fire_pow` | voice | 2.5 s | placeholder | male US Army officer on military radio, shouting, angry: "Cease fire! Cease fire! They were surrendering!", radio filter |
 | `civ_laugh_m` | one-shot | 1.5 s | placeholder | man laughing heartily at a joke, outdoors in a street, no words |
 | `civ_laugh_f` | one-shot | 1.5 s | placeholder | woman laughing warmly, outdoors in a street, no words |
 | `civ_laugh_kid` | one-shot | 1.5 s | placeholder | children giggling and laughing while playing, outdoors, no words |
@@ -476,52 +488,52 @@ is still what plays for the old use, but the new weapon only sounds like it unti
 | `vo_bearing_080` | voice | 1.8 s | ✅ vo_bearing_080_01.mp3, vo_bearing_080_02.mp3, vo_bearing_080_03.mp3, vo_bearing_080_04.mp3, vo_bearing_080_05.mp3 | male US Army tank commander over intercom, urgent and clipped: "Bearing zero-eight-zero!" (said straight after "Contact front!": which way the enemy fire came from, in degrees) |
 | `vo_bearing_085` | voice | 1.8 s | ✅ vo_bearing_085_01.mp3, vo_bearing_085_02.mp3, vo_bearing_085_03.mp3, vo_bearing_085_04.mp3, vo_bearing_085_05.mp3 | male US Army tank commander over intercom, urgent and clipped: "Bearing zero-eight-five!" (said straight after "Contact front!": which way the enemy fire came from, in degrees) |
 | `vo_bearing_090` | voice | 1.8 s | ✅ vo_bearing_090_01.mp3, vo_bearing_090_02.mp3, vo_bearing_090_03.mp3, vo_bearing_090_04.mp3, vo_bearing_090_05.mp3 | male US Army tank commander over intercom, urgent and clipped: "Bearing zero-niner-zero!" (said straight after "Contact front!": which way the enemy fire came from, in degrees) |
-| `vo_bearing_095` | voice | 1.8 s | placeholder | male US Army tank commander over intercom, urgent and clipped: "Bearing zero-niner-five!" (said straight after "Contact front!": which way the enemy fire came from, in degrees) |
+| `vo_bearing_095` | voice | 1.8 s | ✅ vo_bearing_095_01.mp3, vo_bearing_095_02.mp3, vo_bearing_095_03.mp3, vo_bearing_095_04.mp3, vo_bearing_095_05.mp3 | male US Army tank commander over intercom, urgent and clipped: "Bearing zero-niner-five!" (said straight after "Contact front!": which way the enemy fire came from, in degrees) |
 | `vo_bearing_100` | voice | 1.8 s | ✅ vo_bearing_100_01.mp3, vo_bearing_100_02.mp3, vo_bearing_100_03.mp3, vo_bearing_100_04.mp3, vo_bearing_100_05.mp3 | male US Army tank commander over intercom, urgent and clipped: "Bearing one-zero-zero!" (said straight after "Contact front!": which way the enemy fire came from, in degrees) |
-| `vo_bearing_105` | voice | 1.8 s | placeholder | male US Army tank commander over intercom, urgent and clipped: "Bearing one-zero-five!" (said straight after "Contact front!": which way the enemy fire came from, in degrees) |
-| `vo_bearing_110` | voice | 1.8 s | placeholder | male US Army tank commander over intercom, urgent and clipped: "Bearing one-one-zero!" (said straight after "Contact front!": which way the enemy fire came from, in degrees) |
-| `vo_bearing_115` | voice | 1.8 s | placeholder | male US Army tank commander over intercom, urgent and clipped: "Bearing one-one-five!" (said straight after "Contact front!": which way the enemy fire came from, in degrees) |
-| `vo_bearing_120` | voice | 1.8 s | placeholder | male US Army tank commander over intercom, urgent and clipped: "Bearing one-two-zero!" (said straight after "Contact front!": which way the enemy fire came from, in degrees) |
-| `vo_bearing_125` | voice | 1.8 s | placeholder | male US Army tank commander over intercom, urgent and clipped: "Bearing one-two-five!" (said straight after "Contact front!": which way the enemy fire came from, in degrees) |
-| `vo_bearing_130` | voice | 1.8 s | placeholder | male US Army tank commander over intercom, urgent and clipped: "Bearing one-three-zero!" (said straight after "Contact front!": which way the enemy fire came from, in degrees) |
-| `vo_bearing_135` | voice | 1.8 s | placeholder | male US Army tank commander over intercom, urgent and clipped: "Bearing one-three-five!" (said straight after "Contact front!": which way the enemy fire came from, in degrees) |
-| `vo_bearing_140` | voice | 1.8 s | placeholder | male US Army tank commander over intercom, urgent and clipped: "Bearing one-four-zero!" (said straight after "Contact front!": which way the enemy fire came from, in degrees) |
-| `vo_bearing_145` | voice | 1.8 s | placeholder | male US Army tank commander over intercom, urgent and clipped: "Bearing one-four-five!" (said straight after "Contact front!": which way the enemy fire came from, in degrees) |
-| `vo_bearing_150` | voice | 1.8 s | placeholder | male US Army tank commander over intercom, urgent and clipped: "Bearing one-five-zero!" (said straight after "Contact front!": which way the enemy fire came from, in degrees) |
-| `vo_bearing_155` | voice | 1.8 s | placeholder | male US Army tank commander over intercom, urgent and clipped: "Bearing one-five-five!" (said straight after "Contact front!": which way the enemy fire came from, in degrees) |
-| `vo_bearing_160` | voice | 1.8 s | placeholder | male US Army tank commander over intercom, urgent and clipped: "Bearing one-six-zero!" (said straight after "Contact front!": which way the enemy fire came from, in degrees) |
-| `vo_bearing_165` | voice | 1.8 s | placeholder | male US Army tank commander over intercom, urgent and clipped: "Bearing one-six-five!" (said straight after "Contact front!": which way the enemy fire came from, in degrees) |
-| `vo_bearing_170` | voice | 1.8 s | placeholder | male US Army tank commander over intercom, urgent and clipped: "Bearing one-seven-zero!" (said straight after "Contact front!": which way the enemy fire came from, in degrees) |
-| `vo_bearing_175` | voice | 1.8 s | placeholder | male US Army tank commander over intercom, urgent and clipped: "Bearing one-seven-five!" (said straight after "Contact front!": which way the enemy fire came from, in degrees) |
-| `vo_bearing_180` | voice | 1.8 s | placeholder | male US Army tank commander over intercom, urgent and clipped: "Bearing one-eight-zero!" (said straight after "Contact front!": which way the enemy fire came from, in degrees) |
-| `vo_bearing_185` | voice | 1.8 s | placeholder | male US Army tank commander over intercom, urgent and clipped: "Bearing one-eight-five!" (said straight after "Contact front!": which way the enemy fire came from, in degrees) |
-| `vo_bearing_190` | voice | 1.8 s | placeholder | male US Army tank commander over intercom, urgent and clipped: "Bearing one-niner-zero!" (said straight after "Contact front!": which way the enemy fire came from, in degrees) |
-| `vo_bearing_195` | voice | 1.8 s | placeholder | male US Army tank commander over intercom, urgent and clipped: "Bearing one-niner-five!" (said straight after "Contact front!": which way the enemy fire came from, in degrees) |
-| `vo_bearing_200` | voice | 1.8 s | placeholder | male US Army tank commander over intercom, urgent and clipped: "Bearing two-zero-zero!" (said straight after "Contact front!": which way the enemy fire came from, in degrees) |
-| `vo_bearing_205` | voice | 1.8 s | placeholder | male US Army tank commander over intercom, urgent and clipped: "Bearing two-zero-five!" (said straight after "Contact front!": which way the enemy fire came from, in degrees) |
-| `vo_bearing_210` | voice | 1.8 s | placeholder | male US Army tank commander over intercom, urgent and clipped: "Bearing two-one-zero!" (said straight after "Contact front!": which way the enemy fire came from, in degrees) |
-| `vo_bearing_215` | voice | 1.8 s | placeholder | male US Army tank commander over intercom, urgent and clipped: "Bearing two-one-five!" (said straight after "Contact front!": which way the enemy fire came from, in degrees) |
-| `vo_bearing_220` | voice | 1.8 s | placeholder | male US Army tank commander over intercom, urgent and clipped: "Bearing two-two-zero!" (said straight after "Contact front!": which way the enemy fire came from, in degrees) |
-| `vo_bearing_225` | voice | 1.8 s | placeholder | male US Army tank commander over intercom, urgent and clipped: "Bearing two-two-five!" (said straight after "Contact front!": which way the enemy fire came from, in degrees) |
-| `vo_bearing_230` | voice | 1.8 s | placeholder | male US Army tank commander over intercom, urgent and clipped: "Bearing two-three-zero!" (said straight after "Contact front!": which way the enemy fire came from, in degrees) |
-| `vo_bearing_235` | voice | 1.8 s | placeholder | male US Army tank commander over intercom, urgent and clipped: "Bearing two-three-five!" (said straight after "Contact front!": which way the enemy fire came from, in degrees) |
-| `vo_bearing_240` | voice | 1.8 s | placeholder | male US Army tank commander over intercom, urgent and clipped: "Bearing two-four-zero!" (said straight after "Contact front!": which way the enemy fire came from, in degrees) |
-| `vo_bearing_245` | voice | 1.8 s | placeholder | male US Army tank commander over intercom, urgent and clipped: "Bearing two-four-five!" (said straight after "Contact front!": which way the enemy fire came from, in degrees) |
-| `vo_bearing_250` | voice | 1.8 s | placeholder | male US Army tank commander over intercom, urgent and clipped: "Bearing two-five-zero!" (said straight after "Contact front!": which way the enemy fire came from, in degrees) |
-| `vo_bearing_255` | voice | 1.8 s | placeholder | male US Army tank commander over intercom, urgent and clipped: "Bearing two-five-five!" (said straight after "Contact front!": which way the enemy fire came from, in degrees) |
-| `vo_bearing_260` | voice | 1.8 s | placeholder | male US Army tank commander over intercom, urgent and clipped: "Bearing two-six-zero!" (said straight after "Contact front!": which way the enemy fire came from, in degrees) |
-| `vo_bearing_265` | voice | 1.8 s | placeholder | male US Army tank commander over intercom, urgent and clipped: "Bearing two-six-five!" (said straight after "Contact front!": which way the enemy fire came from, in degrees) |
-| `vo_bearing_270` | voice | 1.8 s | placeholder | male US Army tank commander over intercom, urgent and clipped: "Bearing two-seven-zero!" (said straight after "Contact front!": which way the enemy fire came from, in degrees) |
-| `vo_bearing_275` | voice | 1.8 s | placeholder | male US Army tank commander over intercom, urgent and clipped: "Bearing two-seven-five!" (said straight after "Contact front!": which way the enemy fire came from, in degrees) |
-| `vo_bearing_280` | voice | 1.8 s | placeholder | male US Army tank commander over intercom, urgent and clipped: "Bearing two-eight-zero!" (said straight after "Contact front!": which way the enemy fire came from, in degrees) |
-| `vo_bearing_285` | voice | 1.8 s | placeholder | male US Army tank commander over intercom, urgent and clipped: "Bearing two-eight-five!" (said straight after "Contact front!": which way the enemy fire came from, in degrees) |
-| `vo_bearing_290` | voice | 1.8 s | placeholder | male US Army tank commander over intercom, urgent and clipped: "Bearing two-niner-zero!" (said straight after "Contact front!": which way the enemy fire came from, in degrees) |
-| `vo_bearing_295` | voice | 1.8 s | placeholder | male US Army tank commander over intercom, urgent and clipped: "Bearing two-niner-five!" (said straight after "Contact front!": which way the enemy fire came from, in degrees) |
-| `vo_bearing_300` | voice | 1.8 s | placeholder | male US Army tank commander over intercom, urgent and clipped: "Bearing three-zero-zero!" (said straight after "Contact front!": which way the enemy fire came from, in degrees) |
-| `vo_bearing_305` | voice | 1.8 s | placeholder | male US Army tank commander over intercom, urgent and clipped: "Bearing three-zero-five!" (said straight after "Contact front!": which way the enemy fire came from, in degrees) |
-| `vo_bearing_310` | voice | 1.8 s | placeholder | male US Army tank commander over intercom, urgent and clipped: "Bearing three-one-zero!" (said straight after "Contact front!": which way the enemy fire came from, in degrees) |
-| `vo_bearing_315` | voice | 1.8 s | placeholder | male US Army tank commander over intercom, urgent and clipped: "Bearing three-one-five!" (said straight after "Contact front!": which way the enemy fire came from, in degrees) |
-| `vo_bearing_320` | voice | 1.8 s | placeholder | male US Army tank commander over intercom, urgent and clipped: "Bearing three-two-zero!" (said straight after "Contact front!": which way the enemy fire came from, in degrees) |
+| `vo_bearing_105` | voice | 1.8 s | ✅ vo_bearing_105_01.mp3, vo_bearing_105_02.mp3, vo_bearing_105_03.mp3, vo_bearing_105_04.mp3, vo_bearing_105_05.mp3 | male US Army tank commander over intercom, urgent and clipped: "Bearing one-zero-five!" (said straight after "Contact front!": which way the enemy fire came from, in degrees) |
+| `vo_bearing_110` | voice | 1.8 s | ✅ vo_bearing_110_01.mp3, vo_bearing_110_02.mp3, vo_bearing_110_03.mp3, vo_bearing_110_04.mp3, vo_bearing_110_05.mp3 | male US Army tank commander over intercom, urgent and clipped: "Bearing one-one-zero!" (said straight after "Contact front!": which way the enemy fire came from, in degrees) |
+| `vo_bearing_115` | voice | 1.8 s | ✅ vo_bearing_115_01.mp3, vo_bearing_115_02.mp3, vo_bearing_115_03.mp3, vo_bearing_115_04.mp3, vo_bearing_115_05.mp3 | male US Army tank commander over intercom, urgent and clipped: "Bearing one-one-five!" (said straight after "Contact front!": which way the enemy fire came from, in degrees) |
+| `vo_bearing_120` | voice | 1.8 s | ✅ vo_bearing_120_01.mp3, vo_bearing_120_02.mp3, vo_bearing_120_03.mp3, vo_bearing_120_04.mp3, vo_bearing_120_05.mp3 | male US Army tank commander over intercom, urgent and clipped: "Bearing one-two-zero!" (said straight after "Contact front!": which way the enemy fire came from, in degrees) |
+| `vo_bearing_125` | voice | 1.8 s | ✅ vo_bearing_125_01.mp3, vo_bearing_125_02.mp3, vo_bearing_125_03.mp3, vo_bearing_125_04.mp3, vo_bearing_125_05.mp3 | male US Army tank commander over intercom, urgent and clipped: "Bearing one-two-five!" (said straight after "Contact front!": which way the enemy fire came from, in degrees) |
+| `vo_bearing_130` | voice | 1.8 s | ✅ vo_bearing_130_01.mp3, vo_bearing_130_02.mp3, vo_bearing_130_03.mp3, vo_bearing_130_04.mp3, vo_bearing_130_05.mp3 | male US Army tank commander over intercom, urgent and clipped: "Bearing one-three-zero!" (said straight after "Contact front!": which way the enemy fire came from, in degrees) |
+| `vo_bearing_135` | voice | 1.8 s | ✅ vo_bearing_135_01.mp3, vo_bearing_135_02.mp3, vo_bearing_135_03.mp3, vo_bearing_135_04.mp3, vo_bearing_135_05.mp3 | male US Army tank commander over intercom, urgent and clipped: "Bearing one-three-five!" (said straight after "Contact front!": which way the enemy fire came from, in degrees) |
+| `vo_bearing_140` | voice | 1.8 s | ✅ vo_bearing_140_01.mp3, vo_bearing_140_02.mp3, vo_bearing_140_03.mp3, vo_bearing_140_04.mp3, vo_bearing_140_05.mp3 | male US Army tank commander over intercom, urgent and clipped: "Bearing one-four-zero!" (said straight after "Contact front!": which way the enemy fire came from, in degrees) |
+| `vo_bearing_145` | voice | 1.8 s | ✅ vo_bearing_145_01.mp3, vo_bearing_145_02.mp3, vo_bearing_145_03.mp3, vo_bearing_145_04.mp3, vo_bearing_145_05.mp3 | male US Army tank commander over intercom, urgent and clipped: "Bearing one-four-five!" (said straight after "Contact front!": which way the enemy fire came from, in degrees) |
+| `vo_bearing_150` | voice | 1.8 s | ✅ vo_bearing_150_01.mp3, vo_bearing_150_02.mp3, vo_bearing_150_03.mp3, vo_bearing_150_04.mp3, vo_bearing_150_05.mp3 | male US Army tank commander over intercom, urgent and clipped: "Bearing one-five-zero!" (said straight after "Contact front!": which way the enemy fire came from, in degrees) |
+| `vo_bearing_155` | voice | 1.8 s | ✅ vo_bearing_155_01.mp3, vo_bearing_155_02.mp3, vo_bearing_155_03.mp3, vo_bearing_155_04.mp3, vo_bearing_155_05.mp3 | male US Army tank commander over intercom, urgent and clipped: "Bearing one-five-five!" (said straight after "Contact front!": which way the enemy fire came from, in degrees) |
+| `vo_bearing_160` | voice | 1.8 s | ✅ vo_bearing_160_01.mp3, vo_bearing_160_02.mp3, vo_bearing_160_03.mp3, vo_bearing_160_04.mp3, vo_bearing_160_05.mp3 | male US Army tank commander over intercom, urgent and clipped: "Bearing one-six-zero!" (said straight after "Contact front!": which way the enemy fire came from, in degrees) |
+| `vo_bearing_165` | voice | 1.8 s | ✅ vo_bearing_165_01.mp3, vo_bearing_165_02.mp3, vo_bearing_165_03.mp3, vo_bearing_165_04.mp3, vo_bearing_165_05.mp3 | male US Army tank commander over intercom, urgent and clipped: "Bearing one-six-five!" (said straight after "Contact front!": which way the enemy fire came from, in degrees) |
+| `vo_bearing_170` | voice | 1.8 s | ✅ vo_bearing_170_01.mp3, vo_bearing_170_02.mp3, vo_bearing_170_03.mp3, vo_bearing_170_04.mp3, vo_bearing_170_05.mp3 | male US Army tank commander over intercom, urgent and clipped: "Bearing one-seven-zero!" (said straight after "Contact front!": which way the enemy fire came from, in degrees) |
+| `vo_bearing_175` | voice | 1.8 s | ✅ vo_bearing_175_01.mp3, vo_bearing_175_02.mp3, vo_bearing_175_03.mp3, vo_bearing_175_04.mp3, vo_bearing_175_05.mp3 | male US Army tank commander over intercom, urgent and clipped: "Bearing one-seven-five!" (said straight after "Contact front!": which way the enemy fire came from, in degrees) |
+| `vo_bearing_180` | voice | 1.8 s | ✅ vo_bearing_180_01.mp3, vo_bearing_180_02.mp3, vo_bearing_180_03.mp3, vo_bearing_180_04.mp3, vo_bearing_180_05.mp3 | male US Army tank commander over intercom, urgent and clipped: "Bearing one-eight-zero!" (said straight after "Contact front!": which way the enemy fire came from, in degrees) |
+| `vo_bearing_185` | voice | 1.8 s | ✅ vo_bearing_185_01.mp3, vo_bearing_185_02.mp3, vo_bearing_185_03.mp3, vo_bearing_185_04.mp3, vo_bearing_185_05.mp3 | male US Army tank commander over intercom, urgent and clipped: "Bearing one-eight-five!" (said straight after "Contact front!": which way the enemy fire came from, in degrees) |
+| `vo_bearing_190` | voice | 1.8 s | ✅ vo_bearing_190_01.mp3, vo_bearing_190_02.mp3, vo_bearing_190_03.mp3, vo_bearing_190_04.mp3, vo_bearing_190_05.mp3 | male US Army tank commander over intercom, urgent and clipped: "Bearing one-niner-zero!" (said straight after "Contact front!": which way the enemy fire came from, in degrees) |
+| `vo_bearing_195` | voice | 1.8 s | ✅ vo_bearing_195_01.mp3, vo_bearing_195_02.mp3, vo_bearing_195_03.mp3, vo_bearing_195_04.mp3, vo_bearing_195_05.mp3 | male US Army tank commander over intercom, urgent and clipped: "Bearing one-niner-five!" (said straight after "Contact front!": which way the enemy fire came from, in degrees) |
+| `vo_bearing_200` | voice | 1.8 s | ✅ vo_bearing_200_01.mp3, vo_bearing_200_02.mp3, vo_bearing_200_03.mp3, vo_bearing_200_04.mp3, vo_bearing_200_05.mp3 | male US Army tank commander over intercom, urgent and clipped: "Bearing two-zero-zero!" (said straight after "Contact front!": which way the enemy fire came from, in degrees) |
+| `vo_bearing_205` | voice | 1.8 s | ✅ vo_bearing_205_01.mp3, vo_bearing_205_02.mp3, vo_bearing_205_03.mp3, vo_bearing_205_04.mp3, vo_bearing_205_05.mp3 | male US Army tank commander over intercom, urgent and clipped: "Bearing two-zero-five!" (said straight after "Contact front!": which way the enemy fire came from, in degrees) |
+| `vo_bearing_210` | voice | 1.8 s | ✅ vo_bearing_210_01.mp3, vo_bearing_210_02.mp3, vo_bearing_210_03.mp3, vo_bearing_210_04.mp3, vo_bearing_210_05.mp3 | male US Army tank commander over intercom, urgent and clipped: "Bearing two-one-zero!" (said straight after "Contact front!": which way the enemy fire came from, in degrees) |
+| `vo_bearing_215` | voice | 1.8 s | ✅ vo_bearing_215_01.mp3, vo_bearing_215_02.mp3, vo_bearing_215_03.mp3, vo_bearing_215_04.mp3, vo_bearing_215_05.mp3 | male US Army tank commander over intercom, urgent and clipped: "Bearing two-one-five!" (said straight after "Contact front!": which way the enemy fire came from, in degrees) |
+| `vo_bearing_220` | voice | 1.8 s | ✅ vo_bearing_220_01.mp3, vo_bearing_220_02.mp3, vo_bearing_220_03.mp3, vo_bearing_220_04.mp3, vo_bearing_220_05.mp3 | male US Army tank commander over intercom, urgent and clipped: "Bearing two-two-zero!" (said straight after "Contact front!": which way the enemy fire came from, in degrees) |
+| `vo_bearing_225` | voice | 1.8 s | ✅ vo_bearing_225_01.mp3, vo_bearing_225_02.mp3, vo_bearing_225_03.mp3, vo_bearing_225_04.mp3, vo_bearing_225_05.mp3 | male US Army tank commander over intercom, urgent and clipped: "Bearing two-two-five!" (said straight after "Contact front!": which way the enemy fire came from, in degrees) |
+| `vo_bearing_230` | voice | 1.8 s | ✅ vo_bearing_230_01.mp3, vo_bearing_230_02.mp3, vo_bearing_230_03.mp3, vo_bearing_230_04.mp3, vo_bearing_230_05.mp3 | male US Army tank commander over intercom, urgent and clipped: "Bearing two-three-zero!" (said straight after "Contact front!": which way the enemy fire came from, in degrees) |
+| `vo_bearing_235` | voice | 1.8 s | ✅ vo_bearing_235_01.mp3, vo_bearing_235_02.mp3, vo_bearing_235_03.mp3, vo_bearing_235_04.mp3, vo_bearing_235_05.mp3 | male US Army tank commander over intercom, urgent and clipped: "Bearing two-three-five!" (said straight after "Contact front!": which way the enemy fire came from, in degrees) |
+| `vo_bearing_240` | voice | 1.8 s | ✅ vo_bearing_240_01.mp3, vo_bearing_240_02.mp3, vo_bearing_240_03.mp3, vo_bearing_240_04.mp3, vo_bearing_240_05.mp3 | male US Army tank commander over intercom, urgent and clipped: "Bearing two-four-zero!" (said straight after "Contact front!": which way the enemy fire came from, in degrees) |
+| `vo_bearing_245` | voice | 1.8 s | ✅ vo_bearing_245_01.mp3, vo_bearing_245_02.mp3, vo_bearing_245_03.mp3, vo_bearing_245_04.mp3, vo_bearing_245_05.mp3 | male US Army tank commander over intercom, urgent and clipped: "Bearing two-four-five!" (said straight after "Contact front!": which way the enemy fire came from, in degrees) |
+| `vo_bearing_250` | voice | 1.8 s | ✅ vo_bearing_250_01.mp3, vo_bearing_250_02.mp3, vo_bearing_250_03.mp3, vo_bearing_250_04.mp3, vo_bearing_250_05.mp3 | male US Army tank commander over intercom, urgent and clipped: "Bearing two-five-zero!" (said straight after "Contact front!": which way the enemy fire came from, in degrees) |
+| `vo_bearing_255` | voice | 1.8 s | ✅ vo_bearing_255_01.mp3, vo_bearing_255_02.mp3, vo_bearing_255_03.mp3, vo_bearing_255_04.mp3, vo_bearing_255_05.mp3 | male US Army tank commander over intercom, urgent and clipped: "Bearing two-five-five!" (said straight after "Contact front!": which way the enemy fire came from, in degrees) |
+| `vo_bearing_260` | voice | 1.8 s | ✅ vo_bearing_260_01.mp3, vo_bearing_260_02.mp3, vo_bearing_260_03.mp3, vo_bearing_260_04.mp3, vo_bearing_260_05.mp3 | male US Army tank commander over intercom, urgent and clipped: "Bearing two-six-zero!" (said straight after "Contact front!": which way the enemy fire came from, in degrees) |
+| `vo_bearing_265` | voice | 1.8 s | ✅ vo_bearing_265_01.mp3, vo_bearing_265_02.mp3, vo_bearing_265_03.mp3, vo_bearing_265_04.mp3, vo_bearing_265_05.mp3 | male US Army tank commander over intercom, urgent and clipped: "Bearing two-six-five!" (said straight after "Contact front!": which way the enemy fire came from, in degrees) |
+| `vo_bearing_270` | voice | 1.8 s | ✅ vo_bearing_270_01.mp3, vo_bearing_270_02.mp3, vo_bearing_270_03.mp3, vo_bearing_270_04.mp3, vo_bearing_270_05.mp3 | male US Army tank commander over intercom, urgent and clipped: "Bearing two-seven-zero!" (said straight after "Contact front!": which way the enemy fire came from, in degrees) |
+| `vo_bearing_275` | voice | 1.8 s | ✅ vo_bearing_275_01.mp3, vo_bearing_275_02.mp3, vo_bearing_275_03.mp3, vo_bearing_275_04.mp3, vo_bearing_275_05.mp3 | male US Army tank commander over intercom, urgent and clipped: "Bearing two-seven-five!" (said straight after "Contact front!": which way the enemy fire came from, in degrees) |
+| `vo_bearing_280` | voice | 1.8 s | ✅ vo_bearing_280_01.mp3, vo_bearing_280_02.mp3, vo_bearing_280_03.mp3, vo_bearing_280_04.mp3, vo_bearing_280_05.mp3 | male US Army tank commander over intercom, urgent and clipped: "Bearing two-eight-zero!" (said straight after "Contact front!": which way the enemy fire came from, in degrees) |
+| `vo_bearing_285` | voice | 1.8 s | ✅ vo_bearing_285_01.mp3, vo_bearing_285_02.mp3, vo_bearing_285_03.mp3, vo_bearing_285_04.mp3, vo_bearing_285_05.mp3 | male US Army tank commander over intercom, urgent and clipped: "Bearing two-eight-five!" (said straight after "Contact front!": which way the enemy fire came from, in degrees) |
+| `vo_bearing_290` | voice | 1.8 s | ✅ vo_bearing_290_01.mp3, vo_bearing_290_02.mp3, vo_bearing_290_03.mp3, vo_bearing_290_04.mp3, vo_bearing_290_05.mp3 | male US Army tank commander over intercom, urgent and clipped: "Bearing two-niner-zero!" (said straight after "Contact front!": which way the enemy fire came from, in degrees) |
+| `vo_bearing_295` | voice | 1.8 s | ✅ vo_bearing_295_01.mp3, vo_bearing_295_02.mp3, vo_bearing_295_03.mp3, vo_bearing_295_04.mp3, vo_bearing_295_05.mp3 | male US Army tank commander over intercom, urgent and clipped: "Bearing two-niner-five!" (said straight after "Contact front!": which way the enemy fire came from, in degrees) |
+| `vo_bearing_300` | voice | 1.8 s | ✅ vo_bearing_300_01.mp3, vo_bearing_300_02.mp3, vo_bearing_300_03.mp3, vo_bearing_300_04.mp3, vo_bearing_300_05.mp3 | male US Army tank commander over intercom, urgent and clipped: "Bearing three-zero-zero!" (said straight after "Contact front!": which way the enemy fire came from, in degrees) |
+| `vo_bearing_305` | voice | 1.8 s | ✅ vo_bearing_305_01.mp3, vo_bearing_305_02.mp3, vo_bearing_305_03.mp3, vo_bearing_305_04.mp3, vo_bearing_305_05.mp3 | male US Army tank commander over intercom, urgent and clipped: "Bearing three-zero-five!" (said straight after "Contact front!": which way the enemy fire came from, in degrees) |
+| `vo_bearing_310` | voice | 1.8 s | ✅ vo_bearing_310_01.mp3, vo_bearing_310_02.mp3, vo_bearing_310_03.mp3, vo_bearing_310_04.mp3, vo_bearing_310_05.mp3 | male US Army tank commander over intercom, urgent and clipped: "Bearing three-one-zero!" (said straight after "Contact front!": which way the enemy fire came from, in degrees) |
+| `vo_bearing_315` | voice | 1.8 s | ✅ vo_bearing_315_01.mp3, vo_bearing_315_02.mp3, vo_bearing_315_03.mp3, vo_bearing_315_04.mp3, vo_bearing_315_05.mp3 | male US Army tank commander over intercom, urgent and clipped: "Bearing three-one-five!" (said straight after "Contact front!": which way the enemy fire came from, in degrees) |
+| `vo_bearing_320` | voice | 1.8 s | ✅ vo_bearing_320_01.mp3, vo_bearing_320_02.mp3, vo_bearing_320_03.mp3, vo_bearing_320_04.mp3, vo_bearing_320_05.mp3 | male US Army tank commander over intercom, urgent and clipped: "Bearing three-two-zero!" (said straight after "Contact front!": which way the enemy fire came from, in degrees) |
 | `vo_bearing_325` | voice | 1.8 s | placeholder | male US Army tank commander over intercom, urgent and clipped: "Bearing three-two-five!" (said straight after "Contact front!": which way the enemy fire came from, in degrees) |
 | `vo_bearing_330` | voice | 1.8 s | placeholder | male US Army tank commander over intercom, urgent and clipped: "Bearing three-three-zero!" (said straight after "Contact front!": which way the enemy fire came from, in degrees) |
 | `vo_bearing_335` | voice | 1.8 s | placeholder | male US Army tank commander over intercom, urgent and clipped: "Bearing three-three-five!" (said straight after "Contact front!": which way the enemy fire came from, in degrees) |

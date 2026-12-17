@@ -1,5 +1,24 @@
 # Changelog
 
+## 0.76.0
+- The enemy has morale now. It starts from who you're fighting (Soviet regulars hold longest, then
+  the Balkan militias, Somali gunmen, and Iraqi conscripts break first) and falls with every man and
+  vehicle they lose, faster as their numbers shrink. Knocking out one of ours puts heart back in
+  them, and left alone they steady, up to what their remaining strength allows. The status line
+  shows it: ENEMY STEADY, SHAKEN, WAVERING or BROKEN.
+- Soundly beaten, they stop fighting to the last:
+  - Shaken crews break contact: smoke, then back the way they came at speed, gun still on you.
+    Shaken infantry run for it. Once they're well clear and out of sight, they've left the field.
+  - Broken and caught close under your guns, they give up. A crew stops, swings the gun to the
+    rear, puts up a white flag and climbs out with their hands up. Infantry drop their rifles and
+    kneel with their hands raised.
+- The surrendered are out of the fight: your platoon holds fire on them, and they don't count as
+  enemy left, so a beaten force can end a mission. Shooting a man who has surrendered is a war
+  crime (−300) and the radio will tell you so.
+- New radio and intercom calls (placeholders until recorded): the enemy wavering, breaking, armour
+  pulling back, white flags, and "cease fire, they were surrendering!"
+- More bearing calls are spoken: 225 to 320.
+
 ## 0.75.9
 - Fixed: the compass at the top of the screen cut off the bearing numbers in the gunner's sight
   (and the other stations). The tape now has a dark band behind it, shows bearings as three

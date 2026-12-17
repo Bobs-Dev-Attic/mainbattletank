@@ -27,6 +27,7 @@ import { Wildfire } from './wildfire.js';
 import { DustVeil } from './duststreaks.js';
 import { StormFX } from './stormfx.js';
 import { Sappers } from './sappers.js';
+import { EnemyMorale, waveFlag } from './enemymorale.js';
 import { Avlbs } from './avlb.js';
 import { TownLife } from './townlife.js';
 import { BridgeFX } from './bridgefx.js';
@@ -118,6 +119,7 @@ export class Game {
     this.town = new TownLife(this);
     this.bridgefx = new BridgeFX(this); this.bridgefx.setWorld(this.world);
     this.sappers = new Sappers(this);
+    this.redMorale = new EnemyMorale(this);
     this.avlbs = new Avlbs(this);
     this.bombcam = new BombCam(this);
     this.running = false; this.paused = false; this.ended = false;
@@ -441,6 +443,7 @@ export class Game {
     // the bridges whole again before the mission sets its scene (it may start with one down)
     this.bridgefx.reset();
     this.sappers.reset();
+    this.redMorale.reset();
     this.avlbs.reset();
     this.mission.setup(this);
     if (this.depots.length) {
@@ -556,6 +559,12 @@ export class Game {
   }
 
   /** Morale takes a knock (or a lift). */
+  /** Our fire killed men who had surrendered: a war crime. */
+  shotPow() {
+    this.kills.pow = (this.kills.pow || 0) + 1;
+    this.score -= 300; this.moraleHit(-0.05);
+    if (this.time - (this.roeAt ?? -99) > 8) { this.roeAt = this.time; this.radioCall('CEASE FIRE! CEASE FIRE! THEY WERE SURRENDERING!', 'vo_check_fire_pow'); }
+  }
   moraleHit(d) { this.morale = Math.max(0.1, Math.min(1, this.morale + d)); }
 
   /** The next tank of the platoon still fighting, after ours. */
@@ -659,10 +668,11 @@ export class Game {
     this.town.update(dt);
     this.bridgefx.update(dt);
     this.sappers.update(dt);
+    this.redMorale.update(dt);
     this.avlbs.update(dt);
     for (const d of this.depots) d.update(dt);
     this.fauna.update(dt);
-    for (const u of this.units) u.update(dt);
+    for (const u of this.units) { u.update(dt); if (u.flag) waveFlag(u, this.time); }
     for (const h of this.hinds) h.update(dt);
     for (const s of this.soldiers) s.update(dt);
     this.separate();
@@ -1259,8 +1269,10 @@ export class Game {
       }
       return;
     }
+    if (u.side === 'pow') { if (by && by.side === 'blue') this.shotPow(); return; } // they had given up
     if (u === this.player) { this.report('THE TANK IS KNOCKED OUT! BAIL OUT!', 'vo_knocked_out'); return; }
     if (u.side === 'red') {
+      this.redMorale.loss(u);
       if (u.kind === 'hind') this.radioCall('HIND DOWN! SPLASH ONE!', 'vo_hind_down');
       this.kills[u.kind] = (this.kills[u.kind] || 0) + 1;
       this.score += VALUE[u.kind];
@@ -1268,7 +1280,7 @@ export class Game {
       if (by === this.player) { this.score += 50; if (this.crew.designated === u) this.crew.designated = null; if (this.player.ai.forced === u) this.player.ai.forced = null; this.voice('vo_target'); }
       else if (by && by.side === 'blue' && !by.support) this.radioCall(`${by.name}: TARGET DESTROYED`, 'vo_wing_kill');
     } else if (u.side === 'blue') this.radioCall(`${u.name} IS HIT AND OUT OF ACTION!`, 'vo_wing_hit');
-    if (u.side === 'blue' && u.kind === 'abrams') this.moraleHit(u === this.player ? -0.15 : -0.12);
+    if (u.side === 'blue' && u.kind === 'abrams') { this.moraleHit(u === this.player ? -0.15 : -0.12); this.redMorale.gain(0.08); }
   }
 
   /** A round strikes a soldier. info: { dir, loc (where on him, 0 feet … 1 head), ammo, p }. */
@@ -1295,6 +1307,8 @@ export class Game {
       else this.radioCall('A SUPPORT SOLDIER IS DOWN!', null);
       return;
     }
+    if (s.side === 'pow') { if (by && by.side === 'blue') this.shotPow(); return; } // a prisoner
+    this.redMorale.loss(s);
     this.kills.soldier++;
     this.score += VALUE.soldier;
     if (by === this.player) this.score += 5;

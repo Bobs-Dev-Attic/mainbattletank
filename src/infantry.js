@@ -80,6 +80,10 @@ export function poseFor(state, o, out) {
       out[K.gunX] = o.rpg ? -0.9 : -0.3; out[K.gunY] = 0.2;
       add('spX', 0.6); add('hdX', -0.35 + Math.sin(t * 0.8 + sd[1] * 5) * 0.1); add('hdY', Math.sin(t * 0.5 + sd[2] * 5) * 0.4);
       break;
+    case 'surrender': // kneeling, upright, both hands high
+      set(KNEEL);
+      add('spX', -0.05); add('hdX', 0.1 + Math.sin(t * 0.6 + sd[0] * 6) * 0.05); add('hdY', Math.sin(t * 0.4 + sd[1] * 5) * 0.2);
+      break;
     case 'cower': // a civilian caught in it: squatting low, curled over, hands over the head
       set(KNEEL);
       add('spX', 0.95 + Math.sin(t * 5 + sd[0] * 6) * 0.03); add('hdX', 0.45); add('hdY', Math.sin(t * 0.9 + sd[1] * 5) * 0.15);
@@ -232,6 +236,7 @@ function unarmed(state, out, ph, t) {
       out[K.uaRX] = 0.05; out[K.uaRZ] = 0.08; out[K.faRX] = -0.2; break;
     case 'walk': out[K.uaLX] = -0.35 * s; out[K.uaRX] = 0.35 * s; out[K.uaLZ] = -0.08; out[K.uaRZ] = 0.08; out[K.faLX] = -0.3; out[K.faRX] = -0.3; break;
     case 'run': case 'crouchRun': out[K.uaLX] = -0.9 * s; out[K.uaRX] = 0.9 * s; out[K.uaLZ] = -0.15; out[K.uaRZ] = 0.15; out[K.faLX] = -1.3; out[K.faRX] = -1.3; break;
+    case 'surrender': out[K.uaLX] = -2.95 + Math.sin(t * 1.1) * 0.05; out[K.uaRX] = -2.95 + Math.sin(t * 1.3 + 1) * 0.05; out[K.uaLZ] = -0.3; out[K.uaRZ] = 0.3; out[K.faLX] = -0.35; out[K.faRX] = -0.35; break;
     case 'cower': out[K.uaLX] = -2.5; out[K.uaRX] = -2.5; out[K.uaLZ] = 0.55; out[K.uaRZ] = -0.55; out[K.faLX] = -2.1; out[K.faRX] = -2.1; break;
     case 'crouch': out[K.uaLX] = -0.7; out[K.uaRX] = -0.7; out[K.faLX] = -1.7; out[K.faRX] = -1.7; out[K.uaLZ] = 0.2; out[K.uaRZ] = -0.2; out[K.hdX] = 0.5; out[K.spX] = 0.8; break;
     case 'prone': case 'proneHide': case 'dive': out[K.uaLX] = -2.9; out[K.uaRX] = -2.9; out[K.faLX] = -1.6; out[K.faRX] = -1.6; out[K.hdX] = 0.1; break;
@@ -397,6 +402,7 @@ export class Soldier {
     if (this.air) this.fly(dt);
     else if (!this.alive) this.deadUpdate(dt);
     else if (this.inert) this.setState('stand'); // a practice target: it stands there
+    else if (this.surrendered) this.thinkPow(dt);
     else if (this.civ) this.thinkCiv(dt);
     else if (this.perch) this.thinkPerch(dt);
     else this.think(dt);
@@ -791,6 +797,33 @@ export class Soldier {
     this.state = s; this.blend = 0; this.blendDur = dur; this.curve = fall ? 1 : 0;
   }
 
+  /** He gives up: the rifle down, hands up. from: the vehicle he climbed out of (he steps clear of it
+   *  first). Out of the fight (side 'pow'): our guns leave him be (enemymorale.js). */
+  surrender(from) {
+    this.surrendered = true; this.side = 'pow';
+    this.target = null; this.cover = null; this.broken = false; this.routed = false;
+    this.bones.gun.visible = false;
+    this.setMode('surrender');
+    if (from && from.st) {
+      const dx = this.x - from.st.x, dz = this.z - from.st.z, l = Math.hypot(dx, dz) || 1;
+      this.dest = { x: this.x + dx / l * 3, z: this.z + dz / l * 3 };
+    } else this.dest = null;
+  }
+  /** A prisoner: kneels with his hands up, facing the nearest of our tanks; flinches at fire close by. */
+  thinkPow(dt) {
+    this.modeT += dt;
+    this.supp = Math.max(0, this.supp - dt * 0.5);
+    this.flinch = Math.max(0, this.flinch - dt * 4);
+    if (this.dest) { this.gait = 'walk'; this.move(dt); if (this.moving) return; this.dest = null; }
+    let near = null, bd = Infinity;
+    for (const u of this.game.units) if (u.alive && u.side === 'blue') { const d = Math.hypot(u.st.x - this.x, u.st.z - this.z); if (d < bd) { bd = d; near = u; } }
+    if (near && bd < 300) {
+      const want = Math.atan2(near.st.x - this.x, near.st.z - this.z);
+      this.heading += wrap(want - this.heading) * Math.min(1, dt * 2);
+    }
+    this.setState(this.supp > 2 ? 'cower' : 'surrender', 0.4);
+  }
+
   think(dt) {
     this.supp = Math.max(0, this.supp - dt * (this.mode === 'incover' ? 0.8 : 0.5));
     this.flinch = Math.max(0, this.flinch - dt * 4);
@@ -909,6 +942,8 @@ export class Soldier {
         }
         break;
       case 'flee':
+        // routed (enemymorale.js): he keeps going, away from us, until he's clear of the field
+        if (this.routed && (!this.dest || this.modeT > 9)) { this.fallBack(); this.brokenT = 1e9; this.gait = 'run'; break; }
         this.gait = this.broken && this.supp > 3 ? 'crouchRun' : 'run';
         if (!this.dest || this.modeT > (this.broken ? 10 : 4)) this.seekCover();
         break;
@@ -937,11 +972,11 @@ export class Soldier {
   /** Look for a vehicle to shoot at. */
   scan() {
     const g = this.game;
-    if (this.holdFire) { this.target = null; return; } // lying in ambush
+    if (this.holdFire || this.routed) { this.target = null; return; } // lying in ambush, or running for it
     const reach = this.rpg ? 450 : this.mg ? 800 : 600;
     let best = null, bd = reach;
     for (const u of g.units) {
-      if (!u.alive || u.side === this.side || u.side === 'civ' || u.inert) continue;
+      if (!u.alive || u.side === this.side || u.side === 'civ' || u.surrendered || u.inert) continue;
       const d = Math.hypot(u.st.x - this.x, u.st.z - this.z);
       if (d < bd && g.seen(u, d, this.side, reach) && lineOfSight(this.ex, this.ey, this.ez, u.st.x, u.st.y + 1.5, u.st.z) && !g.smoke.blocks(this.x, this.z, u.st.x, u.st.z)) { best = u; bd = d; }
     }
@@ -1285,7 +1320,7 @@ export class Soldier {
   // ---- the figure ---------------------------------------------------------------------------------
 
   animate(dt) {
-    const o = { ph: this.ph, t: this.t, throwP: this.throwP, aim: this.aimPitch, rpg: this.rpg, seed: this.seed, lie: this.lie, dead: !this.alive, unarmed: this.civ, elder: this.persona && this.persona.age === 'elder' };
+    const o = { ph: this.ph, t: this.t, throwP: this.throwP, aim: this.aimPitch, rpg: this.rpg, seed: this.seed, lie: this.lie, dead: !this.alive, unarmed: this.civ || this.surrendered, elder: this.persona && this.persona.age === 'elder' };
     poseFor(this.state, o, this.goal);
     this.blend = Math.min(1, this.blend + dt / this.blendDur);
     const w = this.curve ? this.blend * this.blend : smooth(this.blend);
