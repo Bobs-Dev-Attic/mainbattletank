@@ -159,11 +159,11 @@ is still what plays for the old use, but the new weapon only sounds like it unti
 | `hind_rotor` | 0.25.0 | `heli_rotor` | needs a recording |
 | `vo_pass_more` | 0.24.0 | nothing (silent, the words show on screen) | needs a recording |
 | `vo_pass_contact` | 0.24.0 | nothing (silent, the words show on screen) | needs a recording |
-| `vo_bridge_held` | 0.24.0 | nothing (silent, the words show on screen) | needs a recording |
-| `vo_bridge_more` | 0.24.0 | nothing (silent, the words show on screen) | needs a recording |
-| `vo_bridge_contact` | 0.24.0 | nothing (silent, the words show on screen) | needs a recording |
-| `vo_mlrs_ready` | 0.24.0 | nothing (silent, the words show on screen) | needs a recording |
-| `vo_mlrs_wait` | 0.24.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_bridge_held` | 0.24.0 | nothing (silent, the words show on screen) | ✅ recorded |
+| `vo_bridge_more` | 0.24.0 | nothing (silent, the words show on screen) | ✅ recorded |
+| `vo_bridge_contact` | 0.24.0 | nothing (silent, the words show on screen) | ✅ recorded |
+| `vo_mlrs_ready` | 0.24.0 | nothing (silent, the words show on screen) | ✅ recorded |
+| `vo_mlrs_wait` | 0.24.0 | nothing (silent, the words show on screen) | ✅ recorded |
 | `vo_mlrs_shot` | 0.24.0 | nothing (silent, the words show on screen) | ✅ recorded |
 | `vo_mlrs_ack` | 0.24.0 | nothing (silent, the words show on screen) | ✅ recorded |
 | `vo_mlrs_request` | 0.24.0 | nothing (silent, the words show on screen) | ✅ recorded |
@@ -351,11 +351,11 @@ is still what plays for the old use, but the new weapon only sounds like it unti
 | `vo_mlrs_request` | voice | 3.5 s | ✅ vo_mlrs_request_06.mp3, vo_mlrs_request_07.mp3, vo_mlrs_request_08.mp3, vo_mlrs_request_09.mp3, vo_mlrs_request_10.mp3 | tank commander on military radio: "Thunder, Red One. Fire mission, target marked by laser, over." |
 | `vo_mlrs_ack` | voice | 3 s | ✅ vo_mlrs_ack_06.mp3, vo_mlrs_ack_07.mp3, vo_mlrs_ack_08.mp3, vo_mlrs_ack_09.mp3, vo_mlrs_ack_10.mp3 | rocket artillery radio operator on military radio, flat and calm: "Red One, Thunder. Fire mission, copy. Stand by." |
 | `vo_mlrs_shot` | voice | 2 s | ✅ vo_mlrs_shot_06.mp3, vo_mlrs_shot_07.mp3, vo_mlrs_shot_08.mp3, vo_mlrs_shot_09.mp3, vo_mlrs_shot_10.mp3 | rocket artillery radio operator on military radio: "Rockets away, over." (the launcher has fired) |
-| `vo_mlrs_wait` | voice | 3 s | placeholder | rocket artillery radio operator on military radio: "Negative, launcher is reloading. Wait one." |
-| `vo_mlrs_ready` | voice | 2.5 s | placeholder | rocket artillery radio operator on military radio: "Thunder is ready for your fire mission." |
-| `vo_bridge_contact` | voice | 3 s | placeholder | male soldier on military radio, urgent: "Armour on the far bank! They're making for the bridge!", radio filter |
-| `vo_bridge_more` | voice | 2.5 s | placeholder | male soldier on military radio, urgent: "Second group coming down to the bridge!", radio filter |
-| `vo_bridge_held` | voice | 3 s | placeholder | male US Army officer on military radio, relieved: "The bridge is ours. Well done, Sabre." |
+| `vo_mlrs_wait` | voice | 3 s | ✅ vo_mlrs_wait_05.mp3, vo_mlrs_wait_06.mp3, vo_mlrs_wait_07.mp3, vo_mlrs_wait_08.mp3, vo_mlrs_wait_09.mp3 | rocket artillery radio operator on military radio: "Negative, launcher is reloading. Wait one." |
+| `vo_mlrs_ready` | voice | 2.5 s | ✅ vo_mlrs_ready_01.mp3, vo_mlrs_ready_02.mp3, vo_mlrs_ready_03.mp3, vo_mlrs_ready_04.mp3, vo_mlrs_ready_05.mp3 | rocket artillery radio operator on military radio: "Thunder is ready for your fire mission." |
+| `vo_bridge_contact` | voice | 3 s | ✅ vo_bridge_contact_01.mp3, vo_bridge_contact_02.mp3, vo_bridge_contact_03.mp3, vo_bridge_contact_04.mp3, vo_bridge_contact_05.mp3 | male soldier on military radio, urgent: "Armour on the far bank! They're making for the bridge!", radio filter |
+| `vo_bridge_more` | voice | 2.5 s | ✅ vo_bridge_more_01.mp3, vo_bridge_more_02.mp3, vo_bridge_more_03.mp3, vo_bridge_more_04.mp3, vo_bridge_more_05.mp3 | male soldier on military radio, urgent: "Second group coming down to the bridge!", radio filter |
+| `vo_bridge_held` | voice | 3 s | ✅ vo_bridge_held_01.mp3, vo_bridge_held_02.mp3, vo_bridge_held_03.mp3, vo_bridge_held_04.mp3, vo_bridge_held_05.mp3 | male US Army officer on military radio, relieved: "The bridge is ours. Well done, Sabre." |
 | `vo_pass_contact` | voice | 3 s | placeholder | male soldier on military radio, urgent: "Column in the pass! Hold the choke point!", radio filter |
 | `vo_pass_more` | voice | 2.5 s | placeholder | male soldier on military radio, urgent: "More vehicles behind them, coming up the pass!", radio filter |
 | `hind_rotor` | one-shot | 4 s | placeholder | Soviet Mi-24 Hind attack helicopter flying low past, heavy slow rotor blade thump and a whining turbine, closer and louder than a distant Apache, outdoors |

@@ -1,9 +1,4 @@
 Id,Voice,Quote,Language,Sound,Translation,Seconds
-vo_mlrs_wait,rocket artillery radio operator on military radio,"Negative, launcher is reloading. Wait one.",English,,,2.6
-vo_mlrs_ready,rocket artillery radio operator on military radio,Thunder is ready for your fire mission.,English,,,2.5
-vo_bridge_contact,"male soldier on military radio, urgent",Armour on the far bank! They're making for the bridge!,English,radio filter,,3.0
-vo_bridge_more,"male soldier on military radio, urgent",Second group coming down to the bridge!,English,radio filter,,2.5
-vo_bridge_held,"male US Army officer on military radio, relieved","The bridge is ours. Well done, Sabre.",English,,,2.9
 vo_pass_contact,"male soldier on military radio, urgent",Column in the pass! Hold the choke point!,English,radio filter,,3.0
 vo_pass_more,"male soldier on military radio, urgent","More vehicles behind them, coming up the pass!",English,radio filter,,2.5
 vo_hind_inbound,"male soldier on military radio, urgent","Helicopters! Hinds inbound, low and fast!",English,radio filter,,2.6
