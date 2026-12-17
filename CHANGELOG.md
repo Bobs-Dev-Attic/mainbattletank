@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.76.4
+- More recorded voices, five takes each: the loader's "Up!", the Apache's "back on station,
+ready for tasking", and the rocket artillery's fire-mission request, acknowledgement and
+"rockets away".
+
 ## 0.76.3
 - Balkans: the call "More of them, and infantry on the slopes!" is recorded, five takes.
 - The A-10's gun-run call is recorded, five takes.

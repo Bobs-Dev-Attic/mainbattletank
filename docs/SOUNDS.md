@@ -164,9 +164,9 @@ is still what plays for the old use, but the new weapon only sounds like it unti
 | `vo_bridge_contact` | 0.24.0 | nothing (silent, the words show on screen) | needs a recording |
 | `vo_mlrs_ready` | 0.24.0 | nothing (silent, the words show on screen) | needs a recording |
 | `vo_mlrs_wait` | 0.24.0 | nothing (silent, the words show on screen) | needs a recording |
-| `vo_mlrs_shot` | 0.24.0 | nothing (silent, the words show on screen) | needs a recording |
-| `vo_mlrs_ack` | 0.24.0 | nothing (silent, the words show on screen) | needs a recording |
-| `vo_mlrs_request` | 0.24.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_mlrs_shot` | 0.24.0 | nothing (silent, the words show on screen) | ✅ recorded |
+| `vo_mlrs_ack` | 0.24.0 | nothing (silent, the words show on screen) | ✅ recorded |
+| `vo_mlrs_request` | 0.24.0 | nothing (silent, the words show on screen) | ✅ recorded |
 | `bomb_blast` | 0.24.0 | `explosion_big` | needs a recording |
 | `m230_shot` | 0.24.0 | `autocannon` | needs a recording |
 | `zu23_shot` | 0.24.0 | `autocannon` | needs a recording |
@@ -277,7 +277,7 @@ is still what plays for the old use, but the new weapon only sounds like it unti
 | `vo_yu_armour` | voice | 3 s | ✅ vo_yu_armour_01.mp3, vo_yu_armour_02.mp3, vo_yu_armour_03.mp3, vo_yu_armour_04.mp3, vo_yu_armour_05.mp3 | male soldier on military radio: "Armour coming down the valley road! Weapons free!", radio filter |
 | `vo_yu_more` | voice | 2.5 s | ✅ vo_yu_more_02.mp3, vo_yu_more_03.mp3, vo_yu_more_04.mp3, vo_yu_more_05.mp3, vo_yu_more_06.mp3 | male soldier on military radio: "More of them, and infantry on the slopes!", radio filter |
 | `vo_identified` | voice | 1 s | ✅ vo_identified_01.mp3 | male soldier over tank intercom: "Identified!" |
-| `vo_up` | voice | 1 s | placeholder | male tank loader shouting: "Up!" over intercom |
+| `vo_up` | voice | 1 s | ✅ vo_up_06.mp3, vo_up_07.mp3, vo_up_08.mp3, vo_up_09.mp3, vo_up_10.mp3 | male tank loader shouting: "Up!" over intercom |
 | `vo_up_sabot` | voice | 1.2 s | ✅ vo_up_sabot_01.mp3, vo_up_sabot_02.mp3 | male tank loader shouting: "Sabot up!" over intercom (used instead of "Up!" when a sabot round is loaded) |
 | `vo_up_heat` | voice | 1.2 s | ✅ vo_up_heat_01.mp3, vo_up_heat_02.mp3, vo_up_heat_03.mp3, vo_up_heat_19.mp3, vo_up_heat_21.mp3, vo_up_heat_22.mp3 | male tank loader shouting: "HEAT up!" over intercom (used instead of "Up!" when a HEAT round is loaded) |
 | `vo_up_he` | voice | 1.2 s | ✅ vo_up_he_01.mp3, vo_up_he_02.mp3, vo_up_he_03.mp3, vo_up_he_04.mp3, vo_up_he_05.mp3, vo_up_he_06.mp3 | male tank loader shouting: "HE up!" over intercom (used instead of "Up!" when an HE round is loaded) |
@@ -341,16 +341,16 @@ is still what plays for the old use, but the new weapon only sounds like it unti
 | `vo_apache_on_station` | voice | 2 s | ✅ vo_apache_on_station_01.mp3, vo_apache_on_station_02.mp3, vo_apache_on_station_03.mp3, vo_apache_on_station_04.mp3, vo_apache_on_station_05.mp3 | Apache helicopter pilot on radio, rotor noise behind him: "Longbow on station. Engaging." |
 | `vo_apache_rifle` | voice | 1 s | ✅ vo_apache_rifle_01.mp3, vo_apache_rifle_02.mp3, vo_apache_rifle_03.mp3, vo_apache_rifle_04.mp3, vo_apache_rifle_05.mp3 | Apache helicopter gunner on radio, rotor noise behind him, short: "Rifle." (a Hellfire missile launched) |
 | `vo_apache_off` | voice | 3 s | ✅ vo_apache_off_01.mp3, vo_apache_off_02.mp3, vo_apache_off_03.mp3, vo_apache_off_04.mp3, vo_apache_off_05.mp3 | Apache helicopter pilot on radio, rotor noise behind him: "Longbow is Winchester. Returning to rearm." |
-| `vo_apache_ready` | voice | 2.5 s | placeholder | operations officer on military radio: "Longbow back on station, ready for tasking." |
+| `vo_apache_ready` | voice | 2.5 s | ✅ vo_apache_ready_06.mp3, vo_apache_ready_07.mp3, vo_apache_ready_08.mp3, vo_apache_ready_09.mp3, vo_apache_ready_10.mp3 | operations officer on military radio: "Longbow back on station, ready for tasking." |
 | `vo_air_wait` | voice | 2.5 s | ✅ vo_air_wait_01.mp3, vo_air_wait_02.mp3, vo_air_wait_03.mp3, vo_air_wait_04.mp3 | operations officer on military radio: "Negative, no air available. Wait one." |
 | `mlrs_launch` | one-shot | 4 s | placeholder | M270 MLRS rocket launcher firing a ripple salvo of twelve rockets, a rolling series of deep whooshing roars and cracks, each rocket rushing away, long echo across open ground, heard from a few hundred metres |
 | `atgm_launch` | one-shot | 2.5 s | placeholder | anti-tank guided missile launching from a helicopter, a sharp pop then a hissing rocket motor rushing away into the distance, outdoors |
 | `zu23_shot` | one-shot | 0.6 s | placeholder | single shot of a ZU-23-2 twin 23mm anti-aircraft gun firing at ground targets, sharp, fast and hard, a double crack, outdoors, medium distance |
 | `m230_shot` | one-shot | 0.5 s | placeholder | single shot of the 30mm M230 chain gun on an Apache helicopter, a hard thudding bang, outdoors, medium distance |
 | `bomb_blast` | one-shot | 7 s | placeholder | enormous explosion of a 2,000 pound laser-guided bomb, a deep thunderous blast and shock wave, rolling roar, rubble and debris raining down for seconds, heard from half a kilometre |
-| `vo_mlrs_request` | voice | 3.5 s | placeholder | tank commander on military radio: "Thunder, Red One. Fire mission, target marked by laser, over." |
-| `vo_mlrs_ack` | voice | 3 s | placeholder | rocket artillery radio operator on military radio, flat and calm: "Red One, Thunder. Fire mission, copy. Stand by." |
-| `vo_mlrs_shot` | voice | 2 s | placeholder | rocket artillery radio operator on military radio: "Rockets away, over." (the launcher has fired) |
+| `vo_mlrs_request` | voice | 3.5 s | ✅ vo_mlrs_request_06.mp3, vo_mlrs_request_07.mp3, vo_mlrs_request_08.mp3, vo_mlrs_request_09.mp3, vo_mlrs_request_10.mp3 | tank commander on military radio: "Thunder, Red One. Fire mission, target marked by laser, over." |
+| `vo_mlrs_ack` | voice | 3 s | ✅ vo_mlrs_ack_06.mp3, vo_mlrs_ack_07.mp3, vo_mlrs_ack_08.mp3, vo_mlrs_ack_09.mp3, vo_mlrs_ack_10.mp3 | rocket artillery radio operator on military radio, flat and calm: "Red One, Thunder. Fire mission, copy. Stand by." |
+| `vo_mlrs_shot` | voice | 2 s | ✅ vo_mlrs_shot_06.mp3, vo_mlrs_shot_07.mp3, vo_mlrs_shot_08.mp3, vo_mlrs_shot_09.mp3, vo_mlrs_shot_10.mp3 | rocket artillery radio operator on military radio: "Rockets away, over." (the launcher has fired) |
 | `vo_mlrs_wait` | voice | 3 s | placeholder | rocket artillery radio operator on military radio: "Negative, launcher is reloading. Wait one." |
 | `vo_mlrs_ready` | voice | 2.5 s | placeholder | rocket artillery radio operator on military radio: "Thunder is ready for your fire mission." |
 | `vo_bridge_contact` | voice | 3 s | placeholder | male soldier on military radio, urgent: "Armour on the far bank! They're making for the bridge!", radio filter |
