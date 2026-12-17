@@ -1,6 +1,6 @@
 // Wild dogs: packs that roam the streets, nose through the rubbish and go to the dead, bark at
 // whatever comes close, and bolt from gunfire, blasts and vehicles. A round or a blast kills one.
-import { makeDog, makeBeast } from './models.js';
+import { makeDog, makeBeast, beastLeg } from './models.js';
 import { groundHeight } from './terrain.js';
 import { play } from './audio.js';
 
@@ -62,6 +62,7 @@ export class Dog {
       this.model.position.set(this.x, this.y + 0.12 * this.fall, this.z);
       for (const l of ['fl', 'fr', 'bl', 'br']) B[l].rotation.x = (l[0] === 'f' ? -0.5 : 0.4) * this.fall;
       B.head.rotation.x = 0.3 * this.fall;
+      if (B.fl2) for (const l of ['fl2', 'fr2', 'bl2', 'br2']) B[l].rotation.x = 0.4 * this.fall; // the knees fold as it goes down
       if (this.deadT > 40) this.model.visible = false;
       return;
     }
@@ -235,6 +236,7 @@ export class Beast extends Dog {
     this.headX = (this.headX ?? 0) + (want - (this.headX ?? 0)) * Math.min(1, dt * 4);
     B.head.rotation.x = this.headX;
     B.head.rotation.y = this.alertT > 0 ? Math.sin(this.t * 0.8) * 0.2 : B.head.rotation.y;
+    this.walkLegs(dt);
     // a deer bounds: the whole body lifts at each stride
     if (this.K.bound && s > 5) this.model.position.y = this.y + Math.abs(Math.sin(this.ph)) * 0.35;
     this.gruntT -= dt;
@@ -243,6 +245,40 @@ export class Beast extends Dog {
       const cp = this.game.camera.position;
       if ((cp.x - this.x) ** 2 + (cp.z - this.z) ** 2 < 60 * 60) play(this.cry, { at: { x: this.x, y: this.y, z: this.z }, ref: 10, vol: 0.4, rate: 0.85 + rnd() * 0.3 });
     }
+  }
+
+  /** Legs that work like an animal's: a thigh swinging from the hip and a lower leg folding at the
+   *  knee (the hock behind) to lift the foot clear on the forward swing, in the gait the speed
+   *  calls for: a four-beat walk (one foot at a time), a two-beat trot (diagonal pairs), and a
+   *  gallop (the pairs bunched, a bound). The stride gets longer with speed, the legs swing
+   *  further, and a stopped animal stands square. */
+  walkLegs(dt) {
+    const B = this.bones;
+    if (!B.fl2) return;
+    const s = this.speed, h = (this.legH ??= beastLeg(this.kind)), T = Math.PI * 2;
+    const L = (this.legX ??= {});
+    const gait = s < 0.25 ? 0 : s < 2.4 ? 1 : s < 5 ? 2 : 3;
+    // the phase advances by the distance covered, over the stride's length
+    const stride = gait === 1 ? h * 1.5 : gait === 2 ? h * 2.4 : h * 4.5;
+    this.gp = ((this.gp || 0) + (gait ? s * dt / stride * T : 0)) % T;
+    const amp = gait === 1 ? 0.32 : gait === 2 ? 0.5 : 0.85, knee = gait === 1 ? 0.7 : gait === 2 ? 0.9 : 1.1;
+    // each leg's place in the stride (fraction of a cycle)
+    const off = gait === 1 ? { fl: 0, br: 0.25, fr: 0.5, bl: 0.75 } : gait === 2 ? { fl: 0, br: 0, fr: 0.5, bl: 0.5 } : { fr: 0, fl: 0.12, br: 0.5, bl: 0.62 };
+    const k = Math.min(1, dt * 12);
+    for (const l of ['fl', 'fr', 'bl', 'br']) {
+      const ph = this.gp + (off[l] || 0) * T;
+      const swing = gait ? Math.sin(ph) * amp : 0;
+      // the knee folds while the leg swings forward (the cosine is falling through zero), and
+      // the hind hock folds the other way
+      const fold = gait ? Math.max(0, Math.cos(ph)) * knee : 0;
+      const front = l[0] === 'f';
+      L[l] = (L[l] ?? 0) + (swing - (L[l] ?? 0)) * k;
+      L[l + '2'] = (L[l + '2'] ?? 0) + ((front ? fold : -fold * 0.8) - (L[l + '2'] ?? 0)) * k;
+      B[l].rotation.x = L[l]; B[l + '2'].rotation.x = L[l + '2'];
+    }
+    // the body: a walk rolls it a little, a gallop rocks it fore and aft with the stride
+    if (gait) B.body.rotation.x = Math.sin(this.gp + (gait === 3 ? 0.3 : 0)) * (gait === 3 ? 0.07 : 0.015);
+    if (gait === 1 && this.mode !== 'feed') B.head.rotation.x += Math.sin(this.gp * 2) * 0.06; // the head bobs with the walk
   }
 
   think() {

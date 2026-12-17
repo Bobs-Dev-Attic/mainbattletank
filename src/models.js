@@ -727,6 +727,9 @@ export const DOG_BONES = {
   head: { at: [0, 0.6, 0.3], parent: 'body' }, tail: { at: [0, 0.56, -0.3], parent: 'body' },
   fl: { at: [0.08, 0.42, 0.22], parent: 'body' }, fr: { at: [-0.08, 0.42, 0.22], parent: 'body' },
   bl: { at: [0.08, 0.42, -0.22], parent: 'body' }, br: { at: [-0.08, 0.42, -0.22], parent: 'body' },
+  // the lower legs, hinged at the knee or hock (only the wild beasts and livestock use them)
+  fl2: { at: [0.08, 0.2, 0.22], parent: 'fl' }, fr2: { at: [-0.08, 0.2, 0.22], parent: 'fr' },
+  bl2: { at: [0.08, 0.2, -0.22], parent: 'bl' }, br2: { at: [-0.08, 0.2, -0.22], parent: 'br' },
 };
 const DOG_NAMES = Object.keys(DOG_BONES);
 const DOG_COLS = [['#b8925e', '#8a6a42'], ['#6a5038', '#4a3828'], ['#d8c8a8', '#a8987a'], ['#2a2622', '#1a1816'], ['#a0703a', '#e0d0b0']];
@@ -843,7 +846,13 @@ function beastGeom(kind, v, buck) {
   if (beastGeoms[key]) return beastGeoms[key];
   const S = BEAST[kind], [a, b, c] = S.cols[v % S.cols.length];
   const parts = S.parts(a, b, c, buck);
-  for (const l of ['fl', 'fr', 'bl', 'br']) { const [x, y, z] = S.bones[l]; parts.push([box(S.leg.w, S.leg.h, S.leg.w + 0.01, { x, y: y - S.leg.h / 2, z }), l[0] === 'f' ? a : b, l]); }
+  // two-piece legs: the thigh, then the lower leg and hoof from the knee (or hock) down
+  for (const l of ['fl', 'fr', 'bl', 'br']) {
+    const [x, y, z] = S.bones[l], w = S.leg.w, h = S.leg.h, col = l[0] === 'f' ? a : b;
+    parts.push([box(w * 1.25, h / 2, w * 1.3, { x, y: y - h / 4, z }), col, l]);
+    parts.push([box(w * 0.8, h / 2 - 0.05, w * 0.85, { x, y: y - h * 0.75 + 0.03, z }), col, l + '2']);
+    parts.push([box(w * 0.95, 0.06, w * 1.05, { x, y: y - h + 0.03, z: z + 0.01 }), '#2a221c', l + '2']); // the hoof
+  }
   const p = new Parts();
   for (const [g, col, bn] of parts) {
     p.add(g, col);
@@ -855,10 +864,13 @@ function beastGeom(kind, v, buck) {
   }
   return (beastGeoms[key] = p.geometry());
 }
+/** How long a beast's legs are, m. */
+export const beastLeg = (kind) => BEAST[kind].leg.h;
 export function makeBeast(kind, v, buck) {
   const S = BEAST[kind], bones = {};
   for (const n of DOG_NAMES) {
-    const at = S.bones[n], pa = DOG_BONES[n].parent ? S.bones[DOG_BONES[n].parent] : [0, 0, 0], bn = new THREE.Bone();
+    const kn = n.length === 3 ? S.bones[n.slice(0, 2)] : null; // a lower leg: the knee, half way down
+    const at = kn ? [kn[0], kn[1] - S.leg.h / 2, kn[2]] : S.bones[n], pa = DOG_BONES[n].parent ? S.bones[DOG_BONES[n].parent] : [0, 0, 0], bn = new THREE.Bone();
     bn.position.set(at[0] - pa[0], at[1] - pa[1], at[2] - pa[2]);
     bones[n] = bn;
     if (DOG_BONES[n].parent) bones[DOG_BONES[n].parent].add(bn);
