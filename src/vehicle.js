@@ -55,6 +55,15 @@ export const SPECS = {
   },
 };
 
+// The bridge layer: a tank chassis (an M60's) with the scissor bridge on its back (avlb.js).
+SPECS.avlb = {
+  name: 'AVLB', mass: 56000, power: 0.55e6, vmax: 13, vrev: 4, accel: 1.5, brake: 4,
+  yawMax: 0.45, yawAtSpeed: 0.25, trackB: 2.9, cgH: 1.4,
+  wheelX: 1.45, wheelZ: [2.4, 1.55, 0.7, -0.15, -1.0, -1.85], wheelR: 0.34, rest: 0.42, up: 0.2, down: 0.14,
+  zeta: 0.35, hp: 380, armor: { front: 0.5, side: 0.25, rear: 0.15, top: 0.12 },
+  climb: 1.0, turretRate: 0, gunRate: 0, gunMin: 0, gunMax: 0, length: 7.1, width: 3.6, height: 3.0,
+};
+
 // Civilian road vehicles (traffic.js): small and large trucks, and the 18-wheeler.
 const CIV = { turretRate: 0, gunRate: 0, gunMin: 0, gunMax: 0, wheeled: true, civ: true, armor: { front: 0.01, side: 0.01, rear: 0.01, top: 0.01 } };
 SPECS.pickup = {

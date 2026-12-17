@@ -5,7 +5,7 @@
 // with range and with movement.
 import * as THREE from 'three';
 import { SPECS, createVehicle, drive, aimTurret, gunWorld, hullToWorld } from './vehicle.js';
-import { AbramsModel, EnemyTankModel, IfvModel, TruckModel } from './models.js';
+import { AbramsModel, EnemyTankModel, IfvModel, TruckModel, AvlbModel } from './models.js';
 import { CivModel } from './civmodels.js';
 import { addLights, hasLights } from './vehiclelights.js';
 import { groundHeight, lineOfSight } from './terrain.js';
@@ -39,7 +39,7 @@ export const TECHNICALS = {
 const TRUCK_PAINT = ['#d9d2bf', '#b8a27a', '#8a3a2a', '#5e6a4a', '#3e5a78', '#9a9488'];
 
 // how wide a track's (or a tyre's) print is, m
-const TREAD = { abrams: 0.64, enemyTank: 0.58, ifv: 0.45, truck: 0.3, pickup: 0.25, humvee: 0.3, motorcycle: 0.12, bicycle: 0.06, horsecart: 0.12, wagon: 0.14, boxtruck: 0.3, semi: 0.35 };
+const TREAD = { avlb: 0.6, abrams: 0.64, enemyTank: 0.58, ifv: 0.45, truck: 0.3, pickup: 0.25, humvee: 0.3, motorcycle: 0.12, bicycle: 0.06, horsecart: 0.12, wagon: 0.14, boxtruck: 0.3, semi: 0.35 };
 const CIVS = new Set(['motorcycle', 'bicycle', 'horsecart', 'wagon', 'humvee', 'pickup', 'boxtruck', 'semi']);
 // how much dust each ground throws up behind a vehicle
 const DUSTY = { ice: 0, slush: 0, sand: 1.3, packed: 1, road: 0.7, rock: 0.5, gravel: 0.2, grass: 0.25, wetsand: 0, mud: 0 };
@@ -62,7 +62,7 @@ export class Unit {
     this.st = createVehicle(this.spec, x, z, heading, groundHeight);
     this.st.aimYaw = heading;
     if (CIVS.has(kind)) this.civ = { variant: o.variant, paint: o.paint, trailer: o.trailer, armed: !!o.armed };
-    this.model = this.civ ? new CivModel(this.spec, kind, o.variant, o.paint, o.trailer, !!o.armed, !!o.riderless) : kind === 'abrams' ? new AbramsModel() : kind === 'enemyTank' ? new EnemyTankModel(this.spec) : kind === 'ifv' ? new IfvModel(this.spec) : new TruckModel(this.spec, this.variant, this.paint);
+    this.model = this.civ ? new CivModel(this.spec, kind, o.variant, o.paint, o.trailer, !!o.armed, !!o.riderless) : kind === 'abrams' ? new AbramsModel() : kind === 'enemyTank' ? new EnemyTankModel(this.spec) : kind === 'ifv' ? new IfvModel(this.spec) : kind === 'avlb' ? new AvlbModel(this.spec) : new TruckModel(this.spec, this.variant, this.paint);
     game.world.scene.add(this.model.root);
     if (game.weather && game.weather.night && hasLights(kind) && (this.civ || side !== 'red')) this.lights = addLights(this.model.root, this.spec); // (lit at night: the traffic and our own trucks; the armies run dark)
     this.hp = this.spec.hp; this.maxHp = this.spec.hp;
@@ -77,7 +77,7 @@ export class Unit {
     this.routeI = 0;
     this.dest = null; // where the platoon leader sent it {x, z, heading}
     this.holdFire = false;
-    this.aiDrives = true; this.aiGuns = true;
+    this.aiDrives = true; this.aiGuns = kind !== 'avlb'; // (the bridge layer has no gun)
     this.kills = 0;
     this.lastHitBy = null;
     this.dustT = 0;

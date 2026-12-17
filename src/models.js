@@ -438,6 +438,71 @@ export class EnemyTankModel extends VehicleModel {
 }
 
 // ------------------------------------------------------------------------------------------------
+// The bridge layer (AVLB): a turretless tank hull carrying a folded scissor bridge, two 12 m
+// treadway halves hinged together. To lay it, the folded bridge swings up over the bow on the
+// launching arm, unfolds as it goes over, and comes down flat across the gap: 24 m of bridge.
+
+export const AVLB_HALF = 12; // each half of the scissor bridge, m
+export const AVLB_W = 4; // the bridge's width
+
+export class AvlbModel extends VehicleModel {
+  constructor(spec) {
+    super();
+    const hp = new Parts();
+    hp.add(profile([[3.3, 0.5], [3.55, 0.95], [2.6, 1.45], [-3.3, 1.5], [-3.5, 1.35], [-3.5, 0.6], [-3.2, 0.48]], 2.2), C.green);
+    for (const s of [1, -1]) {
+      hp.add(profile([[3.45, 1.0], [3.5, 1.06], [2.6, 1.45], [-3.3, 1.5], [-3.5, 1.4], [-3.5, 1.02]], 0.68, { x: s * 1.45 }), C.green2);
+      hp.add(box(0.5, 0.3, 1.6, { x: s * 1.45, y: 1.62, z: -2.2 }), C.green3); // stowage
+      hp.add(box(0.14, 0.9, 0.3, { x: s * 0.9, y: 1.85, z: 3.25 }), C.steel); // launching arm cheeks
+      hp.add(cyl(0.14, 0.14, 2.2, 6, 'z', { x: s * 0.9, y: 1.55, z: 2.2, rx: -0.2 }), C.metal); // hydraulic rams
+    }
+    hp.add(box(1.0, 0.5, 1.0, { y: 1.75, z: 1.9 }), C.green2); // driver's and commander's hatch block
+    hp.add(box(0.5, 0.1, 0.5, { x: -0.25, y: 2.04, z: 1.9 }), C.dark);
+    hp.add(box(1.6, 0.25, 0.4, { y: 1.65, z: 3.3 }), C.steel); // the launch beam across the bow
+    hp.add(box(1.8, 0.04, 1.3, { y: 1.52, z: -2.6 }), C.dark); // engine deck
+    this.addMesh(this.hull, hp);
+    this.hull.add(blob(4.2, 8.4));
+    this.gear = new RunningGear(gearFor(spec), spec.wheelX, C.green2, true);
+    this.hull.add(this.gear.group);
+    // the bridge: the pivot at the bow carries half A; half B hangs on A's far end
+    this.pivot = new THREE.Group(); this.hull.add(this.pivot);
+    const half = (flip) => {
+      const p = new Parts(), L = AVLB_HALF, W = AVLB_W;
+      for (const s of [1, -1]) {
+        p.add(box(1.3, 0.12, L, { x: s * (W / 2 - 0.65), y: 0.55, z: L / 2 }), C.green3); // treadway
+        p.add(box(0.12, 0.55, L, { x: s * (W / 2 - 0.06), y: 0.3, z: L / 2 }), C.green2); // side girder
+        p.add(box(0.12, 0.55, L, { x: s * (W / 2 - 1.24), y: 0.3, z: L / 2 }), C.green2);
+        p.add(box(1.3, 0.3, 0.6, { x: s * (W / 2 - 0.65), y: 0.3, z: flip ? 0.3 : L - 0.3, rx: flip ? 0.4 : -0.4 }), C.steel); // the ends' ramps
+      }
+      for (let k = 0; k < 7; k++) p.add(box(W - 0.3, 0.08, 0.15, { y: 0.08, z: 0.8 + k * 1.9 }), C.steel); // cross members
+      const g = new THREE.Group(); this.addMesh(g, p); return g;
+    };
+    this.halfA = half(false); this.pivot.add(this.halfA);
+    this.hinge = new THREE.Group(); this.hinge.position.set(0, 0, AVLB_HALF); this.halfA.add(this.hinge);
+    this.halfB = half(true); this.hinge.add(this.halfB);
+    this.launch(0);
+  }
+
+  /** Pose the bridge, p from 0 (folded on the hull) to 1 (laid out flat ahead), droop: how far
+   *  the far end sinks at the last (to the far bank's height, m). Rotations are about x: a half's
+   *  direction is its angle above the forward horizontal. */
+  launch(p, droop = 0) {
+    let th, ph;
+    if (p < 0.35) { const u = p / 0.35; th = Math.PI * (1 - u * 0.5); ph = Math.PI; } else {
+      const u = Math.min(1, (p - 0.35) / 0.65), e = u * u * (3 - 2 * u);
+      th = (Math.PI / 2) * (1 - e) - Math.atan2(droop, AVLB_HALF * 2) * e; ph = Math.PI * (1 - e);
+    }
+    // the group's local +z points along the half: rotate it up by th about x (three.js: -th)
+    this.halfA.rotation.x = -th;
+    this.hinge.rotation.x = -ph;
+    // folded, the halves sit stacked on the deck, A (upside down) under B; at the last the
+    // launching arm lowers the near end to the ground ahead of the bow
+    const low = p < 0.8 ? 0 : (p - 0.8) / 0.2;
+    this.pivot.position.set(0, 2.2 - low * 2.1, 3.4 + low * 0.9);
+  }
+}
+
+// ------------------------------------------------------------------------------------------------
 // The enemy's infantry fighting vehicle: a low, sharp-nosed tracked hull and a small turret with
 // a 30 mm cannon and a missile launcher.
 

@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.75.0
+- The AVLB bridge layer: a turretless tank with a 24 m scissor bridge folded on its back. It drives
+  up the road and out along the broken bridge to the edge of the gap, squares up and launches. The
+  folded bridge swings up over the bow, opens out as it goes over, and comes down across the gap.
+  Then it lets go and backs off, and anything can drive across. It has no gun and thin armour, so
+  keep the enemy off it while it works.
+- New mission in the Yugoslavia campaign, THE GAP: the militia blew the middle span of the lower
+  bridge and is dug in on the far bank. Cover the bridge layer while it lays its bridge, then cross
+  and clear the far bank. If the bridge layer burns, there's no way across.
+- New sounds, with stand-ins for now: the bridge layer's hydraulics, the bridge clanging down, and
+  a radio call.
+
 ## 0.74.0
 - Enemy engineers blow bridges. Sapper teams run down to their end of a stone bridge. Two riflemen
   dig in at the bank to cover, and the man with the charge runs out onto the nearest span, kneels
