@@ -1,7 +1,8 @@
 // Writes docs/SOUNDS.md from the list in src/sounds.js: every sound the game plays, the file
 // name it looks for, its length and a prompt for generating it (npm run sounds:doc). And
 // docs/placeholder-voices.csv: every spoken line still without a recording, with its words, the
-// voice, the language, the sound around it, a translation, and how long to say it in.
+// voice, the language, the sound around it, a translation, and how long to say it in. And
+// docs/placeholder-sounds.csv: every sound effect still on its placeholder, with its length.
 import { writeFileSync, readdirSync, readFileSync, existsSync } from 'node:fs';
 import { SOUNDS, recordingsFor, CIV_LANGS } from '../src/sounds.js';
 
@@ -96,3 +97,12 @@ for (const s of SOUNDS) {
 }
 writeFileSync(CSV, ['Id,Voice,Quote,Language,Sound,Translation,Seconds', ...lines].join('\n') + '\n');
 console.log(`docs/placeholder-voices.csv: ${lines.length} lines without a recording`);
+
+// ---- docs/placeholder-sounds.csv ----
+// Every sound effect (not a voice) still on its synthesized placeholder: what to generate, and how
+// long. Loops are seamless beds the game repeats and crossfades; one-shots start right on the sound.
+const SFX_CSV = new URL('../docs/placeholder-sounds.csv', import.meta.url);
+const fx = SOUNDS.filter((s) => !s.voice && !have[s.id])
+  .map((s) => [s.id, s.loop ? 'loop' : 'one-shot', s.sec, s.prompt].map((v) => cell(String(v))).join(','));
+writeFileSync(SFX_CSV, ['Id,Kind,Seconds,Prompt', ...fx].join('\n') + '\n');
+console.log(`docs/placeholder-sounds.csv: ${fx.length} sounds without a recording`);

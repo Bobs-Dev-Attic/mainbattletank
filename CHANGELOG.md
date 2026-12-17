@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.76.8
+- Behind the scenes: a new sheet lists the 66 sound effects still waiting for a recording, with
+  how long each should be, ready for the next recording session.
+
 ## 0.76.7
 - Civilians now speak with recorded voices, five takes each, in Somali, Bosnian, Albanian and
   Arabic: chatting in the street, children at play, calls to run, cries for help, parents calling
