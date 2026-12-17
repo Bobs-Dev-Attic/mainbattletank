@@ -78,6 +78,7 @@ export class Game {
     window.addEventListener('resize', () => { this.camera.aspect = innerWidth / innerHeight; this.camera.updateProjectionMatrix(); });
     this.effects = world.fx = new Effects(world.scene, settings().quality, world.buildings.length > 120);
     this.combat = new Combat(this);
+    this.ambushes = [];
     this.units = []; this.soldiers = []; this.tossed = []; this.dogs = []; this.hinds = []; this.depots = [];
     this.gibs = world.gibs = new Gibs(world.scene, this.effects);
     this.tracks = world.tracks = new TrackMarks(world.scene, settings().quality);
@@ -146,6 +147,7 @@ export class Game {
     for (const t of this.tossed) this.world.scene.remove(t.obj);
     for (const m of this.extra || []) this.world.scene.remove(m);
     for (const d of this.dogs || []) this.world.scene.remove(d.model);
+    this.ambushes = [];
     this.units = []; this.soldiers = []; this.tossed = []; this.extra = []; this.dogs = []; this.hinds = [];
     this.gibs.clear();
     this.thrown.clear();
@@ -647,6 +649,15 @@ export class Game {
     if (c.station === 'squad') this.squad.buttons();
     this.repairs(dt);
     // the mission
+    for (const a of this.ambushes || []) {
+      if (a.sprung) continue;
+      const P = this.player.st, live = a.units.filter((u) => u.alive);
+      if (live.some((u) => Math.hypot((u.st ? u.st.x : u.x) - P.x, (u.st ? u.st.z : u.z) - P.z) < a.r) || live.length < a.units.length || live.some((u) => u.hp < u.maxHp)) {
+        a.sprung = true;
+        for (const u of live) u.holdFire = false;
+        this.radioCall(a.call, a.id || null);
+      }
+    }
     const r = this.ended ? null : this.mission.update(this, dt);
     if (r) this.finish(r);
     this.effects.drawTracers(this.combat.rounds, this.camera.position);
