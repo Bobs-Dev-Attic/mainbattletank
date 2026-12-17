@@ -1,7 +1,8 @@
 # Changelog
 
 ## 0.75.5
-- More bearing calls are spoken: everything from 025 to 100 (so 000 to 100 in all).
+- More bearing calls are spoken: everything from 025 to 100 except 095 (so 000 to 100 in all,
+  bar 095).
 
 ## 0.75.4
 - The crew's bearing call is now spoken for 015 and 020 as well (000 to 020 so far).
