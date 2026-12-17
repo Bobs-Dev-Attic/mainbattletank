@@ -26,6 +26,7 @@ import { ShellHoles } from './shellholes.js';
 import { Wildfire } from './wildfire.js';
 import { DustVeil } from './duststreaks.js';
 import { TownLife } from './townlife.js';
+import { BridgeFX } from './bridgefx.js';
 import { HUES, stepThermal, hueOf, isNV } from './thermal.js';
 import { NightPass } from './nightvision.js';
 import { HeatPass } from './heat.js';
@@ -91,6 +92,7 @@ export class Game {
     this.devils = world.devils = new Devils(world, settings().quality);
     this.trains = world.trains = new Trains(this, world.railPaths || [], world.scene);
     this.traffic = new Traffic(this); this.traffic.setWorld(world);
+    this.bridgefx?.setWorld(world);
     this.fauna = new Fauna(this);
     this.thrown = new Thrown(this);
     this.scav = new Scavengers(this);
@@ -109,6 +111,7 @@ export class Game {
     this.wildfire = new Wildfire(this);
     this.dustVeil = new DustVeil();
     this.town = new TownLife(this);
+    this.bridgefx = new BridgeFX(this); this.bridgefx.setWorld(this.world);
     this.bombcam = new BombCam(this);
     this.running = false; this.paused = false; this.ended = false;
     this.onEnd = null; this.onPause = null;
@@ -138,6 +141,7 @@ export class Game {
     this.trains = world.trains ||= new Trains(this, world.railPaths || [], world.scene);
     this.trains.game = this;
     this.traffic = new Traffic(this); this.traffic.setWorld(world);
+    this.bridgefx?.setWorld(world);
     this.fauna = new Fauna(this);
     this.phys = world.phys ||= physicsReady() ? new Physics(world.scene, settings().quality) : null;
     if (this.phys) this.phys.host = this;
@@ -434,6 +438,7 @@ export class Game {
     this.strays();
     this.wildlife();
     this.town.reset();
+    this.bridgefx.reset();
     this.townLife();
     const st = this.player.st;
     this.crew.crowsYaw = st.heading; this.crew.lastAimYaw = st.aimYaw;
@@ -638,6 +643,7 @@ export class Game {
     else if (P.alive) { P.aiDrives = true; P.aiGuns = true; P.holdFire = false; } // the crew carries on without us
     this.traffic.update(dt);
     this.town.update(dt);
+    this.bridgefx.update(dt);
     for (const d of this.depots) d.update(dt);
     this.fauna.update(dt);
     for (const u of this.units) u.update(dt);
@@ -1421,6 +1427,8 @@ export class Game {
   blast(P, r, dmg, by, exclude) {
     this.shockwave(P, r, dmg, by);
     this.ice.blast(P, r, dmg);
+    this.bridgefx.blast(P, r, dmg, by);
+    this.bridgefx.footBlast(P, r);
     if (this.phys) this.phys.blast(P, Math.min(r * 0.5, 6), 3 + dmg / 50); // brickwork already down
     // buildings: the blast's share, by how close the nearest wall is
     for (const b of this.world.buildings) {

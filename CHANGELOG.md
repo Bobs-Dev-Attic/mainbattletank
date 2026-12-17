@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.72.0
+- Bridges can be brought down. Each of the three spans of the stone bridges takes damage on its own:
+  shells and bombs chip and blacken the stone, then the parapets fall into the river, then the span
+  cracks and sags ("THE BRIDGE IS BREAKING UP!"), shifting in the wind and dropping loose stones.
+  Finally it breaks up and crashes into the river in great blocks, the middle first, leaving a gap in
+  the road. Anything on it falls, and nothing can drive across. It takes about eight HE rounds in
+  the same place, or three or four shells from the guns.
+- Rope footbridges now hang across the river in the Balkans: planks slung on ropes between timber
+  frames, swaying and bobbing in the wind, harder in a gale. A blast near one blows its planks out,
+  and once it's broken through it comes apart plank by plank, the wood floating off downstream.
+
 ## 0.71.0
 - Markets. The bigger towns have a market: two rows of stalls under striped awnings, heaped with
   fruit, vegetables, crates and sacks, rugs hung at the back. On market day the aisle is packed with

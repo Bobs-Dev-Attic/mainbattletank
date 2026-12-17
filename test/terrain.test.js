@@ -1,5 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { groundHeight, vertexHeight, GRID, FLATS, lineOfSight } from '../src/terrain.js';
+import * as T from '../src/terrain.js';
 
 describe('terrain', () => {
   it('interpolates the meshed triangles exactly at the vertices', () => {
@@ -111,5 +112,19 @@ describe('river ice', () => {
     expect(b.z).toBeCloseTo(-10);
     const c = pathAt(p, 250);
     expect(c.x).toBeCloseTo(150); expect(c.dx).toBeCloseTo(1);
+  });
+});
+
+describe('a fallen bridge span', () => {
+  it('leaves a gap in the deck that only its own span has', () => {
+    T.setTerrain('hills');
+    const b = T.bridges()[0];
+    const on = (s) => T.bridgeAt(b.x + b.dx * s, b.z0 + b.dz * s);
+    expect(on(0)).toBeTruthy();
+    T.dropSpan(0, -9.3, 9.3);
+    expect(on(0)).toBe(null);
+    expect(on(20)).toBeTruthy();
+    T.mendBridges();
+    expect(on(0)).toBeTruthy();
   });
 });
