@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.69.0
+- Life in the towns. Shoot or blast a house and the people inside come running out of the door,
+  shouting curses at you: the hot-headed shake their fists and may throw a stone before they bolt,
+  the rest just yell and run. Each house only holds so many, so keep shelling it and more come out
+  (and it's on you if you hit them).
+- The towns and villages are busier: more people about the houses in twos and threes, and about 60%
+  more traffic (pickups, trucks, motorbikes, carts) on the roads.
+
 ## 0.68.2
 - Spray off the tracks. Driving hard or spinning on the spot in mud, snow or slush now throws it up:
   clods and drops of wet mud, a white powder cloud and flakes in snow, grey slop in slush. It's
