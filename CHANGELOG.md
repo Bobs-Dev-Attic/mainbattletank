@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.61.1
+- Enemy tanks pop smoke too. A tank that has taken a bad beating fires a salvo of smoke toward you
+  and backs away behind it, once. Hold your fire on the screen and wait for it to thin, or move to
+  get round it.
+
 ## 0.61.0
 - Smoke grenades. A new SMOKE button (key K) fires a salvo of three smoke grenades out along your
   gun. They bloom into a wall of white smoke over a couple of seconds and hang for about 40 s,
