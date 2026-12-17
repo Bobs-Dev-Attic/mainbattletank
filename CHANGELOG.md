@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.60.1
+- Livelier legs on the wildlife and livestock. Deer, boar, goats, sheep, cows and camels now have
+  legs that bend at the knee and hock, with hooves. They walk with the proper four-beat step, one
+  foot at a time, trot in diagonal pairs, and gallop with the legs bunched and the body rocking;
+  the stride gets longer as they speed up, and they stand square when they stop. (Dogs keep their
+  old legs for now.)
+
 ## 0.60.0
 - Smarter enemy tanks. Enemy tanks now shoot and scoot as your wingmen do: after a couple of rounds
   from one spot they slip to another firing position (hull-down where the ground allows) before
