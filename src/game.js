@@ -250,6 +250,57 @@ export class Game {
     }
   }
 
+  /** The outfit of the place's people. */
+  folkOutfit() { return { desert: 'civA', highlands: 'civA', coast: 'civ', hills: 'civB' }[this.world.T.terrain] || 'civ'; }
+
+  /** More life in the towns: people about their business by the houses (in twos and threes, in
+   *  the yards and the streets), topping up the crowd to a number that fits the size of the place. */
+  townLife() {
+    if (this.mission.noStrays || !this.world.T) return;
+    const B = this.world.buildings.filter((b) => !b.wall && !b.tower && b.hw * b.hd > 9), P = this.player.st;
+    if (B.length < 4) return;
+    const have = this.soldiers.filter((s) => s.civ && !s.shepherd).length;
+    let want = Math.min(26, Math.round(B.length * 0.35)) - have;
+    for (let k = 0; k < 120 && want > 0; k++) {
+      const b = B[Math.floor(Math.random() * B.length)], a = Math.random() * Math.PI * 2, r = Math.max(b.hw, b.hd) + 2 + Math.random() * 7;
+      const x = b.x + Math.cos(a) * r, z = b.z + Math.sin(a) * r;
+      if (Math.hypot(x - P.x, z - P.z) < 70 || this.blocked(x, z, 0.5, { noUnits: true })) continue;
+      const n = Math.min(want, 1 + Math.floor(Math.random() * 3));
+      for (let i = 0; i < n; i++) {
+        const dx = x + (Math.random() - 0.5) * 4, dz = z + (Math.random() - 0.5) * 4;
+        if (!this.blocked(dx, dz, 0.5, { noUnits: true })) { this.addCivilian(dx, dz, { outfit: this.folkOutfit() }); want--; }
+      }
+    }
+  }
+
+  /** A house is shot at or blasted: the people in it come running out, cursing, and then run for
+   *  it. The angry shake their fists (and may throw a stone) first; the rest just shout and go. Each
+   *  house has only so many people in it, and they come out as it's hit again. */
+  residents(b) {
+    if (!b.alive || b.wall || b.tower || b.hw * b.hd < 9 || this.mission.noStrays) return;
+    if (this.time - (b.outAt ?? -99) < 5) return;
+    const pl = this.player && this.player.st;
+    if (!pl || Math.hypot(b.x - pl.x, b.z - pl.z) > 220) return;
+    b.outAt = this.time;
+    b.folk ??= 2 + Math.floor(Math.random() * 4);
+    if (b.folk <= 0) return;
+    const n = Math.min(b.folk, 1 + Math.floor(Math.random() * 2));
+    b.folk -= n;
+    for (let i = 0; i < n; i++) {
+      // out of the door on the side facing the tank (or the nearest way out)
+      const a = Math.atan2(pl.z - b.z, pl.x - b.x) + (Math.random() - 0.5) * 1.6, r = Math.max(b.hw, b.hd) + 1.6;
+      let x = b.x + Math.cos(a) * r, z = b.z + Math.sin(a) * r;
+      if (this.blocked(x, z, 0.5, { noUnits: true })) { x = b.x - Math.cos(a) * r; z = b.z - Math.sin(a) * r; }
+      if (this.blocked(x, z, 0.5, { noUnits: true })) continue;
+      const s = this.addCivilian(x, z, { outfit: this.folkOutfit() });
+      s.threat = { x: pl.x, z: pl.z };
+      s.heading = Math.atan2(pl.x - x, pl.z - z);
+      this.civVoice(s, 'angry', true);
+      const angry = s.persona.temper === 'angry' || s.persona.temper === 'curious' && Math.random() < 0.4;
+      if (!(angry && s.startPelt(1, 'flee'))) { s.fleeFrom(); s.fleeLeft = 30 + Math.random() * 25; }
+    }
+  }
+
   addDog(x, z, pack) { const d = new Dog(this, x, z, pack); this.dogs.push(d); return d; }
 
   /** The dead lie a couple of minutes (long enough for the birds), but not too many at once: past
@@ -375,10 +426,11 @@ export class Game {
       this.mission = { ...this.mission, marks: (q) => [...(m0 ? m0(q) : []), ...q.depots.map((d) => d.mark())] };
     }
     this.fauna.reset();
-    this.traffic.reset(this.mission.traffic ?? this.world.T.traffic ?? 0);
+    this.traffic.reset(Math.ceil((this.mission.traffic ?? this.world.T.traffic ?? 0) * 1.6));
     if (!this.player) throw new Error('mission made no player');
     this.strays();
     this.wildlife();
+    this.townLife();
     const st = this.player.st;
     this.crew.crowsYaw = st.heading; this.crew.lastAimYaw = st.aimYaw;
     this.player.ammoStock = this.crew.stock;
@@ -1384,6 +1436,7 @@ export class Game {
    *  darkening; past 60 % the top crumbles off; at nothing left it falls into a heap. */
   damageBuilding(b, dmg, P, hole = 0) {
     if (!b.alive) return;
+    if (dmg >= 8) this.residents(b);
     if (b.wall && this.phys) {
       // a wall: a shell (or enough bullets) and it turns to brickwork, the bricks at the hit flying
       b.hp -= dmg;
