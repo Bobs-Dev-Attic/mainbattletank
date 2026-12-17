@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.76.2
+- The last bearing calls are recorded (335 to 355): every bearing from 000 to 355 is now spoken,
+  five takes each.
+
 ## 0.76.1
 - More bearing calls are spoken: 325 to 330.
 
