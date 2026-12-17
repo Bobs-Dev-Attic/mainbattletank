@@ -1,7 +1,4 @@
 Id,Voice,Quote,Language,Sound,Translation,Seconds
-vo_crew_on_it,male US Army tank crewman over intercom,On it. Hold still.,English,the crew going out to repair,,1.8
-vo_crew_stop_first,male US Army tank driver over intercom,We have to stop first.,English,,,2.0
-vo_crew_under_fire,"male US Army tank crewman over intercom, sharp",Not while we are under fire!,English,,,2.3
 vo_crew_track_back,"male US Army tank driver over intercom, pleased",The track is back on.,English,,,2.0
 vo_crew_turret_ok,male US Army tank gunner over intercom,Turret drive is working.,English,,,1.7
 vo_crew_repairs_done,male US Army tank crewman over intercom,Repairs done.,English,"the hull percentage is shown on screen, not spoken",,1.0

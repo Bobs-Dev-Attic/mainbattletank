@@ -10,8 +10,10 @@
   - the pass mission's calls: the column in the pass and more vehicles behind them;
   - Afghanistan: "Contact! Soviet armour in the valley!", the Hinds inbound, missile-launch and
     "Hind down!" calls;
-  - the driver's engine calls: running hot, the oil thickening in the cold, overheated and
-    frozen.
+  - the driver's engine calls: running hot, the oil thickening in the cold, overheated, frozen and
+    "Engine is back";
+  - the crew's repair replies: "On it", "We have to stop first" and "Not while we are under
+    fire!"
 
 ## 0.76.3
 - Balkans: the call "More of them, and infantry on the slopes!" is recorded, five takes.
