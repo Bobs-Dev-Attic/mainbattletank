@@ -461,8 +461,8 @@ is still what plays for the old use, but the new weapon only sounds like it unti
 | `civ_look_bs` | voice | 1.5 s | placeholder | curious teenager pointing something out to a friend, excited, speaking Bosnian: "Gledaj, tenk!", outdoors, a city street |
 | `civ_look_sq` | voice | 1.5 s | placeholder | curious teenager pointing something out to a friend, excited, speaking Albanian: "Shiko, tank!", outdoors, a city street |
 | `civ_look_ar` | voice | 1.5 s | placeholder | curious teenager pointing something out to a friend, excited, speaking Iraqi Arabic: "Shuf! Dabbaba!", outdoors, a city street |
-| `civ_god_so` | voice | 2 s | placeholder | frightened person praying aloud as explosions go off, speaking Somali: "Ilaahow! Ilaahow naga badbaadi!", outdoors, a city street |
-| `civ_god_bs` | voice | 2 s | placeholder | frightened person praying aloud as explosions go off, speaking Bosnian: "Bože moj! Bože, sačuvaj!", outdoors, a city street |
+| `civ_god_so` | voice | 2 s | ✅ civ_god_so_01.mp3, civ_god_so_02.mp3, civ_god_so_03.mp3, civ_god_so_04.mp3, civ_god_so_05.mp3 | frightened person praying aloud as explosions go off, speaking Somali: "Ilaahow! Ilaahow naga badbaadi!", outdoors, a city street |
+| `civ_god_bs` | voice | 2 s | ✅ civ_god_bs_01.mp3, civ_god_bs_02.mp3, civ_god_bs_03.mp3, civ_god_bs_04.mp3, civ_god_bs_05.mp3 | frightened person praying aloud as explosions go off, speaking Bosnian: "Bože moj! Bože, sačuvaj!", outdoors, a city street |
 | `civ_god_sq` | voice | 2 s | placeholder | frightened person praying aloud as explosions go off, speaking Albanian: "O Zot! O Zot i madh!", outdoors, a city street |
 | `civ_god_ar` | voice | 2 s | ✅ civ_god_ar_01.mp3, civ_god_ar_02.mp3, civ_god_ar_03.mp3, civ_god_ar_04.mp3, civ_god_ar_05.mp3 | frightened person praying aloud as explosions go off, speaking Iraqi Arabic: "Ya Allah! Ya Rabb!", outdoors, a city street |
 | `civ_elder_so` | voice | 2.5 s | ✅ civ_elder_so_01.mp3, civ_elder_so_02.mp3, civ_elder_so_03.mp3, civ_elder_so_04.mp3, civ_elder_so_05.mp3 | old man muttering wearily to himself as soldiers go by, speaking Somali: "Dagaal mar kale…", outdoors, a city street |

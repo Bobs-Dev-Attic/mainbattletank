@@ -7,7 +7,7 @@
   - women chatting (all four languages);
   - parents calling children inside (all four languages);
   - "Get out of here!" (all four languages);
-  - calling on God (Arabic);
+  - calling on God (Somali, Bosnian, Arabic);
   - elders lamenting the war (all four languages).
 
 ## 0.76.6
