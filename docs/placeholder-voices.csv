@@ -1,8 +1,4 @@
 Id,Voice,Quote,Language,Sound,Translation,Seconds
-vo_crew_track_back,"male US Army tank driver over intercom, pleased",The track is back on.,English,,,2.0
-vo_crew_turret_ok,male US Army tank gunner over intercom,Turret drive is working.,English,,,1.7
-vo_crew_repairs_done,male US Army tank crewman over intercom,Repairs done.,English,"the hull percentage is shown on screen, not spoken",,1.0
-vo_crew_morale_low,"male US Army tank crewman over intercom, tired and flat",Morale is low.,English,,,1.3
 vo_crew_morale_broken,"male US Army tank crewman over intercom, near panic",We can't take much more of this!,English,,,2.7
 vo_crew_ice_cracking,"male US Army tank driver over intercom, shouting",Ice is cracking under us! Get off it!,English,,,3.0
 vo_sappers,"male soldier on military radio, urgent",Sappers on the bridge! They're going to blow it!,English,radio filter,,2.5

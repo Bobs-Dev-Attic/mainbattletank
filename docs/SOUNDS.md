@@ -126,10 +126,10 @@ is still what plays for the old use, but the new weapon only sounds like it unti
 | `bridge_creak` | 0.72.4 | nothing | needs a recording |
 | `vo_crew_ice_cracking` | 0.38.1 | nothing (silent, the words show on screen) | needs a recording |
 | `vo_crew_morale_broken` | 0.38.1 | nothing (silent, the words show on screen) | needs a recording |
-| `vo_crew_morale_low` | 0.38.1 | nothing (silent, the words show on screen) | needs a recording |
-| `vo_crew_repairs_done` | 0.38.1 | nothing (silent, the words show on screen) | needs a recording |
-| `vo_crew_turret_ok` | 0.38.1 | nothing (silent, the words show on screen) | needs a recording |
-| `vo_crew_track_back` | 0.38.1 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_crew_morale_low` | 0.38.1 | nothing (silent, the words show on screen) | ✅ recorded |
+| `vo_crew_repairs_done` | 0.38.1 | nothing (silent, the words show on screen) | ✅ recorded |
+| `vo_crew_turret_ok` | 0.38.1 | nothing (silent, the words show on screen) | ✅ recorded |
+| `vo_crew_track_back` | 0.38.1 | nothing (silent, the words show on screen) | ✅ recorded |
 | `vo_crew_under_fire` | 0.38.1 | nothing (silent, the words show on screen) | ✅ recorded |
 | `vo_crew_stop_first` | 0.38.1 | nothing (silent, the words show on screen) | ✅ recorded |
 | `vo_crew_on_it` | 0.38.1 | nothing (silent, the words show on screen) | ✅ recorded |
@@ -385,10 +385,10 @@ is still what plays for the old use, but the new weapon only sounds like it unti
 | `vo_crew_on_it` | voice | 2.5 s | ✅ vo_crew_on_it_01.mp3, vo_crew_on_it_02.mp3, vo_crew_on_it_03.mp3, vo_crew_on_it_04.mp3, vo_crew_on_it_05.mp3 | male US Army tank crewman over intercom: "On it. Hold still." (the crew going out to repair) |
 | `vo_crew_stop_first` | voice | 2.5 s | ✅ vo_crew_stop_first_01.mp3, vo_crew_stop_first_02.mp3, vo_crew_stop_first_03.mp3, vo_crew_stop_first_04.mp3, vo_crew_stop_first_05.mp3 | male US Army tank driver over intercom: "We have to stop first." |
 | `vo_crew_under_fire` | voice | 2.5 s | ✅ vo_crew_under_fire_01.mp3, vo_crew_under_fire_02.mp3, vo_crew_under_fire_03.mp3, vo_crew_under_fire_04.mp3, vo_crew_under_fire_05.mp3 | male US Army tank crewman over intercom, sharp: "Not while we are under fire!" |
-| `vo_crew_track_back` | voice | 2.5 s | placeholder | male US Army tank driver over intercom, pleased: "The track is back on." |
-| `vo_crew_turret_ok` | voice | 2.5 s | placeholder | male US Army tank gunner over intercom: "Turret drive is working." |
-| `vo_crew_repairs_done` | voice | 3 s | placeholder | male US Army tank crewman over intercom: "Repairs done." (the hull percentage is shown on screen, not spoken) |
-| `vo_crew_morale_low` | voice | 2.5 s | placeholder | male US Army tank crewman over intercom, tired and flat: "Morale is low." |
+| `vo_crew_track_back` | voice | 2.5 s | ✅ vo_crew_track_back_01.mp3, vo_crew_track_back_02.mp3, vo_crew_track_back_03.mp3, vo_crew_track_back_04.mp3, vo_crew_track_back_05.mp3 | male US Army tank driver over intercom, pleased: "The track is back on." |
+| `vo_crew_turret_ok` | voice | 2.5 s | ✅ vo_crew_turret_ok_01.mp3, vo_crew_turret_ok_02.mp3, vo_crew_turret_ok_03.mp3, vo_crew_turret_ok_04.mp3, vo_crew_turret_ok_05.mp3 | male US Army tank gunner over intercom: "Turret drive is working." |
+| `vo_crew_repairs_done` | voice | 3 s | ✅ vo_crew_repairs_done_01.mp3, vo_crew_repairs_done_02.mp3, vo_crew_repairs_done_03.mp3, vo_crew_repairs_done_04.mp3, vo_crew_repairs_done_05.mp3 | male US Army tank crewman over intercom: "Repairs done." (the hull percentage is shown on screen, not spoken) |
+| `vo_crew_morale_low` | voice | 2.5 s | ✅ vo_crew_morale_low_01.mp3, vo_crew_morale_low_02.mp3, vo_crew_morale_low_03.mp3, vo_crew_morale_low_04.mp3, vo_crew_morale_low_05.mp3 | male US Army tank crewman over intercom, tired and flat: "Morale is low." |
 | `vo_crew_morale_broken` | voice | 3 s | placeholder | male US Army tank crewman over intercom, near panic: "We can't take much more of this!" |
 | `vo_crew_ice_cracking` | voice | 3 s | placeholder | male US Army tank driver over intercom, shouting: "Ice is cracking under us! Get off it!" |
 | `bridge_creak` | one-shot | 3 s | placeholder | a damaged old stone arch bridge groaning under strain, deep grinding of masonry, stones cracking and shifting, grit trickling, outdoors, close |

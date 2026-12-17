@@ -13,7 +13,8 @@
   - the driver's engine calls: running hot, the oil thickening in the cold, overheated, frozen and
     "Engine is back";
   - the crew's repair replies: "On it", "We have to stop first" and "Not while we are under
-    fire!"
+    fire!", and their reports when the track is back on, the turret drive works and repairs are
+    done.
 
 ## 0.76.3
 - Balkans: the call "More of them, and infantry on the slopes!" is recorded, five takes.
