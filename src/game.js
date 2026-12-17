@@ -1214,6 +1214,10 @@ export class Game {
     if (u.side === 'civ') {
       // a civilian vehicle: shooting it is a crime, and a tanker of fuel goes up
       if (u.civ.variant === 'tanker') { this.effects.explosion(p, 2.2, { smoulder: 90 }); this.effects.burn(u.model.hull, 90, 1.6); this.shockwave(p, 14, 200, by); }
+      // a bike's rider (and passenger) thrown off
+      if (u.model.rider && u.model.rider.visible) { u.model.rider.visible = false; this.thrownOff(u, by); }
+      // nobody in a parked car: shooting it up is damage to property, not a casualty
+      if (u.parked) { if (by && by.side === 'blue') this.score -= 40; return; }
       if (by && by.side === 'blue') {
         this.kills.civilian = (this.kills.civilian || 0) + 1;
         this.score -= 200;
@@ -1299,6 +1303,7 @@ export class Game {
 
   /** A blast's shock against the infantry: hurts, throws, knocks flat, pins down. */
   shockwave(P, r, dmg, by) {
+    this.town.market.blast(P, r);
     for (const d of this.dogs) {
       if (!d.alive) continue;
       const dd = Math.hypot(d.x - P.x, d.z - P.z);
@@ -1502,6 +1507,21 @@ export class Game {
     this.phys.blast(at, Math.min(3.2, 1.5 + dmg / 200), Math.min(14, 4 + dmg / 40));
     if (b.hp <= 0) this.houseDown(b, at);
     return true;
+  }
+
+  /** A motorbike or bicycle knocked out: its rider is flung off, hurt (or worse), and anyone left
+   *  standing runs for it. (The vehicle's loss is what's counted against us, not the rider twice.) */
+  thrownOff(u, by) {
+    const st = u.st, n = u.kind === 'motorcycle' && Math.random() < 0.3 ? 2 : 1;
+    for (let i = 0; i < n; i++) {
+      const a = st.heading + (Math.random() - 0.5) * 1.6, r = 1.5 + Math.random() * 2;
+      const x = st.x + Math.sin(a) * r, z = st.z + Math.cos(a) * r;
+      if (this.blocked(x, z, 0.4, { noUnits: true })) continue;
+      const s = this.addCivilian(x, z, { outfit: this.folkOutfit() });
+      s.heading = a;
+      this.hurtSoldier(s, 3 + Math.random() * 9, null, { dir: { x: Math.sin(a), y: 0, z: Math.cos(a) }, loc: Math.random(), ammo: FRAG, p: { x: s.cx, y: s.cy, z: s.cz } });
+      if (s.alive && by) { s.threat = { x: by.st ? by.st.x : st.x, z: by.st ? by.st.z : st.z }; }
+    }
   }
 
   /** A house down with people in it: one or two crawl out of the rubble, hurt. */

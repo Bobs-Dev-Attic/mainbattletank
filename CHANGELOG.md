@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.71.0
+- Markets. The bigger towns have a market: two rows of stalls under striped awnings, heaped with
+  fruit, vegetables, crates and sacks, rugs hung at the back. On market day the aisle is packed with
+  shoppers and every stall has its stallholder; other days it's quieter, and at night it's shut and
+  empty. Drive through it and you flatten the stalls in a shower of splinters and fruit; a shell
+  does the same.
+- People on motorbikes and bicycles ride about the towns, from house to house, slowing for people
+  in the way and stopping at doors. Some motorbikes carry a passenger, and some bicycles a load of
+  shopping. When the shooting starts they ride hard away from it.
+- Knock out a motorbike or bicycle and its rider is thrown off, hurt.
+- Parked motorbikes and bicycles no longer have someone sitting on them, and shooting up a parked,
+  empty vehicle no longer counts as a civilian casualty (it still costs a few points).
+
 ## 0.70.0
 - People live in the houses now. Every house has a family inside: now and then someone steps out of
   the door to go about the day, and others wander home and go in, so the streets ebb and flow.

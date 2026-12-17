@@ -5,10 +5,13 @@
 // by the houses (real vehicles: they can be shot up or crushed). A house shot at sends its people
 // out cursing (game.js residents); a house brought down leaves a survivor or two crawling out.
 import { CIV_PAINT } from './civmodels.js';
+import { Market } from './market.js';
 
 const QUIET = 40; // seconds of quiet before people come back out
 const PARKED = { desert: ['pickup', 'pickup', 'motorcycle'], highlands: ['pickup', 'motorcycle', 'horsecart'], coast: ['pickup', 'motorcycle', 'bicycle'], hills: ['pickup', 'bicycle', 'horsecart'] };
+const RIDES = { desert: ['motorcycle', 'motorcycle', 'bicycle'], highlands: ['motorcycle', 'bicycle'], coast: ['motorcycle', 'motorcycle', 'bicycle'], hills: ['bicycle', 'bicycle', 'motorcycle'] };
 const pick = (a) => a[Math.floor(Math.random() * a.length)];
+const wrap = (a) => Math.atan2(Math.sin(a), Math.cos(a));
 
 export class TownLife {
   constructor(game) {
@@ -17,18 +20,99 @@ export class TownLife {
     this.parked = [];
     this.t = 0;
     this.alarm = -1e9;
+    this.alarmAt = null;
+    this.riders = [];
+    this.market = new Market(game);
   }
 
   /** A new mission: people in the houses, cars by them. */
   reset() {
     const g = this.game;
-    this.parked = []; this.t = 0; this.alarm = -1e9;
+    this.parked = []; this.riders = []; this.t = 0; this.alarm = -1e9; this.alarmAt = null;
     this.houses = g.mission.noStrays || !g.world.T ? [] : g.world.buildings.filter((b) => !b.wall && !b.tower && b.hw * b.hd > 9);
     for (const b of this.houses) { b.folk = 2 + Math.floor(Math.random() * 4); b.door = null; }
     if (this.houses.length >= 4) this.park();
+    this.market.reset(this.houses);
+    const night = !!(g.weather && g.weather.night);
+    this.rideCount = this.houses.length >= 4 ? Math.round(Math.min(9, this.houses.length / 5) * (night ? 0.4 : 1)) : 0;
+    for (let i = 0; i < this.rideCount; i++) this.ride(true);
   }
 
-  clear() { this.houses = []; this.parked = []; }
+  clear() { this.houses = []; this.parked = []; this.riders = []; this.market.clear(); }
+
+  /** Someone on a motorbike or a bicycle, setting off from a house for another across the town. */
+  ride(first = false) {
+    const g = this.game, P = g.player.st, cam = g.camera.position;
+    for (let k = 0; k < 50; k++) {
+      const b = pick(this.houses), d = this.door(b);
+      if (!d || !b.alive) continue;
+      const x = d.x + Math.sin(d.out) * 3, z = d.z + Math.cos(d.out) * 3;
+      const dp = Math.hypot(x - P.x, z - P.z), dc = Math.hypot(x - cam.x, z - cam.z);
+      if (dp < 60 || (!first && dc < 120) || g.blocked(x, z, 1.2, { noUnits: true })) continue;
+      const kind = pick(RIDES[g.world.T.terrain] || RIDES.desert);
+      const u = g.addUnit(kind, 'civ', x, z, d.out, null, { variant: 'van', paint: pick(CIV_PAINT) });
+      u.aiDrives = false; u.aiGuns = false; u.townRider = true;
+      const r = { u, dest: null, stuck: 0, wait: 0, cruise: u.spec.vmax * (kind === 'bicycle' ? 0.7 : 0.4) * (0.8 + Math.random() * 0.4) };
+      this.newDest(r);
+      this.riders.push(r);
+      return r;
+    }
+    return null;
+  }
+
+  /** Somewhere else in the town to go: another house's door, 40 to 220 m off. */
+  newDest(r) {
+    const st = r.u.st;
+    for (let k = 0; k < 15; k++) {
+      const b = pick(this.houses), d = this.door(b);
+      if (!d) continue;
+      const x = d.x + Math.sin(d.out) * 3, z = d.z + Math.cos(d.out) * 3, dd = Math.hypot(x - st.x, z - st.z);
+      if (dd > 40 && dd < 220) { r.dest = { x, z }; return; }
+    }
+    const a = Math.random() * Math.PI * 2;
+    r.dest = { x: st.x + Math.cos(a) * 80, z: st.z + Math.sin(a) * 80 };
+  }
+
+  /** Steer the riders about the town: weaving between the houses, slowing for people, pausing at a
+   *  door now and then; when the shooting starts, riding hard away from it. */
+  steer(dt) {
+    const g = this.game, scared = g.time - this.alarm < QUIET, A = this.alarmAt;
+    for (let i = this.riders.length - 1; i >= 0; i--) {
+      const r = this.riders[i], u = r.u, st = u.st;
+      if (!u.alive) { this.riders.splice(i, 1); continue; }
+      g.traffic.crush(u);
+      if (scared && A && !r.fleeing) {
+        // away from the shooting, flat out
+        const ax = st.x - A.x, az = st.z - A.z, l = Math.hypot(ax, az) || 1;
+        r.dest = { x: st.x + (ax / l) * 250, z: st.z + (az / l) * 250 }; r.fleeing = true; r.wait = 0;
+      } else if (!scared && r.fleeing) { r.fleeing = false; this.newDest(r); }
+      if (r.wait > 0) { r.wait -= dt; u.input.throttle = 0; u.input.brake = true; u.input.steer = 0; continue; }
+      const err = wrap(Math.atan2(r.dest.x - st.x, r.dest.z - st.z) - st.heading), dist = Math.hypot(r.dest.x - st.x, r.dest.z - st.z);
+      let want = (r.fleeing ? u.spec.vmax * 0.9 : r.cruise) * (1 - Math.min(0.7, Math.abs(err) * 0.8));
+      if (dist < 15) want = Math.min(want, 2 + dist * 0.3);
+      // slow for people in the way
+      const hx = Math.sin(st.heading), hz = Math.cos(st.heading);
+      for (const s of g.soldiers) {
+        if (!s.alive) continue;
+        const dx = s.x - st.x, dz = s.z - st.z;
+        if (dx * dx + dz * dz > 100) continue;
+        const along = dx * hx + dz * hz, across = dx * hz - dz * hx;
+        if (along > 0 && along < 8 && Math.abs(across) < 1.6) want = Math.min(want, 1);
+      }
+      u.input.steer = Math.max(-1, Math.min(1, -err * 1.8));
+      u.input.throttle = want <= 0.1 ? 0 : Math.max(0, Math.min(1, want / u.spec.vmax + (want - st.speed) * 0.2));
+      u.input.brake = st.speed > want + 2;
+      r.stuck = Math.abs(st.speed) < 0.5 ? r.stuck + dt : Math.max(0, r.stuck - dt);
+      if (dist < 5 || r.stuck > 5) {
+        if (dist < 5 && !r.fleeing && Math.random() < 0.4) r.wait = 4 + Math.random() * 10; // stops a while at the door
+        r.stuck = 0; this.newDest(r);
+      }
+      // ridden right out of the town: gone, and someone else sets off somewhere out of sight
+      const cam = g.camera.position;
+      if (Math.hypot(st.x - cam.x, st.z - cam.z) > 900) { g.world.scene.remove(u.model.root); g.units = g.units.filter((o) => o !== u); this.riders.splice(i, 1); }
+    }
+    if (!scared && this.riders.length < this.rideCount && Math.random() < dt * 0.1) this.ride();
+  }
 
   /** Where a house's door is: the middle of the side with open ground in front (worked out once). */
   door(b) {
@@ -53,7 +137,7 @@ export class TownLife {
       if (Math.hypot(x - P.x, z - P.z) < 60 || g.blocked(x, z, 2.2, { noUnits: true })) continue;
       if (this.parked.some((u) => Math.hypot(u.st.x - x, u.st.z - z) < 8) || g.units.some((u) => Math.hypot(u.st.x - x, u.st.z - z) < 6)) continue;
       const kind = pick(kinds);
-      const u = g.addUnit(kind, 'civ', x, z, (b.rot || 0) + (Math.random() < 0.5 ? 0 : Math.PI), null, { variant: 'van', paint: pick(CIV_PAINT) });
+      const u = g.addUnit(kind, 'civ', x, z, (b.rot || 0) + (Math.random() < 0.5 ? 0 : Math.PI), null, { variant: 'van', paint: pick(CIV_PAINT), riderless: true });
       u.aiDrives = false; u.aiGuns = false; u.parked = true;
       this.parked.push(u);
       want--;
@@ -62,16 +146,18 @@ export class TownLife {
 
   /** Shooting near the town (game.js gunfire): people head indoors. */
   noise(pos) {
-    if (this.houses.some((b) => Math.abs(b.x - pos.x) < 200 && Math.abs(b.z - pos.z) < 200)) this.alarm = this.game.time;
+    if (this.houses.some((b) => Math.abs(b.x - pos.x) < 200 && Math.abs(b.z - pos.z) < 200)) { this.alarm = this.game.time; this.alarmAt = { x: pos.x, z: pos.z }; }
   }
 
   /** Everyone outdoors who could go in (not a shepherd, not the dead, not one mobbing the tank). */
-  outdoors() { return this.game.soldiers.filter((s) => s.civ && s.alive && !s.shepherd && !s.lying); }
+  outdoors() { return this.game.soldiers.filter((s) => s.civ && s.alive && !s.shepherd && !s.market && !s.lying); }
 
   update(dt) {
     const g = this.game;
     if (!this.houses.length) return;
     for (const u of this.parked) if (u.alive) g.traffic.crush(u);
+    this.steer(dt);
+    this.market.update(dt);
     // those on their way in: at the door, they're gone inside
     for (const s of g.soldiers) {
       const b = s.goIn;

@@ -12,18 +12,20 @@ export const CIV_PAINT = ['#c9c4b4', '#a63a2c', '#2f5a86', '#d8b23a', '#4d6a46',
 /** A civilian vehicle: kind 'pickup' | 'boxtruck' | 'semi'; variant (semi only): 'van' | 'tanker' |
  *  'flatbed'; paint the cab's colour. */
 export class CivModel extends VehicleModel {
-  constructor(spec, kind, variant = 'van', paint = '#a63a2c', trailerPaint = '#e8e6de', armed = false) {
+  constructor(spec, kind, variant = 'van', paint = '#a63a2c', trailerPaint = '#e8e6de', armed = false, riderless = false) {
     super();
     this.spec = spec; this.kind = kind; this.variant = variant;
-    const hp = new Parts();
-    if (kind === 'motorcycle') motorcycle(hp, paint);
-    else if (kind === 'bicycle') bicycle(hp, paint);
+    const hp = new Parts(), rp = new Parts();
+    if (kind === 'motorcycle') motorcycle(hp, paint, rp);
+    else if (kind === 'bicycle') bicycle(hp, paint, rp);
     else if (kind === 'horsecart' || kind === 'wagon') cart(hp, kind, variant, paint);
     else if (kind === 'humvee') humvee(hp);
     else if (kind === 'pickup') pickup(hp, paint);
     else if (kind === 'boxtruck') boxtruck(hp, paint, trailerPaint);
     else semi(hp, variant, paint, trailerPaint);
     this.addMesh(this.hull, hp);
+    // a bike's rider is a piece of his own: gone when it's parked, thrown off when it's hit
+    if (rp.list.length && !riderless) this.rider = this.addMesh(this.hull, rp);
     this.hull.add(blob(spec.width + 0.8, spec.length + 1));
     this.hull.add(this.turret); this.turret.add(this.gun);
     this.turret.position.set(0, 2.0, -0.3);
@@ -193,7 +195,7 @@ function rider(p, y, z, lean, helmet, jacket) {
   p.add(box(0.24, 0.12, 0.24, { y: y + 0.9, z: z + lean * 0.5 }), helmet);
 }
 
-function motorcycle(p, paint) {
+function motorcycle(p, paint, rp) {
   p.add(box(0.18, 0.22, 0.95, { y: 0.55, z: -0.05 }), C.dark); // frame and engine
   p.add(box(0.26, 0.24, 0.5, { y: 0.78, z: 0.22 }), paint); // the tank
   p.add(box(0.26, 0.1, 0.65, { y: 0.78, z: -0.35 }), C.black); // the seat
@@ -204,13 +206,15 @@ function motorcycle(p, paint) {
   p.add(box(0.1, 0.04, 0.4, { y: 0.66, z: -0.8 }), paint);
   p.add(box(0.06, 0.06, 0.8, { x: 0.15, y: 0.35, z: -0.5 }), '#9a9a95'); // exhaust
   p.add(box(0.08, 0.05, 0.04, { y: 0.62, z: -1.04 }), C.red);
-  rider(p, 0.8, -0.2, -0.25, pick(['#141414', '#a8281e', '#d8d4c4']), pick(['#3a3a3a', '#5a4a30', '#2a3a5a']));
-  p.add(box(0.12, 0.12, 0.5, { x: 0.22, y: 0.95, z: 0.22, rx: 0.4 }), C.dark); // arms to the bars
-  p.add(box(0.12, 0.12, 0.5, { x: -0.22, y: 0.95, z: 0.22, rx: 0.4 }), C.dark);
-  p.add(box(0.14, 0.5, 0.14, { x: 0.22, y: 0.7, z: -0.15, rx: -0.3 }), '#3a3a3a'); p.add(box(0.14, 0.5, 0.14, { x: -0.22, y: 0.7, z: -0.15, rx: -0.3 }), '#3a3a3a');
+  rider(rp, 0.8, -0.2, -0.25, pick(['#141414', '#a8281e', '#d8d4c4']), pick(['#3a3a3a', '#5a4a30', '#2a3a5a']));
+  // now and then a passenger riding pillion behind
+  if (Math.random() < 0.3) rider(rp, 0.85, -0.62, -0.15, pick(['#4a3a2a', '#d8d4c4', '#2a2a2a']), pick(['#7a4a3a', '#5a6a7a', '#c8b898']));
+  rp.add(box(0.12, 0.12, 0.5, { x: 0.22, y: 0.95, z: 0.22, rx: 0.4 }), C.dark); // arms to the bars
+  rp.add(box(0.12, 0.12, 0.5, { x: -0.22, y: 0.95, z: 0.22, rx: 0.4 }), C.dark);
+  rp.add(box(0.14, 0.5, 0.14, { x: 0.22, y: 0.7, z: -0.15, rx: -0.3 }), '#3a3a3a'); rp.add(box(0.14, 0.5, 0.14, { x: -0.22, y: 0.7, z: -0.15, rx: -0.3 }), '#3a3a3a');
 }
 
-function bicycle(p, paint) {
+function bicycle(p, paint, rp) {
   const tube = (len, y, z, rx, c = paint) => p.add(box(0.04, 0.04, len, { y, z, rx }), c);
   tube(0.9, 0.65, 0.0, 0); // top tube
   tube(0.8, 0.5, -0.12, 0.7); // down tube
@@ -222,11 +226,13 @@ function bicycle(p, paint) {
   p.add(box(0.04, 0.2, 0.04, { y: 0.88, z: -0.3 }), C.steel);
   p.add(box(0.1, 0.03, 0.1, { y: 0.3, z: 0.02 }), C.dark);
   // the rider, upright and pedalling
-  p.add(box(0.3, 0.5, 0.2, { y: 1.3, z: -0.3, rx: 0.35 }), pick(['#5a6a7a', '#7a4a3a', '#3a5a3a', '#8a7a5a']));
-  p.add(box(0.19, 0.21, 0.19, { y: 1.72, z: -0.15 }), pick(SKIN));
-  p.add(box(0.22, 0.08, 0.22, { y: 1.85, z: -0.15 }), pick(['#4a3a2a', '#2a2a2a', '#c8b898']));
-  p.add(box(0.1, 0.1, 0.55, { x: 0.15, y: 1.15, z: 0.1, rx: 0.5 }), C.dark); p.add(box(0.1, 0.1, 0.55, { x: -0.15, y: 1.15, z: 0.1, rx: 0.5 }), C.dark);
-  p.add(box(0.12, 0.6, 0.12, { x: 0.12, y: 0.65, z: -0.12, rx: 0.25 }), '#3a3a3a'); p.add(box(0.12, 0.6, 0.12, { x: -0.12, y: 0.65, z: -0.05, rx: -0.2 }), '#3a3a3a');
+  rp.add(box(0.3, 0.5, 0.2, { y: 1.3, z: -0.3, rx: 0.35 }), pick(['#5a6a7a', '#7a4a3a', '#3a5a3a', '#8a7a5a']));
+  rp.add(box(0.19, 0.21, 0.19, { y: 1.72, z: -0.15 }), pick(SKIN));
+  rp.add(box(0.22, 0.08, 0.22, { y: 1.85, z: -0.15 }), pick(['#4a3a2a', '#2a2a2a', '#c8b898']));
+  rp.add(box(0.1, 0.1, 0.55, { x: 0.15, y: 1.15, z: 0.1, rx: 0.5 }), C.dark); rp.add(box(0.1, 0.1, 0.55, { x: -0.15, y: 1.15, z: 0.1, rx: 0.5 }), C.dark);
+  rp.add(box(0.12, 0.6, 0.12, { x: 0.12, y: 0.65, z: -0.12, rx: 0.25 }), '#3a3a3a'); rp.add(box(0.12, 0.6, 0.12, { x: -0.12, y: 0.65, z: -0.05, rx: -0.2 }), '#3a3a3a');
+  // a sack or a crate of shopping on the rack, sometimes
+  if (Math.random() < 0.4) rp.add(box(0.3, 0.25, 0.3, { y: 0.68, z: -0.62 }), pick(['#c8b088', '#8a6a3a', '#d8d0b8']));
   p.add(box(0.3, 0.04, 0.3, { y: 0.52, z: -0.62 }), C.steel); // a rear rack
 }
 
