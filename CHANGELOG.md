@@ -7,7 +7,8 @@
   - women chatting (all four languages);
   - parents calling children inside (all four languages);
   - "Get out of here!" (all four languages);
-  - elders lamenting the war (Somali, Bosnian, Arabic).
+  - calling on God (Arabic);
+  - elders lamenting the war (all four languages).
 
 ## 0.76.6
 - Fixed a crash after playing several missions in a row: the game never gave back the graphics
