@@ -241,7 +241,7 @@ export class Combat {
     if (a.size < 20 && a.splash <= 0) { this.smallArrive(r, hit, P); return; }
     if (r.side) g.suppress(P, Math.max(10, a.splash * 2.5), heavy ? 3 : 1, r.side, r.o);
     if (hit.kind === 'ground' || hit.kind === 'building') {
-      if (a.splash > 2) { fx.explosion(P, a.splash > 8 ? 1 : 0.6); play('explosion_small', { at: P, ref: 40 }); g.nearby(P, 60, 40); }
+      if (a.splash > 2) { fx.explosion(P, a.splash > 8 ? 1 : 0.6); play('explosion_small', { at: P, ref: 40 }); g.nearby(P, 60, 40); if (hit.kind === 'ground' && heavy) g.holes.dig(P.x, P.z, a.splash > 8 ? 2.8 : 2.1); }
       else if (heavy) { fx.impact(P, 'ground', 1.4); play('impact_ground', { at: P, ref: 30 }); }
       else fx.impact(P, 'small');
       // a dart (sabot) punches a clean hole through mud brick; explosive rounds blow walls apart
