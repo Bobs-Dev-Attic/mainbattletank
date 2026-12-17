@@ -252,6 +252,12 @@ export const SOUNDS = [
   { id: 'avlb_launch', sec: 6, since: '0.75.0', prompt: 'an armoured bridge-launching vehicle unfolding its scissor bridge: a loud hydraulic whine rising and falling, heavy steel hinges groaning, chains and clanks, diesel engine idling under it, outdoors, close' },
   { id: 'bridge_clank', sec: 2, since: '0.75.0', prompt: 'a huge steel military bridge section set down onto stone, a deep heavy metallic clang and thud, a rattle of steel, short ring, outdoors, close' },
   { id: 'vo_avlb_coming', sec: 3, voice: true, since: '0.75.0', prompt: 'male soldier on military radio: "Bridge layer coming up the road behind you. Keep their heads down!", radio filter' },
+  { id: 'vo_enemy_wavering', sec: 2.5, voice: true, since: '0.76.0', prompt: 'male US Army tank commander over intercom, focused: "They\'re wavering. Keep the pressure on!"' },
+  { id: 'vo_enemy_breaking', sec: 2.5, voice: true, since: '0.76.0', prompt: 'male US Army tank commander over intercom, excited: "They\'re breaking! The enemy is running!"' },
+  { id: 'vo_enemy_pulling_back', sec: 2, voice: true, since: '0.76.0', prompt: 'male soldier on military radio: "Enemy armour is pulling back!", radio filter' },
+  { id: 'vo_enemy_surrender_vehicle', sec: 3.5, voice: true, since: '0.76.0', prompt: 'male soldier on military radio, urgent: "White flag! The crew is surrendering! Cease fire on that vehicle!", radio filter' },
+  { id: 'vo_enemy_surrender', sec: 3, voice: true, since: '0.76.0', prompt: 'male soldier on military radio, urgent: "Hands up out there! Infantry surrendering! Check your fire!", radio filter' },
+  { id: 'vo_check_fire_pow', sec: 2.5, voice: true, since: '0.76.0', prompt: 'male US Army officer on military radio, shouting, angry: "Cease fire! Cease fire! They were surrendering!", radio filter' },
 ];
 
 // ---- civilians (src/infantry.js thinkCiv, game.civVoice) ----

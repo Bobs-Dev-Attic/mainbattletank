@@ -34,6 +34,12 @@ vo_crew_ice_cracking,"male US Army tank driver over intercom, shouting",Ice is c
 vo_sappers,"male soldier on military radio, urgent",Sappers on the bridge! They're going to blow it!,English,radio filter,,2.5
 vo_charge_set,"male soldier on military radio, alarmed","Charge is set on the bridge! Hit it, or get clear!",English,radio filter,,2.5
 vo_avlb_coming,male soldier on military radio,Bridge layer coming up the road behind you. Keep their heads down!,English,radio filter,,3.0
+vo_enemy_wavering,"male US Army tank commander over intercom, focused",They're wavering. Keep the pressure on!,English,tank intercom,,2.4
+vo_enemy_breaking,"male US Army tank commander over intercom, excited",They're breaking! The enemy is running!,English,tank intercom,,2.4
+vo_enemy_pulling_back,male soldier on military radio,Enemy armour is pulling back!,English,radio filter,,2.0
+vo_enemy_surrender_vehicle,"male soldier on military radio, urgent",White flag! The crew is surrendering! Cease fire on that vehicle!,English,radio filter,,3.5
+vo_enemy_surrender,"male soldier on military radio, urgent",Hands up out there! Infantry surrendering! Check your fire!,English,radio filter,,3.0
+vo_check_fire_pow,"male US Army officer on military radio, shouting, angry",Cease fire! Cease fire! They were surrendering!,English,radio filter,,2.5
 civ_chatter_m_so,"man chatting casually with a neighbour, relaxed",Suuqa maanta waa mashquul. Qiimuhu wuu kacay.,Somali,"outdoors, a city street",The market's busy today. Prices have gone up.,3.1
 civ_chatter_m_bs,"man chatting casually with a neighbour, relaxed","Jesi čuo? Opet nema struje. A cijene, ne pitaj.",Bosnian,"outdoors, a city street","Did you hear? No electricity again. And the prices, don't ask.",4.0
 civ_chatter_m_sq,"man chatting casually with a neighbour, relaxed",A ke dëgjuar? Prapë s’ka rrymë.,Albanian,"outdoors, a city street",Did you hear? There's no power again.,2.7
@@ -74,51 +80,6 @@ civ_elder_so,old man muttering wearily to himself as soldiers go by,Dagaal mar k
 civ_elder_bs,old man muttering wearily to himself as soldiers go by,Opet rat… opet.,Bosnian,"outdoors, a city street",War again…,1.6
 civ_elder_sq,old man muttering wearily to himself as soldiers go by,Përsëri luftë…,Albanian,"outdoors, a city street",War again…,1.1
 civ_elder_ar,old man muttering wearily to himself as soldiers go by,Harb marra thanya…,Iraqi Arabic,"outdoors, a city street",War again…,1.5
-vo_bearing_095,"male US Army tank commander over intercom, urgent and clipped",Bearing zero-niner-five!,English,tank intercom,,1.7
-vo_bearing_105,"male US Army tank commander over intercom, urgent and clipped",Bearing one-zero-five!,English,tank intercom,,1.7
-vo_bearing_110,"male US Army tank commander over intercom, urgent and clipped",Bearing one-one-zero!,English,tank intercom,,1.7
-vo_bearing_115,"male US Army tank commander over intercom, urgent and clipped",Bearing one-one-five!,English,tank intercom,,1.7
-vo_bearing_120,"male US Army tank commander over intercom, urgent and clipped",Bearing one-two-zero!,English,tank intercom,,1.7
-vo_bearing_125,"male US Army tank commander over intercom, urgent and clipped",Bearing one-two-five!,English,tank intercom,,1.7
-vo_bearing_130,"male US Army tank commander over intercom, urgent and clipped",Bearing one-three-zero!,English,tank intercom,,1.7
-vo_bearing_135,"male US Army tank commander over intercom, urgent and clipped",Bearing one-three-five!,English,tank intercom,,1.7
-vo_bearing_140,"male US Army tank commander over intercom, urgent and clipped",Bearing one-four-zero!,English,tank intercom,,1.7
-vo_bearing_145,"male US Army tank commander over intercom, urgent and clipped",Bearing one-four-five!,English,tank intercom,,1.7
-vo_bearing_150,"male US Army tank commander over intercom, urgent and clipped",Bearing one-five-zero!,English,tank intercom,,1.7
-vo_bearing_155,"male US Army tank commander over intercom, urgent and clipped",Bearing one-five-five!,English,tank intercom,,1.7
-vo_bearing_160,"male US Army tank commander over intercom, urgent and clipped",Bearing one-six-zero!,English,tank intercom,,1.7
-vo_bearing_165,"male US Army tank commander over intercom, urgent and clipped",Bearing one-six-five!,English,tank intercom,,1.7
-vo_bearing_170,"male US Army tank commander over intercom, urgent and clipped",Bearing one-seven-zero!,English,tank intercom,,1.7
-vo_bearing_175,"male US Army tank commander over intercom, urgent and clipped",Bearing one-seven-five!,English,tank intercom,,1.7
-vo_bearing_180,"male US Army tank commander over intercom, urgent and clipped",Bearing one-eight-zero!,English,tank intercom,,1.7
-vo_bearing_185,"male US Army tank commander over intercom, urgent and clipped",Bearing one-eight-five!,English,tank intercom,,1.7
-vo_bearing_190,"male US Army tank commander over intercom, urgent and clipped",Bearing one-niner-zero!,English,tank intercom,,1.7
-vo_bearing_195,"male US Army tank commander over intercom, urgent and clipped",Bearing one-niner-five!,English,tank intercom,,1.7
-vo_bearing_200,"male US Army tank commander over intercom, urgent and clipped",Bearing two-zero-zero!,English,tank intercom,,1.7
-vo_bearing_205,"male US Army tank commander over intercom, urgent and clipped",Bearing two-zero-five!,English,tank intercom,,1.7
-vo_bearing_210,"male US Army tank commander over intercom, urgent and clipped",Bearing two-one-zero!,English,tank intercom,,1.7
-vo_bearing_215,"male US Army tank commander over intercom, urgent and clipped",Bearing two-one-five!,English,tank intercom,,1.7
-vo_bearing_220,"male US Army tank commander over intercom, urgent and clipped",Bearing two-two-zero!,English,tank intercom,,1.7
-vo_bearing_225,"male US Army tank commander over intercom, urgent and clipped",Bearing two-two-five!,English,tank intercom,,1.7
-vo_bearing_230,"male US Army tank commander over intercom, urgent and clipped",Bearing two-three-zero!,English,tank intercom,,1.7
-vo_bearing_235,"male US Army tank commander over intercom, urgent and clipped",Bearing two-three-five!,English,tank intercom,,1.7
-vo_bearing_240,"male US Army tank commander over intercom, urgent and clipped",Bearing two-four-zero!,English,tank intercom,,1.7
-vo_bearing_245,"male US Army tank commander over intercom, urgent and clipped",Bearing two-four-five!,English,tank intercom,,1.7
-vo_bearing_250,"male US Army tank commander over intercom, urgent and clipped",Bearing two-five-zero!,English,tank intercom,,1.7
-vo_bearing_255,"male US Army tank commander over intercom, urgent and clipped",Bearing two-five-five!,English,tank intercom,,1.7
-vo_bearing_260,"male US Army tank commander over intercom, urgent and clipped",Bearing two-six-zero!,English,tank intercom,,1.7
-vo_bearing_265,"male US Army tank commander over intercom, urgent and clipped",Bearing two-six-five!,English,tank intercom,,1.7
-vo_bearing_270,"male US Army tank commander over intercom, urgent and clipped",Bearing two-seven-zero!,English,tank intercom,,1.7
-vo_bearing_275,"male US Army tank commander over intercom, urgent and clipped",Bearing two-seven-five!,English,tank intercom,,1.7
-vo_bearing_280,"male US Army tank commander over intercom, urgent and clipped",Bearing two-eight-zero!,English,tank intercom,,1.7
-vo_bearing_285,"male US Army tank commander over intercom, urgent and clipped",Bearing two-eight-five!,English,tank intercom,,1.7
-vo_bearing_290,"male US Army tank commander over intercom, urgent and clipped",Bearing two-niner-zero!,English,tank intercom,,1.7
-vo_bearing_295,"male US Army tank commander over intercom, urgent and clipped",Bearing two-niner-five!,English,tank intercom,,1.7
-vo_bearing_300,"male US Army tank commander over intercom, urgent and clipped",Bearing three-zero-zero!,English,tank intercom,,1.7
-vo_bearing_305,"male US Army tank commander over intercom, urgent and clipped",Bearing three-zero-five!,English,tank intercom,,1.7
-vo_bearing_310,"male US Army tank commander over intercom, urgent and clipped",Bearing three-one-zero!,English,tank intercom,,1.7
-vo_bearing_315,"male US Army tank commander over intercom, urgent and clipped",Bearing three-one-five!,English,tank intercom,,1.7
-vo_bearing_320,"male US Army tank commander over intercom, urgent and clipped",Bearing three-two-zero!,English,tank intercom,,1.7
 vo_bearing_325,"male US Army tank commander over intercom, urgent and clipped",Bearing three-two-five!,English,tank intercom,,1.7
 vo_bearing_330,"male US Army tank commander over intercom, urgent and clipped",Bearing three-three-zero!,English,tank intercom,,1.7
 vo_bearing_335,"male US Army tank commander over intercom, urgent and clipped",Bearing three-three-five!,English,tank intercom,,1.7

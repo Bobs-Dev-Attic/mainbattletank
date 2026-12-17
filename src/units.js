@@ -282,7 +282,7 @@ export class Unit {
     let best = null, bestScore = Infinity;
     const range = this.arms.range;
     for (const u of g.units) {
-      if (!u.alive || u.side === this.side || u.side === 'civ' || u.inert && this.side === 'red') continue;
+      if (!u.alive || u.side === this.side || u.side === 'civ' || u.surrendered || u.inert && this.side === 'red') continue;
       const d = Math.hypot(u.st.x - st.x, u.st.z - st.z);
       if (d > range || !g.seen(u, d, this.side, range)) continue;
       // threats first: tanks, then fighting vehicles
@@ -300,7 +300,7 @@ export class Unit {
     }
     // infantry, for the guns that suit them
     for (const s of g.soldiers) {
-      if (!s.alive || s.side === this.side || s.civ) continue;
+      if (!s.alive || s.side === this.side || s.civ || s.surrendered) continue;
       const d = Math.hypot(s.x - st.x, s.z - st.z);
       if (d > Math.min(range, 1100) || !g.seen(s, d, this.side, Math.min(range, 1100))) continue;
       const score = d * (s.rpg ? 1.1 : 2.2);
@@ -462,6 +462,14 @@ export class Unit {
     if (this.ai.backT > 0) {
       this.ai.backT -= dt;
       this.input.throttle = -0.5; this.input.steer = this.ai.backSteer; this.input.brake = false;
+      return;
+    }
+    // given up (enemymorale.js): stopped where they are
+    if (this.surrendered) { this.input.throttle = 0; this.input.steer = 0; this.input.brake = true; return; }
+    // broken off: back the way they came at speed (the gun still on us), no stopping to shoot
+    if (this.retreat) {
+      const d = this.steerTo(this.retreat.x, this.retreat.z, 0.9, 20);
+      if (d < 25) { this.input.throttle = 0; this.input.steer = 0; this.input.brake = true; }
       return;
     }
     const t = this.ai.target;
