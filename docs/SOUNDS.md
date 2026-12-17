@@ -106,12 +106,12 @@ is still what plays for the old use, but the new weapon only sounds like it unti
 | `vo_enemy_pulling_back` | 0.76.0 | nothing (silent, the words show on screen) | needs a recording |
 | `vo_enemy_breaking` | 0.76.0 | nothing (silent, the words show on screen) | needs a recording |
 | `vo_enemy_wavering` | 0.76.0 | nothing (silent, the words show on screen) | needs a recording |
-| `vo_avlb_coming` | 0.75.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_avlb_coming` | 0.75.0 | nothing (silent, the words show on screen) | ✅ recorded |
 | `bridge_clank` | 0.75.0 | nothing | needs a recording |
 | `avlb_launch` | 0.75.0 | nothing | needs a recording |
 | `demolition` | 0.74.0 | `explosion_big` | needs a recording |
 | `fuse_hiss` | 0.74.0 | nothing | needs a recording |
-| `vo_charge_set` | 0.74.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_charge_set` | 0.74.0 | nothing (silent, the words show on screen) | ✅ recorded |
 | `vo_sappers` | 0.74.0 | nothing (silent, the words show on screen) | ✅ recorded |
 | `moped_horn` | 0.72.4 | nothing | needs a recording |
 | `moped_pass` | 0.72.4 | nothing | needs a recording |
@@ -403,12 +403,12 @@ is still what plays for the old use, but the new weapon only sounds like it unti
 | `moped_pass` | one-shot | 3 s | placeholder | a small two-stroke motorbike buzzing past in a town street, nasal rasping engine, doppler as it goes by, outdoors |
 | `moped_horn` | one-shot | 0.8 s | placeholder | a small motorbike horn, a thin nasal beep beep, outdoors, close |
 | `vo_sappers` | voice | 2.5 s | ✅ vo_sappers_01.mp3, vo_sappers_02.mp3, vo_sappers_03.mp3, vo_sappers_04.mp3, vo_sappers_05.mp3 | male soldier on military radio, urgent: "Sappers on the bridge! They're going to blow it!", radio filter |
-| `vo_charge_set` | voice | 2.5 s | placeholder | male soldier on military radio, alarmed: "Charge is set on the bridge! Hit it, or get clear!", radio filter |
+| `vo_charge_set` | voice | 2.5 s | ✅ vo_charge_set_01.mp3, vo_charge_set_02.mp3, vo_charge_set_03.mp3, vo_charge_set_04.mp3, vo_charge_set_05.mp3 | male soldier on military radio, alarmed: "Charge is set on the bridge! Hit it, or get clear!", radio filter |
 | `fuse_hiss` | one-shot | 2 s | placeholder | a demolition time fuse lit: a sharp click and pop, then a fizzing, sputtering hiss of burning safety fuse, close, outdoors |
 | `demolition` | one-shot | 6 s | placeholder | a large demolition charge detonating on a stone bridge, an enormous sharp blast and concussion, masonry blown apart, heavy stones raining down into a river, long echo down a valley |
 | `avlb_launch` | one-shot | 6 s | placeholder | an armoured bridge-launching vehicle unfolding its scissor bridge: a loud hydraulic whine rising and falling, heavy steel hinges groaning, chains and clanks, diesel engine idling under it, outdoors, close |
 | `bridge_clank` | one-shot | 2 s | placeholder | a huge steel military bridge section set down onto stone, a deep heavy metallic clang and thud, a rattle of steel, short ring, outdoors, close |
-| `vo_avlb_coming` | voice | 3 s | placeholder | male soldier on military radio: "Bridge layer coming up the road behind you. Keep their heads down!", radio filter |
+| `vo_avlb_coming` | voice | 3 s | ✅ vo_avlb_coming_01.mp3, vo_avlb_coming_02.mp3, vo_avlb_coming_03.mp3, vo_avlb_coming_04.mp3, vo_avlb_coming_05.mp3 | male soldier on military radio: "Bridge layer coming up the road behind you. Keep their heads down!", radio filter |
 | `vo_enemy_wavering` | voice | 2.5 s | placeholder | male US Army tank commander over intercom, focused: "They're wavering. Keep the pressure on!" |
 | `vo_enemy_breaking` | voice | 2.5 s | placeholder | male US Army tank commander over intercom, excited: "They're breaking! The enemy is running!" |
 | `vo_enemy_pulling_back` | voice | 2 s | placeholder | male soldier on military radio: "Enemy armour is pulling back!", radio filter |

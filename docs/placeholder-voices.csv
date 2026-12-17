@@ -1,6 +1,4 @@
 Id,Voice,Quote,Language,Sound,Translation,Seconds
-vo_charge_set,"male soldier on military radio, alarmed","Charge is set on the bridge! Hit it, or get clear!",English,radio filter,,2.5
-vo_avlb_coming,male soldier on military radio,Bridge layer coming up the road behind you. Keep their heads down!,English,radio filter,,3.0
 vo_enemy_wavering,"male US Army tank commander over intercom, focused",They're wavering. Keep the pressure on!,English,tank intercom,,2.4
 vo_enemy_breaking,"male US Army tank commander over intercom, excited",They're breaking! The enemy is running!,English,tank intercom,,2.4
 vo_enemy_pulling_back,male soldier on military radio,Enemy armour is pulling back!,English,radio filter,,2.0

@@ -16,7 +16,9 @@
     fire!", and their reports when the track is back on, the turret drive works and repairs are
     done;
   - the crew's morale calls ("Morale is low", "We can't take much more of this!") and the
-    shout when the ice cracks under the tank.
+    shout when the ice cracks under the tank;
+  - the bridge-demolition calls (sappers on the bridge, charge set) and the bridge layer coming
+    up behind you.
 
 ## 0.76.3
 - Balkans: the call "More of them, and infantry on the slopes!" is recorded, five takes.
