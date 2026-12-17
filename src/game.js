@@ -23,6 +23,7 @@ import { Flares } from './flares.js';
 import { Smoke } from './smoke.js';
 import { Mines } from './mines.js';
 import { ShellHoles } from './shellholes.js';
+import { Wildfire } from './wildfire.js';
 import { HUES, stepThermal, hueOf, isNV } from './thermal.js';
 import { NightPass } from './nightvision.js';
 import { HeatPass } from './heat.js';
@@ -102,6 +103,7 @@ export class Game {
     this.smoke = new Smoke(this);
     this.mines = new Mines(this);
     this.holes = new ShellHoles(this);
+    this.wildfire = new Wildfire(this);
     this.bombcam = new BombCam(this);
     this.running = false; this.paused = false; this.ended = false;
     this.onEnd = null; this.onPause = null;
@@ -154,6 +156,7 @@ export class Game {
     this.smoke.clouds = [];
     this.mines.clear();
     this.holes.clear();
+    this.wildfire.clear();
     this.bombcam.reset();
     this.effects.clear();
     this.tracks.clear();
@@ -604,6 +607,7 @@ export class Game {
     this.flares.update(dt);
     this.smoke.update(dt);
     this.mines.update();
+    this.wildfire.update(dt);
     this.bombcam.update(dt);
     this.collisions(dt);
     this.combat.update(dt);
@@ -678,6 +682,7 @@ export class Game {
       case 'fire': if (c.station === 'gunner') this.gunnerFire(); break;
       case 'designate': this.designate(); break;
       case 'arty': this.support.call('arty'); break;
+      case 'screen': this.support.call('arty', undefined, undefined, 'smoke'); break;
       case 'flare': this.flares.call(); break;
       case 'smoke': this.smoke.call(); break;
       case 'air': this.support.pick(); play('ui_click', { vol: 0.4 }); break;
@@ -1111,6 +1116,7 @@ export class Game {
   destroy(u, by, info = {}) {
     u.alive = false; u.hp = 0; u.wreckHittable = true; u.deadAt = this.time;
     u.model.wreck();
+    this.wildfire.near(u.st.x, u.st.z, 9); // a burning wreck sets the scrub round it alight
     const p = u.model.turret.getWorldPosition(new THREE.Vector3());
     const tint = u.kind === 'abrams' ? '#b49c6c' : u.kind === 'truck' ? '#d9d2bf' : '#56603f';
     this.effects.explosion(p, u.kind === 'truck' ? 0.8 : 1.4, { color: new THREE.Color(tint), smoulder: 60 });
@@ -1591,7 +1597,7 @@ export class Game {
       const d = Math.hypot(p.x - P.x, p.z - P.z);
       if (p.kind === 'bush') {
         if (d < r * 1.2 && !p.burnt) {
-          this.world.burn(p);
+          if (this.wildfire.dry()) this.wildfire.ignite(p); else this.world.burn(p);
           if (Math.random() < 0.5) this.effects.smoulder(p.x, p.z, 8 + Math.random() * 12, 0.3 + p.s * 0.2);
         }
         if (d < r * 0.7 && p.state === 'ok') this.world.setProp(p, 'flat');

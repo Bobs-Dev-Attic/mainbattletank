@@ -1,5 +1,22 @@
 # Changelog
 
+## 0.66.0
+- Grass fires. Shells, burning wrecks and flares that land among dry scrub now set it alight, and
+  the fire creeps from bush to bush, quicker downwind, leaving black scars and smouldering ground
+  where it has been. Rain and snow put it out and keep it from taking hold. A fire can't run away:
+  only a few dozen bushes can burn at once.
+
+## 0.65.0
+- Fire support, three new things.
+  - SCREEN (key C, commander station): call the guns to lay a smoke screen instead of high
+    explosive. Six smoke rounds land over the lased spot (or the map point) and bloom into a wall
+    that blocks sight for about 40 seconds. Good for covering a crossing, or hiding a hurt wingman.
+  - Adjust fire: if you call ARTY with no laser return soon after a fire mission, the guns repeat the
+    last target, "adjusted" a few metres, without you having to lase it again.
+  - Counter-battery. In Sandstorm an enemy battery is shelling you every minute or two. You get a
+    warning and about nine seconds to move. After the first barrage the radar marks the battery on
+    your PLATOON map: call fire on it to silence the guns.
+
 ## 0.64.2
 - Fallen animals lie more naturally. Each dead dog, deer, boar, goat, sheep, cow or camel now comes
   to rest with its legs and head at its own angles instead of all in the same pose.

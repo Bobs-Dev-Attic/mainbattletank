@@ -81,7 +81,7 @@ export function createControls() {
   hold('mg-btn', () => { st.mg = true; }, () => { st.mg = false; });
   hold('drv-left', () => { st.turnL = true; }, () => { st.turnL = false; });
   hold('drv-right', () => { st.turnR = true; }, () => { st.turnR = false; });
-  for (const [id, ev] of [['lase-btn', 'lase'], ['ammo-btn', 'ammo'], ['zoom-btn', 'zoom'], ['thermal-btn', 'thermal'], ['desig-btn', 'designate'], ['arty-btn', 'arty'], ['flare-btn', 'flare'], ['smoke-btn', 'smoke'], ['air-btn', 'air'], ['air-a10', 'air:a10'], ['air-f117', 'air:f117'], ['air-apache', 'air:apache'],
+  for (const [id, ev] of [['lase-btn', 'lase'], ['ammo-btn', 'ammo'], ['zoom-btn', 'zoom'], ['thermal-btn', 'thermal'], ['desig-btn', 'designate'], ['arty-btn', 'arty'], ['flare-btn', 'flare'], ['smoke-btn', 'smoke'], ['screen-btn', 'screen'], ['air-btn', 'air'], ['air-a10', 'air:a10'], ['air-f117', 'air:f117'], ['air-apache', 'air:apache'],
     ['view-btn', 'view'], ['pause-btn', 'pause'], ['drv-fwd', 'drv:fwd'], ['drv-stop', 'drv:stop'], ['drv-back', 'drv:back']]) tap(id, ev);
   for (const b of document.querySelectorAll('#stations button')) b.addEventListener('pointerdown', (e) => { e.preventDefault(); st.events.push(`st:${b.dataset.st}`); });
 
@@ -89,7 +89,7 @@ export function createControls() {
   const KEYMAP = {
     l: 'lase', enter: 'lase', r: 'ammo', tab: 'ammo', z: 'zoom', t: 'thermal', e: 'designate', v: 'view', p: 'pause', escape: 'pause',
     1: 'st:driver', 2: 'st:gunner', 3: 'st:commander', 4: 'st:loader', 5: 'st:squad', m: 'st:squad',
-    f: 'drv:fwd', g: 'drv:stop', h: 'drv:back', ' ': 'fire', b: 'arty', x: 'flare', k: 'smoke', n: 'air', 7: 'air:a10', 8: 'air:f117', 9: 'air:apache',
+    f: 'drv:fwd', g: 'drv:stop', h: 'drv:back', ' ': 'fire', b: 'arty', x: 'flare', k: 'smoke', c: 'screen', n: 'air', 7: 'air:a10', 8: 'air:f117', 9: 'air:apache',
   };
   window.addEventListener('keydown', (e) => {
     const k = e.key.toLowerCase();
