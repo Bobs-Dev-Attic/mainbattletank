@@ -454,6 +454,15 @@ export class Unit {
     if (this.kind === 'enemyTank' && engaging && t.st) {
       const ai = this.ai;
       ai.tacT = (ai.tacT || 0) - dt;
+      // a badly hurt tank screens itself with one salvo of smoke and backs away behind it
+      if (!ai.pos && this.hp < this.maxHp * 0.5 && !this.smoked && this.game.smoke) {
+        this.smoked = true;
+        const bearing = Math.atan2(t.st.x - this.st.x, t.st.z - this.st.z), back = bearing + Math.PI;
+        this.game.smoke.launch(this.st.x, this.st.z, bearing);
+        const bx = this.st.x + Math.sin(back) * 50, bz = this.st.z + Math.cos(back) * 50;
+        if (!this.blockedAt(bx, bz, this.spec.width * 0.6)) ai.pos = { x: bx, z: bz, for: t, until: this.game.time + 10 };
+        return;
+      }
       if (ai.pos) {
         if (!ai.pos.for.alive || this.game.time > ai.pos.until) ai.pos = null;
         else {
