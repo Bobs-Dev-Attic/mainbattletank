@@ -172,6 +172,10 @@ function bridgeOf(b) {
   return b;
 }
 export function bridges() { return BRIDGES.map(bridgeOf); }
+/** A span knocked down (bridgefx.js): no deck between a and c (s along bridge i) any more. */
+export function dropSpan(i, a, c) { (BRIDGES[i].fallen ||= []).push([a, c]); }
+/** Every bridge whole again (a new mission). */
+export function mendBridges() { for (const B of BRIDGES) B.fallen = []; }
 /** Along a bridge's axis: s (m from its middle) and t (m across), from a point. */
 export function bridgeLocal(b, x, z) {
   const rx = x - b.x, rz = z - b.z0;
@@ -193,6 +197,7 @@ export function bridgeAt(x, z, y) {
   for (const B of BRIDGES) {
     const b = bridgeOf(B), { s, t } = bridgeLocal(b, x, z);
     if (Math.abs(t) > b.width / 2 || Math.abs(s) > b.half + 70) continue;
+    if (B.fallen && B.fallen.some(([a, c]) => s > a && s < c)) return null; // a gap where a span fell
     const deck = deckAt(b, s);
     if (y !== undefined && y < deck - 1.6 && bridgeArches().some(([a, c]) => s > a && s < c)) return null;
     return { deck, edge: Math.abs(s) <= b.half && Math.abs(t) > b.width / 2 - PARAPET.w };

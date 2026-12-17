@@ -290,7 +290,8 @@ export function createWorld(renderer, quality, theatre = 'desert') {
     }, 0, 1.4);
   }
   if (T.sea) sea(scene);
-  if (T.river) { river(scene); bridgeModels(scene); lakes(scene); }
+  const stoneBridges = T.river ? bridgeModels(scene) : [];
+  if (T.river) { river(scene); lakes(scene); }
 
   /** The props within r of (x, z). */
   function propsNear(x, z, r) {
@@ -467,7 +468,7 @@ export function createWorld(renderer, quality, theatre = 'desert') {
   let cullT = 0;
   const world = {
     railPaths, roadTracks: tracks, scene, sun, hemi, ground, groundColorAt, crush, buildings, shadows, reset, sky, fogCol, solids, props, propsNear, setProp, burn,
-    theatre, roads: T.roads, fires, T, wet: 0, snow: 0, treefx,
+    theatre, roads: T.roads, fires, T, wet: 0, snow: 0, treefx, stoneBridges,
     // the river for the maps: its course, its width, and the fords across it (each a line from
     // bank to bank)
     river: T.river ? riverMap() : null,

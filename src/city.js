@@ -370,11 +370,10 @@ export function lakes(scene) {
  *  road's setts on top. Its elevation is drawn as one outline, holed for the arches, and
  *  extruded across the bridge's width. */
 export function bridgeModels(scene) {
-  const stone = new THREE.MeshLambertMaterial({ color: '#a29b8c', flatShading: true });
   const cap = new THREE.MeshLambertMaterial({ color: '#cbc3b0', flatShading: true });
   const setts = new THREE.MeshLambertMaterial({ color: '#57534c', flatShading: true });
   const out = [];
-  for (const b of bridges()) {
+  bridges().forEach((b, bi) => {
     const at = (s) => ({ x: b.x + b.dx * s, z: b.z0 + b.dz * s });
     const ground = (s) => { const p = at(s); return gridHeight(p.x, p.z); };
     // how far the ramps run before they meet the ground, each way
@@ -384,47 +383,61 @@ export function bridgeModels(scene) {
     let bed = Infinity;
     for (let s = -span; s <= span; s += 2) bed = Math.min(bed, ground(s));
     const foot = (s) => (Math.abs(s) < span + 2 ? Math.min(ground(s), bed) - 0.8 : ground(s) - 0.8);
-    const sh = new THREE.Shape();
-    const step = 2, top = [];
-    for (let s = s0; s < s1; s += step) top.push(s);
-    top.push(s1);
-    sh.moveTo(s0, foot(s0));
-    for (const s of top) sh.lineTo(s, deckAt(b, s));
-    for (let k = top.length - 1; k >= 0; k--) sh.lineTo(top[k], foot(top[k]));
-    // the arches: three openings over the water, the middle one widest
     const crown = b.top - 1.4, spring = L + 0.4;
-    for (const [a, c] of bridgeArches()) {
-      const hole = new THREE.Path(), w = (c - a) / 2, m = (a + c) / 2;
-      hole.moveTo(a, bed - 0.4); hole.lineTo(c, bed - 0.4); hole.lineTo(c, spring);
-      for (let k = 1; k < 10; k++) { const th = (k / 10) * Math.PI; hole.lineTo(m + Math.cos(th) * w, spring + Math.sin(th) * (crown - spring)); }
-      hole.lineTo(a, spring); hole.closePath();
-      sh.holes.push(hole);
-    }
     const g = new THREE.Group();
-    const body = new THREE.Mesh(new THREE.ExtrudeGeometry(sh, { depth: b.width, bevelEnabled: false }).translate(0, 0, -b.width / 2), stone);
-    g.add(body);
-    // the parapets and the road on top, following the deck
-    const band = (lo, hi, depth, z, mat, along = top) => {
-      const p = new THREE.Shape();
-      p.moveTo(along[0], deckAt(b, along[0]) + lo);
-      for (const s of along) p.lineTo(s, deckAt(b, s) + hi);
-      for (let k = along.length - 1; k >= 0; k--) p.lineTo(along[k], deckAt(b, along[k]) + lo);
-      const m = new THREE.Mesh(new THREE.ExtrudeGeometry(p, { depth, bevelEnabled: false }).translate(0, 0, z), mat);
-      g.add(m);
-    };
-    // the parapets, along the level deck over the river (the ramps are open: mind the edges)
-    const level = [];
-    for (let s = -b.half; s <= b.half + 0.01; s += 2) level.push(s);
-    band(-0.1, PARAPET.h, PARAPET.w, b.width / 2 - PARAPET.w, cap, level);
-    band(-0.1, PARAPET.h, PARAPET.w, -b.width / 2, cap, level);
-    band(-0.05, 0.04, b.width - 0.4, -b.width / 2 + 0.2, setts);
+    // built in sections, so that a span can be knocked down on its own (bridgefx.js): the ramps
+    // either end, and the three spans over the water, split at the middle of each pier
+    const cuts = [s0, -span - 1.5, -span / 3, span / 3, span + 1.5, s1];
+    const sections = [];
+    for (let k = 0; k < cuts.length - 1; k++) {
+      const sa = cuts[k], sb = cuts[k + 1], top = [];
+      for (let s = sa; s < sb - 0.01; s += 2) top.push(s);
+      top.push(sb);
+      const sh = new THREE.Shape();
+      sh.moveTo(sa, foot(sa));
+      for (const s of top) sh.lineTo(s, deckAt(b, s));
+      for (let i = top.length - 1; i >= 0; i--) sh.lineTo(top[i], foot(top[i]));
+      // the arch (or none, on the ramps) under this section
+      for (const [a, c] of bridgeArches()) {
+        if (a < sa - 0.01 || c > sb + 0.01) continue;
+        const hole = new THREE.Path(), w = (c - a) / 2, m = (a + c) / 2;
+        hole.moveTo(a, bed - 0.4); hole.lineTo(c, bed - 0.4); hole.lineTo(c, spring);
+        for (let i = 1; i < 10; i++) { const th = (i / 10) * Math.PI; hole.lineTo(m + Math.cos(th) * w, spring + Math.sin(th) * (crown - spring)); }
+        hole.lineTo(a, spring); hole.closePath();
+        sh.holes.push(hole);
+      }
+      const stone = new THREE.MeshLambertMaterial({ color: '#a29b8c', flatShading: true });
+      const sec = new THREE.Group();
+      sec.add(new THREE.Mesh(new THREE.ExtrudeGeometry(sh, { depth: b.width, bevelEnabled: false }).translate(0, 0, -b.width / 2), stone));
+      const band = (lo, hi, depth, z, mat, along) => {
+        const p = new THREE.Shape();
+        p.moveTo(along[0], deckAt(b, along[0]) + lo);
+        for (const s of along) p.lineTo(s, deckAt(b, s) + hi);
+        for (let i = along.length - 1; i >= 0; i--) p.lineTo(along[i], deckAt(b, along[i]) + lo);
+        const m = new THREE.Mesh(new THREE.ExtrudeGeometry(p, { depth, bevelEnabled: false }).translate(0, 0, z), mat);
+        sec.add(m);
+        return m;
+      };
+      // the parapets, along the level deck over the river (the ramps are open: mind the edges)
+      const la = Math.max(sa, -b.half), lb = Math.min(sb, b.half), parapets = [];
+      if (lb - la > 0.5) {
+        const level = [];
+        for (let s = la; s < lb - 0.01; s += 2) level.push(s);
+        level.push(lb);
+        parapets.push(band(-0.1, PARAPET.h, PARAPET.w, b.width / 2 - PARAPET.w, cap, level));
+        parapets.push(band(-0.1, PARAPET.h, PARAPET.w, -b.width / 2, cap, level));
+      }
+      band(-0.05, 0.04, b.width - 0.4, -b.width / 2 + 0.2, setts, top);
+      for (const m of sec.children) { m.castShadow = true; m.receiveShadow = true; }
+      g.add(sec);
+      sections.push({ bridge: bi, a: sa, c: sb, group: sec, stone, parapets, span: k >= 1 && k <= 3, bed, deck: deckAt(b, (sa + sb) / 2) });
+    }
     // the axis (dx, dz) along the shape's x, the width across: x → axis, z → its left
     g.rotation.y = Math.atan2(-b.dz, b.dx);
     g.position.set(b.x, 0, b.z0);
-    for (const m of g.children) { m.castShadow = true; m.receiveShadow = true; }
     scene.add(g);
-    out.push(g);
-  }
+    out.push({ b, group: g, sections, water: L });
+  });
   return out;
 }
 
