@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.64.2
+- Fallen animals lie more naturally. Each dead dog, deer, boar, goat, sheep, cow or camel now comes
+  to rest with its legs and head at its own angles instead of all in the same pose.
+
 ## 0.64.1
 - Smoke for more than the tanks. Enemy infantry can't see through a smoke screen any more, so you
   can cover a run across open ground. A badly hurt enemy fighting vehicle pops smoke and backs away
