@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.64.0
+- More minefields. Sandstorm now has three of them across the northern approaches, so the Guard's
+  tanks can drive into them out of the dust, and the Valley of Tanks has two on the valley road
+  that the Soviet column will run onto. Every field the platoon knows of now shows on the PLATOON
+  map as a yellow dashed ring marked MINES.
+
 ## 0.63.1
 - Craters, finished off. Heavy explosive and HEAT tank rounds that hit the ground now leave small
   craters of their own. Rocks, scrub and palms where a hole is dug are broken, flattened or thrown

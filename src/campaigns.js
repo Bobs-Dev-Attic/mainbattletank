@@ -190,6 +190,8 @@ export const CAMPAIGN_MISSIONS = {
     setup(g) {
       platoon(g, 150, -520, 0.3, 3);
       g.squad.mode = 'hold'; g.squad.formation = 'line';
+      // the engineers' minefields across the northern approaches: the Guard will drive into them
+      g.mines.field(180, -250, 40, 26); g.mines.field(60, -100, 36, 22); g.mines.field(340, -60, 40, 24);
     },
     update(g, dt) {
       const dead = playerDead(g);
@@ -649,6 +651,8 @@ export const CAMPAIGN_MISSIONS = {
       platoon(g, 20, -520, 0, 3);
       g.squad.mode = 'hold'; g.squad.formation = 'line';
       townsfolk(g, 0, 0, 120, 8, 0, 'civA');
+      // mines laid on the valley road by the mujahideen: the regiment's column will find them
+      g.mines.field(12, 250, 26, 20); g.mines.field(2, -60, 26, 18);
     },
     update(g, dt) {
       const dead = playerDead(g);
