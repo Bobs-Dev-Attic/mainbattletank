@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.78.0
+- The platoon finds its way. When the straight way to where they've been sent is blocked, the
+  tanks plan a route: round houses, walls, anti-tank barriers, boulders and the minefields they
+  know of, through the gaps in a belt of dragon's teeth, over a bridge or across a ford rather
+  than into deep water, and round slopes too steep to climb.
+- On a bridge they keep to the middle of the deck and cross one at a time: a tank waits short
+  of the bridge while another is coming over the other way.
+- They keep clear of each other and of wrecks: each looks a few seconds ahead at where the
+  others are heading, steers wide of a near miss, eases off behind a tank in front, and two
+  meeting head on both bear off and pass. (A wingman used to steer the wrong way round a tank
+  close in front.)
+- A tank hung up on something backs off, turns, and finds another way.
 ## 0.77.2
 - The practice range's driving course now has slopes as well as gates: two earth berms to drive
   up, over the crest (through a gate on top) and down the far side, and two hollows to drive
