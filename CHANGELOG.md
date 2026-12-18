@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.79.1
+- The heat map is now the thermal sight's first mode: press THERMAL once for the heat map,
+  again for white-hot, and a third time to turn it off.
 ## 0.79.0
 - The THERMAL button now steps through white-hot and a new heat map, then off. The green and
   blue night-vision modes are gone: their picture was too flat to pick targets out of.
