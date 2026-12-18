@@ -37,7 +37,7 @@ export function pathAt(path, s) {
 }
 
 /** A flat strip along a path, `w` wide, `lift` over the ground; v along runs once per `vlen` metres. */
-function ribbon(path, w, lift, vlen) {
+export function ribbon(path, w, lift, vlen) {
   const P = [], U = [], I = [];
   path.forEach((p, i) => {
     const nx = -p.dz * w / 2, nz = p.dx * w / 2;

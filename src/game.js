@@ -444,6 +444,7 @@ export class Game {
     const cond = settings().conditions || 'briefed';
     const wk = cond === 'briefed' ? this.mission.weather : cond === 'clear' ? null : cond;
     this.weather = wk ? WEATHER[wk] : null;
+    if (this.world.streets) this.world.streets.setNight(this.weather && this.weather.night); // the street lights
     // the air: temperature and humidity, and what they do (climate.js)
     this.season = seasonOf(settings().season);
     this.climate = climateOf(this.world.T.climate, this.weather, this.season);
@@ -1792,6 +1793,8 @@ export class Game {
         if (d < r * 0.7 && p.state === 'ok') this.world.setProp(p, 'flat');
       } else if (p.kind === 'palm') {
         if (d < r * 1.3) this.world.treefx.blast(p, d, r, Math.atan2(p.x - P.x, p.z - P.z));
+      } else if ((p.kind === 'pole' || p.kind === 'lamp') && p.state === 'ok') {
+        if (d < r * 0.9) this.world.setProp(p, 'fallen', Math.atan2(p.x - P.x, p.z - P.z)); // blown over
       } else if (p.kind === 'rock' && p.state !== 'broken') {
         p.hp -= dmg * Math.max(0, 1 - d / (r * 1.3));
         if (p.hp <= 0) this.breakRock(p);
@@ -1870,7 +1873,7 @@ export class Game {
       if (a.alive && Math.abs(A.speed) > 0.5) {
         for (const p of this.world.crush(A.x, A.z, a.spec.width * 0.6)) {
           if (p.kind === 'rock') this.chips(new THREE.Vector3(p.x, p.y + 0.3, p.z), ROCK, 6, 0.12, 4);
-          else this.chips(new THREE.Vector3(p.x, p.y + 0.8, p.z), p.kind === 'palm' ? WOOD : BRUSH, 4, 0.1, 3);
+          else this.chips(new THREE.Vector3(p.x, p.y + 0.8, p.z), p.kind === 'palm' || p.kind === 'pole' ? WOOD : BRUSH, 4, 0.1, 3);
           if (a === this.player) play('crush', { vol: p.kind === 'bush' ? 0.3 : 0.7 });
         }
       }
@@ -1997,6 +2000,8 @@ export class Game {
     this.world.hemi.color.set(hue.light); this.world.sun.color.set(hue.light);
     const swap = (mesh, mat) => { saved.push([mesh, mesh.material]); mesh.material = mat; };
     const dark = []; // (headlight beams and glare are light, not heat: the sight doesn't see them)
+    const streets = this.world.streets;
+    if (streets && streets.glow.visible) { dark.push(streets.glow); streets.glow.visible = false; } // (nor the street lights' glow)
     for (const u of this.units) {
       if (u.lights && u.lights.visible) { dark.push(u.lights); u.lights.visible = false; }
       if (u === this.player) continue;

@@ -9,6 +9,8 @@ export const THEATRES = {
     sky: { top: '#5f8cbf', horizon: '#d8cdb4' }, fog: { color: '#cdbfa2', near: 300, far: 2300 },
     hemi: ['#e4ecf4', '#8a7450', 1.25], sun: ['#fff0d8', 2.7],
     flora: 'desert', town: 'mudbrick', base: true, lang: 'ar',
+    // the main road through the town is tarmac; pole lines along the roads, street lights in town
+    paved: [{ road: 0, width: 8, kind: 'worn' }], lamps: 0.7,
     // an obstacle belt of dragon's teeth across the valley south of the town, gaps for tanks, and
     // a hedgehog roadblock on the main road
     // a paved highway across the valley south of the town, and a railway down its west side
@@ -33,6 +35,8 @@ export const THEATRES = {
     sky: { top: '#6d8fb0', horizon: '#cdbfa8' }, fog: { color: '#b8aa94', near: 150, far: 1300 },
     hemi: ['#e8e2d6', '#7a6248', 1.2], sun: ['#ffe8c8', 2.5],
     flora: 'coast', town: 'city', base: true, sea: true, lang: 'so',
+    // the two main roads are old tarmac; a few of the street lights still work
+    paved: [{ road: 0, width: 9, kind: 'worn' }, { road: 1, width: 9, kind: 'worn' }], lamps: 0.25,
     roads: [
       [[820, -420], [520, -380], [200, -300], [0, -120], [-160, 60], [-420, 220], [-760, 360]], // the main road, airfield to stadium
       [[-1200, -40], [-420, -60], [0, -120], [420, 10], [1200, 60]], // the cross-town road
@@ -55,6 +59,8 @@ export const THEATRES = {
     sky: { top: '#7d93ab', horizon: '#c9cdcc' }, fog: { color: '#b9bfc0', near: 250, far: 1900 },
     hemi: ['#dfe6ea', '#56603f', 1.3], sun: ['#f4f0e6', 2.1],
     flora: 'forest', town: 'village', base: true, river: true, mountains: true, lang: 'bs',
+    // the valley road is a narrow country road; lights in the village
+    paved: [{ road: 0, width: 7, kind: 'country' }], lamps: 0.6,
     roads: [
       [[0, -1100], [0, -700], [10, -380], [-40, -100], [-170, 120], [-120, 400], [-40, 900], [0, 1300]],
       [[-170, 120], [-600, 180], [-1100, 260]],
@@ -73,6 +79,7 @@ THEATRES.afghanistan = {
   sky: { top: '#6c93c0', horizon: '#d2cbbb' }, fog: { color: '#c4bba8', near: 260, far: 2200 },
   hemi: ['#e6ecf2', '#7a6a4c', 1.25], sun: ['#fff0d6', 2.6],
   flora: 'desert', palms: false, town: 'mudbrick', base: true, mountains: true, lang: 'ar',
+  poles: [0], // a single pole line up the valley road; no tarmac, no street lights
   roads: [
     [[0, -1100], [0, -700], [20, -380], [-10, -100], [0, 150], [30, 420], [0, 700], [-20, 1000], [0, 1300]],
     [[-5, -120], [-320, -60], [-700, 10]], // a track up a side valley
