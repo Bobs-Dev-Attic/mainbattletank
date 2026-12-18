@@ -18,9 +18,7 @@ vo_sp_second,"tank wingman on military radio, urgent, gunfire behind","Second wa
 vo_sp_patrol_contact,"infantry patrol leader on a handheld radio, breathless, rifle fire and shouting around him","Contact, contact! We're pinned down: we need you on that fire!",English,radio filter,,3.5
 vo_sp_man_down,"infantry patrol leader on a handheld radio, breathless and shaken, rifle fire around him",Man down! I've got a man down!,English,radio filter,,2.0
 civ_chat_m_market_so,"man grumbling to a neighbour about prices, casual",Suuqa maanta qiimuhu aad buu u sarreeyaa.,Somali,"outdoors, a city street",Prices at the market are very high today.,3.0
-civ_chat_m_market_bs,"man grumbling to a neighbour about prices, casual",Na pijaci je danas sve skupo.,Bosnian,"outdoors, a city street",Everything at the market is expensive today.,2.6
 civ_chat_m_market_sq,"man grumbling to a neighbour about prices, casual",Në treg sot çdo gjë është shtrenjtë.,Albanian,"outdoors, a city street",Everything at the market is expensive today.,3.0
-civ_chat_m_market_ar,"man grumbling to a neighbour about prices, casual",Is-suq il-yom kullshi ghali.,Iraqi Arabic,"outdoors, a city street",Everything at the market is expensive today.,2.6
 civ_chat_m_power_so,"man complaining to a neighbour, weary",Korontadii mar kale way go’day.,Somali,"outdoors, a city street",The electricity is off again.,2.2
 civ_chat_m_power_bs,"man complaining to a neighbour, weary",Opet nema struje. Treći put ove sedmice.,Bosnian,"outdoors, a city street",No power again. Third time this week.,3.0
 civ_chat_m_power_sq,"man complaining to a neighbour, weary",Prapë nuk ka rrymë. Për të tretën herë këtë javë.,Albanian,"outdoors, a city street",No power again. Third time this week.,3.0
