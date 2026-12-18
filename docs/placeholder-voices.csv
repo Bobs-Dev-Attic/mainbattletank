@@ -49,11 +49,9 @@ civ_chat_m_soldiers_so,"man muttering to a friend about the soldiers, wary, low 
 civ_chat_m_soldiers_bs,"man muttering to a friend about the soldiers, wary, low voice",Opet ti vojnici. Svaki dan prolaze.,Bosnian,"outdoors, a city street",Those soldiers again. They come through every day.,2.7
 civ_chat_m_soldiers_sq,"man muttering to a friend about the soldiers, wary, low voice",Prapë këta ushtarë. Çdo ditë kalojnë.,Albanian,"outdoors, a city street",These soldiers again. They pass every day.,2.7
 civ_chat_m_soldiers_ar,"man muttering to a friend about the soldiers, wary, low voice",Hal-jinood kull yom ymurrun minnaa.,Iraqi Arabic,"outdoors, a city street",These soldiers come by here every day.,2.6
-civ_chat_f_water_sq,"woman complaining to a neighbour, fed up",S’ka ujë që nga mëngjesi.,Albanian,"outdoors, a city street",There’s been no water since this morning.,2.2
 civ_chat_f_wedding_so,woman excitedly telling a friend about a wedding,Arooska Faadumo waa toddobaadka dambe!,Somali,"outdoors, a city street",Fadumo’s wedding is next week!,2.2
 civ_chat_f_wedding_bs,woman excitedly telling a friend about a wedding,Svadba je iduće subote! Šta ćeš obući?,Bosnian,"outdoors, a city street",The wedding is next Saturday! What will you wear?,3.0
 civ_chat_f_wedding_sq,woman excitedly telling a friend about a wedding,Dasma është të shtunën tjetër! Çka do të veshësh?,Albanian,"outdoors, a city street",The wedding is next Saturday! What will you wear?,3.0
-civ_chat_f_wedding_ar,woman excitedly telling a friend about a wedding,Il-‘iris il-khamis ij-jaay! Shi-raah tilbisin?,Iraqi Arabic,"outdoors, a city street",The wedding is next Thursday! What will you wear?,3.0
 civ_chat_f_baby_sq,woman sharing happy news with a neighbour,Fqinja lindi një vajzë.,Albanian,"outdoors, a city street",The neighbour had a baby girl.,1.9
 civ_chat_f_baby_ar,woman sharing happy news with a neighbour,Jaaratna jaabat binit.,Iraqi Arabic,"outdoors, a city street",Our neighbour had a baby girl.,1.5
 civ_chat_f_flour_so,"woman grumbling about prices, shaking her head",Burku aad buu qaali u noqday.,Somali,"outdoors, a city street",Flour has got very expensive.,2.6
