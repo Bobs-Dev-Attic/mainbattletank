@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.78.1
+- Driving a tank over a railway line bends the rails and presses them down where it crosses,
+  and the bend stays (more for every crossing at the same spot). The jolt costs the tank a little
+  armour (about 3% for an Abrams at 36 km/h, more the faster you go), shakes the crew, and going
+  over fast can throw a track. Slow down for the rails. Trucks and cars just bump across.
+- A train coming to a stretch of bent rail slows to a crawl over it, then picks up speed again.
+- The rails are straight again at the start of each mission.
 ## 0.78.0
 - The platoon finds its way. When the straight way to where they've been sent is blocked, the
   tanks plan a route: round houses, walls, anti-tank barriers, boulders and the minefields they
