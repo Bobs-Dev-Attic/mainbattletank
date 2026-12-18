@@ -122,7 +122,7 @@ is still what plays for the old use, but the new weapon only sounds like it unti
 | `rope_snap` | 0.72.4 | nothing | needs a recording |
 | `metal_crunch` | 0.72.4 | `impact_ground` | needs a recording |
 | `big_splash` | 0.72.4 | `water_splash` | ✅ recorded |
-| `bridge_fall` | 0.72.4 | `collapse` | needs a recording |
+| `bridge_fall` | 0.72.4 | `collapse` | ✅ recorded |
 | `bridge_creak` | 0.72.4 | nothing | ✅ recorded |
 | `vo_crew_ice_cracking` | 0.38.1 | nothing (silent, the words show on screen) | ✅ recorded |
 | `vo_crew_morale_broken` | 0.38.1 | nothing (silent, the words show on screen) | ✅ recorded |
@@ -172,11 +172,11 @@ is still what plays for the old use, but the new weapon only sounds like it unti
 | `zu23_shot` | 0.24.0 | `autocannon` | needs a recording |
 | `atgm_launch` | 0.24.0 | `rpg_launch` | ✅ recorded |
 | `mlrs_launch` | 0.24.0 | `rpg_launch` | needs a recording |
-| `cow_moo` | 0.55.0 | nothing | needs a recording |
+| `cow_moo` | 0.55.0 | nothing | ✅ recorded |
 | `smoke_launch` | 0.61.0 | nothing | needs a recording |
 | `flare_pop` | 0.50.0 | nothing | needs a recording |
 | `flare_launch` | 0.50.0 | nothing | needs a recording |
-| `camel_groan` | 0.48.0 | nothing | needs a recording |
+| `camel_groan` | 0.48.0 | nothing | ✅ recorded |
 | `sheep_bleat` | 0.48.0 | nothing | needs a recording |
 | `goat_bleat` | 0.48.0 | nothing | needs a recording |
 | `squirrel_chatter` | 0.44.0 | nothing | needs a recording |
@@ -234,19 +234,19 @@ is still what plays for the old use, but the new weapon only sounds like it unti
 | `dog_bark` | one-shot | 1 s | ✅ dog_bark_01.mp3, dog_bark_02.mp3, dog_bark_03.mp3, dog_bark_04.mp3, dog_bark_05.mp3, dog_bark_06.mp3, dog_bark_07.mp3, dog_bark_08.mp3, dog_bark_09.mp3, dog_bark_10.mp3, dog_bark_11.mp3, dog_bark_12.mp3, dog_bark_13.mp3, dog_bark_14.mp3, dog_bark_15.mp3, dog_bark_16.mp3 | stray dog barking twice in a city street, medium sized dog, outdoors, slight echo |
 | `wings_flap` | one-shot | 1.2 s | placeholder | a large bird taking off in alarm, a few heavy wingbeats, feathers whooshing, close, outdoors |
 | `vulture_hiss` | one-shot | 1.5 s | placeholder | vultures squabbling over a carcass, harsh hisses, grunts and raspy croaks, wings flapping, close, outdoors |
-| `crow_caw` | one-shot | 1.2 s | placeholder | a carrion crow cawing twice, harsh, outdoors, some distance away |
+| `crow_caw` | one-shot | 1.2 s | ✅ crow_caw_01.mp3, crow_caw_02.mp3, crow_caw_03.mp3, crow_caw_04.mp3, crow_caw_05.mp3 | a carrion crow cawing twice, harsh, outdoors, some distance away |
 | `flies_buzz` | one-shot | 2.5 s | placeholder | a swarm of flies buzzing close by, droning and darting, outdoors, quiet background |
-| `deer_alarm` | one-shot | 1 s | placeholder | a roe deer barking in alarm, a single hoarse gruff bark, forest edge, some distance away |
+| `deer_alarm` | one-shot | 1 s | ✅ deer_alarm_01.mp3, deer_alarm_02.mp3, deer_alarm_03.mp3, deer_alarm_04.mp3, deer_alarm_05.mp3 | a roe deer barking in alarm, a single hoarse gruff bark, forest edge, some distance away |
 | `bird_song` | one-shot | 2.5 s | ✅ bird_song_01.mp3, bird_song_02.mp3, bird_song_03.mp3, bird_song_04.mp3, bird_song_05.mp3 | a songbird singing a short bright trill and chirps in a forest, close, quiet background of leaves |
 | `squirrel_chatter` | one-shot | 1.2 s | placeholder | a squirrel chattering and scolding, rapid dry clicking chirps, forest, close |
 | `boar_grunt` | one-shot | 1.2 s | ✅ boar_grunt_01.mp3, boar_grunt_02.mp3, boar_grunt_03.mp3, boar_grunt_04.mp3, boar_grunt_05.mp3 | a wild boar grunting and snorting while rooting in leaves, low guttural, close, forest |
 | `goat_bleat` | one-shot | 1.2 s | placeholder | a goat bleating, a rough nasal meh-eh-eh, outdoors on a hillside, close |
 | `sheep_bleat` | one-shot | 1.5 s | placeholder | a sheep bleating twice, a flock in the distance, open hillside, outdoors |
-| `camel_groan` | one-shot | 1.8 s | placeholder | a camel groaning and grumbling, a deep gurgling roar, desert, close |
+| `camel_groan` | one-shot | 1.8 s | ✅ camel_groan_01.mp3, camel_groan_02.mp3, camel_groan_03.mp3, camel_groan_04.mp3, camel_groan_05.mp3 | a camel groaning and grumbling, a deep gurgling roar, desert, close |
 | `flare_launch` | one-shot | 1.6 s | placeholder | a distant mortar thump firing an illumination round, a dull boom with a short rising whoosh, outdoors at night |
 | `flare_pop` | one-shot | 1.4 s | placeholder | a flare shell bursting high overhead, a soft pop followed by a long sputtering hiss, outdoors at night |
 | `smoke_launch` | one-shot | 1.5 s | placeholder | a tank firing smoke grenades, a rapid series of dull thumps then a hiss of smoke grenades bursting, outdoors |
-| `cow_moo` | one-shot | 1.8 s | placeholder | a cow mooing, a long low lowing call, a field in the countryside, close |
+| `cow_moo` | one-shot | 1.8 s | ✅ cow_moo_01.mp3, cow_moo_02.mp3, cow_moo_03.mp3, cow_moo_04.mp3, cow_moo_05.mp3 | a cow mooing, a long low lowing call, a field in the countryside, close |
 | `dog_yelp` | one-shot | 0.6 s | ✅ dog_yelp_01.mp3, dog_yelp_02.mp3, dog_yelp_03.mp3, dog_yelp_04.mp3, dog_yelp_05.mp3 | dog yelping in pain once, sharp high cry, outdoors |
 | `crowd_shouting` | one-shot | 4 s | ✅ crowd_shouting_01.mp3, crowd_shouting_02.mp3, crowd_shouting_03.mp3, crowd_shouting_04.mp3, crowd_shouting_05.mp3, crowd_shouting_06.mp3, crowd_shouting_07.mp3, crowd_shouting_08.mp3, crowd_shouting_09.mp3, crowd_shouting_10.mp3, crowd_shouting_11.mp3, crowd_shouting_12.mp3, crowd_shouting_13.mp3, crowd_shouting_14.mp3, crowd_shouting_15.mp3 | angry crowd of men shouting and jeering in a city street, many voices, no clear words, outdoors |
 | `crowd_panic` | one-shot | 3 s | ✅ crowd_panic_01.mp3, crowd_panic_02.mp3, crowd_panic_03.mp3, crowd_panic_04.mp3, crowd_panic_05.mp3, crowd_panic_06.mp3, crowd_panic_07.mp3, crowd_panic_08.mp3, crowd_panic_09.mp3, crowd_panic_10.mp3, crowd_panic_11.mp3, crowd_panic_12.mp3, crowd_panic_13.mp3, crowd_panic_14.mp3, crowd_panic_15.mp3, crowd_panic_16.mp3, crowd_panic_17.mp3, crowd_panic_18.mp3, crowd_panic_19.mp3, crowd_panic_20.mp3 | crowd panicking and scattering, screams and shouts, running feet, city street, outdoors |
@@ -392,7 +392,7 @@ is still what plays for the old use, but the new weapon only sounds like it unti
 | `vo_crew_morale_broken` | voice | 3 s | ✅ vo_crew_morale_broken_01.mp3, vo_crew_morale_broken_02.mp3, vo_crew_morale_broken_03.mp3, vo_crew_morale_broken_04.mp3, vo_crew_morale_broken_05.mp3 | male US Army tank crewman over intercom, near panic: "We can't take much more of this!" |
 | `vo_crew_ice_cracking` | voice | 3 s | ✅ vo_crew_ice_cracking_01.mp3, vo_crew_ice_cracking_02.mp3, vo_crew_ice_cracking_03.mp3, vo_crew_ice_cracking_04.mp3, vo_crew_ice_cracking_05.mp3 | male US Army tank driver over intercom, shouting: "Ice is cracking under us! Get off it!" |
 | `bridge_creak` | one-shot | 3 s | ✅ bridge_creak_01.mp3, bridge_creak_02.mp3, bridge_creak_03.mp3, bridge_creak_04.mp3, bridge_creak_05.mp3 | a damaged old stone arch bridge groaning under strain, deep grinding of masonry, stones cracking and shifting, grit trickling, outdoors, close |
-| `bridge_fall` | one-shot | 6 s | placeholder | a stone bridge span collapsing into a river, a thunderous crack, huge blocks of masonry tumbling and crashing into deep water, enormous splashes, rumble fading, outdoors |
+| `bridge_fall` | one-shot | 6 s | ✅ bridge_fall_01.mp3, bridge_fall_02.mp3, bridge_fall_03.mp3, bridge_fall_04.mp3, bridge_fall_05.mp3 | a stone bridge span collapsing into a river, a thunderous crack, huge blocks of masonry tumbling and crashing into deep water, enormous splashes, rumble fading, outdoors |
 | `big_splash` | one-shot | 2 s | ✅ big_splash_01.mp3, big_splash_02.mp3, big_splash_03.mp3, big_splash_04.mp3, big_splash_05.mp3 | a huge heavy object plunging into a river, deep whoomp of water, big splash and spray falling back, outdoors, close |
 | `metal_crunch` | one-shot | 2 s | placeholder | a heavy armoured vehicle crashing down onto rocks after a fall, deep metal crunch and slam, steel groaning, water sloshing, close |
 | `rope_snap` | one-shot | 1 s | placeholder | a thick hemp rope snapping under load, a sharp twang and whip crack, then creaking wood, outdoors, close |
