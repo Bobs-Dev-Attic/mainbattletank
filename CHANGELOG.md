@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.79.0
+- The THERMAL button now steps through white-hot and a new heat map, then off. The green and
+  blue night-vision modes are gone: their picture was too flat to pick targets out of.
+- The heat map looks like a modern thermal scope's "ironbow" picture: the sky a dark navy, the
+  cool ground deep blue and violet with the sensor's fine grain, and anything warm glowing
+  magenta, orange and yellow, the hottest parts white. Vehicles and soldiers show their shape
+  (the sunlit side a shade warmer), and wrecks and the dead fade back through red and purple as
+  they cool.
+- Headlight beams no longer show up through the thermal sight (they're light, not heat).
+- The sight's marks and readouts have a dark edge, so they stay readable over bright ground.
 ## 0.78.1
 - Driving a tank over a railway line bends the rails and presses them down where it crosses,
   and the bend stays (more for every crossing at the same spot). The jolt costs the tank a little
