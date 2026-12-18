@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.76.9
+- Recorded sound effects, five takes each: anti-tank missile launches, the bridge layer laying
+  its bridge, hitting barriers, big splashes, bicycle bells, birdsong, boar, bomb blasts, the
+  bridge clanking down, creaking bridges, bridges collapsing, camels, cattle, crows, a deer's
+  alarm bark, demolition charges, dust devils, the engine stalling, flare launches, flares
+  bursting, flies, burning fuses, the A-10's GAU-8 cannon, goats, the Apache's rotors, a Hind
+  crashing, Hind rocket salvos, the Hind's rotors, cracking ice, the Apache's chain gun, market
+  crowds, crunching metal, the missile warning, the rocket artillery launch, moped horns,
+  passing mopeds, parts breaking, planks breaking, rain, crew repairs, ropes snapping, sheep,
+  smoke grenade launchers, squirrels, market stalls crushed, thunder cracks, rolling thunder,
+  train horns, passing trains, squabbling vultures, birds taking off and the ZU-23 anti-aircraft
+  gun.
+
 ## 0.76.8
 - Behind the scenes: a new sheet lists the 66 sound effects still waiting for a recording, with
   how long each should be, ready for the next recording session.
