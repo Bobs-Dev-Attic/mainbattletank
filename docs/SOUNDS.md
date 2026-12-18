@@ -542,8 +542,8 @@ is still what plays for the old use, but the new weapon only sounds like it unti
 | `vo_enemy_surrender_vehicle` | voice | 3.5 s | ✅ vo_enemy_surrender_vehicle_01.mp3, vo_enemy_surrender_vehicle_02.mp3, vo_enemy_surrender_vehicle_03.mp3, vo_enemy_surrender_vehicle_04.mp3, vo_enemy_surrender_vehicle_05.mp3 | male soldier on military radio, urgent: "White flag! The crew is surrendering! Cease fire on that vehicle!", radio filter |
 | `vo_enemy_surrender` | voice | 3 s | ✅ vo_enemy_surrender_01.mp3, vo_enemy_surrender_02.mp3, vo_enemy_surrender_03.mp3, vo_enemy_surrender_04.mp3, vo_enemy_surrender_05.mp3 | male soldier on military radio, urgent: "Hands up out there! Infantry surrendering! Check your fire!", radio filter |
 | `vo_check_fire_pow` | voice | 2.5 s | ✅ vo_check_fire_pow_01.mp3, vo_check_fire_pow_02.mp3, vo_check_fire_pow_03.mp3, vo_check_fire_pow_04.mp3, vo_check_fire_pow_05.mp3 | male US Army officer on military radio, shouting, angry: "Cease fire! Cease fire! They were surrendering!", radio filter |
-| `civ_laugh_m` | one-shot | 1.5 s | placeholder | man laughing heartily at a joke, outdoors in a street, no words |
-| `civ_laugh_f` | one-shot | 1.5 s | placeholder | woman laughing warmly, outdoors in a street, no words |
+| `civ_laugh_m` | one-shot | 1.5 s | ✅ civ_laugh_m_01.mp3, civ_laugh_m_02.mp3, civ_laugh_m_03.mp3, civ_laugh_m_04.mp3, civ_laugh_m_05.mp3 | man laughing heartily at a joke, outdoors in a street, no words |
+| `civ_laugh_f` | one-shot | 1.5 s | ✅ civ_laugh_f_01.mp3, civ_laugh_f_02.mp3, civ_laugh_f_03.mp3, civ_laugh_f_04.mp3, civ_laugh_f_05.mp3 | woman laughing warmly, outdoors in a street, no words |
 | `civ_laugh_kid` | one-shot | 1.5 s | placeholder | children giggling and laughing while playing, outdoors, no words |
 | `civ_cry_m` | one-shot | 3 s | placeholder | man sobbing quietly in grief, outdoors, no words |
 | `civ_cry_f` | one-shot | 3 s | placeholder | woman crying and sobbing in fear and grief, outdoors, no words |

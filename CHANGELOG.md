@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.82.1
+- Men and women in the street now laugh with recorded voices (five takes each) instead of the
+  synthesized placeholder.
+
 ## 0.82.0
 - Roads are paved where the map has a main road: worn, patched tarmac in the desert town and
   Mogadishu, a narrow country road with faded centre lines in Bosnia.
