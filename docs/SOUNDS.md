@@ -142,8 +142,8 @@ is still what plays for the old use, but the new weapon only sounds like it unti
 | `barrier_hit` | 0.38.1 | `crush` | ✅ recorded |
 | `repair_work` | 0.38.1 | nothing | ✅ recorded |
 | `engine_stall` | 0.38.1 | nothing | ✅ recorded |
-| `train_pass` | 0.40.0 | nothing | needs a recording |
-| `train_horn` | 0.40.0 | nothing | needs a recording |
+| `train_pass` | 0.40.0 | nothing | ✅ recorded |
+| `train_horn` | 0.40.0 | nothing | ✅ recorded |
 | `part_break` | 0.41.0 | `ricochet` | ✅ recorded |
 | `thunder_roll` | 0.27.0 | `wind` | ✅ recorded |
 | `ice_crack` | 0.37.0 | `crush` | ✅ recorded |
@@ -233,7 +233,7 @@ is still what plays for the old use, but the new weapon only sounds like it unti
 | `crush` | one-shot | 1.5 s | ✅ crush_01.mp3, crush_02.mp3, crush_03.mp3, crush_04.mp3, crush_05.mp3 | heavy tank crushing a wall and bushes, cracking wood, breaking bricks |
 | `dog_bark` | one-shot | 1 s | ✅ dog_bark_01.mp3, dog_bark_02.mp3, dog_bark_03.mp3, dog_bark_04.mp3, dog_bark_05.mp3, dog_bark_06.mp3, dog_bark_07.mp3, dog_bark_08.mp3, dog_bark_09.mp3, dog_bark_10.mp3, dog_bark_11.mp3, dog_bark_12.mp3, dog_bark_13.mp3, dog_bark_14.mp3, dog_bark_15.mp3, dog_bark_16.mp3 | stray dog barking twice in a city street, medium sized dog, outdoors, slight echo |
 | `wings_flap` | one-shot | 1.2 s | placeholder | a large bird taking off in alarm, a few heavy wingbeats, feathers whooshing, close, outdoors |
-| `vulture_hiss` | one-shot | 1.5 s | placeholder | vultures squabbling over a carcass, harsh hisses, grunts and raspy croaks, wings flapping, close, outdoors |
+| `vulture_hiss` | one-shot | 1.5 s | ✅ vulture_hiss_01.mp3, vulture_hiss_02.mp3, vulture_hiss_03.mp3, vulture_hiss_04.mp3, vulture_hiss_05.mp3 | vultures squabbling over a carcass, harsh hisses, grunts and raspy croaks, wings flapping, close, outdoors |
 | `crow_caw` | one-shot | 1.2 s | ✅ crow_caw_01.mp3, crow_caw_02.mp3, crow_caw_03.mp3, crow_caw_04.mp3, crow_caw_05.mp3 | a carrion crow cawing twice, harsh, outdoors, some distance away |
 | `flies_buzz` | one-shot | 2.5 s | ✅ flies_buzz_01.mp3, flies_buzz_02.mp3, flies_buzz_03.mp3, flies_buzz_04.mp3, flies_buzz_05.mp3 | a swarm of flies buzzing close by, droning and darting, outdoors, quiet background |
 | `deer_alarm` | one-shot | 1 s | ✅ deer_alarm_01.mp3, deer_alarm_02.mp3, deer_alarm_03.mp3, deer_alarm_04.mp3, deer_alarm_05.mp3 | a roe deer barking in alarm, a single hoarse gruff bark, forest edge, some distance away |
@@ -371,8 +371,8 @@ is still what plays for the old use, but the new weapon only sounds like it unti
 | `ice_crack` | one-shot | 2 s | ✅ ice_crack_01.mp3, ice_crack_02.mp3, ice_crack_03.mp3, ice_crack_04.mp3, ice_crack_05.mp3 | ice on a frozen river cracking and giving way under a heavy tank: a sharp groaning crack that runs away across the surface, then a heavy splash and plates of ice grinding together |
 | `thunder_roll` | one-shot | 8 s | ✅ thunder_roll_01.mp3, thunder_roll_02.mp3, thunder_roll_03.mp3, thunder_roll_04.mp3, thunder_roll_05.mp3 | distant thunder, a long low rolling rumble that swells and fades over several seconds, heavy storm, far away |
 | `part_break` | one-shot | 1.2 s | ✅ part_break_01.mp3, part_break_02.mp3, part_break_03.mp3, part_break_04.mp3, part_break_05.mp3 | a piece of armour skirt or stowage box torn off a tank by a hit: a hard metallic clang, a rending tear of thin steel and the clatter of it tumbling over the ground |
-| `train_horn` | one-shot | 4 s | placeholder | a freight locomotive air horn: two long deep blasts and a short one, a loud two-tone chord, outdoors, echoing across open ground |
-| `train_pass` | one-shot | 10 s | placeholder | a long freight train passing close on steel rails: the diesel engine throbbing and then the clatter of wagon wheels over rail joints, rhythmic clack-clack, flanges squealing, fading away |
+| `train_horn` | one-shot | 4 s | ✅ train_horn_01.mp3, train_horn_02.mp3, train_horn_03.mp3, train_horn_04.mp3, train_horn_05.mp3 | a freight locomotive air horn: two long deep blasts and a short one, a loud two-tone chord, outdoors, echoing across open ground |
+| `train_pass` | one-shot | 10 s | ✅ train_pass_01.mp3, train_pass_02.mp3, train_pass_03.mp3, train_pass_04.mp3, train_pass_05.mp3 | a long freight train passing close on steel rails: the diesel engine throbbing and then the clatter of wagon wheels over rail joints, rhythmic clack-clack, flanges squealing, fading away |
 | `engine_stall` | one-shot | 3 s | ✅ engine_stall_01.mp3, engine_stall_02.mp3, engine_stall_03.mp3, engine_stall_04.mp3, engine_stall_05.mp3 | M1 Abrams gas turbine engine dying: the jet whine falling away in pitch with a coughing sputter, a last clank, then silence and a metallic tick as it cools, outdoors, close |
 | `repair_work` | one-shot | 2 s | ✅ repair_work_01.mp3, repair_work_02.mp3, repair_work_03.mp3, repair_work_04.mp3, repair_work_05.mp3 | two soldiers repairing a tank in the field: a hammer ringing on steel, a wrench ratcheting, a short burst of cutting torch hiss, grunts of effort, outdoors |
 | `barrier_hit` | one-shot | 1.5 s | ✅ barrier_hit_01.mp3, barrier_hit_02.mp3, barrier_hit_03.mp3, barrier_hit_04.mp3, barrier_hit_05.mp3 | a heavy tank running into a concrete anti-tank barrier: a deep dull concrete thud, steel hull groan, a scrape and a shower of gravel, close |
