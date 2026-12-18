@@ -24,8 +24,6 @@ civ_chat_f_flour_bs,"woman grumbling about prices, shaking her head",Brašno je 
 civ_reply_d_m_so,"man answering a neighbour in conversation, amazed, “no way!”",Maya! Ha i sheegin!,Somali,"outdoors, a city street",No! You don’t say!,1.2
 civ_reply_d_m_bs,"man answering a neighbour in conversation, amazed, “no way!”","Ma, nemoj!",Bosnian,"outdoors, a city street",No way!,1.2
 civ_reply_d_m_sq,"man answering a neighbour in conversation, amazed, “no way!”",Mos e thuaj!,Albanian,"outdoors, a city street",You don’t say!,1.2
-civ_reply_d_m_ar,"man answering a neighbour in conversation, amazed, “no way!”","La, walla?",Iraqi Arabic,"outdoors, a city street","No, really?",1.2
-civ_reply_d_f_sq,"woman answering a neighbour in conversation, amazed, “no way!”",Mos e thuaj!,Albanian,"outdoors, a city street",You don’t say!,1.2
 vo_hz_building,"male US Army tank commander over intercom, sharp warning, warning the driver of an obstacle",Building ahead! Steer clear!,English,tank intercom,,1.8
 vo_hz_wall,"male US Army tank commander over intercom, sharp warning, warning the driver of an obstacle",Wall ahead! Go round it!,English,tank intercom,,2.0
 vo_hz_barrier,"male US Army tank commander over intercom, urgent, warning the driver of an obstacle",Tank barrier ahead! Find the gap!,English,tank intercom,,2.0
