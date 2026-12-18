@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.83.4
+- The last of the street chit-chat is recorded: women now say aloud that the neighbour has had a
+  baby girl (in Iraqi Arabic and Albanian) and that flour has gone up again (in Bosnian and
+  Somali). Every line of chit-chat and every reply is now spoken in all four languages.
+
 ## 0.83.3
 - Listeners in the street now answer out loud, in a man's and a woman's voice, in Somali, Bosnian,
   Albanian and Iraqi Arabic, with five takes of each: "Really?", "That's right", "God willing" and

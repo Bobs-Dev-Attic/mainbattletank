@@ -173,10 +173,10 @@ is still what plays for the old use, but the new weapon only sounds like it unti
 | `civ_chat_f_clinic_so` | 0.81.0 | nothing (silent, the words show on screen) | ✅ recorded |
 | `civ_chat_f_flour_ar` | 0.81.0 | nothing (silent, the words show on screen) | ✅ recorded |
 | `civ_chat_f_flour_sq` | 0.81.0 | nothing (silent, the words show on screen) | ✅ recorded |
-| `civ_chat_f_flour_bs` | 0.81.0 | nothing (silent, the words show on screen) | needs a recording |
-| `civ_chat_f_flour_so` | 0.81.0 | nothing (silent, the words show on screen) | needs a recording |
-| `civ_chat_f_baby_ar` | 0.81.0 | nothing (silent, the words show on screen) | needs a recording |
-| `civ_chat_f_baby_sq` | 0.81.0 | nothing (silent, the words show on screen) | needs a recording |
+| `civ_chat_f_flour_bs` | 0.81.0 | nothing (silent, the words show on screen) | ✅ recorded |
+| `civ_chat_f_flour_so` | 0.81.0 | nothing (silent, the words show on screen) | ✅ recorded |
+| `civ_chat_f_baby_ar` | 0.81.0 | nothing (silent, the words show on screen) | ✅ recorded |
+| `civ_chat_f_baby_sq` | 0.81.0 | nothing (silent, the words show on screen) | ✅ recorded |
 | `civ_chat_f_baby_bs` | 0.81.0 | nothing (silent, the words show on screen) | ✅ recorded |
 | `civ_chat_f_baby_so` | 0.81.0 | nothing (silent, the words show on screen) | ✅ recorded |
 | `civ_chat_f_wedding_ar` | 0.81.0 | nothing (silent, the words show on screen) | ✅ recorded |
@@ -682,10 +682,10 @@ is still what plays for the old use, but the new weapon only sounds like it unti
 | `civ_chat_f_wedding_ar` | voice | 3 s | ✅ civ_chat_f_wedding_ar_01.mp3, civ_chat_f_wedding_ar_02.mp3, civ_chat_f_wedding_ar_03.mp3, civ_chat_f_wedding_ar_04.mp3, civ_chat_f_wedding_ar_05.mp3 | woman excitedly telling a friend about a wedding, speaking Iraqi Arabic: "Il-‘iris il-khamis ij-jaay! Shi-raah tilbisin?", outdoors, a city street |
 | `civ_chat_f_baby_so` | voice | 3 s | ✅ civ_chat_f_baby_so_01.mp3, civ_chat_f_baby_so_02.mp3, civ_chat_f_baby_so_03.mp3, civ_chat_f_baby_so_04.mp3, civ_chat_f_baby_so_05.mp3 | woman sharing happy news with a neighbour, speaking Somali: "Deriskayaga ayaa gabar dhashay.", outdoors, a city street |
 | `civ_chat_f_baby_bs` | voice | 3 s | ✅ civ_chat_f_baby_bs_01.mp3, civ_chat_f_baby_bs_02.mp3, civ_chat_f_baby_bs_03.mp3, civ_chat_f_baby_bs_04.mp3, civ_chat_f_baby_bs_05.mp3 | woman sharing happy news with a neighbour, speaking Bosnian: "Komšinica je rodila curicu.", outdoors, a city street |
-| `civ_chat_f_baby_sq` | voice | 3 s | placeholder | woman sharing happy news with a neighbour, speaking Albanian: "Fqinja lindi një vajzë.", outdoors, a city street |
-| `civ_chat_f_baby_ar` | voice | 3 s | placeholder | woman sharing happy news with a neighbour, speaking Iraqi Arabic: "Jaaratna jaabat binit.", outdoors, a city street |
-| `civ_chat_f_flour_so` | voice | 3 s | placeholder | woman grumbling about prices, shaking her head, speaking Somali: "Burku aad buu qaali u noqday.", outdoors, a city street |
-| `civ_chat_f_flour_bs` | voice | 3 s | placeholder | woman grumbling about prices, shaking her head, speaking Bosnian: "Brašno je opet poskupjelo.", outdoors, a city street |
+| `civ_chat_f_baby_sq` | voice | 3 s | ✅ civ_chat_f_baby_sq_01.mp3, civ_chat_f_baby_sq_02.mp3, civ_chat_f_baby_sq_03.mp3, civ_chat_f_baby_sq_04.mp3, civ_chat_f_baby_sq_05.mp3 | woman sharing happy news with a neighbour, speaking Albanian: "Fqinja lindi një vajzë.", outdoors, a city street |
+| `civ_chat_f_baby_ar` | voice | 3 s | ✅ civ_chat_f_baby_ar_01.mp3, civ_chat_f_baby_ar_02.mp3, civ_chat_f_baby_ar_03.mp3, civ_chat_f_baby_ar_04.mp3, civ_chat_f_baby_ar_05.mp3 | woman sharing happy news with a neighbour, speaking Iraqi Arabic: "Jaaratna jaabat binit.", outdoors, a city street |
+| `civ_chat_f_flour_so` | voice | 3 s | ✅ civ_chat_f_flour_so_01.mp3, civ_chat_f_flour_so_02.mp3, civ_chat_f_flour_so_03.mp3, civ_chat_f_flour_so_04.mp3, civ_chat_f_flour_so_05.mp3 | woman grumbling about prices, shaking her head, speaking Somali: "Burku aad buu qaali u noqday.", outdoors, a city street |
+| `civ_chat_f_flour_bs` | voice | 3 s | ✅ civ_chat_f_flour_bs_01.mp3, civ_chat_f_flour_bs_02.mp3, civ_chat_f_flour_bs_03.mp3, civ_chat_f_flour_bs_04.mp3, civ_chat_f_flour_bs_05.mp3 | woman grumbling about prices, shaking her head, speaking Bosnian: "Brašno je opet poskupjelo.", outdoors, a city street |
 | `civ_chat_f_flour_sq` | voice | 3 s | ✅ civ_chat_f_flour_sq_01.mp3, civ_chat_f_flour_sq_02.mp3, civ_chat_f_flour_sq_03.mp3, civ_chat_f_flour_sq_04.mp3, civ_chat_f_flour_sq_05.mp3 | woman grumbling about prices, shaking her head, speaking Albanian: "Mielli u shtrenjtua prapë.", outdoors, a city street |
 | `civ_chat_f_flour_ar` | voice | 3 s | ✅ civ_chat_f_flour_ar_01.mp3, civ_chat_f_flour_ar_02.mp3, civ_chat_f_flour_ar_03.mp3, civ_chat_f_flour_ar_04.mp3, civ_chat_f_flour_ar_05.mp3 | woman grumbling about prices, shaking her head, speaking Iraqi Arabic: "It-taheen ghala marra lukh.", outdoors, a city street |
 | `civ_chat_f_clinic_so` | voice | 3 s | ✅ civ_chat_f_clinic_so_01.mp3, civ_chat_f_clinic_so_02.mp3, civ_chat_f_clinic_so_03.mp3, civ_chat_f_clinic_so_04.mp3, civ_chat_f_clinic_so_05.mp3 | woman telling a neighbour about her morning, tired, speaking Somali: "Isbitaalka saf dheer baa yiil subaxdii oo dhan.", outdoors, a city street |
