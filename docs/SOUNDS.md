@@ -147,86 +147,86 @@ is still what plays for the old use, but the new weapon only sounds like it unti
 | `civ_reply_a_m_sq` | 0.81.0 | nothing (silent, the words show on screen) | needs a recording |
 | `civ_reply_a_m_bs` | 0.81.0 | nothing (silent, the words show on screen) | needs a recording |
 | `civ_reply_a_m_so` | 0.81.0 | nothing (silent, the words show on screen) | needs a recording |
-| `civ_chat_e_prayer_ar` | 0.81.0 | nothing (silent, the words show on screen) | needs a recording |
-| `civ_chat_e_prayer_sq` | 0.81.0 | nothing (silent, the words show on screen) | needs a recording |
-| `civ_chat_e_prayer_bs` | 0.81.0 | nothing (silent, the words show on screen) | needs a recording |
-| `civ_chat_e_prayer_so` | 0.81.0 | nothing (silent, the words show on screen) | needs a recording |
-| `civ_chat_e_young_ar` | 0.81.0 | nothing (silent, the words show on screen) | needs a recording |
-| `civ_chat_e_young_sq` | 0.81.0 | nothing (silent, the words show on screen) | needs a recording |
-| `civ_chat_e_young_bs` | 0.81.0 | nothing (silent, the words show on screen) | needs a recording |
-| `civ_chat_e_young_so` | 0.81.0 | nothing (silent, the words show on screen) | needs a recording |
-| `civ_chat_e_back_ar` | 0.81.0 | nothing (silent, the words show on screen) | needs a recording |
-| `civ_chat_e_back_sq` | 0.81.0 | nothing (silent, the words show on screen) | needs a recording |
-| `civ_chat_e_back_bs` | 0.81.0 | nothing (silent, the words show on screen) | needs a recording |
-| `civ_chat_e_back_so` | 0.81.0 | nothing (silent, the words show on screen) | needs a recording |
-| `civ_chat_e_old_ar` | 0.81.0 | nothing (silent, the words show on screen) | needs a recording |
-| `civ_chat_e_old_sq` | 0.81.0 | nothing (silent, the words show on screen) | needs a recording |
-| `civ_chat_e_old_bs` | 0.81.0 | nothing (silent, the words show on screen) | needs a recording |
-| `civ_chat_e_old_so` | 0.81.0 | nothing (silent, the words show on screen) | needs a recording |
-| `civ_chat_f_sister_ar` | 0.81.0 | nothing (silent, the words show on screen) | needs a recording |
-| `civ_chat_f_sister_sq` | 0.81.0 | nothing (silent, the words show on screen) | needs a recording |
-| `civ_chat_f_sister_bs` | 0.81.0 | nothing (silent, the words show on screen) | needs a recording |
-| `civ_chat_f_sister_so` | 0.81.0 | nothing (silent, the words show on screen) | needs a recording |
-| `civ_chat_f_clinic_ar` | 0.81.0 | nothing (silent, the words show on screen) | needs a recording |
-| `civ_chat_f_clinic_sq` | 0.81.0 | nothing (silent, the words show on screen) | needs a recording |
-| `civ_chat_f_clinic_bs` | 0.81.0 | nothing (silent, the words show on screen) | needs a recording |
-| `civ_chat_f_clinic_so` | 0.81.0 | nothing (silent, the words show on screen) | needs a recording |
-| `civ_chat_f_flour_ar` | 0.81.0 | nothing (silent, the words show on screen) | needs a recording |
-| `civ_chat_f_flour_sq` | 0.81.0 | nothing (silent, the words show on screen) | needs a recording |
+| `civ_chat_e_prayer_ar` | 0.81.0 | nothing (silent, the words show on screen) | ✅ recorded |
+| `civ_chat_e_prayer_sq` | 0.81.0 | nothing (silent, the words show on screen) | ✅ recorded |
+| `civ_chat_e_prayer_bs` | 0.81.0 | nothing (silent, the words show on screen) | ✅ recorded |
+| `civ_chat_e_prayer_so` | 0.81.0 | nothing (silent, the words show on screen) | ✅ recorded |
+| `civ_chat_e_young_ar` | 0.81.0 | nothing (silent, the words show on screen) | ✅ recorded |
+| `civ_chat_e_young_sq` | 0.81.0 | nothing (silent, the words show on screen) | ✅ recorded |
+| `civ_chat_e_young_bs` | 0.81.0 | nothing (silent, the words show on screen) | ✅ recorded |
+| `civ_chat_e_young_so` | 0.81.0 | nothing (silent, the words show on screen) | ✅ recorded |
+| `civ_chat_e_back_ar` | 0.81.0 | nothing (silent, the words show on screen) | ✅ recorded |
+| `civ_chat_e_back_sq` | 0.81.0 | nothing (silent, the words show on screen) | ✅ recorded |
+| `civ_chat_e_back_bs` | 0.81.0 | nothing (silent, the words show on screen) | ✅ recorded |
+| `civ_chat_e_back_so` | 0.81.0 | nothing (silent, the words show on screen) | ✅ recorded |
+| `civ_chat_e_old_ar` | 0.81.0 | nothing (silent, the words show on screen) | ✅ recorded |
+| `civ_chat_e_old_sq` | 0.81.0 | nothing (silent, the words show on screen) | ✅ recorded |
+| `civ_chat_e_old_bs` | 0.81.0 | nothing (silent, the words show on screen) | ✅ recorded |
+| `civ_chat_e_old_so` | 0.81.0 | nothing (silent, the words show on screen) | ✅ recorded |
+| `civ_chat_f_sister_ar` | 0.81.0 | nothing (silent, the words show on screen) | ✅ recorded |
+| `civ_chat_f_sister_sq` | 0.81.0 | nothing (silent, the words show on screen) | ✅ recorded |
+| `civ_chat_f_sister_bs` | 0.81.0 | nothing (silent, the words show on screen) | ✅ recorded |
+| `civ_chat_f_sister_so` | 0.81.0 | nothing (silent, the words show on screen) | ✅ recorded |
+| `civ_chat_f_clinic_ar` | 0.81.0 | nothing (silent, the words show on screen) | ✅ recorded |
+| `civ_chat_f_clinic_sq` | 0.81.0 | nothing (silent, the words show on screen) | ✅ recorded |
+| `civ_chat_f_clinic_bs` | 0.81.0 | nothing (silent, the words show on screen) | ✅ recorded |
+| `civ_chat_f_clinic_so` | 0.81.0 | nothing (silent, the words show on screen) | ✅ recorded |
+| `civ_chat_f_flour_ar` | 0.81.0 | nothing (silent, the words show on screen) | ✅ recorded |
+| `civ_chat_f_flour_sq` | 0.81.0 | nothing (silent, the words show on screen) | ✅ recorded |
 | `civ_chat_f_flour_bs` | 0.81.0 | nothing (silent, the words show on screen) | needs a recording |
 | `civ_chat_f_flour_so` | 0.81.0 | nothing (silent, the words show on screen) | needs a recording |
 | `civ_chat_f_baby_ar` | 0.81.0 | nothing (silent, the words show on screen) | needs a recording |
 | `civ_chat_f_baby_sq` | 0.81.0 | nothing (silent, the words show on screen) | needs a recording |
-| `civ_chat_f_baby_bs` | 0.81.0 | nothing (silent, the words show on screen) | needs a recording |
-| `civ_chat_f_baby_so` | 0.81.0 | nothing (silent, the words show on screen) | needs a recording |
-| `civ_chat_f_wedding_ar` | 0.81.0 | nothing (silent, the words show on screen) | needs a recording |
-| `civ_chat_f_wedding_sq` | 0.81.0 | nothing (silent, the words show on screen) | needs a recording |
-| `civ_chat_f_wedding_bs` | 0.81.0 | nothing (silent, the words show on screen) | needs a recording |
-| `civ_chat_f_wedding_so` | 0.81.0 | nothing (silent, the words show on screen) | needs a recording |
-| `civ_chat_f_water_ar` | 0.81.0 | nothing (silent, the words show on screen) | needs a recording |
-| `civ_chat_f_water_sq` | 0.81.0 | nothing (silent, the words show on screen) | needs a recording |
-| `civ_chat_f_water_bs` | 0.81.0 | nothing (silent, the words show on screen) | needs a recording |
-| `civ_chat_f_water_so` | 0.81.0 | nothing (silent, the words show on screen) | needs a recording |
-| `civ_chat_f_cooking_ar` | 0.81.0 | nothing (silent, the words show on screen) | needs a recording |
-| `civ_chat_f_cooking_sq` | 0.81.0 | nothing (silent, the words show on screen) | needs a recording |
-| `civ_chat_f_cooking_bs` | 0.81.0 | nothing (silent, the words show on screen) | needs a recording |
-| `civ_chat_f_cooking_so` | 0.81.0 | nothing (silent, the words show on screen) | needs a recording |
-| `civ_chat_f_children_ar` | 0.81.0 | nothing (silent, the words show on screen) | needs a recording |
-| `civ_chat_f_children_sq` | 0.81.0 | nothing (silent, the words show on screen) | needs a recording |
-| `civ_chat_f_children_bs` | 0.81.0 | nothing (silent, the words show on screen) | needs a recording |
-| `civ_chat_f_children_so` | 0.81.0 | nothing (silent, the words show on screen) | needs a recording |
-| `civ_chat_m_soldiers_ar` | 0.81.0 | nothing (silent, the words show on screen) | needs a recording |
-| `civ_chat_m_soldiers_sq` | 0.81.0 | nothing (silent, the words show on screen) | needs a recording |
-| `civ_chat_m_soldiers_bs` | 0.81.0 | nothing (silent, the words show on screen) | needs a recording |
-| `civ_chat_m_soldiers_so` | 0.81.0 | nothing (silent, the words show on screen) | needs a recording |
-| `civ_chat_m_cousin_ar` | 0.81.0 | nothing (silent, the words show on screen) | needs a recording |
-| `civ_chat_m_cousin_sq` | 0.81.0 | nothing (silent, the words show on screen) | needs a recording |
-| `civ_chat_m_cousin_bs` | 0.81.0 | nothing (silent, the words show on screen) | needs a recording |
-| `civ_chat_m_cousin_so` | 0.81.0 | nothing (silent, the words show on screen) | needs a recording |
-| `civ_chat_m_weather_ar` | 0.81.0 | nothing (silent, the words show on screen) | needs a recording |
-| `civ_chat_m_weather_sq` | 0.81.0 | nothing (silent, the words show on screen) | needs a recording |
-| `civ_chat_m_weather_bs` | 0.81.0 | nothing (silent, the words show on screen) | needs a recording |
-| `civ_chat_m_weather_so` | 0.81.0 | nothing (silent, the words show on screen) | needs a recording |
-| `civ_chat_m_work_ar` | 0.81.0 | nothing (silent, the words show on screen) | needs a recording |
-| `civ_chat_m_work_sq` | 0.81.0 | nothing (silent, the words show on screen) | needs a recording |
-| `civ_chat_m_work_bs` | 0.81.0 | nothing (silent, the words show on screen) | needs a recording |
-| `civ_chat_m_work_so` | 0.81.0 | nothing (silent, the words show on screen) | needs a recording |
-| `civ_chat_m_car_ar` | 0.81.0 | nothing (silent, the words show on screen) | needs a recording |
-| `civ_chat_m_car_sq` | 0.81.0 | nothing (silent, the words show on screen) | needs a recording |
-| `civ_chat_m_car_bs` | 0.81.0 | nothing (silent, the words show on screen) | needs a recording |
-| `civ_chat_m_car_so` | 0.81.0 | nothing (silent, the words show on screen) | needs a recording |
-| `civ_chat_m_football_ar` | 0.81.0 | nothing (silent, the words show on screen) | needs a recording |
-| `civ_chat_m_football_sq` | 0.81.0 | nothing (silent, the words show on screen) | needs a recording |
-| `civ_chat_m_football_bs` | 0.81.0 | nothing (silent, the words show on screen) | needs a recording |
-| `civ_chat_m_football_so` | 0.81.0 | nothing (silent, the words show on screen) | needs a recording |
-| `civ_chat_m_power_ar` | 0.81.0 | nothing (silent, the words show on screen) | needs a recording |
-| `civ_chat_m_power_sq` | 0.81.0 | nothing (silent, the words show on screen) | needs a recording |
-| `civ_chat_m_power_bs` | 0.81.0 | nothing (silent, the words show on screen) | needs a recording |
-| `civ_chat_m_power_so` | 0.81.0 | nothing (silent, the words show on screen) | needs a recording |
-| `civ_chat_m_market_ar` | 0.81.0 | nothing (silent, the words show on screen) | needs a recording |
-| `civ_chat_m_market_sq` | 0.81.0 | nothing (silent, the words show on screen) | needs a recording |
-| `civ_chat_m_market_bs` | 0.81.0 | nothing (silent, the words show on screen) | needs a recording |
-| `civ_chat_m_market_so` | 0.81.0 | nothing (silent, the words show on screen) | needs a recording |
+| `civ_chat_f_baby_bs` | 0.81.0 | nothing (silent, the words show on screen) | ✅ recorded |
+| `civ_chat_f_baby_so` | 0.81.0 | nothing (silent, the words show on screen) | ✅ recorded |
+| `civ_chat_f_wedding_ar` | 0.81.0 | nothing (silent, the words show on screen) | ✅ recorded |
+| `civ_chat_f_wedding_sq` | 0.81.0 | nothing (silent, the words show on screen) | ✅ recorded |
+| `civ_chat_f_wedding_bs` | 0.81.0 | nothing (silent, the words show on screen) | ✅ recorded |
+| `civ_chat_f_wedding_so` | 0.81.0 | nothing (silent, the words show on screen) | ✅ recorded |
+| `civ_chat_f_water_ar` | 0.81.0 | nothing (silent, the words show on screen) | ✅ recorded |
+| `civ_chat_f_water_sq` | 0.81.0 | nothing (silent, the words show on screen) | ✅ recorded |
+| `civ_chat_f_water_bs` | 0.81.0 | nothing (silent, the words show on screen) | ✅ recorded |
+| `civ_chat_f_water_so` | 0.81.0 | nothing (silent, the words show on screen) | ✅ recorded |
+| `civ_chat_f_cooking_ar` | 0.81.0 | nothing (silent, the words show on screen) | ✅ recorded |
+| `civ_chat_f_cooking_sq` | 0.81.0 | nothing (silent, the words show on screen) | ✅ recorded |
+| `civ_chat_f_cooking_bs` | 0.81.0 | nothing (silent, the words show on screen) | ✅ recorded |
+| `civ_chat_f_cooking_so` | 0.81.0 | nothing (silent, the words show on screen) | ✅ recorded |
+| `civ_chat_f_children_ar` | 0.81.0 | nothing (silent, the words show on screen) | ✅ recorded |
+| `civ_chat_f_children_sq` | 0.81.0 | nothing (silent, the words show on screen) | ✅ recorded |
+| `civ_chat_f_children_bs` | 0.81.0 | nothing (silent, the words show on screen) | ✅ recorded |
+| `civ_chat_f_children_so` | 0.81.0 | nothing (silent, the words show on screen) | ✅ recorded |
+| `civ_chat_m_soldiers_ar` | 0.81.0 | nothing (silent, the words show on screen) | ✅ recorded |
+| `civ_chat_m_soldiers_sq` | 0.81.0 | nothing (silent, the words show on screen) | ✅ recorded |
+| `civ_chat_m_soldiers_bs` | 0.81.0 | nothing (silent, the words show on screen) | ✅ recorded |
+| `civ_chat_m_soldiers_so` | 0.81.0 | nothing (silent, the words show on screen) | ✅ recorded |
+| `civ_chat_m_cousin_ar` | 0.81.0 | nothing (silent, the words show on screen) | ✅ recorded |
+| `civ_chat_m_cousin_sq` | 0.81.0 | nothing (silent, the words show on screen) | ✅ recorded |
+| `civ_chat_m_cousin_bs` | 0.81.0 | nothing (silent, the words show on screen) | ✅ recorded |
+| `civ_chat_m_cousin_so` | 0.81.0 | nothing (silent, the words show on screen) | ✅ recorded |
+| `civ_chat_m_weather_ar` | 0.81.0 | nothing (silent, the words show on screen) | ✅ recorded |
+| `civ_chat_m_weather_sq` | 0.81.0 | nothing (silent, the words show on screen) | ✅ recorded |
+| `civ_chat_m_weather_bs` | 0.81.0 | nothing (silent, the words show on screen) | ✅ recorded |
+| `civ_chat_m_weather_so` | 0.81.0 | nothing (silent, the words show on screen) | ✅ recorded |
+| `civ_chat_m_work_ar` | 0.81.0 | nothing (silent, the words show on screen) | ✅ recorded |
+| `civ_chat_m_work_sq` | 0.81.0 | nothing (silent, the words show on screen) | ✅ recorded |
+| `civ_chat_m_work_bs` | 0.81.0 | nothing (silent, the words show on screen) | ✅ recorded |
+| `civ_chat_m_work_so` | 0.81.0 | nothing (silent, the words show on screen) | ✅ recorded |
+| `civ_chat_m_car_ar` | 0.81.0 | nothing (silent, the words show on screen) | ✅ recorded |
+| `civ_chat_m_car_sq` | 0.81.0 | nothing (silent, the words show on screen) | ✅ recorded |
+| `civ_chat_m_car_bs` | 0.81.0 | nothing (silent, the words show on screen) | ✅ recorded |
+| `civ_chat_m_car_so` | 0.81.0 | nothing (silent, the words show on screen) | ✅ recorded |
+| `civ_chat_m_football_ar` | 0.81.0 | nothing (silent, the words show on screen) | ✅ recorded |
+| `civ_chat_m_football_sq` | 0.81.0 | nothing (silent, the words show on screen) | ✅ recorded |
+| `civ_chat_m_football_bs` | 0.81.0 | nothing (silent, the words show on screen) | ✅ recorded |
+| `civ_chat_m_football_so` | 0.81.0 | nothing (silent, the words show on screen) | ✅ recorded |
+| `civ_chat_m_power_ar` | 0.81.0 | nothing (silent, the words show on screen) | ✅ recorded |
+| `civ_chat_m_power_sq` | 0.81.0 | nothing (silent, the words show on screen) | ✅ recorded |
+| `civ_chat_m_power_bs` | 0.81.0 | nothing (silent, the words show on screen) | ✅ recorded |
+| `civ_chat_m_power_so` | 0.81.0 | nothing (silent, the words show on screen) | ✅ recorded |
+| `civ_chat_m_market_ar` | 0.81.0 | nothing (silent, the words show on screen) | ✅ recorded |
+| `civ_chat_m_market_sq` | 0.81.0 | nothing (silent, the words show on screen) | ✅ recorded |
+| `civ_chat_m_market_bs` | 0.81.0 | nothing (silent, the words show on screen) | ✅ recorded |
+| `civ_chat_m_market_so` | 0.81.0 | nothing (silent, the words show on screen) | ✅ recorded |
 | `vo_check_fire_pow` | 0.76.0 | nothing (silent, the words show on screen) | ✅ recorded |
 | `vo_enemy_surrender` | 0.76.0 | nothing (silent, the words show on screen) | ✅ recorded |
 | `vo_enemy_surrender_vehicle` | 0.76.0 | nothing (silent, the words show on screen) | ✅ recorded |
@@ -632,86 +632,86 @@ is still what plays for the old use, but the new weapon only sounds like it unti
 | `civ_elder_bs` | voice | 2.5 s | ✅ civ_elder_bs_01.mp3, civ_elder_bs_02.mp3, civ_elder_bs_03.mp3, civ_elder_bs_04.mp3, civ_elder_bs_05.mp3 | old man muttering wearily to himself as soldiers go by, speaking Bosnian: "Opet rat… opet.", outdoors, a city street |
 | `civ_elder_sq` | voice | 2.5 s | ✅ civ_elder_sq_01.mp3, civ_elder_sq_02.mp3, civ_elder_sq_03.mp3, civ_elder_sq_04.mp3, civ_elder_sq_05.mp3 | old man muttering wearily to himself as soldiers go by, speaking Albanian: "Përsëri luftë…", outdoors, a city street |
 | `civ_elder_ar` | voice | 2.5 s | ✅ civ_elder_ar_01.mp3, civ_elder_ar_02.mp3, civ_elder_ar_03.mp3, civ_elder_ar_04.mp3, civ_elder_ar_05.mp3 | old man muttering wearily to himself as soldiers go by, speaking Iraqi Arabic: "Harb marra thanya…", outdoors, a city street |
-| `civ_chat_m_market_so` | voice | 3 s | placeholder | man grumbling to a neighbour about prices, casual, speaking Somali: "Suuqa maanta qiimuhu aad buu u sarreeyaa.", outdoors, a city street |
-| `civ_chat_m_market_bs` | voice | 3 s | placeholder | man grumbling to a neighbour about prices, casual, speaking Bosnian: "Na pijaci je danas sve skupo.", outdoors, a city street |
-| `civ_chat_m_market_sq` | voice | 3 s | placeholder | man grumbling to a neighbour about prices, casual, speaking Albanian: "Në treg sot çdo gjë është shtrenjtë.", outdoors, a city street |
-| `civ_chat_m_market_ar` | voice | 3 s | placeholder | man grumbling to a neighbour about prices, casual, speaking Iraqi Arabic: "Is-suq il-yom kullshi ghali.", outdoors, a city street |
-| `civ_chat_m_power_so` | voice | 3 s | placeholder | man complaining to a neighbour, weary, speaking Somali: "Korontadii mar kale way go’day.", outdoors, a city street |
-| `civ_chat_m_power_bs` | voice | 3 s | placeholder | man complaining to a neighbour, weary, speaking Bosnian: "Opet nema struje. Treći put ove sedmice.", outdoors, a city street |
-| `civ_chat_m_power_sq` | voice | 3 s | placeholder | man complaining to a neighbour, weary, speaking Albanian: "Prapë nuk ka rrymë. Për të tretën herë këtë javë.", outdoors, a city street |
-| `civ_chat_m_power_ar` | voice | 3 s | placeholder | man complaining to a neighbour, weary, speaking Iraqi Arabic: "Il-kahraba ingita‘at marra lukh.", outdoors, a city street |
-| `civ_chat_m_football_so` | voice | 3 s | placeholder | man talking about last night’s football match, animated, speaking Somali: "Ciyaarta xalay ma daawatay? Waa nala badiyay.", outdoors, a city street |
-| `civ_chat_m_football_bs` | voice | 3 s | placeholder | man talking about last night’s football match, animated, speaking Bosnian: "Jesi gledao utakmicu sinoć? Izgubili smo.", outdoors, a city street |
-| `civ_chat_m_football_sq` | voice | 3 s | placeholder | man talking about last night’s football match, animated, speaking Albanian: "A e pe ndeshjen mbrëmë? Humbëm.", outdoors, a city street |
-| `civ_chat_m_football_ar` | voice | 3 s | placeholder | man talking about last night’s football match, animated, speaking Iraqi Arabic: "Shifit il-mubaraat il-barha? Khsarna.", outdoors, a city street |
-| `civ_chat_m_car_so` | voice | 3 s | placeholder | man telling a friend about his car, exasperated, speaking Somali: "Gaarigaygu ma shidmayo. Baytariga mar kale.", outdoors, a city street |
-| `civ_chat_m_car_bs` | voice | 3 s | placeholder | man telling a friend about his car, exasperated, speaking Bosnian: "Auto mi opet neće da upali. Akumulator.", outdoors, a city street |
-| `civ_chat_m_car_sq` | voice | 3 s | placeholder | man telling a friend about his car, exasperated, speaking Albanian: "Vetura nuk po ndizet prapë. Bateria.", outdoors, a city street |
-| `civ_chat_m_car_ar` | voice | 3 s | placeholder | man telling a friend about his car, exasperated, speaking Iraqi Arabic: "Is-sayyara ma da-tishtighil. Il-batri marra lukh.", outdoors, a city street |
-| `civ_chat_m_work_so` | voice | 3 s | placeholder | man telling a friend there is no work, tired, speaking Somali: "Shaqo ma jirto. Maalin walba waan raadiyaa.", outdoors, a city street |
-| `civ_chat_m_work_bs` | voice | 3 s | placeholder | man telling a friend there is no work, tired, speaking Bosnian: "Nema posla. Svaki dan tražim.", outdoors, a city street |
-| `civ_chat_m_work_sq` | voice | 3 s | placeholder | man telling a friend there is no work, tired, speaking Albanian: "S’ka punë. Çdo ditë kërkoj.", outdoors, a city street |
-| `civ_chat_m_work_ar` | voice | 3 s | placeholder | man telling a friend there is no work, tired, speaking Iraqi Arabic: "Maku shughul. Kull yom adawwur.", outdoors, a city street |
-| `civ_chat_m_weather_so` | voice | 3 s | placeholder | man remarking on the weather to a neighbour, casual, speaking Somali: "Kulaylka maanta wuu ka badan yahay shalay.", outdoors, a city street |
-| `civ_chat_m_weather_bs` | voice | 3 s | placeholder | man remarking on the weather to a neighbour, casual, speaking Bosnian: "Hladno je jutros. Zima dolazi.", outdoors, a city street |
-| `civ_chat_m_weather_sq` | voice | 3 s | placeholder | man remarking on the weather to a neighbour, casual, speaking Albanian: "Bën ftohtë sot në mëngjes. Po vjen dimri.", outdoors, a city street |
-| `civ_chat_m_weather_ar` | voice | 3 s | placeholder | man remarking on the weather to a neighbour, casual, speaking Iraqi Arabic: "Il-yom il-harr akthar min il-baarha.", outdoors, a city street |
-| `civ_chat_m_cousin_so` | voice | 3 s | placeholder | man sharing news with a friend, pleased, speaking Somali: "Ina adeerkay ayaa lacag nooga soo diray Maraykanka.", outdoors, a city street |
-| `civ_chat_m_cousin_bs` | voice | 3 s | placeholder | man sharing news with a friend, pleased, speaking Bosnian: "Brat od tetke mi je poslao pare iz Njemačke.", outdoors, a city street |
-| `civ_chat_m_cousin_sq` | voice | 3 s | placeholder | man sharing news with a friend, pleased, speaking Albanian: "Kushëriri më dërgoi pare nga Gjermania.", outdoors, a city street |
-| `civ_chat_m_cousin_ar` | voice | 3 s | placeholder | man sharing news with a friend, pleased, speaking Iraqi Arabic: "Ibn ‘ammi dazz-li flus min Amrika.", outdoors, a city street |
-| `civ_chat_m_soldiers_so` | voice | 3 s | placeholder | man muttering to a friend about the soldiers, wary, low voice, speaking Somali: "Askartan mar walba halkan way joogaan.", outdoors, a city street |
-| `civ_chat_m_soldiers_bs` | voice | 3 s | placeholder | man muttering to a friend about the soldiers, wary, low voice, speaking Bosnian: "Opet ti vojnici. Svaki dan prolaze.", outdoors, a city street |
-| `civ_chat_m_soldiers_sq` | voice | 3 s | placeholder | man muttering to a friend about the soldiers, wary, low voice, speaking Albanian: "Prapë këta ushtarë. Çdo ditë kalojnë.", outdoors, a city street |
-| `civ_chat_m_soldiers_ar` | voice | 3 s | placeholder | man muttering to a friend about the soldiers, wary, low voice, speaking Iraqi Arabic: "Hal-jinood kull yom ymurrun minnaa.", outdoors, a city street |
-| `civ_chat_f_children_so` | voice | 3 s | placeholder | woman chatting with a neighbour about her children, warm, speaking Somali: "Carruurtu maanta dugsiga way tageen, Ilaah mahadii.", outdoors, a city street |
-| `civ_chat_f_children_bs` | voice | 3 s | placeholder | woman chatting with a neighbour about her children, warm, speaking Bosnian: "Djeca su danas otišla u školu, hvala Bogu.", outdoors, a city street |
-| `civ_chat_f_children_sq` | voice | 3 s | placeholder | woman chatting with a neighbour about her children, warm, speaking Albanian: "Fëmijët shkuan sot në shkollë, falë Zotit.", outdoors, a city street |
-| `civ_chat_f_children_ar` | voice | 3 s | placeholder | woman chatting with a neighbour about her children, warm, speaking Iraqi Arabic: "Il-wilid raahaw lil-madrasa il-yom, il-hamdulillah.", outdoors, a city street |
-| `civ_chat_f_cooking_so` | voice | 3 s | placeholder | woman telling a neighbour what she is cooking tonight, cheerful, speaking Somali: "Caawa waxaan karinayaa bariis iyo hilib.", outdoors, a city street |
-| `civ_chat_f_cooking_bs` | voice | 3 s | placeholder | woman telling a neighbour what she is cooking tonight, cheerful, speaking Bosnian: "Večeras pravim pitu.", outdoors, a city street |
-| `civ_chat_f_cooking_sq` | voice | 3 s | placeholder | woman telling a neighbour what she is cooking tonight, cheerful, speaking Albanian: "Sonte po gatuaj flija.", outdoors, a city street |
-| `civ_chat_f_cooking_ar` | voice | 3 s | placeholder | woman telling a neighbour what she is cooking tonight, cheerful, speaking Iraqi Arabic: "Il-lela da-atbukh timman w marga.", outdoors, a city street |
-| `civ_chat_f_water_so` | voice | 3 s | placeholder | woman complaining to a neighbour, fed up, speaking Somali: "Biyihii weli ma iman. Saddex maalmood.", outdoors, a city street |
-| `civ_chat_f_water_bs` | voice | 3 s | placeholder | woman complaining to a neighbour, fed up, speaking Bosnian: "Vode nema od jutros.", outdoors, a city street |
-| `civ_chat_f_water_sq` | voice | 3 s | placeholder | woman complaining to a neighbour, fed up, speaking Albanian: "S’ka ujë që nga mëngjesi.", outdoors, a city street |
-| `civ_chat_f_water_ar` | voice | 3 s | placeholder | woman complaining to a neighbour, fed up, speaking Iraqi Arabic: "Il-mayy ma ija min is-subuh.", outdoors, a city street |
-| `civ_chat_f_wedding_so` | voice | 3 s | placeholder | woman excitedly telling a friend about a wedding, speaking Somali: "Arooska Faadumo waa toddobaadka dambe!", outdoors, a city street |
-| `civ_chat_f_wedding_bs` | voice | 3 s | placeholder | woman excitedly telling a friend about a wedding, speaking Bosnian: "Svadba je iduće subote! Šta ćeš obući?", outdoors, a city street |
-| `civ_chat_f_wedding_sq` | voice | 3 s | placeholder | woman excitedly telling a friend about a wedding, speaking Albanian: "Dasma është të shtunën tjetër! Çka do të veshësh?", outdoors, a city street |
-| `civ_chat_f_wedding_ar` | voice | 3 s | placeholder | woman excitedly telling a friend about a wedding, speaking Iraqi Arabic: "Il-‘iris il-khamis ij-jaay! Shi-raah tilbisin?", outdoors, a city street |
-| `civ_chat_f_baby_so` | voice | 3 s | placeholder | woman sharing happy news with a neighbour, speaking Somali: "Deriskayaga ayaa gabar dhashay.", outdoors, a city street |
-| `civ_chat_f_baby_bs` | voice | 3 s | placeholder | woman sharing happy news with a neighbour, speaking Bosnian: "Komšinica je rodila curicu.", outdoors, a city street |
+| `civ_chat_m_market_so` | voice | 3 s | ✅ civ_chat_m_market_so_01.mp3, civ_chat_m_market_so_02.mp3, civ_chat_m_market_so_03.mp3, civ_chat_m_market_so_04.mp3, civ_chat_m_market_so_05.mp3 | man grumbling to a neighbour about prices, casual, speaking Somali: "Suuqa maanta qiimuhu aad buu u sarreeyaa.", outdoors, a city street |
+| `civ_chat_m_market_bs` | voice | 3 s | ✅ civ_chat_m_market_bs_01.mp3, civ_chat_m_market_bs_02.mp3, civ_chat_m_market_bs_03.mp3, civ_chat_m_market_bs_04.mp3, civ_chat_m_market_bs_05.mp3 | man grumbling to a neighbour about prices, casual, speaking Bosnian: "Na pijaci je danas sve skupo.", outdoors, a city street |
+| `civ_chat_m_market_sq` | voice | 3 s | ✅ civ_chat_m_market_sq_01.mp3, civ_chat_m_market_sq_02.mp3, civ_chat_m_market_sq_03.mp3, civ_chat_m_market_sq_04.mp3, civ_chat_m_market_sq_05.mp3 | man grumbling to a neighbour about prices, casual, speaking Albanian: "Në treg sot çdo gjë është shtrenjtë.", outdoors, a city street |
+| `civ_chat_m_market_ar` | voice | 3 s | ✅ civ_chat_m_market_ar_01.mp3, civ_chat_m_market_ar_02.mp3, civ_chat_m_market_ar_03.mp3, civ_chat_m_market_ar_04.mp3, civ_chat_m_market_ar_05.mp3 | man grumbling to a neighbour about prices, casual, speaking Iraqi Arabic: "Is-suq il-yom kullshi ghali.", outdoors, a city street |
+| `civ_chat_m_power_so` | voice | 3 s | ✅ civ_chat_m_power_so_01.mp3, civ_chat_m_power_so_02.mp3, civ_chat_m_power_so_03.mp3, civ_chat_m_power_so_04.mp3, civ_chat_m_power_so_05.mp3 | man complaining to a neighbour, weary, speaking Somali: "Korontadii mar kale way go’day.", outdoors, a city street |
+| `civ_chat_m_power_bs` | voice | 3 s | ✅ civ_chat_m_power_bs_01.mp3, civ_chat_m_power_bs_02.mp3, civ_chat_m_power_bs_03.mp3, civ_chat_m_power_bs_04.mp3, civ_chat_m_power_bs_05.mp3 | man complaining to a neighbour, weary, speaking Bosnian: "Opet nema struje. Treći put ove sedmice.", outdoors, a city street |
+| `civ_chat_m_power_sq` | voice | 3 s | ✅ civ_chat_m_power_sq_01.mp3, civ_chat_m_power_sq_02.mp3, civ_chat_m_power_sq_03.mp3, civ_chat_m_power_sq_04.mp3, civ_chat_m_power_sq_05.mp3 | man complaining to a neighbour, weary, speaking Albanian: "Prapë nuk ka rrymë. Për të tretën herë këtë javë.", outdoors, a city street |
+| `civ_chat_m_power_ar` | voice | 3 s | ✅ civ_chat_m_power_ar_01.mp3, civ_chat_m_power_ar_02.mp3, civ_chat_m_power_ar_03.mp3, civ_chat_m_power_ar_04.mp3, civ_chat_m_power_ar_05.mp3 | man complaining to a neighbour, weary, speaking Iraqi Arabic: "Il-kahraba ingita‘at marra lukh.", outdoors, a city street |
+| `civ_chat_m_football_so` | voice | 3 s | ✅ civ_chat_m_football_so_01.mp3, civ_chat_m_football_so_02.mp3, civ_chat_m_football_so_03.mp3, civ_chat_m_football_so_04.mp3, civ_chat_m_football_so_05.mp3 | man talking about last night’s football match, animated, speaking Somali: "Ciyaarta xalay ma daawatay? Waa nala badiyay.", outdoors, a city street |
+| `civ_chat_m_football_bs` | voice | 3 s | ✅ civ_chat_m_football_bs_01.mp3, civ_chat_m_football_bs_02.mp3, civ_chat_m_football_bs_03.mp3, civ_chat_m_football_bs_04.mp3, civ_chat_m_football_bs_05.mp3 | man talking about last night’s football match, animated, speaking Bosnian: "Jesi gledao utakmicu sinoć? Izgubili smo.", outdoors, a city street |
+| `civ_chat_m_football_sq` | voice | 3 s | ✅ civ_chat_m_football_sq_01.mp3, civ_chat_m_football_sq_02.mp3, civ_chat_m_football_sq_03.mp3, civ_chat_m_football_sq_04.mp3, civ_chat_m_football_sq_05.mp3 | man talking about last night’s football match, animated, speaking Albanian: "A e pe ndeshjen mbrëmë? Humbëm.", outdoors, a city street |
+| `civ_chat_m_football_ar` | voice | 3 s | ✅ civ_chat_m_football_ar_01.mp3, civ_chat_m_football_ar_02.mp3, civ_chat_m_football_ar_03.mp3, civ_chat_m_football_ar_04.mp3, civ_chat_m_football_ar_05.mp3 | man talking about last night’s football match, animated, speaking Iraqi Arabic: "Shifit il-mubaraat il-barha? Khsarna.", outdoors, a city street |
+| `civ_chat_m_car_so` | voice | 3 s | ✅ civ_chat_m_car_so_01.mp3, civ_chat_m_car_so_02.mp3, civ_chat_m_car_so_03.mp3, civ_chat_m_car_so_04.mp3, civ_chat_m_car_so_05.mp3 | man telling a friend about his car, exasperated, speaking Somali: "Gaarigaygu ma shidmayo. Baytariga mar kale.", outdoors, a city street |
+| `civ_chat_m_car_bs` | voice | 3 s | ✅ civ_chat_m_car_bs_01.mp3, civ_chat_m_car_bs_02.mp3, civ_chat_m_car_bs_03.mp3, civ_chat_m_car_bs_04.mp3, civ_chat_m_car_bs_05.mp3 | man telling a friend about his car, exasperated, speaking Bosnian: "Auto mi opet neće da upali. Akumulator.", outdoors, a city street |
+| `civ_chat_m_car_sq` | voice | 3 s | ✅ civ_chat_m_car_sq_01.mp3, civ_chat_m_car_sq_02.mp3, civ_chat_m_car_sq_03.mp3, civ_chat_m_car_sq_04.mp3, civ_chat_m_car_sq_05.mp3 | man telling a friend about his car, exasperated, speaking Albanian: "Vetura nuk po ndizet prapë. Bateria.", outdoors, a city street |
+| `civ_chat_m_car_ar` | voice | 3 s | ✅ civ_chat_m_car_ar_01.mp3, civ_chat_m_car_ar_02.mp3, civ_chat_m_car_ar_03.mp3, civ_chat_m_car_ar_04.mp3, civ_chat_m_car_ar_05.mp3 | man telling a friend about his car, exasperated, speaking Iraqi Arabic: "Is-sayyara ma da-tishtighil. Il-batri marra lukh.", outdoors, a city street |
+| `civ_chat_m_work_so` | voice | 3 s | ✅ civ_chat_m_work_so_01.mp3, civ_chat_m_work_so_02.mp3, civ_chat_m_work_so_03.mp3, civ_chat_m_work_so_04.mp3, civ_chat_m_work_so_05.mp3 | man telling a friend there is no work, tired, speaking Somali: "Shaqo ma jirto. Maalin walba waan raadiyaa.", outdoors, a city street |
+| `civ_chat_m_work_bs` | voice | 3 s | ✅ civ_chat_m_work_bs_01.mp3, civ_chat_m_work_bs_02.mp3, civ_chat_m_work_bs_03.mp3, civ_chat_m_work_bs_04.mp3, civ_chat_m_work_bs_05.mp3 | man telling a friend there is no work, tired, speaking Bosnian: "Nema posla. Svaki dan tražim.", outdoors, a city street |
+| `civ_chat_m_work_sq` | voice | 3 s | ✅ civ_chat_m_work_sq_01.mp3, civ_chat_m_work_sq_02.mp3, civ_chat_m_work_sq_03.mp3, civ_chat_m_work_sq_04.mp3, civ_chat_m_work_sq_05.mp3 | man telling a friend there is no work, tired, speaking Albanian: "S’ka punë. Çdo ditë kërkoj.", outdoors, a city street |
+| `civ_chat_m_work_ar` | voice | 3 s | ✅ civ_chat_m_work_ar_01.mp3, civ_chat_m_work_ar_02.mp3, civ_chat_m_work_ar_03.mp3, civ_chat_m_work_ar_04.mp3, civ_chat_m_work_ar_05.mp3 | man telling a friend there is no work, tired, speaking Iraqi Arabic: "Maku shughul. Kull yom adawwur.", outdoors, a city street |
+| `civ_chat_m_weather_so` | voice | 3 s | ✅ civ_chat_m_weather_so_01.mp3, civ_chat_m_weather_so_02.mp3, civ_chat_m_weather_so_03.mp3, civ_chat_m_weather_so_04.mp3, civ_chat_m_weather_so_05.mp3 | man remarking on the weather to a neighbour, casual, speaking Somali: "Kulaylka maanta wuu ka badan yahay shalay.", outdoors, a city street |
+| `civ_chat_m_weather_bs` | voice | 3 s | ✅ civ_chat_m_weather_bs_01.mp3, civ_chat_m_weather_bs_02.mp3, civ_chat_m_weather_bs_03.mp3, civ_chat_m_weather_bs_04.mp3, civ_chat_m_weather_bs_05.mp3 | man remarking on the weather to a neighbour, casual, speaking Bosnian: "Hladno je jutros. Zima dolazi.", outdoors, a city street |
+| `civ_chat_m_weather_sq` | voice | 3 s | ✅ civ_chat_m_weather_sq_01.mp3, civ_chat_m_weather_sq_02.mp3, civ_chat_m_weather_sq_03.mp3, civ_chat_m_weather_sq_04.mp3, civ_chat_m_weather_sq_05.mp3 | man remarking on the weather to a neighbour, casual, speaking Albanian: "Bën ftohtë sot në mëngjes. Po vjen dimri.", outdoors, a city street |
+| `civ_chat_m_weather_ar` | voice | 3 s | ✅ civ_chat_m_weather_ar_01.mp3, civ_chat_m_weather_ar_02.mp3, civ_chat_m_weather_ar_03.mp3, civ_chat_m_weather_ar_04.mp3, civ_chat_m_weather_ar_05.mp3 | man remarking on the weather to a neighbour, casual, speaking Iraqi Arabic: "Il-yom il-harr akthar min il-baarha.", outdoors, a city street |
+| `civ_chat_m_cousin_so` | voice | 3 s | ✅ civ_chat_m_cousin_so_01.mp3, civ_chat_m_cousin_so_02.mp3, civ_chat_m_cousin_so_03.mp3, civ_chat_m_cousin_so_04.mp3, civ_chat_m_cousin_so_05.mp3 | man sharing news with a friend, pleased, speaking Somali: "Ina adeerkay ayaa lacag nooga soo diray Maraykanka.", outdoors, a city street |
+| `civ_chat_m_cousin_bs` | voice | 3 s | ✅ civ_chat_m_cousin_bs_01.mp3, civ_chat_m_cousin_bs_02.mp3, civ_chat_m_cousin_bs_03.mp3, civ_chat_m_cousin_bs_04.mp3, civ_chat_m_cousin_bs_05.mp3 | man sharing news with a friend, pleased, speaking Bosnian: "Brat od tetke mi je poslao pare iz Njemačke.", outdoors, a city street |
+| `civ_chat_m_cousin_sq` | voice | 3 s | ✅ civ_chat_m_cousin_sq_01.mp3, civ_chat_m_cousin_sq_02.mp3, civ_chat_m_cousin_sq_03.mp3, civ_chat_m_cousin_sq_04.mp3, civ_chat_m_cousin_sq_05.mp3 | man sharing news with a friend, pleased, speaking Albanian: "Kushëriri më dërgoi pare nga Gjermania.", outdoors, a city street |
+| `civ_chat_m_cousin_ar` | voice | 3 s | ✅ civ_chat_m_cousin_ar_01.mp3, civ_chat_m_cousin_ar_02.mp3, civ_chat_m_cousin_ar_03.mp3, civ_chat_m_cousin_ar_04.mp3, civ_chat_m_cousin_ar_05.mp3 | man sharing news with a friend, pleased, speaking Iraqi Arabic: "Ibn ‘ammi dazz-li flus min Amrika.", outdoors, a city street |
+| `civ_chat_m_soldiers_so` | voice | 3 s | ✅ civ_chat_m_soldiers_so_01.mp3, civ_chat_m_soldiers_so_02.mp3, civ_chat_m_soldiers_so_03.mp3, civ_chat_m_soldiers_so_04.mp3, civ_chat_m_soldiers_so_05.mp3 | man muttering to a friend about the soldiers, wary, low voice, speaking Somali: "Askartan mar walba halkan way joogaan.", outdoors, a city street |
+| `civ_chat_m_soldiers_bs` | voice | 3 s | ✅ civ_chat_m_soldiers_bs_01.mp3, civ_chat_m_soldiers_bs_02.mp3, civ_chat_m_soldiers_bs_03.mp3, civ_chat_m_soldiers_bs_04.mp3, civ_chat_m_soldiers_bs_05.mp3 | man muttering to a friend about the soldiers, wary, low voice, speaking Bosnian: "Opet ti vojnici. Svaki dan prolaze.", outdoors, a city street |
+| `civ_chat_m_soldiers_sq` | voice | 3 s | ✅ civ_chat_m_soldiers_sq_01.mp3, civ_chat_m_soldiers_sq_02.mp3, civ_chat_m_soldiers_sq_03.mp3, civ_chat_m_soldiers_sq_04.mp3, civ_chat_m_soldiers_sq_05.mp3 | man muttering to a friend about the soldiers, wary, low voice, speaking Albanian: "Prapë këta ushtarë. Çdo ditë kalojnë.", outdoors, a city street |
+| `civ_chat_m_soldiers_ar` | voice | 3 s | ✅ civ_chat_m_soldiers_ar_01.mp3, civ_chat_m_soldiers_ar_02.mp3, civ_chat_m_soldiers_ar_03.mp3, civ_chat_m_soldiers_ar_04.mp3, civ_chat_m_soldiers_ar_05.mp3 | man muttering to a friend about the soldiers, wary, low voice, speaking Iraqi Arabic: "Hal-jinood kull yom ymurrun minnaa.", outdoors, a city street |
+| `civ_chat_f_children_so` | voice | 3 s | ✅ civ_chat_f_children_so_01.mp3, civ_chat_f_children_so_02.mp3, civ_chat_f_children_so_03.mp3, civ_chat_f_children_so_04.mp3, civ_chat_f_children_so_05.mp3 | woman chatting with a neighbour about her children, warm, speaking Somali: "Carruurtu maanta dugsiga way tageen, Ilaah mahadii.", outdoors, a city street |
+| `civ_chat_f_children_bs` | voice | 3 s | ✅ civ_chat_f_children_bs_01.mp3, civ_chat_f_children_bs_02.mp3, civ_chat_f_children_bs_03.mp3, civ_chat_f_children_bs_04.mp3, civ_chat_f_children_bs_05.mp3 | woman chatting with a neighbour about her children, warm, speaking Bosnian: "Djeca su danas otišla u školu, hvala Bogu.", outdoors, a city street |
+| `civ_chat_f_children_sq` | voice | 3 s | ✅ civ_chat_f_children_sq_01.mp3, civ_chat_f_children_sq_02.mp3, civ_chat_f_children_sq_03.mp3, civ_chat_f_children_sq_04.mp3, civ_chat_f_children_sq_05.mp3 | woman chatting with a neighbour about her children, warm, speaking Albanian: "Fëmijët shkuan sot në shkollë, falë Zotit.", outdoors, a city street |
+| `civ_chat_f_children_ar` | voice | 3 s | ✅ civ_chat_f_children_ar_01.mp3, civ_chat_f_children_ar_02.mp3, civ_chat_f_children_ar_03.mp3, civ_chat_f_children_ar_04.mp3, civ_chat_f_children_ar_05.mp3 | woman chatting with a neighbour about her children, warm, speaking Iraqi Arabic: "Il-wilid raahaw lil-madrasa il-yom, il-hamdulillah.", outdoors, a city street |
+| `civ_chat_f_cooking_so` | voice | 3 s | ✅ civ_chat_f_cooking_so_01.mp3, civ_chat_f_cooking_so_02.mp3, civ_chat_f_cooking_so_03.mp3, civ_chat_f_cooking_so_04.mp3, civ_chat_f_cooking_so_05.mp3 | woman telling a neighbour what she is cooking tonight, cheerful, speaking Somali: "Caawa waxaan karinayaa bariis iyo hilib.", outdoors, a city street |
+| `civ_chat_f_cooking_bs` | voice | 3 s | ✅ civ_chat_f_cooking_bs_01.mp3, civ_chat_f_cooking_bs_02.mp3, civ_chat_f_cooking_bs_03.mp3, civ_chat_f_cooking_bs_04.mp3, civ_chat_f_cooking_bs_05.mp3 | woman telling a neighbour what she is cooking tonight, cheerful, speaking Bosnian: "Večeras pravim pitu.", outdoors, a city street |
+| `civ_chat_f_cooking_sq` | voice | 3 s | ✅ civ_chat_f_cooking_sq_01.mp3, civ_chat_f_cooking_sq_02.mp3, civ_chat_f_cooking_sq_03.mp3, civ_chat_f_cooking_sq_04.mp3, civ_chat_f_cooking_sq_05.mp3 | woman telling a neighbour what she is cooking tonight, cheerful, speaking Albanian: "Sonte po gatuaj flija.", outdoors, a city street |
+| `civ_chat_f_cooking_ar` | voice | 3 s | ✅ civ_chat_f_cooking_ar_01.mp3, civ_chat_f_cooking_ar_02.mp3, civ_chat_f_cooking_ar_03.mp3, civ_chat_f_cooking_ar_04.mp3, civ_chat_f_cooking_ar_05.mp3 | woman telling a neighbour what she is cooking tonight, cheerful, speaking Iraqi Arabic: "Il-lela da-atbukh timman w marga.", outdoors, a city street |
+| `civ_chat_f_water_so` | voice | 3 s | ✅ civ_chat_f_water_so_01.mp3, civ_chat_f_water_so_02.mp3, civ_chat_f_water_so_03.mp3, civ_chat_f_water_so_04.mp3, civ_chat_f_water_so_05.mp3 | woman complaining to a neighbour, fed up, speaking Somali: "Biyihii weli ma iman. Saddex maalmood.", outdoors, a city street |
+| `civ_chat_f_water_bs` | voice | 3 s | ✅ civ_chat_f_water_bs_01.mp3, civ_chat_f_water_bs_02.mp3, civ_chat_f_water_bs_03.mp3, civ_chat_f_water_bs_04.mp3, civ_chat_f_water_bs_05.mp3 | woman complaining to a neighbour, fed up, speaking Bosnian: "Vode nema od jutros.", outdoors, a city street |
+| `civ_chat_f_water_sq` | voice | 3 s | ✅ civ_chat_f_water_sq_01.mp3, civ_chat_f_water_sq_02.mp3, civ_chat_f_water_sq_03.mp3, civ_chat_f_water_sq_04.mp3, civ_chat_f_water_sq_05.mp3 | woman complaining to a neighbour, fed up, speaking Albanian: "S’ka ujë që nga mëngjesi.", outdoors, a city street |
+| `civ_chat_f_water_ar` | voice | 3 s | ✅ civ_chat_f_water_ar_01.mp3, civ_chat_f_water_ar_02.mp3, civ_chat_f_water_ar_03.mp3, civ_chat_f_water_ar_04.mp3, civ_chat_f_water_ar_05.mp3 | woman complaining to a neighbour, fed up, speaking Iraqi Arabic: "Il-mayy ma ija min is-subuh.", outdoors, a city street |
+| `civ_chat_f_wedding_so` | voice | 3 s | ✅ civ_chat_f_wedding_so_01.mp3, civ_chat_f_wedding_so_02.mp3, civ_chat_f_wedding_so_03.mp3, civ_chat_f_wedding_so_04.mp3, civ_chat_f_wedding_so_05.mp3 | woman excitedly telling a friend about a wedding, speaking Somali: "Arooska Faadumo waa toddobaadka dambe!", outdoors, a city street |
+| `civ_chat_f_wedding_bs` | voice | 3 s | ✅ civ_chat_f_wedding_bs_01.mp3, civ_chat_f_wedding_bs_02.mp3, civ_chat_f_wedding_bs_03.mp3, civ_chat_f_wedding_bs_04.mp3, civ_chat_f_wedding_bs_05.mp3 | woman excitedly telling a friend about a wedding, speaking Bosnian: "Svadba je iduće subote! Šta ćeš obući?", outdoors, a city street |
+| `civ_chat_f_wedding_sq` | voice | 3 s | ✅ civ_chat_f_wedding_sq_01.mp3, civ_chat_f_wedding_sq_02.mp3, civ_chat_f_wedding_sq_03.mp3, civ_chat_f_wedding_sq_04.mp3, civ_chat_f_wedding_sq_05.mp3 | woman excitedly telling a friend about a wedding, speaking Albanian: "Dasma është të shtunën tjetër! Çka do të veshësh?", outdoors, a city street |
+| `civ_chat_f_wedding_ar` | voice | 3 s | ✅ civ_chat_f_wedding_ar_01.mp3, civ_chat_f_wedding_ar_02.mp3, civ_chat_f_wedding_ar_03.mp3, civ_chat_f_wedding_ar_04.mp3, civ_chat_f_wedding_ar_05.mp3 | woman excitedly telling a friend about a wedding, speaking Iraqi Arabic: "Il-‘iris il-khamis ij-jaay! Shi-raah tilbisin?", outdoors, a city street |
+| `civ_chat_f_baby_so` | voice | 3 s | ✅ civ_chat_f_baby_so_01.mp3, civ_chat_f_baby_so_02.mp3, civ_chat_f_baby_so_03.mp3, civ_chat_f_baby_so_04.mp3, civ_chat_f_baby_so_05.mp3 | woman sharing happy news with a neighbour, speaking Somali: "Deriskayaga ayaa gabar dhashay.", outdoors, a city street |
+| `civ_chat_f_baby_bs` | voice | 3 s | ✅ civ_chat_f_baby_bs_01.mp3, civ_chat_f_baby_bs_02.mp3, civ_chat_f_baby_bs_03.mp3, civ_chat_f_baby_bs_04.mp3, civ_chat_f_baby_bs_05.mp3 | woman sharing happy news with a neighbour, speaking Bosnian: "Komšinica je rodila curicu.", outdoors, a city street |
 | `civ_chat_f_baby_sq` | voice | 3 s | placeholder | woman sharing happy news with a neighbour, speaking Albanian: "Fqinja lindi një vajzë.", outdoors, a city street |
 | `civ_chat_f_baby_ar` | voice | 3 s | placeholder | woman sharing happy news with a neighbour, speaking Iraqi Arabic: "Jaaratna jaabat binit.", outdoors, a city street |
 | `civ_chat_f_flour_so` | voice | 3 s | placeholder | woman grumbling about prices, shaking her head, speaking Somali: "Burku aad buu qaali u noqday.", outdoors, a city street |
 | `civ_chat_f_flour_bs` | voice | 3 s | placeholder | woman grumbling about prices, shaking her head, speaking Bosnian: "Brašno je opet poskupjelo.", outdoors, a city street |
-| `civ_chat_f_flour_sq` | voice | 3 s | placeholder | woman grumbling about prices, shaking her head, speaking Albanian: "Mielli u shtrenjtua prapë.", outdoors, a city street |
-| `civ_chat_f_flour_ar` | voice | 3 s | placeholder | woman grumbling about prices, shaking her head, speaking Iraqi Arabic: "It-taheen ghala marra lukh.", outdoors, a city street |
-| `civ_chat_f_clinic_so` | voice | 3 s | placeholder | woman telling a neighbour about her morning, tired, speaking Somali: "Isbitaalka saf dheer baa yiil subaxdii oo dhan.", outdoors, a city street |
-| `civ_chat_f_clinic_bs` | voice | 3 s | placeholder | woman telling a neighbour about her morning, tired, speaking Bosnian: "U ambulanti sam čekala cijelo jutro.", outdoors, a city street |
-| `civ_chat_f_clinic_sq` | voice | 3 s | placeholder | woman telling a neighbour about her morning, tired, speaking Albanian: "Prita në ambulancë gjithë mëngjesin.", outdoors, a city street |
-| `civ_chat_f_clinic_ar` | voice | 3 s | placeholder | woman telling a neighbour about her morning, tired, speaking Iraqi Arabic: "Intidharit bil-mustawsaf is-subuh kulla.", outdoors, a city street |
-| `civ_chat_f_sister_so` | voice | 3 s | placeholder | woman telling a neighbour her sister is visiting, glad, speaking Somali: "Walaashay ayaa berri noo imanaysa.", outdoors, a city street |
-| `civ_chat_f_sister_bs` | voice | 3 s | placeholder | woman telling a neighbour her sister is visiting, glad, speaking Bosnian: "Sestra mi dolazi sutra iz Sarajeva.", outdoors, a city street |
-| `civ_chat_f_sister_sq` | voice | 3 s | placeholder | woman telling a neighbour her sister is visiting, glad, speaking Albanian: "Motra më vjen nesër nga Prishtina.", outdoors, a city street |
-| `civ_chat_f_sister_ar` | voice | 3 s | placeholder | woman telling a neighbour her sister is visiting, glad, speaking Iraqi Arabic: "Ukhti jaaya baachir min Baghdad.", outdoors, a city street |
-| `civ_chat_e_old_so` | voice | 3 s | placeholder | old man reminiscing to a friend, slow, wistful, speaking Somali: "Waagii hore, noloshu way ka fududayd.", outdoors, a city street |
-| `civ_chat_e_old_bs` | voice | 3 s | placeholder | old man reminiscing to a friend, slow, wistful, speaking Bosnian: "Prije rata je bilo bolje, vjeruj mi.", outdoors, a city street |
-| `civ_chat_e_old_sq` | voice | 3 s | placeholder | old man reminiscing to a friend, slow, wistful, speaking Albanian: "Më parë ishte më mirë, besomë.", outdoors, a city street |
-| `civ_chat_e_old_ar` | voice | 3 s | placeholder | old man reminiscing to a friend, slow, wistful, speaking Iraqi Arabic: "Zamaan chaanat id-dinya ahsan, sadgni.", outdoors, a city street |
-| `civ_chat_e_back_so` | voice | 3 s | placeholder | old man complaining about his aches, slow, speaking Somali: "Dhabarkaygu wuu i xanuunayaa maalintii oo dhan.", outdoors, a city street |
-| `civ_chat_e_back_bs` | voice | 3 s | placeholder | old man complaining about his aches, slow, speaking Bosnian: "Leđa me bole od jutros.", outdoors, a city street |
-| `civ_chat_e_back_sq` | voice | 3 s | placeholder | old man complaining about his aches, slow, speaking Albanian: "Më dhemb shpina që nga mëngjesi.", outdoors, a city street |
-| `civ_chat_e_back_ar` | voice | 3 s | placeholder | old man complaining about his aches, slow, speaking Iraqi Arabic: "Dhahri da-yoja‘ni min is-subuh.", outdoors, a city street |
-| `civ_chat_e_young_so` | voice | 3 s | placeholder | old man grumbling about young people, shaking his head, speaking Somali: "Dhallinyarada maanta ma dhegeystaan.", outdoors, a city street |
-| `civ_chat_e_young_bs` | voice | 3 s | placeholder | old man grumbling about young people, shaking his head, speaking Bosnian: "Ova današnja omladina nikog ne sluša.", outdoors, a city street |
-| `civ_chat_e_young_sq` | voice | 3 s | placeholder | old man grumbling about young people, shaking his head, speaking Albanian: "Të rinjtë e sotëm nuk dëgjojnë askënd.", outdoors, a city street |
-| `civ_chat_e_young_ar` | voice | 3 s | placeholder | old man grumbling about young people, shaking his head, speaking Iraqi Arabic: "Shabaab hal-yom ma yisma‘un kalaam ahad.", outdoors, a city street |
-| `civ_chat_e_prayer_so` | voice | 3 s | placeholder | old man telling his friends it is time to pray, calm, speaking Somali: "Waa waqtigii salaadda. Aan tagno.", outdoors, a city street |
-| `civ_chat_e_prayer_bs` | voice | 3 s | placeholder | old man telling his friends it is time to pray, calm, speaking Bosnian: "Ezan je. Idem u džamiju.", outdoors, a city street |
-| `civ_chat_e_prayer_sq` | voice | 3 s | placeholder | old man telling his friends it is time to pray, calm, speaking Albanian: "Po thërret ezani. Po shkoj në xhami.", outdoors, a city street |
-| `civ_chat_e_prayer_ar` | voice | 3 s | placeholder | old man telling his friends it is time to pray, calm, speaking Iraqi Arabic: "Hadha il-adhaan. Khalli nruuh nsalli.", outdoors, a city street |
+| `civ_chat_f_flour_sq` | voice | 3 s | ✅ civ_chat_f_flour_sq_01.mp3, civ_chat_f_flour_sq_02.mp3, civ_chat_f_flour_sq_03.mp3, civ_chat_f_flour_sq_04.mp3, civ_chat_f_flour_sq_05.mp3 | woman grumbling about prices, shaking her head, speaking Albanian: "Mielli u shtrenjtua prapë.", outdoors, a city street |
+| `civ_chat_f_flour_ar` | voice | 3 s | ✅ civ_chat_f_flour_ar_01.mp3, civ_chat_f_flour_ar_02.mp3, civ_chat_f_flour_ar_03.mp3, civ_chat_f_flour_ar_04.mp3, civ_chat_f_flour_ar_05.mp3 | woman grumbling about prices, shaking her head, speaking Iraqi Arabic: "It-taheen ghala marra lukh.", outdoors, a city street |
+| `civ_chat_f_clinic_so` | voice | 3 s | ✅ civ_chat_f_clinic_so_01.mp3, civ_chat_f_clinic_so_02.mp3, civ_chat_f_clinic_so_03.mp3, civ_chat_f_clinic_so_04.mp3, civ_chat_f_clinic_so_05.mp3 | woman telling a neighbour about her morning, tired, speaking Somali: "Isbitaalka saf dheer baa yiil subaxdii oo dhan.", outdoors, a city street |
+| `civ_chat_f_clinic_bs` | voice | 3 s | ✅ civ_chat_f_clinic_bs_01.mp3, civ_chat_f_clinic_bs_02.mp3, civ_chat_f_clinic_bs_03.mp3, civ_chat_f_clinic_bs_04.mp3, civ_chat_f_clinic_bs_05.mp3 | woman telling a neighbour about her morning, tired, speaking Bosnian: "U ambulanti sam čekala cijelo jutro.", outdoors, a city street |
+| `civ_chat_f_clinic_sq` | voice | 3 s | ✅ civ_chat_f_clinic_sq_01.mp3, civ_chat_f_clinic_sq_02.mp3, civ_chat_f_clinic_sq_03.mp3, civ_chat_f_clinic_sq_04.mp3, civ_chat_f_clinic_sq_05.mp3 | woman telling a neighbour about her morning, tired, speaking Albanian: "Prita në ambulancë gjithë mëngjesin.", outdoors, a city street |
+| `civ_chat_f_clinic_ar` | voice | 3 s | ✅ civ_chat_f_clinic_ar_01.mp3, civ_chat_f_clinic_ar_02.mp3, civ_chat_f_clinic_ar_03.mp3, civ_chat_f_clinic_ar_04.mp3, civ_chat_f_clinic_ar_05.mp3 | woman telling a neighbour about her morning, tired, speaking Iraqi Arabic: "Intidharit bil-mustawsaf is-subuh kulla.", outdoors, a city street |
+| `civ_chat_f_sister_so` | voice | 3 s | ✅ civ_chat_f_sister_so_01.mp3, civ_chat_f_sister_so_02.mp3, civ_chat_f_sister_so_03.mp3, civ_chat_f_sister_so_04.mp3, civ_chat_f_sister_so_05.mp3 | woman telling a neighbour her sister is visiting, glad, speaking Somali: "Walaashay ayaa berri noo imanaysa.", outdoors, a city street |
+| `civ_chat_f_sister_bs` | voice | 3 s | ✅ civ_chat_f_sister_bs_01.mp3, civ_chat_f_sister_bs_02.mp3, civ_chat_f_sister_bs_03.mp3, civ_chat_f_sister_bs_04.mp3, civ_chat_f_sister_bs_05.mp3 | woman telling a neighbour her sister is visiting, glad, speaking Bosnian: "Sestra mi dolazi sutra iz Sarajeva.", outdoors, a city street |
+| `civ_chat_f_sister_sq` | voice | 3 s | ✅ civ_chat_f_sister_sq_01.mp3, civ_chat_f_sister_sq_02.mp3, civ_chat_f_sister_sq_03.mp3, civ_chat_f_sister_sq_04.mp3, civ_chat_f_sister_sq_05.mp3 | woman telling a neighbour her sister is visiting, glad, speaking Albanian: "Motra më vjen nesër nga Prishtina.", outdoors, a city street |
+| `civ_chat_f_sister_ar` | voice | 3 s | ✅ civ_chat_f_sister_ar_01.mp3, civ_chat_f_sister_ar_02.mp3, civ_chat_f_sister_ar_03.mp3, civ_chat_f_sister_ar_04.mp3, civ_chat_f_sister_ar_05.mp3 | woman telling a neighbour her sister is visiting, glad, speaking Iraqi Arabic: "Ukhti jaaya baachir min Baghdad.", outdoors, a city street |
+| `civ_chat_e_old_so` | voice | 3 s | ✅ civ_chat_e_old_so_01.mp3, civ_chat_e_old_so_02.mp3, civ_chat_e_old_so_03.mp3, civ_chat_e_old_so_04.mp3, civ_chat_e_old_so_05.mp3 | old man reminiscing to a friend, slow, wistful, speaking Somali: "Waagii hore, noloshu way ka fududayd.", outdoors, a city street |
+| `civ_chat_e_old_bs` | voice | 3 s | ✅ civ_chat_e_old_bs_01.mp3, civ_chat_e_old_bs_02.mp3, civ_chat_e_old_bs_03.mp3, civ_chat_e_old_bs_04.mp3, civ_chat_e_old_bs_05.mp3 | old man reminiscing to a friend, slow, wistful, speaking Bosnian: "Prije rata je bilo bolje, vjeruj mi.", outdoors, a city street |
+| `civ_chat_e_old_sq` | voice | 3 s | ✅ civ_chat_e_old_sq_01.mp3, civ_chat_e_old_sq_02.mp3, civ_chat_e_old_sq_03.mp3, civ_chat_e_old_sq_04.mp3, civ_chat_e_old_sq_05.mp3 | old man reminiscing to a friend, slow, wistful, speaking Albanian: "Më parë ishte më mirë, besomë.", outdoors, a city street |
+| `civ_chat_e_old_ar` | voice | 3 s | ✅ civ_chat_e_old_ar_01.mp3, civ_chat_e_old_ar_02.mp3, civ_chat_e_old_ar_03.mp3, civ_chat_e_old_ar_04.mp3, civ_chat_e_old_ar_05.mp3 | old man reminiscing to a friend, slow, wistful, speaking Iraqi Arabic: "Zamaan chaanat id-dinya ahsan, sadgni.", outdoors, a city street |
+| `civ_chat_e_back_so` | voice | 3 s | ✅ civ_chat_e_back_so_01.mp3, civ_chat_e_back_so_02.mp3, civ_chat_e_back_so_03.mp3, civ_chat_e_back_so_04.mp3, civ_chat_e_back_so_05.mp3 | old man complaining about his aches, slow, speaking Somali: "Dhabarkaygu wuu i xanuunayaa maalintii oo dhan.", outdoors, a city street |
+| `civ_chat_e_back_bs` | voice | 3 s | ✅ civ_chat_e_back_bs_01.mp3, civ_chat_e_back_bs_02.mp3, civ_chat_e_back_bs_03.mp3, civ_chat_e_back_bs_04.mp3, civ_chat_e_back_bs_05.mp3 | old man complaining about his aches, slow, speaking Bosnian: "Leđa me bole od jutros.", outdoors, a city street |
+| `civ_chat_e_back_sq` | voice | 3 s | ✅ civ_chat_e_back_sq_01.mp3, civ_chat_e_back_sq_02.mp3, civ_chat_e_back_sq_03.mp3, civ_chat_e_back_sq_04.mp3, civ_chat_e_back_sq_05.mp3 | old man complaining about his aches, slow, speaking Albanian: "Më dhemb shpina që nga mëngjesi.", outdoors, a city street |
+| `civ_chat_e_back_ar` | voice | 3 s | ✅ civ_chat_e_back_ar_01.mp3, civ_chat_e_back_ar_02.mp3, civ_chat_e_back_ar_03.mp3, civ_chat_e_back_ar_04.mp3, civ_chat_e_back_ar_05.mp3 | old man complaining about his aches, slow, speaking Iraqi Arabic: "Dhahri da-yoja‘ni min is-subuh.", outdoors, a city street |
+| `civ_chat_e_young_so` | voice | 3 s | ✅ civ_chat_e_young_so_01.mp3, civ_chat_e_young_so_02.mp3, civ_chat_e_young_so_03.mp3, civ_chat_e_young_so_04.mp3, civ_chat_e_young_so_05.mp3 | old man grumbling about young people, shaking his head, speaking Somali: "Dhallinyarada maanta ma dhegeystaan.", outdoors, a city street |
+| `civ_chat_e_young_bs` | voice | 3 s | ✅ civ_chat_e_young_bs_01.mp3, civ_chat_e_young_bs_02.mp3, civ_chat_e_young_bs_03.mp3, civ_chat_e_young_bs_04.mp3, civ_chat_e_young_bs_05.mp3 | old man grumbling about young people, shaking his head, speaking Bosnian: "Ova današnja omladina nikog ne sluša.", outdoors, a city street |
+| `civ_chat_e_young_sq` | voice | 3 s | ✅ civ_chat_e_young_sq_01.mp3, civ_chat_e_young_sq_02.mp3, civ_chat_e_young_sq_03.mp3, civ_chat_e_young_sq_04.mp3, civ_chat_e_young_sq_05.mp3 | old man grumbling about young people, shaking his head, speaking Albanian: "Të rinjtë e sotëm nuk dëgjojnë askënd.", outdoors, a city street |
+| `civ_chat_e_young_ar` | voice | 3 s | ✅ civ_chat_e_young_ar_01.mp3, civ_chat_e_young_ar_02.mp3, civ_chat_e_young_ar_03.mp3, civ_chat_e_young_ar_04.mp3, civ_chat_e_young_ar_05.mp3 | old man grumbling about young people, shaking his head, speaking Iraqi Arabic: "Shabaab hal-yom ma yisma‘un kalaam ahad.", outdoors, a city street |
+| `civ_chat_e_prayer_so` | voice | 3 s | ✅ civ_chat_e_prayer_so_01.mp3, civ_chat_e_prayer_so_02.mp3, civ_chat_e_prayer_so_03.mp3, civ_chat_e_prayer_so_04.mp3, civ_chat_e_prayer_so_05.mp3 | old man telling his friends it is time to pray, calm, speaking Somali: "Waa waqtigii salaadda. Aan tagno.", outdoors, a city street |
+| `civ_chat_e_prayer_bs` | voice | 3 s | ✅ civ_chat_e_prayer_bs_01.mp3, civ_chat_e_prayer_bs_02.mp3, civ_chat_e_prayer_bs_03.mp3, civ_chat_e_prayer_bs_04.mp3, civ_chat_e_prayer_bs_05.mp3 | old man telling his friends it is time to pray, calm, speaking Bosnian: "Ezan je. Idem u džamiju.", outdoors, a city street |
+| `civ_chat_e_prayer_sq` | voice | 3 s | ✅ civ_chat_e_prayer_sq_01.mp3, civ_chat_e_prayer_sq_02.mp3, civ_chat_e_prayer_sq_03.mp3, civ_chat_e_prayer_sq_04.mp3, civ_chat_e_prayer_sq_05.mp3 | old man telling his friends it is time to pray, calm, speaking Albanian: "Po thërret ezani. Po shkoj në xhami.", outdoors, a city street |
+| `civ_chat_e_prayer_ar` | voice | 3 s | ✅ civ_chat_e_prayer_ar_01.mp3, civ_chat_e_prayer_ar_02.mp3, civ_chat_e_prayer_ar_03.mp3, civ_chat_e_prayer_ar_04.mp3, civ_chat_e_prayer_ar_05.mp3 | old man telling his friends it is time to pray, calm, speaking Iraqi Arabic: "Hadha il-adhaan. Khalli nruuh nsalli.", outdoors, a city street |
 | `civ_reply_a_m_so` | voice | 1.2 s | placeholder | man answering a neighbour in conversation, surprised, “really?”, speaking Somali: "Run miyaa?", outdoors, a city street |
 | `civ_reply_a_m_bs` | voice | 1.2 s | placeholder | man answering a neighbour in conversation, surprised, “really?”, speaking Bosnian: "Stvarno?", outdoors, a city street |
 | `civ_reply_a_m_sq` | voice | 1.2 s | placeholder | man answering a neighbour in conversation, surprised, “really?”, speaking Albanian: "Vërtet?", outdoors, a city street |

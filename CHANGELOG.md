@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.83.2
+- The people in the street now talk out loud. Their chit-chat is recorded in Somali, Bosnian,
+  Albanian and Iraqi Arabic, with five takes of each line so the same words don't come round too
+  often.
+  - Men: prices at the market, the power cut again, last night's football, the car that won't
+    start, no work to be found, the cold morning, the cousin sending money from abroad, and the
+    soldiers who come through every day.
+  - Women: the water off since morning, the wedding next Saturday, the price of flour, the sister
+    coming to visit, the neighbour's new baby girl, the children back at school, the morning spent
+    waiting at the clinic, and what's for dinner.
+  - Old men: how life was better in the old days, the back that has hurt since morning, the young
+    people who never listen, and the call that it is time to pray.
+- A few of the quieter takes have been brought up to match the rest.
+
 ## 0.83.1
 - SUPPORT OPERATIONS has its own radio voices. On THE HIGHWAY you hear the convoy's escort
   commander shouting from his Humvee. On THE AID WORKERS you hear the UN guard pinned down at the
