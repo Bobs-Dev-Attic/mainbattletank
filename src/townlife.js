@@ -35,7 +35,7 @@ export class TownLife {
     for (const b of this.houses) { b.folk = 2 + Math.floor(Math.random() * 4); b.door = null; }
     if (this.houses.length >= 4) this.park();
     this.market.reset(this.houses);
-    const night = !!(g.weather && g.weather.night);
+    const night = !!g.night;
     this.rideCount = this.houses.length >= 4 ? Math.round(Math.min(9, this.houses.length / 5) * (night ? 0.4 : 1)) : 0;
     for (let i = 0; i < this.rideCount; i++) this.ride(true);
   }
@@ -231,7 +231,7 @@ export class TownLife {
     this.t -= dt;
     if (this.t > 0) return;
     this.t = 1.5;
-    const cam = g.camera.position, night = !!(g.weather && g.weather.night);
+    const cam = g.camera.position, night = !!g.night;
     const scared = g.time - this.alarm < QUIET, out = this.outdoors();
     const want = scared ? 0 : Math.round(Math.min(26, this.houses.length * 0.35) * (night ? 0.35 : 1));
     // in they go: running for the nearest door when there's shooting, or wandering home

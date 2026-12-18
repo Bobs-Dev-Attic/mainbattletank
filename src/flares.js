@@ -32,10 +32,16 @@ export class Flares {
 
   reset(on) {
     this.clear();
-    this.on = !!on; this.cool = 0;
+    this.on = false; this.cool = 0;
+    this.setOn(on);
+  }
+
+  /** Flares to call or not: on once it's dark (the flares already up burn on either way). */
+  setOn(on) {
+    this.on = !!on;
     const btn = document.getElementById('flare-btn');
     if (btn) btn.classList.toggle('hidden', !on);
-    if (!on) return;
+    if (!on || this.lights.length) return;
     const sc = this.game.world.scene;
     for (let i = 0; i < 2; i++) {
       const l = new THREE.PointLight('#ffe2a8', 0, 520, 1.1);

@@ -43,6 +43,8 @@ import { Depot } from './allies.js';
 import { Fauna } from './fauna.js';
 import { knockOff, tidy } from './breakage.js';
 import { WEATHER } from './theatres.js';
+import { HOUR, latOf, decOf, sunAt, sunTimes, skyDir, lightAt, startHour, lightOf, dayWeather } from './daylight.js';
+import { addLights, hasLights } from './vehiclelights.js';
 import { Physics, physicsReady } from './physics.js';
 import { Squad } from './squad.js';
 import { Recon } from './recon.js';
@@ -339,12 +341,39 @@ export class Game {
     for (let i = 0; i < dead.length - 40; i++) dead[i].deadT = 140;
   }
 
+  /** The light at this hour (daylight.js): the sun's place, the sky, the shadows; and once it is
+   *  dark enough, the night's ways (the street lights on, the trucks' headlights, flares to
+   *  call). first: at the mission's start, before anything is placed. */
+  daylight(first) {
+    const C = this.clock;
+    C.t = 0.5;
+    const { elev, az } = sunAt(C.hour, C.lat, C.dec);
+    const L = { ...lightAt(elev), dir: skyDir(elev, az) };
+    this.dark = L.dark;
+    if (first) { this.world.light = L; this.night = L.dark > 0.5; return; }
+    this.world.setLight(L);
+    // (a little either side, so dawn and dusk don't flicker it on and off)
+    const night = this.night ? L.dark > 0.4 : L.dark > 0.6;
+    if (night === this.night) return;
+    this.night = night;
+    if (this.world.streets) this.world.streets.setNight(night);
+    this.flares.setOn(night);
+    for (const u of this.units) {
+      if (!u.alive || !hasLights(u.kind) || !(u.civ || u.side !== 'red')) continue;
+      if (night && !u.lights) u.lights = addLights(u.model.root, u.spec);
+      else if (!night && u.lights) { u.lights.parent.remove(u.lights); u.lights = null; }
+    }
+    this.say(night ? 'CREW: LIGHT\'S GOING. THERMALS FROM HERE ON.' : 'CREW: FIRST LIGHT.');
+  }
+
   /** Can a unit of this side make out u at distance d? Darkness, dust and fog shorten the range
    *  (our side's thermal sights see much further than the enemy's); a gun's flash gives a firer
    *  away at once. */
   seen(u, d, side, range) {
     const w = this.weather, lit = this.flares && this.flares.lit(u.st ? u.st.x : u.x, u.st ? u.st.z : u.z);
-    const f = (w && w.see && !lit ? (side === 'blue' ? Math.min(1, w.see * 3) : w.see) : 1) * (this.climate ? this.climate.vis : 1);
+    // (the dark, by the clock: at full night as far as a night mission's; and the weather's own)
+    const see = ((w && !w.night && w.see) || 1) * (1 - 0.7 * (this.dark || 0));
+    const f = (see < 1 && !lit ? (side === 'blue' ? Math.min(1, see * 3) : see) : 1) * (this.climate ? this.climate.vis : 1);
     if (d <= range * f) return true;
     return this.time - (u.firedAt ?? -1e9) < 4 && d <= range * Math.min(1, f * 3);
   }
@@ -441,10 +470,16 @@ export class Game {
     this.assistDmg = S.difficulty === 'easy' ? 0.5 : S.difficulty === 'hard' ? 1.25 : 1;
     // the weather, and the fires already burning when we get there
     // the conditions: as the mission was briefed, or as chosen on the menu
-    const cond = settings().conditions || 'briefed';
-    const wk = cond === 'briefed' ? this.mission.weather : cond === 'clear' ? null : cond;
+    const cond = settings().conditions || 'briefed', theatre = this.mission.theatre || 'desert';
+    // (as briefed, the weather on the day varies a little: a clear day may come up overcast)
+    const wk = cond === 'briefed' ? dayWeather(this.mission.weather || null, theatre, Math.random()) : cond === 'clear' ? null : cond;
     this.weather = wk ? WEATHER[wk] : null;
-    if (this.world.streets) this.world.streets.setNight(this.weather && this.weather.night); // the street lights
+    // the hour the mission starts, and the light it gives (daylight.js); the clock runs from there
+    const tod = settings().timeOfDay || 'briefed', lat = latOf(theatre), dec = decOf(settings().season);
+    const light = tod === 'briefed' ? lightOf(wk) : (wk === 'night' ? 'night' : tod);
+    this.clock = { hour: startHour(light, sunTimes(lat, dec), Math.random()), lat, dec, t: 0 };
+    this.daylight(true);
+    if (this.world.streets) this.world.streets.setNight(this.night); // the street lights
     // the air: temperature and humidity, and what they do (climate.js)
     this.season = seasonOf(settings().season);
     this.climate = climateOf(this.world.T.climate, this.weather, this.season);
@@ -494,7 +529,7 @@ export class Game {
     if (this.mission.holdFire) this.squad.weaponsFree = false;
     this.recon.set(this.mission.recon);
     this.support.reset(this.mission.support || false);
-    this.flares.reset(!!(this.weather && this.weather.night));
+    this.flares.reset(this.night);
     this.smoke.reset();
     this.setStation(this.mission.station || 'gunner');
     freshLoops();
@@ -688,6 +723,8 @@ export class Game {
   update(dt) {
     if (!this.running || this.paused) { this.render(); return; }
     this.time += dt;
+    this.clock.hour = (this.clock.hour + dt / HOUR) % 24;
+    if ((this.clock.t -= dt) <= 0) this.daylight();
     const c = this.crew, P = this.player, st = P.st;
     const inp = this.controls.read(dt);
     for (const e of this.controls.takeEvents()) if (!this.after) this.event(e);
@@ -2023,12 +2060,14 @@ export class Game {
     const W = this.world, sc = W.scene;
     const keep = [W.hemi.intensity, W.sun.intensity, sc.background, sc.fog.color.getHex(), sc.fog.near, sc.fog.far];
     // at night the sight sees as well as by day: the picture is the heat, not the light
-    if (this.weather && this.weather.night) { W.hemi.intensity = W.T.hemi[2]; W.sun.intensity = W.T.sun[1]; }
+    W.hemi.intensity = W.thermalHemi ?? W.hemi.intensity; W.sun.intensity = W.thermalSun ?? W.sun.intensity;
     // (the heat map lifts the cool ground into the violet of its ramp, the sun's warmth on each
     // slope giving it relief; the sky stays the coldest thing in the picture)
     W.hemi.intensity *= pal ? 0.48 : 0.28; W.sun.intensity *= pal ? 0.45 : 0.12; W.sky.visible = false;
     sc.background = (this.THERMAL_SKY ||= new THREE.Color()).set(hue.bg); sc.fog.color.set(hue.fog);
-    sc.fog.near *= 2; sc.fog.far *= ((this.weather && this.weather.thermalFar) || 1.8) * (this.climate ? this.climate.thermal : 1);
+    // (at night the sight's picture carries further than the eye's: the fog's dark, not thick)
+    const tf = (this.weather && !this.weather.night && this.weather.thermalFar) || 1.8;
+    sc.fog.near *= 2; sc.fog.far *= (tf + (Math.max(tf, 6) - tf) * (this.dark || 0)) * (this.climate ? this.climate.thermal : 1);
     this.effects.smoke.mesh.visible = false;
     this.mist.show(false); // (heat shows through mist)
     if (hue.palette) (this.heatMap ||= new HeatMapPass(this.renderer)).render(() => this.renderer.render(sc, cam), performance.now() / 1000);

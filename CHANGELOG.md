@@ -1,5 +1,27 @@
 # Changelog
 
+## 0.85.0
+- The time of day now runs. Every four minutes of play is an hour, so the sun climbs and sinks
+  while you fight. Shadows swing round and lengthen toward evening; the light goes gold, then red,
+  and the sky glows over the horizon on the sun's side, with a pink band opposite. After sunset it
+  fades through deep blue to night: stars, the moon, the street lights and the trucks' headlights
+  come on, you see less and so do they, and illumination flares can be called. At dawn it all
+  runs the other way. The crew tells you when the light is going and at first light. The time
+  shows on the HUD next to the temperature.
+- The sun is where it should be: up in the east, south at noon, down in the west. Days are
+  longer in summer and shorter in winter, and in Mogadishu, on the equator, the sun stands almost
+  straight overhead.
+- Each mission starts at an hour that suits it, and a different one each time. Night raids start
+  late in the evening and stay dark; dusk missions start an hour before sunset and go dark as you
+  fight; the rest start any time from first light to late afternoon. Mist and fog come at dawn.
+- The weather as briefed varies a little: a clear day in the Balkans may come up overcast, misty
+  or drizzling, an overcast one may turn to rain, the desert may blow up a dust storm, a snowy
+  day may bring only flurries or heavy wet snow. Sandstorms, blizzards, thunderstorms, the oil
+  fires and the night stand as briefed.
+- New on the options screen: TIME OF DAY: as briefed, dawn, morning, noon, afternoon, dusk or
+  night.
+- Overcast and rain mute the sunset; a sunset only glows red when the sky is clear.
+
 ## 0.84.0
 - No two runs of a mission are quite alike. Your platoon starts up to 25 m from where it did
   last time, turned a little differently; enemy tanks and technicals take up their posts within

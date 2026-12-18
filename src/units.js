@@ -65,7 +65,7 @@ export class Unit {
     if (CIVS.has(kind)) this.civ = { variant: o.variant, paint: o.paint, trailer: o.trailer, armed: !!o.armed };
     this.model = this.civ ? new CivModel(this.spec, kind, o.variant, o.paint, o.trailer, !!o.armed, !!o.riderless) : kind === 'abrams' ? new AbramsModel() : kind === 'enemyTank' ? new EnemyTankModel(this.spec) : kind === 'ifv' ? new IfvModel(this.spec) : kind === 'avlb' ? new AvlbModel(this.spec) : new TruckModel(this.spec, this.variant, this.paint);
     game.world.scene.add(this.model.root);
-    if (game.weather && game.weather.night && hasLights(kind) && (this.civ || side !== 'red')) this.lights = addLights(this.model.root, this.spec); // (lit at night: the traffic and our own trucks; the armies run dark)
+    if (game.night && hasLights(kind) && (this.civ || side !== 'red')) this.lights = addLights(this.model.root, this.spec); // (lit at night: the traffic and our own trucks; the armies run dark)
     this.hp = this.spec.hp; this.maxHp = this.spec.hp;
     this.alive = true; this.wreckHittable = false;
     this.arms = this.variant ? TECHNICALS[this.variant].arms : ARMS[kind] || ARMS.truck;

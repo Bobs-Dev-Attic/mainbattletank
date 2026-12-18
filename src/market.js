@@ -59,7 +59,7 @@ export class Market {
       }
     }
     if (!this.at) return;
-    const night = !!(g.weather && g.weather.night);
+    const night = !!g.night;
     this.day = !night && Math.random() < 0.7;
     if (night) return;
     // a stallholder behind each counter (or most of them, on an ordinary day)
