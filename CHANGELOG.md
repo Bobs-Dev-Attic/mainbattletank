@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.87.0
+- Crews bail out. When a tank or a fighting vehicle is knocked out, not everyone inside always
+  dies. A few seconds after the blast a hatch flies open and the survivors haul themselves out one
+  by one, scramble across the deck and jump down, or tumble off head first if they're hurt.
+- Enemy crews: some fight on from cover with their rifles, and throw a grenade at any of our
+  soldiers or tanks that come close. Some are wounded and crawl for cover. Some get clear and then
+  die on the ground. Some come out with their hands up.
+- Our crews do the same when your tank or one of the platoon's is knocked out. Most are wounded:
+  they sit by the wreck, a hand on the wound, waving an arm and calling "MEDIC!" The radio
+  reports how many are hurt. The unhurt take cover with their carbines.
+- New sounds: a hatch clanging open, crews shouting as they get out, and the wounded calling for a
+  medic and for help (placeholders until recordings are added).
+
 ## 0.86.1
 - Wind gusts: in windy weather, and whenever rain, snow or dust is blowing in, a gust now and then
   roars past and the trees bend harder for a moment. The stronger the wind, the more often and the

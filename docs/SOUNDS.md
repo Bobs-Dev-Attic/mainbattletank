@@ -4,7 +4,7 @@ Every sound in the game is synthesized as a placeholder until a recording replac
 one, put a file named after its id in `public/sfx/`: `main_gun.mp3` (or `.ogg`, `.wav`, `.flac`,
 `.m4a`). For variety, give several takes as `main_gun_01.mp3`, `main_gun_02.mp3`…: each time the
 sound plays, one is picked at random. Rebuild (or restart `npm run dev`) and the game uses them;
-the menu says how many of the 502 sounds are recordings.
+the menu says how many of the 506 sounds are recordings.
 
 Making them in ComfyUI: the prompts below are starting points for a text-to-audio model (Stable
 Audio Open, for instance). Tips:
@@ -272,6 +272,10 @@ is still what plays for the old use, but the new weapon only sounds like it unti
 | `train_pass` | 0.40.0 | nothing | ✅ recorded |
 | `train_horn` | 0.40.0 | nothing | ✅ recorded |
 | `part_break` | 0.41.0 | `ricochet` | ✅ recorded |
+| `crew_help` | 0.87.0 | nothing | needs a recording |
+| `crew_medic` | 0.87.0 | nothing | needs a recording |
+| `crew_shout` | 0.87.0 | nothing | needs a recording |
+| `hatch_open` | 0.87.0 | `part_break` | needs a recording |
 | `thunder_distant` | 0.86.1 | `thunder_roll` | needs a recording |
 | `wind_gust` | 0.86.1 | `wind` | needs a recording |
 | `thunder_roll` | 0.27.0 | `wind` | ✅ recorded |
@@ -537,6 +541,10 @@ is still what plays for the old use, but the new weapon only sounds like it unti
 | `thunder_roll` | one-shot | 8 s | ✅ thunder_roll_01.mp3, thunder_roll_02.mp3, thunder_roll_03.mp3, thunder_roll_04.mp3, thunder_roll_05.mp3 | distant thunder, a long low rolling rumble that swells and fades over several seconds, heavy storm, far away |
 | `wind_gust` | one-shot | 4 s | placeholder | a single strong gust of wind sweeping across open ground and past a tank, a rising roar and whoosh through grass and trees, flapping canvas, then dying away, outdoors |
 | `thunder_distant` | one-shot | 9 s | placeholder | thunder rolling in from very far away before a storm: a faint, deep, muffled rumble low on the horizon that grumbles on for several seconds, no crack, calm air |
+| `hatch_open` | one-shot | 1.2 s | placeholder | a heavy steel tank hatch flung open from inside: the clunk of the latch, a hinge squeal and a loud ringing clang as the lid slams back against its stop, outdoors, close |
+| `crew_shout` | one-shot | 2 s | placeholder | two soldiers shouting urgently to each other as they scramble out of a burning tank, panicked, coughing in smoke, words unclear, crackling fire behind, outdoors |
+| `crew_medic` | one-shot | 2.5 s | placeholder | wounded American soldier on the ground shouting for help, hoarse and in pain, urgent: "Medic! Medic! I need a medic over here!", gunfire far off, outdoors |
+| `crew_help` | one-shot | 2.5 s | placeholder | wounded American tank crewman calling out weakly, in pain, desperate: "Help! I'm hit! Somebody help me!", outdoors |
 | `part_break` | one-shot | 1.2 s | ✅ part_break_01.mp3, part_break_02.mp3, part_break_03.mp3, part_break_04.mp3, part_break_05.mp3 | a piece of armour skirt or stowage box torn off a tank by a hit: a hard metallic clang, a rending tear of thin steel and the clatter of it tumbling over the ground |
 | `train_horn` | one-shot | 4 s | ✅ train_horn_01.mp3, train_horn_02.mp3, train_horn_03.mp3, train_horn_04.mp3, train_horn_05.mp3 | a freight locomotive air horn: two long deep blasts and a short one, a loud two-tone chord, outdoors, echoing across open ground |
 | `train_pass` | one-shot | 10 s | ✅ train_pass_01.mp3, train_pass_02.mp3, train_pass_03.mp3, train_pass_04.mp3, train_pass_05.mp3 | a long freight train passing close on steel rails: the diesel engine throbbing and then the clatter of wagon wheels over rail joints, rhythmic clack-clack, flanges squealing, fading away |

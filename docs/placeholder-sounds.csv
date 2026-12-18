@@ -1,3 +1,7 @@
 Id,Kind,Seconds,Prompt
 wind_gust,one-shot,4,"a single strong gust of wind sweeping across open ground and past a tank, a rising roar and whoosh through grass and trees, flapping canvas, then dying away, outdoors"
 thunder_distant,one-shot,9,"thunder rolling in from very far away before a storm: a faint, deep, muffled rumble low on the horizon that grumbles on for several seconds, no crack, calm air"
+hatch_open,one-shot,1.2,"a heavy steel tank hatch flung open from inside: the clunk of the latch, a hinge squeal and a loud ringing clang as the lid slams back against its stop, outdoors, close"
+crew_shout,one-shot,2,"two soldiers shouting urgently to each other as they scramble out of a burning tank, panicked, coughing in smoke, words unclear, crackling fire behind, outdoors"
+crew_medic,one-shot,2.5,"wounded American soldier on the ground shouting for help, hoarse and in pain, urgent: ""Medic! Medic! I need a medic over here!"", gunfire far off, outdoors"
+crew_help,one-shot,2.5,"wounded American tank crewman calling out weakly, in pain, desperate: ""Help! I'm hit! Somebody help me!"", outdoors"

@@ -51,6 +51,7 @@ import { Squad } from './squad.js';
 import { Recon } from './recon.js';
 import { Ice, iceThickness } from './ice.js';
 import { RepairCrew } from './crewfx.js';
+import { Bailouts } from './bailout.js';
 import { climateOf, moraleBase, moraleSlack } from './climate.js';
 import { Support } from './support.js';
 import { BombCam } from './bombcam.js';
@@ -105,6 +106,7 @@ export class Game {
     this.bridgefx?.setWorld(world);
     this.fauna = new Fauna(this);
     this.thrown = new Thrown(this);
+    this.bailouts = new Bailouts(this);
     this.scav = new Scavengers(this);
     this.phys = world.phys = physicsReady() ? new Physics(world.scene, settings().quality) : null;
     if (this.phys) this.phys.host = this;
@@ -176,6 +178,7 @@ export class Game {
     this.units = []; this.soldiers = []; this.tossed = []; this.extra = []; this.dogs = []; this.hinds = [];
     this.gibs.clear();
     this.thrown.clear();
+    this.bailouts.clear();
     this.scav.clear();
     this.combat.clear();
     this.support.clear();
@@ -771,6 +774,7 @@ export class Game {
     for (const s of this.soldiers) if (s.shepherd && s.alive && (s.mode === 'idle' || s.mode === 'chat')) s.home = s.shepherd; // the herdsman moves with his herd
     this.gibs.update(dt);
     this.thrown.update(dt);
+    this.bailouts.update(dt);
     this.scav.update(dt);
     this.lay(dt);
     if (this.phys) this.phys.update(dt, this.units);
@@ -1337,7 +1341,8 @@ export class Game {
     u.st.mobility = 0;
     this.breakVehicle(u, p, u.maxHp, 3 + Math.floor(Math.random() * 3)); // the explosion tears bits off
     // a tank's ammunition may go up and throw the turret
-    if (u.kind === 'enemyTank' && (info.through ? Math.random() < 0.45 : false)) {
+    const cooked = u.kind === 'enemyTank' && (info.through ? Math.random() < 0.45 : false);
+    if (cooked) {
       const t = u.model.turret;
       t.updateWorldMatrix(true, false);
       const obj = t; const wp = new THREE.Vector3(), wq = new THREE.Quaternion();
@@ -1348,6 +1353,7 @@ export class Game {
       this.tossed.push({ obj, v: new THREE.Vector3((Math.random() - 0.5) * 6, 12 + Math.random() * 8, (Math.random() - 0.5) * 6), w: new THREE.Vector3(Math.random() * 3, Math.random() * 2, Math.random() * 3) });
       this.effects.explosion(p, 2);
     }
+    this.bailouts.start(u, { cooked, by }); // whoever lived through it comes out of the hatches
     if (u.side === 'civ') {
       // a civilian vehicle: shooting it is a crime, and a tanker of fuel goes up
       if (u.civ.variant === 'tanker') { this.effects.explosion(p, 2.2, { smoulder: 90 }); this.effects.burn(u.model.hull, 90, 1.6); this.shockwave(p, 14, 200, by); }
@@ -1397,7 +1403,7 @@ export class Game {
     if (s.side === 'blue') {
       // one of ours: shooting our own side is a crime
       if (by && by.side === 'blue') { this.score -= 250; if (this.time - (this.roeAt ?? -99) > 8) { this.roeAt = this.time; this.say('FRIENDLY FIRE! CHECK FIRE!', 'radio'); } }
-      else this.radioCall('A SUPPORT SOLDIER IS DOWN!', null);
+      else this.radioCall(s.crew ? 'A TANK CREWMAN IS DOWN!' : 'A SUPPORT SOLDIER IS DOWN!', null);
       return;
     }
     if (s.side === 'pow') { if (by && by.side === 'blue') this.shotPow(); return; } // a prisoner

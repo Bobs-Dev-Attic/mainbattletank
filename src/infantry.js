@@ -13,6 +13,7 @@ import { groundHeight, lineOfSight } from './terrain.js';
 import { hitBuilding, inFootprint } from './world.js';
 import { play } from './audio.js';
 import { markLife } from './ground.js';
+import { throwVelocity } from './thrown.js';
 
 const rnd = Math.random;
 const TAU = Math.PI * 2, HALF_PI = Math.PI / 2;
@@ -211,6 +212,23 @@ export function poseFor(state, o, out) {
       out[K.thLX] = -0.35 * w + 0.1 * f; out[K.shLX] = 0.2; out[K.thRX] = 0.25 * w - 0.15 * f; out[K.shRX] = 0.15 + 0.3 * f;
       break;
     }
+    case 'climb': { // hauling himself up out of a hatch: hands on the rim, a knee coming up
+      const k = Math.sin(t * 5 + sd[0] * 6);
+      out[K.uaLX] = -2.35 + 0.3 * k; out[K.uaRX] = -2.35 - 0.3 * k; out[K.uaLZ] = -0.35; out[K.uaRZ] = 0.35;
+      out[K.faLX] = -0.9; out[K.faRX] = -0.9;
+      out[K.thLX] = -1.1 - 0.3 * k; out[K.shLX] = 1.3; out[K.thRX] = -0.4 + 0.3 * k; out[K.shRX] = 0.8;
+      out[K.spX] = 0.35; out[K.hdX] = -0.25; out[K.gunX] = -0.9; out[K.gunY] = 0.3;
+      break;
+    }
+    case 'woundedSit': { // sat on the ground, legs out, a hand pressed to the wound; the other waving for help
+      out[K.lift] = -0.78; out[K.thLX] = -1.45; out[K.thRX] = -1.5; out[K.shLX] = 0.15; out[K.shRX] = 0.4; out[K.thLZ] = 0.12; out[K.thRZ] = -0.15;
+      out[K.spX] = 0.15 + Math.sin(t * 0.8 + sd[0] * 5) * 0.05; out[K.hdX] = 0.1 + Math.sin(t * 0.6) * 0.08; out[K.hdY] = Math.sin(t * 0.4 + sd[1] * 5) * 0.4;
+      out[K.uaLX] = -0.4; out[K.uaLZ] = 0.2; out[K.faLX] = -1.9;
+      if (o.wave) { out[K.uaRX] = -2.7 + Math.sin(t * 7) * 0.35; out[K.uaRZ] = 0.35 + Math.sin(t * 7) * 0.25; out[K.faRX] = -0.3; out[K.hdX] = -0.25; }
+      else { out[K.uaRX] = -0.2; out[K.uaRZ] = 0.3; out[K.faRX] = -0.4; }
+      out[K.gunX] = 1.4; out[K.gunY] = -0.5;
+      break;
+    }
     case 'wave': // a mob: arms up, shaking fists, shouting
       out[K.uaLX] = -2.5 + Math.sin(t * 6 + sd[0] * 5) * 0.4; out[K.uaLZ] = -0.3; out[K.faLX] = -0.5 - Math.max(0, Math.sin(t * 6)) * 0.6;
       out[K.uaRX] = -2.2 + Math.sin(t * 5 + sd[1] * 5) * 0.5; out[K.uaRZ] = 0.3; out[K.faRX] = -0.4;
@@ -225,7 +243,7 @@ export function poseFor(state, o, out) {
   return out;
 }
 
-const LYING_STATES = new Set(['prone', 'proneHide', 'crawl', 'woundedCrawl', 'woundedLie', 'down', 'dead', 'dive', 'flail']);
+const LYING_STATES = new Set(['prone', 'proneHide', 'crawl', 'woundedCrawl', 'woundedLie', 'woundedSit', 'down', 'dead', 'dive', 'flail']);
 
 /** Arms with nothing in their hands: hanging, swinging, over the head when lying flat. */
 function unarmed(state, out, ph, t) {
@@ -337,7 +355,7 @@ function findCover(s, maxR, exclude) {
 
 const SPEED = { walk: 1.45, run: 5.2, crouchRun: 3.4, crawl: 0.55, woundedCrawl: 0.32 };
 const STRIDE = { walk: 1.45, run: 2.7, crouchRun: 2.0, crawl: 0.75, woundedCrawl: 0.6 };
-const LYING = new Set(['prone', 'proneHide', 'crawl', 'woundedCrawl', 'woundedLie', 'down', 'dead', 'dive']);
+const LYING = new Set(['prone', 'proneHide', 'crawl', 'woundedCrawl', 'woundedLie', 'woundedSit', 'down', 'dead', 'dive']);
 const BREAKABLE = new Set(['engage', 'incover', 'tocover', 'prone']); // a soldier's modes he can break and run from
 const FRIGHT = new Set(['flee', 'hide', 'drop', 'wounded', 'down']); // a civilian's modes once frightened
 const LIMB_BONE = { armL: 'uaL', armR: 'uaR', legL: 'thL', legR: 'thR' };
@@ -401,6 +419,9 @@ export class Soldier {
     this.t += dt;
     if (this.air) this.fly(dt);
     else if (!this.alive) this.deadUpdate(dt);
+    else if (this.bail) this.bailing(dt);
+    else if (this.nade) this.throwing(dt);
+    else if (this.crew && this.crewman(dt)) { /* bled out */ }
     else if (this.inert) this.setState('stand'); // a practice target: it stands there
     else if (this.surrendered) this.thinkPow(dt);
     else if (this.civ) this.thinkCiv(dt);
@@ -790,6 +811,94 @@ export class Soldier {
     return false;
   }
 
+  // ---- a crew bailing out (bailout.js) -------------------------------------------------------------
+
+  /** Out of a knocked-out vehicle: up through the hatch (local point h in the hull's frame), across
+   *  the deck to its edge (e), and off. o: { rise, cross (seconds), fall (he tumbles off, hurt),
+   *  limp }. */
+  startBail(u, h, e, o = {}) {
+    this.bail = { u, t: 0, h, e, rise: o.rise ?? 0.9 + rnd() * 0.5, cross: o.cross ?? 0.6 + rnd() * 0.4, fall: !!o.fall, limp: !!o.limp, ox: 0, oz: 0 };
+    const H = u.world(h[0], h[1], h[2]), E = u.world(e[0], e[1], e[2]);
+    this.heading = Math.atan2(E.x - H.x, E.z - H.z);
+    this.x = H.x; this.z = H.z; this.y = H.y - 1.5;
+    this.state = 'climb'; poseFor('climb', { seed: this.seed }, this.pose); this.blend = 1;
+    this.apply();
+  }
+
+  bailing(dt) {
+    const b = this.bail, u = b.u;
+    b.t += dt;
+    const H = u.world(b.h[0], b.h[1], b.h[2]), E = u.world(b.e[0], b.e[1], b.e[2]);
+    const ox = E.x - H.x, oz = E.z - H.z, l = Math.hypot(ox, oz) || 1;
+    b.ox = ox / l; b.oz = oz / l;
+    if (b.t < b.rise) {
+      // up out of the hatch, hauling himself over the rim
+      const k = smooth(b.t / b.rise);
+      this.x = H.x; this.z = H.z; this.y = H.y - 1.5 * (1 - k);
+      this.heading = Math.atan2(ox, oz);
+      this.setState('climb', 0.15);
+      return;
+    }
+    // across the deck and down onto the track guard, bent low
+    const k = Math.min(1, (b.t - b.rise) / b.cross);
+    this.x = H.x + ox * k; this.z = H.z + oz * k; this.y = H.y + (E.y - H.y) * k;
+    this.heading = Math.atan2(ox, oz);
+    this.ph += dt * (b.limp ? 6 : 9);
+    this.setState(b.limp ? 'walk' : 'crouchRun', 0.15);
+    if (k < 1) return;
+    // and off: a jump down, or a fall (head first, hurt)
+    if (b.fall) this.launch('thrown', b.ox * (1.2 + rnd()), 0.6 + rnd() * 0.6, b.oz * (1.2 + rnd()), (2.5 + rnd() * 3) * (rnd() < 0.7 ? 1 : -1), (rnd() - 0.5) * 3);
+    else this.launch('jump', b.ox * (2.2 + rnd()), 1.8 + rnd() * 0.8, b.oz * (2.2 + rnd()));
+  }
+
+  /** A crewman on the ground: what he does once he's down (bailout.js set this.crew: { u, fate
+   *  ('fight', 'wounded', 'dies', 'surrender'), hurt, from }). Returns true if he's just died. */
+  crewman(dt) {
+    const c = this.crew, g = this.game;
+    if (!c.landed) {
+      c.landed = true;
+      if (c.fate === 'surrender') { this.surrender(c.u); if (g.bailouts) g.bailouts.gaveUp(this); }
+      else if (c.hurt) { this.setMode(this.mode === 'down' ? 'down' : this.side === 'blue' ? 'casualty' : 'wounded'); }
+      else { this.home = { x: this.x, z: this.z }; this.supp = Math.max(this.supp, 1.5); if (c.from) this.threat = c.from; this.setMode('idle'); }
+      c.callT = 1 + rnd() * 3;
+    }
+    this.calling = Math.max(0, (this.calling || 0) - dt);
+    // bleeding out
+    if (c.fate === 'dies' && (c.bleedT -= dt) <= 0) {
+      this.crew = null;
+      this.die({ x: Math.sin(this.heading), y: 0, z: Math.cos(this.heading) }, 0);
+      return true;
+    }
+    // ours, hurt: calling for a medic, an arm up
+    if (this.side === 'blue' && c.hurt && (c.callT -= dt) <= 0) {
+      c.callT = 5 + rnd() * 8;
+      if (g.bailouts) g.bailouts.call(this);
+    }
+    // theirs, still in the fight: a grenade for anyone of ours who comes close
+    if (this.side === 'red' && c.fate === 'fight' && c.nades > 0 && !this.surrendered && (c.nadeT = (c.nadeT ?? 1) - dt) <= 0) {
+      c.nadeT = 1 + rnd();
+      const t = g.bailouts && g.bailouts.grenadeTarget(this);
+      if (t) { c.nades--; this.nade = { t: 0, at: t, gone: false }; }
+    }
+    return false;
+  }
+
+  /** Throwing a grenade: wind up, whip it over, and down into cover. */
+  throwing(dt) {
+    const n = this.nade, g = this.game;
+    n.t += dt;
+    this.heading += wrap(Math.atan2(n.at.x - this.x, n.at.z - this.z) - this.heading) * Math.min(1, dt * 10);
+    this.throwP = Math.min(1, n.t / 1.1);
+    this.setState('throw', 0.12);
+    this.blend = 1;
+    if (!n.gone && this.throwP >= 0.68) {
+      n.gone = true;
+      const p = { x: this.x + Math.sin(this.heading) * 0.3, y: this.y + 1.9 * this.size, z: this.z + Math.cos(this.heading) * 0.3 };
+      g.thrown.throw('grenade', p, throwVelocity(p, n.at, 13 + rnd() * 3), this);
+    }
+    if (n.t > 1.3) { this.nade = null; this.throwP = 0; this.supp = Math.max(this.supp, 2); this.goProne(false); }
+  }
+
   setMode(m) { this.mode = m; this.modeT = 0; }
   setState(s, dur = 0.25, fall = false) {
     if (s === this.state) return;
@@ -938,11 +1047,17 @@ export class Soldier {
         this.stance = 'woundedLie'; this.gait = 'woundedCrawl'; this.lie = HALF_PI;
         if (this.modeT < dt * 1.5) { const c = findCover(this, 14); if (c) { this.cover = c; this.dest = { x: c.x, z: c.z }; } }
         break;
+      case 'casualty': // one of our crew, hurt: into cover close by if there is any, then sat there (flat under fire)
+        this.gait = 'woundedCrawl'; this.lie = HALF_PI;
+        if (this.modeT < dt * 1.5) { const c = findCover(this, 10); if (c) { this.cover = c; this.dest = { x: c.x, z: c.z }; } }
+        this.stance = this.supp > 2.5 && !(this.calling > 0) ? 'woundedLie' : 'woundedSit';
+        break;
       case 'down':
         this.stance = 'down'; this.dest = null;
         this.downT -= dt;
         if (this.downT <= 0) {
-          if (this.wound === 'leg') this.setMode('wounded');
+          if (this.crew && this.crew.hurt) this.setMode(this.side === 'blue' ? 'casualty' : 'wounded');
+          else if (this.wound === 'leg') this.setMode('wounded');
           else { this.lie = HALF_PI; if (this.supp > 1 || t) this.seekCover(); else this.setMode('idle'); }
         }
         break;
@@ -1062,7 +1177,7 @@ export class Soldier {
       const dx = d.x - this.x, dz = d.z - this.z, dist = Math.hypot(dx, dz);
       if (dist < 0.3) this.dest = null;
       else {
-        const gt = this.mode === 'prone' ? 'crawl' : this.mode === 'wounded' ? 'woundedCrawl' : this.gait;
+        const gt = this.mode === 'prone' ? 'crawl' : this.mode === 'wounded' || this.mode === 'casualty' ? 'woundedCrawl' : this.gait;
         const sp = SPEED[gt] * (this.wound === 'leg' && gt !== 'woundedCrawl' ? 0.5 : 1) * (gt === 'run' || gt === 'crouchRun' ? this.runPace : this.pace);
         let want = Math.atan2(dx, dz);
         // round a building in the way: along its wall, keeping to one side till clear
@@ -1224,6 +1339,8 @@ export class Soldier {
     this.alive = false; this.diedAt = this.game.time; this.target = null; this.dest = null;
     this.deadT = 0;
     this.thudded = false;
+    this.nade = null; this.calling = 0;
+    if (this.bail) { const b = this.bail; this.launch('thrown', b.ox * 1.3, 0.6, b.oz * 1.3, (rnd() - 0.5) * 5, (rnd() - 0.5) * 3); return; } // shot on the hull: he goes off it
     if (push > 0 && !this.air && !LYING.has(this.state)) {
       this.launch('thrown', dir.x * push, 1 + push * 0.3, dir.z * push, (dir.x * Math.sin(this.heading) + dir.z * Math.cos(this.heading) > 0 ? 1 : -1) * 4, (rnd() - 0.5) * 2);
       return;
@@ -1268,6 +1385,7 @@ export class Soldier {
     const p = this.pose;
     const c = bodyPoint(this.x, this.y + p[K.lift] * this.size, this.z, this.heading, p[K.pitch], p[K.roll], this.size);
     this.air = { kind, cx: c.x, cy: c.y + 0.05, cz: c.z, vx, vy, vz, pitch: p[K.pitch], roll: p[K.roll], pv, rv, t: 0 };
+    this.bail = null; this.nade = null;
     if (kind === 'dive') this.air.pv = (HALF_PI - p[K.pitch]) / 0.42;
     this.jumpCd = kind === 'jump' ? 0.6 : 2.5;
     this.setState(kind === 'thrown' ? 'flail' : kind, kind === 'thrown' ? 0.12 : 0.15);
@@ -1347,7 +1465,7 @@ export class Soldier {
   // ---- the figure ---------------------------------------------------------------------------------
 
   animate(dt) {
-    const o = { ph: this.ph, t: this.t, throwP: this.throwP, aim: this.aimPitch, rpg: this.rpg, seed: this.seed, lie: this.lie, dead: !this.alive, unarmed: this.civ || this.surrendered, elder: this.persona && this.persona.age === 'elder' };
+    const o = { ph: this.ph, t: this.t, throwP: this.throwP, aim: this.aimPitch, rpg: this.rpg, seed: this.seed, lie: this.lie, dead: !this.alive, wave: this.calling > 0, unarmed: this.civ || this.surrendered, elder: this.persona && this.persona.age === 'elder' };
     poseFor(this.state, o, this.goal);
     this.blend = Math.min(1, this.blend + dt / this.blendDur);
     const w = this.curve ? this.blend * this.blend : smooth(this.blend);
