@@ -1,9 +1,11 @@
 # Changelog
 
 ## 0.83.2
-- Old men in the street now speak their chit-chat aloud, in Somali, Bosnian, Albanian and Iraqi
-  Arabic, with five takes of each line: how life was better in the old days, the back that has
-  hurt since morning, the young people who never listen, and the call that it is time to pray.
+- More of the street chit-chat is spoken aloud, in Somali, Bosnian, Albanian and Iraqi Arabic,
+  with five takes of each line.
+  - Old men: how life was better in the old days, the back that has hurt since morning, the young
+    people who never listen, and the call that it is time to pray.
+  - Women: the baby who kept them up all night, the children, and the clinic.
 
 ## 0.83.1
 - SUPPORT OPERATIONS has its own radio voices. On THE HIGHWAY you hear the convoy's escort

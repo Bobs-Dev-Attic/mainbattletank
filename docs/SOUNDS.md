@@ -167,10 +167,10 @@ is still what plays for the old use, but the new weapon only sounds like it unti
 | `civ_chat_f_sister_sq` | 0.81.0 | nothing (silent, the words show on screen) | needs a recording |
 | `civ_chat_f_sister_bs` | 0.81.0 | nothing (silent, the words show on screen) | needs a recording |
 | `civ_chat_f_sister_so` | 0.81.0 | nothing (silent, the words show on screen) | needs a recording |
-| `civ_chat_f_clinic_ar` | 0.81.0 | nothing (silent, the words show on screen) | needs a recording |
-| `civ_chat_f_clinic_sq` | 0.81.0 | nothing (silent, the words show on screen) | needs a recording |
-| `civ_chat_f_clinic_bs` | 0.81.0 | nothing (silent, the words show on screen) | needs a recording |
-| `civ_chat_f_clinic_so` | 0.81.0 | nothing (silent, the words show on screen) | needs a recording |
+| `civ_chat_f_clinic_ar` | 0.81.0 | nothing (silent, the words show on screen) | ✅ recorded |
+| `civ_chat_f_clinic_sq` | 0.81.0 | nothing (silent, the words show on screen) | ✅ recorded |
+| `civ_chat_f_clinic_bs` | 0.81.0 | nothing (silent, the words show on screen) | ✅ recorded |
+| `civ_chat_f_clinic_so` | 0.81.0 | nothing (silent, the words show on screen) | ✅ recorded |
 | `civ_chat_f_flour_ar` | 0.81.0 | nothing (silent, the words show on screen) | needs a recording |
 | `civ_chat_f_flour_sq` | 0.81.0 | nothing (silent, the words show on screen) | needs a recording |
 | `civ_chat_f_flour_bs` | 0.81.0 | nothing (silent, the words show on screen) | needs a recording |
@@ -178,7 +178,7 @@ is still what plays for the old use, but the new weapon only sounds like it unti
 | `civ_chat_f_baby_ar` | 0.81.0 | nothing (silent, the words show on screen) | needs a recording |
 | `civ_chat_f_baby_sq` | 0.81.0 | nothing (silent, the words show on screen) | needs a recording |
 | `civ_chat_f_baby_bs` | 0.81.0 | nothing (silent, the words show on screen) | ✅ recorded |
-| `civ_chat_f_baby_so` | 0.81.0 | nothing (silent, the words show on screen) | needs a recording |
+| `civ_chat_f_baby_so` | 0.81.0 | nothing (silent, the words show on screen) | ✅ recorded |
 | `civ_chat_f_wedding_ar` | 0.81.0 | nothing (silent, the words show on screen) | needs a recording |
 | `civ_chat_f_wedding_sq` | 0.81.0 | nothing (silent, the words show on screen) | needs a recording |
 | `civ_chat_f_wedding_bs` | 0.81.0 | nothing (silent, the words show on screen) | needs a recording |
@@ -191,10 +191,10 @@ is still what plays for the old use, but the new weapon only sounds like it unti
 | `civ_chat_f_cooking_sq` | 0.81.0 | nothing (silent, the words show on screen) | needs a recording |
 | `civ_chat_f_cooking_bs` | 0.81.0 | nothing (silent, the words show on screen) | needs a recording |
 | `civ_chat_f_cooking_so` | 0.81.0 | nothing (silent, the words show on screen) | needs a recording |
-| `civ_chat_f_children_ar` | 0.81.0 | nothing (silent, the words show on screen) | needs a recording |
-| `civ_chat_f_children_sq` | 0.81.0 | nothing (silent, the words show on screen) | needs a recording |
-| `civ_chat_f_children_bs` | 0.81.0 | nothing (silent, the words show on screen) | needs a recording |
-| `civ_chat_f_children_so` | 0.81.0 | nothing (silent, the words show on screen) | needs a recording |
+| `civ_chat_f_children_ar` | 0.81.0 | nothing (silent, the words show on screen) | ✅ recorded |
+| `civ_chat_f_children_sq` | 0.81.0 | nothing (silent, the words show on screen) | ✅ recorded |
+| `civ_chat_f_children_bs` | 0.81.0 | nothing (silent, the words show on screen) | ✅ recorded |
+| `civ_chat_f_children_so` | 0.81.0 | nothing (silent, the words show on screen) | ✅ recorded |
 | `civ_chat_m_soldiers_ar` | 0.81.0 | nothing (silent, the words show on screen) | needs a recording |
 | `civ_chat_m_soldiers_sq` | 0.81.0 | nothing (silent, the words show on screen) | needs a recording |
 | `civ_chat_m_soldiers_bs` | 0.81.0 | nothing (silent, the words show on screen) | needs a recording |
@@ -664,10 +664,10 @@ is still what plays for the old use, but the new weapon only sounds like it unti
 | `civ_chat_m_soldiers_bs` | voice | 3 s | placeholder | man muttering to a friend about the soldiers, wary, low voice, speaking Bosnian: "Opet ti vojnici. Svaki dan prolaze.", outdoors, a city street |
 | `civ_chat_m_soldiers_sq` | voice | 3 s | placeholder | man muttering to a friend about the soldiers, wary, low voice, speaking Albanian: "Prapë këta ushtarë. Çdo ditë kalojnë.", outdoors, a city street |
 | `civ_chat_m_soldiers_ar` | voice | 3 s | placeholder | man muttering to a friend about the soldiers, wary, low voice, speaking Iraqi Arabic: "Hal-jinood kull yom ymurrun minnaa.", outdoors, a city street |
-| `civ_chat_f_children_so` | voice | 3 s | placeholder | woman chatting with a neighbour about her children, warm, speaking Somali: "Carruurtu maanta dugsiga way tageen, Ilaah mahadii.", outdoors, a city street |
-| `civ_chat_f_children_bs` | voice | 3 s | placeholder | woman chatting with a neighbour about her children, warm, speaking Bosnian: "Djeca su danas otišla u školu, hvala Bogu.", outdoors, a city street |
-| `civ_chat_f_children_sq` | voice | 3 s | placeholder | woman chatting with a neighbour about her children, warm, speaking Albanian: "Fëmijët shkuan sot në shkollë, falë Zotit.", outdoors, a city street |
-| `civ_chat_f_children_ar` | voice | 3 s | placeholder | woman chatting with a neighbour about her children, warm, speaking Iraqi Arabic: "Il-wilid raahaw lil-madrasa il-yom, il-hamdulillah.", outdoors, a city street |
+| `civ_chat_f_children_so` | voice | 3 s | ✅ civ_chat_f_children_so_01.mp3, civ_chat_f_children_so_02.mp3, civ_chat_f_children_so_03.mp3, civ_chat_f_children_so_04.mp3, civ_chat_f_children_so_05.mp3 | woman chatting with a neighbour about her children, warm, speaking Somali: "Carruurtu maanta dugsiga way tageen, Ilaah mahadii.", outdoors, a city street |
+| `civ_chat_f_children_bs` | voice | 3 s | ✅ civ_chat_f_children_bs_01.mp3, civ_chat_f_children_bs_02.mp3, civ_chat_f_children_bs_03.mp3, civ_chat_f_children_bs_04.mp3, civ_chat_f_children_bs_05.mp3 | woman chatting with a neighbour about her children, warm, speaking Bosnian: "Djeca su danas otišla u školu, hvala Bogu.", outdoors, a city street |
+| `civ_chat_f_children_sq` | voice | 3 s | ✅ civ_chat_f_children_sq_01.mp3, civ_chat_f_children_sq_02.mp3, civ_chat_f_children_sq_03.mp3, civ_chat_f_children_sq_04.mp3, civ_chat_f_children_sq_05.mp3 | woman chatting with a neighbour about her children, warm, speaking Albanian: "Fëmijët shkuan sot në shkollë, falë Zotit.", outdoors, a city street |
+| `civ_chat_f_children_ar` | voice | 3 s | ✅ civ_chat_f_children_ar_01.mp3, civ_chat_f_children_ar_02.mp3, civ_chat_f_children_ar_03.mp3, civ_chat_f_children_ar_04.mp3, civ_chat_f_children_ar_05.mp3 | woman chatting with a neighbour about her children, warm, speaking Iraqi Arabic: "Il-wilid raahaw lil-madrasa il-yom, il-hamdulillah.", outdoors, a city street |
 | `civ_chat_f_cooking_so` | voice | 3 s | placeholder | woman telling a neighbour what she is cooking tonight, cheerful, speaking Somali: "Caawa waxaan karinayaa bariis iyo hilib.", outdoors, a city street |
 | `civ_chat_f_cooking_bs` | voice | 3 s | placeholder | woman telling a neighbour what she is cooking tonight, cheerful, speaking Bosnian: "Večeras pravim pitu.", outdoors, a city street |
 | `civ_chat_f_cooking_sq` | voice | 3 s | placeholder | woman telling a neighbour what she is cooking tonight, cheerful, speaking Albanian: "Sonte po gatuaj flija.", outdoors, a city street |
@@ -680,7 +680,7 @@ is still what plays for the old use, but the new weapon only sounds like it unti
 | `civ_chat_f_wedding_bs` | voice | 3 s | placeholder | woman excitedly telling a friend about a wedding, speaking Bosnian: "Svadba je iduće subote! Šta ćeš obući?", outdoors, a city street |
 | `civ_chat_f_wedding_sq` | voice | 3 s | placeholder | woman excitedly telling a friend about a wedding, speaking Albanian: "Dasma është të shtunën tjetër! Çka do të veshësh?", outdoors, a city street |
 | `civ_chat_f_wedding_ar` | voice | 3 s | placeholder | woman excitedly telling a friend about a wedding, speaking Iraqi Arabic: "Il-‘iris il-khamis ij-jaay! Shi-raah tilbisin?", outdoors, a city street |
-| `civ_chat_f_baby_so` | voice | 3 s | placeholder | woman sharing happy news with a neighbour, speaking Somali: "Deriskayaga ayaa gabar dhashay.", outdoors, a city street |
+| `civ_chat_f_baby_so` | voice | 3 s | ✅ civ_chat_f_baby_so_01.mp3, civ_chat_f_baby_so_02.mp3, civ_chat_f_baby_so_03.mp3, civ_chat_f_baby_so_04.mp3, civ_chat_f_baby_so_05.mp3 | woman sharing happy news with a neighbour, speaking Somali: "Deriskayaga ayaa gabar dhashay.", outdoors, a city street |
 | `civ_chat_f_baby_bs` | voice | 3 s | ✅ civ_chat_f_baby_bs_01.mp3, civ_chat_f_baby_bs_02.mp3, civ_chat_f_baby_bs_03.mp3, civ_chat_f_baby_bs_04.mp3, civ_chat_f_baby_bs_05.mp3 | woman sharing happy news with a neighbour, speaking Bosnian: "Komšinica je rodila curicu.", outdoors, a city street |
 | `civ_chat_f_baby_sq` | voice | 3 s | placeholder | woman sharing happy news with a neighbour, speaking Albanian: "Fqinja lindi një vajzë.", outdoors, a city street |
 | `civ_chat_f_baby_ar` | voice | 3 s | placeholder | woman sharing happy news with a neighbour, speaking Iraqi Arabic: "Jaaratna jaabat binit.", outdoors, a city street |
@@ -688,10 +688,10 @@ is still what plays for the old use, but the new weapon only sounds like it unti
 | `civ_chat_f_flour_bs` | voice | 3 s | placeholder | woman grumbling about prices, shaking her head, speaking Bosnian: "Brašno je opet poskupjelo.", outdoors, a city street |
 | `civ_chat_f_flour_sq` | voice | 3 s | placeholder | woman grumbling about prices, shaking her head, speaking Albanian: "Mielli u shtrenjtua prapë.", outdoors, a city street |
 | `civ_chat_f_flour_ar` | voice | 3 s | placeholder | woman grumbling about prices, shaking her head, speaking Iraqi Arabic: "It-taheen ghala marra lukh.", outdoors, a city street |
-| `civ_chat_f_clinic_so` | voice | 3 s | placeholder | woman telling a neighbour about her morning, tired, speaking Somali: "Isbitaalka saf dheer baa yiil subaxdii oo dhan.", outdoors, a city street |
-| `civ_chat_f_clinic_bs` | voice | 3 s | placeholder | woman telling a neighbour about her morning, tired, speaking Bosnian: "U ambulanti sam čekala cijelo jutro.", outdoors, a city street |
-| `civ_chat_f_clinic_sq` | voice | 3 s | placeholder | woman telling a neighbour about her morning, tired, speaking Albanian: "Prita në ambulancë gjithë mëngjesin.", outdoors, a city street |
-| `civ_chat_f_clinic_ar` | voice | 3 s | placeholder | woman telling a neighbour about her morning, tired, speaking Iraqi Arabic: "Intidharit bil-mustawsaf is-subuh kulla.", outdoors, a city street |
+| `civ_chat_f_clinic_so` | voice | 3 s | ✅ civ_chat_f_clinic_so_01.mp3, civ_chat_f_clinic_so_02.mp3, civ_chat_f_clinic_so_03.mp3, civ_chat_f_clinic_so_04.mp3, civ_chat_f_clinic_so_05.mp3 | woman telling a neighbour about her morning, tired, speaking Somali: "Isbitaalka saf dheer baa yiil subaxdii oo dhan.", outdoors, a city street |
+| `civ_chat_f_clinic_bs` | voice | 3 s | ✅ civ_chat_f_clinic_bs_01.mp3, civ_chat_f_clinic_bs_02.mp3, civ_chat_f_clinic_bs_03.mp3, civ_chat_f_clinic_bs_04.mp3, civ_chat_f_clinic_bs_05.mp3 | woman telling a neighbour about her morning, tired, speaking Bosnian: "U ambulanti sam čekala cijelo jutro.", outdoors, a city street |
+| `civ_chat_f_clinic_sq` | voice | 3 s | ✅ civ_chat_f_clinic_sq_01.mp3, civ_chat_f_clinic_sq_02.mp3, civ_chat_f_clinic_sq_03.mp3, civ_chat_f_clinic_sq_04.mp3, civ_chat_f_clinic_sq_05.mp3 | woman telling a neighbour about her morning, tired, speaking Albanian: "Prita në ambulancë gjithë mëngjesin.", outdoors, a city street |
+| `civ_chat_f_clinic_ar` | voice | 3 s | ✅ civ_chat_f_clinic_ar_01.mp3, civ_chat_f_clinic_ar_02.mp3, civ_chat_f_clinic_ar_03.mp3, civ_chat_f_clinic_ar_04.mp3, civ_chat_f_clinic_ar_05.mp3 | woman telling a neighbour about her morning, tired, speaking Iraqi Arabic: "Intidharit bil-mustawsaf is-subuh kulla.", outdoors, a city street |
 | `civ_chat_f_sister_so` | voice | 3 s | placeholder | woman telling a neighbour her sister is visiting, glad, speaking Somali: "Walaashay ayaa berri noo imanaysa.", outdoors, a city street |
 | `civ_chat_f_sister_bs` | voice | 3 s | placeholder | woman telling a neighbour her sister is visiting, glad, speaking Bosnian: "Sestra mi dolazi sutra iz Sarajeva.", outdoors, a city street |
 | `civ_chat_f_sister_sq` | voice | 3 s | placeholder | woman telling a neighbour her sister is visiting, glad, speaking Albanian: "Motra më vjen nesër nga Prishtina.", outdoors, a city street |

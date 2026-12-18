@@ -49,10 +49,6 @@ civ_chat_m_soldiers_so,"man muttering to a friend about the soldiers, wary, low 
 civ_chat_m_soldiers_bs,"man muttering to a friend about the soldiers, wary, low voice",Opet ti vojnici. Svaki dan prolaze.,Bosnian,"outdoors, a city street",Those soldiers again. They come through every day.,2.7
 civ_chat_m_soldiers_sq,"man muttering to a friend about the soldiers, wary, low voice",Prapë këta ushtarë. Çdo ditë kalojnë.,Albanian,"outdoors, a city street",These soldiers again. They pass every day.,2.7
 civ_chat_m_soldiers_ar,"man muttering to a friend about the soldiers, wary, low voice",Hal-jinood kull yom ymurrun minnaa.,Iraqi Arabic,"outdoors, a city street",These soldiers come by here every day.,2.6
-civ_chat_f_children_so,"woman chatting with a neighbour about her children, warm","Carruurtu maanta dugsiga way tageen, Ilaah mahadii.",Somali,"outdoors, a city street","The children went to school today, thank God.",3.0
-civ_chat_f_children_bs,"woman chatting with a neighbour about her children, warm","Djeca su danas otišla u školu, hvala Bogu.",Bosnian,"outdoors, a city street","The children went to school today, thank God.",3.0
-civ_chat_f_children_sq,"woman chatting with a neighbour about her children, warm","Fëmijët shkuan sot në shkollë, falë Zotit.",Albanian,"outdoors, a city street","The children went to school today, thank God.",3.0
-civ_chat_f_children_ar,"woman chatting with a neighbour about her children, warm","Il-wilid raahaw lil-madrasa il-yom, il-hamdulillah.",Iraqi Arabic,"outdoors, a city street","The children went to school today, thank God.",3.0
 civ_chat_f_cooking_so,"woman telling a neighbour what she is cooking tonight, cheerful",Caawa waxaan karinayaa bariis iyo hilib.,Somali,"outdoors, a city street",Tonight I’m cooking rice and meat.,2.6
 civ_chat_f_cooking_bs,"woman telling a neighbour what she is cooking tonight, cheerful",Večeras pravim pitu.,Bosnian,"outdoors, a city street",Tonight I’m making pita.,1.5
 civ_chat_f_cooking_sq,"woman telling a neighbour what she is cooking tonight, cheerful",Sonte po gatuaj flija.,Albanian,"outdoors, a city street",Tonight I’m cooking flija.,1.9
@@ -65,17 +61,12 @@ civ_chat_f_wedding_so,woman excitedly telling a friend about a wedding,Arooska F
 civ_chat_f_wedding_bs,woman excitedly telling a friend about a wedding,Svadba je iduće subote! Šta ćeš obući?,Bosnian,"outdoors, a city street",The wedding is next Saturday! What will you wear?,3.0
 civ_chat_f_wedding_sq,woman excitedly telling a friend about a wedding,Dasma është të shtunën tjetër! Çka do të veshësh?,Albanian,"outdoors, a city street",The wedding is next Saturday! What will you wear?,3.0
 civ_chat_f_wedding_ar,woman excitedly telling a friend about a wedding,Il-‘iris il-khamis ij-jaay! Shi-raah tilbisin?,Iraqi Arabic,"outdoors, a city street",The wedding is next Thursday! What will you wear?,3.0
-civ_chat_f_baby_so,woman sharing happy news with a neighbour,Deriskayaga ayaa gabar dhashay.,Somali,"outdoors, a city street",Our neighbour had a baby girl.,1.9
 civ_chat_f_baby_sq,woman sharing happy news with a neighbour,Fqinja lindi një vajzë.,Albanian,"outdoors, a city street",The neighbour had a baby girl.,1.9
 civ_chat_f_baby_ar,woman sharing happy news with a neighbour,Jaaratna jaabat binit.,Iraqi Arabic,"outdoors, a city street",Our neighbour had a baby girl.,1.5
 civ_chat_f_flour_so,"woman grumbling about prices, shaking her head",Burku aad buu qaali u noqday.,Somali,"outdoors, a city street",Flour has got very expensive.,2.6
 civ_chat_f_flour_bs,"woman grumbling about prices, shaking her head",Brašno je opet poskupjelo.,Bosnian,"outdoors, a city street",Flour has gone up again.,1.9
 civ_chat_f_flour_sq,"woman grumbling about prices, shaking her head",Mielli u shtrenjtua prapë.,Albanian,"outdoors, a city street",Flour has gone up again.,1.9
 civ_chat_f_flour_ar,"woman grumbling about prices, shaking her head",It-taheen ghala marra lukh.,Iraqi Arabic,"outdoors, a city street",Flour has gone up again.,2.2
-civ_chat_f_clinic_so,"woman telling a neighbour about her morning, tired",Isbitaalka saf dheer baa yiil subaxdii oo dhan.,Somali,"outdoors, a city street",There was a long queue at the clinic all morning.,3.0
-civ_chat_f_clinic_bs,"woman telling a neighbour about her morning, tired",U ambulanti sam čekala cijelo jutro.,Bosnian,"outdoors, a city street",I waited at the clinic all morning.,2.6
-civ_chat_f_clinic_sq,"woman telling a neighbour about her morning, tired",Prita në ambulancë gjithë mëngjesin.,Albanian,"outdoors, a city street",I waited at the clinic all morning.,2.2
-civ_chat_f_clinic_ar,"woman telling a neighbour about her morning, tired",Intidharit bil-mustawsaf is-subuh kulla.,Iraqi Arabic,"outdoors, a city street",I waited at the clinic all morning.,2.6
 civ_chat_f_sister_so,"woman telling a neighbour her sister is visiting, glad",Walaashay ayaa berri noo imanaysa.,Somali,"outdoors, a city street",My sister is coming to see us tomorrow.,2.2
 civ_chat_f_sister_bs,"woman telling a neighbour her sister is visiting, glad",Sestra mi dolazi sutra iz Sarajeva.,Bosnian,"outdoors, a city street",My sister is coming tomorrow from Sarajevo.,2.6
 civ_chat_f_sister_sq,"woman telling a neighbour her sister is visiting, glad",Motra më vjen nesër nga Prishtina.,Albanian,"outdoors, a city street",My sister is coming tomorrow from Pristina.,2.6
