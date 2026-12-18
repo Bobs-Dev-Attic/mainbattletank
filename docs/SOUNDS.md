@@ -173,13 +173,13 @@ is still what plays for the old use, but the new weapon only sounds like it unti
 | `atgm_launch` | 0.24.0 | `rpg_launch` | ✅ recorded |
 | `mlrs_launch` | 0.24.0 | `rpg_launch` | ✅ recorded |
 | `cow_moo` | 0.55.0 | nothing | ✅ recorded |
-| `smoke_launch` | 0.61.0 | nothing | needs a recording |
+| `smoke_launch` | 0.61.0 | nothing | ✅ recorded |
 | `flare_pop` | 0.50.0 | nothing | ✅ recorded |
 | `flare_launch` | 0.50.0 | nothing | ✅ recorded |
 | `camel_groan` | 0.48.0 | nothing | ✅ recorded |
-| `sheep_bleat` | 0.48.0 | nothing | needs a recording |
+| `sheep_bleat` | 0.48.0 | nothing | ✅ recorded |
 | `goat_bleat` | 0.48.0 | nothing | ✅ recorded |
-| `squirrel_chatter` | 0.44.0 | nothing | needs a recording |
+| `squirrel_chatter` | 0.44.0 | nothing | ✅ recorded |
 | `bird_song` | 0.44.0 | nothing | ✅ recorded |
 
 ## All sounds
@@ -238,14 +238,14 @@ is still what plays for the old use, but the new weapon only sounds like it unti
 | `flies_buzz` | one-shot | 2.5 s | ✅ flies_buzz_01.mp3, flies_buzz_02.mp3, flies_buzz_03.mp3, flies_buzz_04.mp3, flies_buzz_05.mp3 | a swarm of flies buzzing close by, droning and darting, outdoors, quiet background |
 | `deer_alarm` | one-shot | 1 s | ✅ deer_alarm_01.mp3, deer_alarm_02.mp3, deer_alarm_03.mp3, deer_alarm_04.mp3, deer_alarm_05.mp3 | a roe deer barking in alarm, a single hoarse gruff bark, forest edge, some distance away |
 | `bird_song` | one-shot | 2.5 s | ✅ bird_song_01.mp3, bird_song_02.mp3, bird_song_03.mp3, bird_song_04.mp3, bird_song_05.mp3 | a songbird singing a short bright trill and chirps in a forest, close, quiet background of leaves |
-| `squirrel_chatter` | one-shot | 1.2 s | placeholder | a squirrel chattering and scolding, rapid dry clicking chirps, forest, close |
+| `squirrel_chatter` | one-shot | 1.2 s | ✅ squirrel_chatter_01.mp3, squirrel_chatter_02.mp3, squirrel_chatter_03.mp3, squirrel_chatter_04.mp3, squirrel_chatter_05.mp3 | a squirrel chattering and scolding, rapid dry clicking chirps, forest, close |
 | `boar_grunt` | one-shot | 1.2 s | ✅ boar_grunt_01.mp3, boar_grunt_02.mp3, boar_grunt_03.mp3, boar_grunt_04.mp3, boar_grunt_05.mp3 | a wild boar grunting and snorting while rooting in leaves, low guttural, close, forest |
 | `goat_bleat` | one-shot | 1.2 s | ✅ goat_bleat_01.mp3, goat_bleat_02.mp3, goat_bleat_03.mp3, goat_bleat_04.mp3, goat_bleat_05.mp3 | a goat bleating, a rough nasal meh-eh-eh, outdoors on a hillside, close |
-| `sheep_bleat` | one-shot | 1.5 s | placeholder | a sheep bleating twice, a flock in the distance, open hillside, outdoors |
+| `sheep_bleat` | one-shot | 1.5 s | ✅ sheep_bleat_01.mp3, sheep_bleat_02.mp3, sheep_bleat_03.mp3, sheep_bleat_04.mp3, sheep_bleat_05.mp3 | a sheep bleating twice, a flock in the distance, open hillside, outdoors |
 | `camel_groan` | one-shot | 1.8 s | ✅ camel_groan_01.mp3, camel_groan_02.mp3, camel_groan_03.mp3, camel_groan_04.mp3, camel_groan_05.mp3 | a camel groaning and grumbling, a deep gurgling roar, desert, close |
 | `flare_launch` | one-shot | 1.6 s | ✅ flare_launch_01.mp3, flare_launch_02.mp3, flare_launch_03.mp3, flare_launch_04.mp3, flare_launch_05.mp3 | a distant mortar thump firing an illumination round, a dull boom with a short rising whoosh, outdoors at night |
 | `flare_pop` | one-shot | 1.4 s | ✅ flare_pop_01.mp3, flare_pop_02.mp3, flare_pop_03.mp3, flare_pop_04.mp3, flare_pop_05.mp3 | a flare shell bursting high overhead, a soft pop followed by a long sputtering hiss, outdoors at night |
-| `smoke_launch` | one-shot | 1.5 s | placeholder | a tank firing smoke grenades, a rapid series of dull thumps then a hiss of smoke grenades bursting, outdoors |
+| `smoke_launch` | one-shot | 1.5 s | ✅ smoke_launch_01.mp3, smoke_launch_02.mp3, smoke_launch_03.mp3, smoke_launch_04.mp3, smoke_launch_05.mp3 | a tank firing smoke grenades, a rapid series of dull thumps then a hiss of smoke grenades bursting, outdoors |
 | `cow_moo` | one-shot | 1.8 s | ✅ cow_moo_01.mp3, cow_moo_02.mp3, cow_moo_03.mp3, cow_moo_04.mp3, cow_moo_05.mp3 | a cow mooing, a long low lowing call, a field in the countryside, close |
 | `dog_yelp` | one-shot | 0.6 s | ✅ dog_yelp_01.mp3, dog_yelp_02.mp3, dog_yelp_03.mp3, dog_yelp_04.mp3, dog_yelp_05.mp3 | dog yelping in pain once, sharp high cry, outdoors |
 | `crowd_shouting` | one-shot | 4 s | ✅ crowd_shouting_01.mp3, crowd_shouting_02.mp3, crowd_shouting_03.mp3, crowd_shouting_04.mp3, crowd_shouting_05.mp3, crowd_shouting_06.mp3, crowd_shouting_07.mp3, crowd_shouting_08.mp3, crowd_shouting_09.mp3, crowd_shouting_10.mp3, crowd_shouting_11.mp3, crowd_shouting_12.mp3, crowd_shouting_13.mp3, crowd_shouting_14.mp3, crowd_shouting_15.mp3 | angry crowd of men shouting and jeering in a city street, many voices, no clear words, outdoors |

@@ -1,9 +1,6 @@
 Id,Kind,Seconds,Prompt
 wings_flap,one-shot,1.2,"a large bird taking off in alarm, a few heavy wingbeats, feathers whooshing, close, outdoors"
 vulture_hiss,one-shot,1.5,"vultures squabbling over a carcass, harsh hisses, grunts and raspy croaks, wings flapping, close, outdoors"
-squirrel_chatter,one-shot,1.2,"a squirrel chattering and scolding, rapid dry clicking chirps, forest, close"
-sheep_bleat,one-shot,1.5,"a sheep bleating twice, a flock in the distance, open hillside, outdoors"
-smoke_launch,one-shot,1.5,"a tank firing smoke grenades, a rapid series of dull thumps then a hiss of smoke grenades bursting, outdoors"
 zu23_shot,one-shot,0.6,"single shot of a ZU-23-2 twin 23mm anti-aircraft gun firing at ground targets, sharp, fast and hard, a double crack, outdoors, medium distance"
 thunder_crack,one-shot,5,"a close lightning strike: a sharp tearing crack and a huge thunderclap, then a long deep rolling rumble across an open valley"
 thunder_roll,one-shot,8,"distant thunder, a long low rolling rumble that swells and fades over several seconds, heavy storm, far away"
