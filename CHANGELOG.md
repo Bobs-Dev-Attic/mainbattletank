@@ -1,5 +1,20 @@
 # Changelog
 
+## 0.84.0
+- No two runs of a mission are quite alike. Your platoon starts up to 25 m from where it did
+  last time, turned a little differently; enemy tanks and technicals take up their posts within
+  about 30 m of the briefed spot, facing slightly differently; infantry squads spread out a
+  little wider; and the streets are busier one day and quieter the next (up to 30% more or
+  fewer people). The towns, roads, buildings and bridges never move: only who is where among
+  them. Nothing is ever placed inside a building, in the river, or on ground too steep to stand
+  on.
+- The Aid Workers: the game no longer stops when a house is brought down during the mission.
+  The aid workers and their guards also held out for less than half a minute before you could
+  possibly reach them. Now they shelter behind walls until they run for the truck, and the
+  militia start a street or two away and close in.
+- Leaving a mission after artillery or bombs had dug craters could fail partway; it doesn't
+  any more.
+
 ## 0.83.4
 - The last of the street chit-chat is recorded: women now say aloud that the neighbour has had a
   baby girl (in Iraqi Arabic and Albanian) and that flour has gone up again (in Bosnian and

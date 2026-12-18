@@ -27,7 +27,8 @@ export class ShellHoles {
 
   remove(h) {
     this.game.world.scene.remove(h.mesh);
-    h.mesh.geometry.dispose();
+    // (a group: the bowl and its wipe share one geometry)
+    h.mesh.children[0]?.geometry.dispose();
   }
 
   /** Dig a hole of rim radius r at (x, z), unless a building or the sea is there. */

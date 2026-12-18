@@ -1,7 +1,7 @@
 // The missions. Each sets out the platoon and the enemy, says what's to be done, and decides
 // when it is won or lost.
 import { freeGPU } from './gpu.js';
-import { lineOfSight, groundHeight, layBridge, FLATS } from './terrain.js';
+import { lineOfSight, groundHeight, layBridge, FLATS, WORLD, waterLevel } from './terrain.js';
 import { hitBuilding } from './world.js';
 import { Parts, PAINT, box, profile } from './geom.js';
 import { play, hasRecording } from './audio.js';
@@ -9,13 +9,52 @@ import { CAMPAIGNS, CAMPAIGN_MISSIONS } from './campaigns.js';
 
 const rnd = Math.random;
 
-/** The platoon: the player's tank and its wingmen in a wedge behind it (one to six tanks, as the mission calls for). */
+/** How much each run of a mission differs: the platoon's start moves up to `start` metres and turns
+ *  up to `turn` radians; enemy vehicles stand anywhere within `enemy` metres of their post, and
+ *  infantry within `squad`. The towns, roads and buildings never move (world.js lays them out from
+ *  a fixed seed); only who stands where among them does. */
+export const SCATTER = { start: 25, turn: 0.15, enemy: 32, squad: 24, folk: 0.3 };
+
+/** Whether a vehicle of radius r can stand at (x, z): on the map, out of water, out of buildings,
+ *  walls and props, and on ground no steeper than it could climb. */
+export function standable(g, x, z, r = 4) {
+  const lim = WORLD.size / 2 - 80;
+  if (Math.abs(x) > lim || Math.abs(z) > lim) return false;
+  if (waterLevel(x, z) !== null) return false;
+  if (g.blocked ? g.blocked(x, z, r, { noUnits: true }) : hitBuilding(g.world.buildings, x, z, r)) return false;
+  const d = 5;
+  return Math.abs(groundHeight(x + d, z) - groundHeight(x - d, z)) < 3.5 && Math.abs(groundHeight(x, z + d) - groundHeight(x, z - d)) < 3.5;
+}
+
+/** (x, z) moved a random distance up to r, to a spot where ok() holds (or left where it is if
+ *  there's none, or if it's over water: on a bridge, say, where it was put on purpose). */
+export function scatter(g, x, z, r, rad = 4, ok = standable) {
+  if (r <= 0 || waterLevel(x, z) !== null) return [x, z];
+  for (let k = 0; k < 24; k++) {
+    const a = rnd() * Math.PI * 2, d = Math.sqrt(rnd()) * r * (1 - k / 32);
+    const px = x + Math.cos(a) * d, pz = z + Math.sin(a) * d;
+    if (ok(g, px, pz, rad)) return [px, pz];
+  }
+  return [x, z];
+}
+
+/** The platoon: the player's tank and its wingmen in a wedge behind it (one to six tanks, as the
+ *  mission calls for). The wedge starts somewhere a little different each time. */
 export function platoon(g, x, z, h, count = 4) {
   const slots = [[0, 0], [-40, -35], [40, -35], [0, -70], [-80, -70], [80, -70]];
   const names = ['SABRE 1', 'SABRE 2', 'SABRE 3', 'SABRE 4', 'SABRE 5', 'SABRE 6'];
+  const at = (x0, z0, h0) => slots.slice(0, count).map(([r, f]) => [x0 + Math.sin(h0) * f - Math.cos(h0) * r, z0 + Math.cos(h0) * f + Math.sin(h0) * r]);
+  // a shift and a turn of the whole wedge, kept only if no tank that had room to stand loses it
+  const base = at(x, z, h), room = base.map(([px, pz]) => standable(g, px, pz, 4));
+  let place = base;
+  for (let k = 0; k < 30; k++) {
+    const a = rnd() * Math.PI * 2, d = Math.sqrt(rnd()) * SCATTER.start * (1 - k / 40);
+    const h1 = h + (rnd() - 0.5) * 2 * SCATTER.turn * (1 - k / 40);
+    const c = at(x + Math.cos(a) * d, z + Math.sin(a) * d, h1);
+    if (c.every(([px, pz], i) => !room[i] || standable(g, px, pz, 4))) { place = c; h = h1; break; }
+  }
   for (let i = 0; i < count; i++) {
-    const [r, f] = slots[i];
-    const ux = x + Math.sin(h) * f - Math.cos(h) * r, uz = z + Math.cos(h) * f + Math.sin(h) * r;
+    const [ux, uz] = place[i];
     const u = g.addUnit('abrams', 'blue', ux, uz, h, names[i]);
     u.ammoStock = { sabot: 30, heat: 20, he: 10 };
     if (i === 0) g.player = u;
@@ -31,9 +70,11 @@ export function clear(g, x, z, r = 30) {
   return [x, z];
 }
 
+/** An enemy vehicle at its post near (x, z), placed a little differently each run, and turned a
+ *  little off the heading it's given (h), or toward the first point of its route. */
 export function enemy(g, kind, x, z, route, h, o) {
-  const [px, pz] = clear(g, x, z, 20);
-  const head = h ?? (route && route.length ? Math.atan2(route[0].x - px, route[0].z - pz) : Math.PI);
+  const [px, pz] = scatter(g, x, z, SCATTER.enemy, 5, (gg, ax, az, r) => standable(gg, ax, az, r) || (!hitBuilding(gg.world.buildings, ax, az, 6) && waterLevel(ax, az) === null));
+  const head = h != null ? h + (rnd() - 0.5) * 0.5 : route && route.length ? Math.atan2(route[0].x - px, route[0].z - pz) : Math.PI + (rnd() - 0.5) * 0.8;
   const u = g.addUnit(kind, 'red', px, pz, head, undefined, o);
   if (route) u.route = route.map((w) => ({ x: w.x + (rnd() - 0.5) * 60, z: w.z + (rnd() - 0.5) * 60, speed: w.speed }));
   return u;
@@ -43,14 +84,18 @@ export function enemy(g, kind, x, z, route, h, o) {
 export function squadOf(g, x, z, n, rpgs, o) {
   const out = [], mgs = (o && o.mgs) || 0;
   for (let i = 0; i < n; i++) {
-    const [px, pz] = clear(g, x, z, 18);
+    const [px, pz] = clear(g, x, z, SCATTER.squad);
     out.push(g.addSoldier(px, pz, i < rpgs, { ...o, mg: i >= rpgs && i < rpgs + mgs }));
   }
   return out;
 }
 
+/** A head count n, give or take SCATTER.folk of it: a busier street one day, a quieter the next. */
+export const vary = (n) => Math.max(n ? 1 : 0, Math.round(n * (1 + (rnd() * 2 - 1) * SCATTER.folk)));
+
 /** Townspeople (Iraqi) in the streets of the desert town. */
 export function townsfolk(g, n, outfit = 'civA') {
+  n = vary(n);
   for (let i = 0; i < n; i++) {
     const [px, pz] = clear(g, (rnd() - 0.5) * 380, (rnd() - 0.5) * 380, 20);
     g.addCivilian(px, pz, { outfit });
