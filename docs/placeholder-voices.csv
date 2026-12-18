@@ -17,7 +17,6 @@ vo_sp_west,"tank wingman on military radio, urgent","Tanks west of the refinery,
 vo_sp_second,"tank wingman on military radio, urgent, gunfire behind","Second wave! More armour, north-west!",English,radio filter,,2.5
 vo_sp_patrol_contact,"infantry patrol leader on a handheld radio, breathless, rifle fire and shouting around him","Contact, contact! We're pinned down: we need you on that fire!",English,radio filter,,3.5
 vo_sp_man_down,"infantry patrol leader on a handheld radio, breathless and shaken, rifle fire around him",Man down! I've got a man down!,English,radio filter,,2.0
-civ_chat_m_work_sq,"man telling a friend there is no work, tired",S’ka punë. Çdo ditë kërkoj.,Albanian,"outdoors, a city street",There’s no work. I look every day.,2.4
 civ_chat_f_baby_sq,woman sharing happy news with a neighbour,Fqinja lindi një vajzë.,Albanian,"outdoors, a city street",The neighbour had a baby girl.,1.9
 civ_chat_f_baby_ar,woman sharing happy news with a neighbour,Jaaratna jaabat binit.,Iraqi Arabic,"outdoors, a city street",Our neighbour had a baby girl.,1.5
 civ_chat_f_flour_so,"woman grumbling about prices, shaking her head",Burku aad buu qaali u noqday.,Somali,"outdoors, a city street",Flour has got very expensive.,2.6

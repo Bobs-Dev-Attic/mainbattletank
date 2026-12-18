@@ -208,7 +208,7 @@ is still what plays for the old use, but the new weapon only sounds like it unti
 | `civ_chat_m_weather_bs` | 0.81.0 | nothing (silent, the words show on screen) | ✅ recorded |
 | `civ_chat_m_weather_so` | 0.81.0 | nothing (silent, the words show on screen) | ✅ recorded |
 | `civ_chat_m_work_ar` | 0.81.0 | nothing (silent, the words show on screen) | ✅ recorded |
-| `civ_chat_m_work_sq` | 0.81.0 | nothing (silent, the words show on screen) | needs a recording |
+| `civ_chat_m_work_sq` | 0.81.0 | nothing (silent, the words show on screen) | ✅ recorded |
 | `civ_chat_m_work_bs` | 0.81.0 | nothing (silent, the words show on screen) | ✅ recorded |
 | `civ_chat_m_work_so` | 0.81.0 | nothing (silent, the words show on screen) | ✅ recorded |
 | `civ_chat_m_car_ar` | 0.81.0 | nothing (silent, the words show on screen) | ✅ recorded |
@@ -650,7 +650,7 @@ is still what plays for the old use, but the new weapon only sounds like it unti
 | `civ_chat_m_car_ar` | voice | 3 s | ✅ civ_chat_m_car_ar_01.mp3, civ_chat_m_car_ar_02.mp3, civ_chat_m_car_ar_03.mp3, civ_chat_m_car_ar_04.mp3, civ_chat_m_car_ar_05.mp3 | man telling a friend about his car, exasperated, speaking Iraqi Arabic: "Is-sayyara ma da-tishtighil. Il-batri marra lukh.", outdoors, a city street |
 | `civ_chat_m_work_so` | voice | 3 s | ✅ civ_chat_m_work_so_01.mp3, civ_chat_m_work_so_02.mp3, civ_chat_m_work_so_03.mp3, civ_chat_m_work_so_04.mp3, civ_chat_m_work_so_05.mp3 | man telling a friend there is no work, tired, speaking Somali: "Shaqo ma jirto. Maalin walba waan raadiyaa.", outdoors, a city street |
 | `civ_chat_m_work_bs` | voice | 3 s | ✅ civ_chat_m_work_bs_01.mp3, civ_chat_m_work_bs_02.mp3, civ_chat_m_work_bs_03.mp3, civ_chat_m_work_bs_04.mp3, civ_chat_m_work_bs_05.mp3 | man telling a friend there is no work, tired, speaking Bosnian: "Nema posla. Svaki dan tražim.", outdoors, a city street |
-| `civ_chat_m_work_sq` | voice | 3 s | placeholder | man telling a friend there is no work, tired, speaking Albanian: "S’ka punë. Çdo ditë kërkoj.", outdoors, a city street |
+| `civ_chat_m_work_sq` | voice | 3 s | ✅ civ_chat_m_work_sq_01.mp3, civ_chat_m_work_sq_02.mp3, civ_chat_m_work_sq_03.mp3, civ_chat_m_work_sq_04.mp3, civ_chat_m_work_sq_05.mp3 | man telling a friend there is no work, tired, speaking Albanian: "S’ka punë. Çdo ditë kërkoj.", outdoors, a city street |
 | `civ_chat_m_work_ar` | voice | 3 s | ✅ civ_chat_m_work_ar_01.mp3, civ_chat_m_work_ar_02.mp3, civ_chat_m_work_ar_03.mp3, civ_chat_m_work_ar_04.mp3, civ_chat_m_work_ar_05.mp3 | man telling a friend there is no work, tired, speaking Iraqi Arabic: "Maku shughul. Kull yom adawwur.", outdoors, a city street |
 | `civ_chat_m_weather_so` | voice | 3 s | ✅ civ_chat_m_weather_so_01.mp3, civ_chat_m_weather_so_02.mp3, civ_chat_m_weather_so_03.mp3, civ_chat_m_weather_so_04.mp3, civ_chat_m_weather_so_05.mp3 | man remarking on the weather to a neighbour, casual, speaking Somali: "Kulaylka maanta wuu ka badan yahay shalay.", outdoors, a city street |
 | `civ_chat_m_weather_bs` | voice | 3 s | ✅ civ_chat_m_weather_bs_01.mp3, civ_chat_m_weather_bs_02.mp3, civ_chat_m_weather_bs_03.mp3, civ_chat_m_weather_bs_04.mp3, civ_chat_m_weather_bs_05.mp3 | man remarking on the weather to a neighbour, casual, speaking Bosnian: "Hladno je jutros. Zima dolazi.", outdoors, a city street |
