@@ -45,6 +45,7 @@ import { knockOff, tidy } from './breakage.js';
 import { WEATHER } from './theatres.js';
 import { HOUR, latOf, decOf, sunAt, sunTimes, skyDir, lightAt, startHour, lightOf, dayWeather } from './daylight.js';
 import { addLights, hasLights } from './vehiclelights.js';
+import { Fronts } from './weatherfront.js';
 import { Physics, physicsReady } from './physics.js';
 import { Squad } from './squad.js';
 import { Recon } from './recon.js';
@@ -366,6 +367,25 @@ export class Game {
     this.say(night ? 'CREW: LIGHT\'S GOING. THERMALS FROM HERE ON.' : 'CREW: FIRST LIGHT.');
   }
 
+  /** The weather changing (weatherfront.js): w, a blend part way from the old to the new;
+   *  settled: it has come. The air, the sky, the ground, the rain or snow or dust, the haze. */
+  applyWeather(w, settled) {
+    this.weather = w;
+    this.climate = climateOf(this.world.T.climate, w, this.season);
+    AIR.rho = this.climate.rho;
+    this.effects.dustK = this.climate.dust; this.effects.exhaustK = this.climate.exhaust;
+    // what has fallen stays: the ground doesn't dry in minutes, and snow lies till it's above freezing
+    const L = (this.lying ||= { wet: (this.world.wet || 0), snow: (this.world.snow || 0) });
+    L.wet = Math.max(L.wet * 0.985, w ? w.wet || 0 : 0);
+    L.snow = this.climate.temp > 2 ? Math.max(w ? w.snow || 0 : 0, L.snow - 0.01) : Math.max(L.snow, w ? w.snow || 0 : 0);
+    this.world.setWeather({ ...w, wet: L.wet, snow: L.snow }, this.climate.vis * (this.season ? this.season.haze : 1), this.sea);
+    this.precip.blend(w);
+    this.dustVeil.set(w);
+    this.storm.set(w);
+    this.mist.set(w);
+    if (settled) { this.devils.set(w); this.moraleBase = moraleBase(this.climate, w); }
+  }
+
   /** Can a unit of this side make out u at distance d? Darkness, dust and fog shorten the range
    *  (our side's thermal sights see much further than the enemy's); a gun's flash gives a firer
    *  away at once. */
@@ -499,6 +519,9 @@ export class Game {
     this.storm.set(this.weather);
     this.mist.set(this.weather);
     this.devils.set(this.weather);
+    // the weather may change as the mission goes on (as briefed only; night raids keep the night)
+    this.lying = null;
+    (this.fronts ||= new Fronts(this)).reset(wk === 'dusk' ? null : wk, theatre, cond === 'briefed' && wk !== 'night');
     this.world.treefx.attach(this);
     for (const f of this.world.fires) this.effects.fireSource(f.x, f.y, f.z, f.size, f.smoke);
     // each mission's own state starts afresh
@@ -724,6 +747,7 @@ export class Game {
     if (!this.running || this.paused) { this.render(); return; }
     this.time += dt;
     this.clock.hour = (this.clock.hour + dt / HOUR) % 24;
+    this.fronts.update(dt);
     if ((this.clock.t -= dt) <= 0) this.daylight();
     const c = this.crew, P = this.player, st = P.st;
     const inp = this.controls.read(dt);

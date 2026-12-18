@@ -28,6 +28,7 @@ export class Mist {
   }
 
   set(w) {
+    const was = this.level || 0;
     this.level = (w && w.mist) || 0;
     const wind = (w && w.wind) || [0.6, 0.3];
     this.wx = wind[0] * 0.4 + 0.5; this.wz = wind[1] * 0.4 + 0.2;
@@ -40,7 +41,8 @@ export class Mist {
         this.puffs.push({ sprite: s, x: 0, z: 0, size: 0, a: 0, placed: false });
       }
     }
-    for (const p of this.puffs) { p.sprite.material.color.copy(col); p.sprite.visible = true; p.placed = false; }
+    // (thickening or thinning as the weather changes, the banks stay where they lie)
+    for (const p of this.puffs) { p.sprite.material.color.copy(col); p.sprite.visible = true; if (!was) p.placed = false; }
   }
 
   place(p, cam, far) {

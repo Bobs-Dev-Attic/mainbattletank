@@ -129,6 +129,25 @@ export class Precip {
 
   /** A mission's weather (theatres.js WEATHER) or null. */
   set(w) {
+    this.shape(w);
+    for (const r of this.rings) { this.scene.remove(r.m); r.m.geometry.dispose(); r.m.material.dispose(); }
+    this.rings = [];
+    this.nextBolt = 4 + Math.random() * 6;
+    this.pending.length = 0; this.flash = 0; this.bolt.visible = false;
+    if (this.veil) this.veil.style.opacity = 0;
+  }
+
+  /** A change of weather under way (weatherfront.js): heavier or lighter, the wind turning,
+   *  without starting over (the splashes and the storm's timing carry on); a new kind of
+   *  precipitation starts afresh. */
+  blend(w) {
+    if (((w && w.precip) || null) !== this.kind) { this.set(w); return; }
+    const was = this.lightning;
+    this.shape(w);
+    if (this.lightning && !was) this.nextBolt = 4 + Math.random() * 6;
+  }
+
+  shape(w) {
     this.kind = w && w.precip || null;
     this.amt = this.kind ? w.amt ?? 1 : 0;
     this.lightning = !!(w && w.lightning);
@@ -150,12 +169,7 @@ export class Precip {
     this.snowMat.uniforms.uFlake.value = L.flake ?? 1;
     this.snowMat.uniforms.uSway.value = L.sway ?? 0.9;
     this.hailMat.uniforms.uVel.value.set(this.wind[0] * 0.6, -26, this.wind[1] * 0.6);
-    for (const r of this.rings) { this.scene.remove(r.m); r.m.geometry.dispose(); r.m.material.dispose(); }
-    this.rings = [];
-    this.nextBolt = 4 + Math.random() * 6;
-    this.pending.length = 0; this.flash = 0; this.bolt.visible = false;
     this.level = k === 'rain' ? this.amt * (L.loud ?? 1) : k === 'sleet' ? this.amt * 0.6 : k === 'hail' ? Math.min(1, this.amt * 1.1) : 0;
-    if (this.veil) this.veil.style.opacity = 0;
   }
 
   update(dt, game) {
