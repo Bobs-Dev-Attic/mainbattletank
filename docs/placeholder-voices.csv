@@ -81,22 +81,10 @@ civ_chat_f_sister_so,"woman telling a neighbour her sister is visiting, glad",Wa
 civ_chat_f_sister_bs,"woman telling a neighbour her sister is visiting, glad",Sestra mi dolazi sutra iz Sarajeva.,Bosnian,"outdoors, a city street",My sister is coming tomorrow from Sarajevo.,2.6
 civ_chat_f_sister_sq,"woman telling a neighbour her sister is visiting, glad",Motra më vjen nesër nga Prishtina.,Albanian,"outdoors, a city street",My sister is coming tomorrow from Pristina.,2.6
 civ_chat_f_sister_ar,"woman telling a neighbour her sister is visiting, glad",Ukhti jaaya baachir min Baghdad.,Iraqi Arabic,"outdoors, a city street",My sister is coming tomorrow from Baghdad.,2.2
-civ_chat_e_old_so,"old man reminiscing to a friend, slow, wistful","Waagii hore, noloshu way ka fududayd.",Somali,"outdoors, a city street","In the old days, life was easier.",2.7
-civ_chat_e_old_bs,"old man reminiscing to a friend, slow, wistful","Prije rata je bilo bolje, vjeruj mi.",Bosnian,"outdoors, a city street","It was better before the war, believe me.",3.0
-civ_chat_e_old_sq,"old man reminiscing to a friend, slow, wistful","Më parë ishte më mirë, besomë.",Albanian,"outdoors, a city street","It was better before, believe me.",2.7
-civ_chat_e_old_ar,"old man reminiscing to a friend, slow, wistful","Zamaan chaanat id-dinya ahsan, sadgni.",Iraqi Arabic,"outdoors, a city street","Back then life was better, believe me.",2.7
-civ_chat_e_back_so,"old man complaining about his aches, slow",Dhabarkaygu wuu i xanuunayaa maalintii oo dhan.,Somali,"outdoors, a city street",My back has hurt all day.,3.0
-civ_chat_e_back_bs,"old man complaining about his aches, slow",Leđa me bole od jutros.,Bosnian,"outdoors, a city street",My back has hurt since this morning.,2.2
-civ_chat_e_back_sq,"old man complaining about his aches, slow",Më dhemb shpina që nga mëngjesi.,Albanian,"outdoors, a city street",My back has hurt since this morning.,2.6
-civ_chat_e_back_ar,"old man complaining about his aches, slow",Dhahri da-yoja‘ni min is-subuh.,Iraqi Arabic,"outdoors, a city street",My back has hurt since this morning.,2.6
 civ_chat_e_young_so,"old man grumbling about young people, shaking his head",Dhallinyarada maanta ma dhegeystaan.,Somali,"outdoors, a city street",Young people today don’t listen.,1.9
 civ_chat_e_young_bs,"old man grumbling about young people, shaking his head",Ova današnja omladina nikog ne sluša.,Bosnian,"outdoors, a city street",Young people today don’t listen to anyone.,2.6
 civ_chat_e_young_sq,"old man grumbling about young people, shaking his head",Të rinjtë e sotëm nuk dëgjojnë askënd.,Albanian,"outdoors, a city street",Young people today don’t listen to anyone.,3.0
 civ_chat_e_young_ar,"old man grumbling about young people, shaking his head",Shabaab hal-yom ma yisma‘un kalaam ahad.,Iraqi Arabic,"outdoors, a city street",Young people today don’t listen to anyone.,3.0
-civ_chat_e_prayer_so,"old man telling his friends it is time to pray, calm",Waa waqtigii salaadda. Aan tagno.,Somali,"outdoors, a city street",It’s time for prayer. Let’s go.,2.4
-civ_chat_e_prayer_bs,"old man telling his friends it is time to pray, calm",Ezan je. Idem u džamiju.,Bosnian,"outdoors, a city street",That’s the call to prayer. I’m going to the mosque.,2.4
-civ_chat_e_prayer_sq,"old man telling his friends it is time to pray, calm",Po thërret ezani. Po shkoj në xhami.,Albanian,"outdoors, a city street",That’s the call to prayer. I’m going to the mosque.,3.0
-civ_chat_e_prayer_ar,"old man telling his friends it is time to pray, calm",Hadha il-adhaan. Khalli nruuh nsalli.,Iraqi Arabic,"outdoors, a city street",That’s the call to prayer. Let’s go and pray.,2.7
 civ_reply_a_m_so,"man answering a neighbour in conversation, surprised, “really?”",Run miyaa?,Somali,"outdoors, a city street",Really?,1.1
 civ_reply_a_m_bs,"man answering a neighbour in conversation, surprised, “really?”",Stvarno?,Bosnian,"outdoors, a city street",Really?,0.7
 civ_reply_a_m_sq,"man answering a neighbour in conversation, surprised, “really?”",Vërtet?,Albanian,"outdoors, a city street",Really?,0.7
