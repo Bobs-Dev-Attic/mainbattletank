@@ -174,8 +174,8 @@ is still what plays for the old use, but the new weapon only sounds like it unti
 | `mlrs_launch` | 0.24.0 | `rpg_launch` | needs a recording |
 | `cow_moo` | 0.55.0 | nothing | ✅ recorded |
 | `smoke_launch` | 0.61.0 | nothing | needs a recording |
-| `flare_pop` | 0.50.0 | nothing | needs a recording |
-| `flare_launch` | 0.50.0 | nothing | needs a recording |
+| `flare_pop` | 0.50.0 | nothing | ✅ recorded |
+| `flare_launch` | 0.50.0 | nothing | ✅ recorded |
 | `camel_groan` | 0.48.0 | nothing | ✅ recorded |
 | `sheep_bleat` | 0.48.0 | nothing | needs a recording |
 | `goat_bleat` | 0.48.0 | nothing | needs a recording |
@@ -243,8 +243,8 @@ is still what plays for the old use, but the new weapon only sounds like it unti
 | `goat_bleat` | one-shot | 1.2 s | placeholder | a goat bleating, a rough nasal meh-eh-eh, outdoors on a hillside, close |
 | `sheep_bleat` | one-shot | 1.5 s | placeholder | a sheep bleating twice, a flock in the distance, open hillside, outdoors |
 | `camel_groan` | one-shot | 1.8 s | ✅ camel_groan_01.mp3, camel_groan_02.mp3, camel_groan_03.mp3, camel_groan_04.mp3, camel_groan_05.mp3 | a camel groaning and grumbling, a deep gurgling roar, desert, close |
-| `flare_launch` | one-shot | 1.6 s | placeholder | a distant mortar thump firing an illumination round, a dull boom with a short rising whoosh, outdoors at night |
-| `flare_pop` | one-shot | 1.4 s | placeholder | a flare shell bursting high overhead, a soft pop followed by a long sputtering hiss, outdoors at night |
+| `flare_launch` | one-shot | 1.6 s | ✅ flare_launch_01.mp3, flare_launch_02.mp3, flare_launch_03.mp3, flare_launch_04.mp3, flare_launch_05.mp3 | a distant mortar thump firing an illumination round, a dull boom with a short rising whoosh, outdoors at night |
+| `flare_pop` | one-shot | 1.4 s | ✅ flare_pop_01.mp3, flare_pop_02.mp3, flare_pop_03.mp3, flare_pop_04.mp3, flare_pop_05.mp3 | a flare shell bursting high overhead, a soft pop followed by a long sputtering hiss, outdoors at night |
 | `smoke_launch` | one-shot | 1.5 s | placeholder | a tank firing smoke grenades, a rapid series of dull thumps then a hiss of smoke grenades bursting, outdoors |
 | `cow_moo` | one-shot | 1.8 s | ✅ cow_moo_01.mp3, cow_moo_02.mp3, cow_moo_03.mp3, cow_moo_04.mp3, cow_moo_05.mp3 | a cow mooing, a long low lowing call, a field in the countryside, close |
 | `dog_yelp` | one-shot | 0.6 s | ✅ dog_yelp_01.mp3, dog_yelp_02.mp3, dog_yelp_03.mp3, dog_yelp_04.mp3, dog_yelp_05.mp3 | dog yelping in pain once, sharp high cry, outdoors |

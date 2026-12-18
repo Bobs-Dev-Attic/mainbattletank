@@ -7,8 +7,6 @@ flies_buzz,one-shot,2.5,"a swarm of flies buzzing close by, droning and darting,
 squirrel_chatter,one-shot,1.2,"a squirrel chattering and scolding, rapid dry clicking chirps, forest, close"
 goat_bleat,one-shot,1.2,"a goat bleating, a rough nasal meh-eh-eh, outdoors on a hillside, close"
 sheep_bleat,one-shot,1.5,"a sheep bleating twice, a flock in the distance, open hillside, outdoors"
-flare_launch,one-shot,1.6,"a distant mortar thump firing an illumination round, a dull boom with a short rising whoosh, outdoors at night"
-flare_pop,one-shot,1.4,"a flare shell bursting high overhead, a soft pop followed by a long sputtering hiss, outdoors at night"
 smoke_launch,one-shot,1.5,"a tank firing smoke grenades, a rapid series of dull thumps then a hiss of smoke grenades bursting, outdoors"
 mlrs_launch,one-shot,4,"M270 MLRS rocket launcher firing a ripple salvo of twelve rockets, a rolling series of deep whooshing roars and cracks, each rocket rushing away, long echo across open ground, heard from a few hundred metres"
 zu23_shot,one-shot,0.6,"single shot of a ZU-23-2 twin 23mm anti-aircraft gun firing at ground targets, sharp, fast and hard, a double crack, outdoors, medium distance"
