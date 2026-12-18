@@ -8,7 +8,8 @@ import { SPECS, createVehicle, drive, aimTurret, gunWorld, hullToWorld } from '.
 import { AbramsModel, EnemyTankModel, IfvModel, TruckModel, AvlbModel } from './models.js';
 import { CivModel } from './civmodels.js';
 import { addLights, hasLights } from './vehiclelights.js';
-import { groundHeight, lineOfSight } from './terrain.js';
+import { groundHeight, lineOfSight, bridgeLocal } from './terrain.js';
+import { Pather, PATH } from './pathing.js';
 import { AMMO, superElevation, flightTime } from './ballistics.js';
 import { hitBuilding } from './world.js';
 import { traction, markLife } from './ground.js';
@@ -332,8 +333,10 @@ export class Unit {
     return groundHeight(x, z) - groundHeight(x - dx / dd * 4, z - dz / dd * 4) > 1.8;
   }
 
-  /** Inputs to drive toward a point; returns the distance left. */
-  steerTo(x, z, speed, arrive = 8) {
+  /** Inputs to drive toward a point; returns the distance left. planned: the point is on a route
+   *  the planner has already cleared (pathing.js), so no feeling ahead for walls and barriers,
+   *  which would only shy it away from the gap it's making for. */
+  steerTo(x, z, speed, arrive = 8, planned = false) {
     const st = this.st;
     const dx = x - st.x, dz = z - st.z;
     const d = Math.hypot(dx, dz);
@@ -349,7 +352,7 @@ export class Unit {
     const ai = this.ai;
     ai.dodgeT = Math.max(0, (ai.dodgeT || 0) - 1 / 30);
     let caution = 1;
-    if (!clearAlong(0)) {
+    if (!planned && !clearAlong(0)) {
       if (!ai.dodgeT) {
         // the side that is nearer the way we want to go, if it's clear
         const pref = Math.sign(wrap(want - st.heading)) || (Math.random() < 0.5 ? -1 : 1);
@@ -363,26 +366,87 @@ export class Unit {
       }
       want = st.heading + ai.dodge;
       caution = 0.5;
-    } else if (ai.dodgeT > 0 && ai.dodge) {
+    } else if (!planned && ai.dodgeT > 0 && ai.dodge) {
       // past it: keep the turn a moment longer so the hull's corner clears it
       if (!clearAlong(wrap(want - st.heading))) want = st.heading + ai.dodge * 0.6;
     }
-    // keep clear of the others
+    // keep clear of the others, wrecks too: look a few seconds ahead at where each is going, steer
+    // away from a near miss and ease off behind one in front; meeting head on, both bear the same
+    // way (each to its own side) and pass
+    let give = 1;
+    const sh = Math.sin(st.heading), ch = Math.cos(st.heading), vx = sh * st.speed, vz = ch * st.speed;
     for (const u of this.game.units) {
-      if (u === this) continue;
-      const ux = u.st.x - st.x, uz = u.st.z - st.z;
-      const ud = Math.hypot(ux, uz);
-      if (ud < 14 && ud > 0.1) {
-        const ahead = (ux * Math.sin(st.heading) + uz * Math.cos(st.heading)) / ud;
-        if (ahead > 0.5) want += Math.sign(ux * Math.cos(st.heading) - uz * Math.sin(st.heading)) * 0.6 * (1 - ud / 14);
-      }
+      if (u === this || !u.st) continue;
+      const ux = u.st.x - st.x, uz = u.st.z - st.z, ud = Math.hypot(ux, uz);
+      if (ud > 55 || ud < 0.1) continue;
+      const R = (this.spec.length + (u.spec ? u.spec.length : 6)) * 0.5 + 2.5;
+      const sp = u.alive ? u.st.speed : 0, ovx = Math.sin(u.st.heading) * sp, ovz = Math.cos(u.st.heading) * sp;
+      const rvx = ovx - vx, rvz = ovz - vz, rv2 = rvx * rvx + rvz * rvz;
+      const tc = rv2 > 0.01 ? clamp(-(ux * rvx + uz * rvz) / rv2, 0, 5) : 0;
+      const miss = Math.hypot(ux + rvx * tc, uz + rvz * tc), ahead = (ux * sh + uz * ch) / ud;
+      if (miss > R || ahead < -0.2) continue;
+      const urg = (1 - miss / R) * clamp(1.2 - tc / 5, 0.2, 1);
+      const headOn = ahead > 0.6 && Math.cos(u.st.heading - st.heading) < -0.5 && sp > 0.5;
+      const side = ux * ch - uz * sh; // which side of our line it's on
+      want += (headOn ? 0.55 : -Math.sign(side || 1) * 0.8) * urg; // (want grows toward +side: away is minus)
+      if (ahead > 0.3) give = Math.min(give, clamp((ud - R * 0.8) / (R * 1.5), 0, 1) + (headOn ? 0.3 : 0));
     }
     const err = wrap(want - st.heading);
     this.input.steer = clamp(-err * 2.2, -1, 1);
     const slow = d < arrive * 3 ? clamp(d / (arrive * 3), 0.15, 1) : 1;
-    this.input.throttle = d < arrive ? 0 : speed * slow * caution * clamp(1 - Math.abs(err) / 1.4, 0, 1);
+    this.input.throttle = d < arrive ? 0 : speed * slow * caution * give * clamp(1 - Math.abs(err) / 1.4, 0, 1);
     this.input.brake = d < arrive;
     return d;
+  }
+
+  /** Where to steer for dest: dest itself when the way there is clear, or else the next point of a
+   *  route planned round what's in the way (pathing.js). Returns { x, z, goal, through, wait }:
+   *  goal is dest moved off anything it can't stand on; through, a point to drive on past; wait,
+   *  hold short of a bridge another vehicle is on, coming the other way. */
+  nav(dest, dt) {
+    const g = this.game, st = this.st, ai = this.ai;
+    const P = g.pather ||= new Pather(g);
+    if (P.at !== g.time) { P.at = g.time; P.tick(); }
+    // the goal: dest, or the nearest spot a vehicle can stand if dest is in a house or the river
+    if (!ai.goal || Math.hypot(ai.goal.dx - dest.x, ai.goal.dz - dest.z) > 3) {
+      const f = P.nearestFree(dest.x, dest.z, 6) || dest;
+      ai.goal = { x: f.x, z: f.z, dx: dest.x, dz: dest.z };
+    }
+    const goal = ai.goal, d = Math.hypot(goal.x - st.x, goal.z - st.z);
+    const plain = { x: goal.x, z: goal.z, goal };
+    if (d < 15) { ai.route = null; return plain; }
+    // now and then: is the straight way clear? and can we cut past the route's next point?
+    let R = ai.route;
+    if ((ai.lineT = (ai.lineT ?? 0) - dt) <= 0) {
+      ai.lineT = 0.7 + Math.random() * 0.3;
+      ai.lineOk = d < PATH.straight && P.clearLine(st.x, st.z, goal.x, goal.z);
+      if (R && R.pts.length > 1 && !R.pts[0].bridge && P.clearLine(st.x, st.z, R.pts[1].x, R.pts[1].z)) R.pts.shift();
+    }
+    if (ai.lineOk) { ai.route = null; return plain; }
+    const stale = R && (Math.hypot(R.gx - goal.x, R.gz - goal.z) > 20 || g.time > R.until);
+    if ((!R || stale) && P.budget > 0 && g.time - (ai.planAt ?? -9) > 1.5) {
+      P.budget--; ai.planAt = g.time;
+      const p = P.plan(st.x, st.z, goal.x, goal.z);
+      R = ai.route = p && p.pts.length ? { pts: p.pts, gx: goal.x, gz: goal.z, until: g.time + (p.found ? 14 : 4) } : null;
+    }
+    if (!R) return plain;
+    while (R.pts.length > 1 && Math.hypot(R.pts[0].x - st.x, R.pts[0].z - st.z) < (R.pts[0].bridge ? 5 : 7)) R.pts.shift();
+    const n = R.pts[0];
+    if (R.pts.length === 1 && Math.hypot(n.x - goal.x, n.z - goal.z) < 1) return plain;
+    // a bridge is one way at a time: hold short while another vehicle on it comes the other way
+    if (n.bridge) {
+      const b = n.bridge, me = bridgeLocal(b, st.x, st.z), dir = -Math.sign(me.s);
+      if (Math.abs(me.s) > b.half + 6) {
+        for (const u of g.units) {
+          if (u === this || !u.alive) continue;
+          const q = bridgeLocal(b, u.st.x, u.st.z);
+          if (Math.abs(q.t) > b.width || Math.abs(q.s) > b.half + 8) continue;
+          const along = (Math.sin(u.st.heading) * b.dx + Math.cos(u.st.heading) * b.dz) * u.st.speed;
+          if (along * dir < 1) return { x: n.x, z: n.z, goal, wait: true };
+        }
+      }
+    }
+    return { x: n.x, z: n.z, goal, through: true };
   }
 
   face(heading) {
@@ -477,11 +541,18 @@ export class Unit {
     if (this.side === 'blue') {
       if (this.tactics(dt)) return;
       if (this.dest) {
-        const d = Math.hypot(this.dest.x - this.st.x, this.dest.z - this.st.z);
-        if (d > 7) this.steerTo(this.dest.x, this.dest.z, this.dest.speed ?? 0.7, 6);
+        const go = this.nav(this.dest, dt), goal = go.goal;
+        const d = Math.hypot(goal.x - this.st.x, goal.z - this.st.z);
+        if (go.wait) { this.input.throttle = 0; this.input.brake = true; this.face(Math.atan2(go.x - this.st.x, go.z - this.st.z)); this.input.throttle = 0; }
+        else if (d > 7) this.steerTo(go.x, go.z, this.dest.speed ?? 0.7, go.through ? 0 : 6, !!go.through);
         else if (this.dest.heading !== undefined) this.face(this.dest.heading);
         else { this.input.throttle = 0; this.input.steer = 0; }
-      } else { this.input.throttle = 0; this.input.steer = 0; this.input.brake = true; }
+        // the throttle open and going nowhere (hung up on a corner, a wreck, a tree stump): back
+        // off, turning, and plan the way afresh
+        const ai = this.ai;
+        ai.stuckT = this.input.throttle > 0.15 && Math.abs(this.st.speed) < 0.4 && Math.abs(this.st.yawRate || 0) < 0.05 ? (ai.stuckT || 0) + dt : 0;
+        if (ai.stuckT > 3) { ai.stuckT = 0; ai.backT = 2; ai.backSteer = Math.random() < 0.5 ? -1 : 1; ai.route = null; ai.planAt = -9; ai.lineT = 0; }
+      } else { this.input.throttle = 0; this.input.steer = 0; this.input.brake = true; this.ai.route = null; }
       return;
     }
     // the enemy's tanks shoot and scoot too: after a couple of rounds from one place they slip to
