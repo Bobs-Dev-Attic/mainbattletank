@@ -113,14 +113,14 @@ is still what plays for the old use, but the new weapon only sounds like it unti
 | `fuse_hiss` | 0.74.0 | nothing | ✅ recorded |
 | `vo_charge_set` | 0.74.0 | nothing (silent, the words show on screen) | ✅ recorded |
 | `vo_sappers` | 0.74.0 | nothing (silent, the words show on screen) | ✅ recorded |
-| `moped_horn` | 0.72.4 | nothing | needs a recording |
-| `moped_pass` | 0.72.4 | nothing | needs a recording |
+| `moped_horn` | 0.72.4 | nothing | ✅ recorded |
+| `moped_pass` | 0.72.4 | nothing | ✅ recorded |
 | `bike_bell` | 0.72.4 | nothing | ✅ recorded |
-| `market_chatter` | 0.72.4 | nothing | needs a recording |
+| `market_chatter` | 0.72.4 | nothing | ✅ recorded |
 | `stall_crush` | 0.72.4 | `crush` | needs a recording |
 | `plank_break` | 0.72.4 | `crush` | needs a recording |
 | `rope_snap` | 0.72.4 | nothing | needs a recording |
-| `metal_crunch` | 0.72.4 | `impact_ground` | needs a recording |
+| `metal_crunch` | 0.72.4 | `impact_ground` | ✅ recorded |
 | `big_splash` | 0.72.4 | `water_splash` | ✅ recorded |
 | `bridge_fall` | 0.72.4 | `collapse` | ✅ recorded |
 | `bridge_creak` | 0.72.4 | nothing | ✅ recorded |
@@ -146,17 +146,17 @@ is still what plays for the old use, but the new weapon only sounds like it unti
 | `train_horn` | 0.40.0 | nothing | needs a recording |
 | `part_break` | 0.41.0 | `ricochet` | needs a recording |
 | `thunder_roll` | 0.27.0 | `wind` | needs a recording |
-| `ice_crack` | 0.37.0 | `crush` | needs a recording |
+| `ice_crack` | 0.37.0 | `crush` | ✅ recorded |
 | `thunder_crack` | 0.27.0 | `explosion_big` | needs a recording |
 | `rain` | 0.27.0 | `wind` | needs a recording |
 | `vo_af_contact` | 0.25.0 | nothing (silent, the words show on screen) | ✅ recorded |
 | `vo_hind_missile` | 0.25.0 | nothing (silent, the words show on screen) | ✅ recorded |
 | `vo_hind_down` | 0.25.0 | nothing (silent, the words show on screen) | ✅ recorded |
 | `vo_hind_inbound` | 0.25.0 | nothing (silent, the words show on screen) | ✅ recorded |
-| `missile_warning` | 0.25.0 | nothing | needs a recording |
-| `hind_crash` | 0.25.0 | `explosion_big` | needs a recording |
-| `hind_rockets` | 0.25.0 | `rpg_launch` | needs a recording |
-| `hind_rotor` | 0.25.0 | `heli_rotor` | needs a recording |
+| `missile_warning` | 0.25.0 | nothing | ✅ recorded |
+| `hind_crash` | 0.25.0 | `explosion_big` | ✅ recorded |
+| `hind_rockets` | 0.25.0 | `rpg_launch` | ✅ recorded |
+| `hind_rotor` | 0.25.0 | `heli_rotor` | ✅ recorded |
 | `vo_pass_more` | 0.24.0 | nothing (silent, the words show on screen) | ✅ recorded |
 | `vo_pass_contact` | 0.24.0 | nothing (silent, the words show on screen) | ✅ recorded |
 | `vo_bridge_held` | 0.24.0 | nothing (silent, the words show on screen) | ✅ recorded |
@@ -168,10 +168,10 @@ is still what plays for the old use, but the new weapon only sounds like it unti
 | `vo_mlrs_ack` | 0.24.0 | nothing (silent, the words show on screen) | ✅ recorded |
 | `vo_mlrs_request` | 0.24.0 | nothing (silent, the words show on screen) | ✅ recorded |
 | `bomb_blast` | 0.24.0 | `explosion_big` | ✅ recorded |
-| `m230_shot` | 0.24.0 | `autocannon` | needs a recording |
+| `m230_shot` | 0.24.0 | `autocannon` | ✅ recorded |
 | `zu23_shot` | 0.24.0 | `autocannon` | needs a recording |
 | `atgm_launch` | 0.24.0 | `rpg_launch` | ✅ recorded |
-| `mlrs_launch` | 0.24.0 | `rpg_launch` | needs a recording |
+| `mlrs_launch` | 0.24.0 | `rpg_launch` | ✅ recorded |
 | `cow_moo` | 0.55.0 | nothing | ✅ recorded |
 | `smoke_launch` | 0.61.0 | nothing | needs a recording |
 | `flare_pop` | 0.50.0 | nothing | ✅ recorded |
@@ -227,7 +227,7 @@ is still what plays for the old use, but the new weapon only sounds like it unti
 | `glass_break` | one-shot | 1.2 s | ✅ glass_break_01.mp3, glass_break_02.mp3, glass_break_03.mp3, glass_break_04.mp3, glass_break_05.mp3 | window pane shattering, sharp crash of breaking glass then shards tinkling onto a hard floor, close, outdoors |
 | `shell_incoming` | one-shot | 1.4 s | ✅ shell_incoming_01.mp3, shell_incoming_02.mp3, shell_incoming_03.mp3, shell_incoming_04.mp3, shell_incoming_05.mp3 | artillery shell incoming, falling whistle rising in pitch and loudness, ends abruptly just before impact, outdoors, no explosion |
 | `gau8` | one-shot | 3 s | ✅ gau8_01.mp3, gau8_02.mp3, gau8_03.mp3, gau8_04.mp3, gau8_05.mp3, gau8_06.mp3, gau8_07.mp3, gau8_08.mp3 | A-10 Warthog GAU-8 Avenger 30mm rotary cannon firing a two second burst, a deep continuous tearing BRRRT, heard from a distance on the ground, with echo rolling across hills |
-| `heli_rotor` | one-shot | 4 s | ✅ heli_rotor_01.mp3, heli_rotor_02.mp3, heli_rotor_03.mp3, heli_rotor_04.mp3, heli_rotor_05.mp3 | AH-64 Apache attack helicopter hovering at a distance, deep rhythmic rotor blade thump and turbine whine, steady, outdoors, no doppler |
+| `heli_rotor` | one-shot | 4 s | ✅ heli_rotor_01.mp3, heli_rotor_02.mp3, heli_rotor_03.mp3, heli_rotor_04.mp3, heli_rotor_05.mp3, heli_rotor_06.mp3 | AH-64 Apache attack helicopter hovering at a distance, deep rhythmic rotor blade thump and turbine whine, steady, outdoors, no doppler |
 | `jet_pass` | one-shot | 8 s | ✅ jet_pass_01.mp3, jet_pass_02.mp3, jet_pass_03.mp3, jet_pass_04.mp3, jet_pass_05.mp3 | A-10 Warthog jet low pass overhead, rising turbofan whine and roar, doppler shift as it passes, fading away, outdoors, desert |
 | `collapse` | one-shot | 4 s | ✅ collapse_01.mp3, collapse_02.mp3, collapse_03.mp3, collapse_04.mp3, collapse_05.mp3 | mud brick building collapsing, rubble crumbling, dust, wooden beams breaking |
 | `crush` | one-shot | 1.5 s | ✅ crush_01.mp3, crush_02.mp3, crush_03.mp3, crush_04.mp3, crush_05.mp3 | heavy tank crushing a wall and bushes, cracking wood, breaking bricks |
@@ -343,10 +343,10 @@ is still what plays for the old use, but the new weapon only sounds like it unti
 | `vo_apache_off` | voice | 3 s | ✅ vo_apache_off_01.mp3, vo_apache_off_02.mp3, vo_apache_off_03.mp3, vo_apache_off_04.mp3, vo_apache_off_05.mp3 | Apache helicopter pilot on radio, rotor noise behind him: "Longbow is Winchester. Returning to rearm." |
 | `vo_apache_ready` | voice | 2.5 s | ✅ vo_apache_ready_06.mp3, vo_apache_ready_07.mp3, vo_apache_ready_08.mp3, vo_apache_ready_09.mp3, vo_apache_ready_10.mp3 | operations officer on military radio: "Longbow back on station, ready for tasking." |
 | `vo_air_wait` | voice | 2.5 s | ✅ vo_air_wait_01.mp3, vo_air_wait_02.mp3, vo_air_wait_03.mp3, vo_air_wait_04.mp3 | operations officer on military radio: "Negative, no air available. Wait one." |
-| `mlrs_launch` | one-shot | 4 s | placeholder | M270 MLRS rocket launcher firing a ripple salvo of twelve rockets, a rolling series of deep whooshing roars and cracks, each rocket rushing away, long echo across open ground, heard from a few hundred metres |
+| `mlrs_launch` | one-shot | 4 s | ✅ mlrs_launch_01.mp3, mlrs_launch_02.mp3, mlrs_launch_03.mp3, mlrs_launch_04.mp3, mlrs_launch_05.mp3 | M270 MLRS rocket launcher firing a ripple salvo of twelve rockets, a rolling series of deep whooshing roars and cracks, each rocket rushing away, long echo across open ground, heard from a few hundred metres |
 | `atgm_launch` | one-shot | 2.5 s | ✅ atgm_launch_01.mp3, atgm_launch_02.mp3, atgm_launch_03.mp3, atgm_launch_04.mp3, atgm_launch_05.mp3 | anti-tank guided missile launching from a helicopter, a sharp pop then a hissing rocket motor rushing away into the distance, outdoors |
 | `zu23_shot` | one-shot | 0.6 s | placeholder | single shot of a ZU-23-2 twin 23mm anti-aircraft gun firing at ground targets, sharp, fast and hard, a double crack, outdoors, medium distance |
-| `m230_shot` | one-shot | 0.5 s | placeholder | single shot of the 30mm M230 chain gun on an Apache helicopter, a hard thudding bang, outdoors, medium distance |
+| `m230_shot` | one-shot | 0.5 s | ✅ m230_shot_01.mp3, m230_shot_02.mp3, m230_shot_03.mp3, m230_shot_04.mp3, m230_shot_05.mp3 | single shot of the 30mm M230 chain gun on an Apache helicopter, a hard thudding bang, outdoors, medium distance |
 | `bomb_blast` | one-shot | 7 s | ✅ bomb_blast_01.mp3, bomb_blast_02.mp3, bomb_blast_03.mp3, bomb_blast_04.mp3, bomb_blast_05.mp3 | enormous explosion of a 2,000 pound laser-guided bomb, a deep thunderous blast and shock wave, rolling roar, rubble and debris raining down for seconds, heard from half a kilometre |
 | `vo_mlrs_request` | voice | 3.5 s | ✅ vo_mlrs_request_06.mp3, vo_mlrs_request_07.mp3, vo_mlrs_request_08.mp3, vo_mlrs_request_09.mp3, vo_mlrs_request_10.mp3 | tank commander on military radio: "Thunder, Red One. Fire mission, target marked by laser, over." |
 | `vo_mlrs_ack` | voice | 3 s | ✅ vo_mlrs_ack_06.mp3, vo_mlrs_ack_07.mp3, vo_mlrs_ack_08.mp3, vo_mlrs_ack_09.mp3, vo_mlrs_ack_10.mp3 | rocket artillery radio operator on military radio, flat and calm: "Red One, Thunder. Fire mission, copy. Stand by." |
@@ -358,17 +358,17 @@ is still what plays for the old use, but the new weapon only sounds like it unti
 | `vo_bridge_held` | voice | 3 s | ✅ vo_bridge_held_01.mp3, vo_bridge_held_02.mp3, vo_bridge_held_03.mp3, vo_bridge_held_04.mp3, vo_bridge_held_05.mp3 | male US Army officer on military radio, relieved: "The bridge is ours. Well done, Sabre." |
 | `vo_pass_contact` | voice | 3 s | ✅ vo_pass_contact_01.mp3, vo_pass_contact_02.mp3, vo_pass_contact_03.mp3, vo_pass_contact_04.mp3, vo_pass_contact_05.mp3 | male soldier on military radio, urgent: "Column in the pass! Hold the choke point!", radio filter |
 | `vo_pass_more` | voice | 2.5 s | ✅ vo_pass_more_01.mp3, vo_pass_more_02.mp3, vo_pass_more_03.mp3, vo_pass_more_04.mp3, vo_pass_more_05.mp3 | male soldier on military radio, urgent: "More vehicles behind them, coming up the pass!", radio filter |
-| `hind_rotor` | one-shot | 4 s | placeholder | Soviet Mi-24 Hind attack helicopter flying low past, heavy slow rotor blade thump and a whining turbine, closer and louder than a distant Apache, outdoors |
-| `hind_rockets` | one-shot | 3 s | placeholder | S-8 rocket pod on a helicopter firing a salvo of twenty unguided rockets, a ripping rolling whoosh of rocket motors, outdoors, close then fading |
-| `hind_crash` | one-shot | 6 s | placeholder | a helicopter hit and crashing: a whining engine and failing rotor, then the tearing crash of the rotor blades striking the ground, a heavy impact and a burst of fire, debris scattering, outdoors, close |
-| `missile_warning` | one-shot | 2 s | placeholder | tank missile launch warning alarm, a rapid urgent electronic beeping, intercom, short |
+| `hind_rotor` | one-shot | 4 s | ✅ hind_rotor_01.mp3, hind_rotor_02.mp3, hind_rotor_03.mp3, hind_rotor_04.mp3, hind_rotor_05.mp3 | Soviet Mi-24 Hind attack helicopter flying low past, heavy slow rotor blade thump and a whining turbine, closer and louder than a distant Apache, outdoors |
+| `hind_rockets` | one-shot | 3 s | ✅ hind_rockets_01.mp3, hind_rockets_02.mp3, hind_rockets_03.mp3, hind_rockets_04.mp3, hind_rockets_05.mp3 | S-8 rocket pod on a helicopter firing a salvo of twenty unguided rockets, a ripping rolling whoosh of rocket motors, outdoors, close then fading |
+| `hind_crash` | one-shot | 6 s | ✅ hind_crash_01.mp3, hind_crash_02.mp3, hind_crash_03.mp3, hind_crash_04.mp3, hind_crash_05.mp3 | a helicopter hit and crashing: a whining engine and failing rotor, then the tearing crash of the rotor blades striking the ground, a heavy impact and a burst of fire, debris scattering, outdoors, close |
+| `missile_warning` | one-shot | 2 s | ✅ missile_warning_01.mp3, missile_warning_02.mp3, missile_warning_03.mp3, missile_warning_04.mp3, missile_warning_05.mp3 | tank missile launch warning alarm, a rapid urgent electronic beeping, intercom, short |
 | `vo_hind_inbound` | voice | 3 s | ✅ vo_hind_inbound_01.mp3, vo_hind_inbound_02.mp3, vo_hind_inbound_03.mp3, vo_hind_inbound_04.mp3, vo_hind_inbound_05.mp3 | male soldier on military radio, urgent: "Helicopters! Hinds inbound, low and fast!", radio filter |
 | `vo_hind_down` | voice | 2 s | ✅ vo_hind_down_01.mp3, vo_hind_down_02.mp3, vo_hind_down_03.mp3, vo_hind_down_04.mp3, vo_hind_down_05.mp3 | male soldier on military radio, elated: "Hind down! Splash one!", radio filter |
 | `vo_hind_missile` | voice | 2 s | ✅ vo_hind_missile_01.mp3, vo_hind_missile_02.mp3, vo_hind_missile_03.mp3, vo_hind_missile_04.mp3, vo_hind_missile_05.mp3 | tank commander on intercom, sharp: "Missile launch! Missile launch! Break left!" |
 | `vo_af_contact` | voice | 3 s | ✅ vo_af_contact_01.mp3, vo_af_contact_02.mp3, vo_af_contact_03.mp3, vo_af_contact_04.mp3, vo_af_contact_05.mp3 | male soldier on military radio, urgent: "Contact! Soviet armour in the valley!", radio filter |
 | `rain` | loop | 10 s | placeholder | steady heavy rain falling on a tank hull and wet ground, hiss of drops, patter on steel, no thunder, seamless loop |
 | `thunder_crack` | one-shot | 5 s | placeholder | a close lightning strike: a sharp tearing crack and a huge thunderclap, then a long deep rolling rumble across an open valley |
-| `ice_crack` | one-shot | 2 s | placeholder | ice on a frozen river cracking and giving way under a heavy tank: a sharp groaning crack that runs away across the surface, then a heavy splash and plates of ice grinding together |
+| `ice_crack` | one-shot | 2 s | ✅ ice_crack_01.mp3, ice_crack_02.mp3, ice_crack_03.mp3, ice_crack_04.mp3, ice_crack_05.mp3 | ice on a frozen river cracking and giving way under a heavy tank: a sharp groaning crack that runs away across the surface, then a heavy splash and plates of ice grinding together |
 | `thunder_roll` | one-shot | 8 s | placeholder | distant thunder, a long low rolling rumble that swells and fades over several seconds, heavy storm, far away |
 | `part_break` | one-shot | 1.2 s | placeholder | a piece of armour skirt or stowage box torn off a tank by a hit: a hard metallic clang, a rending tear of thin steel and the clatter of it tumbling over the ground |
 | `train_horn` | one-shot | 4 s | placeholder | a freight locomotive air horn: two long deep blasts and a short one, a loud two-tone chord, outdoors, echoing across open ground |
@@ -394,14 +394,14 @@ is still what plays for the old use, but the new weapon only sounds like it unti
 | `bridge_creak` | one-shot | 3 s | ✅ bridge_creak_01.mp3, bridge_creak_02.mp3, bridge_creak_03.mp3, bridge_creak_04.mp3, bridge_creak_05.mp3 | a damaged old stone arch bridge groaning under strain, deep grinding of masonry, stones cracking and shifting, grit trickling, outdoors, close |
 | `bridge_fall` | one-shot | 6 s | ✅ bridge_fall_01.mp3, bridge_fall_02.mp3, bridge_fall_03.mp3, bridge_fall_04.mp3, bridge_fall_05.mp3 | a stone bridge span collapsing into a river, a thunderous crack, huge blocks of masonry tumbling and crashing into deep water, enormous splashes, rumble fading, outdoors |
 | `big_splash` | one-shot | 2 s | ✅ big_splash_01.mp3, big_splash_02.mp3, big_splash_03.mp3, big_splash_04.mp3, big_splash_05.mp3 | a huge heavy object plunging into a river, deep whoomp of water, big splash and spray falling back, outdoors, close |
-| `metal_crunch` | one-shot | 2 s | placeholder | a heavy armoured vehicle crashing down onto rocks after a fall, deep metal crunch and slam, steel groaning, water sloshing, close |
+| `metal_crunch` | one-shot | 2 s | ✅ metal_crunch_01.mp3, metal_crunch_02.mp3, metal_crunch_03.mp3, metal_crunch_04.mp3, metal_crunch_05.mp3 | a heavy armoured vehicle crashing down onto rocks after a fall, deep metal crunch and slam, steel groaning, water sloshing, close |
 | `rope_snap` | one-shot | 1 s | placeholder | a thick hemp rope snapping under load, a sharp twang and whip crack, then creaking wood, outdoors, close |
 | `plank_break` | one-shot | 1 s | placeholder | a wooden plank splintering and breaking, sharp crack of dry timber, splinters, outdoors, close |
 | `stall_crush` | one-shot | 2 s | placeholder | a market stall smashed flat by a vehicle: wooden poles snapping, canvas tearing, crates and fruit and pots spilling and clattering onto the street, close |
-| `market_chatter` | one-shot | 6 s | placeholder | a busy open-air market in a small town, many voices talking and haggling, vendors calling out, no clear words, footsteps, a few clinks, outdoors |
+| `market_chatter` | one-shot | 6 s | ✅ market_chatter_01.mp3, market_chatter_02.mp3, market_chatter_03.mp3, market_chatter_04.mp3, market_chatter_05.mp3 | a busy open-air market in a small town, many voices talking and haggling, vendors calling out, no clear words, footsteps, a few clinks, outdoors |
 | `bike_bell` | one-shot | 1 s | ✅ bike_bell_01.mp3, bike_bell_02.mp3, bike_bell_03.mp3, bike_bell_04.mp3, bike_bell_05.mp3 | an old bicycle bell ringing twice, bright ding-ding, outdoors in a street, close |
-| `moped_pass` | one-shot | 3 s | placeholder | a small two-stroke motorbike buzzing past in a town street, nasal rasping engine, doppler as it goes by, outdoors |
-| `moped_horn` | one-shot | 0.8 s | placeholder | a small motorbike horn, a thin nasal beep beep, outdoors, close |
+| `moped_pass` | one-shot | 3 s | ✅ moped_pass_01.mp3, moped_pass_02.mp3, moped_pass_03.mp3, moped_pass_04.mp3, moped_pass_05.mp3 | a small two-stroke motorbike buzzing past in a town street, nasal rasping engine, doppler as it goes by, outdoors |
+| `moped_horn` | one-shot | 0.8 s | ✅ moped_horn_01.mp3, moped_horn_02.mp3, moped_horn_03.mp3, moped_horn_04.mp3, moped_horn_05.mp3 | a small motorbike horn, a thin nasal beep beep, outdoors, close |
 | `vo_sappers` | voice | 2.5 s | ✅ vo_sappers_01.mp3, vo_sappers_02.mp3, vo_sappers_03.mp3, vo_sappers_04.mp3, vo_sappers_05.mp3 | male soldier on military radio, urgent: "Sappers on the bridge! They're going to blow it!", radio filter |
 | `vo_charge_set` | voice | 2.5 s | ✅ vo_charge_set_01.mp3, vo_charge_set_02.mp3, vo_charge_set_03.mp3, vo_charge_set_04.mp3, vo_charge_set_05.mp3 | male soldier on military radio, alarmed: "Charge is set on the bridge! Hit it, or get clear!", radio filter |
 | `fuse_hiss` | one-shot | 2 s | ✅ fuse_hiss_01.mp3, fuse_hiss_02.mp3, fuse_hiss_03.mp3, fuse_hiss_04.mp3, fuse_hiss_05.mp3 | a demolition time fuse lit: a sharp click and pop, then a fizzing, sputtering hiss of burning safety fuse, close, outdoors |
