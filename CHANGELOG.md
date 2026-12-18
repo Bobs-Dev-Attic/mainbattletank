@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.83.3
+- Listeners in the street now answer out loud, in a man's and a woman's voice, in Somali, Bosnian,
+  Albanian and Iraqi Arabic, with five takes of each: "Really?", "That's right", "God willing" and
+  "No way!". The chit-chat in the street is now fully spoken.
+- A few of the quieter replies have been brought up to match the rest.
+
 ## 0.83.2
 - The people in the street now talk out loud. Their chit-chat is recorded in Somali, Bosnian,
   Albanian and Iraqi Arabic, with five takes of each line so the same words don't come round too

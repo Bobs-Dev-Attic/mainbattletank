@@ -115,38 +115,38 @@ is still what plays for the old use, but the new weapon only sounds like it unti
 | `vo_bearing_010` | 0.75.1 | nothing (silent, the words show on screen) | ✅ recorded |
 | `vo_bearing_005` | 0.75.1 | nothing (silent, the words show on screen) | ✅ recorded |
 | `vo_bearing_000` | 0.75.1 | nothing (silent, the words show on screen) | ✅ recorded |
-| `civ_reply_d_f_ar` | 0.81.0 | nothing (silent, the words show on screen) | needs a recording |
-| `civ_reply_d_f_sq` | 0.81.0 | nothing (silent, the words show on screen) | needs a recording |
-| `civ_reply_d_f_bs` | 0.81.0 | nothing (silent, the words show on screen) | needs a recording |
-| `civ_reply_d_f_so` | 0.81.0 | nothing (silent, the words show on screen) | needs a recording |
-| `civ_reply_d_m_ar` | 0.81.0 | nothing (silent, the words show on screen) | needs a recording |
-| `civ_reply_d_m_sq` | 0.81.0 | nothing (silent, the words show on screen) | needs a recording |
-| `civ_reply_d_m_bs` | 0.81.0 | nothing (silent, the words show on screen) | needs a recording |
-| `civ_reply_d_m_so` | 0.81.0 | nothing (silent, the words show on screen) | needs a recording |
-| `civ_reply_c_f_ar` | 0.81.0 | nothing (silent, the words show on screen) | needs a recording |
-| `civ_reply_c_f_sq` | 0.81.0 | nothing (silent, the words show on screen) | needs a recording |
-| `civ_reply_c_f_bs` | 0.81.0 | nothing (silent, the words show on screen) | needs a recording |
-| `civ_reply_c_f_so` | 0.81.0 | nothing (silent, the words show on screen) | needs a recording |
-| `civ_reply_c_m_ar` | 0.81.0 | nothing (silent, the words show on screen) | needs a recording |
-| `civ_reply_c_m_sq` | 0.81.0 | nothing (silent, the words show on screen) | needs a recording |
-| `civ_reply_c_m_bs` | 0.81.0 | nothing (silent, the words show on screen) | needs a recording |
-| `civ_reply_c_m_so` | 0.81.0 | nothing (silent, the words show on screen) | needs a recording |
-| `civ_reply_b_f_ar` | 0.81.0 | nothing (silent, the words show on screen) | needs a recording |
-| `civ_reply_b_f_sq` | 0.81.0 | nothing (silent, the words show on screen) | needs a recording |
-| `civ_reply_b_f_bs` | 0.81.0 | nothing (silent, the words show on screen) | needs a recording |
-| `civ_reply_b_f_so` | 0.81.0 | nothing (silent, the words show on screen) | needs a recording |
-| `civ_reply_b_m_ar` | 0.81.0 | nothing (silent, the words show on screen) | needs a recording |
-| `civ_reply_b_m_sq` | 0.81.0 | nothing (silent, the words show on screen) | needs a recording |
-| `civ_reply_b_m_bs` | 0.81.0 | nothing (silent, the words show on screen) | needs a recording |
-| `civ_reply_b_m_so` | 0.81.0 | nothing (silent, the words show on screen) | needs a recording |
-| `civ_reply_a_f_ar` | 0.81.0 | nothing (silent, the words show on screen) | needs a recording |
-| `civ_reply_a_f_sq` | 0.81.0 | nothing (silent, the words show on screen) | needs a recording |
-| `civ_reply_a_f_bs` | 0.81.0 | nothing (silent, the words show on screen) | needs a recording |
-| `civ_reply_a_f_so` | 0.81.0 | nothing (silent, the words show on screen) | needs a recording |
-| `civ_reply_a_m_ar` | 0.81.0 | nothing (silent, the words show on screen) | needs a recording |
-| `civ_reply_a_m_sq` | 0.81.0 | nothing (silent, the words show on screen) | needs a recording |
-| `civ_reply_a_m_bs` | 0.81.0 | nothing (silent, the words show on screen) | needs a recording |
-| `civ_reply_a_m_so` | 0.81.0 | nothing (silent, the words show on screen) | needs a recording |
+| `civ_reply_d_f_ar` | 0.81.0 | nothing (silent, the words show on screen) | ✅ recorded |
+| `civ_reply_d_f_sq` | 0.81.0 | nothing (silent, the words show on screen) | ✅ recorded |
+| `civ_reply_d_f_bs` | 0.81.0 | nothing (silent, the words show on screen) | ✅ recorded |
+| `civ_reply_d_f_so` | 0.81.0 | nothing (silent, the words show on screen) | ✅ recorded |
+| `civ_reply_d_m_ar` | 0.81.0 | nothing (silent, the words show on screen) | ✅ recorded |
+| `civ_reply_d_m_sq` | 0.81.0 | nothing (silent, the words show on screen) | ✅ recorded |
+| `civ_reply_d_m_bs` | 0.81.0 | nothing (silent, the words show on screen) | ✅ recorded |
+| `civ_reply_d_m_so` | 0.81.0 | nothing (silent, the words show on screen) | ✅ recorded |
+| `civ_reply_c_f_ar` | 0.81.0 | nothing (silent, the words show on screen) | ✅ recorded |
+| `civ_reply_c_f_sq` | 0.81.0 | nothing (silent, the words show on screen) | ✅ recorded |
+| `civ_reply_c_f_bs` | 0.81.0 | nothing (silent, the words show on screen) | ✅ recorded |
+| `civ_reply_c_f_so` | 0.81.0 | nothing (silent, the words show on screen) | ✅ recorded |
+| `civ_reply_c_m_ar` | 0.81.0 | nothing (silent, the words show on screen) | ✅ recorded |
+| `civ_reply_c_m_sq` | 0.81.0 | nothing (silent, the words show on screen) | ✅ recorded |
+| `civ_reply_c_m_bs` | 0.81.0 | nothing (silent, the words show on screen) | ✅ recorded |
+| `civ_reply_c_m_so` | 0.81.0 | nothing (silent, the words show on screen) | ✅ recorded |
+| `civ_reply_b_f_ar` | 0.81.0 | nothing (silent, the words show on screen) | ✅ recorded |
+| `civ_reply_b_f_sq` | 0.81.0 | nothing (silent, the words show on screen) | ✅ recorded |
+| `civ_reply_b_f_bs` | 0.81.0 | nothing (silent, the words show on screen) | ✅ recorded |
+| `civ_reply_b_f_so` | 0.81.0 | nothing (silent, the words show on screen) | ✅ recorded |
+| `civ_reply_b_m_ar` | 0.81.0 | nothing (silent, the words show on screen) | ✅ recorded |
+| `civ_reply_b_m_sq` | 0.81.0 | nothing (silent, the words show on screen) | ✅ recorded |
+| `civ_reply_b_m_bs` | 0.81.0 | nothing (silent, the words show on screen) | ✅ recorded |
+| `civ_reply_b_m_so` | 0.81.0 | nothing (silent, the words show on screen) | ✅ recorded |
+| `civ_reply_a_f_ar` | 0.81.0 | nothing (silent, the words show on screen) | ✅ recorded |
+| `civ_reply_a_f_sq` | 0.81.0 | nothing (silent, the words show on screen) | ✅ recorded |
+| `civ_reply_a_f_bs` | 0.81.0 | nothing (silent, the words show on screen) | ✅ recorded |
+| `civ_reply_a_f_so` | 0.81.0 | nothing (silent, the words show on screen) | ✅ recorded |
+| `civ_reply_a_m_ar` | 0.81.0 | nothing (silent, the words show on screen) | ✅ recorded |
+| `civ_reply_a_m_sq` | 0.81.0 | nothing (silent, the words show on screen) | ✅ recorded |
+| `civ_reply_a_m_bs` | 0.81.0 | nothing (silent, the words show on screen) | ✅ recorded |
+| `civ_reply_a_m_so` | 0.81.0 | nothing (silent, the words show on screen) | ✅ recorded |
 | `civ_chat_e_prayer_ar` | 0.81.0 | nothing (silent, the words show on screen) | ✅ recorded |
 | `civ_chat_e_prayer_sq` | 0.81.0 | nothing (silent, the words show on screen) | ✅ recorded |
 | `civ_chat_e_prayer_bs` | 0.81.0 | nothing (silent, the words show on screen) | ✅ recorded |
@@ -712,38 +712,38 @@ is still what plays for the old use, but the new weapon only sounds like it unti
 | `civ_chat_e_prayer_bs` | voice | 3 s | ✅ civ_chat_e_prayer_bs_01.mp3, civ_chat_e_prayer_bs_02.mp3, civ_chat_e_prayer_bs_03.mp3, civ_chat_e_prayer_bs_04.mp3, civ_chat_e_prayer_bs_05.mp3 | old man telling his friends it is time to pray, calm, speaking Bosnian: "Ezan je. Idem u džamiju.", outdoors, a city street |
 | `civ_chat_e_prayer_sq` | voice | 3 s | ✅ civ_chat_e_prayer_sq_01.mp3, civ_chat_e_prayer_sq_02.mp3, civ_chat_e_prayer_sq_03.mp3, civ_chat_e_prayer_sq_04.mp3, civ_chat_e_prayer_sq_05.mp3 | old man telling his friends it is time to pray, calm, speaking Albanian: "Po thërret ezani. Po shkoj në xhami.", outdoors, a city street |
 | `civ_chat_e_prayer_ar` | voice | 3 s | ✅ civ_chat_e_prayer_ar_01.mp3, civ_chat_e_prayer_ar_02.mp3, civ_chat_e_prayer_ar_03.mp3, civ_chat_e_prayer_ar_04.mp3, civ_chat_e_prayer_ar_05.mp3 | old man telling his friends it is time to pray, calm, speaking Iraqi Arabic: "Hadha il-adhaan. Khalli nruuh nsalli.", outdoors, a city street |
-| `civ_reply_a_m_so` | voice | 1.2 s | placeholder | man answering a neighbour in conversation, surprised, “really?”, speaking Somali: "Run miyaa?", outdoors, a city street |
-| `civ_reply_a_m_bs` | voice | 1.2 s | placeholder | man answering a neighbour in conversation, surprised, “really?”, speaking Bosnian: "Stvarno?", outdoors, a city street |
-| `civ_reply_a_m_sq` | voice | 1.2 s | placeholder | man answering a neighbour in conversation, surprised, “really?”, speaking Albanian: "Vërtet?", outdoors, a city street |
-| `civ_reply_a_m_ar` | voice | 1.2 s | placeholder | man answering a neighbour in conversation, surprised, “really?”, speaking Iraqi Arabic: "Sudug?", outdoors, a city street |
-| `civ_reply_a_f_so` | voice | 1.2 s | placeholder | woman answering a neighbour in conversation, surprised, “really?”, speaking Somali: "Run miyaa?", outdoors, a city street |
-| `civ_reply_a_f_bs` | voice | 1.2 s | placeholder | woman answering a neighbour in conversation, surprised, “really?”, speaking Bosnian: "Stvarno?", outdoors, a city street |
-| `civ_reply_a_f_sq` | voice | 1.2 s | placeholder | woman answering a neighbour in conversation, surprised, “really?”, speaking Albanian: "Vërtet?", outdoors, a city street |
-| `civ_reply_a_f_ar` | voice | 1.2 s | placeholder | woman answering a neighbour in conversation, surprised, “really?”, speaking Iraqi Arabic: "Sudug?", outdoors, a city street |
-| `civ_reply_b_m_so` | voice | 1.5 s | placeholder | man answering a neighbour in conversation, agreeing, nodding, speaking Somali: "Haa, haa. Run baad sheegtay.", outdoors, a city street |
-| `civ_reply_b_m_bs` | voice | 1.5 s | placeholder | man answering a neighbour in conversation, agreeing, nodding, speaking Bosnian: "Tako je, tako je.", outdoors, a city street |
-| `civ_reply_b_m_sq` | voice | 1.5 s | placeholder | man answering a neighbour in conversation, agreeing, nodding, speaking Albanian: "Ashtu është, ashtu.", outdoors, a city street |
-| `civ_reply_b_m_ar` | voice | 1.5 s | placeholder | man answering a neighbour in conversation, agreeing, nodding, speaking Iraqi Arabic: "Ee, sahh, sahh.", outdoors, a city street |
-| `civ_reply_b_f_so` | voice | 1.5 s | placeholder | woman answering a neighbour in conversation, agreeing, nodding, speaking Somali: "Haa, haa. Run baad sheegtay.", outdoors, a city street |
-| `civ_reply_b_f_bs` | voice | 1.5 s | placeholder | woman answering a neighbour in conversation, agreeing, nodding, speaking Bosnian: "Tako je, tako je.", outdoors, a city street |
-| `civ_reply_b_f_sq` | voice | 1.5 s | placeholder | woman answering a neighbour in conversation, agreeing, nodding, speaking Albanian: "Ashtu është, ashtu.", outdoors, a city street |
-| `civ_reply_b_f_ar` | voice | 1.5 s | placeholder | woman answering a neighbour in conversation, agreeing, nodding, speaking Iraqi Arabic: "Ee, sahh, sahh.", outdoors, a city street |
-| `civ_reply_c_m_so` | voice | 1.2 s | placeholder | man answering a neighbour in conversation, hopeful, a sigh, speaking Somali: "Inshallah.", outdoors, a city street |
-| `civ_reply_c_m_bs` | voice | 1.2 s | placeholder | man answering a neighbour in conversation, hopeful, a sigh, speaking Bosnian: "Ako Bog da.", outdoors, a city street |
-| `civ_reply_c_m_sq` | voice | 1.2 s | placeholder | man answering a neighbour in conversation, hopeful, a sigh, speaking Albanian: "Në dashtë Zoti.", outdoors, a city street |
-| `civ_reply_c_m_ar` | voice | 1.2 s | placeholder | man answering a neighbour in conversation, hopeful, a sigh, speaking Iraqi Arabic: "Inshallah.", outdoors, a city street |
-| `civ_reply_c_f_so` | voice | 1.2 s | placeholder | woman answering a neighbour in conversation, hopeful, a sigh, speaking Somali: "Inshallah.", outdoors, a city street |
-| `civ_reply_c_f_bs` | voice | 1.2 s | placeholder | woman answering a neighbour in conversation, hopeful, a sigh, speaking Bosnian: "Ako Bog da.", outdoors, a city street |
-| `civ_reply_c_f_sq` | voice | 1.2 s | placeholder | woman answering a neighbour in conversation, hopeful, a sigh, speaking Albanian: "Në dashtë Zoti.", outdoors, a city street |
-| `civ_reply_c_f_ar` | voice | 1.2 s | placeholder | woman answering a neighbour in conversation, hopeful, a sigh, speaking Iraqi Arabic: "Inshallah.", outdoors, a city street |
-| `civ_reply_d_m_so` | voice | 1.2 s | placeholder | man answering a neighbour in conversation, amazed, “no way!”, speaking Somali: "Maya! Ha i sheegin!", outdoors, a city street |
-| `civ_reply_d_m_bs` | voice | 1.2 s | placeholder | man answering a neighbour in conversation, amazed, “no way!”, speaking Bosnian: "Ma, nemoj!", outdoors, a city street |
-| `civ_reply_d_m_sq` | voice | 1.2 s | placeholder | man answering a neighbour in conversation, amazed, “no way!”, speaking Albanian: "Mos e thuaj!", outdoors, a city street |
-| `civ_reply_d_m_ar` | voice | 1.2 s | placeholder | man answering a neighbour in conversation, amazed, “no way!”, speaking Iraqi Arabic: "La, walla?", outdoors, a city street |
-| `civ_reply_d_f_so` | voice | 1.2 s | placeholder | woman answering a neighbour in conversation, amazed, “no way!”, speaking Somali: "Maya! Ha i sheegin!", outdoors, a city street |
-| `civ_reply_d_f_bs` | voice | 1.2 s | placeholder | woman answering a neighbour in conversation, amazed, “no way!”, speaking Bosnian: "Ma, nemoj!", outdoors, a city street |
-| `civ_reply_d_f_sq` | voice | 1.2 s | placeholder | woman answering a neighbour in conversation, amazed, “no way!”, speaking Albanian: "Mos e thuaj!", outdoors, a city street |
-| `civ_reply_d_f_ar` | voice | 1.2 s | placeholder | woman answering a neighbour in conversation, amazed, “no way!”, speaking Iraqi Arabic: "La, walla?", outdoors, a city street |
+| `civ_reply_a_m_so` | voice | 1.2 s | ✅ civ_reply_a_m_so_01.mp3, civ_reply_a_m_so_02.mp3, civ_reply_a_m_so_03.mp3, civ_reply_a_m_so_04.mp3, civ_reply_a_m_so_05.mp3 | man answering a neighbour in conversation, surprised, “really?”, speaking Somali: "Run miyaa?", outdoors, a city street |
+| `civ_reply_a_m_bs` | voice | 1.2 s | ✅ civ_reply_a_m_bs_01.mp3, civ_reply_a_m_bs_02.mp3, civ_reply_a_m_bs_03.mp3, civ_reply_a_m_bs_04.mp3, civ_reply_a_m_bs_05.mp3 | man answering a neighbour in conversation, surprised, “really?”, speaking Bosnian: "Stvarno?", outdoors, a city street |
+| `civ_reply_a_m_sq` | voice | 1.2 s | ✅ civ_reply_a_m_sq_01.mp3, civ_reply_a_m_sq_02.mp3, civ_reply_a_m_sq_03.mp3, civ_reply_a_m_sq_04.mp3, civ_reply_a_m_sq_05.mp3 | man answering a neighbour in conversation, surprised, “really?”, speaking Albanian: "Vërtet?", outdoors, a city street |
+| `civ_reply_a_m_ar` | voice | 1.2 s | ✅ civ_reply_a_m_ar_01.mp3, civ_reply_a_m_ar_02.mp3, civ_reply_a_m_ar_03.mp3, civ_reply_a_m_ar_04.mp3, civ_reply_a_m_ar_05.mp3 | man answering a neighbour in conversation, surprised, “really?”, speaking Iraqi Arabic: "Sudug?", outdoors, a city street |
+| `civ_reply_a_f_so` | voice | 1.2 s | ✅ civ_reply_a_f_so_01.mp3, civ_reply_a_f_so_02.mp3, civ_reply_a_f_so_03.mp3, civ_reply_a_f_so_04.mp3, civ_reply_a_f_so_05.mp3 | woman answering a neighbour in conversation, surprised, “really?”, speaking Somali: "Run miyaa?", outdoors, a city street |
+| `civ_reply_a_f_bs` | voice | 1.2 s | ✅ civ_reply_a_f_bs_01.mp3, civ_reply_a_f_bs_02.mp3, civ_reply_a_f_bs_03.mp3, civ_reply_a_f_bs_04.mp3, civ_reply_a_f_bs_05.mp3 | woman answering a neighbour in conversation, surprised, “really?”, speaking Bosnian: "Stvarno?", outdoors, a city street |
+| `civ_reply_a_f_sq` | voice | 1.2 s | ✅ civ_reply_a_f_sq_01.mp3, civ_reply_a_f_sq_02.mp3, civ_reply_a_f_sq_03.mp3, civ_reply_a_f_sq_04.mp3, civ_reply_a_f_sq_05.mp3 | woman answering a neighbour in conversation, surprised, “really?”, speaking Albanian: "Vërtet?", outdoors, a city street |
+| `civ_reply_a_f_ar` | voice | 1.2 s | ✅ civ_reply_a_f_ar_01.mp3, civ_reply_a_f_ar_02.mp3, civ_reply_a_f_ar_03.mp3, civ_reply_a_f_ar_04.mp3, civ_reply_a_f_ar_05.mp3 | woman answering a neighbour in conversation, surprised, “really?”, speaking Iraqi Arabic: "Sudug?", outdoors, a city street |
+| `civ_reply_b_m_so` | voice | 1.5 s | ✅ civ_reply_b_m_so_01.mp3, civ_reply_b_m_so_02.mp3, civ_reply_b_m_so_03.mp3, civ_reply_b_m_so_04.mp3, civ_reply_b_m_so_05.mp3 | man answering a neighbour in conversation, agreeing, nodding, speaking Somali: "Haa, haa. Run baad sheegtay.", outdoors, a city street |
+| `civ_reply_b_m_bs` | voice | 1.5 s | ✅ civ_reply_b_m_bs_01.mp3, civ_reply_b_m_bs_02.mp3, civ_reply_b_m_bs_03.mp3, civ_reply_b_m_bs_04.mp3, civ_reply_b_m_bs_05.mp3 | man answering a neighbour in conversation, agreeing, nodding, speaking Bosnian: "Tako je, tako je.", outdoors, a city street |
+| `civ_reply_b_m_sq` | voice | 1.5 s | ✅ civ_reply_b_m_sq_01.mp3, civ_reply_b_m_sq_02.mp3, civ_reply_b_m_sq_03.mp3, civ_reply_b_m_sq_04.mp3, civ_reply_b_m_sq_05.mp3 | man answering a neighbour in conversation, agreeing, nodding, speaking Albanian: "Ashtu është, ashtu.", outdoors, a city street |
+| `civ_reply_b_m_ar` | voice | 1.5 s | ✅ civ_reply_b_m_ar_01.mp3, civ_reply_b_m_ar_02.mp3, civ_reply_b_m_ar_03.mp3, civ_reply_b_m_ar_04.mp3, civ_reply_b_m_ar_05.mp3 | man answering a neighbour in conversation, agreeing, nodding, speaking Iraqi Arabic: "Ee, sahh, sahh.", outdoors, a city street |
+| `civ_reply_b_f_so` | voice | 1.5 s | ✅ civ_reply_b_f_so_01.mp3, civ_reply_b_f_so_02.mp3, civ_reply_b_f_so_03.mp3, civ_reply_b_f_so_04.mp3, civ_reply_b_f_so_05.mp3 | woman answering a neighbour in conversation, agreeing, nodding, speaking Somali: "Haa, haa. Run baad sheegtay.", outdoors, a city street |
+| `civ_reply_b_f_bs` | voice | 1.5 s | ✅ civ_reply_b_f_bs_01.mp3, civ_reply_b_f_bs_02.mp3, civ_reply_b_f_bs_03.mp3, civ_reply_b_f_bs_04.mp3, civ_reply_b_f_bs_05.mp3 | woman answering a neighbour in conversation, agreeing, nodding, speaking Bosnian: "Tako je, tako je.", outdoors, a city street |
+| `civ_reply_b_f_sq` | voice | 1.5 s | ✅ civ_reply_b_f_sq_01.mp3, civ_reply_b_f_sq_02.mp3, civ_reply_b_f_sq_03.mp3, civ_reply_b_f_sq_04.mp3, civ_reply_b_f_sq_05.mp3 | woman answering a neighbour in conversation, agreeing, nodding, speaking Albanian: "Ashtu është, ashtu.", outdoors, a city street |
+| `civ_reply_b_f_ar` | voice | 1.5 s | ✅ civ_reply_b_f_ar_01.mp3, civ_reply_b_f_ar_02.mp3, civ_reply_b_f_ar_03.mp3, civ_reply_b_f_ar_04.mp3, civ_reply_b_f_ar_05.mp3 | woman answering a neighbour in conversation, agreeing, nodding, speaking Iraqi Arabic: "Ee, sahh, sahh.", outdoors, a city street |
+| `civ_reply_c_m_so` | voice | 1.2 s | ✅ civ_reply_c_m_so_01.mp3, civ_reply_c_m_so_02.mp3, civ_reply_c_m_so_03.mp3, civ_reply_c_m_so_04.mp3, civ_reply_c_m_so_05.mp3 | man answering a neighbour in conversation, hopeful, a sigh, speaking Somali: "Inshallah.", outdoors, a city street |
+| `civ_reply_c_m_bs` | voice | 1.2 s | ✅ civ_reply_c_m_bs_01.mp3, civ_reply_c_m_bs_02.mp3, civ_reply_c_m_bs_03.mp3, civ_reply_c_m_bs_04.mp3, civ_reply_c_m_bs_05.mp3 | man answering a neighbour in conversation, hopeful, a sigh, speaking Bosnian: "Ako Bog da.", outdoors, a city street |
+| `civ_reply_c_m_sq` | voice | 1.2 s | ✅ civ_reply_c_m_sq_01.mp3, civ_reply_c_m_sq_02.mp3, civ_reply_c_m_sq_03.mp3, civ_reply_c_m_sq_04.mp3, civ_reply_c_m_sq_05.mp3 | man answering a neighbour in conversation, hopeful, a sigh, speaking Albanian: "Në dashtë Zoti.", outdoors, a city street |
+| `civ_reply_c_m_ar` | voice | 1.2 s | ✅ civ_reply_c_m_ar_01.mp3, civ_reply_c_m_ar_02.mp3, civ_reply_c_m_ar_03.mp3, civ_reply_c_m_ar_04.mp3, civ_reply_c_m_ar_05.mp3 | man answering a neighbour in conversation, hopeful, a sigh, speaking Iraqi Arabic: "Inshallah.", outdoors, a city street |
+| `civ_reply_c_f_so` | voice | 1.2 s | ✅ civ_reply_c_f_so_01.mp3, civ_reply_c_f_so_02.mp3, civ_reply_c_f_so_03.mp3, civ_reply_c_f_so_04.mp3, civ_reply_c_f_so_05.mp3 | woman answering a neighbour in conversation, hopeful, a sigh, speaking Somali: "Inshallah.", outdoors, a city street |
+| `civ_reply_c_f_bs` | voice | 1.2 s | ✅ civ_reply_c_f_bs_01.mp3, civ_reply_c_f_bs_02.mp3, civ_reply_c_f_bs_03.mp3, civ_reply_c_f_bs_04.mp3, civ_reply_c_f_bs_05.mp3 | woman answering a neighbour in conversation, hopeful, a sigh, speaking Bosnian: "Ako Bog da.", outdoors, a city street |
+| `civ_reply_c_f_sq` | voice | 1.2 s | ✅ civ_reply_c_f_sq_01.mp3, civ_reply_c_f_sq_02.mp3, civ_reply_c_f_sq_03.mp3, civ_reply_c_f_sq_04.mp3, civ_reply_c_f_sq_05.mp3 | woman answering a neighbour in conversation, hopeful, a sigh, speaking Albanian: "Në dashtë Zoti.", outdoors, a city street |
+| `civ_reply_c_f_ar` | voice | 1.2 s | ✅ civ_reply_c_f_ar_01.mp3, civ_reply_c_f_ar_02.mp3, civ_reply_c_f_ar_03.mp3, civ_reply_c_f_ar_04.mp3, civ_reply_c_f_ar_05.mp3 | woman answering a neighbour in conversation, hopeful, a sigh, speaking Iraqi Arabic: "Inshallah.", outdoors, a city street |
+| `civ_reply_d_m_so` | voice | 1.2 s | ✅ civ_reply_d_m_so_01.mp3, civ_reply_d_m_so_02.mp3, civ_reply_d_m_so_03.mp3, civ_reply_d_m_so_04.mp3, civ_reply_d_m_so_05.mp3 | man answering a neighbour in conversation, amazed, “no way!”, speaking Somali: "Maya! Ha i sheegin!", outdoors, a city street |
+| `civ_reply_d_m_bs` | voice | 1.2 s | ✅ civ_reply_d_m_bs_01.mp3, civ_reply_d_m_bs_02.mp3, civ_reply_d_m_bs_03.mp3, civ_reply_d_m_bs_04.mp3, civ_reply_d_m_bs_05.mp3 | man answering a neighbour in conversation, amazed, “no way!”, speaking Bosnian: "Ma, nemoj!", outdoors, a city street |
+| `civ_reply_d_m_sq` | voice | 1.2 s | ✅ civ_reply_d_m_sq_01.mp3, civ_reply_d_m_sq_02.mp3, civ_reply_d_m_sq_03.mp3, civ_reply_d_m_sq_04.mp3, civ_reply_d_m_sq_05.mp3 | man answering a neighbour in conversation, amazed, “no way!”, speaking Albanian: "Mos e thuaj!", outdoors, a city street |
+| `civ_reply_d_m_ar` | voice | 1.2 s | ✅ civ_reply_d_m_ar_01.mp3, civ_reply_d_m_ar_02.mp3, civ_reply_d_m_ar_03.mp3, civ_reply_d_m_ar_04.mp3, civ_reply_d_m_ar_05.mp3 | man answering a neighbour in conversation, amazed, “no way!”, speaking Iraqi Arabic: "La, walla?", outdoors, a city street |
+| `civ_reply_d_f_so` | voice | 1.2 s | ✅ civ_reply_d_f_so_01.mp3, civ_reply_d_f_so_02.mp3, civ_reply_d_f_so_03.mp3, civ_reply_d_f_so_04.mp3, civ_reply_d_f_so_05.mp3 | woman answering a neighbour in conversation, amazed, “no way!”, speaking Somali: "Maya! Ha i sheegin!", outdoors, a city street |
+| `civ_reply_d_f_bs` | voice | 1.2 s | ✅ civ_reply_d_f_bs_01.mp3, civ_reply_d_f_bs_02.mp3, civ_reply_d_f_bs_03.mp3, civ_reply_d_f_bs_04.mp3, civ_reply_d_f_bs_05.mp3 | woman answering a neighbour in conversation, amazed, “no way!”, speaking Bosnian: "Ma, nemoj!", outdoors, a city street |
+| `civ_reply_d_f_sq` | voice | 1.2 s | ✅ civ_reply_d_f_sq_01.mp3, civ_reply_d_f_sq_02.mp3, civ_reply_d_f_sq_03.mp3, civ_reply_d_f_sq_04.mp3, civ_reply_d_f_sq_05.mp3 | woman answering a neighbour in conversation, amazed, “no way!”, speaking Albanian: "Mos e thuaj!", outdoors, a city street |
+| `civ_reply_d_f_ar` | voice | 1.2 s | ✅ civ_reply_d_f_ar_01.mp3, civ_reply_d_f_ar_02.mp3, civ_reply_d_f_ar_03.mp3, civ_reply_d_f_ar_04.mp3, civ_reply_d_f_ar_05.mp3 | woman answering a neighbour in conversation, amazed, “no way!”, speaking Iraqi Arabic: "La, walla?", outdoors, a city street |
 | `vo_bearing_000` | voice | 1.8 s | ✅ vo_bearing_000_01.mp3, vo_bearing_000_02.mp3, vo_bearing_000_03.mp3, vo_bearing_000_04.mp3, vo_bearing_000_05.mp3 | male US Army tank commander over intercom, urgent and clipped: "Bearing zero-zero-zero!" (said straight after "Contact front!": which way the enemy fire came from, in degrees) |
 | `vo_bearing_005` | voice | 1.8 s | ✅ vo_bearing_005_01.mp3, vo_bearing_005_02.mp3, vo_bearing_005_03.mp3, vo_bearing_005_04.mp3, vo_bearing_005_05.mp3 | male US Army tank commander over intercom, urgent and clipped: "Bearing zero-zero-five!" (said straight after "Contact front!": which way the enemy fire came from, in degrees) |
 | `vo_bearing_010` | voice | 1.8 s | ✅ vo_bearing_010_01.mp3, vo_bearing_010_02.mp3, vo_bearing_010_03.mp3, vo_bearing_010_04.mp3, vo_bearing_010_05.mp3 | male US Army tank commander over intercom, urgent and clipped: "Bearing zero-one-zero!" (said straight after "Contact front!": which way the enemy fire came from, in degrees) |
