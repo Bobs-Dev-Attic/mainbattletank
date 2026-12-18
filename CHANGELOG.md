@@ -5,7 +5,7 @@
   its bridge, hitting barriers, big splashes, bicycle bells, birdsong, boar, bomb blasts, the
   bridge clanking down, creaking bridges, bridges collapsing, camels, cattle, crows, a deer's
   alarm bark, demolition charges, dust devils, the engine stalling, flare launches, flares
-  bursting, flies, burning fuses and the A-10's GAU-8 cannon.
+  bursting, flies, burning fuses, the A-10's GAU-8 cannon, goats and the Apache's rotors.
 
 ## 0.76.8
 - Behind the scenes: a new sheet lists the 66 sound effects still waiting for a recording, with

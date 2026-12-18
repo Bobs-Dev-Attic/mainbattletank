@@ -178,7 +178,7 @@ is still what plays for the old use, but the new weapon only sounds like it unti
 | `flare_launch` | 0.50.0 | nothing | ✅ recorded |
 | `camel_groan` | 0.48.0 | nothing | ✅ recorded |
 | `sheep_bleat` | 0.48.0 | nothing | needs a recording |
-| `goat_bleat` | 0.48.0 | nothing | needs a recording |
+| `goat_bleat` | 0.48.0 | nothing | ✅ recorded |
 | `squirrel_chatter` | 0.44.0 | nothing | needs a recording |
 | `bird_song` | 0.44.0 | nothing | ✅ recorded |
 
@@ -227,7 +227,7 @@ is still what plays for the old use, but the new weapon only sounds like it unti
 | `glass_break` | one-shot | 1.2 s | ✅ glass_break_01.mp3, glass_break_02.mp3, glass_break_03.mp3, glass_break_04.mp3, glass_break_05.mp3 | window pane shattering, sharp crash of breaking glass then shards tinkling onto a hard floor, close, outdoors |
 | `shell_incoming` | one-shot | 1.4 s | ✅ shell_incoming_01.mp3, shell_incoming_02.mp3, shell_incoming_03.mp3, shell_incoming_04.mp3, shell_incoming_05.mp3 | artillery shell incoming, falling whistle rising in pitch and loudness, ends abruptly just before impact, outdoors, no explosion |
 | `gau8` | one-shot | 3 s | ✅ gau8_01.mp3, gau8_02.mp3, gau8_03.mp3, gau8_04.mp3, gau8_05.mp3, gau8_06.mp3, gau8_07.mp3, gau8_08.mp3 | A-10 Warthog GAU-8 Avenger 30mm rotary cannon firing a two second burst, a deep continuous tearing BRRRT, heard from a distance on the ground, with echo rolling across hills |
-| `heli_rotor` | one-shot | 4 s | placeholder | AH-64 Apache attack helicopter hovering at a distance, deep rhythmic rotor blade thump and turbine whine, steady, outdoors, no doppler |
+| `heli_rotor` | one-shot | 4 s | ✅ heli_rotor_01.mp3, heli_rotor_02.mp3, heli_rotor_03.mp3, heli_rotor_04.mp3, heli_rotor_05.mp3 | AH-64 Apache attack helicopter hovering at a distance, deep rhythmic rotor blade thump and turbine whine, steady, outdoors, no doppler |
 | `jet_pass` | one-shot | 8 s | ✅ jet_pass_01.mp3, jet_pass_02.mp3, jet_pass_03.mp3, jet_pass_04.mp3, jet_pass_05.mp3 | A-10 Warthog jet low pass overhead, rising turbofan whine and roar, doppler shift as it passes, fading away, outdoors, desert |
 | `collapse` | one-shot | 4 s | ✅ collapse_01.mp3, collapse_02.mp3, collapse_03.mp3, collapse_04.mp3, collapse_05.mp3 | mud brick building collapsing, rubble crumbling, dust, wooden beams breaking |
 | `crush` | one-shot | 1.5 s | ✅ crush_01.mp3, crush_02.mp3, crush_03.mp3, crush_04.mp3, crush_05.mp3 | heavy tank crushing a wall and bushes, cracking wood, breaking bricks |
@@ -240,7 +240,7 @@ is still what plays for the old use, but the new weapon only sounds like it unti
 | `bird_song` | one-shot | 2.5 s | ✅ bird_song_01.mp3, bird_song_02.mp3, bird_song_03.mp3, bird_song_04.mp3, bird_song_05.mp3 | a songbird singing a short bright trill and chirps in a forest, close, quiet background of leaves |
 | `squirrel_chatter` | one-shot | 1.2 s | placeholder | a squirrel chattering and scolding, rapid dry clicking chirps, forest, close |
 | `boar_grunt` | one-shot | 1.2 s | ✅ boar_grunt_01.mp3, boar_grunt_02.mp3, boar_grunt_03.mp3, boar_grunt_04.mp3, boar_grunt_05.mp3 | a wild boar grunting and snorting while rooting in leaves, low guttural, close, forest |
-| `goat_bleat` | one-shot | 1.2 s | placeholder | a goat bleating, a rough nasal meh-eh-eh, outdoors on a hillside, close |
+| `goat_bleat` | one-shot | 1.2 s | ✅ goat_bleat_01.mp3, goat_bleat_02.mp3, goat_bleat_03.mp3, goat_bleat_04.mp3, goat_bleat_05.mp3 | a goat bleating, a rough nasal meh-eh-eh, outdoors on a hillside, close |
 | `sheep_bleat` | one-shot | 1.5 s | placeholder | a sheep bleating twice, a flock in the distance, open hillside, outdoors |
 | `camel_groan` | one-shot | 1.8 s | ✅ camel_groan_01.mp3, camel_groan_02.mp3, camel_groan_03.mp3, camel_groan_04.mp3, camel_groan_05.mp3 | a camel groaning and grumbling, a deep gurgling roar, desert, close |
 | `flare_launch` | one-shot | 1.6 s | ✅ flare_launch_01.mp3, flare_launch_02.mp3, flare_launch_03.mp3, flare_launch_04.mp3, flare_launch_05.mp3 | a distant mortar thump firing an illumination round, a dull boom with a short rising whoosh, outdoors at night |

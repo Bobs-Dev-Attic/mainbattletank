@@ -1,9 +1,7 @@
 Id,Kind,Seconds,Prompt
-heli_rotor,one-shot,4,"AH-64 Apache attack helicopter hovering at a distance, deep rhythmic rotor blade thump and turbine whine, steady, outdoors, no doppler"
 wings_flap,one-shot,1.2,"a large bird taking off in alarm, a few heavy wingbeats, feathers whooshing, close, outdoors"
 vulture_hiss,one-shot,1.5,"vultures squabbling over a carcass, harsh hisses, grunts and raspy croaks, wings flapping, close, outdoors"
 squirrel_chatter,one-shot,1.2,"a squirrel chattering and scolding, rapid dry clicking chirps, forest, close"
-goat_bleat,one-shot,1.2,"a goat bleating, a rough nasal meh-eh-eh, outdoors on a hillside, close"
 sheep_bleat,one-shot,1.5,"a sheep bleating twice, a flock in the distance, open hillside, outdoors"
 smoke_launch,one-shot,1.5,"a tank firing smoke grenades, a rapid series of dull thumps then a hiss of smoke grenades bursting, outdoors"
 mlrs_launch,one-shot,4,"M270 MLRS rocket launcher firing a ripple salvo of twelve rockets, a rolling series of deep whooshing roars and cracks, each rocket rushing away, long echo across open ground, heard from a few hundred metres"
