@@ -151,10 +151,10 @@ is still what plays for the old use, but the new weapon only sounds like it unti
 | `civ_chat_e_prayer_sq` | 0.81.0 | nothing (silent, the words show on screen) | ✅ recorded |
 | `civ_chat_e_prayer_bs` | 0.81.0 | nothing (silent, the words show on screen) | ✅ recorded |
 | `civ_chat_e_prayer_so` | 0.81.0 | nothing (silent, the words show on screen) | ✅ recorded |
-| `civ_chat_e_young_ar` | 0.81.0 | nothing (silent, the words show on screen) | needs a recording |
-| `civ_chat_e_young_sq` | 0.81.0 | nothing (silent, the words show on screen) | needs a recording |
-| `civ_chat_e_young_bs` | 0.81.0 | nothing (silent, the words show on screen) | needs a recording |
-| `civ_chat_e_young_so` | 0.81.0 | nothing (silent, the words show on screen) | needs a recording |
+| `civ_chat_e_young_ar` | 0.81.0 | nothing (silent, the words show on screen) | ✅ recorded |
+| `civ_chat_e_young_sq` | 0.81.0 | nothing (silent, the words show on screen) | ✅ recorded |
+| `civ_chat_e_young_bs` | 0.81.0 | nothing (silent, the words show on screen) | ✅ recorded |
+| `civ_chat_e_young_so` | 0.81.0 | nothing (silent, the words show on screen) | ✅ recorded |
 | `civ_chat_e_back_ar` | 0.81.0 | nothing (silent, the words show on screen) | ✅ recorded |
 | `civ_chat_e_back_sq` | 0.81.0 | nothing (silent, the words show on screen) | ✅ recorded |
 | `civ_chat_e_back_bs` | 0.81.0 | nothing (silent, the words show on screen) | ✅ recorded |
@@ -177,7 +177,7 @@ is still what plays for the old use, but the new weapon only sounds like it unti
 | `civ_chat_f_flour_so` | 0.81.0 | nothing (silent, the words show on screen) | needs a recording |
 | `civ_chat_f_baby_ar` | 0.81.0 | nothing (silent, the words show on screen) | needs a recording |
 | `civ_chat_f_baby_sq` | 0.81.0 | nothing (silent, the words show on screen) | needs a recording |
-| `civ_chat_f_baby_bs` | 0.81.0 | nothing (silent, the words show on screen) | needs a recording |
+| `civ_chat_f_baby_bs` | 0.81.0 | nothing (silent, the words show on screen) | ✅ recorded |
 | `civ_chat_f_baby_so` | 0.81.0 | nothing (silent, the words show on screen) | needs a recording |
 | `civ_chat_f_wedding_ar` | 0.81.0 | nothing (silent, the words show on screen) | needs a recording |
 | `civ_chat_f_wedding_sq` | 0.81.0 | nothing (silent, the words show on screen) | needs a recording |
@@ -681,7 +681,7 @@ is still what plays for the old use, but the new weapon only sounds like it unti
 | `civ_chat_f_wedding_sq` | voice | 3 s | placeholder | woman excitedly telling a friend about a wedding, speaking Albanian: "Dasma është të shtunën tjetër! Çka do të veshësh?", outdoors, a city street |
 | `civ_chat_f_wedding_ar` | voice | 3 s | placeholder | woman excitedly telling a friend about a wedding, speaking Iraqi Arabic: "Il-‘iris il-khamis ij-jaay! Shi-raah tilbisin?", outdoors, a city street |
 | `civ_chat_f_baby_so` | voice | 3 s | placeholder | woman sharing happy news with a neighbour, speaking Somali: "Deriskayaga ayaa gabar dhashay.", outdoors, a city street |
-| `civ_chat_f_baby_bs` | voice | 3 s | placeholder | woman sharing happy news with a neighbour, speaking Bosnian: "Komšinica je rodila curicu.", outdoors, a city street |
+| `civ_chat_f_baby_bs` | voice | 3 s | ✅ civ_chat_f_baby_bs_01.mp3, civ_chat_f_baby_bs_02.mp3, civ_chat_f_baby_bs_03.mp3, civ_chat_f_baby_bs_04.mp3, civ_chat_f_baby_bs_05.mp3 | woman sharing happy news with a neighbour, speaking Bosnian: "Komšinica je rodila curicu.", outdoors, a city street |
 | `civ_chat_f_baby_sq` | voice | 3 s | placeholder | woman sharing happy news with a neighbour, speaking Albanian: "Fqinja lindi një vajzë.", outdoors, a city street |
 | `civ_chat_f_baby_ar` | voice | 3 s | placeholder | woman sharing happy news with a neighbour, speaking Iraqi Arabic: "Jaaratna jaabat binit.", outdoors, a city street |
 | `civ_chat_f_flour_so` | voice | 3 s | placeholder | woman grumbling about prices, shaking her head, speaking Somali: "Burku aad buu qaali u noqday.", outdoors, a city street |
@@ -704,10 +704,10 @@ is still what plays for the old use, but the new weapon only sounds like it unti
 | `civ_chat_e_back_bs` | voice | 3 s | ✅ civ_chat_e_back_bs_01.mp3, civ_chat_e_back_bs_02.mp3, civ_chat_e_back_bs_03.mp3, civ_chat_e_back_bs_04.mp3, civ_chat_e_back_bs_05.mp3 | old man complaining about his aches, slow, speaking Bosnian: "Leđa me bole od jutros.", outdoors, a city street |
 | `civ_chat_e_back_sq` | voice | 3 s | ✅ civ_chat_e_back_sq_01.mp3, civ_chat_e_back_sq_02.mp3, civ_chat_e_back_sq_03.mp3, civ_chat_e_back_sq_04.mp3, civ_chat_e_back_sq_05.mp3 | old man complaining about his aches, slow, speaking Albanian: "Më dhemb shpina që nga mëngjesi.", outdoors, a city street |
 | `civ_chat_e_back_ar` | voice | 3 s | ✅ civ_chat_e_back_ar_01.mp3, civ_chat_e_back_ar_02.mp3, civ_chat_e_back_ar_03.mp3, civ_chat_e_back_ar_04.mp3, civ_chat_e_back_ar_05.mp3 | old man complaining about his aches, slow, speaking Iraqi Arabic: "Dhahri da-yoja‘ni min is-subuh.", outdoors, a city street |
-| `civ_chat_e_young_so` | voice | 3 s | placeholder | old man grumbling about young people, shaking his head, speaking Somali: "Dhallinyarada maanta ma dhegeystaan.", outdoors, a city street |
-| `civ_chat_e_young_bs` | voice | 3 s | placeholder | old man grumbling about young people, shaking his head, speaking Bosnian: "Ova današnja omladina nikog ne sluša.", outdoors, a city street |
-| `civ_chat_e_young_sq` | voice | 3 s | placeholder | old man grumbling about young people, shaking his head, speaking Albanian: "Të rinjtë e sotëm nuk dëgjojnë askënd.", outdoors, a city street |
-| `civ_chat_e_young_ar` | voice | 3 s | placeholder | old man grumbling about young people, shaking his head, speaking Iraqi Arabic: "Shabaab hal-yom ma yisma‘un kalaam ahad.", outdoors, a city street |
+| `civ_chat_e_young_so` | voice | 3 s | ✅ civ_chat_e_young_so_01.mp3, civ_chat_e_young_so_02.mp3, civ_chat_e_young_so_03.mp3, civ_chat_e_young_so_04.mp3, civ_chat_e_young_so_05.mp3 | old man grumbling about young people, shaking his head, speaking Somali: "Dhallinyarada maanta ma dhegeystaan.", outdoors, a city street |
+| `civ_chat_e_young_bs` | voice | 3 s | ✅ civ_chat_e_young_bs_01.mp3, civ_chat_e_young_bs_02.mp3, civ_chat_e_young_bs_03.mp3, civ_chat_e_young_bs_04.mp3, civ_chat_e_young_bs_05.mp3 | old man grumbling about young people, shaking his head, speaking Bosnian: "Ova današnja omladina nikog ne sluša.", outdoors, a city street |
+| `civ_chat_e_young_sq` | voice | 3 s | ✅ civ_chat_e_young_sq_01.mp3, civ_chat_e_young_sq_02.mp3, civ_chat_e_young_sq_03.mp3, civ_chat_e_young_sq_04.mp3, civ_chat_e_young_sq_05.mp3 | old man grumbling about young people, shaking his head, speaking Albanian: "Të rinjtë e sotëm nuk dëgjojnë askënd.", outdoors, a city street |
+| `civ_chat_e_young_ar` | voice | 3 s | ✅ civ_chat_e_young_ar_01.mp3, civ_chat_e_young_ar_02.mp3, civ_chat_e_young_ar_03.mp3, civ_chat_e_young_ar_04.mp3, civ_chat_e_young_ar_05.mp3 | old man grumbling about young people, shaking his head, speaking Iraqi Arabic: "Shabaab hal-yom ma yisma‘un kalaam ahad.", outdoors, a city street |
 | `civ_chat_e_prayer_so` | voice | 3 s | ✅ civ_chat_e_prayer_so_01.mp3, civ_chat_e_prayer_so_02.mp3, civ_chat_e_prayer_so_03.mp3, civ_chat_e_prayer_so_04.mp3, civ_chat_e_prayer_so_05.mp3 | old man telling his friends it is time to pray, calm, speaking Somali: "Waa waqtigii salaadda. Aan tagno.", outdoors, a city street |
 | `civ_chat_e_prayer_bs` | voice | 3 s | ✅ civ_chat_e_prayer_bs_01.mp3, civ_chat_e_prayer_bs_02.mp3, civ_chat_e_prayer_bs_03.mp3, civ_chat_e_prayer_bs_04.mp3, civ_chat_e_prayer_bs_05.mp3 | old man telling his friends it is time to pray, calm, speaking Bosnian: "Ezan je. Idem u džamiju.", outdoors, a city street |
 | `civ_chat_e_prayer_sq` | voice | 3 s | ✅ civ_chat_e_prayer_sq_01.mp3, civ_chat_e_prayer_sq_02.mp3, civ_chat_e_prayer_sq_03.mp3, civ_chat_e_prayer_sq_04.mp3, civ_chat_e_prayer_sq_05.mp3 | old man telling his friends it is time to pray, calm, speaking Albanian: "Po thërret ezani. Po shkoj në xhami.", outdoors, a city street |

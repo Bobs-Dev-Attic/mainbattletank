@@ -3,7 +3,7 @@
 ## 0.83.2
 - Old men in the street now speak their chit-chat aloud, in Somali, Bosnian, Albanian and Iraqi
   Arabic, with five takes of each line: how life was better in the old days, the back that has
-  hurt since morning, and the call that it is time to pray.
+  hurt since morning, the young people who never listen, and the call that it is time to pray.
 
 ## 0.83.1
 - SUPPORT OPERATIONS has its own radio voices. On THE HIGHWAY you hear the convoy's escort
