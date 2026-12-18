@@ -32,7 +32,7 @@ import { EnemyMorale, waveFlag } from './enemymorale.js';
 import { Avlbs } from './avlb.js';
 import { TownLife } from './townlife.js';
 import { BridgeFX } from './bridgefx.js';
-import { HUES, stepThermal, hueOf } from './thermal.js';
+import { stepThermal, hueOf } from './thermal.js';
 import { HeatMapPass } from './heatmap.js';
 import { HeatPass } from './heat.js';
 import { Devils } from './devils.js';
@@ -1966,7 +1966,7 @@ export class Game {
   drawThermal(cam) {
     // thermal: anything warm glows white (or orange and yellow on the heat map); the cold desert stays dark
     const pal = !!hueOf(this.crew).palette;
-    const hue = hueOf(this.crew).mode === 'thermal' ? hueOf(this.crew) : HUES[0]; // (the bomb's seeker is always the heat picture)
+    const hue = hueOf(this.crew); // (the bomb's seeker shows the same look as the sights)
     this.HOT.color.set(hue.hot); this.WARM.color.set(hue.warm);
     const saved = [], lights = [this.world.hemi.color.getHex(), this.world.sun.color.getHex()];
     this.world.hemi.color.set(hue.light); this.world.sun.color.set(hue.light);

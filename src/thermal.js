@@ -1,15 +1,15 @@
-// The thermal sight's display: white-hot (the default) or the heat map. Each is a look for the
+// The thermal sight's display: the heat map (the default) or white-hot. Each is a look for the
 // same picture: what is hot glows in it, the cold ground is dark in it, and the sight's marks are
-// drawn in its ink. The THERMAL control steps through them: off, WHT, HEAT, off.
+// drawn in its ink. The THERMAL control steps through them: off, HEAT, WHT, off.
 export const HUES = [
-  // white-hot thermal: the heat picture
-  { id: 'WHT', name: 'THERMAL', mode: 'thermal', hot: '#f4f4f4', warm: '#8c8c8c', bg: '#202020', fog: '#262626', light: '#ffffff', ink: '#ffffff' },
-  // heat map ("ironbow"): the same heat picture in colour, the cold ground and sky deep blue and
+  // heat map ("ironbow"): the heat picture in colour, the cold ground and sky deep blue and
   // purple, warm bodies orange and yellow, the hottest (engines, fires, the gun) white
   { id: 'HEAT', name: 'HEAT MAP', mode: 'thermal', palette: true, hot: '#f4f4f4', warm: '#8c8c8c', bg: '#202020', fog: '#262626', light: '#ffffff', ink: '#ffb347' },
+  // white-hot thermal: the same heat picture in grey
+  { id: 'WHT', name: 'THERMAL', mode: 'thermal', hot: '#f4f4f4', warm: '#8c8c8c', bg: '#202020', fog: '#262626', light: '#ffffff', ink: '#ffffff' },
 ];
 
-/** Press THERMAL: from off to white-hot, then the heat map, then off. Mutates and returns c. */
+/** Press THERMAL: from off to the heat map, then white-hot, then off. Mutates and returns c. */
 export function stepThermal(c) {
   if (!c.thermal) { c.thermal = true; c.hue = 0; }
   else if ((c.hue || 0) < HUES.length - 1) c.hue = (c.hue || 0) + 1;
