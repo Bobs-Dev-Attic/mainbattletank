@@ -187,10 +187,10 @@ is still what plays for the old use, but the new weapon only sounds like it unti
 | `civ_chat_f_water_sq` | 0.81.0 | nothing (silent, the words show on screen) | needs a recording |
 | `civ_chat_f_water_bs` | 0.81.0 | nothing (silent, the words show on screen) | needs a recording |
 | `civ_chat_f_water_so` | 0.81.0 | nothing (silent, the words show on screen) | needs a recording |
-| `civ_chat_f_cooking_ar` | 0.81.0 | nothing (silent, the words show on screen) | needs a recording |
+| `civ_chat_f_cooking_ar` | 0.81.0 | nothing (silent, the words show on screen) | ✅ recorded |
 | `civ_chat_f_cooking_sq` | 0.81.0 | nothing (silent, the words show on screen) | needs a recording |
-| `civ_chat_f_cooking_bs` | 0.81.0 | nothing (silent, the words show on screen) | needs a recording |
-| `civ_chat_f_cooking_so` | 0.81.0 | nothing (silent, the words show on screen) | needs a recording |
+| `civ_chat_f_cooking_bs` | 0.81.0 | nothing (silent, the words show on screen) | ✅ recorded |
+| `civ_chat_f_cooking_so` | 0.81.0 | nothing (silent, the words show on screen) | ✅ recorded |
 | `civ_chat_f_children_ar` | 0.81.0 | nothing (silent, the words show on screen) | ✅ recorded |
 | `civ_chat_f_children_sq` | 0.81.0 | nothing (silent, the words show on screen) | ✅ recorded |
 | `civ_chat_f_children_bs` | 0.81.0 | nothing (silent, the words show on screen) | ✅ recorded |
@@ -668,10 +668,10 @@ is still what plays for the old use, but the new weapon only sounds like it unti
 | `civ_chat_f_children_bs` | voice | 3 s | ✅ civ_chat_f_children_bs_01.mp3, civ_chat_f_children_bs_02.mp3, civ_chat_f_children_bs_03.mp3, civ_chat_f_children_bs_04.mp3, civ_chat_f_children_bs_05.mp3 | woman chatting with a neighbour about her children, warm, speaking Bosnian: "Djeca su danas otišla u školu, hvala Bogu.", outdoors, a city street |
 | `civ_chat_f_children_sq` | voice | 3 s | ✅ civ_chat_f_children_sq_01.mp3, civ_chat_f_children_sq_02.mp3, civ_chat_f_children_sq_03.mp3, civ_chat_f_children_sq_04.mp3, civ_chat_f_children_sq_05.mp3 | woman chatting with a neighbour about her children, warm, speaking Albanian: "Fëmijët shkuan sot në shkollë, falë Zotit.", outdoors, a city street |
 | `civ_chat_f_children_ar` | voice | 3 s | ✅ civ_chat_f_children_ar_01.mp3, civ_chat_f_children_ar_02.mp3, civ_chat_f_children_ar_03.mp3, civ_chat_f_children_ar_04.mp3, civ_chat_f_children_ar_05.mp3 | woman chatting with a neighbour about her children, warm, speaking Iraqi Arabic: "Il-wilid raahaw lil-madrasa il-yom, il-hamdulillah.", outdoors, a city street |
-| `civ_chat_f_cooking_so` | voice | 3 s | placeholder | woman telling a neighbour what she is cooking tonight, cheerful, speaking Somali: "Caawa waxaan karinayaa bariis iyo hilib.", outdoors, a city street |
-| `civ_chat_f_cooking_bs` | voice | 3 s | placeholder | woman telling a neighbour what she is cooking tonight, cheerful, speaking Bosnian: "Večeras pravim pitu.", outdoors, a city street |
+| `civ_chat_f_cooking_so` | voice | 3 s | ✅ civ_chat_f_cooking_so_01.mp3, civ_chat_f_cooking_so_02.mp3, civ_chat_f_cooking_so_03.mp3, civ_chat_f_cooking_so_04.mp3, civ_chat_f_cooking_so_05.mp3 | woman telling a neighbour what she is cooking tonight, cheerful, speaking Somali: "Caawa waxaan karinayaa bariis iyo hilib.", outdoors, a city street |
+| `civ_chat_f_cooking_bs` | voice | 3 s | ✅ civ_chat_f_cooking_bs_01.mp3, civ_chat_f_cooking_bs_02.mp3, civ_chat_f_cooking_bs_03.mp3, civ_chat_f_cooking_bs_04.mp3, civ_chat_f_cooking_bs_05.mp3 | woman telling a neighbour what she is cooking tonight, cheerful, speaking Bosnian: "Večeras pravim pitu.", outdoors, a city street |
 | `civ_chat_f_cooking_sq` | voice | 3 s | placeholder | woman telling a neighbour what she is cooking tonight, cheerful, speaking Albanian: "Sonte po gatuaj flija.", outdoors, a city street |
-| `civ_chat_f_cooking_ar` | voice | 3 s | placeholder | woman telling a neighbour what she is cooking tonight, cheerful, speaking Iraqi Arabic: "Il-lela da-atbukh timman w marga.", outdoors, a city street |
+| `civ_chat_f_cooking_ar` | voice | 3 s | ✅ civ_chat_f_cooking_ar_01.mp3, civ_chat_f_cooking_ar_02.mp3, civ_chat_f_cooking_ar_03.mp3, civ_chat_f_cooking_ar_04.mp3, civ_chat_f_cooking_ar_05.mp3 | woman telling a neighbour what she is cooking tonight, cheerful, speaking Iraqi Arabic: "Il-lela da-atbukh timman w marga.", outdoors, a city street |
 | `civ_chat_f_water_so` | voice | 3 s | placeholder | woman complaining to a neighbour, fed up, speaking Somali: "Biyihii weli ma iman. Saddex maalmood.", outdoors, a city street |
 | `civ_chat_f_water_bs` | voice | 3 s | placeholder | woman complaining to a neighbour, fed up, speaking Bosnian: "Vode nema od jutros.", outdoors, a city street |
 | `civ_chat_f_water_sq` | voice | 3 s | placeholder | woman complaining to a neighbour, fed up, speaking Albanian: "S’ka ujë që nga mëngjesi.", outdoors, a city street |

@@ -5,7 +5,8 @@
   with five takes of each line.
   - Old men: how life was better in the old days, the back that has hurt since morning, the young
     people who never listen, and the call that it is time to pray.
-  - Women: the baby who kept them up all night, the children, and the clinic.
+  - Women: the neighbour's new baby girl, the children back at school, the morning spent waiting at
+    the clinic, and what's for dinner.
 
 ## 0.83.1
 - SUPPORT OPERATIONS has its own radio voices. On THE HIGHWAY you hear the convoy's escort
