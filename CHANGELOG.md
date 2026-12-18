@@ -8,7 +8,7 @@
   bursting, flies, burning fuses, the A-10's GAU-8 cannon, goats, the Apache's rotors, a Hind
   crashing, Hind rocket salvos, the Hind's rotors, cracking ice, the Apache's chain gun, market
   crowds, crunching metal, the missile warning, the rocket artillery launch, moped horns,
-  passing mopeds, parts breaking, planks breaking and rain.
+  passing mopeds, parts breaking, planks breaking, rain, crew repairs and ropes snapping.
 
 ## 0.76.8
 - Behind the scenes: a new sheet lists the 66 sound effects still waiting for a recording, with
