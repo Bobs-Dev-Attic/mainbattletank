@@ -17,6 +17,15 @@ vo_sp_west,"tank wingman on military radio, urgent","Tanks west of the refinery,
 vo_sp_second,"tank wingman on military radio, urgent, gunfire behind","Second wave! More armour, north-west!",English,radio filter,,2.5
 vo_sp_patrol_contact,"infantry patrol leader on a handheld radio, breathless, rifle fire and shouting around him","Contact, contact! We're pinned down: we need you on that fire!",English,radio filter,,3.5
 vo_sp_man_down,"infantry patrol leader on a handheld radio, breathless and shaken, rifle fire around him",Man down! I've got a man down!,English,radio filter,,2.0
+vo_dustoff_down,"male US Army platoon sergeant on military radio, urgent, the sound of a burning vehicle near him","Sabre Four has hit a mine! The crew is out, three wounded. Dustoff is spinning up: get to them and hold that ground!",English,radio filter,,4.5
+vo_dustoff_eta,"US Army medevac helicopter pilot on military radio, calm, rotor noise behind him",Dustoff Two-One is airborne. E.T.A. two and a half minutes. Keep them alive till then.,English,radio filter,,3.0
+vo_dustoff_contact,"male US soldier on military radio, shouting, gunfire around him",Troops in the open! They're going for the wreck!,English,radio filter,,2.5
+vo_dustoff_aa,"male US soldier on military radio, urgent","More of them, east! An anti-aircraft gun with them: kill it before the bird comes in!",English,radio filter,,3.5
+vo_dustoff_inbound,"US Army medevac helicopter pilot on military radio, rotor noise behind him","Dustoff Two-One inbound from the south, low. One minute.",English,radio filter,,2.5
+vo_dustoff_final,"US Army medevac helicopter pilot on military radio, loud rotor noise, tense","Dustoff Two-One, short final. Keep their heads down!",English,radio filter,,2.5
+vo_dustoff_land,"US Army helicopter crew chief on military radio, shouting over rotor wash",Dustoff is down! Medics are out. Get them aboard!,English,radio filter,,2.5
+vo_dustoff_fire,"US Army medevac helicopter pilot on military radio, alarmed, rounds striking the airframe",Dustoff taking fire! Clear that L.Z.!,English,radio filter,,2.5
+vo_dustoff_lift,"US Army medevac helicopter pilot on military radio, rotor noise rising",Dustoff lifting! We have your wounded. Thanks for the cover!,English,radio filter,,3.0
 vo_hz_building,"male US Army tank commander over intercom, sharp warning, warning the driver of an obstacle",Building ahead! Steer clear!,English,tank intercom,,1.8
 vo_hz_wall,"male US Army tank commander over intercom, sharp warning, warning the driver of an obstacle",Wall ahead! Go round it!,English,tank intercom,,2.0
 vo_hz_barrier,"male US Army tank commander over intercom, urgent, warning the driver of an obstacle",Tank barrier ahead! Find the gap!,English,tank intercom,,2.0

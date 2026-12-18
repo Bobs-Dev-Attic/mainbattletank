@@ -1,5 +1,20 @@
 # Changelog
 
+## 0.88.0
+- New mission, DUSTOFF (SUPPORT OPERATIONS): SABRE 4 has hit a mine out in the open desert and is
+  burning. Its crew got out, three of them badly hurt, and they're sitting by the wreck calling for
+  a medic. Reach them, then hold the ground round them for two and a half minutes while the enemy
+  closes in: infantry, technicals, BMPs, an anti-aircraft gun and finally a T-72.
+- Then the medevac comes in: a Black Hawk with red crosses, low from the south. Clear the landing
+  zone. It flares and sets down in a storm of rotor wash, and two medics run out to get the wounded
+  up and walk them to the door. Cover it till it lifts off. At least two of the wounded must be
+  flown out.
+- The helicopter draws fire the whole time it's in range: rifles and machine guns chip at it, an
+  RPG can do real harm, and guns on vehicles worse, the anti-aircraft gun worst of all. Its health
+  is on the objective line, and the pilot tells you when it's hurting. Lose it and the mission is
+  lost.
+- Helped by a medic, a man with a leg wound now walks at a normal pace.
+
 ## 0.87.0
 - Crews bail out. When a tank or a fighting vehicle is knocked out, not everyone inside always
   dies. A few seconds after the blast a hatch flies open and the survivors haul themselves out one

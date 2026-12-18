@@ -7,6 +7,7 @@ import { Parts, PAINT, box, cyl } from './geom.js';
 import { alliedColumn, driveColumn } from './allies.js';
 import { play } from './audio.js';
 import { nearEnd } from './sappers.js';
+import { Medevac } from './medevac.js';
 import { townsfolk as desertFolk, platoon as platoonAt, enemy, squadOf, aliveRed, playerDead, mmss, radioCall, ambush, vary } from './missions.js';
 
 const rnd = Math.random;
@@ -17,7 +18,7 @@ export const CAMPAIGNS = [
   { id: 'yugo', name: 'YUGOSLAVIA · 1996–99', intro: 'Bosnia and Kosovo with IFOR and KFOR. Keep the peace in the valleys, and fight when it breaks.', missions: ['yu_checkpoint', 'yu_convoy', 'yu_village', 'yu_bridge', 'yu_demolition', 'yu_crossing', 'yu_bridge2', 'yu_pass'] },
   { id: 'afghan', name: 'AFGHANISTAN · 1987', intro: 'The Hindu Kush, 1987. What if American armour had been there: the Soviet 40th Army\'s tanks and fighting vehicles in the valleys, and the Mi-24 Hind gunships hunting overhead. Shoot the helicopters down.', missions: ['af_valley', 'af_hind', 'af_pass', 'af_convoy', 'af_firebase'] },
   { id: 'night', name: 'NIGHT OPERATIONS', intro: 'After dark. Moonlight, gun flashes and fires are all there is to see by: the thermal and night sights, and the commander\'s illumination flares (FLARE, key X), are what you fight with. The roads still have traffic, with its lights on.', missions: ['no_patrol', 'no_raid', 'no_blackout'] },
-  { id: 'support', name: 'SUPPORT OPERATIONS', intro: 'The tank is not always the point of the spear. Here it guards the people who are: a supply column on the highway, a rescue team in the city, the engineers who need an oil refinery whole, a foot patrol in the villages. Lose them and the mission is lost, however many of the enemy burn.', missions: ['sp_convoy', 'sp_rescue', 'sp_refinery', 'sp_patrol'] },
+  { id: 'support', name: 'SUPPORT OPERATIONS', intro: 'The tank is not always the point of the spear. Here it guards the people who are: a supply column on the highway, a rescue team in the city, the engineers who need an oil refinery whole, a foot patrol in the villages, the wounded crew of a tank waiting for a helicopter. Lose them and the mission is lost, however many of the enemy burn.', missions: ['sp_convoy', 'sp_rescue', 'sp_refinery', 'sp_patrol', 'sp_dustoff'] },
   { id: 'arms', name: 'COMBINED ARMS', intro: 'Each mission gives you one kind of fire support, and not much ammunition for the gun: lase the target from the commander\'s station and call it in.', missions: ['ca_steel', 'ca_thunder', 'ca_hawg', 'ca_ghost', 'ca_longbow'] },
 ];
 
@@ -175,6 +176,41 @@ function board(g, s) {
   s.boarded = true; s.alive = false; s.model.visible = false;
   const i = g.soldiers.indexOf(s);
   if (i >= 0) g.soldiers.splice(i, 1);
+}
+
+/** One of ours knocked out before the mission begins: a burning wreck. */
+function downTank(g, u) {
+  u.alive = false; u.hp = 0; u.wreckHittable = true; u.deadAt = 0; u.st.mobility = 0;
+  u.model.wreck();
+  g.effects.burn(u.model.turret, 900, 1.1, 900);
+  g.effects.scar(u.st.x, u.st.z, 7, 1);
+}
+
+/** The medevac's medics bring the wounded in: each goes to the nearest one nobody has reached yet,
+ *  gets him up, and walks him to the door at his pace; the unhurt crewman makes his own way. After
+ *  35 s on the ground, any of the wounded still waiting start for it on their own. */
+function loadCasualties(g, H) {
+  const door = H.door(), d = (a, b) => Math.hypot(a.x - b.x, a.z - b.z);
+  const go = (s, p, walk) => {
+    s.holdFire = true; s.supp = Math.min(s.supp, 0.3); s.cover = null; s.target = null;
+    s.advance = { x: p.x, z: p.z, r: 1.2, walk };
+    if (s.mode !== 'idle') s.setMode('idle');
+  };
+  const waiting = (s) => s.alive && !s.boarded;
+  for (const m of H.medics) {
+    if (!waiting(m)) continue;
+    if (m.patient && !waiting(m.patient)) m.patient = null;
+    if (!m.patient) m.patient = g.wounded.filter((s) => waiting(s) && !s.helped && !H.medics.some((o) => o !== m && o.patient === s)).sort((a, b) => d(a, m) - d(b, m))[0] || null;
+    const c = m.patient;
+    if (!c) { go(m, door, false); if (d(m, door) < 3.5) board(g, m); continue; }
+    if (!c.helped) { go(m, c, false); if (d(m, c) < 2.2) { c.helped = m; c.crew = null; c.calling = 0; } }
+    else go(m, { x: c.x + Math.cos(c.heading) * 0.8, z: c.z - Math.sin(c.heading) * 0.8 }, true); // at his side
+  }
+  for (const s of [...g.wounded, g.fit]) {
+    if (!s || !waiting(s)) continue;
+    if (s === g.fit || s.helped || H.groundT > 35) { if (s.crew && s !== g.fit) s.crew = null; go(s, door, true); }
+    if (d(s, door) < 3.5) { board(g, s); if (s !== g.fit) g.saved++; }
+  }
 }
 
 /** Groups waiting in ambush, holding their fire: each opens up when one of `bait` (soldiers or
@@ -1273,5 +1309,100 @@ export const CAMPAIGN_MISSIONS = {
     objective: (g) => `PATROL ${g.patrol.filter((s) => s.alive).length}/8 (4 NEEDED)  ·  NEXT ${(g.legs[g.legI] || {}).label || 'DONE'}  ·  CIVILIANS KILLED ${g.kills.civilian || 0}/8`,
     marks: (g) => [...(g.legs[g.legI] ? [{ x: g.legs[g.legI].x, z: g.legs[g.legI].z, r: 22, label: g.legs[g.legI].label, color: '#60c0ff' }] : [])],
     cue: (g) => { const s = g.patrol.find((p) => p.alive); return s && { x: s.x, y: groundHeight(s.x, s.z) + 3, z: s.z, label: 'THE PATROL' }; },
+  },
+  sp_dustoff: {
+    name: 'DUSTOFF',
+    brief: 'Iraq, 1991. SABRE 4 ran onto a mine out in the open desert and is burning. Its crew got out, three of them badly hurt, and the enemy has seen the smoke. A medevac helicopter is on its way. Get to them, hold the ground round the wreck till it comes, then keep the landing zone clear while it sets down, its medics bring the wounded aboard, and it lifts off. At least two of the wounded must be flown out.',
+    theatre: 'desert', traffic: 0, station: 'gunner', recon: 'plane', support: true,
+    setup(g) {
+      const W = g.site = { x: 260, z: -240 };
+      g.lz = { x: W.x - 8, z: W.z - 30 };
+      platoon(g, 250, -880, 0, 2);
+      // SABRE 4: knocked out, burning, the crew round it
+      const u = g.addUnit('abrams', 'blue', W.x, W.z, 0.4, 'SABRE 4');
+      downTank(g, u);
+      g.wounded = []; g.saved = 0; g.lost = 0;
+      const spots = [[2.9, 1.2], [3.3, -1.6], [-3.1, 0.4], [-3.6, -2.4]];
+      spots.forEach(([r, f], i) => {
+        const p = u.world(r, 0, f);
+        const s = g.addSoldier(p.x, p.z, false, { side: 'blue', outfit: 'army' });
+        const hurt = i < 3;
+        s.crew = { u, fate: hurt ? 'wounded' : 'fight', hurt, landed: true, callT: 2 + i * 2.5 };
+        if (hurt) { s.hp = 4 + rnd() * 2; s.wound = 'leg'; s.setMode('casualty'); g.wounded.push(s); } else g.fit = s;
+        s.heading = rnd() * Math.PI * 2;
+      });
+      // they've seen the smoke: a section already walking in from the north
+      squadOf(g, W.x + 60, W.z + 520, 6, 2, { mgs: 1 }).forEach((s) => { s.advance = { x: W.x, z: W.z, r: 140, walk: true }; });
+      enemy(g, 'truck', W.x + 420, W.z + 380, [{ x: W.x + 120, z: W.z + 160, speed: 0.4 }], undefined, { variant: 'hmg' });
+      g.phase = 'reach'; g.etaT = 150; g.holdT = 0;
+      g.dustWaves = [
+        { at: 15, call: 'TROOPS IN THE OPEN, WEST! THEY\'RE GOING FOR THE WRECK!', voice: 'vo_dustoff_contact', squads: [[-520, 120, 6]], kinds: ['truck:hmg'], from: [-700, 200] },
+        { at: 50, call: 'BMPS COMING DOWN FROM THE NORTH!', voice: 'vo_dustoff_contact', squads: [[40, 600, 5]], kinds: ['ifv', 'ifv'], from: [0, 900] },
+        { at: 90, call: 'MORE OF THEM, EAST! AN ANTI-AIRCRAFT GUN WITH THEM: KILL IT BEFORE THE BIRD COMES IN!', voice: 'vo_dustoff_aa', squads: [[560, 60, 6]], kinds: ['truck:zu23'], from: [750, 150] },
+        { at: 130, call: 'ARMOUR, NORTH-EAST! A T-72 AND A BMP!', voice: 'vo_dustoff_contact', squads: [], kinds: ['enemyTank', 'ifv'], from: [650, 850] },
+      ];
+      waypoints(g, [{ x: W.x, z: W.z, r: 120, label: 'SABRE 4' }]);
+      radioCall(g, 'SABRE 4 HAS HIT A MINE! THE CREW IS OUT, THREE WOUNDED. DUSTOFF IS SPINNING UP: GET TO THEM AND HOLD THAT GROUND!', 'vo_dustoff_down');
+    },
+    update(g, dt) {
+      const dead = playerDead(g);
+      if (dead) return dead;
+      const W = g.site, H = g.helo;
+      const hurt = g.wounded.filter((s) => s.alive && !s.boarded).length;
+      if (hurt + g.saved < 2) return { win: false, text: 'The wounded are dead. The helicopter has no one left to come for.' };
+      if (H && !H.alive) return { win: false, text: 'The medevac was shot down on the landing zone. No one is getting out by air today.' };
+      if (g.phase === 'reach') {
+        if (wpStep(g)) { g.phase = 'hold'; radioCall(g, `DUSTOFF TWO-ONE IS AIRBORNE. ETA ${mmss(g.etaT)}. KEEP THEM ALIVE TILL THEN.`, 'vo_dustoff_eta'); }
+        return null;
+      }
+      // the enemy keep coming while you wait
+      g.holdT += dt;
+      for (const w of g.dustWaves) {
+        if (w.done || g.holdT < w.at) continue;
+        w.done = true;
+        for (const [dx, dz, n] of w.squads) squadOf(g, W.x + dx, W.z + dz, n, 2, { mgs: 1 }).forEach((s) => { s.advance = { x: W.x, z: W.z, r: 90 }; });
+        const route = [{ x: W.x + w.from[0] * 0.4, z: W.z + w.from[1] * 0.4, speed: 0.5 }];
+        w.kinds.forEach((k, i) => { const [kind, variant] = k.split(':'); enemy(g, kind, W.x + w.from[0] + i * 40, W.z + w.from[1], route, undefined, { variant }); });
+        radioCall(g, w.call, w.voice);
+      }
+      if (g.phase === 'hold') {
+        g.etaT -= dt;
+        if (g.etaT <= 0) {
+          g.phase = 'inbound';
+          g.helo = new Medevac(g, g.lz, { x: g.lz.x - 300, z: g.lz.z - 2300 });
+          g.helo.onFinal = () => radioCall(g, 'DUSTOFF TWO-ONE, SHORT FINAL. KEEP THEIR HEADS DOWN!', 'vo_dustoff_final');
+          g.helo.onLand = () => { g.phase = 'load'; g.helo.putOutMedics(2); radioCall(g, 'DUSTOFF IS DOWN! MEDICS ARE OUT. GET THEM ABOARD!', 'vo_dustoff_land'); };
+          g.helo.onWarn = (k) => radioCall(g, k === 1 ? 'DUSTOFF TAKING FIRE! CLEAR THAT LZ!' : 'DUSTOFF IS HIT BAD! WE CAN\'T TAKE MUCH MORE OF THIS!', 'vo_dustoff_fire');
+          radioCall(g, 'DUSTOFF TWO-ONE INBOUND FROM THE SOUTH, LOW. ONE MINUTE.', 'vo_dustoff_inbound');
+        }
+        return null;
+      }
+      H.update(dt);
+      if (g.phase === 'inbound') return null;
+      if (g.phase === 'load') {
+        H.groundT = (H.groundT || 0) + dt;
+        loadCasualties(g, H);
+        const left = g.wounded.filter((s) => s.alive && !s.boarded).length;
+        const out = H.medics.filter((m) => m.alive && !m.boarded).length;
+        if ((left === 0 && out === 0 && (!g.fit || !g.fit.alive || g.fit.boarded)) || H.groundT > 120) {
+          for (const m of [...H.medics, g.fit]) if (m && m.alive && !m.boarded) board(g, m);
+          g.phase = 'lift'; H.state = 'lift'; H.t = 0;
+          radioCall(g, `DUSTOFF LIFTING! WE HAVE ${g.saved} OF YOUR WOUNDED. THANKS FOR THE COVER!`, 'vo_dustoff_lift');
+        }
+        return null;
+      }
+      if (H.state === 'gone') return g.saved >= 2 ? { win: true, text: `The medevac is away with ${g.saved} of SABRE 4's wounded. They'll be in surgery inside the hour.` } : { win: false, text: 'Too few of the wounded made it aboard.' };
+      return null;
+    },
+    objective: (g) => {
+      const left = g.wounded.filter((s) => s.alive && !s.boarded).length;
+      const what = { reach: 'REACH SABRE 4', hold: `HOLD TILL DUSTOFF  ·  ETA ${mmss(Math.max(0, g.etaT))}`, inbound: 'DUSTOFF INBOUND: CLEAR THE LZ', load: 'COVER THE LOADING', lift: 'COVER THE LIFT-OFF' }[g.phase];
+      return `${what}  ·  WOUNDED ${left + g.saved}/3 (2 NEEDED)  ·  ABOARD ${g.saved}${g.helo && g.helo.alive ? `  ·  DUSTOFF ${Math.max(0, Math.round(g.helo.hp))}%` : ''}`;
+    },
+    marks: (g) => [
+      { x: g.site.x, z: g.site.z, r: 30, label: 'SABRE 4', color: '#60c0ff' },
+      { x: g.lz.x, z: g.lz.z, r: 18, label: 'LZ', color: '#60ff90' },
+    ],
+    cue: (g) => (g.phase === 'reach' ? wpCue(g) : g.helo && g.helo.obj && g.phase !== 'load' ? { x: g.helo.p.x, y: g.helo.p.y + 4, z: g.helo.p.z, label: 'DUSTOFF' } : { x: g.lz.x, y: groundHeight(g.lz.x, g.lz.z) + 3, z: g.lz.z, label: 'LZ' }),
   },
 };
