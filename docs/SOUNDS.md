@@ -390,7 +390,7 @@ is still what plays for the old use, but the new weapon only sounds like it unti
 | `zu23_shot` | 0.24.0 | `autocannon` | ✅ recorded |
 | `atgm_launch` | 0.24.0 | `rpg_launch` | ✅ recorded |
 | `mlrs_launch` | 0.24.0 | `rpg_launch` | ✅ recorded |
-| `vo_wing_through` | 0.82.2 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_wing_through` | 0.82.2 | nothing (silent, the words show on screen) | ✅ recorded |
 | `cow_moo` | 0.55.0 | nothing | ✅ recorded |
 | `smoke_launch` | 0.61.0 | nothing | ✅ recorded |
 | `flare_pop` | 0.50.0 | nothing | ✅ recorded |
@@ -531,7 +531,7 @@ is still what plays for the old use, but the new weapon only sounds like it unti
 | `vo_plt_speed` | voice | 1.5 s | ✅ vo_plt_speed_01.mp3, vo_plt_speed_02.mp3 | male tank platoon leader on military radio: "Platoon, pick up the pace." (when the platoon goes to full speed) |
 | `vo_wing_kill` | voice | 1.5 s | ✅ vo_wing_kill_01.mp3, vo_wing_kill_02.mp3, vo_wing_kill_03.mp3, vo_wing_kill_04.mp3 | male tank wingman on military radio, steady: "Sabre, target destroyed." (a wingman's kill) |
 | `vo_wing_hit` | voice | 2 s | ✅ vo_wing_hit_01.mp3, vo_wing_hit_02.mp3, vo_wing_hit_03.mp3, vo_wing_hit_04.mp3 | male tank wingman on military radio, urgent: "Sabre's hit. We're out of action." (a wingman knocked out) |
-| `vo_wing_through` | voice | 2.5 s | placeholder | male tank wingman on military radio, matter-of-fact: "No way round. We're going through the buildings." (a wingman ploughing through houses because the streets are blocked) |
+| `vo_wing_through` | voice | 2.5 s | ✅ vo_wing_through_01.mp3, vo_wing_through_02.mp3, vo_wing_through_03.mp3, vo_wing_through_04.mp3, vo_wing_through_05.mp3 | male tank wingman on military radio, matter-of-fact: "No way round. We're going through the buildings." (a wingman ploughing through houses because the streets are blocked) |
 | `vo_laser_on` | voice | 1.5 s | ✅ vo_laser_on_01.mp3, vo_laser_on_02.mp3, vo_laser_on_03.mp3, vo_laser_on_04.mp3, vo_laser_on_05.mp3, vo_laser_on_06.mp3, vo_laser_on_07.mp3, vo_laser_on_08.mp3, vo_laser_on_09.mp3 | tank commander on intercom, calm: "Laser on. Target marked." |
 | `vo_arty_request` | voice | 3.5 s | ✅ vo_arty_request_01.mp3, vo_arty_request_02.mp3, vo_arty_request_03.mp3, vo_arty_request_04.mp3 | tank commander on military radio: "Steel, Red One. Fire mission, target marked by laser, over." |
 | `vo_arty_ack` | voice | 3 s | ✅ vo_arty_ack_01.mp3, vo_arty_ack_02.mp3, vo_arty_ack_03.mp3, vo_arty_ack_04.mp3 | artillery radio operator on military radio, flat and calm: "Red One, Steel. Fire mission, copy. Stand by." |

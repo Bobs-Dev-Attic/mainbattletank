@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.89.1
+- New recordings: a wingman who finds the streets blocked now says on the radio that they're going
+  through the buildings, in five different takes.
+
 ## 0.89.0
 - Sounds of their own: a hand grenade now has its own sharp bang instead of a sped-up shell burst,
   the Black Hawk its own heavy rotor thump instead of the Apache's, and bullets hitting it a tinny
