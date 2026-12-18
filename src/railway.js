@@ -124,6 +124,7 @@ export function buildRails(scene, list) {
       }
     });
     R.frustumCulled = false; group.add(R);
+    path.rails = R; path.broken = new Map(); // (point index → how badly bent)
   }
   scene.add(group);
   return { group, paths };
@@ -189,6 +190,7 @@ const LIVERY = ['#8a3a2a', '#3e5a78', '#5e6a4a', '#9a9488', '#b8a27a', '#2e4a3a'
 export class Trains {
   constructor(game, paths, scene) {
     this.game = game;
+    this.paths = paths;
     this.group = new THREE.Group();
     scene.add(this.group);
     this.list = paths.map((path, i) => this.make(path, i));
@@ -207,12 +209,17 @@ export class Trains {
 
   update(dt) {
     const g = this.game, cam = g.camera.position;
+    this.crossings(dt);
     for (const T of this.list) {
       if (T.state === 'wait') {
         T.t -= dt;
-        if (T.t <= 0) { T.state = 'run'; T.dir = -T.dir || 1; T.speed = 12 + Math.random() * 6; T.s = T.dir > 0 ? -2 : T.L + 2; for (const c of T.cars) c.mesh.visible = true; T.hornT = 0; }
+        if (T.t <= 0) { T.state = 'run'; T.dir = -T.dir || 1; T.speed = T.cruise = 12 + Math.random() * 6; T.s = T.dir > 0 ? -2 : T.L + 2; for (const c of T.cars) c.mesh.visible = true; T.hornT = 0; }
         continue;
       }
+      // a stretch of bent rail ahead: the driver brings it down to a crawl over it
+      let lim = T.cruise ?? T.speed;
+      for (const bs of T.path.brokenS || []) { const ahead = (bs - T.s) * T.dir; if (ahead > -T.length && ahead < 90) lim = Math.min(lim, 4); }
+      T.speed += Math.max(-2.5 * dt, Math.min(1.2 * dt, lim - T.speed));
       T.s += T.dir * T.speed * dt;
       // the head runs ahead, the wagons follow it down the line
       const pos = [];
@@ -238,6 +245,83 @@ export class Trains {
       const tail = T.s - T.dir * T.length;
       if ((T.dir > 0 && tail > T.L + 4) || (T.dir < 0 && tail < -4)) { T.state = 'wait'; T.t = 70 + Math.random() * 90; for (const c of T.cars) c.mesh.visible = false; T.pos = null; }
     }
+  }
+
+  /** The rails near (x, z): { path, i } of the nearest point of a line within r, or null. */
+  railNear(x, z, r) {
+    const out = null, key = (a, b) => a * 100000 + b;
+    if (!this.grid) {
+      this.grid = new Map();
+      this.paths.forEach((path, pi) => path.forEach((p, i) => {
+        const k = key(Math.floor(p.x / 12), Math.floor(p.z / 12));
+        if (!this.grid.has(k)) this.grid.set(k, []);
+        this.grid.get(k).push([pi, i]);
+      }));
+    }
+    let best = out, bd = r;
+    const cx = Math.floor(x / 12), cz = Math.floor(z / 12);
+    for (let a = cx - 1; a <= cx + 1; a++) for (let b = cz - 1; b <= cz + 1; b++) {
+      for (const [pi, i] of this.grid.get(key(a, b)) || []) {
+        const p = this.paths[pi][i], d = Math.abs((x - p.x) * -p.dz + (z - p.z) * p.dx); // across the line
+        if (d < bd && Math.hypot(x - p.x, z - p.z) < 3.5) { bd = d; best = { path: this.paths[pi], i, d }; }
+      }
+    }
+    return best;
+  }
+
+  /** A tracked vehicle driving over the line: 60 tonnes on the rails bends and presses them down
+   *  where it crosses, and the jolt costs the vehicle a little (more the faster it goes; going
+   *  over fast it may throw a track). Wheels just bump across. */
+  crossings(dt) {
+    const g = this.game;
+    if (!this.paths.length) return;
+    for (const u of g.units) {
+      if (!u.alive || u.spec.wheeled || u.kind === 'hind') continue;
+      if ((u.railT = (u.railT ?? Math.random() * 0.1) - dt) > 0) continue;
+      u.railT = 0.08;
+      const st = u.st, near = this.railNear(st.x, st.z, 4.5);
+      if (!near) { u.onRail = false; continue; }
+      if (u.onRail || near.d > 1.6 || Math.abs(st.speed) < 0.4) continue;
+      u.onRail = true;
+      this.bend(near.path, near.i, st.heading);
+      const v = Math.abs(st.speed), dmg = (6 + v * 1.5) * (u === g.player ? g.assistDmg ?? 1 : 1);
+      u.hp -= dmg;
+      play('metal_crunch', { at: { x: st.x, y: st.y + 0.5, z: st.z }, ref: 40, vol: Math.min(1, 0.5 + v / 20) });
+      st.shake = Math.max(st.shake || 0, Math.min(1, 0.25 + v / 25));
+      const thrown = v > 9 && Math.random() < (v - 9) / 25 && st.mobility > 0.5;
+      if (thrown) st.mobility = 0.7;
+      if (u === g.player) {
+        g.crew.shake = Math.max(g.crew.shake, Math.min(1, 0.3 + v / 20));
+        g.vibrate && g.vibrate(v > 6 ? [60, 30, 60] : 40);
+        if (thrown) g.report('DRIVER: TRACK DAMAGED ON THE RAILS!', 'vo_track_damaged');
+        else if (v > 6 && g.time - (this.saidAt ?? -99) > 30) { this.saidAt = g.time; g.say('DRIVER: OVER THE RAILS. SLOW DOWN FOR THEM NEXT TIME.', 'radio'); }
+      }
+      if (u.hp <= 0) g.destroy(u, null, { kind: 'rail' });
+    }
+  }
+
+  /** Bend the rails round point i of a line: pressed down and kinked, a little more each time. */
+  bend(path, i, heading) {
+    const R = path.rails;
+    if (!R) return;
+    const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), e = new THREE.Euler(), ps = new THREE.Vector3(), sc = new THREE.Vector3(1, 1, 1);
+    for (let j = Math.max(0, i - 1); j <= Math.min(path.length - 1, i + 1); j++) {
+      const p = path[j], k0 = path.broken.get(j) || 0, k = Math.min(3, k0 + (j === i ? 1 : 0.5));
+      path.broken.set(j, k);
+      const sgn = Math.sign(Math.sin(heading - Math.atan2(p.dx, p.dz))) || 1; // pushed the way the vehicle was going
+      for (const side of [-1, 1]) {
+        const n = j * 2 + (side < 0 ? 0 : 1);
+        if (!path.orig) path.orig = new Map();
+        if (!path.orig.has(n)) { const o = new THREE.Matrix4(); R.getMatrixAt(n, o); path.orig.set(n, o); }
+        const x = p.x + -p.dz * RAIL_GAUGE / 2 * side + -p.dz * 0.22 * k * sgn, z = p.z + p.dx * RAIL_GAUGE / 2 * side + p.dx * 0.22 * k * sgn;
+        ps.set(x, groundHeight(x, z) + 0.4 - 0.11 * k, z);
+        e.set(0.06 * k * side, Math.atan2(p.dx, p.dz) + 0.13 * k * sgn * (j - i || 1), 0.12 * k * side);
+        q.setFromEuler(e);
+        m4.compose(ps, q, sc); R.setMatrixAt(n, m4);
+      }
+    }
+    R.instanceMatrix.needsUpdate = true;
+    (path.brokenS ||= []).push(path[i].s);
   }
 
   /** What's on the line is hit: a vehicle takes a terrible blow (and is shoved off), a man is killed. */
@@ -267,5 +351,13 @@ export class Trains {
     for (const s of g.soldiers) if (s.alive && !s.air && near(s.x, s.z, 0.4)) g.hurtSoldier(s, 500, null, { dir: { x: 0, y: 0.5, z: 0 }, loc: 0.5 });
   }
 
-  reset() { for (const T of this.list) { T.state = 'wait'; T.t = 12 + Math.random() * 25; T.pos = null; for (const c of T.cars) c.mesh.visible = false; } }
+  reset() {
+    // the rails straight again (a new mission)
+    for (const path of this.paths || []) {
+      if (!path.orig || !path.rails) continue;
+      for (const [n, m] of path.orig) path.rails.setMatrixAt(n, m);
+      path.rails.instanceMatrix.needsUpdate = true;
+      path.orig.clear(); path.broken.clear(); path.brokenS = [];
+    }
+    for (const T of this.list) { T.state = 'wait'; T.t = 12 + Math.random() * 25; T.pos = null; for (const c of T.cars) c.mesh.visible = false; } }
 }
