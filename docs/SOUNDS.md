@@ -4,7 +4,7 @@ Every sound in the game is synthesized as a placeholder until a recording replac
 one, put a file named after its id in `public/sfx/`: `main_gun.mp3` (or `.ogg`, `.wav`, `.flac`,
 `.m4a`). For variety, give several takes as `main_gun_01.mp3`, `main_gun_02.mp3`…: each time the
 sound plays, one is picked at random. Rebuild (or restart `npm run dev`) and the game uses them;
-the menu says how many of the 506 sounds are recordings.
+the menu says how many of the 515 sounds are recordings.
 
 Making them in ComfyUI: the prompts below are starting points for a text-to-audio model (Stable
 Audio Open, for instance). Tips:
@@ -272,6 +272,15 @@ is still what plays for the old use, but the new weapon only sounds like it unti
 | `train_pass` | 0.40.0 | nothing | ✅ recorded |
 | `train_horn` | 0.40.0 | nothing | ✅ recorded |
 | `part_break` | 0.41.0 | `ricochet` | ✅ recorded |
+| `vo_dustoff_lift` | 0.88.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_dustoff_fire` | 0.88.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_dustoff_land` | 0.88.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_dustoff_final` | 0.88.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_dustoff_inbound` | 0.88.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_dustoff_aa` | 0.88.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_dustoff_contact` | 0.88.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_dustoff_eta` | 0.88.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_dustoff_down` | 0.88.0 | nothing (silent, the words show on screen) | needs a recording |
 | `crew_help` | 0.87.0 | nothing | needs a recording |
 | `crew_medic` | 0.87.0 | nothing | needs a recording |
 | `crew_shout` | 0.87.0 | nothing | needs a recording |
@@ -545,6 +554,15 @@ is still what plays for the old use, but the new weapon only sounds like it unti
 | `crew_shout` | one-shot | 2 s | placeholder | two soldiers shouting urgently to each other as they scramble out of a burning tank, panicked, coughing in smoke, words unclear, crackling fire behind, outdoors |
 | `crew_medic` | one-shot | 2.5 s | placeholder | wounded American soldier on the ground shouting for help, hoarse and in pain, urgent: "Medic! Medic! I need a medic over here!", gunfire far off, outdoors |
 | `crew_help` | one-shot | 2.5 s | placeholder | wounded American tank crewman calling out weakly, in pain, desperate: "Help! I'm hit! Somebody help me!", outdoors |
+| `vo_dustoff_down` | voice | 4.5 s | placeholder | male US Army platoon sergeant on military radio, urgent, the sound of a burning vehicle near him: "Sabre Four has hit a mine! The crew is out, three wounded. Dustoff is spinning up: get to them and hold that ground!", radio filter |
+| `vo_dustoff_eta` | voice | 3 s | placeholder | US Army medevac helicopter pilot on military radio, calm, rotor noise behind him: "Dustoff Two-One is airborne. E.T.A. two and a half minutes. Keep them alive till then.", radio filter |
+| `vo_dustoff_contact` | voice | 2.5 s | placeholder | male US soldier on military radio, shouting, gunfire around him: "Troops in the open! They're going for the wreck!", radio filter |
+| `vo_dustoff_aa` | voice | 3.5 s | placeholder | male US soldier on military radio, urgent: "More of them, east! An anti-aircraft gun with them: kill it before the bird comes in!", radio filter |
+| `vo_dustoff_inbound` | voice | 2.5 s | placeholder | US Army medevac helicopter pilot on military radio, rotor noise behind him: "Dustoff Two-One inbound from the south, low. One minute.", radio filter |
+| `vo_dustoff_final` | voice | 2.5 s | placeholder | US Army medevac helicopter pilot on military radio, loud rotor noise, tense: "Dustoff Two-One, short final. Keep their heads down!", radio filter |
+| `vo_dustoff_land` | voice | 2.5 s | placeholder | US Army helicopter crew chief on military radio, shouting over rotor wash: "Dustoff is down! Medics are out. Get them aboard!", radio filter |
+| `vo_dustoff_fire` | voice | 2.5 s | placeholder | US Army medevac helicopter pilot on military radio, alarmed, rounds striking the airframe: "Dustoff taking fire! Clear that L.Z.!", radio filter |
+| `vo_dustoff_lift` | voice | 3 s | placeholder | US Army medevac helicopter pilot on military radio, rotor noise rising: "Dustoff lifting! We have your wounded. Thanks for the cover!", radio filter |
 | `part_break` | one-shot | 1.2 s | ✅ part_break_01.mp3, part_break_02.mp3, part_break_03.mp3, part_break_04.mp3, part_break_05.mp3 | a piece of armour skirt or stowage box torn off a tank by a hit: a hard metallic clang, a rending tear of thin steel and the clatter of it tumbling over the ground |
 | `train_horn` | one-shot | 4 s | ✅ train_horn_01.mp3, train_horn_02.mp3, train_horn_03.mp3, train_horn_04.mp3, train_horn_05.mp3 | a freight locomotive air horn: two long deep blasts and a short one, a loud two-tone chord, outdoors, echoing across open ground |
 | `train_pass` | one-shot | 10 s | ✅ train_pass_01.mp3, train_pass_02.mp3, train_pass_03.mp3, train_pass_04.mp3, train_pass_05.mp3 | a long freight train passing close on steel rails: the diesel engine throbbing and then the clatter of wagon wheels over rail joints, rhythmic clack-clack, flanges squealing, fading away |

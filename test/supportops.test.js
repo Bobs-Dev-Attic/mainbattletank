@@ -8,7 +8,7 @@ import { SPECS } from '../src/vehicle.js';
 describe('support operations', () => {
   const sp = CAMPAIGNS.find((c) => c.id === 'support');
   it('is a campaign of four missions that all exist', () => {
-    expect(sp.missions).toEqual(['sp_convoy', 'sp_rescue', 'sp_refinery', 'sp_patrol']);
+    expect(sp.missions).toEqual(['sp_convoy', 'sp_rescue', 'sp_refinery', 'sp_patrol', 'sp_dustoff']);
     for (const k of sp.missions) {
       const m = MISSIONS[k];
       expect(m, k).toBeTruthy();

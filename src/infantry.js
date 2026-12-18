@@ -1178,7 +1178,7 @@ export class Soldier {
       if (dist < 0.3) this.dest = null;
       else {
         const gt = this.mode === 'prone' ? 'crawl' : this.mode === 'wounded' || this.mode === 'casualty' ? 'woundedCrawl' : this.gait;
-        const sp = SPEED[gt] * (this.wound === 'leg' && gt !== 'woundedCrawl' ? 0.5 : 1) * (gt === 'run' || gt === 'crouchRun' ? this.runPace : this.pace);
+        const sp = SPEED[gt] * (this.wound === 'leg' && gt !== 'woundedCrawl' && !this.helped ? 0.5 : 1) * (gt === 'run' || gt === 'crouchRun' ? this.runPace : this.pace);
         let want = Math.atan2(dx, dz);
         // round a building in the way: along its wall, keeping to one side till clear
         const look = Math.min(0.9, dist), free = (a) => !solid(this.x + Math.sin(a) * look, this.z + Math.cos(a) * look);
