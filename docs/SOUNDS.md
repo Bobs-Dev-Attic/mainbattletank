@@ -219,10 +219,10 @@ is still what plays for the old use, but the new weapon only sounds like it unti
 | `civ_chat_m_football_sq` | 0.81.0 | nothing (silent, the words show on screen) | ✅ recorded |
 | `civ_chat_m_football_bs` | 0.81.0 | nothing (silent, the words show on screen) | ✅ recorded |
 | `civ_chat_m_football_so` | 0.81.0 | nothing (silent, the words show on screen) | ✅ recorded |
-| `civ_chat_m_power_ar` | 0.81.0 | nothing (silent, the words show on screen) | needs a recording |
+| `civ_chat_m_power_ar` | 0.81.0 | nothing (silent, the words show on screen) | ✅ recorded |
 | `civ_chat_m_power_sq` | 0.81.0 | nothing (silent, the words show on screen) | needs a recording |
-| `civ_chat_m_power_bs` | 0.81.0 | nothing (silent, the words show on screen) | needs a recording |
-| `civ_chat_m_power_so` | 0.81.0 | nothing (silent, the words show on screen) | needs a recording |
+| `civ_chat_m_power_bs` | 0.81.0 | nothing (silent, the words show on screen) | ✅ recorded |
+| `civ_chat_m_power_so` | 0.81.0 | nothing (silent, the words show on screen) | ✅ recorded |
 | `civ_chat_m_market_ar` | 0.81.0 | nothing (silent, the words show on screen) | ✅ recorded |
 | `civ_chat_m_market_sq` | 0.81.0 | nothing (silent, the words show on screen) | ✅ recorded |
 | `civ_chat_m_market_bs` | 0.81.0 | nothing (silent, the words show on screen) | ✅ recorded |
@@ -636,10 +636,10 @@ is still what plays for the old use, but the new weapon only sounds like it unti
 | `civ_chat_m_market_bs` | voice | 3 s | ✅ civ_chat_m_market_bs_01.mp3, civ_chat_m_market_bs_02.mp3, civ_chat_m_market_bs_03.mp3, civ_chat_m_market_bs_04.mp3, civ_chat_m_market_bs_05.mp3 | man grumbling to a neighbour about prices, casual, speaking Bosnian: "Na pijaci je danas sve skupo.", outdoors, a city street |
 | `civ_chat_m_market_sq` | voice | 3 s | ✅ civ_chat_m_market_sq_01.mp3, civ_chat_m_market_sq_02.mp3, civ_chat_m_market_sq_03.mp3, civ_chat_m_market_sq_04.mp3, civ_chat_m_market_sq_05.mp3 | man grumbling to a neighbour about prices, casual, speaking Albanian: "Në treg sot çdo gjë është shtrenjtë.", outdoors, a city street |
 | `civ_chat_m_market_ar` | voice | 3 s | ✅ civ_chat_m_market_ar_01.mp3, civ_chat_m_market_ar_02.mp3, civ_chat_m_market_ar_03.mp3, civ_chat_m_market_ar_04.mp3, civ_chat_m_market_ar_05.mp3 | man grumbling to a neighbour about prices, casual, speaking Iraqi Arabic: "Is-suq il-yom kullshi ghali.", outdoors, a city street |
-| `civ_chat_m_power_so` | voice | 3 s | placeholder | man complaining to a neighbour, weary, speaking Somali: "Korontadii mar kale way go’day.", outdoors, a city street |
-| `civ_chat_m_power_bs` | voice | 3 s | placeholder | man complaining to a neighbour, weary, speaking Bosnian: "Opet nema struje. Treći put ove sedmice.", outdoors, a city street |
+| `civ_chat_m_power_so` | voice | 3 s | ✅ civ_chat_m_power_so_01.mp3, civ_chat_m_power_so_02.mp3, civ_chat_m_power_so_03.mp3, civ_chat_m_power_so_04.mp3, civ_chat_m_power_so_05.mp3 | man complaining to a neighbour, weary, speaking Somali: "Korontadii mar kale way go’day.", outdoors, a city street |
+| `civ_chat_m_power_bs` | voice | 3 s | ✅ civ_chat_m_power_bs_01.mp3, civ_chat_m_power_bs_02.mp3, civ_chat_m_power_bs_03.mp3, civ_chat_m_power_bs_04.mp3, civ_chat_m_power_bs_05.mp3 | man complaining to a neighbour, weary, speaking Bosnian: "Opet nema struje. Treći put ove sedmice.", outdoors, a city street |
 | `civ_chat_m_power_sq` | voice | 3 s | placeholder | man complaining to a neighbour, weary, speaking Albanian: "Prapë nuk ka rrymë. Për të tretën herë këtë javë.", outdoors, a city street |
-| `civ_chat_m_power_ar` | voice | 3 s | placeholder | man complaining to a neighbour, weary, speaking Iraqi Arabic: "Il-kahraba ingita‘at marra lukh.", outdoors, a city street |
+| `civ_chat_m_power_ar` | voice | 3 s | ✅ civ_chat_m_power_ar_01.mp3, civ_chat_m_power_ar_02.mp3, civ_chat_m_power_ar_03.mp3, civ_chat_m_power_ar_04.mp3, civ_chat_m_power_ar_05.mp3 | man complaining to a neighbour, weary, speaking Iraqi Arabic: "Il-kahraba ingita‘at marra lukh.", outdoors, a city street |
 | `civ_chat_m_football_so` | voice | 3 s | ✅ civ_chat_m_football_so_01.mp3, civ_chat_m_football_so_02.mp3, civ_chat_m_football_so_03.mp3, civ_chat_m_football_so_04.mp3, civ_chat_m_football_so_05.mp3 | man talking about last night’s football match, animated, speaking Somali: "Ciyaarta xalay ma daawatay? Waa nala badiyay.", outdoors, a city street |
 | `civ_chat_m_football_bs` | voice | 3 s | ✅ civ_chat_m_football_bs_01.mp3, civ_chat_m_football_bs_02.mp3, civ_chat_m_football_bs_03.mp3, civ_chat_m_football_bs_04.mp3, civ_chat_m_football_bs_05.mp3 | man talking about last night’s football match, animated, speaking Bosnian: "Jesi gledao utakmicu sinoć? Izgubili smo.", outdoors, a city street |
 | `civ_chat_m_football_sq` | voice | 3 s | ✅ civ_chat_m_football_sq_01.mp3, civ_chat_m_football_sq_02.mp3, civ_chat_m_football_sq_03.mp3, civ_chat_m_football_sq_04.mp3, civ_chat_m_football_sq_05.mp3 | man talking about last night’s football match, animated, speaking Albanian: "A e pe ndeshjen mbrëmë? Humbëm.", outdoors, a city street |
