@@ -7,7 +7,7 @@ import { Parts, PAINT, box, cyl } from './geom.js';
 import { alliedColumn, driveColumn } from './allies.js';
 import { play } from './audio.js';
 import { nearEnd } from './sappers.js';
-import { townsfolk as desertFolk, platoon as platoonAt, enemy, squadOf, aliveRed, playerDead, mmss, radioCall, ambush } from './missions.js';
+import { townsfolk as desertFolk, platoon as platoonAt, enemy, squadOf, aliveRed, playerDead, mmss, radioCall, ambush, vary } from './missions.js';
 
 const rnd = Math.random;
 
@@ -66,6 +66,7 @@ function roofGunmen(g, x, z, r, n, rpgShare, outfit, r0 = 0) {
 
 /** People in the streets: n civilians round (x, z) (mob: a share who mob the tank), and packs of dogs. */
 function townsfolk(g, x, z, r, n, mobShare, outfit = 'civ') {
+  n = vary(n);
   for (let i = 0; i < n; i++) {
     const [px, pz] = street(g, x, z, r);
     g.addCivilian(px, pz, { outfit, mob: rnd() < mobShare });
