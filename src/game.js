@@ -58,7 +58,7 @@ import { groundHeight } from './terrain.js';
 import { hitBuilding, inFootprint, propBlocks, collapse, clearAlong, liftClear, holeIn, scorch, crumble } from './world.js';
 import { gunWorld, SPECS } from './vehicle.js';
 import { AIR } from './ballistics.js';
-import { bearingId } from './sounds.js';
+import { bearingId, CHAT_TOPICS, REPLY_COUNT } from './sounds.js';
 import { play, mixLoops, setListener, freshLoops, hasRecording, voiceRemaining, setDuck } from './audio.js';
 import { settings, recordScore, markWon } from './storage.js';
 
@@ -381,12 +381,33 @@ export class Game {
     const lang = this.mission.lang || this.world.T.lang || 'so';
     let id = { laugh: `civ_laugh_${who}`, cry: `civ_cry_${who}`, scream: `civ_scream_${who}`, pain: `civ_pain_${pe.sex}`, wail: 'civ_wail_f', gasp: 'civ_gasp', cough: 'civ_cough' }[what];
     if (!id) {
-      id = what === 'chatter' ? (pe.age === 'child' ? `civ_kids_${lang}` : `civ_chatter_${pe.sex}_${lang}`) : `civ_${what}_${lang}`;
+      id = what === 'chatter' ? (pe.age === 'child' ? `civ_kids_${lang}` : this.chatLine(s, pe, lang)) : `civ_${what}_${lang}`;
       if (!hasRecording(id)) id = { run: `civ_scream_${who}`, help: `civ_pain_${pe.sex}`, god: 'civ_gasp', child: `civ_scream_${who}`, kids: 'civ_laugh_kid' }[what];
       if (!id) return;
     }
     this.civAt[what] = this.time;
     play(id, { at: { x: s.x, y: s.cy, z: s.z }, ref: 12, vol: 0.85, rate: pe.voice });
+  }
+
+  /** What a grown-up in a street conversation says next: an answer to what the last one said
+   *  (now and then), or a remark of their own on something they haven't talked about yet. Only
+   *  recorded lines are picked; with none, the plain chatter line for their voice. */
+  chatLine(s, pe, lang) {
+    const c = s.chat, voice = pe.sex === 'f' ? 'f' : 'm';
+    const said = c ? (c.said ||= new Set()) : new Set();
+    let id = null;
+    if (c && c.lastBy && c.lastBy !== s && this.time - c.lastAt < 6 && Math.random() < 0.55) {
+      const k = 'abcd'[Math.floor(Math.random() * REPLY_COUNT)];
+      if (hasRecording(`civ_reply_${k}_${voice}_${lang}`)) id = `civ_reply_${k}_${voice}_${lang}`;
+    }
+    if (!id) {
+      const topics = voice === 'm' && pe.age === 'elder' ? [...CHAT_TOPICS.e, ...CHAT_TOPICS.e, ...CHAT_TOPICS.m] : CHAT_TOPICS[voice];
+      const pool = topics.map((t) => `civ_chat_${t}_${lang}`).filter((x) => hasRecording(x) && !said.has(x));
+      id = pool.length ? pool[Math.floor(Math.random() * pool.length)] : `civ_chatter_${pe.sex}_${lang}`;
+      said.add(id);
+    }
+    if (c) { c.lastBy = s; c.lastAt = this.time; }
+    return id;
   }
 
   /** A mob shouting round the tank. */

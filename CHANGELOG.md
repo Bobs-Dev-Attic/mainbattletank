@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.81.0
+- People chatting in the street have things to talk about: prices at the market, the power cut,
+  last night's match, the car that won't start, a wedding next week, the water that hasn't come,
+  the children at school, an old man's aching back. In a group they take turns, and the next one
+  often answers ("Really?", "God willing.", "You don't say!").
+- Written in all four languages: Somali, Bosnian, Albanian and Iraqi Arabic. That's 20 remarks
+  and 4 replies in a man's and a woman's voice, 112 new lines to record, with translations
+  (docs/CIVILIANS.md and docs/placeholder-voices.csv). Until a line is recorded, the existing
+  chatter is heard in its place.
 ## 0.80.0
 - When you drive from the gunner's seat, the commander watches the ground ahead and calls out
   what's in the way: buildings, walls, tank barriers, boulders, deep water and fords, ice, steep
