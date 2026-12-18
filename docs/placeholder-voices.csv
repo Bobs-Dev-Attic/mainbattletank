@@ -1,5 +1,22 @@
 Id,Voice,Quote,Language,Sound,Translation,Seconds
 vo_wing_through,"male tank wingman on military radio, matter-of-fact",No way round. We're going through the buildings.,English,,,2.5
+vo_sp_technicals,"male soldier on military radio, urgent, gunfire in the background","Technicals out of the dunes, south of the road!",English,radio filter,,3.0
+vo_sp_more,"male soldier on military radio, urgent, gunfire in the background","More of them, and a BMP, coming for the column!",English,radio filter,,3.0
+vo_sp_armour_ahead,"male soldier on military radio, urgent, gunfire in the background","Armour ahead of the column, south-west!",English,radio filter,,2.5
+vo_sp_cutting,"male soldier on military radio, urgent, gunfire in the background","Technicals from the north-west, cutting the road!",English,radio filter,,3.0
+vo_sp_ambush,"male soldier on military radio, urgent, gunfire in the background",Ambush! The column is under fire!,English,radio filter,,2.4
+vo_sp_converging,"male soldier on military radio, urgent, gunfire in the background","More of them, converging on the crossroads!",English,radio filter,,2.5
+vo_sp_rolling,"male soldier on military radio, urgent, gunfire in the background",We see you at the crossroads. Rescue column rolling from the airfield: keep the road open!,English,radio filter,,5.0
+vo_sp_boarding,"male soldier on military radio, urgent, gunfire in the background","The truck is at the crossroads. Get them aboard, get them aboard!",English,radio filter,,3.5
+vo_sp_out,"male soldier on military radio, urgent, gunfire in the background","Everyone we could get is aboard. Moving out, back to the airfield!",English,radio filter,,3.0
+vo_sp_tank_hit,"male soldier on military radio, urgent, gunfire in the background",A storage tank is going up! Watch your fire round the tanks!,English,radio filter,,3.5
+vo_sp_tank_another,"male soldier on military radio, urgent, gunfire in the background",Another storage tank is burning!,English,radio filter,,2.0
+vo_sp_alert,"male soldier on military radio, urgent, gunfire in the background",They have seen us! The refinery is waking up!,English,radio filter,,2.5
+vo_sp_counter,"male soldier on military radio, urgent, gunfire in the background",The refinery is ours. Armour coming from the west: counterattack! Hold it!,English,radio filter,,4.6
+vo_sp_west,"male soldier on military radio, urgent, gunfire in the background",Enemy armour west of the refinery!,English,radio filter,,2.3
+vo_sp_second,"male soldier on military radio, urgent, gunfire in the background","A second wave, north-west!",English,radio filter,,2.0
+vo_sp_patrol_contact,"male soldier on military radio, urgent, gunfire in the background",Contact! The patrol is taking fire!,English,radio filter,,2.4
+vo_sp_man_down,"male soldier on military radio, urgent, gunfire in the background",Man down! The patrol has a man down!,English,radio filter,,2.5
 civ_chat_m_market_so,"man grumbling to a neighbour about prices, casual",Suuqa maanta qiimuhu aad buu u sarreeyaa.,Somali,"outdoors, a city street",Prices at the market are very high today.,3.0
 civ_chat_m_market_bs,"man grumbling to a neighbour about prices, casual",Na pijaci je danas sve skupo.,Bosnian,"outdoors, a city street",Everything at the market is expensive today.,2.6
 civ_chat_m_market_sq,"man grumbling to a neighbour about prices, casual",Në treg sot çdo gjë është shtrenjtë.,Albanian,"outdoors, a city street",Everything at the market is expensive today.,3.0

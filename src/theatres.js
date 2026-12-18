@@ -26,7 +26,10 @@ export const THEATRES = {
       [[0, -1080], [0, -600], [60, -300], [0, 0], [-40, 400], [0, 1200]],
       [[-1300, 60], [-600, 20], [0, 0], [700, -80], [1300, -40]],
       [[0, -600], [400, -650], [650, -700]],
+      [[-600, 20], [-680, 300], [-680, 520], [-730, 590]],
     ],
+    // the oil refinery north-west of the town (refinery.js), on its own road
+    refinery: { x: -750, z: 650 },
   },
   // a city on the Indian Ocean: dense, poor, burning
   mogadishu: {

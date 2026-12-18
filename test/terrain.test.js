@@ -51,7 +51,7 @@ describe('theatres', () => {
     expect(groundHeight(450, 200)).toBeGreaterThan(60); // and mountains either side
     setTerrain('desert');
     expect(groundHeight(0, 0)).toBeCloseTo(desertTown, 5);
-    expect(FLATS.length).toBe(3);
+    expect(FLATS.length).toBe(4); // the town, the base, the range and the refinery
   });
 });
 

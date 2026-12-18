@@ -389,14 +389,18 @@ export class Unit {
       const headOn = ahead > 0.6 && Math.cos(u.st.heading - st.heading) < -0.5 && sp > 0.5;
       const side = ux * ch - uz * sh; // which side of our line it's on
       want += (headOn ? 0.55 : -Math.sign(side || 1) * 0.8) * urg; // (want grows toward +side: away is minus)
-      if (ahead > 0.3) give = Math.min(give, clamp((ud - R * 0.8) / (R * 1.5), 0, 1) + (headOn ? 0.3 : 0));
+      // (behind a wreck it creeps on, turning away, or it would wait there for good)
+      if (ahead > 0.3) give = Math.min(give, clamp((ud - R * 0.8) / (R * 1.5), 0, 1) + (headOn ? 0.3 : 0) + (u.alive ? 0 : 0.35));
     }
     const err = wrap(want - st.heading);
     this.input.steer = clamp(-err * 2.2, -1, 1);
     const slow = d < arrive * 3 ? clamp(d / (arrive * 3), 0.15, 1) : 1;
     // careful (lining up on a bridge): hardly creeping until the nose is square to the way on
     const square = careful ? clamp(1 - Math.abs(err) / 0.35, 0.05, 1) : 1;
-    this.input.throttle = d < arrive ? 0 : speed * slow * caution * give * square * clamp(1 - Math.abs(err) / 1.4, 0, 1);
+    // a tank pivots toward a point behind it; a wheeled vehicle has to roll to turn, so it drives
+    // round in a U-turn (backing off, turning, if it runs into something on the way)
+    const turnIn = this.spec.wheeled && Math.abs(err) > 1 ? Math.max(0.25, speed) * give * caution : 0;
+    this.input.throttle = d < arrive ? 0 : Math.max(turnIn, speed * slow * caution * give * square * clamp(1 - Math.abs(err) / 1.4, 0, 1));
     this.input.brake = d < arrive;
     return d;
   }

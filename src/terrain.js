@@ -275,6 +275,7 @@ const PROFILES = {
     { x: 0, z: 0, r: 230 }, // town
     { x: 0, z: -1050, r: 140, h: null }, // assembly area (the player's base)
     { x: 650, z: -700, r: 120 }, // gunnery range firing line
+    { x: -750, z: 650, r: 125 }, // the oil refinery
   ] },
   coast: { height: coastHeight, flats: [
     { x: 0, z: 0, r: 430, h: 3 }, // the city

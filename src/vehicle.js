@@ -94,7 +94,7 @@ SPECS.wagon = {
   trackB: 1.7, cgH: 1.2, wheelX: 0.9, wheelZ: [-1.7, 0.4, 3.4], wheelR: 0.55, rest: 0.55, up: 0.15, down: 0.15, zeta: 0.5, hp: 45, climb: 0.5, length: 7.6, width: 2.2, height: 2.9,
 };
 SPECS.boxtruck = {
-  ...CIV, name: 'Truck', mass: 8500, power: 0.2e6, vmax: 23, vrev: 5, accel: 1.6, brake: 6, yawMax: 0.4, yawAtSpeed: 0.2, trackB: 1.9, cgH: 1.4,
+  ...CIV, name: 'Truck', mass: 8500, power: 0.2e6, vmax: 23, vrev: 5, accel: 2.6, brake: 6, yawMax: 0.4, yawAtSpeed: 0.2, trackB: 1.9, cgH: 1.4,
   wheelX: 1.0, wheelZ: [3.0, -2.2], wheelR: 0.5, rest: 0.5, up: 0.15, down: 0.15, zeta: 0.4, hp: 70, climb: 0.55, length: 8.4, width: 2.5, height: 3.6,
 };
 SPECS.semi = {

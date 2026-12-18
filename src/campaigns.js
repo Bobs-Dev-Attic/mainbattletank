@@ -5,6 +5,7 @@ import { groundHeight, FLATS, bridges, bridgeLocal } from './terrain.js';
 import { hitBuilding, collapse } from './world.js';
 import { Parts, PAINT, box, cyl } from './geom.js';
 import { alliedColumn, driveColumn } from './allies.js';
+import { play } from './audio.js';
 import { nearEnd } from './sappers.js';
 import { townsfolk as desertFolk, platoon as platoonAt, enemy, squadOf, aliveRed, playerDead, mmss, radioCall, ambush } from './missions.js';
 
@@ -16,6 +17,7 @@ export const CAMPAIGNS = [
   { id: 'yugo', name: 'YUGOSLAVIA · 1996–99', intro: 'Bosnia and Kosovo with IFOR and KFOR. Keep the peace in the valleys, and fight when it breaks.', missions: ['yu_checkpoint', 'yu_convoy', 'yu_village', 'yu_bridge', 'yu_demolition', 'yu_crossing', 'yu_bridge2', 'yu_pass'] },
   { id: 'afghan', name: 'AFGHANISTAN · 1987', intro: 'The Hindu Kush, 1987. What if American armour had been there: the Soviet 40th Army\'s tanks and fighting vehicles in the valleys, and the Mi-24 Hind gunships hunting overhead. Shoot the helicopters down.', missions: ['af_valley', 'af_hind', 'af_pass', 'af_convoy', 'af_firebase'] },
   { id: 'night', name: 'NIGHT OPERATIONS', intro: 'After dark. Moonlight, gun flashes and fires are all there is to see by: the thermal and night sights, and the commander\'s illumination flares (FLARE, key X), are what you fight with. The roads still have traffic, with its lights on.', missions: ['no_patrol', 'no_raid', 'no_blackout'] },
+  { id: 'support', name: 'SUPPORT OPERATIONS', intro: 'The tank is not always the point of the spear. Here it guards the people who are: a supply column on the highway, a rescue team in the city, the engineers who need an oil refinery whole, a foot patrol in the villages. Lose them and the mission is lost, however many of the enemy burn.', missions: ['sp_convoy', 'sp_rescue', 'sp_refinery', 'sp_patrol'] },
   { id: 'arms', name: 'COMBINED ARMS', intro: 'Each mission gives you one kind of fire support, and not much ammunition for the gun: lase the target from the commander\'s station and call it in.', missions: ['ca_steel', 'ca_thunder', 'ca_hawg', 'ca_ghost', 'ca_longbow'] },
 ];
 
@@ -147,6 +149,48 @@ function bridgeCrossed(g, b, dir) {
 function platoon(g, x, z, h, count) {
   platoonAt(g, x, z, h, count);
   for (const u of g.units) for (const b of g.world.buildings.near(u.st.x, u.st.z, 8)) if (b.alive && hitBuilding([b], u.st.x, u.st.z, u.spec.width)) collapse(g.world.scene, b);
+}
+
+/** Drive a column along its road without stopping: in a killing zone, halting is how you die.
+ *  Each vehicle keeps its distance from the one in front of it, and waits for one fallen behind. */
+function rollColumn(g, list, road, speed) {
+  // in order of how far along they are (after a turnaround the list's order is not the road's)
+  const left = (u) => { const w = road[u.roadI]; return w ? Math.hypot(w[0] - u.st.x, w[1] - u.st.z) : 0; };
+  const alive = list.filter((u) => u.alive).sort((a, b) => b.roadI - a.roadI || left(a) - left(b));
+  alive.forEach((u, i) => {
+    const w = road[u.roadI];
+    if (!w) { u.dest = null; return; }
+    if (dist(u.st, { x: w[0], z: w[1] }) < 20) u.roadI++;
+    const ahead = alive[i - 1], behind = alive[i + 1];
+    const close = (ahead && ahead.roadI >= u.roadI && dist(ahead.st, u.st) < 16) || (behind && dist(behind.st, u.st) > 55);
+    // (full throttle to get a loaded truck going, up a rise from a standstill)
+    u.dest = { x: w[0], z: w[1], speed: close ? speed * 0.4 : Math.abs(u.st.speed) < 3 ? 1 : speed };
+    u.aiDrives = true;
+  });
+}
+
+/** A man climbs aboard: off the field, counted as safe (not as a casualty). */
+function board(g, s) {
+  s.boarded = true; s.alive = false; s.model.visible = false;
+  const i = g.soldiers.indexOf(s);
+  if (i >= 0) g.soldiers.splice(i, 1);
+}
+
+/** Groups waiting in ambush, holding their fire: each opens up when one of `bait` (soldiers or
+ *  vehicles) comes within r of it, or the player does, or after a shot close by. */
+function sprung(g, groups, bait, call) {
+  for (const a of groups) {
+    if (a.sprung) continue;
+    const near = (p) => Math.hypot(p.x - a.x, p.z - a.z) < a.r;
+    const P = g.player && g.player.st;
+    // (or once the enemy in it have been shot at, or have opened up anyway)
+    const hit = a.units.some((u) => !u.alive || (u.supp || 0) > 1);
+    if ((P && near(P)) || bait.some((b) => b.alive && near(b.st || b)) || hit) {
+      a.sprung = true;
+      for (const u of a.units) u.holdFire = false;
+      if (call) radioCall(g, ...call);
+    }
+  }
 }
 
 // ------------------------------------------------------------------------------------------------
@@ -951,5 +995,276 @@ export const CAMPAIGN_MISSIONS = {
     },
     objective: (g) => `${(g.wps[g.wpI] || {}).label || 'DONE'}  ·  CIVILIANS KILLED ${g.kills.civilian || 0}/8`,
     marks: wpMarks, cue: wpCue,
+  },
+
+  // ---- Support operations ------------------------------------------------------------------
+  sp_convoy: {
+    name: 'THE HIGHWAY',
+    brief: 'Iraq, 1991. A supply column (four trucks, an armed Humvee at each end) has to get down the highway from east to west, past the town. It will not stop: halting in an ambush is how a column dies. Technicals and RPG teams are out in the dunes. Stay with it and kill what comes for it. Two trucks must get through.',
+    theatre: 'desert', traffic: 0, station: 'commander', recon: 'plane', support: true,
+    setup(g) {
+      g.road = [[700, -655], [300, -646], [0, -640], [-350, -648], [-700, -655], [-1000, -649]];
+      g.column = alliedColumn(g, g.road, 925, -650, -Math.PI / 2, [
+        { kind: 'humvee', armed: true, name: 'ESCORT 1' },
+        { kind: 'boxtruck', name: 'SUPPLY 1' }, { kind: 'boxtruck', name: 'SUPPLY 2' },
+        { kind: 'boxtruck', name: 'SUPPLY 3' }, { kind: 'boxtruck', name: 'SUPPLY 4' },
+        { kind: 'humvee', armed: true, name: 'ESCORT 2' },
+      ], 30);
+      g.trucks = g.column.filter((u) => u.kind === 'boxtruck');
+      for (const u of g.trucks) u.aiGuns = false;
+      platoon(g, 870, -615, -Math.PI / 2, 2);
+      g.squad.formation = 'column';
+      // RPG teams dug in along the road, waiting
+      g.ambushes = [[480, -590], [120, -712], [-260, -588], [-620, -716]].map(([x, z]) => {
+        const units = squadOf(g, x, z, 5, 2, { mgs: 1 });
+        for (const u of units) u.holdFire = true;
+        return { x, z, r: 230, units };
+      });
+      // and the technicals that come out of the dunes as the column passes
+      g.raids = [
+        { at: 760, kinds: ['truck:hmg', 'truck:zu23'], from: [620, -1020], to: [420, -665], call: ['TECHNICALS OUT OF THE DUNES, SOUTH OF THE ROAD!', 'vo_sp_technicals'] },
+        { at: 380, kinds: ['truck:spg9', 'truck:hmg', 'ifv'], from: [-60, -990], to: [60, -650], call: ['MORE OF THEM, AND A BMP, COMING FOR THE COLUMN!', 'vo_sp_more'] },
+        { at: -120, kinds: ['truck:zu23', 'enemyTank', 'truck:hmg'], from: [-620, -1010], to: [-460, -660], call: ['ARMOUR AHEAD OF THE COLUMN, SOUTH-WEST!', 'vo_sp_armour_ahead'] },
+        { at: -480, kinds: ['truck:hmg', 'truck:spg9'], from: [-1150, -420], to: [-850, -650], call: ['TECHNICALS FROM THE NORTH-WEST, CUTTING THE ROAD!', 'vo_sp_cutting'] },
+      ];
+      g.raidI = 0;
+    },
+    update(g) {
+      const dead = playerDead(g);
+      if (dead) return dead;
+      const trucks = g.trucks.filter((u) => u.alive);
+      if (trucks.length < 2) return { win: false, text: 'The column is burning on the highway. The supplies are not getting through.' };
+      rollColumn(g, g.column, g.road, 0.42);
+      sprung(g, g.ambushes, g.column, ['AMBUSH! THE COLUMN IS UNDER FIRE!', 'vo_sp_ambush']);
+      const lead = g.column.filter((u) => u.alive).reduce((a, b) => (b.st.x < a.st.x ? b : a), trucks[0]);
+      const r = g.raids[g.raidI];
+      if (r && lead.st.x < r.at) {
+        g.raidI++;
+        r.kinds.forEach((k, i) => { const [kind, variant] = k.split(':'); enemy(g, kind, r.from[0] + (i - 1) * 50, r.from[1], [{ x: r.to[0], z: r.to[1], speed: 0.8 }], undefined, { variant }); });
+        radioCall(g, ...r.call);
+      }
+      const end = { x: g.road[g.road.length - 1][0], z: g.road[g.road.length - 1][1] };
+      const home = trucks.filter((u) => dist(u.st, end) < 100).length;
+      if (home === trucks.length) return { win: true, text: `${home} of the trucks are through. The forward units get their fuel and ammunition.` };
+      return null;
+    },
+    objective: (g) => `TRUCKS ${g.trucks.filter((u) => u.alive).length}/4 (2 MUST GET THROUGH)  ·  ENEMY ${aliveRed(g)}`,
+    marks: (g) => [{ x: -1000, z: -649, r: 60, label: 'THE COLUMN\'S DESTINATION', color: '#60c0ff' }, ...g.trucks.filter((u) => u.alive).slice(0, 1).map((u) => ({ x: u.st.x, z: u.st.z, r: 30, label: 'THE COLUMN', color: '#60c0ff' }))],
+  },
+
+  sp_rescue: {
+    name: 'THE AID WORKERS',
+    brief: 'Mogadishu, 1993. Four aid workers and the three UN soldiers guarding them are pinned down at the market crossroads, and the militia are closing in. Fight your way to them first; then the rescue column (two armed Humvees and a truck) comes in from the airfield. Keep the road open, cover them while they climb aboard, and see the truck home. At least four must come out alive.',
+    theatre: 'mogadishu', station: 'commander', recon: 'helo', support: true,
+    setup(g) {
+      const A = FLATS[1];
+      g.site = { x: 0, z: -120 };
+      g.road = [[A.x - 20, A.z], [520, -380], [200, -300], [22, -138]];
+      platoon(g, 620, -395, headTo(620, -395, 200, -300), 2);
+      g.squad.formation = 'column';
+      // the people to bring out: the guards fight, the aid workers keep their heads down
+      g.survivors = [];
+      for (let i = 0; i < 7; i++) {
+        const [x, z] = street(g, g.site.x, g.site.z, 14);
+        const aid = i < 4;
+        const s = g.addSoldier(x, z, false, { side: 'blue', outfit: aid ? 'civ' : 'army' });
+        if (aid) { s.holdFire = true; s.bones.gun.visible = false; s.name = 'AID WORKER'; }
+        g.survivors.push(s);
+      }
+      for (const [x, z] of [[300, -330], [200, -300], [100, -210], [0, -120]]) {
+        roofGunmen(g, x, z, 120, 5, 0.5, 'militia');
+        squadOf(g, ...street(g, x + 40, z + 40, 50), 5, 2, { outfit: 'militia', mgs: 1 });
+      }
+      for (const [x, z] of [[150, -260], [-60, -60]]) { const [px, pz] = street(g, x, z, 40); enemy(g, 'truck', px, pz, null); }
+      townsfolk(g, 100, -200, 220, 30, 0.2);
+      dogs(g, 100, -200, 220, 2);
+      g.phase = 'reach'; g.waveT = 25; g.loaded = 0;
+      waypoints(g, [{ x: g.site.x, z: g.site.z, r: 45, label: 'THE AID WORKERS' }]);
+    },
+    update(g, dt) {
+      const dead = playerDead(g) || roeCheck(g, 10);
+      if (dead) return dead;
+      const left = g.survivors.filter((s) => s.alive).length;
+      if (left + g.loaded < 4) return { win: false, text: 'Too many of them are dead. The rescue came too late.' };
+      // the militia keep coming at the crossroads till the truck is away
+      g.waveT -= dt;
+      if (g.waveT <= 0 && g.phase !== 'out') {
+        g.waveT = 45;
+        const a = rnd() * Math.PI * 2, d = 240 + rnd() * 80;
+        const [x, z] = street(g, g.site.x + Math.cos(a) * d, g.site.z + Math.sin(a) * d, 30);
+        squadOf(g, x, z, 5 + Math.floor(g.time / 120), 2, { outfit: 'militia', mgs: 1 }).forEach((s) => { s.advance = { x: g.site.x, z: g.site.z, r: 50 }; });
+        radioCall(g, 'MORE OF THEM, CONVERGING ON THE CROSSROADS!', 'vo_sp_converging');
+      }
+      if (g.phase === 'reach') {
+        if (wpStep(g)) {
+          g.phase = 'column';
+          g.column = alliedColumn(g, g.road, FLATS[1].x - 20, FLATS[1].z, -Math.PI / 2, [
+            { kind: 'humvee', armed: true, name: 'RESCUE 1' }, { kind: 'boxtruck', name: 'RESCUE TRUCK' }, { kind: 'humvee', armed: true, name: 'RESCUE 2' },
+          ], 22);
+          g.truck = g.column[1]; g.truck.aiGuns = false;
+          radioCall(g, 'WE SEE YOU AT THE CROSSROADS. RESCUE COLUMN ROLLING FROM THE AIRFIELD: KEEP THE ROAD OPEN!', 'vo_sp_rolling');
+        }
+        return null;
+      }
+      if (!g.truck.alive) return { win: false, text: 'The rescue truck is burning in the street. No one is coming out today.' };
+      if (g.phase === 'column') {
+        rollColumn(g, g.column, g.road, 0.45);
+        if (dist(g.truck.st, g.site) < 90 && Math.abs(g.truck.st.speed) < 1) {
+          g.phase = 'board'; g.boardT = 0;
+          radioCall(g, 'THE TRUCK IS AT THE CROSSROADS. GET THEM ABOARD, GET THEM ABOARD!', 'vo_sp_boarding');
+        }
+        return null;
+      }
+      if (g.phase === 'board') {
+        g.boardT += dt;
+        for (const u of g.column) u.dest = null;
+        const rides = g.column.filter((u) => u.alive);
+        for (const s of g.survivors) {
+          if (!s.alive) continue;
+          // they stop shooting and run for it: into the truck or either Humvee, whichever is nearest
+          s.holdFire = true; s.supp = Math.min(s.supp, 0.3); s.cover = null;
+          const v = rides.reduce((a, b) => (dist(b.st, s) < dist(a.st, s) ? b : a));
+          s.advance = { x: v.st.x, z: v.st.z, r: 2.5 };
+          if (s.mode === 'incover' || s.mode === 'engage' || s.mode === 'tocover') s.setMode('idle');
+          if (dist(v.st, s) < v.spec.length / 2 + 3.5) { board(g, s); g.loaded++; }
+        }
+        if (!g.survivors.some((s) => s.alive) || g.boardT > 90) {
+          g.phase = 'out';
+          g.road = [...g.road].reverse();
+          for (const u of g.column) u.roadI = 1; // (the first point is where they stand)
+          g.column.reverse();
+          radioCall(g, `${g.loaded} ABOARD. MOVING OUT, BACK TO THE AIRFIELD!`, 'vo_sp_out');
+          waypoints(g, [{ x: FLATS[1].x, z: FLATS[1].z, r: 70, label: 'THE AIRFIELD' }]);
+        }
+        return null;
+      }
+      rollColumn(g, g.column, g.road, 0.5);
+      if (g.loaded < 4) return { win: false, text: 'Too few of them made it aboard.' };
+      if (dist(g.truck.st, FLATS[1]) < 80) return { win: true, text: `The truck is in at the airfield with ${g.loaded} aboard. Everyone you could reach is out.` };
+      return null;
+    },
+    objective: (g) => {
+      const left = g.survivors.filter((s) => s.alive).length;
+      const what = { reach: 'REACH THE AID WORKERS', column: 'COVER THE RESCUE COLUMN', board: 'COVER THE BOARDING', out: 'ESCORT THE TRUCK HOME' }[g.phase];
+      return `${what}  ·  ALIVE ${left + g.loaded}/7 (4 NEEDED)  ·  ABOARD ${g.loaded}  ·  CIVILIANS KILLED ${g.kills.civilian || 0}/10`;
+    },
+    marks: (g) => [
+      { x: g.site.x, z: g.site.z, r: 40, label: 'THE AID WORKERS', color: '#60c0ff' },
+      ...(g.truck && g.truck.alive ? [{ x: g.truck.st.x, z: g.truck.st.z, r: 25, label: 'RESCUE TRUCK', color: '#60c0ff' }] : []),
+      ...(g.phase === 'out' ? [{ x: FLATS[1].x, z: FLATS[1].z, r: 70, label: 'THE AIRFIELD' }] : []),
+    ],
+    cue: (g) => (g.phase === 'reach' || g.phase === 'out' ? wpCue(g) : g.truck && g.truck.alive && { x: g.truck.st.x, y: g.truck.st.y + 4, z: g.truck.st.z, label: 'RESCUE TRUCK' }),
+  },
+
+  sp_refinery: {
+    name: 'THE REFINERY',
+    brief: 'Iraq, 1991. The enemy holds the oil refinery north-west of the town: tanks and BMPs among the storage tanks, technicals and infantry. The engineers need it working. Take it, but mind your fire: if three of the six storage tanks go up, the whole place burns. Then hold it, because they will want it back.',
+    theatre: 'desert', traffic: 0, station: 'gunner', recon: 'plane', support: true,
+    setup(g) {
+      const C = g.world.T.refinery;
+      g.ref = C;
+      g.fuel = g.world.buildings.filter((b) => b.refinery === 'tank');
+      platoon(g, -630, 240, headTo(-630, 240, C.x, C.z), 3);
+      const at = (lx, lz) => [C.x + lx, C.z + lz];
+      for (const [k, lx, lz, o] of [['enemyTank', 45, 10], ['enemyTank', -75, 20], ['enemyTank', 0, 120], ['ifv', 75, 45], ['ifv', -40, -60], ['ifv', 90, -85], ['truck', -95, -60, { variant: 'zu23' }], ['truck', 30, -75, { variant: 'hmg' }]]) {
+        enemy(g, k, ...at(lx, lz), null, headTo(C.x + lx, C.z + lz, -630, 240), o).holdFire = true;
+      }
+      for (const [lx, lz] of [[5, 0], [-35, 65], [55, 25], [-60, -40]]) for (const s of squadOf(g, ...at(lx, lz), 5, 2, { mgs: 1 })) s.holdFire = true;
+      g.phase = 'take';
+    },
+    update(g, dt) {
+      const dead = playerDead(g);
+      if (dead) return dead;
+      const C = g.ref;
+      // a storage tank that's destroyed bursts into flame
+      for (const b of g.fuel) {
+        if (b.alive || b.burst) continue;
+        b.burst = true;
+        const top = { x: b.x, y: b.y + b.h * 0.6, z: b.z };
+        g.effects.explosion(top, 4);
+        g.effects.fireSource(b.x, b.y + 1.5, b.z, 3.2, 'black');
+        g.effects.scar(b.x, b.z, b.hw + 4, 1);
+        play('explosion_big', { at: top, ref: 120, vol: 1 });
+        const n = g.fuel.filter((f) => f.burst).length;
+        radioCall(g, n === 1 ? 'A STORAGE TANK IS GOING UP! WATCH YOUR FIRE ROUND THE TANKS!' : `ANOTHER STORAGE TANK IS BURNING: ${n} OF SIX GONE!`, n === 1 ? 'vo_sp_tank_hit' : 'vo_sp_tank_another');
+      }
+      if (g.fuel.filter((f) => f.burst).length >= 3) return { win: false, text: 'The refinery is burning out of control. There is nothing left worth holding.' };
+      if (g.phase === 'take') {
+        if (!g.alerted && (g.shots > 0 || dist(g.player.st, C) < 420)) {
+          g.alerted = true;
+          for (const u of g.units) if (u.side === 'red') u.holdFire = false;
+          for (const s of g.soldiers) if (s.side === 'red') s.holdFire = false;
+          radioCall(g, 'THEY HAVE SEEN US! THE REFINERY IS WAKING UP!', 'vo_sp_alert');
+        }
+        if (aliveRed(g) <= 1 && dist(g.player.st, C) < 160) {
+          g.phase = 'hold'; g.waveI = 0; g.waveT = 25;
+          radioCall(g, 'THE REFINERY IS OURS. ARMOUR COMING FROM THE WEST: COUNTERATTACK! HOLD IT!', 'vo_sp_counter');
+        }
+        return null;
+      }
+      if (waves(g, [
+        { t: 25, kinds: ['enemyTank', 'ifv', 'enemyTank', 'truck:zu23'], from: { x: -1350, z: 700 }, to: { x: C.x - 60, z: C.z }, squads: [{ x: -1150, z: 560, n: 6, rpgs: 3 }], call: 'ENEMY ARMOUR WEST OF THE REFINERY!', voice: 'vo_sp_west' },
+        { t: 70, kinds: ['enemyTank', 'enemyTank', 'ifv', 'truck:spg9', 'ifv'], from: { x: -1300, z: 1000 }, to: { x: C.x - 40, z: C.z + 60 }, squads: [{ x: -1100, z: 900, n: 6, rpgs: 3 }], call: 'A SECOND WAVE, NORTH-WEST!', voice: 'vo_sp_second' },
+      ], dt)) return { win: true, text: `The refinery held, with ${6 - g.fuel.filter((f) => f.burst).length} of its six storage tanks whole. The engineers move in tomorrow.` };
+      return null;
+    },
+    objective: (g) => `${g.phase === 'take' ? 'TAKE THE REFINERY' : `HOLD IT · WAVE ${g.waveI || 0}/2`}  ·  ENEMY ${aliveRed(g)}  ·  STORAGE TANKS LOST ${g.fuel.filter((f) => f.burst).length}/3`,
+    marks: (g) => [{ x: g.ref.x, z: g.ref.z, r: 115, label: 'THE REFINERY', color: g.phase === 'take' ? '#ff6a50' : '#60c0ff' }],
+  },
+
+  sp_patrol: {
+    name: 'THE FOOT PATROL',
+    brief: 'Kosovo, 1999. A KFOR foot patrol of eight is walking from the checkpoint up the valley road to the village square, showing the flag. Your tank is their overwatch: stay back, watch the slopes and the houses, and kill whatever opens up on them. The people in the village are not the enemy. At least four of the patrol must reach the square.',
+    theatre: 'balkans', weather: 'overcast', station: 'commander', recon: 'scouts', support: true,
+    setup(g) {
+      platoon(g, 10, -450, 0, 2);
+      g.patrol = squadOf(g, 0, -330, 8, 0, { side: 'blue', outfit: 'army', mgs: 2 });
+      for (const s of g.patrol) s.holdFire = true;
+      g.legs = [{ x: -40, z: -100, label: 'THE BEND' }, { x: -140, z: 40, label: 'THE VILLAGE EDGE' }, { x: -175, z: 125, label: 'THE SQUARE' }];
+      g.legI = 0;
+      for (const s of g.patrol) s.advance = { ...g.legs[0], r: 14, walk: true };
+      // waiting for them: riflemen and RPGs on the slopes and in the houses, a technical and a BMP
+      const group = (x, z, units) => { for (const u of units) u.holdFire = true; return { x, z, r: 190, units }; };
+      g.ambushes = [
+        group(-160, -190, squadOf(g, -160, -190, 5, 2, { outfit: 'irregular', mgs: 1 })),
+        group(90, -40, [...squadOf(g, 90, -40, 4, 1, { outfit: 'irregular', mgs: 1 }), enemy(g, 'truck', 140, -10, null, -1.7, { variant: 'hmg' })]),
+        group(-240, 50, squadOf(g, -240, 50, 6, 2, { outfit: 'balkan', mgs: 1 })),
+        group(-170, 120, [...roofGunmen(g, -170, 120, 110, 6, 0.35, 'balkan'), enemy(g, 'ifv', -320, 230, null, 2.4)]),
+      ];
+      townsfolk(g, FLATS[0].x, FLATS[0].z, 100, 18, 0, 'civB');
+      dogs(g, FLATS[0].x, FLATS[0].z, 80, 1);
+      g.alive0 = 8;
+    },
+    update(g, dt) {
+      const dead = playerDead(g) || roeCheck(g, 8);
+      if (dead) return dead;
+      const alive = g.patrol.filter((s) => s.alive);
+      if (alive.length < 4) return { win: false, text: 'The patrol has lost too many men. It is pulled back, and the village sees it.' };
+      if (alive.length < g.alive0) { g.alive0 = alive.length; radioCall(g, `MAN DOWN! THE PATROL IS DOWN TO ${alive.length}!`, 'vo_sp_man_down'); }
+      sprung(g, g.ambushes, g.patrol, ['CONTACT! THE PATROL IS TAKING FIRE!', 'vo_sp_patrol_contact']);
+      // the patrol holds its fire walking (no shooting at shadows on a far hillside); when an
+      // ambush near it opens up, it fights back, and walks on once that one is beaten
+      const fight = g.ambushes.filter((a) => a.sprung && a.units.some((u) => u.alive && !u.surrendered));
+      for (const s of alive) s.holdFire = !fight.some((a) => a.units.some((u) => u.alive && Math.hypot((u.st || u).x - s.x, (u.st || u).z - s.z) < 320));
+      // the patrol goes on to the next point once most of it is there
+      // (a man hit in the leg can't keep up: the medics will come for him; the rest go on)
+      const walking = alive.filter((s) => s.mode !== 'wounded' && s.mode !== 'down');
+      const leg = g.legs[g.legI];
+      const there = walking.filter((s) => Math.hypot(s.x - leg.x, s.z - leg.z) < 22).length;
+      g.legT = (g.legT || 0) + dt;
+      if (walking.length && (there >= Math.ceil(walking.length * 0.6) || (g.legT > 45 && there >= Math.ceil(walking.length * 0.4)))) {
+        g.legI++; g.legT = 0;
+        const next = g.legs[g.legI];
+        if (!next) return { win: true, text: `The patrol is in the square with ${alive.length} of its eight. The flag is shown; the village saw who came, and who protected them.` };
+        g.say(`PATROL: AT ${leg.label}. MOVING ON TO ${next.label}.`, 'radio');
+      }
+      // and keeps walking for it (a man who stopped to fight picks it up again when it's quiet)
+      const go = g.legs[g.legI];
+      for (const s of alive) if (!s.advance || s.advance.x !== go.x) s.advance = { ...go, r: 10, walk: true };
+      return null;
+    },
+    objective: (g) => `PATROL ${g.patrol.filter((s) => s.alive).length}/8 (4 NEEDED)  ·  NEXT ${(g.legs[g.legI] || {}).label || 'DONE'}  ·  CIVILIANS KILLED ${g.kills.civilian || 0}/8`,
+    marks: (g) => [...(g.legs[g.legI] ? [{ x: g.legs[g.legI].x, z: g.legs[g.legI].z, r: 22, label: g.legs[g.legI].label, color: '#60c0ff' }] : [])],
+    cue: (g) => { const s = g.patrol.find((p) => p.alive); return s && { x: s.x, y: groundHeight(s.x, s.z) + 3, z: s.z, label: 'THE PATROL' }; },
   },
 };
