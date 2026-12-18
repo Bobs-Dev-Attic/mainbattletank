@@ -1,9 +1,9 @@
 // The missions. Each sets out the platoon and the enemy, says what's to be done, and decides
 // when it is won or lost.
 import { freeGPU } from './gpu.js';
-import { lineOfSight, groundHeight, FLATS } from './terrain.js';
+import { lineOfSight, groundHeight, layBridge, FLATS } from './terrain.js';
 import { hitBuilding } from './world.js';
-import { Parts, PAINT, box } from './geom.js';
+import { Parts, PAINT, box, profile } from './geom.js';
 import { play, hasRecording } from './audio.js';
 import { CAMPAIGNS, CAMPAIGN_MISSIONS } from './campaigns.js';
 
@@ -96,7 +96,33 @@ function gateMesh(x, z, h) {
   return m;
 }
 
-const PRACTICE_COURSE = [[0, 90], [-45, 180], [35, 270], [0, 350, 'A'], [70, 450], [-10, 545], [45, 630, 'B'], [0, 720]];
+// the course: gates (dx, dz from the start), the firing points A and B, an earth berm to drive up
+// and over ('berm': the gate on its crest), and a hollow to drive down into and climb out of
+// ('dip': the gate at its bottom)
+const PRACTICE_COURSE = [[0, 90], [-45, 180, 'berm'], [35, 270], [0, 350, 'A'], [70, 450, 'dip'], [-10, 545], [45, 630, 'berm'], [10, 720, 'B'], [-30, 800, 'dip'], [0, 880]];
+const BERM = { rise: 4.5, ramp: 26, top: 12, w: 16 }; // a slope of about 1 in 6 up, and down
+
+/** An earth berm across the course at (x, z), its length along heading h: a ramp up, a level crest
+ *  and a ramp down. The ground's height has it (terrain.js layBridge), and a mesh draws it. */
+function berm(g, x, z, h) {
+  const { rise, ramp, top, w } = BERM, L = ramp + top / 2;
+  const base = groundHeight(x, z) - 0.62; // (a laid deck sits 0.62 m over its line)
+  const dx = Math.sin(h), dz = Math.cos(h);
+  let s = -L;
+  for (const [len, y0, y1] of [[ramp, base, base + rise], [top, base + rise, base + rise], [ramp, base + rise, base]]) {
+    layBridge(x + dx * s, z + dz * s, dx, dz, len, w, y0, y1);
+    s += len;
+  }
+  const p = new Parts();
+  // the earth, its sides sloping down a little wider than the track, and a darker crest of tracks
+  p.add(profile([[-L - 2, -1.2], [L + 2, -1.2], [L, 0], [top / 2, rise], [-top / 2, rise], [-L, 0]], w + 1.2), '#8c7552');
+  p.add(profile([[-top / 2, rise], [top / 2, rise], [top / 2, rise + 0.05], [-top / 2, rise + 0.05]], w * 0.55), '#6f5c40');
+  const m = p.mesh(PAINT);
+  m.receiveShadow = true;
+  m.position.set(x, base + 0.62, z);
+  m.rotation.y = h;
+  g.world.scene.add(m); g.extra.push(m);
+}
 
 function practiceSetup(g) {
   const f = FLATS[2];
@@ -104,13 +130,16 @@ function practiceSetup(g) {
   const P = g.player.st;
   const pr = g.pr = { gate: 0, gates: [], fire: null, t0: 0, fired: 0 };
   let px = P.x, pz = P.z;
-  for (const [dx, dz, fp] of PRACTICE_COURSE) {
+  for (const [dx, dz, kind] of PRACTICE_COURSE) {
     const x = f.x + dx, z = f.z - 60 + dz;
     const h = Math.atan2(x - px, z - pz);
+    // the ground first, so the gate stands on it
+    if (kind === 'berm') berm(g, x, z, h);
+    if (kind === 'dip') g.holes.dig(x, z, 16);
     const m = gateMesh(x, z, h);
     m.visible = false;
     g.world.scene.add(m); g.extra.push(m);
-    pr.gates.push({ x, z, fp, m });
+    pr.gates.push({ x, z, fp: kind === 'A' || kind === 'B' ? kind : null, kind, m });
     px = x; pz = z;
   }
   pr.gates[0].m.visible = true; pr.gates[1].m.visible = true;
@@ -179,6 +208,9 @@ function practiceUpdate(g) {
     }
     pr.gates[pr.gate].m.visible = true;
     if (pr.gates[pr.gate + 1]) pr.gates[pr.gate + 1].m.visible = true;
+    const nx = pr.gates[pr.gate];
+    if (nx.kind === 'berm') radioCall(g, 'BERM AHEAD: SQUARE ON, STEADY UP THE SLOPE, EASE OFF OVER THE CREST AND DOWN.', null);
+    else if (nx.kind === 'dip') radioCall(g, 'HOLLOW AHEAD: SLOW DOWN INTO IT, THEN POWER UP AND OUT.', null);
   }
   return null;
 }
@@ -231,7 +263,7 @@ function fsTargets(g) {
 export const MISSIONS = {
   practice: {
     name: 'PRACTICE RANGE',
-    brief: 'Start here. Drive the course through the orange gates, and at the two firing points shoot the targets: vehicles with the main gun, infantry with the coax. Nobody shoots back.',
+    brief: 'Start here. Drive the course through the orange gates, up and over the earth berms and down through the hollows, and at the two firing points shoot the targets: vehicles with the main gun, infantry with the coax. Nobody shoots back.',
     station: 'driver',
     drill: true, // (no enemy morale: the targets are hulks)
     setup: practiceSetup,

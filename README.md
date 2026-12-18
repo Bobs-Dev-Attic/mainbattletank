@@ -30,7 +30,7 @@ T thermal, V view, 1–5 stations, F/G/H driver move/stop/back, `,` `.` turn, P 
 ## Missions
 | Mission | |
 | --- | --- |
-| Practice range | Start here: a driving course through gates, with two firing points (stationary and moving vehicles, pop-up infantry). Nobody shoots back |
+| Practice range | Start here: a driving course through gates, over earth berms and through hollows, with two firing points (stationary and moving vehicles, pop-up infantry). Nobody shoots back |
 | Gunnery range | Ten targets from 700 to 2,400 m, two of them moving, against the clock |
 | Fire support range | Call in the Paladin guns, MLRS rockets, an A-10, an F-117 and an Apache on target areas downrange; quick reloads, nobody shoots back |
 | Tank battle | Three waves of enemy armour down the valley, with the platoon |

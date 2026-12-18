@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.77.2
+- The practice range's driving course now has slopes as well as gates: two earth berms to drive
+  up, over the crest (through a gate on top) and down the far side, and two hollows to drive
+  down into and climb out of. The radio gives a word of advice before each. The course is a
+  little longer, with ten gates and the two firing points.
 ## 0.77.1
 - Through the thermal sight, the target boxes are bolder and brighter so they stand out against
   the grey picture, and your own thermal sight spots hot vehicles further off (3.5 km) and
