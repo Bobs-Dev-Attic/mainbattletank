@@ -15,7 +15,7 @@ Take any seat with the tabs at the top right; the computer crew mans the others.
 | Station | What you do |
 | --- | --- |
 | **DRV** Driver | Stick = throttle and steering (neutral steer on the spot with no throttle). Vision-block view with speed, turbine and attitude |
-| **GNR** Gunner | Primary sight (3×, 10×, 25×, thermal). Lays the 120 mm gun and the coax M240. Laser rangefinder, ballistic computer (superelevation per round), lead from your tracking rate. SABOT / HEAT / HE, a 5 s loader cycle, 42 rounds |
+| **GNR** Gunner | Primary sight (3×, 10×, 25×, thermal). Lays the 120 mm gun and the coax M240. Laser rangefinder, ballistic computer (superelevation per round), lead from your tracking rate. On the move, the commander calls out obstacles ahead. SABOT / HEAT / HE, a 5 s loader cycle, 42 rounds |
 | **CDR** Commander | The CROWS remote weapon station with the M2 .50, independently stabilized. **DESIG** (hunter-killer) slews the turret onto your line of sight and hands the target to the gunner |
 | **LDR** Loader | Head out over the hatch behind the M240 on its skate mount |
 | **PLT** Platoon | Tactical map: tap to send the platoon (in WEDGE, LINE, COLUMN or ECHELON), FOLLOW ME, HOLD, WEAPONS FREE / HOLD FIRE, SPEED, and whether your own tank goes too |

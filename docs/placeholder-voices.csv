@@ -1,1 +1,16 @@
 Id,Voice,Quote,Language,Sound,Translation,Seconds
+vo_hz_building,"male US Army tank commander over intercom, sharp warning, warning the driver of an obstacle",Building ahead! Steer clear!,English,tank intercom,,1.8
+vo_hz_wall,"male US Army tank commander over intercom, sharp warning, warning the driver of an obstacle",Wall ahead! Go round it!,English,tank intercom,,2.0
+vo_hz_barrier,"male US Army tank commander over intercom, urgent, warning the driver of an obstacle",Tank barrier ahead! Find the gap!,English,tank intercom,,2.0
+vo_hz_rock,"male US Army tank commander over intercom, quick warning, warning the driver of an obstacle","Boulder ahead, watch it!",English,tank intercom,,1.8
+vo_hz_deep,"male US Army tank commander over intercom, urgent, alarmed, warning the driver of an obstacle",Deep water ahead! We can't ford that!,English,tank intercom,,2.0
+vo_hz_ford,"male US Army tank commander over intercom, calm, steady, warning the driver of an obstacle","Water ahead, take it slow.",English,tank intercom,,2.0
+vo_hz_ice,"male US Army tank commander over intercom, worried, urgent, warning the driver of an obstacle",Ice ahead! It may not hold us!,English,tank intercom,,2.0
+vo_hz_bridge,"male US Army tank commander over intercom, calm, focused, warning the driver of an obstacle","Bridge ahead, keep her straight.",English,tank intercom,,2.0
+vo_hz_steep,"male US Army tank commander over intercom, quick warning, warning the driver of an obstacle",Steep bank ahead!,English,tank intercom,,1.3
+vo_hz_drop,"male US Army tank commander over intercom, urgent, warning the driver of an obstacle",Drop-off ahead! Easy!,English,tank intercom,,1.8
+vo_hz_mines,"male US Army tank commander over intercom, shouting, alarmed, warning the driver of an obstacle",Mines ahead! Stop!,English,tank intercom,,1.4
+vo_hz_rails,"male US Army tank commander over intercom, firm, warning the driver of an obstacle","Rail line ahead, slow down!",English,tank intercom,,2.0
+vo_hz_vehicle,"male US Army tank commander over intercom, quick warning, warning the driver of an obstacle","Vehicle ahead, watch it!",English,tank intercom,,1.8
+vo_hz_wreck,"male US Army tank commander over intercom, firm, warning the driver of an obstacle","Wreck ahead, go round!",English,tank intercom,,1.8
+vo_hz_people,"male US Army tank commander over intercom, urgent, alarmed, warning the driver of an obstacle",Civilians ahead! Watch the people!,English,tank intercom,,2.0

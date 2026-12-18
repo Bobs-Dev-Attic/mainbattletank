@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.80.0
+- When you drive from the gunner's seat, the commander watches the ground ahead and calls out
+  what's in the way: buildings, walls, tank barriers, boulders, deep water and fords, ice, steep
+  banks and drop-offs, rail lines, bridges, other vehicles, wrecks and civilians. He looks along
+  the way you're turning, about five seconds ahead, and doesn't repeat himself. If it's too
+  close to stop in time, the warning buzzer sounds with the call.
+- 15 new commander voice lines to record (docs/SOUNDS.md, `vo_hz_…`).
 ## 0.79.1
 - The heat map is now the thermal sight's first mode: press THERMAL once for the heat map,
   again for white-hot, and a third time to turn it off.
