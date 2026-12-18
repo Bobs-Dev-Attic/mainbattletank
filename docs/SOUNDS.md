@@ -110,7 +110,7 @@ is still what plays for the old use, but the new weapon only sounds like it unti
 | `bridge_clank` | 0.75.0 | nothing | ✅ recorded |
 | `avlb_launch` | 0.75.0 | nothing | ✅ recorded |
 | `demolition` | 0.74.0 | `explosion_big` | ✅ recorded |
-| `fuse_hiss` | 0.74.0 | nothing | needs a recording |
+| `fuse_hiss` | 0.74.0 | nothing | ✅ recorded |
 | `vo_charge_set` | 0.74.0 | nothing (silent, the words show on screen) | ✅ recorded |
 | `vo_sappers` | 0.74.0 | nothing (silent, the words show on screen) | ✅ recorded |
 | `moped_horn` | 0.72.4 | nothing | needs a recording |
@@ -235,7 +235,7 @@ is still what plays for the old use, but the new weapon only sounds like it unti
 | `wings_flap` | one-shot | 1.2 s | placeholder | a large bird taking off in alarm, a few heavy wingbeats, feathers whooshing, close, outdoors |
 | `vulture_hiss` | one-shot | 1.5 s | placeholder | vultures squabbling over a carcass, harsh hisses, grunts and raspy croaks, wings flapping, close, outdoors |
 | `crow_caw` | one-shot | 1.2 s | ✅ crow_caw_01.mp3, crow_caw_02.mp3, crow_caw_03.mp3, crow_caw_04.mp3, crow_caw_05.mp3 | a carrion crow cawing twice, harsh, outdoors, some distance away |
-| `flies_buzz` | one-shot | 2.5 s | placeholder | a swarm of flies buzzing close by, droning and darting, outdoors, quiet background |
+| `flies_buzz` | one-shot | 2.5 s | ✅ flies_buzz_01.mp3, flies_buzz_02.mp3, flies_buzz_03.mp3, flies_buzz_04.mp3, flies_buzz_05.mp3 | a swarm of flies buzzing close by, droning and darting, outdoors, quiet background |
 | `deer_alarm` | one-shot | 1 s | ✅ deer_alarm_01.mp3, deer_alarm_02.mp3, deer_alarm_03.mp3, deer_alarm_04.mp3, deer_alarm_05.mp3 | a roe deer barking in alarm, a single hoarse gruff bark, forest edge, some distance away |
 | `bird_song` | one-shot | 2.5 s | ✅ bird_song_01.mp3, bird_song_02.mp3, bird_song_03.mp3, bird_song_04.mp3, bird_song_05.mp3 | a songbird singing a short bright trill and chirps in a forest, close, quiet background of leaves |
 | `squirrel_chatter` | one-shot | 1.2 s | placeholder | a squirrel chattering and scolding, rapid dry clicking chirps, forest, close |
@@ -404,7 +404,7 @@ is still what plays for the old use, but the new weapon only sounds like it unti
 | `moped_horn` | one-shot | 0.8 s | placeholder | a small motorbike horn, a thin nasal beep beep, outdoors, close |
 | `vo_sappers` | voice | 2.5 s | ✅ vo_sappers_01.mp3, vo_sappers_02.mp3, vo_sappers_03.mp3, vo_sappers_04.mp3, vo_sappers_05.mp3 | male soldier on military radio, urgent: "Sappers on the bridge! They're going to blow it!", radio filter |
 | `vo_charge_set` | voice | 2.5 s | ✅ vo_charge_set_01.mp3, vo_charge_set_02.mp3, vo_charge_set_03.mp3, vo_charge_set_04.mp3, vo_charge_set_05.mp3 | male soldier on military radio, alarmed: "Charge is set on the bridge! Hit it, or get clear!", radio filter |
-| `fuse_hiss` | one-shot | 2 s | placeholder | a demolition time fuse lit: a sharp click and pop, then a fizzing, sputtering hiss of burning safety fuse, close, outdoors |
+| `fuse_hiss` | one-shot | 2 s | ✅ fuse_hiss_01.mp3, fuse_hiss_02.mp3, fuse_hiss_03.mp3, fuse_hiss_04.mp3, fuse_hiss_05.mp3 | a demolition time fuse lit: a sharp click and pop, then a fizzing, sputtering hiss of burning safety fuse, close, outdoors |
 | `demolition` | one-shot | 6 s | ✅ demolition_01.mp3, demolition_02.mp3, demolition_03.mp3, demolition_04.mp3, demolition_05.mp3 | a large demolition charge detonating on a stone bridge, an enormous sharp blast and concussion, masonry blown apart, heavy stones raining down into a river, long echo down a valley |
 | `avlb_launch` | one-shot | 6 s | ✅ avlb_launch_01.mp3, avlb_launch_02.mp3, avlb_launch_03.mp3, avlb_launch_04.mp3, avlb_launch_05.mp3 | an armoured bridge-launching vehicle unfolding its scissor bridge: a loud hydraulic whine rising and falling, heavy steel hinges groaning, chains and clanks, diesel engine idling under it, outdoors, close |
 | `bridge_clank` | one-shot | 2 s | ✅ bridge_clank_01.mp3, bridge_clank_02.mp3, bridge_clank_03.mp3, bridge_clank_04.mp3, bridge_clank_05.mp3 | a huge steel military bridge section set down onto stone, a deep heavy metallic clang and thud, a rattle of steel, short ring, outdoors, close |
