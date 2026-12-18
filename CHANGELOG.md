@@ -4,7 +4,7 @@
 - Recorded sound effects, five takes each: anti-tank missile launches, the bridge layer laying
   its bridge, hitting barriers, big splashes, bicycle bells, birdsong, boar, bomb blasts, the
   bridge clanking down, creaking bridges, bridges collapsing, camels, cattle, crows, a deer's
-  alarm bark and demolition charges.
+  alarm bark, demolition charges, dust devils and the engine stalling.
 
 ## 0.76.8
 - Behind the scenes: a new sheet lists the 66 sound effects still waiting for a recording, with
