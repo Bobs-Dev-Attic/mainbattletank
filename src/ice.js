@@ -138,7 +138,7 @@ export class Ice {
       if (u.iceT > 1) {
         u.iceT = 0;
         this.breakAt(st.x, st.z, u.spec.length * 0.5 + 1.5);
-        if (u === g.player) g.report('THE ICE HAS GONE! WE ARE IN THE WATER!', null);
+        if (u === g.player) g.report('THE ICE HAS GONE! WE ARE IN THE WATER!', 'vo_ice_through');
       }
     }
     // a man's weight on thin ice

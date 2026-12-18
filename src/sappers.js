@@ -138,7 +138,7 @@ export class Sappers {
       this.game.world.scene.remove(c.mesh);
       this.charges.splice(i, 1);
       c.team.state = 'done'; this.stopped++;
-      this.game.say('THE CHARGE IS OFF THE BRIDGE! GOOD SHOT!', 'radio');
+      this.game.radioCall('THE CHARGE IS OFF THE BRIDGE! GOOD SHOT!', 'vo_sappers_charge');
       play('water_splash', { at: c.P, ref: 30, vol: 0.8 });
     }
   }
@@ -152,7 +152,7 @@ export class Sappers {
       if (team.span.down) { team.state = 'done'; continue; }
       if (!this.carrier(team)) {
         team.state = 'done'; this.stopped++;
-        g.say('SAPPERS DOWN. THE BRIDGE IS SAFE FOR NOW.', 'radio');
+        g.radioCall('SAPPERS DOWN. THE BRIDGE IS SAFE FOR NOW.', 'vo_sappers_down');
       } else if (team.state === 'setting' && !team.men.some((s) => s.alive && s.sapper && s.sapper.role === 'charge' && Math.hypot(team.spot.x - s.x, team.spot.z - s.z) < 1.5)) {
         team.state = 'onspan'; // the one setting it fell: the next has to get out there and start over
         team.setT *= 0.5;

@@ -40,11 +40,11 @@ export class Depot {
     this.cool -= dt;
     if (!P || !P.alive || this.left <= 0) { this.stand(); return; }
     const near = dist(P.st, this) < 36 && Math.abs(P.st.speed) < 1.2 && g.time - g.hitAt > 5 && !g.units.some((u) => u.side === 'red' && u.alive && dist(u.st, P.st) < 90);
-    if (!near) { if (this.serving) { this.serving = false; g.say('SUPPORT: YOU MOVED. WE ARE FALLING BACK.'); } this.stand(); return; }
+    if (!near) { if (this.serving) { this.serving = false; g.intercom('SUPPORT: YOU MOVED. WE ARE FALLING BACK.', 'vo_support_leaving'); } this.stand(); return; }
     if (!this.serving) {
       if (this.cool > 0 || !this.needs(P)) return;
       this.serving = true; this.t = 0;
-      g.say('SUPPORT: ENGINEERS AND MEDICS ON THE WAY. HOLD STILL.', 'radio');
+      g.radioCall('SUPPORT: ENGINEERS AND MEDICS ON THE WAY. HOLD STILL.', 'vo_support_coming');
       play('repair_work', { at: { x: P.st.x, y: P.st.y, z: P.st.z }, ref: 30, vol: 0.8 });
     }
     this.t += dt;

@@ -473,7 +473,7 @@ export const CAMPAIGN_MISSIONS = {
       // the trucks drive the road, halting while armour is close ahead of the lead
       const lead = alive.reduce((a, b) => (b.roadI > a.roadI ? b : a));
       const danger = g.units.some((u) => u.side === 'red' && u.alive && dist(u.st, lead.st) < 320);
-      if (danger !== g.halted) { g.halted = danger; g.say(danger ? 'CONVOY HALTED: ARMOUR AHEAD!' : 'CONVOY MOVING.', 'radio'); }
+      if (danger !== g.halted) { g.halted = danger; g.radioCall(danger ? 'CONVOY HALTED: ARMOUR AHEAD!' : 'CONVOY MOVING.', danger ? 'vo_convoy_halt' : 'vo_convoy_move'); }
       alive.forEach((u) => {
         const w = g.road[u.roadI];
         if (!w) { u.dest = null; return; }
@@ -744,7 +744,7 @@ export const CAMPAIGN_MISSIONS = {
       // across, and the far bank clear
       const P = g.player.st;
       if (G.job && G.job.laid && bridgeLocal(b, P.x, P.z).s < -45) {
-        if (!G.crossed) { G.crossed = true; g.say('ACROSS THE RIVER! CLEAR THE BANK!', 'radio'); }
+        if (!G.crossed) { G.crossed = true; g.radioCall('ACROSS THE RIVER! CLEAR THE BANK!', 'vo_crossed'); }
         if (g.waveI >= 2 && aliveRed(g, (u) => !!u.st) === 0) return { win: true, text: 'Over the gap and the far bank is ours. The engineers will have a proper bridge up by morning.' };
       }
       return null;

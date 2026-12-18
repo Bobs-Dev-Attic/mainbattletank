@@ -28,11 +28,11 @@ export class Smoke {
   call() {
     const g = this.game, P = g.player.st;
     if (!g.player.alive) return;
-    if (this.left <= 0) { g.say('SMOKE: LAUNCHERS EMPTY.', 'radio'); return; }
+    if (this.left <= 0) { g.radioCall('SMOKE: LAUNCHERS EMPTY.', 'vo_smoke_empty'); return; }
     if (this.cool > 0) { g.say(`SMOKE: RELOADING. (${Math.ceil(this.cool)} S)`, 'radio'); return; }
     this.left--; this.cool = COOL;
     this.launch(P.x, P.z, P.heading + P.aimYaw);
-    g.say('SMOKE, SMOKE, SMOKE.', 'radio');
+    g.radioCall('SMOKE, SMOKE, SMOKE.', 'vo_smoke');
   }
 
   /** A salvo from (x, z) toward bearing a: three clouds in a fan thirty metres out. */

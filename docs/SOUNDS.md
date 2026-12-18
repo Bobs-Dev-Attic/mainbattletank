@@ -4,7 +4,7 @@ Every sound in the game is synthesized as a placeholder until a recording replac
 one, put a file named after its id in `public/sfx/`: `main_gun.mp3` (or `.ogg`, `.wav`, `.flac`,
 `.m4a`). For variety, give several takes as `main_gun_01.mp3`, `main_gun_02.mp3`…: each time the
 sound plays, one is picked at random. Rebuild (or restart `npm run dev`) and the game uses them;
-the menu says how many of the 515 sounds are recordings.
+the menu says how many of the 574 sounds are recordings.
 
 Making them in ComfyUI: the prompts below are starting points for a text-to-audio model (Stable
 Audio Open, for instance). Tips:
@@ -227,6 +227,65 @@ is still what plays for the old use, but the new weapon only sounds like it unti
 | `civ_chat_m_market_sq` | 0.81.0 | nothing (silent, the words show on screen) | ✅ recorded |
 | `civ_chat_m_market_bs` | 0.81.0 | nothing (silent, the words show on screen) | ✅ recorded |
 | `civ_chat_m_market_so` | 0.81.0 | nothing (silent, the words show on screen) | ✅ recorded |
+| `vo_wx_clearaftermist` | 0.89.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_wx_clear` | 0.89.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_wx_blizzard` | 0.89.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_wx_wetsnow` | 0.89.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_wx_snow` | 0.89.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_wx_flurries` | 0.89.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_wx_fog` | 0.89.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_wx_mist` | 0.89.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_wx_sandstorm` | 0.89.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_wx_duststorm` | 0.89.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_wx_thunderstorm` | 0.89.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_wx_downpour` | 0.89.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_wx_rain` | 0.89.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_wx_drizzle` | 0.89.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_wx_overcast` | 0.89.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_dawn` | 0.89.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_night` | 0.89.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_range_dip` | 0.89.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_range_berm` | 0.89.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_range_hot` | 0.89.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_bounding` | 0.89.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_crossed` | 0.89.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_convoy_move` | 0.89.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_convoy_halt` | 0.89.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_avlb_lost` | 0.89.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_avlb_in` | 0.89.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_avlb_launch` | 0.89.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_avlb_go` | 0.89.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_support_leaving` | 0.89.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_support_coming` | 0.89.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_sappers_down` | 0.89.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_sappers_charge` | 0.89.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_minefield` | 0.89.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_rails` | 0.89.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_cant_climb` | 0.89.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_rollover` | 0.89.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_ice_through` | 0.89.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_bridge_fall` | 0.89.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_train_hit` | 0.89.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_enemy_arty` | 0.89.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_flare_shot` | 0.89.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_flank` | 0.89.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_wing_smoke` | 0.89.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_smoke_empty` | 0.89.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_smoke` | 0.89.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_roe_friendly_vehicle` | 0.89.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_roe_civ_vehicle` | 0.89.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_roe_livestock` | 0.89.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_roe_friendly` | 0.89.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_roe_civ` | 0.89.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_support_down` | 0.89.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_crew_down` | 0.89.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_bail_wing` | 0.89.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_bail_own` | 0.89.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vehicle_rollover` | 0.89.0 | `crush` | needs a recording |
+| `tree_fall` | 0.89.0 | `crush` | needs a recording |
+| `airframe_hit` | 0.89.0 | `ricochet` | needs a recording |
+| `blackhawk_rotor` | 0.89.0 | `heli_rotor` | needs a recording |
+| `grenade_blast` | 0.89.0 | `explosion_small` | needs a recording |
 | `vo_check_fire_pow` | 0.76.0 | nothing (silent, the words show on screen) | ✅ recorded |
 | `vo_enemy_surrender` | 0.76.0 | nothing (silent, the words show on screen) | ✅ recorded |
 | `vo_enemy_surrender_vehicle` | 0.76.0 | nothing (silent, the words show on screen) | ✅ recorded |
@@ -608,6 +667,65 @@ is still what plays for the old use, but the new weapon only sounds like it unti
 | `vo_enemy_surrender_vehicle` | voice | 3.5 s | ✅ vo_enemy_surrender_vehicle_01.mp3, vo_enemy_surrender_vehicle_02.mp3, vo_enemy_surrender_vehicle_03.mp3, vo_enemy_surrender_vehicle_04.mp3, vo_enemy_surrender_vehicle_05.mp3 | male soldier on military radio, urgent: "White flag! The crew is surrendering! Cease fire on that vehicle!", radio filter |
 | `vo_enemy_surrender` | voice | 3 s | ✅ vo_enemy_surrender_01.mp3, vo_enemy_surrender_02.mp3, vo_enemy_surrender_03.mp3, vo_enemy_surrender_04.mp3, vo_enemy_surrender_05.mp3 | male soldier on military radio, urgent: "Hands up out there! Infantry surrendering! Check your fire!", radio filter |
 | `vo_check_fire_pow` | voice | 2.5 s | ✅ vo_check_fire_pow_01.mp3, vo_check_fire_pow_02.mp3, vo_check_fire_pow_03.mp3, vo_check_fire_pow_04.mp3, vo_check_fire_pow_05.mp3 | male US Army officer on military radio, shouting, angry: "Cease fire! Cease fire! They were surrendering!", radio filter |
+| `grenade_blast` | one-shot | 1.6 s | placeholder | a hand grenade exploding on open ground nearby: a sharp, cracking bang, much smaller than a shell, a quick burst of dirt and fragments whizzing, short echo, outdoors |
+| `blackhawk_rotor` | one-shot | 4 s | placeholder | a UH-60 Black Hawk helicopter hovering low nearby: a deep, heavy four-blade rotor thump, turbine whine, rotor wash blasting sand, outdoors, seamless loop |
+| `airframe_hit` | one-shot | 0.8 s | placeholder | rifle and machine gun bullets punching through the thin aluminium skin of a helicopter: sharp metallic pops and tinny bangs, a short burst, outdoors |
+| `tree_fall` | one-shot | 3 s | placeholder | a tree snapped by a tank: a loud splintering crack of the trunk, creaking wood, then the crash and swish of branches hitting the ground, outdoors |
+| `vehicle_rollover` | one-shot | 2.5 s | placeholder | an armoured vehicle rolling onto its side: grinding steel, a huge heavy crunch and thud into dirt, loose equipment clattering, outdoors, close |
+| `vo_bail_own` | voice | 2.5 s | placeholder | male US Army tank crewman over the tank intercom, urgent, in pain: "Crew's out! We've got wounded! Medic!" (the player's own tank knocked out, crew bailing out) |
+| `vo_bail_wing` | voice | 3 s | placeholder | male soldier on military radio, urgent, shouting over gunfire: "Crew is out, we have wounded! We need a medic!" (a wingman's crew bailing out) |
+| `vo_crew_down` | voice | 1.5 s | placeholder | male soldier on military radio, shocked: "A tank crewman is down!" |
+| `vo_support_down` | voice | 1.5 s | placeholder | male soldier on military radio, shocked: "A support soldier is down!" |
+| `vo_roe_civ` | voice | 2 s | placeholder | male US Army officer on military radio, shouting, angry: "Civilian casualties! Check fire!" |
+| `vo_roe_friendly` | voice | 2 s | placeholder | male US Army officer on military radio, shouting: "Friendly fire! Check fire, check fire!" |
+| `vo_roe_livestock` | voice | 2 s | placeholder | male US Army officer on military radio, annoyed: "Livestock killed! Check fire!" |
+| `vo_roe_civ_vehicle` | voice | 2.5 s | placeholder | male US Army officer on military radio, angry: "Civilian vehicle destroyed! Check fire!" |
+| `vo_roe_friendly_vehicle` | voice | 2.5 s | placeholder | male US Army officer on military radio, shouting: "Friendly vehicle destroyed! Check fire!" |
+| `vo_smoke` | voice | 1.5 s | placeholder | male US Army tank commander over the tank intercom, sharp: "Smoke, smoke, smoke!" (firing the smoke grenade launchers) |
+| `vo_smoke_empty` | voice | 1.5 s | placeholder | male US Army tank crewman over the tank intercom: "Smoke launchers empty." |
+| `vo_wing_smoke` | voice | 2.5 s | placeholder | male tank wingman on military radio, urgent: "Smoke, smoke. Breaking contact." |
+| `vo_flank` | voice | 2.5 s | placeholder | male US Army tank commander over the tank intercom, urgent: "Contact! Tank swinging wide for our flank!" |
+| `vo_flare_shot` | voice | 2.5 s | placeholder | male artillery radio operator on military radio, calm: "Illumination, shot. Stand by." |
+| `vo_enemy_arty` | voice | 2.5 s | placeholder | male US Army tank commander over the tank intercom, shouting: "Incoming! Enemy artillery! Get us out of here!" |
+| `vo_train_hit` | voice | 1.5 s | placeholder | male US Army tank driver over the tank intercom, shocked, after a heavy impact: "The train hit us!" |
+| `vo_bridge_fall` | voice | 3 s | placeholder | male US Army tank driver over the tank intercom, shaken: "We went down with the bridge! Track's damaged!" |
+| `vo_ice_through` | voice | 2.5 s | placeholder | male US Army tank driver over the tank intercom, panicking: "The ice is gone! We're in the water!" |
+| `vo_rollover` | voice | 1.5 s | placeholder | male US Army tank driver over the tank intercom, panicking: "We're going over! Hold on!" |
+| `vo_cant_climb` | voice | 2 s | placeholder | male US Army tank driver over the tank intercom, strained: "Can't climb that! Backing off!" |
+| `vo_rails` | voice | 2.5 s | placeholder | male US Army tank driver over the tank intercom, wincing: "Over the rails. I'll slow down for them next time." |
+| `vo_minefield` | voice | 3 s | placeholder | male US Army tank commander over the tank intercom, urgent: "Minefield ahead! Driver, go round it!" |
+| `vo_sappers_charge` | voice | 2 s | placeholder | male soldier on military radio, relieved: "The charge is off the bridge! Good shot!" |
+| `vo_sappers_down` | voice | 2.5 s | placeholder | male soldier on military radio: "Sappers down. The bridge is safe for now." |
+| `vo_support_coming` | voice | 3 s | placeholder | male US Army engineer on military radio: "Engineers and medics on the way. Hold still." |
+| `vo_support_leaving` | voice | 2.5 s | placeholder | male US Army engineer on military radio, annoyed: "You moved. We're falling back." |
+| `vo_avlb_go` | voice | 2 s | placeholder | male bridge layer crewman on military radio: "On the way to the gap. Cover me." |
+| `vo_avlb_launch` | voice | 2 s | placeholder | male bridge layer crewman on military radio: "At the gap. Launching the bridge." |
+| `vo_avlb_in` | voice | 2.5 s | placeholder | male bridge layer crewman on military radio, relieved: "Bridge is in. The gap is open, cross now." |
+| `vo_avlb_lost` | voice | 1.5 s | placeholder | male soldier on military radio, dismayed: "We lost the bridge layer!" |
+| `vo_convoy_halt` | voice | 2 s | placeholder | male convoy commander on military radio, urgent: "Convoy halt! Armour ahead!" |
+| `vo_convoy_move` | voice | 1.5 s | placeholder | male convoy commander on military radio: "Convoy moving." |
+| `vo_crossed` | voice | 2 s | placeholder | male US Army tank commander over the tank intercom, urgent: "Across the river! Clear the bank!" |
+| `vo_bounding` | voice | 1.5 s | placeholder | male tank platoon leader on military radio: "Bounding overwatch." |
+| `vo_range_hot` | voice | 4 s | placeholder | male range control officer on military radio, formal: "Red One, range control. The range is hot. Call your fire missions." |
+| `vo_range_berm` | voice | 3.5 s | placeholder | male driving instructor on military radio, calm: "Berm ahead. Square on, steady up the slope, ease off over the crest." |
+| `vo_range_dip` | voice | 3 s | placeholder | male driving instructor on military radio, calm: "Hollow ahead. Slow down into it, then power up and out." |
+| `vo_night` | voice | 2 s | placeholder | male US Army tank crewman over the tank intercom, calm: "Light's going. Thermals from here on." |
+| `vo_dawn` | voice | 1 s | placeholder | male US Army tank crewman over the tank intercom, tired: "First light." |
+| `vo_wx_overcast` | voice | 3 s | placeholder | male US Army weather officer on military radio, calm and brief: "Weather: Cloud building from the west." (a forecast, forty seconds ahead of the change) |
+| `vo_wx_drizzle` | voice | 3 s | placeholder | male US Army weather officer on military radio, calm and brief: "Weather: Light rain moving in." (a forecast, forty seconds ahead of the change) |
+| `vo_wx_rain` | voice | 3 s | placeholder | male US Army weather officer on military radio, calm and brief: "Weather: Rain moving in." (a forecast, forty seconds ahead of the change) |
+| `vo_wx_downpour` | voice | 3 s | placeholder | male US Army weather officer on military radio, calm and brief: "Weather: Heavy rain coming through." (a forecast, forty seconds ahead of the change) |
+| `vo_wx_thunderstorm` | voice | 3 s | placeholder | male US Army weather officer on military radio, calm and brief: "Weather: Thunderstorms moving in." (a forecast, forty seconds ahead of the change) |
+| `vo_wx_duststorm` | voice | 3 s | placeholder | male US Army weather officer on military radio, calm and brief: "Weather: Wind getting up, dust storm coming." (a forecast, forty seconds ahead of the change) |
+| `vo_wx_sandstorm` | voice | 3 s | placeholder | male US Army weather officer on military radio, calm and brief: "Weather: Sandstorm rolling in. You will lose visibility, use thermals." (a forecast, forty seconds ahead of the change) |
+| `vo_wx_mist` | voice | 3 s | placeholder | male US Army weather officer on military radio, calm and brief: "Weather: Fog thinning to mist." (a forecast, forty seconds ahead of the change) |
+| `vo_wx_fog` | voice | 3 s | placeholder | male US Army weather officer on military radio, calm and brief: "Weather: Fog lifting a little." (a forecast, forty seconds ahead of the change) |
+| `vo_wx_flurries` | voice | 3 s | placeholder | male US Army weather officer on military radio, calm and brief: "Weather: Snow flurries coming." (a forecast, forty seconds ahead of the change) |
+| `vo_wx_snow` | voice | 3 s | placeholder | male US Army weather officer on military radio, calm and brief: "Weather: Snow moving in." (a forecast, forty seconds ahead of the change) |
+| `vo_wx_wetsnow` | voice | 3 s | placeholder | male US Army weather officer on military radio, calm and brief: "Weather: Heavy wet snow coming." (a forecast, forty seconds ahead of the change) |
+| `vo_wx_blizzard` | voice | 3 s | placeholder | male US Army weather officer on military radio, calm and brief: "Weather: Blizzard coming. Visibility will drop, use thermals." (a forecast, forty seconds ahead of the change) |
+| `vo_wx_clear` | voice | 3 s | placeholder | male US Army weather officer on military radio, calm and brief: "Weather: It's clearing." (a forecast, forty seconds ahead of the change) |
+| `vo_wx_clearaftermist` | voice | 3 s | placeholder | male US Army weather officer on military radio, calm and brief: "Weather: The mist is burning off." (a forecast, forty seconds ahead of the change) |
 | `civ_laugh_m` | one-shot | 1.5 s | ✅ civ_laugh_m_01.mp3, civ_laugh_m_02.mp3, civ_laugh_m_03.mp3, civ_laugh_m_04.mp3, civ_laugh_m_05.mp3 | man laughing heartily at a joke, outdoors in a street, no words |
 | `civ_laugh_f` | one-shot | 1.5 s | ✅ civ_laugh_f_01.mp3, civ_laugh_f_02.mp3, civ_laugh_f_03.mp3, civ_laugh_f_04.mp3, civ_laugh_f_05.mp3 | woman laughing warmly, outdoors in a street, no words |
 | `civ_laugh_kid` | one-shot | 1.5 s | ✅ civ_laugh_kid_01.mp3, civ_laugh_kid_02.mp3, civ_laugh_kid_03.mp3, civ_laugh_kid_04.mp3, civ_laugh_kid_05.mp3 | children giggling and laughing while playing, outdoors, no words |

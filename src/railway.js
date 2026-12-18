@@ -294,7 +294,7 @@ export class Trains {
         g.crew.shake = Math.max(g.crew.shake, Math.min(1, 0.3 + v / 20));
         g.vibrate && g.vibrate(v > 6 ? [60, 30, 60] : 40);
         if (thrown) g.report('DRIVER: TRACK DAMAGED ON THE RAILS!', 'vo_track_damaged');
-        else if (v > 6 && g.time - (this.saidAt ?? -99) > 30) { this.saidAt = g.time; g.say('DRIVER: OVER THE RAILS. SLOW DOWN FOR THEM NEXT TIME.', 'radio'); }
+        else if (v > 6 && g.time - (this.saidAt ?? -99) > 30) { this.saidAt = g.time; g.radioCall('DRIVER: OVER THE RAILS. SLOW DOWN FOR THEM NEXT TIME.', 'vo_rails'); }
       }
       if (u.hp <= 0) g.destroy(u, null, { kind: 'rail' });
     }
@@ -341,7 +341,7 @@ export class Trains {
         if (u.trainT <= 0 && u.alive) {
           u.trainT = 1;
           g.damageUnit(u, u.spec.hp * 0.7, null, { kind: 'train' });
-          if (u === g.player) { g.crew.shake = 1.5; g.say('THE TRAIN HIT US!', 'radio'); }
+          if (u === g.player) { g.crew.shake = 1.5; g.radioCall('THE TRAIN HIT US!', 'vo_train_hit'); }
         }
         // thrown clear, sideways to the line
         const c = T.pos[0], nx = Math.cos(c.hd), nz = -Math.sin(c.hd), sgn = Math.sign((st.x - c.x) * nx + (st.z - c.z) * nz) || 1;

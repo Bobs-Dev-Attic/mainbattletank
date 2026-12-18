@@ -146,7 +146,7 @@ export class TreeFx {
     const hy = P.y - p.y;
     if (heavy && hy > 1.3 * p.s && hy < st.trunk * p.s * 0.9 && this.rnd() < 0.7) this.split(p, Math.min(hy, st.trunk * p.s - 0.5), dir);
     else this.fell(p, dir, 1.3);
-    play('crush', { at: P, ref: 30, vol: 0.7 });
+    play('tree_fall', { at: P, ref: 30, vol: 0.8 });
   }
 
   /** A blast d metres from tree p (radius r): it's stripped, scorched, set alight or felled. */

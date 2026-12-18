@@ -42,7 +42,7 @@ export class Avlbs {
     u.aiDrives = false; u.aiGuns = false; u.avlb = true;
     const job = { u, B, s, near, start, face, stop, way: [approach, onDeck, stop], wi: 0, state: 'drive', p: 0, t: 0, said: {} };
     this.jobs.push(job);
-    g.say(`${u.name}: ON THE WAY TO THE GAP. COVER ME.`, 'radio');
+    g.radioCall(`${u.name}: ON THE WAY TO THE GAP. COVER ME.`, 'vo_avlb_go');
     return job;
   }
 
@@ -52,7 +52,7 @@ export class Avlbs {
       const j = this.jobs[i], u = j.u;
       j.t += dt;
       if (!u.alive) {
-        if (!j.said.dead) { j.said.dead = true; g.say('WE LOST THE BRIDGE LAYER!', 'radio'); }
+        if (!j.said.dead) { j.said.dead = true; g.radioCall('WE LOST THE BRIDGE LAYER!', 'vo_avlb_lost'); }
         j.state = 'lost'; this.jobs.splice(i, 1); continue;
       }
       if (j.state === 'drive') this.drive(j, dt);
@@ -80,7 +80,7 @@ export class Avlbs {
       if (Math.abs(st.speed) < 0.2 && Math.abs(wrap(j.face - st.heading)) < 0.02) {
         st.heading = j.face; st.speed = 0;
         j.state = 'launch'; j.p = 0;
-        this.game.say(`${j.u.name}: AT THE GAP. LAUNCHING THE BRIDGE.`, 'radio');
+        this.game.radioCall(`${j.u.name}: AT THE GAP. LAUNCHING THE BRIDGE.`, 'vo_avlb_launch');
         play('avlb_launch', { at: st, ref: 40, vol: 1 });
       }
     }
@@ -117,7 +117,7 @@ export class Avlbs {
     layBridge(n0.x, n0.z, hx, hz, AVLB_HALF * 2, AVLB_W, deckAt(b, s0), deckAt(b, s0 + dirS * AVLB_HALF * 2));
     this.laid.push({ mesh, job: j });
     play('bridge_clank', { at: n0, ref: 40, vol: 1 });
-    g.say(`${u.name}: BRIDGE IS IN. THE GAP IS OPEN, CROSS NOW.`, 'radio');
+    g.radioCall(`${u.name}: BRIDGE IS IN. THE GAP IS OPEN, CROSS NOW.`, 'vo_avlb_in');
     j.laid = true;
   }
 

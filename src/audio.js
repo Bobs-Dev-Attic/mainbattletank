@@ -251,6 +251,11 @@ function makeSynth() {
   synth.hatch_open = render(1.2, (t) => clang0(t, 410, 655, 5) * 0.7 + (t < 0.25 ? Math.sin(TAU * (900 + t * 1400) * t) * 0.06 : 0));
   synth.crew_shout = render(2, (t) => { const k = Math.floor(t / 0.5), u = t - k * 0.5; return u < 0.32 ? voc(150 * (1.5 + (k % 2) * 0.25 - u * 0.4), t, 1.3) * Math.sin(Math.PI * u / 0.32) * 0.55 : 0; });
   synth.crew_medic = render(2.4, (t) => { const k = Math.floor(t / 0.55), u = t - k * 0.55, s2 = u < 0.18 ? 1.25 : 1; return k < 4 && u < 0.4 ? voc(140 * s2 * (1 + 0.02 * Math.sin(t * 30)), t, 1.2) * Math.sin(Math.PI * u / 0.4) * 0.6 : 0; });
+  synth.grenade_blast = boom(1.6, 0.9, 0.45, 90, 1.3);
+  synth.blackhawk_rotor = render(4, (t) => { l = l * 0.9 + noise() * 0.1; const ph = (t * 4.3) % 1; return l * 3 * Math.exp(-ph * 6) + Math.sin(TAU * 380 * t) * 0.02 + l * 0.4; });
+  synth.airframe_hit = render(0.8, (t) => { const k = Math.floor(t / 0.11), u = t - k * 0.11; return k < 5 ? (Math.sin(TAU * (1700 + k * 230) * u) * 0.4 * Math.exp(-u * 45) + noise() * Math.exp(-u * 90) * 0.7) : 0; });
+  synth.tree_fall = render(3, (t) => { const crack = noise() * Math.exp(-t * 18) * (Math.random() < 0.3 ? 1.6 : 0.6); const creak = t < 1.4 ? Math.sin(TAU * (180 - t * 60) * t) * 0.08 * (1 + Math.sin(t * 50)) : 0; const crash = t > 1.5 ? noise() * Math.exp(-(t - 1.5) * 3) * 0.6 : 0; return crack + creak + crash; });
+  synth.vehicle_rollover = render(2.5, (t) => { l = l * 0.97 + noise() * 0.03; const grind = t < 0.9 ? noise() * 0.25 * Math.sin(Math.PI * t / 0.9) : 0; const thud = t > 0.9 ? (l * 9 + Math.sin(TAU * 45 * t) * 0.6) * Math.exp(-(t - 0.9) * 4) : 0; return grind + thud; });
   synth.crew_help = render(2.2, (t) => { const u = t % 1.1; return u < 0.6 ? voc(125 * (1.3 - u * 0.35), t, 0.9) * Math.sin(Math.PI * u / 0.6) * 0.5 : 0; });
   synth.civ_wail_f = render(3.5, (t) => voc(300 * (1 + 0.08 * Math.sin(t * 50)) * (1 + 0.1 * Math.sin(t * 1.5)), t, 1.2) * Math.min(1, t * 4, (3.5 - t) * 2) * 0.5); // a keening trill
   let gb = 0;
