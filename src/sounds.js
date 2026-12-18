@@ -228,6 +228,11 @@ export const SOUNDS = [
   // ---- 0.86.1: the weather coming and going ----
   { id: 'wind_gust', sec: 4, since: '0.86.1', was: 'wind', prompt: 'a single strong gust of wind sweeping across open ground and past a tank, a rising roar and whoosh through grass and trees, flapping canvas, then dying away, outdoors' },
   { id: 'thunder_distant', sec: 9, since: '0.86.1', was: 'thunder_roll', prompt: 'thunder rolling in from very far away before a storm: a faint, deep, muffled rumble low on the horizon that grumbles on for several seconds, no crack, calm air' },
+  // ---- 0.87.0: crews bailing out of knocked-out vehicles (bailout.js) ----
+  { id: 'hatch_open', sec: 1.2, since: '0.87.0', was: 'part_break', prompt: 'a heavy steel tank hatch flung open from inside: the clunk of the latch, a hinge squeal and a loud ringing clang as the lid slams back against its stop, outdoors, close' },
+  { id: 'crew_shout', sec: 2, since: '0.87.0', prompt: 'two soldiers shouting urgently to each other as they scramble out of a burning tank, panicked, coughing in smoke, words unclear, crackling fire behind, outdoors' },
+  { id: 'crew_medic', sec: 2.5, since: '0.87.0', prompt: 'wounded American soldier on the ground shouting for help, hoarse and in pain, urgent: "Medic! Medic! I need a medic over here!", gunfire far off, outdoors' },
+  { id: 'crew_help', sec: 2.5, since: '0.87.0', prompt: 'wounded American tank crewman calling out weakly, in pain, desperate: "Help! I\'m hit! Somebody help me!", outdoors' },
   // ---- vehicle breakage (0.41.0) ----
   { id: 'part_break', sec: 1.2, since: '0.41.0', was: 'ricochet', prompt: 'a piece of armour skirt or stowage box torn off a tank by a hit: a hard metallic clang, a rending tear of thin steel and the clatter of it tumbling over the ground' },
   // ---- railways (0.40.0) ----

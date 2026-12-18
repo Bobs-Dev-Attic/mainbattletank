@@ -247,6 +247,11 @@ function makeSynth() {
     synth[`civ_scream_${w}`] = render(1.1, (t) => voc(f0 * 2.6 * (1 + 0.03 * Math.sin(t * 38)) * (1 - t * 0.12), t, 1.4) * Math.min(1, t * 20) * Math.exp(-t * 1.4) * 0.7);
   }
   for (const [w, f0] of [['m', 110], ['f', 200]]) synth[`civ_pain_${w}`] = render(1.8, (t) => voc(f0 * (1.15 - t * 0.12), t, 0.5) * Math.sin(Math.PI * Math.min(1, t / 1.8)) * 0.5);
+  // a crew getting out: the hatch's clang; shouts; and the hurt calling for a medic ("Me-dic! Me-dic!")
+  synth.hatch_open = render(1.2, (t) => clang0(t, 410, 655, 5) * 0.7 + (t < 0.25 ? Math.sin(TAU * (900 + t * 1400) * t) * 0.06 : 0));
+  synth.crew_shout = render(2, (t) => { const k = Math.floor(t / 0.5), u = t - k * 0.5; return u < 0.32 ? voc(150 * (1.5 + (k % 2) * 0.25 - u * 0.4), t, 1.3) * Math.sin(Math.PI * u / 0.32) * 0.55 : 0; });
+  synth.crew_medic = render(2.4, (t) => { const k = Math.floor(t / 0.55), u = t - k * 0.55, s2 = u < 0.18 ? 1.25 : 1; return k < 4 && u < 0.4 ? voc(140 * s2 * (1 + 0.02 * Math.sin(t * 30)), t, 1.2) * Math.sin(Math.PI * u / 0.4) * 0.6 : 0; });
+  synth.crew_help = render(2.2, (t) => { const u = t % 1.1; return u < 0.6 ? voc(125 * (1.3 - u * 0.35), t, 0.9) * Math.sin(Math.PI * u / 0.6) * 0.5 : 0; });
   synth.civ_wail_f = render(3.5, (t) => voc(300 * (1 + 0.08 * Math.sin(t * 50)) * (1 + 0.1 * Math.sin(t * 1.5)), t, 1.2) * Math.min(1, t * 4, (3.5 - t) * 2) * 0.5); // a keening trill
   let gb = 0;
   synth.civ_gasp = render(0.5, (t) => { gb = gb * 0.7 + noise() * 0.3; return gb * Math.sin(Math.PI * Math.min(1, t / 0.35)) * 0.8 * (t < 0.35 ? 1 : 0); });
