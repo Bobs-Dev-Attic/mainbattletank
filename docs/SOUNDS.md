@@ -542,20 +542,20 @@ is still what plays for the old use, but the new weapon only sounds like it unti
 | `vo_enemy_surrender_vehicle` | voice | 3.5 s | ✅ vo_enemy_surrender_vehicle_01.mp3, vo_enemy_surrender_vehicle_02.mp3, vo_enemy_surrender_vehicle_03.mp3, vo_enemy_surrender_vehicle_04.mp3, vo_enemy_surrender_vehicle_05.mp3 | male soldier on military radio, urgent: "White flag! The crew is surrendering! Cease fire on that vehicle!", radio filter |
 | `vo_enemy_surrender` | voice | 3 s | ✅ vo_enemy_surrender_01.mp3, vo_enemy_surrender_02.mp3, vo_enemy_surrender_03.mp3, vo_enemy_surrender_04.mp3, vo_enemy_surrender_05.mp3 | male soldier on military radio, urgent: "Hands up out there! Infantry surrendering! Check your fire!", radio filter |
 | `vo_check_fire_pow` | voice | 2.5 s | ✅ vo_check_fire_pow_01.mp3, vo_check_fire_pow_02.mp3, vo_check_fire_pow_03.mp3, vo_check_fire_pow_04.mp3, vo_check_fire_pow_05.mp3 | male US Army officer on military radio, shouting, angry: "Cease fire! Cease fire! They were surrendering!", radio filter |
-| `civ_laugh_m` | one-shot | 1.5 s | placeholder | man laughing heartily at a joke, outdoors in a street, no words |
-| `civ_laugh_f` | one-shot | 1.5 s | placeholder | woman laughing warmly, outdoors in a street, no words |
-| `civ_laugh_kid` | one-shot | 1.5 s | placeholder | children giggling and laughing while playing, outdoors, no words |
-| `civ_cry_m` | one-shot | 3 s | placeholder | man sobbing quietly in grief, outdoors, no words |
-| `civ_cry_f` | one-shot | 3 s | placeholder | woman crying and sobbing in fear and grief, outdoors, no words |
-| `civ_cry_kid` | one-shot | 3 s | placeholder | small child crying, frightened, outdoors, no words |
-| `civ_scream_m` | one-shot | 1.2 s | placeholder | man yelling in terror, one short scream, outdoors |
-| `civ_scream_f` | one-shot | 1.2 s | placeholder | woman screaming in terror, one scream, outdoors |
-| `civ_scream_kid` | one-shot | 1.2 s | placeholder | child screaming in fear, one scream, outdoors |
-| `civ_pain_m` | one-shot | 2 s | placeholder | wounded man groaning in pain, outdoors, no words |
-| `civ_pain_f` | one-shot | 2 s | placeholder | wounded woman moaning in pain, outdoors, no words |
-| `civ_wail_f` | one-shot | 4 s | placeholder | woman keening and wailing in mourning over the dead, ululating grief, outdoors |
-| `civ_gasp` | one-shot | 0.6 s | placeholder | person gasping in shock, one sharp intake of breath |
-| `civ_cough` | one-shot | 1.2 s | placeholder | person coughing in thick smoke, outdoors |
+| `civ_laugh_m` | one-shot | 1.5 s | ✅ civ_laugh_m_01.mp3, civ_laugh_m_02.mp3, civ_laugh_m_03.mp3, civ_laugh_m_04.mp3, civ_laugh_m_05.mp3 | man laughing heartily at a joke, outdoors in a street, no words |
+| `civ_laugh_f` | one-shot | 1.5 s | ✅ civ_laugh_f_01.mp3, civ_laugh_f_02.mp3, civ_laugh_f_03.mp3, civ_laugh_f_04.mp3, civ_laugh_f_05.mp3 | woman laughing warmly, outdoors in a street, no words |
+| `civ_laugh_kid` | one-shot | 1.5 s | ✅ civ_laugh_kid_01.mp3, civ_laugh_kid_02.mp3, civ_laugh_kid_03.mp3, civ_laugh_kid_04.mp3, civ_laugh_kid_05.mp3 | children giggling and laughing while playing, outdoors, no words |
+| `civ_cry_m` | one-shot | 3 s | ✅ civ_cry_m_01.mp3, civ_cry_m_02.mp3, civ_cry_m_03.mp3, civ_cry_m_04.mp3, civ_cry_m_05.mp3 | man sobbing quietly in grief, outdoors, no words |
+| `civ_cry_f` | one-shot | 3 s | ✅ civ_cry_f_01.mp3, civ_cry_f_02.mp3, civ_cry_f_03.mp3, civ_cry_f_04.mp3, civ_cry_f_05.mp3 | woman crying and sobbing in fear and grief, outdoors, no words |
+| `civ_cry_kid` | one-shot | 3 s | ✅ civ_cry_kid_01.mp3, civ_cry_kid_02.mp3, civ_cry_kid_03.mp3, civ_cry_kid_04.mp3, civ_cry_kid_05.mp3 | small child crying, frightened, outdoors, no words |
+| `civ_scream_m` | one-shot | 1.2 s | ✅ civ_scream_m_01.mp3, civ_scream_m_02.mp3, civ_scream_m_03.mp3, civ_scream_m_04.mp3, civ_scream_m_05.mp3 | man yelling in terror, one short scream, outdoors |
+| `civ_scream_f` | one-shot | 1.2 s | ✅ civ_scream_f_01.mp3, civ_scream_f_02.mp3, civ_scream_f_03.mp3, civ_scream_f_04.mp3, civ_scream_f_05.mp3 | woman screaming in terror, one scream, outdoors |
+| `civ_scream_kid` | one-shot | 1.2 s | ✅ civ_scream_kid_01.mp3, civ_scream_kid_02.mp3, civ_scream_kid_03.mp3, civ_scream_kid_04.mp3, civ_scream_kid_05.mp3 | child screaming in fear, one scream, outdoors |
+| `civ_pain_m` | one-shot | 2 s | ✅ civ_pain_m_01.mp3, civ_pain_m_02.mp3, civ_pain_m_03.mp3, civ_pain_m_04.mp3, civ_pain_m_05.mp3 | wounded man groaning in pain, outdoors, no words |
+| `civ_pain_f` | one-shot | 2 s | ✅ civ_pain_f_01.mp3, civ_pain_f_02.mp3, civ_pain_f_03.mp3, civ_pain_f_04.mp3, civ_pain_f_05.mp3 | wounded woman moaning in pain, outdoors, no words |
+| `civ_wail_f` | one-shot | 4 s | ✅ civ_wail_f_01.mp3, civ_wail_f_02.mp3, civ_wail_f_03.mp3, civ_wail_f_04.mp3, civ_wail_f_05.mp3 | woman keening and wailing in mourning over the dead, ululating grief, outdoors |
+| `civ_gasp` | one-shot | 0.6 s | ✅ civ_gasp_01.mp3, civ_gasp_02.mp3, civ_gasp_03.mp3, civ_gasp_04.mp3, civ_gasp_05.mp3 | person gasping in shock, one sharp intake of breath |
+| `civ_cough` | one-shot | 1.2 s | ✅ civ_cough_01.mp3, civ_cough_02.mp3, civ_cough_03.mp3, civ_cough_04.mp3, civ_cough_05.mp3 | person coughing in thick smoke, outdoors |
 | `civ_chatter_m_so` | voice | 4 s | ✅ civ_chatter_m_so_01.mp3, civ_chatter_m_so_02.mp3, civ_chatter_m_so_03.mp3, civ_chatter_m_so_04.mp3, civ_chatter_m_so_05.mp3 | man chatting casually with a neighbour, relaxed, speaking Somali: "Suuqa maanta waa mashquul. Qiimuhu wuu kacay.", outdoors, a city street |
 | `civ_chatter_m_bs` | voice | 4 s | ✅ civ_chatter_m_bs_01.mp3, civ_chatter_m_bs_02.mp3, civ_chatter_m_bs_03.mp3, civ_chatter_m_bs_04.mp3, civ_chatter_m_bs_05.mp3 | man chatting casually with a neighbour, relaxed, speaking Bosnian: "Jesi čuo? Opet nema struje. A cijene, ne pitaj.", outdoors, a city street |
 | `civ_chatter_m_sq` | voice | 4 s | ✅ civ_chatter_m_sq_01.mp3, civ_chatter_m_sq_02.mp3, civ_chatter_m_sq_03.mp3, civ_chatter_m_sq_04.mp3, civ_chatter_m_sq_05.mp3 | man chatting casually with a neighbour, relaxed, speaking Albanian: "A ke dëgjuar? Prapë s’ka rrymë.", outdoors, a city street |

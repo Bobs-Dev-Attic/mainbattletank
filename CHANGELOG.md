@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.82.1
+- Civilians now have recorded voices for their reactions, five takes each, in place of the
+  synthesized placeholders:
+  - men, women and children laughing;
+  - men, women and children crying;
+  - men, women and children screaming;
+  - men and women crying out in pain;
+  - women wailing over the dead;
+  - startled gasps;
+  - coughing in smoke and dust.
+
 ## 0.82.0
 - Roads are paved where the map has a main road: worn, patched tarmac in the desert town and
   Mogadishu, a narrow country road with faded centre lines in Bosnia.
