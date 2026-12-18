@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.76.9
+- Recorded sound effects, five takes each: anti-tank missile launches, the bridge layer laying
+  its bridge, hitting barriers, big splashes, bicycle bells, birdsong, boar, bomb blasts, the
+  bridge clanking down and creaking bridges.
+
 ## 0.76.8
 - Behind the scenes: a new sheet lists the 66 sound effects still waiting for a recording, with
   how long each should be, ready for the next recording session.
