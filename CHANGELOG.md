@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.83.1
+- SUPPORT OPERATIONS has its own radio voices. On THE HIGHWAY you hear the convoy's escort
+  commander shouting from his Humvee. On THE AID WORKERS you hear the UN guard pinned down at the
+  crossroads and the leader of the rescue column. On THE REFINERY you hear your wingman, your
+  platoon sergeant and battalion. On THE FOOT PATROL you hear the patrol leader, out of breath
+  under fire.
+- The on-screen radio text matches the words spoken, and still shows the count where there is one:
+  how many got aboard, how many storage tanks are gone, how many of the patrol are left.
+
 ## 0.83.0
 - A new campaign, SUPPORT OPERATIONS: four missions where the tank guards the people who matter.
   Lose them and you lose the mission, however many of the enemy burn.
