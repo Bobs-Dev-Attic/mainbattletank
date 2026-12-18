@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.82.3
+- Soldiers now fight each other, not only your tank. A rifleman or machine gunner who sees an
+  enemy soldier (insurgent against friendly infantry, and the other way round) shoots at him if
+  he's closer than the nearest vehicle: machine gunners out to about 550 m, riflemen to about
+  350 m. They won't fire through smoke or at a man lying flat far away. Friendly squads now hold
+  their own in a firefight instead of standing there.
+
 ## 0.82.2
 - Your wingmen cross bridges safely. They used to swing onto a bridge's ramp at an angle and could
   run a track off its edge and roll over (the ramps have no parapet). Now they line up square on
