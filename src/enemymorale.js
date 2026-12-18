@@ -47,7 +47,7 @@ export class EnemyMorale {
 
   /** One of theirs knocked out, killed, run off or given up. */
   loss(x) {
-    if (this.game.missionKey === 'range') return;
+    if (this.game.mission && this.game.mission.drill) return;
     const w = weightOf(x), left = Math.max(1, this.strength());
     this.lost += w;
     // a tank lost from a company hurts; a man lost from a battalion barely registers, until they're few
@@ -58,7 +58,7 @@ export class EnemyMorale {
 
   update(dt) {
     const g = this.game;
-    if (!g.running || g.missionKey === 'range') return;
+    if (!g.running || (g.mission && g.mission.drill)) return;
     const s = this.strength();
     this.peak = Math.max(this.peak, s);
     if (this.peak <= 0) return;

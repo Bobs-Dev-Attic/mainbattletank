@@ -132,12 +132,12 @@ export class Squad {
     else if (c === 'add' || c === 'del') { this.tool = c; this.fire = null; }
     else if (c === 'clear') { if (this.route.length) this.command('follow'); else g.say('NO WAYPOINTS SET.'); }
     else if (c === 'objective') this.objective();
-    else if (c === 'arty' || c === 'a10' || c === 'f117' || c === 'apache') {
+    else if (c === 'arty' || c === 'mlrs' || c === 'a10' || c === 'f117' || c === 'apache') {
       const S = g.support;
       if (!S.enabled) { g.say('NO FIRE SUPPORT ON THIS MISSION.'); }
-      else if (c === 'arty' ? !S.hasArty : !S.allowed.includes(c)) g.say('NOT AVAILABLE ON THIS MISSION.');
+      else if (c === 'arty' ? !S.hasArty : c === 'mlrs' ? !(S.bats && S.bats.length > 1) : !S.allowed.includes(c)) g.say('NOT AVAILABLE ON THIS MISSION.');
       else if (this.tool === 'strike' && this.fire && this.fire.type === c) { this.tool = 'add'; this.fire = null; }
-      else { this.tool = 'strike'; this.fire = c === 'arty' ? { kind: 'arty' } : { kind: 'air', type: c }; g.say('TAP THE MAP WHERE THE STRIKE SHOULD LAND.'); }
+      else { this.tool = 'strike'; this.fire = c === 'arty' ? { kind: 'arty' } : c === 'mlrs' ? { kind: 'arty', type: 'mlrs' } : { kind: 'air', type: c }; g.say('TAP THE MAP WHERE THE STRIKE SHOULD LAND.'); }
     }
     this.buttons();
     if (g.crew.station === 'squad') this.draw();
@@ -185,7 +185,7 @@ export class Squad {
     set('speed', `SPEED<small>${this.speed > 0.8 ? 'FULL' : this.speed > 0.5 ? 'NORMAL' : 'SLOW'}</small>`);
     set('self', `OUR TANK<small>${this.game.crew && this.game.crew.drv === 'squad' ? 'GOES TOO' : 'STAYS'}</small>`);
     const S = g.support;
-    const vis = { arty: S.enabled && S.hasArty, a10: S.enabled && S.allowed.includes('a10'), f117: S.enabled && S.allowed.includes('f117'), apache: S.enabled && S.allowed.includes('apache') };
+    const vis = { arty: S.enabled && S.hasArty, mlrs: S.enabled && S.hasArty && !!S.bats && S.bats.length > 1, a10: S.enabled && S.allowed.includes('a10'), f117: S.enabled && S.allowed.includes('f117'), apache: S.enabled && S.allowed.includes('apache') };
     for (const k in vis) { const el = document.querySelector(`[data-mp="${k}"]`); if (el) { el.classList.toggle('hidden', !vis[k]); el.classList.toggle('on', this.tool === 'strike' && !!this.fire && (this.fire.type || 'arty') === k); } }
     for (const k of ['add', 'del']) { const el = document.querySelector(`[data-mp="${k}"]`); if (el) el.classList.toggle('on', this.tool === k); }
     for (const k of ['follow', 'hold']) { const el = document.querySelector(`[data-sq="${k}"]`); if (el) el.classList.toggle('on', this.mode === k); }

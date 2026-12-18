@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.77.0
+- New practice mission, FIRE SUPPORT RANGE (after the gunnery range): five target areas downrange
+  (a truck park, a trench line, an armour column on the move, a command post and a tank laager)
+  to try every kind of fire support on. Call the Paladin guns (ARTY), the MLRS rockets, and an
+  A-10, F-117 or Apache (AIR) from the commander's seat, or pick the spot on the PLATOON map.
+  The guns and rockets reload and the aircraft rearm four times faster than in battle, and
+  nobody shoots back. Call each of the five once and clear the range to finish; if the targets
+  run out first, range control sets out more.
+- Where a mission has both the guns and the rockets, each has its own button (MLRS, key J) and
+  its own reload clock, and both can be firing at once.
 ## 0.76.9
 - Recorded sound effects, five takes each: anti-tank missile launches, the bridge layer laying
   its bridge, hitting barriers, big splashes, bicycle bells, birdsong, boar, bomb blasts, the
