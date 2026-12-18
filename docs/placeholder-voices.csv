@@ -49,7 +49,6 @@ civ_chat_m_soldiers_so,"man muttering to a friend about the soldiers, wary, low 
 civ_chat_m_soldiers_bs,"man muttering to a friend about the soldiers, wary, low voice",Opet ti vojnici. Svaki dan prolaze.,Bosnian,"outdoors, a city street",Those soldiers again. They come through every day.,2.7
 civ_chat_m_soldiers_sq,"man muttering to a friend about the soldiers, wary, low voice",Prapë këta ushtarë. Çdo ditë kalojnë.,Albanian,"outdoors, a city street",These soldiers again. They pass every day.,2.7
 civ_chat_m_soldiers_ar,"man muttering to a friend about the soldiers, wary, low voice",Hal-jinood kull yom ymurrun minnaa.,Iraqi Arabic,"outdoors, a city street",These soldiers come by here every day.,2.6
-civ_chat_f_cooking_sq,"woman telling a neighbour what she is cooking tonight, cheerful",Sonte po gatuaj flija.,Albanian,"outdoors, a city street",Tonight I’m cooking flija.,1.9
 civ_chat_f_water_so,"woman complaining to a neighbour, fed up",Biyihii weli ma iman. Saddex maalmood.,Somali,"outdoors, a city street",The water still hasn’t come. Three days.,2.7
 civ_chat_f_water_bs,"woman complaining to a neighbour, fed up",Vode nema od jutros.,Bosnian,"outdoors, a city street",There’s been no water since this morning.,1.9
 civ_chat_f_water_sq,"woman complaining to a neighbour, fed up",S’ka ujë që nga mëngjesi.,Albanian,"outdoors, a city street",There’s been no water since this morning.,2.2
@@ -62,8 +61,6 @@ civ_chat_f_baby_sq,woman sharing happy news with a neighbour,Fqinja lindi një v
 civ_chat_f_baby_ar,woman sharing happy news with a neighbour,Jaaratna jaabat binit.,Iraqi Arabic,"outdoors, a city street",Our neighbour had a baby girl.,1.5
 civ_chat_f_flour_so,"woman grumbling about prices, shaking her head",Burku aad buu qaali u noqday.,Somali,"outdoors, a city street",Flour has got very expensive.,2.6
 civ_chat_f_flour_bs,"woman grumbling about prices, shaking her head",Brašno je opet poskupjelo.,Bosnian,"outdoors, a city street",Flour has gone up again.,1.9
-civ_chat_f_flour_sq,"woman grumbling about prices, shaking her head",Mielli u shtrenjtua prapë.,Albanian,"outdoors, a city street",Flour has gone up again.,1.9
-civ_chat_f_flour_ar,"woman grumbling about prices, shaking her head",It-taheen ghala marra lukh.,Iraqi Arabic,"outdoors, a city street",Flour has gone up again.,2.2
 civ_chat_f_sister_so,"woman telling a neighbour her sister is visiting, glad",Walaashay ayaa berri noo imanaysa.,Somali,"outdoors, a city street",My sister is coming to see us tomorrow.,2.2
 civ_chat_f_sister_bs,"woman telling a neighbour her sister is visiting, glad",Sestra mi dolazi sutra iz Sarajeva.,Bosnian,"outdoors, a city street",My sister is coming tomorrow from Sarajevo.,2.6
 civ_chat_f_sister_sq,"woman telling a neighbour her sister is visiting, glad",Motra më vjen nesër nga Prishtina.,Albanian,"outdoors, a city street",My sister is coming tomorrow from Pristina.,2.6
