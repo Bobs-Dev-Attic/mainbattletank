@@ -4,6 +4,7 @@
 // comes on over a couple of minutes (the cloud first, then the rain), and may be followed by
 // another. Only the weather as briefed changes: weather picked on the menu stays as picked.
 import { WEATHER } from './theatres.js';
+import { play } from './audio.js';
 
 // what each weather may turn into, by theatre ('*': any), with weights; null is a clear sky
 const CHANGES = {
@@ -89,6 +90,7 @@ export class Fronts {
   /** key: the weather it starts in; changing: whether it may change (as briefed only). */
   reset(key, theatre, changing) {
     this.key = key; this.theatre = theatre; this.on = changing; this.front = null; this.tick = 0;
+    this.game.gusty = false; this.rumble = undefined;
     // the first change, if any, a few minutes in (an hour of the day or so, by the clock)
     this.next = changing && Math.random() < 0.7 ? 150 + Math.random() * 300 : Infinity;
   }
@@ -108,13 +110,20 @@ export class Fronts {
       return;
     }
     F.t += dt;
+    const k0 = Math.max(0, F.t / F.len), stormy = (to) => to && (WEATHER[to].precip || WEATHER[to].dust || WEATHER[to].whiteout);
+    // the wind gets up ahead of rain, snow or dust; a storm's thunder rolls in from far off first
+    g.gusty = stormy(F.to) && k0 < 0.7;
+    if (F.to === 'thunderstorm' && k0 < 0.6 && (this.rumble = (this.rumble ?? 4) - dt) <= 0) {
+      this.rumble = 12 + Math.random() * 14;
+      play('thunder_distant', { vol: 0.3 + 0.55 * Math.min(1, (F.t + 40) / (F.len * 0.6 + 40)) });
+    }
     if (F.t < 0 || (this.tick -= dt) > 0) return;
     this.tick = 2;
     const k = Math.min(1, F.t / F.len), T = g.world.T;
     g.applyWeather(blendWeather(F.from ? WEATHER[F.from] : null, F.to ? WEATHER[F.to] : null, k, T), k >= 1);
     if (k < 1) return;
     // it has come; perhaps another change later
-    this.key = F.to; this.front = null;
+    this.key = F.to; this.front = null; g.gusty = false; this.rumble = undefined;
     this.next = Math.random() < 0.5 ? 180 + Math.random() * 300 : Infinity;
   }
 }

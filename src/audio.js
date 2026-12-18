@@ -170,6 +170,10 @@ function makeSynth() {
   l = 0;
   synth.thunder_roll = render(8, (t) => { l = l * 0.97 + noise() * 0.03; return l * 9 * Math.sin(Math.PI * Math.min(1, t / 8)) ** 1.5 * (0.6 + 0.4 * Math.abs(Math.sin(t * 5.3))); });
   l = 0;
+  synth.wind_gust = render(4, (t) => { l = l * 0.97 + noise() * 0.03; const sw = Math.sin(Math.PI * t / 4) ** 2; return (l * 5 + noise() * 0.12 * sw) * sw * (0.8 + 0.2 * Math.sin(TAU * 0.7 * t)); });
+  l = 0;
+  synth.thunder_distant = render(9, (t) => { l = l * 0.985 + noise() * 0.015; return l * 10 * Math.sin(Math.PI * t / 9) ** 2 * (0.55 + 0.45 * Math.abs(Math.sin(t * 2.1) * Math.sin(t * 0.9 + 1))); });
+  l = 0;
   synth.hind_rotor = render(4, (t) => { l = l * 0.88 + noise() * 0.12; const ph = (t * 3.6) % 1; return l * 3 * Math.exp(-ph * 7) + Math.sin(TAU * 380 * t) * 0.02 + l * 0.4; });
   l = 0;
   synth.hind_rockets = render(3, (t) => { l = l * 0.7 + noise() * 0.3; return l * 1.2 * (t < 1.6 ? Math.min(1, t * 20) : Math.exp(-(t - 1.6) * 3)) * (0.7 + 0.3 * Math.sin(TAU * 55 * t)); });

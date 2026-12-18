@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.86.1
+- Wind gusts: in windy weather, and whenever rain, snow or dust is blowing in, a gust now and then
+  roars past and the trees bend harder for a moment. The stronger the wind, the more often and the
+  louder (quieter inside the tank).
+- Thunder rolling in: when a thunderstorm is on its way, you hear it first, a deep rumble far off
+  on the horizon that comes closer and louder until the storm breaks overhead.
+
 ## 0.86.0
 - The weather now changes during a mission. A few minutes in, the radio may warn of what's
   coming ("WEATHER: RAIN MOVING IN"), and about forty seconds later it arrives over two or three

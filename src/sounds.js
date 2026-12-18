@@ -225,6 +225,9 @@ export const SOUNDS = [
   { id: 'thunder_crack', sec: 5, since: '0.27.0', was: 'explosion_big', prompt: 'a close lightning strike: a sharp tearing crack and a huge thunderclap, then a long deep rolling rumble across an open valley' },
   { id: 'ice_crack', sec: 2, since: '0.37.0', was: 'crush', prompt: 'ice on a frozen river cracking and giving way under a heavy tank: a sharp groaning crack that runs away across the surface, then a heavy splash and plates of ice grinding together' },
   { id: 'thunder_roll', sec: 8, since: '0.27.0', was: 'wind', prompt: 'distant thunder, a long low rolling rumble that swells and fades over several seconds, heavy storm, far away' },
+  // ---- 0.86.1: the weather coming and going ----
+  { id: 'wind_gust', sec: 4, since: '0.86.1', was: 'wind', prompt: 'a single strong gust of wind sweeping across open ground and past a tank, a rising roar and whoosh through grass and trees, flapping canvas, then dying away, outdoors' },
+  { id: 'thunder_distant', sec: 9, since: '0.86.1', was: 'thunder_roll', prompt: 'thunder rolling in from very far away before a storm: a faint, deep, muffled rumble low on the horizon that grumbles on for several seconds, no crack, calm air' },
   // ---- vehicle breakage (0.41.0) ----
   { id: 'part_break', sec: 1.2, since: '0.41.0', was: 'ricochet', prompt: 'a piece of armour skirt or stowage box torn off a tank by a hit: a hard metallic clang, a rending tear of thin steel and the clatter of it tumbling over the ground' },
   // ---- railways (0.40.0) ----
