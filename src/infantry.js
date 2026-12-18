@@ -850,7 +850,7 @@ export class Soldier {
           break;
         }
         if (this.supp > 0.5) { this.seekCover(); break; }
-        // pushing on toward a place (an objective), at a run, in short rushes
+        // pushing on toward a place (an objective), at a run, in short rushes (a patrol walks: walk)
         if (this.advance) {
           const ad = this.advance, d = Math.hypot(ad.x - this.x, ad.z - this.z);
           if (d > (ad.r || 35)) {
@@ -858,12 +858,17 @@ export class Soldier {
             if (!this.dest || this.moveT <= 0) {
               this.moveT = 5 + rnd() * 4;
               const k = Math.min(1, 40 / d);
-              this.dest = { x: this.x + (ad.x - this.x) * k + (rnd() - 0.5) * 14, z: this.z + (ad.z - this.z) * k + (rnd() - 0.5) * 14 };
+              // a patrol keeps its spacing, a rush spreads out; and a man who got no nearer since
+              // the last time (a wall, a rock in the way) tries a good way off to one side
+              const stuck = this.adLast !== undefined && this.adLast - d < 1.5;
+              this.adLast = d;
+              const sp = stuck ? 26 : ad.walk ? 6 : 14;
+              this.dest = { x: this.x + (ad.x - this.x) * k + (rnd() - 0.5) * sp, z: this.z + (ad.z - this.z) * k + (rnd() - 0.5) * sp };
             }
-            this.gait = 'run';
+            this.gait = ad.walk ? 'walk' : 'run';
             break;
           }
-          this.advance = null; this.home = { x: this.x, z: this.z };
+          this.advance = null; this.adLast = undefined; this.home = { x: this.x, z: this.z };
         }
         this.moveT -= dt;
         if (this.moveT <= 0) {

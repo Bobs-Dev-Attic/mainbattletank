@@ -1,5 +1,33 @@
 # Changelog
 
+## 0.83.0
+- A new campaign, SUPPORT OPERATIONS: four missions where the tank guards the people who matter.
+  Lose them and you lose the mission, however many of the enemy burn.
+  - THE HIGHWAY (Iraq, 1991): a supply column of four trucks and two armed Humvees drives the
+    highway past the town, and it won't stop: halting in an ambush is how a column dies. RPG teams
+    wait along the road and technicals come out of the dunes as it passes. Two trucks must get
+    through.
+  - THE AID WORKERS (Mogadishu, 1993): aid workers and their UN guards are pinned down at the
+    market crossroads. Fight your way to them; the rescue column then comes in from the airfield.
+    Keep the road open, cover them while they run for the vehicles, and see the truck home. At
+    least four must come out alive.
+  - THE REFINERY (Iraq, 1991): take the oil refinery from the armour and infantry holding it, then
+    hold it against the counterattack. Mind your fire: storage tanks hit hard enough burst into
+    flame, and if three of the six go up, the place is lost.
+  - THE FOOT PATROL (Kosovo, 1999): watch over an eight-man patrol walking from the checkpoint to
+    the village square. They hold their fire until an ambush opens up on them, then fight back,
+    and walk on once it's beaten. Four must reach the square.
+- The desert has an oil refinery north-west of the town, on its own road: storage tanks,
+  distillation columns, pipe racks, a furnace and a flare stack that burns day and night. It's
+  solid, so tanks drive round it, and every part of it can be destroyed.
+- Trucks and Humvees drive better:
+  - A loaded box truck now has the pull to climb the desert's steeper rises instead of stalling
+    on them.
+  - A wheeled vehicle that has to go back the way it came now makes a U-turn (backing and filling
+    if something's in the way) instead of sitting still.
+  - A vehicle stuck behind a burning wreck now creeps round it instead of waiting forever.
+- Soldiers making for a place who get hung up behind a wall or a rock now try a way round.
+
 ## 0.82.3
 - Soldiers now fight each other, not only your tank. A rifleman or machine gunner who sees an
   enemy soldier (insurgent against friendly infantry, and the other way round) shoots at him if

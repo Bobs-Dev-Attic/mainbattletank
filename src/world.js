@@ -10,6 +10,7 @@ import { trackLines, RoadTracks } from './roadtracks.js';
 import { buildStreets } from './streets.js';
 import { buildHighways, buildRails } from './railway.js';
 import { buildBarriers } from './barriers.js';
+import { buildRefinery } from './refinery.js';
 import { THEATRES } from './theatres.js';
 import { TreeFx, TREE_MAT } from './treefx.js';
 import { buildCity, cityClutter, buildVillage, forest, river, lakes, riverLevel, RIVER_HALF, streams, nearStream, sea, wallSet, setWall, bridgeModels } from './city.js';
@@ -422,6 +423,8 @@ export function createWorld(renderer, quality, theatre = 'desert') {
   }
 
   if (T.barriers) buildBarriers(ctx, T.barriers);
+  // the oil refinery (refinery.js); its flare stack's tip, for the flame
+  if (T.refinery) { const tip = buildRefinery(scene, buildings, T.refinery.x, T.refinery.z); fires.push({ ...tip, size: 1.4, smoke: 'grey', flare: true }); }
   if (T.highways) buildHighways(scene, T.highways);
   const railPaths = T.rails ? buildRails(scene, T.rails).paths : [];
   // the tarmac, the pole lines and the street lights

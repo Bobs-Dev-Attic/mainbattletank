@@ -4,7 +4,7 @@ Every sound in the game is synthesized as a placeholder until a recording replac
 one, put a file named after its id in `public/sfx/`: `main_gun.mp3` (or `.ogg`, `.wav`, `.flac`,
 `.m4a`). For variety, give several takes as `main_gun_01.mp3`, `main_gun_02.mp3`…: each time the
 sound plays, one is picked at random. Rebuild (or restart `npm run dev`) and the game uses them;
-the menu says how many of the 483 sounds are recordings.
+the menu says how many of the 500 sounds are recordings.
 
 Making them in ComfyUI: the prompts below are starting points for a text-to-audio model (Stable
 Audio Open, for instance). Tips:
@@ -277,6 +277,23 @@ is still what plays for the old use, but the new weapon only sounds like it unti
 | `thunder_crack` | 0.27.0 | `explosion_big` | ✅ recorded |
 | `rain` | 0.27.0 | `wind` | ✅ recorded |
 | `vo_af_contact` | 0.25.0 | nothing (silent, the words show on screen) | ✅ recorded |
+| `vo_sp_man_down` | 0.83.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_sp_patrol_contact` | 0.83.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_sp_second` | 0.83.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_sp_west` | 0.83.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_sp_counter` | 0.83.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_sp_alert` | 0.83.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_sp_tank_another` | 0.83.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_sp_tank_hit` | 0.83.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_sp_out` | 0.83.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_sp_boarding` | 0.83.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_sp_rolling` | 0.83.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_sp_converging` | 0.83.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_sp_ambush` | 0.83.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_sp_cutting` | 0.83.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_sp_armour_ahead` | 0.83.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_sp_more` | 0.83.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_sp_technicals` | 0.83.0 | nothing (silent, the words show on screen) | needs a recording |
 | `vo_hind_missile` | 0.25.0 | nothing (silent, the words show on screen) | ✅ recorded |
 | `vo_hind_down` | 0.25.0 | nothing (silent, the words show on screen) | ✅ recorded |
 | `vo_hind_inbound` | 0.25.0 | nothing (silent, the words show on screen) | ✅ recorded |
@@ -494,6 +511,23 @@ is still what plays for the old use, but the new weapon only sounds like it unti
 | `vo_hind_inbound` | voice | 3 s | ✅ vo_hind_inbound_01.mp3, vo_hind_inbound_02.mp3, vo_hind_inbound_03.mp3, vo_hind_inbound_04.mp3, vo_hind_inbound_05.mp3 | male soldier on military radio, urgent: "Helicopters! Hinds inbound, low and fast!", radio filter |
 | `vo_hind_down` | voice | 2 s | ✅ vo_hind_down_01.mp3, vo_hind_down_02.mp3, vo_hind_down_03.mp3, vo_hind_down_04.mp3, vo_hind_down_05.mp3 | male soldier on military radio, elated: "Hind down! Splash one!", radio filter |
 | `vo_hind_missile` | voice | 2 s | ✅ vo_hind_missile_01.mp3, vo_hind_missile_02.mp3, vo_hind_missile_03.mp3, vo_hind_missile_04.mp3, vo_hind_missile_05.mp3 | tank commander on intercom, sharp: "Missile launch! Missile launch! Break left!" |
+| `vo_sp_technicals` | voice | 3 s | placeholder | male soldier on military radio, urgent, gunfire in the background: "Technicals out of the dunes, south of the road!", radio filter |
+| `vo_sp_more` | voice | 3 s | placeholder | male soldier on military radio, urgent, gunfire in the background: "More of them, and a BMP, coming for the column!", radio filter |
+| `vo_sp_armour_ahead` | voice | 2.5 s | placeholder | male soldier on military radio, urgent, gunfire in the background: "Armour ahead of the column, south-west!", radio filter |
+| `vo_sp_cutting` | voice | 3 s | placeholder | male soldier on military radio, urgent, gunfire in the background: "Technicals from the north-west, cutting the road!", radio filter |
+| `vo_sp_ambush` | voice | 2.5 s | placeholder | male soldier on military radio, urgent, gunfire in the background: "Ambush! The column is under fire!", radio filter |
+| `vo_sp_converging` | voice | 2.5 s | placeholder | male soldier on military radio, urgent, gunfire in the background: "More of them, converging on the crossroads!", radio filter |
+| `vo_sp_rolling` | voice | 5 s | placeholder | male soldier on military radio, urgent, gunfire in the background: "We see you at the crossroads. Rescue column rolling from the airfield: keep the road open!", radio filter |
+| `vo_sp_boarding` | voice | 3.5 s | placeholder | male soldier on military radio, urgent, gunfire in the background: "The truck is at the crossroads. Get them aboard, get them aboard!", radio filter |
+| `vo_sp_out` | voice | 3 s | placeholder | male soldier on military radio, urgent, gunfire in the background: "Everyone we could get is aboard. Moving out, back to the airfield!", radio filter |
+| `vo_sp_tank_hit` | voice | 3.5 s | placeholder | male soldier on military radio, urgent, gunfire in the background: "A storage tank is going up! Watch your fire round the tanks!", radio filter |
+| `vo_sp_tank_another` | voice | 2.5 s | placeholder | male soldier on military radio, urgent, gunfire in the background: "Another storage tank is burning!", radio filter |
+| `vo_sp_alert` | voice | 2.5 s | placeholder | male soldier on military radio, urgent, gunfire in the background: "They have seen us! The refinery is waking up!", radio filter |
+| `vo_sp_counter` | voice | 5 s | placeholder | male soldier on military radio, urgent, gunfire in the background: "The refinery is ours. Armour coming from the west: counterattack! Hold it!", radio filter |
+| `vo_sp_west` | voice | 2.5 s | placeholder | male soldier on military radio, urgent, gunfire in the background: "Enemy armour west of the refinery!", radio filter |
+| `vo_sp_second` | voice | 2 s | placeholder | male soldier on military radio, urgent, gunfire in the background: "A second wave, north-west!", radio filter |
+| `vo_sp_patrol_contact` | voice | 2.5 s | placeholder | male soldier on military radio, urgent, gunfire in the background: "Contact! The patrol is taking fire!", radio filter |
+| `vo_sp_man_down` | voice | 2.5 s | placeholder | male soldier on military radio, urgent, gunfire in the background: "Man down! The patrol has a man down!", radio filter |
 | `vo_af_contact` | voice | 3 s | ✅ vo_af_contact_01.mp3, vo_af_contact_02.mp3, vo_af_contact_03.mp3, vo_af_contact_04.mp3, vo_af_contact_05.mp3 | male soldier on military radio, urgent: "Contact! Soviet armour in the valley!", radio filter |
 | `rain` | loop | 10 s | ✅ rain_01.mp3, rain_02.mp3, rain_03.mp3, rain_04.mp3, rain_05.mp3, rain_06.mp3 | steady heavy rain falling on a tank hull and wet ground, hiss of drops, patter on steel, no thunder, seamless loop |
 | `thunder_crack` | one-shot | 5 s | ✅ thunder_crack_01.mp3, thunder_crack_02.mp3, thunder_crack_03.mp3, thunder_crack_04.mp3, thunder_crack_05.mp3 | a close lightning strike: a sharp tearing crack and a huge thunderclap, then a long deep rolling rumble across an open valley |
