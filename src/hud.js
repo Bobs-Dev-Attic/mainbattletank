@@ -324,7 +324,8 @@ export class Hud {
       const sx = (this.v.x * 0.5 + 0.5) * W, sy = (-this.v.y * 0.5 + 0.5) * H;
       const d = Math.hypot(e.st.x - cam.position.x, e.st.z - cam.position.z);
       const s = Math.max(9, Math.min(40, 2600 / d * (60 / cam.fov)));
-      x.strokeStyle = g.crew.designated === e ? '#ffd24a' : 'rgba(255,70,50,0.85)'; x.lineWidth = 1.5;
+      // (bolder through the thermal sight, where a thin red line is lost against the grey)
+      x.strokeStyle = g.crew.designated === e ? '#ffd24a' : g.crew.thermal ? '#ff3a1e' : 'rgba(255,70,50,0.85)'; x.lineWidth = g.crew.thermal ? 2.5 : 1.5;
       const k = s * 0.4;
       x.beginPath();
       x.moveTo(sx - s, sy - s + k); x.lineTo(sx - s, sy - s); x.lineTo(sx - s + k, sy - s);
@@ -332,7 +333,7 @@ export class Hud {
       x.moveTo(sx - s, sy + s - k); x.lineTo(sx - s, sy + s); x.lineTo(sx - s + k, sy + s);
       x.moveTo(sx + s - k, sy + s); x.lineTo(sx + s, sy + s); x.lineTo(sx + s, sy + s - k);
       x.stroke();
-      if (d < 4000) { x.fillStyle = x.strokeStyle; x.font = '10px monospace'; x.textAlign = 'center'; x.fillText(`${(d / 1000).toFixed(1)}`, sx, sy + s + 11); }
+      if (d < 4000) { x.fillStyle = x.strokeStyle; x.font = g.crew.thermal ? 'bold 11px monospace' : '10px monospace'; x.textAlign = 'center'; x.fillText(`${(d / 1000).toFixed(1)}`, sx, sy + s + 11); }
     }
   }
 

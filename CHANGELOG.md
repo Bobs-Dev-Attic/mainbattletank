@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.77.1
+- Through the thermal sight, the target boxes are bolder and brighter so they stand out against
+  the grey picture, and your own thermal sight spots hot vehicles further off (3.5 km) and
+  sooner.
 ## 0.77.0
 - New practice mission, FIRE SUPPORT RANGE (after the gunnery range): five target areas downrange
   (a truck park, a trench line, an armour column on the move, a command post and a tank laager)

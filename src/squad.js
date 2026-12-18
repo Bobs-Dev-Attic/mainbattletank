@@ -220,7 +220,9 @@ export class Squad {
       if (last !== undefined && now - last < 2) continue;
       for (const u of this.members) {
         if (!u.alive) continue;
-        if (Math.hypot(e.st.x - u.st.x, e.st.z - u.st.z) < 2600 && Math.random() < 0.15 && u.canSee(e.st.x, e.st.y + 1.6, e.st.z)) { this.seen.set(e, now); break; }
+        // our own tank's thermal sight, when we're looking through it, picks out a hot engine further off and sooner
+        const hot = u === g.player && g.crew.thermal;
+        if (Math.hypot(e.st.x - u.st.x, e.st.z - u.st.z) < (hot ? 3500 : 2600) && Math.random() < (hot ? 0.35 : 0.15) && u.canSee(e.st.x, e.st.y + 1.6, e.st.z)) { this.seen.set(e, now); break; }
       }
     }
     const F = FORMATIONS[this.formation].slots;
