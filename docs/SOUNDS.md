@@ -216,9 +216,9 @@ is still what plays for the old use, but the new weapon only sounds like it unti
 | `civ_chat_m_car_bs` | 0.81.0 | nothing (silent, the words show on screen) | ✅ recorded |
 | `civ_chat_m_car_so` | 0.81.0 | nothing (silent, the words show on screen) | ✅ recorded |
 | `civ_chat_m_football_ar` | 0.81.0 | nothing (silent, the words show on screen) | ✅ recorded |
-| `civ_chat_m_football_sq` | 0.81.0 | nothing (silent, the words show on screen) | needs a recording |
+| `civ_chat_m_football_sq` | 0.81.0 | nothing (silent, the words show on screen) | ✅ recorded |
 | `civ_chat_m_football_bs` | 0.81.0 | nothing (silent, the words show on screen) | ✅ recorded |
-| `civ_chat_m_football_so` | 0.81.0 | nothing (silent, the words show on screen) | needs a recording |
+| `civ_chat_m_football_so` | 0.81.0 | nothing (silent, the words show on screen) | ✅ recorded |
 | `civ_chat_m_power_ar` | 0.81.0 | nothing (silent, the words show on screen) | needs a recording |
 | `civ_chat_m_power_sq` | 0.81.0 | nothing (silent, the words show on screen) | needs a recording |
 | `civ_chat_m_power_bs` | 0.81.0 | nothing (silent, the words show on screen) | needs a recording |
@@ -640,9 +640,9 @@ is still what plays for the old use, but the new weapon only sounds like it unti
 | `civ_chat_m_power_bs` | voice | 3 s | placeholder | man complaining to a neighbour, weary, speaking Bosnian: "Opet nema struje. Treći put ove sedmice.", outdoors, a city street |
 | `civ_chat_m_power_sq` | voice | 3 s | placeholder | man complaining to a neighbour, weary, speaking Albanian: "Prapë nuk ka rrymë. Për të tretën herë këtë javë.", outdoors, a city street |
 | `civ_chat_m_power_ar` | voice | 3 s | placeholder | man complaining to a neighbour, weary, speaking Iraqi Arabic: "Il-kahraba ingita‘at marra lukh.", outdoors, a city street |
-| `civ_chat_m_football_so` | voice | 3 s | placeholder | man talking about last night’s football match, animated, speaking Somali: "Ciyaarta xalay ma daawatay? Waa nala badiyay.", outdoors, a city street |
+| `civ_chat_m_football_so` | voice | 3 s | ✅ civ_chat_m_football_so_01.mp3, civ_chat_m_football_so_02.mp3, civ_chat_m_football_so_03.mp3, civ_chat_m_football_so_04.mp3, civ_chat_m_football_so_05.mp3 | man talking about last night’s football match, animated, speaking Somali: "Ciyaarta xalay ma daawatay? Waa nala badiyay.", outdoors, a city street |
 | `civ_chat_m_football_bs` | voice | 3 s | ✅ civ_chat_m_football_bs_01.mp3, civ_chat_m_football_bs_02.mp3, civ_chat_m_football_bs_03.mp3, civ_chat_m_football_bs_04.mp3, civ_chat_m_football_bs_05.mp3 | man talking about last night’s football match, animated, speaking Bosnian: "Jesi gledao utakmicu sinoć? Izgubili smo.", outdoors, a city street |
-| `civ_chat_m_football_sq` | voice | 3 s | placeholder | man talking about last night’s football match, animated, speaking Albanian: "A e pe ndeshjen mbrëmë? Humbëm.", outdoors, a city street |
+| `civ_chat_m_football_sq` | voice | 3 s | ✅ civ_chat_m_football_sq_01.mp3, civ_chat_m_football_sq_02.mp3, civ_chat_m_football_sq_03.mp3, civ_chat_m_football_sq_04.mp3, civ_chat_m_football_sq_05.mp3 | man talking about last night’s football match, animated, speaking Albanian: "A e pe ndeshjen mbrëmë? Humbëm.", outdoors, a city street |
 | `civ_chat_m_football_ar` | voice | 3 s | ✅ civ_chat_m_football_ar_01.mp3, civ_chat_m_football_ar_02.mp3, civ_chat_m_football_ar_03.mp3, civ_chat_m_football_ar_04.mp3, civ_chat_m_football_ar_05.mp3 | man talking about last night’s football match, animated, speaking Iraqi Arabic: "Shifit il-mubaraat il-barha? Khsarna.", outdoors, a city street |
 | `civ_chat_m_car_so` | voice | 3 s | ✅ civ_chat_m_car_so_01.mp3, civ_chat_m_car_so_02.mp3, civ_chat_m_car_so_03.mp3, civ_chat_m_car_so_04.mp3, civ_chat_m_car_so_05.mp3 | man telling a friend about his car, exasperated, speaking Somali: "Gaarigaygu ma shidmayo. Baytariga mar kale.", outdoors, a city street |
 | `civ_chat_m_car_bs` | voice | 3 s | ✅ civ_chat_m_car_bs_01.mp3, civ_chat_m_car_bs_02.mp3, civ_chat_m_car_bs_03.mp3, civ_chat_m_car_bs_04.mp3, civ_chat_m_car_bs_05.mp3 | man telling a friend about his car, exasperated, speaking Bosnian: "Auto mi opet neće da upali. Akumulator.", outdoors, a city street |
