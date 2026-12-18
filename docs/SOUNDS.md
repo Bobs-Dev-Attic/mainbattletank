@@ -4,7 +4,7 @@ Every sound in the game is synthesized as a placeholder until a recording replac
 one, put a file named after its id in `public/sfx/`: `main_gun.mp3` (or `.ogg`, `.wav`, `.flac`,
 `.m4a`). For variety, give several takes as `main_gun_01.mp3`, `main_gun_02.mp3`…: each time the
 sound plays, one is picked at random. Rebuild (or restart `npm run dev`) and the game uses them;
-the menu says how many of the 500 sounds are recordings.
+the menu says how many of the 502 sounds are recordings.
 
 Making them in ComfyUI: the prompts below are starting points for a text-to-audio model (Stable
 Audio Open, for instance). Tips:
@@ -272,6 +272,8 @@ is still what plays for the old use, but the new weapon only sounds like it unti
 | `train_pass` | 0.40.0 | nothing | ✅ recorded |
 | `train_horn` | 0.40.0 | nothing | ✅ recorded |
 | `part_break` | 0.41.0 | `ricochet` | ✅ recorded |
+| `thunder_distant` | 0.86.1 | `thunder_roll` | needs a recording |
+| `wind_gust` | 0.86.1 | `wind` | needs a recording |
 | `thunder_roll` | 0.27.0 | `wind` | ✅ recorded |
 | `ice_crack` | 0.37.0 | `crush` | ✅ recorded |
 | `thunder_crack` | 0.27.0 | `explosion_big` | ✅ recorded |
@@ -533,6 +535,8 @@ is still what plays for the old use, but the new weapon only sounds like it unti
 | `thunder_crack` | one-shot | 5 s | ✅ thunder_crack_01.mp3, thunder_crack_02.mp3, thunder_crack_03.mp3, thunder_crack_04.mp3, thunder_crack_05.mp3 | a close lightning strike: a sharp tearing crack and a huge thunderclap, then a long deep rolling rumble across an open valley |
 | `ice_crack` | one-shot | 2 s | ✅ ice_crack_01.mp3, ice_crack_02.mp3, ice_crack_03.mp3, ice_crack_04.mp3, ice_crack_05.mp3 | ice on a frozen river cracking and giving way under a heavy tank: a sharp groaning crack that runs away across the surface, then a heavy splash and plates of ice grinding together |
 | `thunder_roll` | one-shot | 8 s | ✅ thunder_roll_01.mp3, thunder_roll_02.mp3, thunder_roll_03.mp3, thunder_roll_04.mp3, thunder_roll_05.mp3 | distant thunder, a long low rolling rumble that swells and fades over several seconds, heavy storm, far away |
+| `wind_gust` | one-shot | 4 s | placeholder | a single strong gust of wind sweeping across open ground and past a tank, a rising roar and whoosh through grass and trees, flapping canvas, then dying away, outdoors |
+| `thunder_distant` | one-shot | 9 s | placeholder | thunder rolling in from very far away before a storm: a faint, deep, muffled rumble low on the horizon that grumbles on for several seconds, no crack, calm air |
 | `part_break` | one-shot | 1.2 s | ✅ part_break_01.mp3, part_break_02.mp3, part_break_03.mp3, part_break_04.mp3, part_break_05.mp3 | a piece of armour skirt or stowage box torn off a tank by a hit: a hard metallic clang, a rending tear of thin steel and the clatter of it tumbling over the ground |
 | `train_horn` | one-shot | 4 s | ✅ train_horn_01.mp3, train_horn_02.mp3, train_horn_03.mp3, train_horn_04.mp3, train_horn_05.mp3 | a freight locomotive air horn: two long deep blasts and a short one, a loud two-tone chord, outdoors, echoing across open ground |
 | `train_pass` | one-shot | 10 s | ✅ train_pass_01.mp3, train_pass_02.mp3, train_pass_03.mp3, train_pass_04.mp3, train_pass_05.mp3 | a long freight train passing close on steel rails: the diesel engine throbbing and then the clatter of wagon wheels over rail joints, rhythmic clack-clack, flanges squealing, fading away |

@@ -172,6 +172,18 @@ export class Precip {
     this.level = k === 'rain' ? this.amt * (L.loud ?? 1) : k === 'sleet' ? this.amt * 0.6 : k === 'hail' ? Math.min(1, this.amt * 1.1) : 0;
   }
 
+  /** Gusts: in a wind (and as a change of weather blows in), now and then a gust roars past and
+   *  the trees bend harder for a moment. */
+  gusts(dt, game) {
+    const w = game.weather, gale = Math.max((w && w.gale) || 1, game.gusty ? 1.8 : 0);
+    if (this.gustT > 0 && (this.gustT -= dt) <= 0) game.world.treefx.setGale((w && w.gale) || 1);
+    if (gale < 1.2) { this.nextGust = 6; return; }
+    if ((this.nextGust = (this.nextGust ?? 6) - dt) > 0) return;
+    this.nextGust = (8 + Math.random() * 16) / Math.min(2, gale - 0.4);
+    play('wind_gust', { vol: Math.min(0.9, 0.25 + gale * 0.18) * (game.crew && game.crew.view === 'inside' ? 0.5 : 1) });
+    game.world.treefx.setGale(gale * 1.7); this.gustT = 2.5;
+  }
+
   update(dt, game) {
     this.t = (this.t + dt) % 4000;
     const cam = game.camera.position;
@@ -183,6 +195,7 @@ export class Precip {
       if ((p.t -= dt) <= 0) { play(p.id, { vol: p.vol }); this.pending.splice(i, 1); }
     }
     const W = game.world;
+    this.gusts(dt, game);
     if (this.lightning) {
       if ((this.nextBolt -= dt) <= 0) { this.strike(game, cam); this.nextBolt = 5 + Math.random() * 14; }
     }
