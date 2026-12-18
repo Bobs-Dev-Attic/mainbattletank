@@ -1022,10 +1022,10 @@ export const CAMPAIGN_MISSIONS = {
       });
       // and the technicals that come out of the dunes as the column passes
       g.raids = [
-        { at: 760, kinds: ['truck:hmg', 'truck:zu23'], from: [620, -1020], to: [420, -665], call: ['TECHNICALS OUT OF THE DUNES, SOUTH OF THE ROAD!', 'vo_sp_technicals'] },
-        { at: 380, kinds: ['truck:spg9', 'truck:hmg', 'ifv'], from: [-60, -990], to: [60, -650], call: ['MORE OF THEM, AND A BMP, COMING FOR THE COLUMN!', 'vo_sp_more'] },
-        { at: -120, kinds: ['truck:zu23', 'enemyTank', 'truck:hmg'], from: [-620, -1010], to: [-460, -660], call: ['ARMOUR AHEAD OF THE COLUMN, SOUTH-WEST!', 'vo_sp_armour_ahead'] },
-        { at: -480, kinds: ['truck:hmg', 'truck:spg9'], from: [-1150, -420], to: [-850, -650], call: ['TECHNICALS FROM THE NORTH-WEST, CUTTING THE ROAD!', 'vo_sp_cutting'] },
+        { at: 760, kinds: ['truck:hmg', 'truck:zu23'], from: [620, -1020], to: [420, -665], call: ['ESCORT ONE, CONTACT SOUTH! TECHNICALS COMING OUT OF THE DUNES!', 'vo_sp_technicals'] },
+        { at: 380, kinds: ['truck:spg9', 'truck:hmg', 'ifv'], from: [-60, -990], to: [60, -650], call: ['MORE OF THEM, WITH A BMP! THEY\'RE GOING FOR THE TRUCKS!', 'vo_sp_more'] },
+        { at: -120, kinds: ['truck:zu23', 'enemyTank', 'truck:hmg'], from: [-620, -1010], to: [-460, -660], call: ['ARMOUR ON THE ROAD AHEAD, SOUTH-WEST! GET OUT IN FRONT OF US!', 'vo_sp_armour_ahead'] },
+        { at: -480, kinds: ['truck:hmg', 'truck:spg9'], from: [-1150, -420], to: [-850, -650], call: ['TECHNICALS NORTH-WEST! THEY\'RE TRYING TO CUT THE ROAD!', 'vo_sp_cutting'] },
       ];
       g.raidI = 0;
     },
@@ -1035,7 +1035,7 @@ export const CAMPAIGN_MISSIONS = {
       const trucks = g.trucks.filter((u) => u.alive);
       if (trucks.length < 2) return { win: false, text: 'The column is burning on the highway. The supplies are not getting through.' };
       rollColumn(g, g.column, g.road, 0.42);
-      sprung(g, g.ambushes, g.column, ['AMBUSH! THE COLUMN IS UNDER FIRE!', 'vo_sp_ambush']);
+      sprung(g, g.ambushes, g.column, ['AMBUSH, AMBUSH! WE\'RE TAKING FIRE! KEEP THE TRUCKS MOVING!', 'vo_sp_ambush']);
       const lead = g.column.filter((u) => u.alive).reduce((a, b) => (b.st.x < a.st.x ? b : a), trucks[0]);
       const r = g.raids[g.raidI];
       if (r && lead.st.x < r.at) {
@@ -1093,7 +1093,7 @@ export const CAMPAIGN_MISSIONS = {
         const a = rnd() * Math.PI * 2, d = 240 + rnd() * 80;
         const [x, z] = street(g, g.site.x + Math.cos(a) * d, g.site.z + Math.sin(a) * d, 30);
         squadOf(g, x, z, 5 + Math.floor(g.time / 120), 2, { outfit: 'militia', mgs: 1 }).forEach((s) => { s.advance = { x: g.site.x, z: g.site.z, r: 50 }; });
-        radioCall(g, 'MORE OF THEM, CONVERGING ON THE CROSSROADS!', 'vo_sp_converging');
+        radioCall(g, 'MORE OF THEM, COMING DOWN EVERY STREET! HURRY, PLEASE!', 'vo_sp_converging');
       }
       if (g.phase === 'reach') {
         if (wpStep(g)) {
@@ -1102,7 +1102,7 @@ export const CAMPAIGN_MISSIONS = {
             { kind: 'humvee', armed: true, name: 'RESCUE 1' }, { kind: 'boxtruck', name: 'RESCUE TRUCK' }, { kind: 'humvee', armed: true, name: 'RESCUE 2' },
           ], 22);
           g.truck = g.column[1]; g.truck.aiGuns = false;
-          radioCall(g, 'WE SEE YOU AT THE CROSSROADS. RESCUE COLUMN ROLLING FROM THE AIRFIELD: KEEP THE ROAD OPEN!', 'vo_sp_rolling');
+          radioCall(g, 'RESCUE ONE. WE SEE YOU AT THE CROSSROADS. WE\'RE ROLLING FROM THE AIRFIELD: KEEP THAT ROAD OPEN FOR US!', 'vo_sp_rolling');
         }
         return null;
       }
@@ -1111,7 +1111,7 @@ export const CAMPAIGN_MISSIONS = {
         rollColumn(g, g.column, g.road, 0.45);
         if (dist(g.truck.st, g.site) < 90 && Math.abs(g.truck.st.speed) < 1) {
           g.phase = 'board'; g.boardT = 0;
-          radioCall(g, 'THE TRUCK IS AT THE CROSSROADS. GET THEM ABOARD, GET THEM ABOARD!', 'vo_sp_boarding');
+          radioCall(g, 'TRUCK\'S AT THE CROSSROADS! EVERYBODY ABOARD: MOVE, MOVE!', 'vo_sp_boarding');
         }
         return null;
       }
@@ -1133,7 +1133,7 @@ export const CAMPAIGN_MISSIONS = {
           g.road = [...g.road].reverse();
           for (const u of g.column) u.roadI = 1; // (the first point is where they stand)
           g.column.reverse();
-          radioCall(g, `${g.loaded} ABOARD. MOVING OUT, BACK TO THE AIRFIELD!`, 'vo_sp_out');
+          radioCall(g, `THAT'S EVERYONE WE CAN GET. RESCUE ONE MOVING OUT, BACK TO THE AIRFIELD! (${g.loaded} ABOARD)`, 'vo_sp_out');
           waypoints(g, [{ x: FLATS[1].x, z: FLATS[1].z, r: 70, label: 'THE AIRFIELD' }]);
         }
         return null;
@@ -1186,7 +1186,7 @@ export const CAMPAIGN_MISSIONS = {
         g.effects.scar(b.x, b.z, b.hw + 4, 1);
         play('explosion_big', { at: top, ref: 120, vol: 1 });
         const n = g.fuel.filter((f) => f.burst).length;
-        radioCall(g, n === 1 ? 'A STORAGE TANK IS GOING UP! WATCH YOUR FIRE ROUND THE TANKS!' : `ANOTHER STORAGE TANK IS BURNING: ${n} OF SIX GONE!`, n === 1 ? 'vo_sp_tank_hit' : 'vo_sp_tank_another');
+        radioCall(g, n === 1 ? 'STORAGE TANK\'S GOING UP! CHECK YOUR FIRE ROUND THE TANKS: WE NEED THIS PLACE STANDING!' : `ANOTHER TANK'S BURNING! WATCH YOUR FIRE! (${n} OF SIX GONE)`, n === 1 ? 'vo_sp_tank_hit' : 'vo_sp_tank_another');
       }
       if (g.fuel.filter((f) => f.burst).length >= 3) return { win: false, text: 'The refinery is burning out of control. There is nothing left worth holding.' };
       if (g.phase === 'take') {
@@ -1194,17 +1194,17 @@ export const CAMPAIGN_MISSIONS = {
           g.alerted = true;
           for (const u of g.units) if (u.side === 'red') u.holdFire = false;
           for (const s of g.soldiers) if (s.side === 'red') s.holdFire = false;
-          radioCall(g, 'THEY HAVE SEEN US! THE REFINERY IS WAKING UP!', 'vo_sp_alert');
+          radioCall(g, 'THEY\'VE SEEN US! THE WHOLE REFINERY\'S WAKING UP!', 'vo_sp_alert');
         }
         if (aliveRed(g) <= 1 && dist(g.player.st, C) < 160) {
           g.phase = 'hold'; g.waveI = 0; g.waveT = 25;
-          radioCall(g, 'THE REFINERY IS OURS. ARMOUR COMING FROM THE WEST: COUNTERATTACK! HOLD IT!', 'vo_sp_counter');
+          radioCall(g, 'REFINERY SECURED, GOOD WORK. ENEMY ARMOUR MOVING UP FROM THE WEST: COUNTERATTACK. HOLD THE REFINERY.', 'vo_sp_counter');
         }
         return null;
       }
       if (waves(g, [
-        { t: 25, kinds: ['enemyTank', 'ifv', 'enemyTank', 'truck:zu23'], from: { x: -1350, z: 700 }, to: { x: C.x - 60, z: C.z }, squads: [{ x: -1150, z: 560, n: 6, rpgs: 3 }], call: 'ENEMY ARMOUR WEST OF THE REFINERY!', voice: 'vo_sp_west' },
-        { t: 70, kinds: ['enemyTank', 'enemyTank', 'ifv', 'truck:spg9', 'ifv'], from: { x: -1300, z: 1000 }, to: { x: C.x - 40, z: C.z + 60 }, squads: [{ x: -1100, z: 900, n: 6, rpgs: 3 }], call: 'A SECOND WAVE, NORTH-WEST!', voice: 'vo_sp_second' },
+        { t: 25, kinds: ['enemyTank', 'ifv', 'enemyTank', 'truck:zu23'], from: { x: -1350, z: 700 }, to: { x: C.x - 60, z: C.z }, squads: [{ x: -1150, z: 560, n: 6, rpgs: 3 }], call: 'TANKS WEST OF THE REFINERY, COMING IN FAST!', voice: 'vo_sp_west' },
+        { t: 70, kinds: ['enemyTank', 'enemyTank', 'ifv', 'truck:spg9', 'ifv'], from: { x: -1300, z: 1000 }, to: { x: C.x - 40, z: C.z + 60 }, squads: [{ x: -1100, z: 900, n: 6, rpgs: 3 }], call: 'SECOND WAVE! MORE ARMOUR, NORTH-WEST!', voice: 'vo_sp_second' },
       ], dt)) return { win: true, text: `The refinery held, with ${6 - g.fuel.filter((f) => f.burst).length} of its six storage tanks whole. The engineers move in tomorrow.` };
       return null;
     },
@@ -1240,8 +1240,8 @@ export const CAMPAIGN_MISSIONS = {
       if (dead) return dead;
       const alive = g.patrol.filter((s) => s.alive);
       if (alive.length < 4) return { win: false, text: 'The patrol has lost too many men. It is pulled back, and the village sees it.' };
-      if (alive.length < g.alive0) { g.alive0 = alive.length; radioCall(g, `MAN DOWN! THE PATROL IS DOWN TO ${alive.length}!`, 'vo_sp_man_down'); }
-      sprung(g, g.ambushes, g.patrol, ['CONTACT! THE PATROL IS TAKING FIRE!', 'vo_sp_patrol_contact']);
+      if (alive.length < g.alive0) { g.alive0 = alive.length; radioCall(g, `MAN DOWN! I'VE GOT A MAN DOWN! (${alive.length} LEFT)`, 'vo_sp_man_down'); }
+      sprung(g, g.ambushes, g.patrol, ['CONTACT, CONTACT! WE\'RE PINNED DOWN: WE NEED YOU ON THAT FIRE!', 'vo_sp_patrol_contact']);
       // the patrol holds its fire walking (no shooting at shadows on a far hillside); when an
       // ambush near it opens up, it fights back, and walks on once that one is beaten
       const fight = g.ambushes.filter((a) => a.sprung && a.units.some((u) => u.alive && !u.surrendered));
