@@ -20,5 +20,7 @@ README, "Automatic updates"). The APK must be signed with the key in the
 - Sounds: every id in `src/sounds.js` has a synthesized placeholder in `src/audio.js`; the user
   makes recordings in ComfyUI and drops them in `public/sfx/` as `<id>.mp3` (or `<id>_NN.mp3`).
   A new sound needs an entry in `src/sounds.js` (with a prompt), a placeholder, and
-  `npm run sounds:doc`.
+  `npm run sounds:doc`. The build re-encodes smaller copies into `dist/sfx/` with ffmpeg
+  (`scripts/compress-sfx.mjs`); the files in `public/sfx/` are the user's originals: never
+  re-encode or overwrite them.
 - Capacitor's CLI needs Node 24.

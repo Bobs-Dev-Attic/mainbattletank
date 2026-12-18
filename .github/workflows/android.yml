@@ -28,7 +28,10 @@ jobs:
       - run: npm ci
       - run: npm run lint
       - run: npm test
+      # (the recordings are compressed in the Android build below, not in this quick check)
       - run: npm run build
+        env:
+          SFX_RAW: 1
 
   # The 10-minute Android build: pull requests, manual runs, the default branch and version tags only.
   build:
@@ -97,6 +100,11 @@ jobs:
 
       - name: Install dependencies
         run: npm ci
+
+      # ffmpeg makes the smaller copies of the recordings that go into the app
+      # (scripts/compress-sfx.mjs).
+      - name: Install ffmpeg
+        run: command -v ffmpeg || (sudo apt-get update && sudo apt-get install -y --no-install-recommends ffmpeg)
 
       - name: Build web bundle and sync into Android project
         run: |

@@ -58,7 +58,9 @@ npm run dev
 ```
 opens the game in a browser. `npm test` runs the unit tests, `npm run lint` the linter.
 `dev/viewer.html` (with `npm run dev`) shows one model alone: `?m=abrams|enemy|ifv|truck&cam=x,y,z`.
-`npm run sounds:doc` rewrites docs/SOUNDS.md; `npm run icons` renders `art/icon.svg` into the app icons.
+`npm run build` also re-encodes smaller copies of the recordings into `dist/sfx/` with ffmpeg
+(voices mono 48 kbps, loops stereo 96 kbps, the rest mono 64 kbps; `public/sfx/` keeps the
+originals; `SFX_RAW=1` skips it). `npm run sounds:doc` rewrites docs/SOUNDS.md; `npm run icons` renders `art/icon.svg` into the app icons.
 
 The Android app is built by CI (`.github/workflows/android.yml`), or locally with Node 24, JDK 21
 and the Android SDK: `npm run android:apk`.

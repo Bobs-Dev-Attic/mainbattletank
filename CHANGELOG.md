@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.89.2
+- A much smaller download: the sound recordings are now packed for phone speakers when the app is
+  built, which takes them from about 190 MB to about 41 MB. The app and every update should be
+  roughly a quarter of the size they were. You shouldn't hear any difference through a phone or
+  headphones.
+
 ## 0.89.1
 - New recordings: a wingman who finds the streets blocked now says on the radio that they're going
   through the buildings, in five different takes.

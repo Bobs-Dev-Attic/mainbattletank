@@ -1,5 +1,7 @@
 import { defineConfig } from 'vite';
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+import { compressSfx } from './scripts/compress-sfx.mjs';
 
 const pkg = JSON.parse(readFileSync(new URL('./package.json', import.meta.url), 'utf8'));
 
@@ -24,6 +26,16 @@ function changes(version) {
 }
 
 export default defineConfig({
+  plugins: [{
+    // Smaller copies of the recordings in the build; public/sfx/ keeps the originals
+    // (scripts/compress-sfx.mjs). SFX_RAW=1 skips it.
+    name: 'compress-sfx',
+    apply: 'build',
+    async closeBundle() {
+      if (process.env.SFX_RAW) return;
+      await compressSfx(fileURLToPath(new URL('./dist/sfx/', import.meta.url)));
+    },
+  }],
   base: './', // relative asset paths so the bundle works inside the Android WebView
   define: {
     // Build number baked into the web bundle (CI run number; 0 for local builds).
