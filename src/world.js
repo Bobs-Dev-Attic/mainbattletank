@@ -7,6 +7,7 @@ import { WORLD, GRID, groundHeight, groundNormal, vertexHeight, FLATS, setTerrai
 import { surfaceKind } from './ground.js';
 import { Parts, PAINT, box, cyl, loft } from './geom.js';
 import { trackLines, RoadTracks } from './roadtracks.js';
+import { buildStreets } from './streets.js';
 import { buildHighways, buildRails } from './railway.js';
 import { buildBarriers } from './barriers.js';
 import { THEATRES } from './theatres.js';
@@ -195,12 +196,13 @@ export function createWorld(renderer, quality, theatre = 'desert') {
       const r = place();
       if (!r) continue;
       const y = groundHeight(r.x, r.z);
-      q.setFromAxisAngle(up, rnd() * Math.PI * 2);
+      const turn = rnd() * Math.PI * 2;
+      q.setFromAxisAngle(up, r.ry ?? turn); // (a pole or a light faces its road)
       sv.setScalar(r.s); pv.set(r.x, y - 0.05, r.z);
       mtx.compose(pv, q, sv);
       m.setMatrixAt(n, mtx);
       const pr = { kind, mesh: m, i: n, x: r.x, z: r.z, y, s: r.s, rot: q.clone(), r: r.s * (crush || 1), alive: true, state: 'ok', hp: 0, burnt: false };
-      pr.hp = pr.hp0 = kind === 'rock' ? 260 * r.s * r.s : kind === 'palm' ? 120 : 30;
+      pr.hp = pr.hp0 = kind === 'rock' ? 260 * r.s * r.s : kind === 'palm' ? 120 : kind === 'pole' || kind === 'lamp' ? 60 : 30;
       props.push(pr); list.push(pr);
       const k = gkey(Math.floor(r.x / PCELL), Math.floor(r.z / PCELL));
       if (!grid.has(k)) grid.set(k, []);
@@ -328,6 +330,7 @@ export function createWorld(renderer, quality, theatre = 'desert') {
     const sway = p.mesh.geometry.attributes.aSway;
     if (sway) { sway.array[p.i] = state === 'ok' ? 1 : 0; sway.needsUpdate = true; }
     if (p.solid) p.solid.r = state === 'broken' ? p.solid.r0 * 0.35 : p.solid.r0;
+    if (p.onState) p.onState(p); // (a pole's wires, a street light's glow)
   }
   function burn(p) {
     if (p.burnt) return;
@@ -343,6 +346,7 @@ export function createWorld(renderer, quality, theatre = 'desert') {
       if (c.state !== 'ok' || Math.hypot(c.x - x, c.z - z) > r + c.r) continue;
       if (c.kind === 'rock') { if (c.s < 1.05) { setProp(c, 'broken'); hit.push(c); } continue; }
       if (c.kind === 'palm') treefx.fell(c, Math.atan2(c.x - x, c.z - z), 1.3);
+      else if (c.kind === 'pole' || c.kind === 'lamp') setProp(c, 'fallen', Math.atan2(c.x - x, c.z - z)); // knocked over
       else setProp(c, 'flat', Math.atan2(c.x - x, c.z - z));
       hit.push(c);
     }
@@ -420,8 +424,10 @@ export function createWorld(renderer, quality, theatre = 'desert') {
   if (T.barriers) buildBarriers(ctx, T.barriers);
   if (T.highways) buildHighways(scene, T.highways);
   const railPaths = T.rails ? buildRails(scene, T.rails).paths : [];
+  // the tarmac, the pole lines and the street lights
+  const streets = buildStreets(ctx, T);
   // the wheel ruts and tank tracks worn into the roads (not in the river)
-  const tracks = new RoadTracks(scene, trackLines(T.roads, seeded(777), quality === 'low' ? 5 : 3, (x, z) => !!T.river && Math.abs(x - riverX(z)) < RIVER_HALF + 3), quality);
+  const tracks = new RoadTracks(scene, trackLines(T.roads.filter((_, i) => !(T.paved || []).some((p) => p.road === i)), seeded(777), quality === 'low' ? 5 : 3, (x, z) => !!T.river && Math.abs(x - riverX(z)) < RIVER_HALF + 3), quality);
   // the compound walls, all one instanced mesh, join the buildings
   if (walls.length) { wallSet(scene, walls, shadows); for (const w of walls) buildings.push(w); }
   // a grid of the buildings by 32 m square, so the ones near a point are quick to find
@@ -468,7 +474,7 @@ export function createWorld(renderer, quality, theatre = 'desert') {
   let cullT = 0;
   const world = {
     railPaths, roadTracks: tracks, scene, sun, hemi, ground, groundColorAt, crush, buildings, shadows, reset, sky, fogCol, solids, props, propsNear, setProp, burn,
-    theatre, roads: T.roads, fires, T, wet: 0, snow: 0, treefx, stoneBridges,
+    theatre, roads: T.roads, fires, T, streets, wet: 0, snow: 0, treefx, stoneBridges,
     // the river for the maps: its course, its width, and the fords across it (each a line from
     // bank to bank)
     river: T.river ? riverMap() : null,

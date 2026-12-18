@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.82.0
+- Roads are paved where the map has a main road: worn, patched tarmac in the desert town and
+  Mogadishu, a narrow country road with faded centre lines in Bosnia.
+- Telephone and power poles line the roads, with wires sagging between them. Drive into a pole,
+  or shell it, and it falls and its wires drop to the ground.
+- Street lights in the towns. At night the working ones glow and light the road under them (only
+  a few still work in Mogadishu). They can be knocked down too.
 ## 0.81.0
 - People chatting in the street have things to talk about: prices at the market, the power cut,
   last night's match, the car that won't start, a wedding next week, the water that hasn't come,
