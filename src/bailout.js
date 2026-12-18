@@ -77,7 +77,7 @@ export class Bailouts {
       this.queue.splice(i, 1);
       this.out(q);
     }
-    for (let i = this.lines.length - 1; i >= 0; i--) if (g.time >= this.lines[i].at) { g.radioCall(this.lines[i].msg, null); this.lines.splice(i, 1); }
+    for (let i = this.lines.length - 1; i >= 0; i--) if (g.time >= this.lines[i].at) { g.radioCall(this.lines[i].msg, this.lines[i].id); this.lines.splice(i, 1); }
     void dt;
   }
 
@@ -101,7 +101,7 @@ export class Bailouts {
       this.saidAt[u.name] = g.time;
       const w = u.bailing ? u.bailing.wounded : 1;
       const msg = q.own ? `THE CREW IS OUT: ${w} WOUNDED! MEDIC!` : `${u.name}: CREW IS OUT, ${w} WOUNDED! WE NEED A MEDIC!`;
-      this.lines.push({ at: g.time + 2.5, msg });
+      this.lines.push({ at: g.time + 2.5, msg, id: q.own ? 'vo_bail_own' : 'vo_bail_wing' });
     }
   }
 

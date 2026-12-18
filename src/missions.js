@@ -254,8 +254,8 @@ function practiceUpdate(g) {
     pr.gates[pr.gate].m.visible = true;
     if (pr.gates[pr.gate + 1]) pr.gates[pr.gate + 1].m.visible = true;
     const nx = pr.gates[pr.gate];
-    if (nx.kind === 'berm') radioCall(g, 'BERM AHEAD: SQUARE ON, STEADY UP THE SLOPE, EASE OFF OVER THE CREST AND DOWN.', null);
-    else if (nx.kind === 'dip') radioCall(g, 'HOLLOW AHEAD: SLOW DOWN INTO IT, THEN POWER UP AND OUT.', null);
+    if (nx.kind === 'berm') radioCall(g, 'BERM AHEAD: SQUARE ON, STEADY UP THE SLOPE, EASE OFF OVER THE CREST AND DOWN.', 'vo_range_berm');
+    else if (nx.kind === 'dip') radioCall(g, 'HOLLOW AHEAD: SLOW DOWN INTO IT, THEN POWER UP AND OUT.', 'vo_range_dip');
   }
   return null;
 }
@@ -378,7 +378,7 @@ export const MISSIONS = {
       platoon(g, f.x, f.z, 0, 1);
       g.fs = { used: {}, wave: 0, next: 0 };
       fsTargets(g);
-      radioCall(g, 'RED ONE, RANGE CONTROL. THE RANGE IS HOT. CALL YOUR FIRE MISSIONS FROM THE COMMANDER\'S SEAT.', null);
+      radioCall(g, 'RED ONE, RANGE CONTROL. THE RANGE IS HOT. CALL YOUR FIRE MISSIONS FROM THE COMMANDER\'S SEAT.', 'vo_range_hot');
     },
     update(g) {
       const S = g.support, F = g.fs;

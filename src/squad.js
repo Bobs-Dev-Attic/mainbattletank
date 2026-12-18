@@ -249,7 +249,7 @@ export class Squad {
       const foe = this.contact();
       const tanksMoving = wing.filter((u) => u.alive && u.kind === 'abrams');
       const bounding = !!foe && tanksMoving.length >= 2;
-      if (bounding && !this.bounding) { this.boundAt = now; this.boundSet = 0; g.say('BOUNDING OVERWATCH.', 'radio'); }
+      if (bounding && !this.bounding) { this.boundAt = now; this.boundSet = 0; g.radioCall('BOUNDING OVERWATCH.', 'vo_bounding'); }
       if (bounding && now - this.boundAt > 12) { this.boundSet ^= 1; this.boundAt = now; }
       this.bounding = bounding;
       this.members.forEach((u, i) => {

@@ -66,7 +66,7 @@ export class Medevac {
     }
     this.rotor.rotation.y += dt * (this.state === 'down' ? 4 : 26);
     this.tail.rotation.x += dt * 60;
-    if ((this.soundT -= dt) <= 0 && this.state !== 'down') { this.soundT = 3.2; play('heli_rotor', { at: p, ref: 160, vol: 1.1, rate: 0.85 }); }
+    if ((this.soundT -= dt) <= 0 && this.state !== 'down') { this.soundT = 3.2; play('blackhawk_rotor', { at: p, ref: 160, vol: 1.1 }); }
     const gl = groundHeight(lz.x, lz.z);
     switch (this.state) {
       case 'inbound': { // low and fast to the gate
@@ -158,7 +158,7 @@ export class Medevac {
     const dmg = fireOn(list) * step;
     if (dmg > 0) {
       this.hurt(dmg);
-      if (rnd() < Math.min(0.8, dmg)) { g.effects.sparks({ x: p.x + (rnd() - 0.5) * 2, y: p.y + 1 + rnd(), z: p.z + (rnd() - 0.5) * 4 }, { x: 0, y: 1, z: 0 }, 4); play('ricochet', { at: p, ref: 25, vol: 0.5 }); }
+      if (rnd() < Math.min(0.8, dmg)) { g.effects.sparks({ x: p.x + (rnd() - 0.5) * 2, y: p.y + 1 + rnd(), z: p.z + (rnd() - 0.5) * 4 }, { x: 0, y: 1, z: 0 }, 4); play('airframe_hit', { at: p, ref: 25, vol: 0.6 }); }
     }
   }
 

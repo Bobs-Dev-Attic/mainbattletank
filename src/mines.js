@@ -56,7 +56,7 @@ export class Mines {
     for (const f of this.fields) {
       if (!f.warned && P && g.player.alive && Math.hypot(P.x - f.x, P.z - f.z) < f.r + WARN) {
         f.warned = true;
-        g.say('COMMANDER: MINEFIELD AHEAD! DARK DISCS IN THE SAND. GO ROUND IT.', 'radio');
+        g.radioCall('COMMANDER: MINEFIELD AHEAD! DARK DISCS IN THE SAND. GO ROUND IT.', 'vo_minefield');
       }
     }
     let gone = false;

@@ -72,7 +72,7 @@ export class Flares {
     g.world.scene.add(sprite);
     const x = spot.x, z = spot.z;
     this.list.push({ x, z, y: groundHeight(x, z) + BURST, wx: w[0] * 0.6 + 1, wz: w[1] * 0.6, delay: 4 + Math.random() * 2, t: 0, sprite, popped: false });
-    g.say('STEEL: ILLUMINATION, SHOT. STAND BY.', 'radio');
+    g.radioCall('STEEL: ILLUMINATION, SHOT. STAND BY.', 'vo_flare_shot');
     play('flare_launch', { vol: 0.7 });
   }
 

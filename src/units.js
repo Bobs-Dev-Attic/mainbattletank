@@ -173,8 +173,7 @@ export class Unit {
         const q = this.world(st.over.side * -this.spec.width * 0.5, 0, k * this.spec.length * 0.35);
         g.effects.dust(q.x, q.y, q.z, 0, 0, 2.2);
       }
-      play('crush', { at: p, ref: 60, vol: 1 });
-      play('impact_ground', { at: p, ref: 60, vol: 1 });
+      play('vehicle_rollover', { at: p, ref: 60, vol: 1 });
       if (this === g.player) { g.crew.shake = 1.4; g.vibrate?.([200, 60, 120]); }
     }
   }
@@ -189,7 +188,7 @@ export class Unit {
       play('crush', { at: p, ref: 40, vol: Math.min(1, st.blocked / 10) });
       if (this === g.player) {
         g.crew.shake = Math.max(g.crew.shake, Math.min(1, st.blocked / 8));
-        if (g.time - (this.saidBlocked ?? -99) > 8) { this.saidBlocked = g.time; g.report("DRIVER: CAN'T CLIMB THAT! BACK OFF!", null); }
+        if (g.time - (this.saidBlocked ?? -99) > 8) { this.saidBlocked = g.time; g.report("DRIVER: CAN'T CLIMB THAT! BACK OFF!", 'vo_cant_climb'); }
       }
     }
   }
@@ -493,7 +492,7 @@ export class Unit {
       if (!this.blockedAt(this.st.x + Math.sin(back) * 60, this.st.z + Math.cos(back) * 60, this.spec.width * 0.6)) {
         ai.pos = { x: this.st.x + Math.sin(back) * 60, z: this.st.z + Math.cos(back) * 60, for: t, until: g.time + 10 };
       }
-      g.say('SMOKE, SMOKE. WINGMAN IS BREAKING CONTACT.', 'radio');
+      g.radioCall('SMOKE, SMOKE. WINGMAN IS BREAKING CONTACT.', 'vo_wing_smoke');
       return true;
     }
     // on the way to a firing position
@@ -616,7 +615,7 @@ export class Unit {
         const fx = t.st.x + Math.sin(a0) * rr, fz = t.st.z + Math.cos(a0) * rr;
         if (d > 90 && !this.blockedAt(fx, fz, this.spec.width * 0.6) && !this.blockedAt((fx + this.st.x) / 2, (fz + this.st.z) / 2, this.spec.width * 0.6)) {
           ai.pos = { x: fx, z: fz, for: t, until: this.game.time + 20 }; ai.shots = 0; ai.halt = 0;
-          if (t === this.game.player && d < 800) this.game.say('CONTACT! A TANK IS SWINGING WIDE FOR OUR FLANK!', 'radio');
+          if (t === this.game.player && d < 800) this.game.radioCall('CONTACT! A TANK IS SWINGING WIDE FOR OUR FLANK!', 'vo_flank');
           return;
         }
       }

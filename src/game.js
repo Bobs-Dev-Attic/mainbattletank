@@ -367,7 +367,7 @@ export class Game {
       if (night && !u.lights) u.lights = addLights(u.model.root, u.spec);
       else if (!night && u.lights) { u.lights.parent.remove(u.lights); u.lights = null; }
     }
-    this.say(night ? 'CREW: LIGHT\'S GOING. THERMALS FROM HERE ON.' : 'CREW: FIRST LIGHT.');
+    this.intercom(night ? 'CREW: LIGHT\'S GOING. THERMALS FROM HERE ON.' : 'CREW: FIRST LIGHT.', night ? 'vo_night' : 'vo_dawn');
   }
 
   /** The weather changing (weatherfront.js): w, a blend part way from the old to the new;
@@ -742,6 +742,8 @@ export class Game {
   /** The rest of the platoon on the radio: spoken once the line playing has finished, if
    *  recorded, else the squelch. */
   radioCall(text, id) { if (hasRecording(id)) this.report(text, id); else this.say(text, 'radio'); }
+  /** A line on the intercom: spoken if it has a recording, else shown with no sound. */
+  intercom(text, id) { if (hasRecording(id)) this.report(text, id); else this.say(text); }
 
   // ---------------------------------------------------------------------------------------------
   // The frame
@@ -1323,7 +1325,7 @@ export class Game {
     u.alive = false; u.overturned = true; u.wreckHittable = true; u.deadAt = this.time;
     u.st.mobility = 0;
     if (this.crew.designated === u) this.crew.designated = null;
-    if (u === this.player) { this.report("WE'RE GOING OVER! HOLD ON!", null); return; }
+    if (u === this.player) { this.report("WE'RE GOING OVER! HOLD ON!", 'vo_rollover'); return; }
     if (u.side === 'blue') this.radioCall(`${u.name} HAS ROLLED OVER AND IS OUT OF ACTION!`, 'vo_wing_hit');
   }
 
@@ -1364,7 +1366,7 @@ export class Game {
       if (by && by.side === 'blue') {
         this.kills.civilian = (this.kills.civilian || 0) + 1;
         this.score -= 200;
-        if (this.time - (this.roeAt ?? -99) > 8) { this.roeAt = this.time; this.say(u.kind === 'humvee' ? 'FRIENDLY VEHICLE DESTROYED! CHECK FIRE!' : 'CIVILIAN VEHICLE DESTROYED! CHECK FIRE!', 'radio'); }
+        if (this.time - (this.roeAt ?? -99) > 8) { this.roeAt = this.time; this.radioCall(u.kind === 'humvee' ? 'FRIENDLY VEHICLE DESTROYED! CHECK FIRE!' : 'CIVILIAN VEHICLE DESTROYED! CHECK FIRE!', u.kind === 'humvee' ? 'vo_roe_friendly_vehicle' : 'vo_roe_civ_vehicle'); }
       }
       return;
     }
@@ -1396,14 +1398,14 @@ export class Game {
       if (by && by.side === 'blue') {
         this.kills.civilian = (this.kills.civilian || 0) + 1;
         this.score -= 150;
-        if (this.time - (this.roeAt ?? -99) > 8) { this.roeAt = this.time; this.say('CIVILIAN CASUALTIES! CHECK FIRE!', 'radio'); }
+        if (this.time - (this.roeAt ?? -99) > 8) { this.roeAt = this.time; this.radioCall('CIVILIAN CASUALTIES! CHECK FIRE!', 'vo_roe_civ'); }
       }
       return;
     }
     if (s.side === 'blue') {
       // one of ours: shooting our own side is a crime
-      if (by && by.side === 'blue') { this.score -= 250; if (this.time - (this.roeAt ?? -99) > 8) { this.roeAt = this.time; this.say('FRIENDLY FIRE! CHECK FIRE!', 'radio'); } }
-      else this.radioCall(s.crew ? 'A TANK CREWMAN IS DOWN!' : 'A SUPPORT SOLDIER IS DOWN!', null);
+      if (by && by.side === 'blue') { this.score -= 250; if (this.time - (this.roeAt ?? -99) > 8) { this.roeAt = this.time; this.radioCall('FRIENDLY FIRE! CHECK FIRE!', 'vo_roe_friendly'); } }
+      else this.radioCall(s.crew ? 'A TANK CREWMAN IS DOWN!' : 'A SUPPORT SOLDIER IS DOWN!', s.crew ? 'vo_crew_down' : 'vo_support_down');
       return;
     }
     if (s.side === 'pow') { if (by && by.side === 'blue') this.shotPow(); return; } // a prisoner

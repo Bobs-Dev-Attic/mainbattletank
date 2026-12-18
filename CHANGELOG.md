@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.89.0
+- Sounds of their own: a hand grenade now has its own sharp bang instead of a sped-up shell burst,
+  the Black Hawk its own heavy rotor thump instead of the Apache's, and bullets hitting it a tinny
+  pop instead of the clang of tank armour. Trees snapping and vehicles rolling over have their own
+  sounds too.
+- 54 more radio and intercom lines can now be voiced: crews bailing out and calling for a medic, a
+  crewman down, check fire for civilians, friendlies and livestock, smoke, flank warnings, enemy
+  artillery, the train hitting you, going through the ice or down with a bridge, rolling over, the
+  minefield warning, sappers, the bridge layer, the convoy halting and moving, the driving and
+  firing ranges, nightfall and first light, and every weather forecast. Until their recordings are
+  in, they show as text as before.
+
 ## 0.88.0
 - New mission, DUSTOFF (SUPPORT OPERATIONS): SABRE 4 has hit a mine out in the open desert and is
   burning. Its crew got out, three of them badly hurt, and they're sitting by the wreck calling for

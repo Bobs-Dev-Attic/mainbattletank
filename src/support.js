@@ -367,7 +367,7 @@ export class Support {
       if (F.next > 0) return;
       const P = g.player.st, a = Math.random() * Math.PI * 2, r = Math.random() * 60;
       F.volley = { t: 9, shells: Array.from({ length: 5 }, (_, i) => ({ t: 9 + i * 0.9, x: P.x + Math.cos(a) * r + (Math.random() - 0.5) * 40, z: P.z + Math.sin(a) * r + (Math.random() - 0.5) * 40 })) };
-      g.say('INCOMING! ENEMY ARTILLERY! GET OUT OF HERE!', 'radio');
+      g.radioCall('INCOMING! ENEMY ARTILLERY! GET OUT OF HERE!', 'vo_enemy_arty');
       play('shell_incoming', { vol: 0.9 });
       return;
     }

@@ -129,7 +129,7 @@ export class Thrown {
     this.remove(i);
     g.effects.explosion(P, 0.35);
     g.effects.puffAt(P.x, P.y, P.z, 1.4);
-    play('explosion_small', { at: P, ref: 30, vol: 0.75, rate: 1.25 + Math.random() * 0.15 });
+    play('grenade_blast', { at: P, ref: 30, vol: 0.85, rate: 0.95 + Math.random() * 0.1 });
     g.shockwave(P, 6, 60, o.by);
   }
 

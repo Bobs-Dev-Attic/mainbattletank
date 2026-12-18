@@ -26,6 +26,60 @@ vo_dustoff_final,"US Army medevac helicopter pilot on military radio, loud rotor
 vo_dustoff_land,"US Army helicopter crew chief on military radio, shouting over rotor wash",Dustoff is down! Medics are out. Get them aboard!,English,radio filter,,2.5
 vo_dustoff_fire,"US Army medevac helicopter pilot on military radio, alarmed, rounds striking the airframe",Dustoff taking fire! Clear that L.Z.!,English,radio filter,,2.5
 vo_dustoff_lift,"US Army medevac helicopter pilot on military radio, rotor noise rising",Dustoff lifting! We have your wounded. Thanks for the cover!,English,radio filter,,3.0
+vo_bail_own,"male US Army tank crewman over the tank intercom, urgent, in pain",Crew's out! We've got wounded! Medic!,English,tank intercom,,2.5
+vo_bail_wing,"male soldier on military radio, urgent, shouting over gunfire","Crew is out, we have wounded! We need a medic!",English,,,3.0
+vo_crew_down,"male soldier on military radio, shocked",A tank crewman is down!,English,,,1.5
+vo_support_down,"male soldier on military radio, shocked",A support soldier is down!,English,,,1.5
+vo_roe_civ,"male US Army officer on military radio, shouting, angry",Civilian casualties! Check fire!,English,,,1.8
+vo_roe_friendly,"male US Army officer on military radio, shouting","Friendly fire! Check fire, check fire!",English,,,2.0
+vo_roe_livestock,"male US Army officer on military radio, annoyed",Livestock killed! Check fire!,English,,,1.8
+vo_roe_civ_vehicle,"male US Army officer on military radio, angry",Civilian vehicle destroyed! Check fire!,English,,,2.1
+vo_roe_friendly_vehicle,"male US Army officer on military radio, shouting",Friendly vehicle destroyed! Check fire!,English,,,2.1
+vo_smoke,"male US Army tank commander over the tank intercom, sharp","Smoke, smoke, smoke!",English,tank intercom,,1.5
+vo_smoke_empty,male US Army tank crewman over the tank intercom,Smoke launchers empty.,English,tank intercom,,1.3
+vo_wing_smoke,"male tank wingman on military radio, urgent","Smoke, smoke. Breaking contact.",English,,,1.9
+vo_flank,"male US Army tank commander over the tank intercom, urgent",Contact! Tank swinging wide for our flank!,English,tank intercom,,2.5
+vo_flare_shot,"male artillery radio operator on military radio, calm","Illumination, shot. Stand by.",English,,,1.9
+vo_enemy_arty,"male US Army tank commander over the tank intercom, shouting",Incoming! Enemy artillery! Get us out of here!,English,tank intercom,,2.5
+vo_train_hit,"male US Army tank driver over the tank intercom, shocked, after a heavy impact",The train hit us!,English,tank intercom,,1.5
+vo_bridge_fall,"male US Army tank driver over the tank intercom, shaken",We went down with the bridge! Track's damaged!,English,tank intercom,,3.0
+vo_ice_through,"male US Army tank driver over the tank intercom, panicking",The ice is gone! We're in the water!,English,tank intercom,,2.5
+vo_rollover,"male US Army tank driver over the tank intercom, panicking",We're going over! Hold on!,English,tank intercom,,1.5
+vo_cant_climb,"male US Army tank driver over the tank intercom, strained",Can't climb that! Backing off!,English,tank intercom,,2.0
+vo_rails,"male US Army tank driver over the tank intercom, wincing",Over the rails. I'll slow down for them next time.,English,tank intercom,,2.5
+vo_minefield,"male US Army tank commander over the tank intercom, urgent","Minefield ahead! Driver, go round it!",English,tank intercom,,2.6
+vo_sappers_charge,"male soldier on military radio, relieved",The charge is off the bridge! Good shot!,English,,,2.0
+vo_sappers_down,male soldier on military radio,Sappers down. The bridge is safe for now.,English,,,2.5
+vo_support_coming,male US Army engineer on military radio,Engineers and medics on the way. Hold still.,English,,,3.0
+vo_support_leaving,"male US Army engineer on military radio, annoyed",You moved. We're falling back.,English,,,2.1
+vo_avlb_go,male bridge layer crewman on military radio,On the way to the gap. Cover me.,English,,,2.0
+vo_avlb_launch,male bridge layer crewman on military radio,At the gap. Launching the bridge.,English,,,2.0
+vo_avlb_in,"male bridge layer crewman on military radio, relieved","Bridge is in. The gap is open, cross now.",English,,,2.5
+vo_avlb_lost,"male soldier on military radio, dismayed",We lost the bridge layer!,English,,,1.5
+vo_convoy_halt,"male convoy commander on military radio, urgent",Convoy halt! Armour ahead!,English,,,1.8
+vo_convoy_move,male convoy commander on military radio,Convoy moving.,English,,,1.0
+vo_crossed,"male US Army tank commander over the tank intercom, urgent",Across the river! Clear the bank!,English,tank intercom,,2.0
+vo_bounding,male tank platoon leader on military radio,Bounding overwatch.,English,,,1.0
+vo_range_hot,"male range control officer on military radio, formal","Red One, range control. The range is hot. Call your fire missions.",English,,,4.0
+vo_range_berm,"male driving instructor on military radio, calm","Berm ahead. Square on, steady up the slope, ease off over the crest.",English,,,3.5
+vo_range_dip,"male driving instructor on military radio, calm","Hollow ahead. Slow down into it, then power up and out.",English,,,3.0
+vo_night,"male US Army tank crewman over the tank intercom, calm",Light's going. Thermals from here on.,English,tank intercom,,2.0
+vo_dawn,"male US Army tank crewman over the tank intercom, tired",First light.,English,tank intercom,,1.0
+vo_wx_overcast,"male US Army weather officer on military radio, calm and brief",Weather: Cloud building from the west.,English,,,2.3
+vo_wx_drizzle,"male US Army weather officer on military radio, calm and brief",Weather: Light rain moving in.,English,,,2.0
+vo_wx_rain,"male US Army weather officer on military radio, calm and brief",Weather: Rain moving in.,English,,,1.7
+vo_wx_downpour,"male US Army weather officer on military radio, calm and brief",Weather: Heavy rain coming through.,English,,,2.0
+vo_wx_thunderstorm,"male US Army weather officer on military radio, calm and brief",Weather: Thunderstorms moving in.,English,,,1.7
+vo_wx_duststorm,"male US Army weather officer on military radio, calm and brief","Weather: Wind getting up, dust storm coming.",English,,,2.8
+vo_wx_sandstorm,"male US Army weather officer on military radio, calm and brief","Weather: Sandstorm rolling in. You will lose visibility, use thermals.",English,,,3.0
+vo_wx_mist,"male US Army weather officer on military radio, calm and brief",Weather: Fog thinning to mist.,English,,,2.0
+vo_wx_fog,"male US Army weather officer on military radio, calm and brief",Weather: Fog lifting a little.,English,,,2.0
+vo_wx_flurries,"male US Army weather officer on military radio, calm and brief",Weather: Snow flurries coming.,English,,,1.7
+vo_wx_snow,"male US Army weather officer on military radio, calm and brief",Weather: Snow moving in.,English,,,1.7
+vo_wx_wetsnow,"male US Army weather officer on military radio, calm and brief",Weather: Heavy wet snow coming.,English,,,2.0
+vo_wx_blizzard,"male US Army weather officer on military radio, calm and brief","Weather: Blizzard coming. Visibility will drop, use thermals.",English,,,3.0
+vo_wx_clear,"male US Army weather officer on military radio, calm and brief",Weather: It's clearing.,English,,,1.3
+vo_wx_clearaftermist,"male US Army weather officer on military radio, calm and brief",Weather: The mist is burning off.,English,,,2.3
 vo_hz_building,"male US Army tank commander over intercom, sharp warning, warning the driver of an obstacle",Building ahead! Steer clear!,English,tank intercom,,1.8
 vo_hz_wall,"male US Army tank commander over intercom, sharp warning, warning the driver of an obstacle",Wall ahead! Go round it!,English,tank intercom,,2.0
 vo_hz_barrier,"male US Army tank commander over intercom, urgent, warning the driver of an obstacle",Tank barrier ahead! Find the gap!,English,tank intercom,,2.0

@@ -105,8 +105,8 @@ export class Fronts {
       const to = nextWeather(this.key, this.theatre, Math.random());
       if (to === undefined) { this.on = false; return; }
       this.front = { from: this.key, to, t: -40, len: 100 + Math.random() * 80 };
-      const what = to === null ? (this.key === 'mist' || this.key === 'fog' ? SAY.clearAfterMist : SAY.clear) : SAY[to] || 'THE WEATHER IS CHANGING';
-      g.say(`WEATHER: ${what}.`, 'radio'); // (the forecast, forty seconds ahead of it)
+      const k = to === null ? (this.key === 'mist' || this.key === 'fog' ? 'clearAfterMist' : 'clear') : to;
+      g.radioCall(`WEATHER: ${SAY[k] || 'THE WEATHER IS CHANGING'}.`, 'vo_wx_' + k.toLowerCase()); // (the forecast, forty seconds ahead of it)
       return;
     }
     F.t += dt;

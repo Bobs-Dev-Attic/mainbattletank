@@ -173,7 +173,7 @@ export class BridgeFX {
     play('big_splash', { at: p, ref: 50, vol: 1 });
     if (st.mobility > 0.45) st.mobility = soft ? 0 : 0.45; // a thrown track, broken axles
     g.damageUnit(u, u.maxHp * k * (0.55 + Math.random() * 0.25), f.by && f.by.side === 'blue' && u.side === 'blue' ? null : f.by, { through: true, face: 'top', ammo: { size: 0 }, p });
-    if (u === g.player && u.alive) { g.crew.shake = 1.6; g.vibrate?.([250, 60, 150]); g.say('DRIVER: WE WENT DOWN WITH THE BRIDGE! TRACK DAMAGED!', 'radio'); }
+    if (u === g.player && u.alive) { g.crew.shake = 1.6; g.vibrate?.([250, 60, 150]); g.radioCall('DRIVER: WE WENT DOWN WITH THE BRIDGE! TRACK DAMAGED!', 'vo_bridge_fall'); }
   }
 
   /** A falling block of masonry or a plank: tumbling down, a splash where it hits the water, and

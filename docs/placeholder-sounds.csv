@@ -5,3 +5,8 @@ hatch_open,one-shot,1.2,"a heavy steel tank hatch flung open from inside: the cl
 crew_shout,one-shot,2,"two soldiers shouting urgently to each other as they scramble out of a burning tank, panicked, coughing in smoke, words unclear, crackling fire behind, outdoors"
 crew_medic,one-shot,2.5,"wounded American soldier on the ground shouting for help, hoarse and in pain, urgent: ""Medic! Medic! I need a medic over here!"", gunfire far off, outdoors"
 crew_help,one-shot,2.5,"wounded American tank crewman calling out weakly, in pain, desperate: ""Help! I'm hit! Somebody help me!"", outdoors"
+grenade_blast,one-shot,1.6,"a hand grenade exploding on open ground nearby: a sharp, cracking bang, much smaller than a shell, a quick burst of dirt and fragments whizzing, short echo, outdoors"
+blackhawk_rotor,one-shot,4,"a UH-60 Black Hawk helicopter hovering low nearby: a deep, heavy four-blade rotor thump, turbine whine, rotor wash blasting sand, outdoors, seamless loop"
+airframe_hit,one-shot,0.8,"rifle and machine gun bullets punching through the thin aluminium skin of a helicopter: sharp metallic pops and tinny bangs, a short burst, outdoors"
+tree_fall,one-shot,3,"a tree snapped by a tank: a loud splintering crack of the trunk, creaking wood, then the crash and swish of branches hitting the ground, outdoors"
+vehicle_rollover,one-shot,2.5,"an armoured vehicle rolling onto its side: grinding steel, a huge heavy crunch and thud into dirt, loose equipment clattering, outdoors, close"
