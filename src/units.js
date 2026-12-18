@@ -336,7 +336,7 @@ export class Unit {
   /** Inputs to drive toward a point; returns the distance left. planned: the point is on a route
    *  the planner has already cleared (pathing.js), so no feeling ahead for walls and barriers,
    *  which would only shy it away from the gap it's making for. */
-  steerTo(x, z, speed, arrive = 8, planned = false) {
+  steerTo(x, z, speed, arrive = 8, planned = false, careful = false) {
     const st = this.st;
     const dx = x - st.x, dz = z - st.z;
     const d = Math.hypot(dx, dz);
@@ -394,7 +394,9 @@ export class Unit {
     const err = wrap(want - st.heading);
     this.input.steer = clamp(-err * 2.2, -1, 1);
     const slow = d < arrive * 3 ? clamp(d / (arrive * 3), 0.15, 1) : 1;
-    this.input.throttle = d < arrive ? 0 : speed * slow * caution * give * clamp(1 - Math.abs(err) / 1.4, 0, 1);
+    // careful (lining up on a bridge): hardly creeping until the nose is square to the way on
+    const square = careful ? clamp(1 - Math.abs(err) / 0.35, 0.05, 1) : 1;
+    this.input.throttle = d < arrive ? 0 : speed * slow * caution * give * square * clamp(1 - Math.abs(err) / 1.4, 0, 1);
     this.input.brake = d < arrive;
     return d;
   }
@@ -423,18 +425,32 @@ export class Unit {
       if (R && R.pts.length > 1 && !R.pts[0].bridge && P.clearLine(st.x, st.z, R.pts[1].x, R.pts[1].z)) R.pts.shift();
     }
     if (ai.lineOk) { ai.route = null; return plain; }
-    const stale = R && (Math.hypot(R.gx - goal.x, R.gz - goal.z) > 20 || g.time > R.until);
+    const stale = R && (Math.hypot(R.gx - goal.x, R.gz - goal.z) > 20 || (g.time > R.until && !R.pts.some((q) => q.bridge))); // (not halfway over a bridge)
     if ((!R || stale) && P.budget > 0 && g.time - (ai.planAt ?? -9) > 1.5) {
       P.budget--; ai.planAt = g.time;
-      const p = P.plan(st.x, st.z, goal.x, goal.z);
+      // (a tank of ours: if there's no way round, through walls and houses rather than not at all)
+      const p = P.plan(st.x, st.z, goal.x, goal.z, this.kind === 'abrams');
       R = ai.route = p && p.pts.length ? { pts: p.pts, gx: goal.x, gz: goal.z, until: g.time + (p.found ? 14 : 4) } : null;
+      if (p && p.forced && this !== g.player && g.time - (ai.forcedSaid ?? -99) > 45) {
+        ai.forcedSaid = g.time;
+        g.radioCall(`${this.name || 'WINGMAN'}: NO WAY ROUND. WE'RE GOING THROUGH THE BUILDINGS.`, 'vo_wing_through');
+      }
     }
     if (!R) return plain;
-    while (R.pts.length > 1 && Math.hypot(R.pts[0].x - st.x, R.pts[0].z - st.z) < (R.pts[0].bridge ? 5 : 7)) R.pts.shift();
+    while (R.pts.length > 1 && Math.hypot(R.pts[0].x - st.x, R.pts[0].z - st.z) < (R.pts[0].bridge ? 3 : 7)) R.pts.shift();
     const n = R.pts[0];
     if (R.pts.length === 1 && Math.hypot(n.x - goal.x, n.z - goal.z) < 1) return plain;
     // a bridge is one way at a time: hold short while another vehicle on it comes the other way
     if (n.bridge) {
+      // only ever onto a ramp along its middle line: off it (hung up short of the ramp, or nudged
+      // aside), plan the way afresh, which lines it up again
+      const q = bridgeLocal(n.bridge, st.x, st.z), to = bridgeLocal(n.bridge, n.x, n.z);
+      if (Math.sign(q.s) !== Math.sign(to.s) || Math.abs(q.s) < Math.abs(to.s) - 8) {
+        if (Math.abs(q.t) > n.bridge.width / 2 - 1.5 && Math.abs(q.s) < P.rampEnd(n.bridge, Math.sign(q.s) || 1) + 12) {
+          if (g.time - (ai.planAt ?? -9) > 1.5) { ai.route = null; ai.planAt = -9; }
+          return { x: n.x, z: n.z, goal, wait: true };
+        }
+      }
       const b = n.bridge, me = bridgeLocal(b, st.x, st.z), dir = -Math.sign(me.s);
       if (Math.abs(me.s) > b.half + 6) {
         for (const u of g.units) {
@@ -446,7 +462,7 @@ export class Unit {
         }
       }
     }
-    return { x: n.x, z: n.z, goal, through: true };
+    return { x: n.x, z: n.z, goal, through: true, bridge: !!n.bridge || (R.pts[1] && !!R.pts[1].bridge) };
   }
 
   face(heading) {
@@ -544,7 +560,7 @@ export class Unit {
         const go = this.nav(this.dest, dt), goal = go.goal;
         const d = Math.hypot(goal.x - this.st.x, goal.z - this.st.z);
         if (go.wait) { this.input.throttle = 0; this.input.brake = true; this.face(Math.atan2(go.x - this.st.x, go.z - this.st.z)); this.input.throttle = 0; }
-        else if (d > 7) this.steerTo(go.x, go.z, this.dest.speed ?? 0.7, go.through ? 0 : 6, !!go.through);
+        else if (d > 7) this.steerTo(go.x, go.z, go.bridge ? Math.min(0.4, this.dest.speed ?? 0.7) : this.dest.speed ?? 0.7, go.through ? 0 : 6, !!go.through, !!go.bridge);
         else if (this.dest.heading !== undefined) this.face(this.dest.heading);
         else { this.input.throttle = 0; this.input.steer = 0; }
         // the throttle open and going nowhere (hung up on a corner, a wreck, a tree stump): back

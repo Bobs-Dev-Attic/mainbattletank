@@ -59,4 +59,51 @@ describe('route planning', () => {
     const near = [...FORDS, ...bs.map((b) => b.z0)].some((fz) => Math.abs(fz - crossedAt) < 90);
     expect(near).toBe(true);
   });
+
+  it('lines up on a bridge\'s middle line before its ramp, and keeps to it across', () => {
+    setTerrain('hills');
+    const P = new Pather(fakeGame());
+    for (const [b, ax, az, bx, bz] of bridges().flatMap((b) => [[b, b.x - 110, b.z0 - 45, b.x + 110, b.z0 + 45], [b, b.x + 100, b.z0 - 70, b.x - 100, b.z0 + 60]])) {
+      const r = P.plan(ax, az, bx, bz);
+      expect(r && r.found).toBe(true);
+      const ramp = (q) => Math.abs(q.s) < P.rampEnd(b, Math.sign(q.s) || 1) + 2 && Math.abs(q.t) < 20;
+      // the first point on or by the ramps comes well out on the middle line, square to it
+      const pts = [{ x: ax, z: az }, ...r.pts];
+      const i = pts.findIndex((p) => p.bridge === b);
+      expect(i).toBeGreaterThan(0);
+      const lead = bridgeLocal(b, pts[i].x, pts[i].z);
+      expect(Math.abs(lead.t)).toBeLessThan(0.5);
+      expect(Math.abs(lead.s)).toBeGreaterThan(P.rampEnd(b, Math.sign(lead.s)) + 15);
+      // no leg runs over a ramp or the deck except along the middle line
+      for (let k = 1; k < pts.length; k++) {
+        for (let m = 0; m <= 30; m++) {
+          const x = pts[k - 1].x + (pts[k].x - pts[k - 1].x) * m / 30, z = pts[k - 1].z + (pts[k].z - pts[k - 1].z) * m / 30, q = bridgeLocal(b, x, z);
+          if (ramp(q)) expect(Math.abs(q.t)).toBeLessThan(1);
+        }
+      }
+    }
+  });
+
+  it('with no way round, goes through a house (the fewest), never an anti-tank barrier', () => {
+    setTerrain('desert');
+    // a box of houses round the goal, and a belt of barriers across one side of it
+    const ring = [];
+    for (let k = -3; k <= 3; k++) {
+      ring.push({ alive: true, x: k * 10, z: 30, hw: 5, hd: 5, rot: 0 }, { alive: true, x: k * 10, z: -30, hw: 5, hd: 5, rot: 0 });
+      ring.push({ alive: true, x: 30, z: k * 10, hw: 5, hd: 5, rot: 0 });
+    }
+    for (let k = -3; k <= 3; k++) ring.push({ alive: true, barrier: true, x: -30, z: k * 10, hw: 5, hd: 5, rot: 0 });
+    const P = new Pather(fakeGame(ring));
+    expect(P.plan(120, 0, 0, 0).found).toBe(false);
+    const r = P.plan(120, 0, 0, 0, true);
+    expect(r && r.found && r.forced).toBe(true);
+    const pts = [{ x: 120, z: 0 }, ...r.pts], through = new Set();
+    for (let k = 1; k < pts.length; k++) {
+      for (let m = 0; m <= 40; m++) {
+        const x = pts[k - 1].x + (pts[k].x - pts[k - 1].x) * m / 40, z = pts[k - 1].z + (pts[k].z - pts[k - 1].z) * m / 40;
+        for (const b of ring) if (inFootprint(b, x, z, 0)) { expect(b.barrier).toBeFalsy(); through.add(b); }
+      }
+    }
+    expect(through.size).toBeLessThanOrEqual(2);
+  });
 });

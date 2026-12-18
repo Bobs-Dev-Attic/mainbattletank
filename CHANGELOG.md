@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.82.2
+- Your wingmen cross bridges safely. They used to swing onto a bridge's ramp at an angle and could
+  run a track off its edge and roll over (the ramps have no parapet). Now they line up square on
+  the bridge's middle line well before the ramp, slow down, cross, and come off the far end
+  straight. If one gets knocked off line short of the ramp, it lines up again before going on.
+- When there's no way round through the streets (a walled compound, a dead end in Mogadishu), a
+  wingman no longer shuffles back and forth forever. It breaks through a compound wall or, as a
+  last resort, the fewest houses it can, and says so on the radio. It still never drives into
+  anti-tank barriers, and it goes round houses whenever there is a way.
+
 ## 0.82.1
 - Civilians now have recorded voices for their reactions, five takes each, in place of the
   synthesized placeholders:
