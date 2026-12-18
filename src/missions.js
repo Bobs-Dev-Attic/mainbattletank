@@ -183,11 +183,57 @@ function practiceUpdate(g) {
   return null;
 }
 
+// ---- the fire support range: target areas downrange for the guns, the rockets and the aircraft -----
+const FS_KINDS = [['paladin', 'STEEL'], ['mlrs', 'THUNDER'], ['a10', 'HAWG'], ['f117', 'GHOST'], ['apache', 'LONGBOW']];
+// each area: bearing off the tank's front, range, what's in it, and a hint of what suits it
+const FS_AREAS = [
+  { a: -0.38, d: 1000, label: 'TRUCK PARK · ARTY', trucks: 4, spread: 40 },
+  { a: 0.32, d: 1350, label: 'TRENCH LINE · MLRS', men: 10, trucks: 2, spread: 70 },
+  { a: 0.02, d: 1700, label: 'ARMOUR COLUMN · A-10', column: ['enemyTank', 'ifv', 'enemyTank', 'ifv'] },
+  { a: -0.12, d: 2200, label: 'COMMAND POST · F-117', hq: 1, trucks: 1, spread: 20 },
+  { a: 0.5, d: 1900, label: 'TANK LAAGER · APACHE', tanks: 3, spread: 70 },
+];
+
+function fsTargets(g) {
+  const P = g.player.st, F = g.fs;
+  const eye = (x, z) => lineOfSight(P.x, groundHeight(P.x, P.z) + 3, P.z, x, groundHeight(x, z) + 1.5, z);
+  F.wave++;
+  F.targets = [];
+  F.areas = [];
+  for (const A of FS_AREAS) {
+    let x = 0, z = 0;
+    for (let tries = 0; tries < 80; tries++) {
+      const a = A.a + (rnd() - 0.5) * (tries < 40 ? 0.08 : 0.3), d = A.d * (tries < 40 ? 1 : 0.7 + rnd() * 0.5);
+      x = P.x + Math.sin(a) * d; z = P.z + Math.cos(a) * d;
+      if (Math.hypot(x, z) > 250 && eye(x, z)) break;
+    }
+    F.areas.push({ x, z, r: (A.spread || 120) + 20, label: A.label });
+    const at = (r) => [x + (rnd() - 0.5) * 2 * r, z + (rnd() - 0.5) * 2 * r];
+    const hulk = (kind, px, pz, o) => { const u = g.addUnit(kind, 'red', px, pz, rnd() * 6.28, undefined, o); u.inert = true; F.targets.push(u); return u; };
+    for (let i = 0; i < (A.trucks || 0); i++) hulk('truck', ...at(A.spread));
+    for (let i = 0; i < (A.tanks || 0); i++) hulk('enemyTank', ...at(A.spread));
+    for (let i = 0; i < (A.hq || 0); i++) { const u = hulk('truck', x, z, { variant: 'hmg' }); u.name = 'COMMAND'; }
+    for (let i = 0; i < (A.men || 0); i++) { const [px, pz] = at(A.spread); const s = g.addSoldier(px, pz, false); s.inert = true; F.targets.push(s); }
+    if (A.column) {
+      // a column driving slowly back and forth across the range, a target for the A-10's gun run
+      const h = Math.atan2(x - P.x, z - P.z) + Math.PI / 2;
+      A.column.forEach((kind, i) => {
+        const u = g.addUnit(kind, 'red', x - Math.sin(h) * i * 30, z - Math.cos(h) * i * 30, h);
+        u.aiGuns = false; u.holdFire = true;
+        u.route = [];
+        for (let k = 0; k < 24; k++) u.route.push({ x: x + Math.sin(h) * (k % 2 ? -200 : 200), z: z + Math.cos(h) * (k % 2 ? -200 : 200), speed: 0.25 });
+        F.targets.push(u);
+      });
+    }
+  }
+}
+
 export const MISSIONS = {
   practice: {
     name: 'PRACTICE RANGE',
     brief: 'Start here. Drive the course through the orange gates, and at the two firing points shoot the targets: vehicles with the main gun, infantry with the coax. Nobody shoots back.',
     station: 'driver',
+    drill: true, // (no enemy morale: the targets are hulks)
     setup: practiceSetup,
     update: practiceUpdate,
     objective: (g) => g.pr.fire ? `FIRING POINT: ${g.pr.fire.filter((t) => t.alive).length} TARGETS LEFT  ·  ${mmss(g.time)}` : `GATE ${Math.min(g.pr.gate + 1, g.pr.gates.length)} OF ${g.pr.gates.length}  ·  ${mmss(g.time)}`,
@@ -199,6 +245,7 @@ export const MISSIONS = {
     name: 'GUNNERY RANGE',
     brief: 'Qualify on the range. Ten targets from 700 to 2,400 metres, some of them moving. Lase, fire, and watch the fall of shot.',
     station: 'gunner',
+    drill: true,
     setup(g) {
       const f = FLATS[2];
       platoon(g, f.x, f.z, 0, 1);
@@ -240,6 +287,43 @@ export const MISSIONS = {
     },
     objective: (g) => `TARGETS ${aliveRed(g)} LEFT  ·  TIME ${mmss(Math.max(0, g.timeLimit - g.time))}`,
     marks: (g) => [{ x: g.rangeStart.x, z: g.rangeStart.z, r: 60, label: 'FIRING LINE' }],
+  },
+
+  fires: {
+    name: 'FIRE SUPPORT RANGE',
+    brief: 'Learn to call for fire. From the commander\'s station, lase a target area and call in the Paladin guns (ARTY), the MLRS rockets, or an A-10, F-117 or Apache (AIR); or pick the spot on the PLATOON map. Use each of the five once and clear the range. Nobody shoots back, and everything reloads quickly here.',
+    station: 'commander',
+    drill: true,
+    holdFire: true, // the crew starts on HOLD FIRE: the targets are for the fire support
+    support: { arty: ['paladin', 'mlrs'], air: ['a10', 'f117', 'apache'], quick: 0.25 },
+    setup(g) {
+      const f = FLATS[2];
+      platoon(g, f.x, f.z, 0, 1);
+      g.fs = { used: {}, wave: 0, next: 0 };
+      fsTargets(g);
+      radioCall(g, 'RED ONE, RANGE CONTROL. THE RANGE IS HOT. CALL YOUR FIRE MISSIONS FROM THE COMMANDER\'S SEAT.', null);
+    },
+    update(g) {
+      const S = g.support, F = g.fs;
+      for (const B of S.bats) if (S.bs[B.id].state !== 'ready' && S.bs[B.id].state !== 'reload') F.used[B.id] = true;
+      if (S.air.state !== 'ready' && S.air.type) F.used[S.air.type] = true;
+      const all = FS_KINDS.every(([k]) => F.used[k]);
+      const busy = S.bats.some((B) => !['ready', 'reload'].includes(S.bs[B.id].state)) || S.air.state !== 'ready';
+      const left = F.targets.filter((t) => t.alive).length;
+      if (all && left === 0 && !busy) {
+        g.score += Math.round(Math.max(0, 900 - g.time) * 3);
+        return { win: true, text: `Range cleared in ${mmss(g.time)}, with ${F.wave} ${F.wave === 1 ? 'set' : 'sets'} of targets. You have called the guns, the rockets and all three aircraft.` };
+      }
+      // the targets are all down but there are kinds of support still to try: range control sets out more
+      if (left === 0 && !busy && g.time > F.next) {
+        F.next = g.time + 5;
+        fsTargets(g);
+        radioCall(g, `RANGE CONTROL: NEW TARGETS SET OUT. STILL TO CALL: ${FS_KINDS.filter(([k]) => !F.used[k]).map(([, n]) => n).join(', ')}.`, null);
+      }
+      return null;
+    },
+    objective: (g) => `${FS_KINDS.map(([k, n]) => (g.fs.used[k] ? '✓' : '·') + n).join(' ')}  ·  TARGETS ${g.fs.targets.filter((t) => t.alive).length}`,
+    marks: (g) => g.fs.areas.map((a) => ({ x: a.x, z: a.z, r: a.r, label: a.label, color: '#ff6a50' })),
   },
 
   battle: {
@@ -356,6 +440,6 @@ export const MISSIONS = {
   },
 };
 
-export const MISSION_ORDER = ['practice', 'range', 'battle', 'town', 'defend', 'free'];
+export const MISSION_ORDER = ['practice', 'range', 'fires', 'battle', 'town', 'defend', 'free'];
 Object.assign(MISSIONS, CAMPAIGN_MISSIONS);
 export { CAMPAIGNS };

@@ -32,6 +32,7 @@ T thermal, V view, 1–5 stations, F/G/H driver move/stop/back, `,` `.` turn, P 
 | --- | --- |
 | Practice range | Start here: a driving course through gates, with two firing points (stationary and moving vehicles, pop-up infantry). Nobody shoots back |
 | Gunnery range | Ten targets from 700 to 2,400 m, two of them moving, against the clock |
+| Fire support range | Call in the Paladin guns, MLRS rockets, an A-10, an F-117 and an Apache on target areas downrange; quick reloads, nobody shoots back |
 | Tank battle | Three waves of enemy armour down the valley, with the platoon |
 | Town assault | Clear a town held by RPG teams, technicals, fighting vehicles and a tank |
 | Hold the line | Five minutes holding a ridge; three breakthroughs and you lose |

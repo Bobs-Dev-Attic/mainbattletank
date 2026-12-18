@@ -51,28 +51,36 @@ export class Support {
     this.helo = null;
   }
 
-  /** enabled: false, true (the guns and all three aircraft) or { arty: 'paladin' | 'mlrs' | false,
-   *  air: [the aircraft available] } for a mission built round one kind of support. */
+  /** enabled: false, true (the guns and all three aircraft) or { arty: 'paladin' | 'mlrs' | false
+   *  or both, ['paladin', 'mlrs'], each on its own button and clock, air: [the aircraft available],
+   *  quick: a factor on the reload and rearm times (the fire support range turns them round fast) }. */
   reset(enabled) {
     const foe = this.foe; // (a mission's setup may have set an enemy battery)
     this.clear();
     this.foe = foe;
     this.enabled = !!enabled;
     const cfg = enabled && enabled !== true ? enabled : {};
-    this.bat = BATTERIES[cfg.arty || 'paladin'];
+    this.bats = (Array.isArray(cfg.arty) ? cfg.arty : [cfg.arty || 'paladin']).map((k) => BATTERIES[k]);
+    this.bat = this.bats[0];
     this.hasArty = cfg.arty !== false;
+    this.quick = cfg.quick || 1;
     this.allowed = cfg.air || Object.keys(AIRCRAFT);
-    this.arty = { state: 'ready' };
+    this.bs = Object.fromEntries(this.bats.map((b) => [b.id, { state: 'ready' }]));
     this.air = { state: 'ready' };
     this.rearm = { a10: 0, f117: 0, apache: 0 };
     this.queue = [];
     document.getElementById('arty-btn').classList.toggle('hidden', !enabled || !this.hasArty);
     document.getElementById('screen-btn').classList.toggle('hidden', !enabled || !this.hasArty || this.bat.id !== 'paladin');
+    const rkt = document.getElementById('rkt-btn');
+    if (rkt) rkt.classList.toggle('hidden', !enabled || !this.hasArty || this.bats.length < 2);
     this.last = null;
     document.getElementById('air-btn').classList.toggle('hidden', !enabled || !this.allowed.length);
     for (const k in AIRCRAFT) { const b = document.getElementById(`air-${k}`); if (b) b.classList.toggle('hidden', !this.allowed.includes(k)); }
     this.pick(false);
   }
+
+  /** The first battery's fire mission (most missions have only the one). */
+  get arty() { return (this.bs && this.bat && this.bs[this.bat.id]) || { state: 'ready' }; }
 
   /** Show (or hide) the choice of aircraft by the AIR button. */
   pick(on = !this.picking) {
@@ -97,14 +105,15 @@ export class Support {
   /** A radio line, said in turn once the air is clear (the recording if there is one). */
   line(text, id, delay = 0) { this.queue.push({ text, id, at: this.game.time + delay }); }
 
-  /** Call for fire: kind 'arty', or 'air' with the aircraft (type: 'a10', 'f117', 'apache'). */
+  /** Call for fire: kind 'arty' with the battery (type: 'paladin', 'mlrs', or none for the first),
+   *  or 'air' with the aircraft (type: 'a10', 'f117', 'apache'). */
   call(kind, type, at, shell = 'he') {
     const g = this.game;
     if (!this.enabled) { g.say('NO FIRE SUPPORT ON THIS RANGE.'); return; }
     this.pick(false);
-    if (kind === 'arty' ? !this.hasArty : !this.allowed.includes(type)) { g.say('NOT AVAILABLE ON THIS MISSION.'); return; }
-    const S = kind === 'arty' ? this.arty : this.air, AC = AIRCRAFT[type];
-    const B = this.bat;
+    const B = kind === 'arty' && type ? this.bats.find((b) => b.id === type) : this.bat;
+    if (kind === 'arty' ? !this.hasArty || !B : !this.allowed.includes(type)) { g.say('NOT AVAILABLE ON THIS MISSION.'); return; }
+    const S = kind === 'arty' ? this.bs[B.id] : this.air, AC = AIRCRAFT[type];
     if (kind === 'arty' && S.state === 'reload') { this.line(`${B.call}: ${B.id === 'mlrs' ? 'LAUNCHER RELOADING' : 'GUNS RELOADING'}. WAIT ONE. (${mmss(S.t)})`, B.id === 'paladin' ? 'vo_arty_wait' : 'vo_mlrs_wait'); return; }
     if (kind === 'air' && this.rearm[type] > 0) { this.line(`${AC.call}: REARMING. NO AIR AVAILABLE. WAIT ONE. (${mmss(this.rearm[type])})`, 'vo_air_wait'); return; }
     if (S.state !== 'ready') { g.say(kind === 'arty' ? 'FIRE MISSION ALREADY UNDER WAY.' : `${AIRCRAFT[S.type].call} IS ALREADY ON TASK.`); return; }
@@ -128,7 +137,7 @@ export class Support {
       this.line(`RED ONE, ${B.call}. FIRE MISSION, COPY. STAND BY.`, plain ? 'vo_arty_ack' : 'vo_mlrs_ack', 1.2);
       this.last = { x: spot.x, z: spot.z, t: g.time };
       if (shell === 'smoke') this.line('STEEL, RED ONE. SCREEN, SMOKE IN EFFECT, OVER.', null);
-      this.arty = { state: 'laying', shell, t: rand(B.lay), spot, kills: this.kills(), ring: this.mark(spot, B.spread + B.radius, shell === 'smoke' ? '#cfd8dc' : '#ff6a2a', shell === 'smoke' ? 'SMOKE' : B.name) };
+      this.bs[B.id] = { state: 'laying', shell, t: rand(B.lay), spot, kills: this.kills(), ring: this.mark(spot, B.spread + B.radius, shell === 'smoke' ? '#cfd8dc' : '#ff6a2a', shell === 'smoke' ? 'SMOKE' : B.name) };
     } else {
       if (type === 'a10') {
         this.line('HAWG, RED ONE. REQUEST AIR STRIKE, TARGET MARKED BY LASER, OVER.', 'vo_air_request');
@@ -209,13 +218,15 @@ export class Support {
     this.updateFoe(dt);
     for (const r of this.rings) r.material.opacity = 0.35 + 0.25 * Math.sin(g.time * 5);
     const A = this.air;
-    g.hud.set('arty-btn', `${this.bat.name}<small>${this.arty.state === 'reload' ? mmss(this.arty.t) : STATE[this.arty.state]}</small>`);
+    for (const B of this.bats) { const S = this.bs[B.id]; g.hud.set(B === this.bat ? 'arty-btn' : 'rkt-btn', `${B.name}<small>${S.state === 'reload' ? mmss(S.t) : STATE[S.state]}</small>`); }
     g.hud.set('air-btn', `AIR<small>${A.state !== 'ready' ? `${AIRCRAFT[A.type].name} ${STATE[A.state]}` : this.picking ? 'CHOOSE' : this.allowed.some((k) => this.rearm[k] <= 0) ? 'READY' : mmss(Math.min(...this.allowed.map((k) => this.rearm[k])))}</small>`);
     if (this.picking) for (const k of this.allowed) g.hud.set(`air-${k}`, `${AIRCRAFT[k].name}<small>${this.airLabel(k)}</small>`);
   }
 
-  updateArty(dt) {
-    const A = this.arty, B = this.bat, plain = B.id === 'paladin', g = this.game;
+  updateArty(dt) { for (const B of this.bats) this.updateBattery(B, dt); }
+
+  updateBattery(B, dt) {
+    const A = this.bs[B.id], plain = B.id === 'paladin', g = this.game;
     if (A.state === 'ready') return;
     A.t -= dt;
     if (A.state === 'laying' && A.t <= 0) {
@@ -245,10 +256,10 @@ export class Support {
         this.line('ROUNDS COMPLETE, OVER.', 'vo_arty_complete', 1);
         if (this.kills() > A.kills) this.line('GOOD EFFECT ON TARGET. END OF MISSION.', 'vo_arty_effect');
         this.unmark(A.ring);
-        this.arty = { state: 'reload', t: B.reload };
+        this.bs[B.id] = { state: 'reload', t: B.reload * this.quick };
       }
     } else if (A.state === 'reload' && A.t <= 0) {
-      this.arty = { state: 'ready' };
+      this.bs[B.id] = { state: 'ready' };
       this.line(`${B.call} IS READY FOR YOUR FIRE MISSION.`, plain ? 'vo_arty_ready' : 'vo_mlrs_ready');
     }
   }
@@ -329,7 +340,7 @@ export class Support {
   done(rearm) {
     const A = this.air;
     this.unmark(A.ring);
-    this.rearm[A.type] = rearm;
+    this.rearm[A.type] = rearm * this.quick;
     this.air = { state: 'ready' };
   }
 
@@ -416,7 +427,7 @@ export class Support {
   /** The spots of strikes under way, for the platoon map: { x, z, label }. */
   targets() {
     const out = [];
-    if (this.enabled && this.arty && this.arty.spot && this.arty.state !== 'ready' && this.arty.state !== 'reload') out.push({ x: this.arty.spot.x, z: this.arty.spot.z, label: `${this.bat.name} · ${STATE[this.arty.state] || this.arty.state}`, color: '#ff6a2a' });
+    if (this.enabled) for (const B of this.bats) { const S = this.bs[B.id]; if (S.spot && S.state !== 'ready' && S.state !== 'reload') out.push({ x: S.spot.x, z: S.spot.z, label: `${B.name} · ${STATE[S.state] || S.state}`, color: '#ff6a2a' }); }
     if (this.enabled && this.air && this.air.spot && this.air.state !== 'ready') out.push({ x: this.air.spot.x, z: this.air.spot.z, label: `${AIRCRAFT[this.air.type].name} · ${STATE[this.air.state] || this.air.state}`, color: '#ffd24a' });
     if (this.foe && this.foe.alive && this.foe.located) out.push({ x: this.foe.x, z: this.foe.z, label: 'ENEMY BATTERY', color: '#ff3a3a' });
     return out;

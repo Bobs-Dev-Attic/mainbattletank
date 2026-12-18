@@ -466,6 +466,7 @@ export class Game {
     this.player.ammoStock = this.crew.stock;
     this.player.aiGuns = false; this.player.aiDrives = false;
     this.squad.reset();
+    if (this.mission.holdFire) this.squad.weaponsFree = false;
     this.recon.set(this.mission.recon);
     this.support.reset(this.mission.support || false);
     this.flares.reset(!!(this.weather && this.weather.night));
@@ -792,6 +793,7 @@ export class Game {
       case 'fire': if (c.station === 'gunner') this.gunnerFire(); break;
       case 'designate': this.designate(); break;
       case 'arty': this.support.call('arty'); break;
+      case 'rkt': this.support.call('arty', this.support.bats[1] && this.support.bats[1].id); break;
       case 'screen': this.support.call('arty', undefined, undefined, 'smoke'); break;
       case 'flare': this.flares.call(); break;
       case 'smoke': this.smoke.call(); break;
