@@ -1,5 +1,23 @@
 # Changelog
 
+## 0.86.0
+- The weather now changes during a mission. A few minutes in, the radio may warn of what's
+  coming ("WEATHER: RAIN MOVING IN"), and about forty seconds later it arrives over two or three
+  minutes:
+  - Cloud builds and the light dulls first; then the rain starts light and gets heavier.
+  - Rain can turn to a downpour or a thunderstorm (lightning only once the storm has properly
+    arrived), or ease off to drizzle and clear.
+  - In the desert the wind gets up into a dust storm, which can thicken into a sandstorm and blow
+    itself out.
+  - Morning mist burns off once the sun is up.
+  - Snow can thicken to heavy wet snow or, in Afghanistan, a blizzard, or thin to flurries.
+- After one change there may be another later. Visibility, temperature, humidity, the thermal
+  sight's range and your crews' morale all follow the weather as it changes.
+- What falls stays: the ground stays dark and wet after the rain has passed, and snow stays on
+  the ground until it's above freezing, then melts slowly.
+- Only the weather as briefed changes. Weather picked on the menu stays as picked, and the
+  sandstorm and oil-fire missions and the night raids keep their weather.
+
 ## 0.85.0
 - The time of day now runs. Every four minutes of play is an hour, so the sun climbs and sinks
   while you fight. Shadows swing round and lengthen toward evening; the light goes gold, then red,

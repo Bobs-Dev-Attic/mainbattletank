@@ -525,9 +525,14 @@ export function createWorld(renderer, quality, theatre = 'desert') {
       world.thermalSun = world.look.sunI; world.thermalHemi = world.look.hemiI;
       treefx.setGale((w && w.gale) || 1);
       world.wet = Math.max((w && w.wet) || 0, sea ? sea.wet : 0); world.snow = Math.max((w && w.snow) || 0, sea ? sea.snow : 0); world.glaze = (w && w.glaze) || 0; world.slush = !!(w && w.slush);
-      paintGround(world.wet, world.snow, sea ? sea.ground : null);
+      // (as the weather changes, the ground is repainted only once it's noticeably wetter or whiter)
+      const P = world.painted;
+      if (!P || Math.abs(P[0] - world.wet) > 0.08 || Math.abs(P[1] - world.snow) > 0.08 || P[2] !== sea) {
+        world.painted = [world.wet, world.snow, sea];
+        paintGround(world.wet, world.snow, sea ? sea.ground : null);
+        tracks.setWeather(world.wet, world.snow);
+      }
       const lc = sea ? sea.leaf : [1, 1, 1]; TREE_MAT.color.setRGB(lc[0], lc[1], lc[2]);
-      tracks.setWeather(world.wet, world.snow);
       world.setLight(world.light);
     },
     /** The time of day (daylight.js): L = { dir (toward the sun), dark, sun, gold }, or null for
