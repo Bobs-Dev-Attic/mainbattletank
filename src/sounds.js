@@ -142,6 +142,7 @@ export const SOUNDS = [
   { id: 'vo_plt_speed', sec: 1.5, voice: true, prompt: 'male tank platoon leader on military radio: "Platoon, pick up the pace." (when the platoon goes to full speed)' },
   { id: 'vo_wing_kill', sec: 1.5, voice: true, prompt: 'male tank wingman on military radio, steady: "Sabre, target destroyed." (a wingman\'s kill)' },
   { id: 'vo_wing_hit', sec: 2, voice: true, prompt: 'male tank wingman on military radio, urgent: "Sabre\'s hit. We\'re out of action." (a wingman knocked out)' },
+  { id: 'vo_wing_through', sec: 2.5, voice: true, since: '0.82.2', prompt: 'male tank wingman on military radio, matter-of-fact: "No way round. We\'re going through the buildings." (a wingman ploughing through houses because the streets are blocked)' },
   // ---- fire support on the radio ----
   { id: 'vo_laser_on', sec: 1.5, voice: true, prompt: 'tank commander on intercom, calm: "Laser on. Target marked."' },
   { id: 'vo_arty_request', sec: 3.5, voice: true, prompt: 'tank commander on military radio: "Steel, Red One. Fire mission, target marked by laser, over."' },
