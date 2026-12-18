@@ -9,7 +9,7 @@
   crashing, Hind rocket salvos, the Hind's rotors, cracking ice, the Apache's chain gun, market
   crowds, crunching metal, the missile warning, the rocket artillery launch, moped horns,
   passing mopeds, parts breaking, planks breaking, rain, crew repairs, ropes snapping, sheep,
-  smoke grenade launchers and squirrels.
+  smoke grenade launchers, squirrels, market stalls crushed, thunder cracks and rolling thunder.
 
 ## 0.76.8
 - Behind the scenes: a new sheet lists the 66 sound effects still waiting for a recording, with

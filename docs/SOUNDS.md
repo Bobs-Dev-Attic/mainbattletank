@@ -117,7 +117,7 @@ is still what plays for the old use, but the new weapon only sounds like it unti
 | `moped_pass` | 0.72.4 | nothing | ✅ recorded |
 | `bike_bell` | 0.72.4 | nothing | ✅ recorded |
 | `market_chatter` | 0.72.4 | nothing | ✅ recorded |
-| `stall_crush` | 0.72.4 | `crush` | needs a recording |
+| `stall_crush` | 0.72.4 | `crush` | ✅ recorded |
 | `plank_break` | 0.72.4 | `crush` | ✅ recorded |
 | `rope_snap` | 0.72.4 | nothing | ✅ recorded |
 | `metal_crunch` | 0.72.4 | `impact_ground` | ✅ recorded |
@@ -145,9 +145,9 @@ is still what plays for the old use, but the new weapon only sounds like it unti
 | `train_pass` | 0.40.0 | nothing | needs a recording |
 | `train_horn` | 0.40.0 | nothing | needs a recording |
 | `part_break` | 0.41.0 | `ricochet` | ✅ recorded |
-| `thunder_roll` | 0.27.0 | `wind` | needs a recording |
+| `thunder_roll` | 0.27.0 | `wind` | ✅ recorded |
 | `ice_crack` | 0.37.0 | `crush` | ✅ recorded |
-| `thunder_crack` | 0.27.0 | `explosion_big` | needs a recording |
+| `thunder_crack` | 0.27.0 | `explosion_big` | ✅ recorded |
 | `rain` | 0.27.0 | `wind` | ✅ recorded |
 | `vo_af_contact` | 0.25.0 | nothing (silent, the words show on screen) | ✅ recorded |
 | `vo_hind_missile` | 0.25.0 | nothing (silent, the words show on screen) | ✅ recorded |
@@ -367,9 +367,9 @@ is still what plays for the old use, but the new weapon only sounds like it unti
 | `vo_hind_missile` | voice | 2 s | ✅ vo_hind_missile_01.mp3, vo_hind_missile_02.mp3, vo_hind_missile_03.mp3, vo_hind_missile_04.mp3, vo_hind_missile_05.mp3 | tank commander on intercom, sharp: "Missile launch! Missile launch! Break left!" |
 | `vo_af_contact` | voice | 3 s | ✅ vo_af_contact_01.mp3, vo_af_contact_02.mp3, vo_af_contact_03.mp3, vo_af_contact_04.mp3, vo_af_contact_05.mp3 | male soldier on military radio, urgent: "Contact! Soviet armour in the valley!", radio filter |
 | `rain` | loop | 10 s | ✅ rain_01.mp3, rain_02.mp3, rain_03.mp3, rain_04.mp3, rain_05.mp3, rain_06.mp3 | steady heavy rain falling on a tank hull and wet ground, hiss of drops, patter on steel, no thunder, seamless loop |
-| `thunder_crack` | one-shot | 5 s | placeholder | a close lightning strike: a sharp tearing crack and a huge thunderclap, then a long deep rolling rumble across an open valley |
+| `thunder_crack` | one-shot | 5 s | ✅ thunder_crack_01.mp3, thunder_crack_02.mp3, thunder_crack_03.mp3, thunder_crack_04.mp3, thunder_crack_05.mp3 | a close lightning strike: a sharp tearing crack and a huge thunderclap, then a long deep rolling rumble across an open valley |
 | `ice_crack` | one-shot | 2 s | ✅ ice_crack_01.mp3, ice_crack_02.mp3, ice_crack_03.mp3, ice_crack_04.mp3, ice_crack_05.mp3 | ice on a frozen river cracking and giving way under a heavy tank: a sharp groaning crack that runs away across the surface, then a heavy splash and plates of ice grinding together |
-| `thunder_roll` | one-shot | 8 s | placeholder | distant thunder, a long low rolling rumble that swells and fades over several seconds, heavy storm, far away |
+| `thunder_roll` | one-shot | 8 s | ✅ thunder_roll_01.mp3, thunder_roll_02.mp3, thunder_roll_03.mp3, thunder_roll_04.mp3, thunder_roll_05.mp3 | distant thunder, a long low rolling rumble that swells and fades over several seconds, heavy storm, far away |
 | `part_break` | one-shot | 1.2 s | ✅ part_break_01.mp3, part_break_02.mp3, part_break_03.mp3, part_break_04.mp3, part_break_05.mp3 | a piece of armour skirt or stowage box torn off a tank by a hit: a hard metallic clang, a rending tear of thin steel and the clatter of it tumbling over the ground |
 | `train_horn` | one-shot | 4 s | placeholder | a freight locomotive air horn: two long deep blasts and a short one, a loud two-tone chord, outdoors, echoing across open ground |
 | `train_pass` | one-shot | 10 s | placeholder | a long freight train passing close on steel rails: the diesel engine throbbing and then the clatter of wagon wheels over rail joints, rhythmic clack-clack, flanges squealing, fading away |
@@ -397,7 +397,7 @@ is still what plays for the old use, but the new weapon only sounds like it unti
 | `metal_crunch` | one-shot | 2 s | ✅ metal_crunch_01.mp3, metal_crunch_02.mp3, metal_crunch_03.mp3, metal_crunch_04.mp3, metal_crunch_05.mp3 | a heavy armoured vehicle crashing down onto rocks after a fall, deep metal crunch and slam, steel groaning, water sloshing, close |
 | `rope_snap` | one-shot | 1 s | ✅ rope_snap_01.mp3, rope_snap_02.mp3, rope_snap_03.mp3, rope_snap_04.mp3, rope_snap_05.mp3 | a thick hemp rope snapping under load, a sharp twang and whip crack, then creaking wood, outdoors, close |
 | `plank_break` | one-shot | 1 s | ✅ plank_break_01.mp3, plank_break_02.mp3, plank_break_03.mp3, plank_break_04.mp3, plank_break_05.mp3 | a wooden plank splintering and breaking, sharp crack of dry timber, splinters, outdoors, close |
-| `stall_crush` | one-shot | 2 s | placeholder | a market stall smashed flat by a vehicle: wooden poles snapping, canvas tearing, crates and fruit and pots spilling and clattering onto the street, close |
+| `stall_crush` | one-shot | 2 s | ✅ stall_crush_01.mp3, stall_crush_02.mp3, stall_crush_03.mp3, stall_crush_04.mp3, stall_crush_05.mp3 | a market stall smashed flat by a vehicle: wooden poles snapping, canvas tearing, crates and fruit and pots spilling and clattering onto the street, close |
 | `market_chatter` | one-shot | 6 s | ✅ market_chatter_01.mp3, market_chatter_02.mp3, market_chatter_03.mp3, market_chatter_04.mp3, market_chatter_05.mp3 | a busy open-air market in a small town, many voices talking and haggling, vendors calling out, no clear words, footsteps, a few clinks, outdoors |
 | `bike_bell` | one-shot | 1 s | ✅ bike_bell_01.mp3, bike_bell_02.mp3, bike_bell_03.mp3, bike_bell_04.mp3, bike_bell_05.mp3 | an old bicycle bell ringing twice, bright ding-ding, outdoors in a street, close |
 | `moped_pass` | one-shot | 3 s | ✅ moped_pass_01.mp3, moped_pass_02.mp3, moped_pass_03.mp3, moped_pass_04.mp3, moped_pass_05.mp3 | a small two-stroke motorbike buzzing past in a town street, nasal rasping engine, doppler as it goes by, outdoors |
