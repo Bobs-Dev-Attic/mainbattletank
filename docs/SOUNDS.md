@@ -163,7 +163,7 @@ is still what plays for the old use, but the new weapon only sounds like it unti
 | `civ_chat_e_old_sq` | 0.81.0 | nothing (silent, the words show on screen) | ✅ recorded |
 | `civ_chat_e_old_bs` | 0.81.0 | nothing (silent, the words show on screen) | ✅ recorded |
 | `civ_chat_e_old_so` | 0.81.0 | nothing (silent, the words show on screen) | ✅ recorded |
-| `civ_chat_f_sister_ar` | 0.81.0 | nothing (silent, the words show on screen) | needs a recording |
+| `civ_chat_f_sister_ar` | 0.81.0 | nothing (silent, the words show on screen) | ✅ recorded |
 | `civ_chat_f_sister_sq` | 0.81.0 | nothing (silent, the words show on screen) | needs a recording |
 | `civ_chat_f_sister_bs` | 0.81.0 | nothing (silent, the words show on screen) | needs a recording |
 | `civ_chat_f_sister_so` | 0.81.0 | nothing (silent, the words show on screen) | needs a recording |
@@ -695,7 +695,7 @@ is still what plays for the old use, but the new weapon only sounds like it unti
 | `civ_chat_f_sister_so` | voice | 3 s | placeholder | woman telling a neighbour her sister is visiting, glad, speaking Somali: "Walaashay ayaa berri noo imanaysa.", outdoors, a city street |
 | `civ_chat_f_sister_bs` | voice | 3 s | placeholder | woman telling a neighbour her sister is visiting, glad, speaking Bosnian: "Sestra mi dolazi sutra iz Sarajeva.", outdoors, a city street |
 | `civ_chat_f_sister_sq` | voice | 3 s | placeholder | woman telling a neighbour her sister is visiting, glad, speaking Albanian: "Motra më vjen nesër nga Prishtina.", outdoors, a city street |
-| `civ_chat_f_sister_ar` | voice | 3 s | placeholder | woman telling a neighbour her sister is visiting, glad, speaking Iraqi Arabic: "Ukhti jaaya baachir min Baghdad.", outdoors, a city street |
+| `civ_chat_f_sister_ar` | voice | 3 s | ✅ civ_chat_f_sister_ar_01.mp3, civ_chat_f_sister_ar_02.mp3, civ_chat_f_sister_ar_03.mp3, civ_chat_f_sister_ar_04.mp3, civ_chat_f_sister_ar_05.mp3 | woman telling a neighbour her sister is visiting, glad, speaking Iraqi Arabic: "Ukhti jaaya baachir min Baghdad.", outdoors, a city street |
 | `civ_chat_e_old_so` | voice | 3 s | ✅ civ_chat_e_old_so_01.mp3, civ_chat_e_old_so_02.mp3, civ_chat_e_old_so_03.mp3, civ_chat_e_old_so_04.mp3, civ_chat_e_old_so_05.mp3 | old man reminiscing to a friend, slow, wistful, speaking Somali: "Waagii hore, noloshu way ka fududayd.", outdoors, a city street |
 | `civ_chat_e_old_bs` | voice | 3 s | ✅ civ_chat_e_old_bs_01.mp3, civ_chat_e_old_bs_02.mp3, civ_chat_e_old_bs_03.mp3, civ_chat_e_old_bs_04.mp3, civ_chat_e_old_bs_05.mp3 | old man reminiscing to a friend, slow, wistful, speaking Bosnian: "Prije rata je bilo bolje, vjeruj mi.", outdoors, a city street |
 | `civ_chat_e_old_sq` | voice | 3 s | ✅ civ_chat_e_old_sq_01.mp3, civ_chat_e_old_sq_02.mp3, civ_chat_e_old_sq_03.mp3, civ_chat_e_old_sq_04.mp3, civ_chat_e_old_sq_05.mp3 | old man reminiscing to a friend, slow, wistful, speaking Albanian: "Më parë ishte më mirë, besomë.", outdoors, a city street |
