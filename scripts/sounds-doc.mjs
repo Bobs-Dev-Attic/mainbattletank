@@ -93,7 +93,7 @@ for (const s of SOUNDS) {
   const voice = o ? o.Voice : m[1].replace(/, speaking [A-Za-z ]+$/, '');
   const quote = o ? o.Quote : m[2];
   const sound = o ? o.Sound : m[3].replace(/\s*\([^)]*\)\s*/g, ' ').trim() || (/intercom/.test(voice) ? 'tank intercom' : '');
-  lines.push([s.id, voice, quote, o ? o.Language : lang, sound, o ? o.Translation : '', speak(quote, s.sec, lang)].map(cell).join(','));
+  lines.push([s.id, voice, quote, o ? o.Language : lang, sound, o && o.Translation ? o.Translation : s.en || '', speak(quote, s.sec, lang)].map(cell).join(','));
 }
 writeFileSync(CSV, ['Id,Voice,Quote,Language,Sound,Translation,Seconds', ...lines].join('\n') + '\n');
 console.log(`docs/placeholder-voices.csv: ${lines.length} lines without a recording`);

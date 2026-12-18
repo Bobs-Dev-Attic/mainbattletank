@@ -314,6 +314,141 @@ for (const [what, how, sec, words] of CIV_LINES) {
   }
 }
 
+// ---- 0.81.0: the chit-chat of people talking in the street (infantry.js chat groups): each
+// remark is for a man (m), a woman (f) or an old man (e); a group's next speaker may answer it
+// with a short reply. Each line: [the words, what they mean]. Until a line is recorded, the
+// recorded civ_chatter line for that voice is said in its place ----
+const CHAT = [
+  ['m_market', 'man grumbling to a neighbour about prices, casual', 3, {
+    so: ['Suuqa maanta qiimuhu aad buu u sarreeyaa.', 'Prices at the market are very high today.'],
+    bs: ['Na pijaci je danas sve skupo.', 'Everything at the market is expensive today.'],
+    sq: ['Në treg sot çdo gjë është shtrenjtë.', 'Everything at the market is expensive today.'],
+    ar: ['Is-suq il-yom kullshi ghali.', 'Everything at the market is expensive today.'] }],
+  ['m_power', 'man complaining to a neighbour, weary', 3, {
+    so: ['Korontadii mar kale way go’day.', 'The electricity is off again.'],
+    bs: ['Opet nema struje. Treći put ove sedmice.', 'No power again. Third time this week.'],
+    sq: ['Prapë nuk ka rrymë. Për të tretën herë këtë javë.', 'No power again. Third time this week.'],
+    ar: ['Il-kahraba ingita‘at marra lukh.', 'The electricity is off again.'] }],
+  ['m_football', 'man talking about last night’s football match, animated', 3, {
+    so: ['Ciyaarta xalay ma daawatay? Waa nala badiyay.', 'Did you watch the match last night? We lost.'],
+    bs: ['Jesi gledao utakmicu sinoć? Izgubili smo.', 'Did you watch the match last night? We lost.'],
+    sq: ['A e pe ndeshjen mbrëmë? Humbëm.', 'Did you see the match last night? We lost.'],
+    ar: ['Shifit il-mubaraat il-barha? Khsarna.', 'Did you see the match last night? We lost.'] }],
+  ['m_car', 'man telling a friend about his car, exasperated', 3, {
+    so: ['Gaarigaygu ma shidmayo. Baytariga mar kale.', 'My car won’t start. The battery again.'],
+    bs: ['Auto mi opet neće da upali. Akumulator.', 'My car won’t start again. The battery.'],
+    sq: ['Vetura nuk po ndizet prapë. Bateria.', 'The car won’t start again. The battery.'],
+    ar: ['Is-sayyara ma da-tishtighil. Il-batri marra lukh.', 'The car won’t start. The battery again.'] }],
+  ['m_work', 'man telling a friend there is no work, tired', 3, {
+    so: ['Shaqo ma jirto. Maalin walba waan raadiyaa.', 'There’s no work. I look every day.'],
+    bs: ['Nema posla. Svaki dan tražim.', 'There’s no work. I look every day.'],
+    sq: ['S’ka punë. Çdo ditë kërkoj.', 'There’s no work. I look every day.'],
+    ar: ['Maku shughul. Kull yom adawwur.', 'There’s no work. I look every day.'] }],
+  ['m_weather', 'man remarking on the weather to a neighbour, casual', 3, {
+    so: ['Kulaylka maanta wuu ka badan yahay shalay.', 'It’s hotter today than yesterday.'],
+    bs: ['Hladno je jutros. Zima dolazi.', 'It’s cold this morning. Winter is coming.'],
+    sq: ['Bën ftohtë sot në mëngjes. Po vjen dimri.', 'It’s cold this morning. Winter is coming.'],
+    ar: ['Il-yom il-harr akthar min il-baarha.', 'It’s hotter today than yesterday.'] }],
+  ['m_cousin', 'man sharing news with a friend, pleased', 3, {
+    so: ['Ina adeerkay ayaa lacag nooga soo diray Maraykanka.', 'My cousin sent us money from America.'],
+    bs: ['Brat od tetke mi je poslao pare iz Njemačke.', 'My cousin sent me money from Germany.'],
+    sq: ['Kushëriri më dërgoi pare nga Gjermania.', 'My cousin sent me money from Germany.'],
+    ar: ['Ibn ‘ammi dazz-li flus min Amrika.', 'My cousin sent me money from America.'] }],
+  ['m_soldiers', 'man muttering to a friend about the soldiers, wary, low voice', 3, {
+    so: ['Askartan mar walba halkan way joogaan.', 'These soldiers are always here.'],
+    bs: ['Opet ti vojnici. Svaki dan prolaze.', 'Those soldiers again. They come through every day.'],
+    sq: ['Prapë këta ushtarë. Çdo ditë kalojnë.', 'These soldiers again. They pass every day.'],
+    ar: ['Hal-jinood kull yom ymurrun minnaa.', 'These soldiers come by here every day.'] }],
+  ['f_children', 'woman chatting with a neighbour about her children, warm', 3, {
+    so: ['Carruurtu maanta dugsiga way tageen, Ilaah mahadii.', 'The children went to school today, thank God.'],
+    bs: ['Djeca su danas otišla u školu, hvala Bogu.', 'The children went to school today, thank God.'],
+    sq: ['Fëmijët shkuan sot në shkollë, falë Zotit.', 'The children went to school today, thank God.'],
+    ar: ['Il-wilid raahaw lil-madrasa il-yom, il-hamdulillah.', 'The children went to school today, thank God.'] }],
+  ['f_cooking', 'woman telling a neighbour what she is cooking tonight, cheerful', 3, {
+    so: ['Caawa waxaan karinayaa bariis iyo hilib.', 'Tonight I’m cooking rice and meat.'],
+    bs: ['Večeras pravim pitu.', 'Tonight I’m making pita.'],
+    sq: ['Sonte po gatuaj flija.', 'Tonight I’m cooking flija.'],
+    ar: ['Il-lela da-atbukh timman w marga.', 'Tonight I’m cooking rice and stew.'] }],
+  ['f_water', 'woman complaining to a neighbour, fed up', 3, {
+    so: ['Biyihii weli ma iman. Saddex maalmood.', 'The water still hasn’t come. Three days.'],
+    bs: ['Vode nema od jutros.', 'There’s been no water since this morning.'],
+    sq: ['S’ka ujë që nga mëngjesi.', 'There’s been no water since this morning.'],
+    ar: ['Il-mayy ma ija min is-subuh.', 'The water hasn’t come since this morning.'] }],
+  ['f_wedding', 'woman excitedly telling a friend about a wedding', 3, {
+    so: ['Arooska Faadumo waa toddobaadka dambe!', 'Fadumo’s wedding is next week!'],
+    bs: ['Svadba je iduće subote! Šta ćeš obući?', 'The wedding is next Saturday! What will you wear?'],
+    sq: ['Dasma është të shtunën tjetër! Çka do të veshësh?', 'The wedding is next Saturday! What will you wear?'],
+    ar: ['Il-‘iris il-khamis ij-jaay! Shi-raah tilbisin?', 'The wedding is next Thursday! What will you wear?'] }],
+  ['f_baby', 'woman sharing happy news with a neighbour', 3, {
+    so: ['Deriskayaga ayaa gabar dhashay.', 'Our neighbour had a baby girl.'],
+    bs: ['Komšinica je rodila curicu.', 'The neighbour had a baby girl.'],
+    sq: ['Fqinja lindi një vajzë.', 'The neighbour had a baby girl.'],
+    ar: ['Jaaratna jaabat binit.', 'Our neighbour had a baby girl.'] }],
+  ['f_flour', 'woman grumbling about prices, shaking her head', 3, {
+    so: ['Burku aad buu qaali u noqday.', 'Flour has got very expensive.'],
+    bs: ['Brašno je opet poskupjelo.', 'Flour has gone up again.'],
+    sq: ['Mielli u shtrenjtua prapë.', 'Flour has gone up again.'],
+    ar: ['It-taheen ghala marra lukh.', 'Flour has gone up again.'] }],
+  ['f_clinic', 'woman telling a neighbour about her morning, tired', 3, {
+    so: ['Isbitaalka saf dheer baa yiil subaxdii oo dhan.', 'There was a long queue at the clinic all morning.'],
+    bs: ['U ambulanti sam čekala cijelo jutro.', 'I waited at the clinic all morning.'],
+    sq: ['Prita në ambulancë gjithë mëngjesin.', 'I waited at the clinic all morning.'],
+    ar: ['Intidharit bil-mustawsaf is-subuh kulla.', 'I waited at the clinic all morning.'] }],
+  ['f_sister', 'woman telling a neighbour her sister is visiting, glad', 3, {
+    so: ['Walaashay ayaa berri noo imanaysa.', 'My sister is coming to see us tomorrow.'],
+    bs: ['Sestra mi dolazi sutra iz Sarajeva.', 'My sister is coming tomorrow from Sarajevo.'],
+    sq: ['Motra më vjen nesër nga Prishtina.', 'My sister is coming tomorrow from Pristina.'],
+    ar: ['Ukhti jaaya baachir min Baghdad.', 'My sister is coming tomorrow from Baghdad.'] }],
+  ['e_old', 'old man reminiscing to a friend, slow, wistful', 3, {
+    so: ['Waagii hore, noloshu way ka fududayd.', 'In the old days, life was easier.'],
+    bs: ['Prije rata je bilo bolje, vjeruj mi.', 'It was better before the war, believe me.'],
+    sq: ['Më parë ishte më mirë, besomë.', 'It was better before, believe me.'],
+    ar: ['Zamaan chaanat id-dinya ahsan, sadgni.', 'Back then life was better, believe me.'] }],
+  ['e_back', 'old man complaining about his aches, slow', 3, {
+    so: ['Dhabarkaygu wuu i xanuunayaa maalintii oo dhan.', 'My back has hurt all day.'],
+    bs: ['Leđa me bole od jutros.', 'My back has hurt since this morning.'],
+    sq: ['Më dhemb shpina që nga mëngjesi.', 'My back has hurt since this morning.'],
+    ar: ['Dhahri da-yoja‘ni min is-subuh.', 'My back has hurt since this morning.'] }],
+  ['e_young', 'old man grumbling about young people, shaking his head', 3, {
+    so: ['Dhallinyarada maanta ma dhegeystaan.', 'Young people today don’t listen.'],
+    bs: ['Ova današnja omladina nikog ne sluša.', 'Young people today don’t listen to anyone.'],
+    sq: ['Të rinjtë e sotëm nuk dëgjojnë askënd.', 'Young people today don’t listen to anyone.'],
+    ar: ['Shabaab hal-yom ma yisma‘un kalaam ahad.', 'Young people today don’t listen to anyone.'] }],
+  ['e_prayer', 'old man telling his friends it is time to pray, calm', 3, {
+    so: ['Waa waqtigii salaadda. Aan tagno.', 'It’s time for prayer. Let’s go.'],
+    bs: ['Ezan je. Idem u džamiju.', 'That’s the call to prayer. I’m going to the mosque.'],
+    sq: ['Po thërret ezani. Po shkoj në xhami.', 'That’s the call to prayer. I’m going to the mosque.'],
+    ar: ['Hadha il-adhaan. Khalli nruuh nsalli.', 'That’s the call to prayer. Let’s go and pray.'] }],
+];
+/** The replies a listener gives, in a man's and a woman's voice: [how, [words, meaning] by language]. */
+const REPLIES = [
+  ['surprised, “really?”', 1.2, {
+    so: ['Run miyaa?', 'Really?'], bs: ['Stvarno?', 'Really?'], sq: ['Vërtet?', 'Really?'], ar: ['Sudug?', 'Really?'] }],
+  ['agreeing, nodding', 1.5, {
+    so: ['Haa, haa. Run baad sheegtay.', 'Yes, yes. That’s true.'], bs: ['Tako je, tako je.', 'That’s right, that’s right.'],
+    sq: ['Ashtu është, ashtu.', 'That’s how it is.'], ar: ['Ee, sahh, sahh.', 'Yes, right, right.'] }],
+  ['hopeful, a sigh', 1.2, {
+    so: ['Inshallah.', 'God willing.'], bs: ['Ako Bog da.', 'God willing.'], sq: ['Në dashtë Zoti.', 'God willing.'], ar: ['Inshallah.', 'God willing.'] }],
+  ['amazed, “no way!”', 1.2, {
+    so: ['Maya! Ha i sheegin!', 'No! You don’t say!'], bs: ['Ma, nemoj!', 'No way!'], sq: ['Mos e thuaj!', 'You don’t say!'], ar: ['La, walla?', 'No, really?'] }],
+];
+/** Chat remark topics by voice, and how many replies there are (for game.civVoice). */
+export const CHAT_TOPICS = { m: [], f: [], e: [] };
+export const REPLY_COUNT = REPLIES.length;
+for (const [topic, how, sec, words] of CHAT) {
+  CHAT_TOPICS[topic[0]].push(topic);
+  for (const [lang, [text, en]] of Object.entries(words)) {
+    SOUNDS.push({ id: `civ_chat_${topic}_${lang}`, sec, voice: true, civ: true, since: '0.81.0', en, prompt: `${how}, speaking ${CIV_LANGS[lang]}: "${text}", outdoors, a city street` });
+  }
+}
+REPLIES.forEach(([how, sec, words], k) => {
+  for (const [sex, who] of [['m', 'man'], ['f', 'woman']]) {
+    for (const [lang, [text, en]] of Object.entries(words)) {
+      SOUNDS.push({ id: `civ_reply_${'abcd'[k]}_${sex}_${lang}`, sec, voice: true, civ: true, since: '0.81.0', en, prompt: `${who} answering a neighbour in conversation, ${how}, speaking ${CIV_LANGS[lang]}: "${text}", outdoors, a city street` });
+    }
+  }
+});
+
 // ---- 0.75.1: the bearing to a contact, called on the intercom after "Contact front!", every 5°
 // (0 north, clockwise), spoken the radio way, digit by digit ----
 const DIGITS = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'niner'];

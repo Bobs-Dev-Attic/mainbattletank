@@ -78,8 +78,48 @@ language rather than the exact words.
 | Albanian | *A ke dëgjuar? Prapë s’ka rrymë.* (Have you heard? No electricity again.) | *Fëmijët janë mirë, falë Zotit.* (The children are well, thank God.) |
 | Arabic | *Shlonak? Is-suq il-yom ghali kulish.* (How are you? The market's very dear today.) | *Il-wilid zeinin, il-hamdulillah.* (The children are fine, thank God.) |
 
-Ordinary talk works best: more takes, different subjects (bread, water, a wedding, the heat,
-someone's cousin), so a street of people doesn't repeat itself.
+Ordinary talk works best: more takes, so a street of people doesn't repeat itself. The
+chit-chat below gives them things to talk about.
+
+### Chit-chat (`civ_chat_*`, `civ_reply_*`): people talking in the street, 1–3 s
+
+People in a little group take turns: one makes a remark of their own, and the next often answers
+it with a short reply. Each remark is for one kind of voice (men's, women's, an old man's), on
+the everyday things neighbours talk about. The meaning is the same in every language, except where
+the place changes it (the heat in Mogadishu and Iraq, the cold in the Balkans; where the cousin
+sends money from). Until a line has a recording, the plain chatter line above is said in its place.
+
+| id (+ `_so` `_bs` `_sq` `_ar`) | Who | Somali | Bosnian | Albanian | Iraqi Arabic | Meaning |
+|---|---|---|---|---|---|---|
+| `civ_chat_m_market_` | a man, grumbling to a neighbour about prices, casual | *Suuqa maanta qiimuhu aad buu u sarreeyaa.* | *Na pijaci je danas sve skupo.* | *Në treg sot çdo gjë është shtrenjtë.* | *Is-suq il-yom kullshi ghali.* | Prices at the market are very high today. / Everything at the market is expensive today. |
+| `civ_chat_m_power_` | a man, complaining to a neighbour, weary | *Korontadii mar kale way go’day.* | *Opet nema struje. Treći put ove sedmice.* | *Prapë nuk ka rrymë. Për të tretën herë këtë javë.* | *Il-kahraba ingita‘at marra lukh.* | The electricity is off again. / No power again. Third time this week. |
+| `civ_chat_m_football_` | a man, talking about last night’s football match, animated | *Ciyaarta xalay ma daawatay? Waa nala badiyay.* | *Jesi gledao utakmicu sinoć? Izgubili smo.* | *A e pe ndeshjen mbrëmë? Humbëm.* | *Shifit il-mubaraat il-barha? Khsarna.* | Did you watch the match last night? We lost. |
+| `civ_chat_m_car_` | a man, telling a friend about his car, exasperated | *Gaarigaygu ma shidmayo. Baytariga mar kale.* | *Auto mi opet neće da upali. Akumulator.* | *Vetura nuk po ndizet prapë. Bateria.* | *Is-sayyara ma da-tishtighil. Il-batri marra lukh.* | My car won’t start. The battery again. / My car won’t start again. The battery. / The car won’t start again. The battery. / The car won’t start. The battery again. |
+| `civ_chat_m_work_` | a man, telling a friend there is no work, tired | *Shaqo ma jirto. Maalin walba waan raadiyaa.* | *Nema posla. Svaki dan tražim.* | *S’ka punë. Çdo ditë kërkoj.* | *Maku shughul. Kull yom adawwur.* | There’s no work. I look every day. |
+| `civ_chat_m_weather_` | a man, remarking on the weather to a neighbour, casual | *Kulaylka maanta wuu ka badan yahay shalay.* | *Hladno je jutros. Zima dolazi.* | *Bën ftohtë sot në mëngjes. Po vjen dimri.* | *Il-yom il-harr akthar min il-baarha.* | It’s hotter today than yesterday. / It’s cold this morning. Winter is coming. |
+| `civ_chat_m_cousin_` | a man, sharing news with a friend, pleased | *Ina adeerkay ayaa lacag nooga soo diray Maraykanka.* | *Brat od tetke mi je poslao pare iz Njemačke.* | *Kushëriri më dërgoi pare nga Gjermania.* | *Ibn ‘ammi dazz-li flus min Amrika.* | My cousin sent us money from America. / My cousin sent me money from Germany. / My cousin sent me money from America. |
+| `civ_chat_m_soldiers_` | a man, muttering to a friend about the soldiers, wary, low voice | *Askartan mar walba halkan way joogaan.* | *Opet ti vojnici. Svaki dan prolaze.* | *Prapë këta ushtarë. Çdo ditë kalojnë.* | *Hal-jinood kull yom ymurrun minnaa.* | These soldiers are always here. / Those soldiers again. They come through every day. / These soldiers again. They pass every day. / These soldiers come by here every day. |
+| `civ_chat_f_children_` | a woman, chatting with a neighbour about her children, warm | *Carruurtu maanta dugsiga way tageen, Ilaah mahadii.* | *Djeca su danas otišla u školu, hvala Bogu.* | *Fëmijët shkuan sot në shkollë, falë Zotit.* | *Il-wilid raahaw lil-madrasa il-yom, il-hamdulillah.* | The children went to school today, thank God. |
+| `civ_chat_f_cooking_` | a woman, telling a neighbour what she is cooking tonight, cheerful | *Caawa waxaan karinayaa bariis iyo hilib.* | *Večeras pravim pitu.* | *Sonte po gatuaj flija.* | *Il-lela da-atbukh timman w marga.* | Tonight I’m cooking rice and meat. / Tonight I’m making pita. / Tonight I’m cooking flija. / Tonight I’m cooking rice and stew. |
+| `civ_chat_f_water_` | a woman, complaining to a neighbour, fed up | *Biyihii weli ma iman. Saddex maalmood.* | *Vode nema od jutros.* | *S’ka ujë që nga mëngjesi.* | *Il-mayy ma ija min is-subuh.* | The water still hasn’t come. Three days. / There’s been no water since this morning. / The water hasn’t come since this morning. |
+| `civ_chat_f_wedding_` | a woman, excitedly telling a friend about a wedding | *Arooska Faadumo waa toddobaadka dambe!* | *Svadba je iduće subote! Šta ćeš obući?* | *Dasma është të shtunën tjetër! Çka do të veshësh?* | *Il-‘iris il-khamis ij-jaay! Shi-raah tilbisin?* | Fadumo’s wedding is next week! / The wedding is next Saturday! What will you wear? / The wedding is next Thursday! What will you wear? |
+| `civ_chat_f_baby_` | a woman, sharing happy news with a neighbour | *Deriskayaga ayaa gabar dhashay.* | *Komšinica je rodila curicu.* | *Fqinja lindi një vajzë.* | *Jaaratna jaabat binit.* | Our neighbour had a baby girl. / The neighbour had a baby girl. |
+| `civ_chat_f_flour_` | a woman, grumbling about prices, shaking her head | *Burku aad buu qaali u noqday.* | *Brašno je opet poskupjelo.* | *Mielli u shtrenjtua prapë.* | *It-taheen ghala marra lukh.* | Flour has got very expensive. / Flour has gone up again. |
+| `civ_chat_f_clinic_` | a woman, telling a neighbour about her morning, tired | *Isbitaalka saf dheer baa yiil subaxdii oo dhan.* | *U ambulanti sam čekala cijelo jutro.* | *Prita në ambulancë gjithë mëngjesin.* | *Intidharit bil-mustawsaf is-subuh kulla.* | There was a long queue at the clinic all morning. / I waited at the clinic all morning. |
+| `civ_chat_f_sister_` | a woman, telling a neighbour her sister is visiting, glad | *Walaashay ayaa berri noo imanaysa.* | *Sestra mi dolazi sutra iz Sarajeva.* | *Motra më vjen nesër nga Prishtina.* | *Ukhti jaaya baachir min Baghdad.* | My sister is coming to see us tomorrow. / My sister is coming tomorrow from Sarajevo. / My sister is coming tomorrow from Pristina. / My sister is coming tomorrow from Baghdad. |
+| `civ_chat_e_old_` | an old man, reminiscing to a friend, slow, wistful | *Waagii hore, noloshu way ka fududayd.* | *Prije rata je bilo bolje, vjeruj mi.* | *Më parë ishte më mirë, besomë.* | *Zamaan chaanat id-dinya ahsan, sadgni.* | In the old days, life was easier. / It was better before the war, believe me. / It was better before, believe me. / Back then life was better, believe me. |
+| `civ_chat_e_back_` | an old man, complaining about his aches, slow | *Dhabarkaygu wuu i xanuunayaa maalintii oo dhan.* | *Leđa me bole od jutros.* | *Më dhemb shpina që nga mëngjesi.* | *Dhahri da-yoja‘ni min is-subuh.* | My back has hurt all day. / My back has hurt since this morning. |
+| `civ_chat_e_young_` | an old man, grumbling about young people, shaking his head | *Dhallinyarada maanta ma dhegeystaan.* | *Ova današnja omladina nikog ne sluša.* | *Të rinjtë e sotëm nuk dëgjojnë askënd.* | *Shabaab hal-yom ma yisma‘un kalaam ahad.* | Young people today don’t listen. / Young people today don’t listen to anyone. |
+| `civ_chat_e_prayer_` | an old man, telling his friends it is time to pray, calm | *Waa waqtigii salaadda. Aan tagno.* | *Ezan je. Idem u džamiju.* | *Po thërret ezani. Po shkoj në xhami.* | *Hadha il-adhaan. Khalli nruuh nsalli.* | It’s time for prayer. Let’s go. / That’s the call to prayer. I’m going to the mosque. / That’s the call to prayer. Let’s go and pray. |
+
+The replies, each in a man's voice (`_m_`) and a woman's (`_f_`):
+
+| id (+ `m_` or `f_`, + language) | How | Somali | Bosnian | Albanian | Iraqi Arabic | Meaning |
+|---|---|---|---|---|---|---|
+| `civ_reply_a_` | surprised, “really?” | *Run miyaa?* | *Stvarno?* | *Vërtet?* | *Sudug?* | Really? |
+| `civ_reply_b_` | agreeing, nodding | *Haa, haa. Run baad sheegtay.* | *Tako je, tako je.* | *Ashtu është, ashtu.* | *Ee, sahh, sahh.* | Yes, yes. That’s true. / That’s right, that’s right. / That’s how it is. / Yes, right, right. |
+| `civ_reply_c_` | hopeful, a sigh | *Inshallah.* | *Ako Bog da.* | *Në dashtë Zoti.* | *Inshallah.* | God willing. |
+| `civ_reply_d_` | amazed, “no way!” | *Maya! Ha i sheegin!* | *Ma, nemoj!* | *Mos e thuaj!* | *La, walla?* | No! You don’t say! / No way! / You don’t say! / No, really? |
 
 ### The rest
 
@@ -94,7 +134,8 @@ someone's cousin), so a street of people doesn't repeat itself.
 | `civ_god_` | someone crouched, praying as the shells land | *Ilaahow! Ilaahow naga badbaadi!* | *Bože moj! Bože, sačuvaj!* | *O Zot! O Zot i madh!* | *Ya Allah! Ya Rabb!* | Oh God! God save us! |
 | `civ_elder_` | an old man muttering as the tank goes by | *Dagaal mar kale…* | *Opet rat… opet.* | *Përsëri luftë…* | *Harb marra thanya…* | War again… |
 
-So, 14 wordless sounds and 40 spoken lines (10 lines in 4 languages): 54 in all. The ones heard
+So, 14 wordless sounds and 40 spoken lines (10 lines in 4 languages), and the chit-chat: 20
+remarks and 4 replies in two voices, 112 lines in the 4 languages. The ones heard
 most are the screams, the laughs, `civ_kids_*`, `civ_chatter_*` and `civ_run_*`: start there,
 with Somali, since Mogadishu is where the crowds are.
 
