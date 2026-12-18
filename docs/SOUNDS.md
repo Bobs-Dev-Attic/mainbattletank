@@ -224,9 +224,9 @@ is still what plays for the old use, but the new weapon only sounds like it unti
 | `civ_chat_m_power_bs` | 0.81.0 | nothing (silent, the words show on screen) | needs a recording |
 | `civ_chat_m_power_so` | 0.81.0 | nothing (silent, the words show on screen) | needs a recording |
 | `civ_chat_m_market_ar` | 0.81.0 | nothing (silent, the words show on screen) | ✅ recorded |
-| `civ_chat_m_market_sq` | 0.81.0 | nothing (silent, the words show on screen) | needs a recording |
+| `civ_chat_m_market_sq` | 0.81.0 | nothing (silent, the words show on screen) | ✅ recorded |
 | `civ_chat_m_market_bs` | 0.81.0 | nothing (silent, the words show on screen) | ✅ recorded |
-| `civ_chat_m_market_so` | 0.81.0 | nothing (silent, the words show on screen) | needs a recording |
+| `civ_chat_m_market_so` | 0.81.0 | nothing (silent, the words show on screen) | ✅ recorded |
 | `vo_check_fire_pow` | 0.76.0 | nothing (silent, the words show on screen) | ✅ recorded |
 | `vo_enemy_surrender` | 0.76.0 | nothing (silent, the words show on screen) | ✅ recorded |
 | `vo_enemy_surrender_vehicle` | 0.76.0 | nothing (silent, the words show on screen) | ✅ recorded |
@@ -632,9 +632,9 @@ is still what plays for the old use, but the new weapon only sounds like it unti
 | `civ_elder_bs` | voice | 2.5 s | ✅ civ_elder_bs_01.mp3, civ_elder_bs_02.mp3, civ_elder_bs_03.mp3, civ_elder_bs_04.mp3, civ_elder_bs_05.mp3 | old man muttering wearily to himself as soldiers go by, speaking Bosnian: "Opet rat… opet.", outdoors, a city street |
 | `civ_elder_sq` | voice | 2.5 s | ✅ civ_elder_sq_01.mp3, civ_elder_sq_02.mp3, civ_elder_sq_03.mp3, civ_elder_sq_04.mp3, civ_elder_sq_05.mp3 | old man muttering wearily to himself as soldiers go by, speaking Albanian: "Përsëri luftë…", outdoors, a city street |
 | `civ_elder_ar` | voice | 2.5 s | ✅ civ_elder_ar_01.mp3, civ_elder_ar_02.mp3, civ_elder_ar_03.mp3, civ_elder_ar_04.mp3, civ_elder_ar_05.mp3 | old man muttering wearily to himself as soldiers go by, speaking Iraqi Arabic: "Harb marra thanya…", outdoors, a city street |
-| `civ_chat_m_market_so` | voice | 3 s | placeholder | man grumbling to a neighbour about prices, casual, speaking Somali: "Suuqa maanta qiimuhu aad buu u sarreeyaa.", outdoors, a city street |
+| `civ_chat_m_market_so` | voice | 3 s | ✅ civ_chat_m_market_so_01.mp3, civ_chat_m_market_so_02.mp3, civ_chat_m_market_so_03.mp3, civ_chat_m_market_so_04.mp3, civ_chat_m_market_so_05.mp3 | man grumbling to a neighbour about prices, casual, speaking Somali: "Suuqa maanta qiimuhu aad buu u sarreeyaa.", outdoors, a city street |
 | `civ_chat_m_market_bs` | voice | 3 s | ✅ civ_chat_m_market_bs_01.mp3, civ_chat_m_market_bs_02.mp3, civ_chat_m_market_bs_03.mp3, civ_chat_m_market_bs_04.mp3, civ_chat_m_market_bs_05.mp3 | man grumbling to a neighbour about prices, casual, speaking Bosnian: "Na pijaci je danas sve skupo.", outdoors, a city street |
-| `civ_chat_m_market_sq` | voice | 3 s | placeholder | man grumbling to a neighbour about prices, casual, speaking Albanian: "Në treg sot çdo gjë është shtrenjtë.", outdoors, a city street |
+| `civ_chat_m_market_sq` | voice | 3 s | ✅ civ_chat_m_market_sq_01.mp3, civ_chat_m_market_sq_02.mp3, civ_chat_m_market_sq_03.mp3, civ_chat_m_market_sq_04.mp3, civ_chat_m_market_sq_05.mp3 | man grumbling to a neighbour about prices, casual, speaking Albanian: "Në treg sot çdo gjë është shtrenjtë.", outdoors, a city street |
 | `civ_chat_m_market_ar` | voice | 3 s | ✅ civ_chat_m_market_ar_01.mp3, civ_chat_m_market_ar_02.mp3, civ_chat_m_market_ar_03.mp3, civ_chat_m_market_ar_04.mp3, civ_chat_m_market_ar_05.mp3 | man grumbling to a neighbour about prices, casual, speaking Iraqi Arabic: "Is-suq il-yom kullshi ghali.", outdoors, a city street |
 | `civ_chat_m_power_so` | voice | 3 s | placeholder | man complaining to a neighbour, weary, speaking Somali: "Korontadii mar kale way go’day.", outdoors, a city street |
 | `civ_chat_m_power_bs` | voice | 3 s | placeholder | man complaining to a neighbour, weary, speaking Bosnian: "Opet nema struje. Treći put ove sedmice.", outdoors, a city street |
