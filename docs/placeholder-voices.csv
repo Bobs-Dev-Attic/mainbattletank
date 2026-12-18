@@ -32,7 +32,6 @@ civ_chat_m_football_ar,"man talking about last night’s football match, animate
 civ_chat_m_car_so,"man telling a friend about his car, exasperated",Gaarigaygu ma shidmayo. Baytariga mar kale.,Somali,"outdoors, a city street",My car won’t start. The battery again.,2.7
 civ_chat_m_car_bs,"man telling a friend about his car, exasperated",Auto mi opet neće da upali. Akumulator.,Bosnian,"outdoors, a city street",My car won’t start again. The battery.,3.0
 civ_chat_m_car_sq,"man telling a friend about his car, exasperated",Vetura nuk po ndizet prapë. Bateria.,Albanian,"outdoors, a city street",The car won’t start again. The battery.,2.7
-civ_chat_m_car_ar,"man telling a friend about his car, exasperated",Is-sayyara ma da-tishtighil. Il-batri marra lukh.,Iraqi Arabic,"outdoors, a city street",The car won’t start. The battery again.,3.0
 civ_chat_m_work_so,"man telling a friend there is no work, tired",Shaqo ma jirto. Maalin walba waan raadiyaa.,Somali,"outdoors, a city street",There’s no work. I look every day.,3.0
 civ_chat_m_work_bs,"man telling a friend there is no work, tired",Nema posla. Svaki dan tražim.,Bosnian,"outdoors, a city street",There’s no work. I look every day.,2.4
 civ_chat_m_work_sq,"man telling a friend there is no work, tired",S’ka punë. Çdo ditë kërkoj.,Albanian,"outdoors, a city street",There’s no work. I look every day.,2.4
@@ -49,7 +48,6 @@ civ_chat_m_soldiers_so,"man muttering to a friend about the soldiers, wary, low 
 civ_chat_m_soldiers_bs,"man muttering to a friend about the soldiers, wary, low voice",Opet ti vojnici. Svaki dan prolaze.,Bosnian,"outdoors, a city street",Those soldiers again. They come through every day.,2.7
 civ_chat_m_soldiers_sq,"man muttering to a friend about the soldiers, wary, low voice",Prapë këta ushtarë. Çdo ditë kalojnë.,Albanian,"outdoors, a city street",These soldiers again. They pass every day.,2.7
 civ_chat_m_soldiers_ar,"man muttering to a friend about the soldiers, wary, low voice",Hal-jinood kull yom ymurrun minnaa.,Iraqi Arabic,"outdoors, a city street",These soldiers come by here every day.,2.6
-civ_chat_f_wedding_sq,woman excitedly telling a friend about a wedding,Dasma është të shtunën tjetër! Çka do të veshësh?,Albanian,"outdoors, a city street",The wedding is next Saturday! What will you wear?,3.0
 civ_chat_f_baby_sq,woman sharing happy news with a neighbour,Fqinja lindi një vajzë.,Albanian,"outdoors, a city street",The neighbour had a baby girl.,1.9
 civ_chat_f_baby_ar,woman sharing happy news with a neighbour,Jaaratna jaabat binit.,Iraqi Arabic,"outdoors, a city street",Our neighbour had a baby girl.,1.5
 civ_chat_f_flour_so,"woman grumbling about prices, shaking her head",Burku aad buu qaali u noqday.,Somali,"outdoors, a city street",Flour has got very expensive.,2.6
