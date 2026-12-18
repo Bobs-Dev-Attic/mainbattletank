@@ -980,7 +980,29 @@ export class Soldier {
       const d = Math.hypot(u.st.x - this.x, u.st.z - this.z);
       if (d < bd && g.seen(u, d, this.side, reach) && lineOfSight(this.ex, this.ey, this.ez, u.st.x, u.st.y + 1.5, u.st.z) && !g.smoke.blocks(this.x, this.z, u.st.x, u.st.z)) { best = u; bd = d; }
     }
+    // an enemy soldier, for a rifle or a machine gun, if one is closer than the nearest vehicle
+    // (ours on foot against theirs; an RPG is kept for vehicles)
+    if (!this.rpg && (this.side === 'red' || this.side === 'blue')) {
+      const foe = this.side === 'red' ? 'blue' : 'red', far = Math.min(this.mg ? 550 : 350, best ? bd * 0.8 : 1e9);
+      let bs = null, bsd = far;
+      for (const o of g.soldiers) {
+        if (!o.alive || o.side !== foe || o.inert) continue;
+        const d = Math.hypot(o.x - this.x, o.z - this.z);
+        if (d >= bsd) continue;
+        // lying flat a long way off, or in smoke, he can't be made out
+        if (d > 120 && LYING.has(o.state)) continue;
+        if (g.smoke.blocks(this.x, this.z, o.x, o.z) || !lineOfSight(this.ex, this.ey, this.ez, o.x, o.cy + 0.3, o.z)) continue;
+        bs = o; bsd = d;
+      }
+      if (bs) best = bs.mark;
+    }
     this.target = best;
+  }
+
+  /** This soldier as something to aim at: { alive, st: { x, y, z } }, aimed at the chest. */
+  get mark() {
+    const s = this;
+    return (this._mark ||= { soldier: s, side: s.side, get alive() { return s.alive && (s.side === 'red' || s.side === 'blue'); }, st: { get x() { return s.x; }, get y() { return s.cy - 1.2; }, get z() { return s.z; } } });
   }
 
   seekCover(exclude) {
