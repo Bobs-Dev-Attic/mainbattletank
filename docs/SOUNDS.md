@@ -109,7 +109,7 @@ is still what plays for the old use, but the new weapon only sounds like it unti
 | `vo_avlb_coming` | 0.75.0 | nothing (silent, the words show on screen) | ✅ recorded |
 | `bridge_clank` | 0.75.0 | nothing | ✅ recorded |
 | `avlb_launch` | 0.75.0 | nothing | ✅ recorded |
-| `demolition` | 0.74.0 | `explosion_big` | needs a recording |
+| `demolition` | 0.74.0 | `explosion_big` | ✅ recorded |
 | `fuse_hiss` | 0.74.0 | nothing | needs a recording |
 | `vo_charge_set` | 0.74.0 | nothing (silent, the words show on screen) | ✅ recorded |
 | `vo_sappers` | 0.74.0 | nothing (silent, the words show on screen) | ✅ recorded |
@@ -405,7 +405,7 @@ is still what plays for the old use, but the new weapon only sounds like it unti
 | `vo_sappers` | voice | 2.5 s | ✅ vo_sappers_01.mp3, vo_sappers_02.mp3, vo_sappers_03.mp3, vo_sappers_04.mp3, vo_sappers_05.mp3 | male soldier on military radio, urgent: "Sappers on the bridge! They're going to blow it!", radio filter |
 | `vo_charge_set` | voice | 2.5 s | ✅ vo_charge_set_01.mp3, vo_charge_set_02.mp3, vo_charge_set_03.mp3, vo_charge_set_04.mp3, vo_charge_set_05.mp3 | male soldier on military radio, alarmed: "Charge is set on the bridge! Hit it, or get clear!", radio filter |
 | `fuse_hiss` | one-shot | 2 s | placeholder | a demolition time fuse lit: a sharp click and pop, then a fizzing, sputtering hiss of burning safety fuse, close, outdoors |
-| `demolition` | one-shot | 6 s | placeholder | a large demolition charge detonating on a stone bridge, an enormous sharp blast and concussion, masonry blown apart, heavy stones raining down into a river, long echo down a valley |
+| `demolition` | one-shot | 6 s | ✅ demolition_01.mp3, demolition_02.mp3, demolition_03.mp3, demolition_04.mp3, demolition_05.mp3 | a large demolition charge detonating on a stone bridge, an enormous sharp blast and concussion, masonry blown apart, heavy stones raining down into a river, long echo down a valley |
 | `avlb_launch` | one-shot | 6 s | ✅ avlb_launch_01.mp3, avlb_launch_02.mp3, avlb_launch_03.mp3, avlb_launch_04.mp3, avlb_launch_05.mp3 | an armoured bridge-launching vehicle unfolding its scissor bridge: a loud hydraulic whine rising and falling, heavy steel hinges groaning, chains and clanks, diesel engine idling under it, outdoors, close |
 | `bridge_clank` | one-shot | 2 s | ✅ bridge_clank_01.mp3, bridge_clank_02.mp3, bridge_clank_03.mp3, bridge_clank_04.mp3, bridge_clank_05.mp3 | a huge steel military bridge section set down onto stone, a deep heavy metallic clang and thud, a rattle of steel, short ring, outdoors, close |
 | `vo_avlb_coming` | voice | 3 s | ✅ vo_avlb_coming_01.mp3, vo_avlb_coming_02.mp3, vo_avlb_coming_03.mp3, vo_avlb_coming_04.mp3, vo_avlb_coming_05.mp3 | male soldier on military radio: "Bridge layer coming up the road behind you. Keep their heads down!", radio filter |
