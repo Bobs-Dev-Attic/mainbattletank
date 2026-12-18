@@ -32,8 +32,8 @@ import { EnemyMorale, waveFlag } from './enemymorale.js';
 import { Avlbs } from './avlb.js';
 import { TownLife } from './townlife.js';
 import { BridgeFX } from './bridgefx.js';
-import { HUES, stepThermal, hueOf, isNV } from './thermal.js';
-import { NightPass } from './nightvision.js';
+import { HUES, stepThermal, hueOf } from './thermal.js';
+import { HeatMapPass } from './heatmap.js';
 import { HeatPass } from './heat.js';
 import { Devils } from './devils.js';
 import { Trains } from './railway.js';
@@ -1939,37 +1939,41 @@ export class Game {
     const c = this.crew;
     const sight = c && c.thermal && c.view === 'inside' && (c.station === 'gunner' || c.station === 'commander');
     const el = this.renderer.domElement;
-    const want = sight && !isNV(c) && !hueOf(c).palette ? 'grayscale(1) contrast(1.25)' : '';
+    const want = sight && !hueOf(c).palette ? 'grayscale(1) contrast(1.25)' : '';
     if (el.style.filter !== want) el.style.filter = want;
     // heat haze and mirage: a hot desert day (the scene goes through a texture to get them)
     const low = sight || settings().quality === 'low';
     const heat = low ? 0 : (this.world.T.heat || 0) * (this.weather ? this.weather.heat || 0 : 1);
     const devs = low ? [] : this.devils.shimmer();
-    if (sight && isNV(c)) (this.nightPass ||= new NightPass(this.renderer)).render(this.world.scene, this.camera, hueOf(c), hueOf(c).gain * (this.weather && this.weather.night ? 8 : 0.22), performance.now() / 1000);
-    else if (sight) this.drawThermal(this.camera);
+    if (sight) this.drawThermal(this.camera);
     else if (heat > 0 || devs.length) (this.heatPass ||= new HeatPass(this.renderer, settings().quality)).render(this.world.scene, this.camera, performance.now() / 1000, heat, devs);
     else this.renderer.render(this.world.scene, this.camera);
     this.bombcam.render(this.renderer);
   }
 
-  /** A flat material for a body at temperature t (0 cold .. 1 hottest), for the heat map: the
-   *  grey it must be for the palette (nightvision.js) to colour it at t. Twelve levels, cached. */
+  /** A material for a body at temperature t (0 cold .. 1 hottest), for the heat map: about the
+   *  grey it must be for the palette (heatmap.js) to colour it at t. Twelve levels, cached. */
   temp(t) {
     const i = Math.max(0, Math.min(11, Math.round(t * 11))), m = (this.TEMPS ||= [])[i];
     if (m) return m;
-    return (this.TEMPS[i] = new THREE.MeshBasicMaterial({ color: new THREE.Color().setRGB(...Array(3).fill(Math.pow(i / 11 / 1.1, 1 / 0.65)).map((v) => Math.min(1, v))) }));
+    // (mostly its own glow, with a little of the light on it, so a hot body shows its shape: the
+    // sunlit side and the engine deck a shade hotter than the rest)
+    const g = Math.min(1, Math.pow(i / 11 / 1.1, 1 / 0.65));
+    return (this.TEMPS[i] = new THREE.MeshLambertMaterial({ emissive: new THREE.Color().setRGB(g * 0.8, g * 0.8, g * 0.8), color: new THREE.Color().setRGB(g * 0.45, g * 0.45, g * 0.45) }));
   }
 
   /** The scene as a thermal sight sees it, from cam (the sights, and the bomb cam's seeker). */
   drawThermal(cam) {
-    // thermal: anything warm glows white (or green, or blue); the cold desert stays dark
+    // thermal: anything warm glows white (or orange and yellow on the heat map); the cold desert stays dark
     const pal = !!hueOf(this.crew).palette;
     const hue = hueOf(this.crew).mode === 'thermal' ? hueOf(this.crew) : HUES[0]; // (the bomb's seeker is always the heat picture)
     this.HOT.color.set(hue.hot); this.WARM.color.set(hue.warm);
     const saved = [], lights = [this.world.hemi.color.getHex(), this.world.sun.color.getHex()];
     this.world.hemi.color.set(hue.light); this.world.sun.color.set(hue.light);
     const swap = (mesh, mat) => { saved.push([mesh, mesh.material]); mesh.material = mat; };
+    const dark = []; // (headlight beams and glare are light, not heat: the sight doesn't see them)
     for (const u of this.units) {
+      if (u.lights && u.lights.visible) { dark.push(u.lights); u.lights.visible = false; }
       if (u === this.player) continue;
       // a wreck stays hot while it burns, then cools
       const mat = pal ? this.temp(u.alive ? 0.72 + 0.2 * Math.min(1, Math.abs(u.st.speed) / 12) : 0.72 - 0.42 * Math.min(1, (this.time - (u.deadAt ?? -1e9)) / 90))
@@ -1990,12 +1994,14 @@ export class Game {
     const keep = [W.hemi.intensity, W.sun.intensity, sc.background, sc.fog.color.getHex(), sc.fog.near, sc.fog.far];
     // at night the sight sees as well as by day: the picture is the heat, not the light
     if (this.weather && this.weather.night) { W.hemi.intensity = W.T.hemi[2]; W.sun.intensity = W.T.sun[1]; }
-    W.hemi.intensity *= 0.28; W.sun.intensity *= 0.12; W.sky.visible = false;
+    // (the heat map lifts the cool ground into the violet of its ramp, the sun's warmth on each
+    // slope giving it relief; the sky stays the coldest thing in the picture)
+    W.hemi.intensity *= pal ? 0.48 : 0.28; W.sun.intensity *= pal ? 0.45 : 0.12; W.sky.visible = false;
     sc.background = (this.THERMAL_SKY ||= new THREE.Color()).set(hue.bg); sc.fog.color.set(hue.fog);
     sc.fog.near *= 2; sc.fog.far *= ((this.weather && this.weather.thermalFar) || 1.8) * (this.climate ? this.climate.thermal : 1);
     this.effects.smoke.mesh.visible = false;
     this.mist.show(false); // (heat shows through mist)
-    if (hue.palette) (this.nightPass ||= new NightPass(this.renderer)).palette(() => this.renderer.render(sc, cam));
+    if (hue.palette) (this.heatMap ||= new HeatMapPass(this.renderer)).render(() => this.renderer.render(sc, cam), performance.now() / 1000);
     else this.renderer.render(sc, cam);
     this.effects.smoke.mesh.visible = true;
     this.mist.show(true);
@@ -2003,6 +2009,7 @@ export class Game {
     sc.fog.near = keep[4]; sc.fog.far = keep[5];
     W.hemi.color.setHex(lights[0]); W.sun.color.setHex(lights[1]);
     for (const [m, mat] of saved) m.material = mat;
+    for (const l of dark) l.visible = true;
   }
 
   /** A lost mission: the camera lifts off and circles high over what happened, the tank (what's

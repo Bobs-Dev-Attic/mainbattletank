@@ -40,8 +40,8 @@ export class Hud {
     const inside = c.view === 'inside';
     const s = c.station;
     if (s !== 'squad') {
-      if (inside && s === 'gunner') this.gunnerSight(x, W, H);
-      else if (inside && s === 'commander') this.crowsSight(x, W, H);
+      if (inside && s === 'gunner') { x.save(); this.gunnerSight(x, W, H); x.restore(); }
+      else if (inside && s === 'commander') { x.save(); this.crowsSight(x, W, H); x.restore(); }
       else if (inside && s === 'driver') this.driverView(x, W, H);
       else if (inside && s === 'loader') this.ringSight(x, W, H);
       else this.chaseCue(x, W, H);
@@ -217,6 +217,7 @@ export class Hud {
     const g = this.game, c = g.crew, st = g.player.st;
     const cx = W / 2, cy = H / 2;
     vignette(x, W, H, c.thermal);
+    sightShadow(x, c);
     const col = c.thermal ? hueOf(c).ink : '#ff3a2a';
     x.strokeStyle = col; x.fillStyle = col; x.lineWidth = 1.6;
     // the aiming cross: a gap in the middle, stadia ticks
@@ -247,6 +248,7 @@ export class Hud {
     const g = this.game, c = g.crew;
     const cx = W / 2, cy = H / 2;
     vignette(x, W, H, c.thermal, true);
+    sightShadow(x, c);
     const col = c.thermal ? hueOf(c).ink : '#7dff7a';
     x.strokeStyle = col; x.fillStyle = col; x.lineWidth = 1.4;
     const u = Math.min(W, H) * 0.05;
@@ -402,6 +404,13 @@ export class Hud {
 }
 
 function line(x, a, b, c, d) { x.beginPath(); x.moveTo(a, b); x.lineTo(c, d); x.stroke(); }
+
+/** Through the heat or night sight the marks are drawn in the picture's own hue, so a dark edge
+ *  keeps them readable over bright, hot or green ground. */
+function sightShadow(x, c) {
+  if (!c.thermal) return;
+  x.shadowColor = 'rgba(0,0,0,0.95)'; x.shadowBlur = 4; x.shadowOffsetX = 0; x.shadowOffsetY = 0;
+}
 
 function vignette(x, W, H, thermal, square) {
   const g = x.createRadialGradient(W / 2, H / 2, Math.min(W, H) * (square ? 0.55 : 0.42), W / 2, H / 2, Math.max(W, H) * 0.62);
