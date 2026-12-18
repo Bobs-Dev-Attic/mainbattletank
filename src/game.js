@@ -34,6 +34,7 @@ import { TownLife } from './townlife.js';
 import { BridgeFX } from './bridgefx.js';
 import { stepThermal, hueOf } from './thermal.js';
 import { HeatMapPass } from './heatmap.js';
+import { DriveCalls } from './drivecalls.js';
 import { HeatPass } from './heat.js';
 import { Devils } from './devils.js';
 import { Trains } from './railway.js';
@@ -113,6 +114,7 @@ export class Game {
     this.flares = new Flares(this);
     this.smoke = new Smoke(this);
     this.mines = new Mines(this);
+    this.driveCalls = new DriveCalls(this);
     this.holes = new ShellHoles(this);
     this.wildfire = new Wildfire(this);
     this.dustVeil = new DustVeil();
@@ -177,6 +179,7 @@ export class Game {
     this.flares.clear();
     this.smoke.clouds = [];
     this.mines.clear();
+    this.driveCalls.reset();
     this.holes.clear();
     this.wildfire.clear();
     this.bombcam.reset();
@@ -707,6 +710,7 @@ export class Game {
     this.flares.update(dt);
     this.smoke.update(dt);
     this.mines.update();
+    this.driveCalls.update(dt);
     this.wildfire.update(dt);
     this.bombcam.update(dt);
     this.collisions(dt);

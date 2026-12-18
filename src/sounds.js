@@ -325,6 +325,29 @@ for (let b = 0; b < 360; b += 5) {
   SOUNDS.push({ id: `vo_bearing_${String(b).padStart(3, '0')}`, sec: 1.8, voice: true, since: '0.75.1', prompt: `male US Army tank commander over intercom, urgent and clipped: "Bearing ${bearingWords(b)}!" (said straight after "Contact front!": which way the enemy fire came from, in degrees)` });
 }
 
+// ---- 0.80.0: the commander calling out what's in the way, while the player drives from the
+// gunner's seat (drivecalls.js): kind → [the words, how he says it] ----
+export const HAZARD_LINES = {
+  building: ['Building ahead! Steer clear!', 'sharp warning'],
+  wall: ['Wall ahead! Go round it!', 'sharp warning'],
+  barrier: ['Tank barrier ahead! Find the gap!', 'urgent'],
+  rock: ['Boulder ahead, watch it!', 'quick warning'],
+  deep: ["Deep water ahead! We can't ford that!", 'urgent, alarmed'],
+  ford: ['Water ahead, take it slow.', 'calm, steady'],
+  ice: ['Ice ahead! It may not hold us!', 'worried, urgent'],
+  bridge: ['Bridge ahead, keep her straight.', 'calm, focused'],
+  steep: ['Steep bank ahead!', 'quick warning'],
+  drop: ['Drop-off ahead! Easy!', 'urgent'],
+  mines: ['Mines ahead! Stop!', 'shouting, alarmed'],
+  rails: ['Rail line ahead, slow down!', 'firm'],
+  vehicle: ['Vehicle ahead, watch it!', 'quick warning'],
+  wreck: ['Wreck ahead, go round!', 'firm'],
+  people: ['Civilians ahead! Watch the people!', 'urgent, alarmed'],
+};
+for (const [kind, [words, how]] of Object.entries(HAZARD_LINES)) {
+  SOUNDS.push({ id: `vo_hz_${kind}`, sec: 2, voice: true, since: '0.80.0', prompt: `male US Army tank commander over intercom, ${how}, warning the driver of an obstacle: "${words}"` });
+}
+
 export const SOUND_IDS = new Set(SOUNDS.map((s) => s.id));
 
 /** The recordings present for each sound, from the build's list of files in public/sfx/. */

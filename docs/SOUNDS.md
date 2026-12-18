@@ -4,7 +4,7 @@ Every sound in the game is synthesized as a placeholder until a recording replac
 one, put a file named after its id in `public/sfx/`: `main_gun.mp3` (or `.ogg`, `.wav`, `.flac`,
 `.m4a`). For variety, give several takes as `main_gun_01.mp3`, `main_gun_02.mp3`…: each time the
 sound plays, one is picked at random. Rebuild (or restart `npm run dev`) and the game uses them;
-the menu says how many of the 355 sounds are recordings.
+the menu says how many of the 370 sounds are recordings.
 
 Making them in ComfyUI: the prompts below are starting points for a text-to-audio model (Stable
 Audio Open, for instance). Tips:
@@ -28,6 +28,21 @@ is still what plays for the old use, but the new weapon only sounds like it unti
 
 | id | since | stood in for | status |
 | --- | --- | --- | --- |
+| `vo_hz_people` | 0.80.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_hz_wreck` | 0.80.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_hz_vehicle` | 0.80.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_hz_rails` | 0.80.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_hz_mines` | 0.80.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_hz_drop` | 0.80.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_hz_steep` | 0.80.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_hz_bridge` | 0.80.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_hz_ice` | 0.80.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_hz_ford` | 0.80.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_hz_deep` | 0.80.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_hz_rock` | 0.80.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_hz_barrier` | 0.80.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_hz_wall` | 0.80.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_hz_building` | 0.80.0 | nothing (silent, the words show on screen) | needs a recording |
 | `vo_bearing_355` | 0.75.1 | nothing (silent, the words show on screen) | ✅ recorded |
 | `vo_bearing_350` | 0.75.1 | nothing (silent, the words show on screen) | ✅ recorded |
 | `vo_bearing_345` | 0.75.1 | nothing (silent, the words show on screen) | ✅ recorded |
@@ -541,3 +556,18 @@ is still what plays for the old use, but the new weapon only sounds like it unti
 | `vo_bearing_345` | voice | 1.8 s | ✅ vo_bearing_345_01.mp3, vo_bearing_345_02.mp3, vo_bearing_345_03.mp3, vo_bearing_345_04.mp3, vo_bearing_345_05.mp3 | male US Army tank commander over intercom, urgent and clipped: "Bearing three-four-five!" (said straight after "Contact front!": which way the enemy fire came from, in degrees) |
 | `vo_bearing_350` | voice | 1.8 s | ✅ vo_bearing_350_01.mp3, vo_bearing_350_02.mp3, vo_bearing_350_03.mp3, vo_bearing_350_04.mp3, vo_bearing_350_05.mp3 | male US Army tank commander over intercom, urgent and clipped: "Bearing three-five-zero!" (said straight after "Contact front!": which way the enemy fire came from, in degrees) |
 | `vo_bearing_355` | voice | 1.8 s | ✅ vo_bearing_355_01.mp3, vo_bearing_355_02.mp3, vo_bearing_355_03.mp3, vo_bearing_355_04.mp3, vo_bearing_355_05.mp3 | male US Army tank commander over intercom, urgent and clipped: "Bearing three-five-five!" (said straight after "Contact front!": which way the enemy fire came from, in degrees) |
+| `vo_hz_building` | voice | 2 s | placeholder | male US Army tank commander over intercom, sharp warning, warning the driver of an obstacle: "Building ahead! Steer clear!" |
+| `vo_hz_wall` | voice | 2 s | placeholder | male US Army tank commander over intercom, sharp warning, warning the driver of an obstacle: "Wall ahead! Go round it!" |
+| `vo_hz_barrier` | voice | 2 s | placeholder | male US Army tank commander over intercom, urgent, warning the driver of an obstacle: "Tank barrier ahead! Find the gap!" |
+| `vo_hz_rock` | voice | 2 s | placeholder | male US Army tank commander over intercom, quick warning, warning the driver of an obstacle: "Boulder ahead, watch it!" |
+| `vo_hz_deep` | voice | 2 s | placeholder | male US Army tank commander over intercom, urgent, alarmed, warning the driver of an obstacle: "Deep water ahead! We can't ford that!" |
+| `vo_hz_ford` | voice | 2 s | placeholder | male US Army tank commander over intercom, calm, steady, warning the driver of an obstacle: "Water ahead, take it slow." |
+| `vo_hz_ice` | voice | 2 s | placeholder | male US Army tank commander over intercom, worried, urgent, warning the driver of an obstacle: "Ice ahead! It may not hold us!" |
+| `vo_hz_bridge` | voice | 2 s | placeholder | male US Army tank commander over intercom, calm, focused, warning the driver of an obstacle: "Bridge ahead, keep her straight." |
+| `vo_hz_steep` | voice | 2 s | placeholder | male US Army tank commander over intercom, quick warning, warning the driver of an obstacle: "Steep bank ahead!" |
+| `vo_hz_drop` | voice | 2 s | placeholder | male US Army tank commander over intercom, urgent, warning the driver of an obstacle: "Drop-off ahead! Easy!" |
+| `vo_hz_mines` | voice | 2 s | placeholder | male US Army tank commander over intercom, shouting, alarmed, warning the driver of an obstacle: "Mines ahead! Stop!" |
+| `vo_hz_rails` | voice | 2 s | placeholder | male US Army tank commander over intercom, firm, warning the driver of an obstacle: "Rail line ahead, slow down!" |
+| `vo_hz_vehicle` | voice | 2 s | placeholder | male US Army tank commander over intercom, quick warning, warning the driver of an obstacle: "Vehicle ahead, watch it!" |
+| `vo_hz_wreck` | voice | 2 s | placeholder | male US Army tank commander over intercom, firm, warning the driver of an obstacle: "Wreck ahead, go round!" |
+| `vo_hz_people` | voice | 2 s | placeholder | male US Army tank commander over intercom, urgent, alarmed, warning the driver of an obstacle: "Civilians ahead! Watch the people!" |
