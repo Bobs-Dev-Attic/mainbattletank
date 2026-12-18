@@ -51,9 +51,9 @@ function street(g, x, z, r) {
   return [x, z];
 }
 
-/** Gunmen on the roofs of the houses within r of (x, z). */
-function roofGunmen(g, x, z, r, n, rpgShare, outfit) {
-  const roofs = g.world.buildings.filter((b) => b.alive && !b.wall && !b.tower && b.h > 2.8 && Math.hypot(b.x - x, b.z - z) < r);
+/** Gunmen on the roofs of the houses within r of (x, z) (and no nearer than r0). */
+function roofGunmen(g, x, z, r, n, rpgShare, outfit, r0 = 0) {
+  const roofs = g.world.buildings.filter((b) => b.alive && !b.wall && !b.tower && b.h > 2.8 && Math.hypot(b.x - x, b.z - z) < r && Math.hypot(b.x - x, b.z - z) >= r0);
   const out = [];
   for (let i = 0; i < n && roofs.length; i++) {
     const b = roofs.splice(Math.floor(rnd() * roofs.length), 1)[0];
@@ -1063,28 +1063,34 @@ export const CAMPAIGN_MISSIONS = {
       platoon(g, 620, -395, headTo(620, -395, 200, -300), 2);
       g.squad.formation = 'column';
       // the people to bring out: the guards fight, the aid workers keep their heads down
-      g.survivors = [];
+      g.rescuees = [];
       for (let i = 0; i < 7; i++) {
         const [x, z] = street(g, g.site.x, g.site.z, 14);
         const aid = i < 4;
         const s = g.addSoldier(x, z, false, { side: 'blue', outfit: aid ? 'civ' : 'army' });
         if (aid) { s.holdFire = true; s.bones.gun.visible = false; s.name = 'AID WORKER'; }
-        g.survivors.push(s);
+        // holed up behind walls at the crossroads: hard to hit till they break cover for the truck
+        const take = s.takeHit.bind(s);
+        s.takeHit = (dmg, info) => take(g.phase === 'board' || g.phase === 'out' ? dmg : dmg * 0.2, info);
+        g.rescuees.push(s);
       }
       for (const [x, z] of [[300, -330], [200, -300], [100, -210], [0, -120]]) {
-        roofGunmen(g, x, z, 120, 5, 0.5, 'militia');
-        squadOf(g, ...street(g, x + 40, z + 40, 50), 5, 2, { outfit: 'militia', mgs: 1 });
+        const atSite = x === g.site.x && z === g.site.z;
+        // (round the crossroads itself the militia start a street or two off, and close in)
+        roofGunmen(g, x, z, 120, 5, 0.5, 'militia', atSite ? 75 : 0);
+        const sq = squadOf(g, ...street(g, x + (atSite ? 110 : 40), z + (atSite ? 90 : 40), atSite ? 30 : 50), 5, 2, { outfit: 'militia', mgs: 1 });
+        if (atSite) sq.forEach((m) => { m.advance = { x: g.site.x, z: g.site.z, r: 60 }; });
       }
       for (const [x, z] of [[150, -260], [-60, -60]]) { const [px, pz] = street(g, x, z, 40); enemy(g, 'truck', px, pz, null); }
       townsfolk(g, 100, -200, 220, 30, 0.2);
       dogs(g, 100, -200, 220, 2);
-      g.phase = 'reach'; g.waveT = 25; g.loaded = 0;
+      g.phase = 'reach'; g.waveT = 40; g.loaded = 0;
       waypoints(g, [{ x: g.site.x, z: g.site.z, r: 45, label: 'THE AID WORKERS' }]);
     },
     update(g, dt) {
       const dead = playerDead(g) || roeCheck(g, 10);
       if (dead) return dead;
-      const left = g.survivors.filter((s) => s.alive).length;
+      const left = g.rescuees.filter((s) => s.alive).length;
       if (left + g.loaded < 4) return { win: false, text: 'Too many of them are dead. The rescue came too late.' };
       // the militia keep coming at the crossroads till the truck is away
       g.waveT -= dt;
@@ -1119,7 +1125,7 @@ export const CAMPAIGN_MISSIONS = {
         g.boardT += dt;
         for (const u of g.column) u.dest = null;
         const rides = g.column.filter((u) => u.alive);
-        for (const s of g.survivors) {
+        for (const s of g.rescuees) {
           if (!s.alive) continue;
           // they stop shooting and run for it: into the truck or either Humvee, whichever is nearest
           s.holdFire = true; s.supp = Math.min(s.supp, 0.3); s.cover = null;
@@ -1128,7 +1134,7 @@ export const CAMPAIGN_MISSIONS = {
           if (s.mode === 'incover' || s.mode === 'engage' || s.mode === 'tocover') s.setMode('idle');
           if (dist(v.st, s) < v.spec.length / 2 + 3.5) { board(g, s); g.loaded++; }
         }
-        if (!g.survivors.some((s) => s.alive) || g.boardT > 90) {
+        if (!g.rescuees.some((s) => s.alive) || g.boardT > 90) {
           g.phase = 'out';
           g.road = [...g.road].reverse();
           for (const u of g.column) u.roadI = 1; // (the first point is where they stand)
@@ -1144,7 +1150,7 @@ export const CAMPAIGN_MISSIONS = {
       return null;
     },
     objective: (g) => {
-      const left = g.survivors.filter((s) => s.alive).length;
+      const left = g.rescuees.filter((s) => s.alive).length;
       const what = { reach: 'REACH THE AID WORKERS', column: 'COVER THE RESCUE COLUMN', board: 'COVER THE BOARDING', out: 'ESCORT THE TRUCK HOME' }[g.phase];
       return `${what}  ·  ALIVE ${left + g.loaded}/7 (4 NEEDED)  ·  ABOARD ${g.loaded}  ·  CIVILIANS KILLED ${g.kills.civilian || 0}/10`;
     },
