@@ -104,6 +104,28 @@ function buildConditions() {
   }
 }
 
+const TIMES = [
+  ['briefed', 'AS BRIEFED', 'Each mission at an hour that suits it, different every time: night raids in the small hours, dusk missions an hour before sunset, the rest any time from first light to late afternoon. The clock runs: an hour passes every four minutes.'],
+  ['dawn', 'DAWN', 'Starting in the dark before sunrise: the sky pales, the sun comes up red and the shadows run long.'],
+  ['morning', 'MORNING', 'A couple of hours after sunrise: low, raking light and long shadows.'],
+  ['noon', 'NOON', 'The sun high overhead: hard light and short shadows.'],
+  ['afternoon', 'AFTERNOON', 'Late afternoon, running on into sunset and dusk if the fight goes on.'],
+  ['dusk', 'DUSK', 'An hour before sunset: the light going gold and red, then dark. Use the thermal sight.'],
+  ['night', 'NIGHT', 'Starting late in the evening, dark until the small hours.'],
+];
+function buildTimes() {
+  const box = $('tod-chips'), cur = settings().timeOfDay || 'briefed';
+  box.innerHTML = '';
+  for (const [k, label, note] of TIMES) {
+    const b = document.createElement('button');
+    b.textContent = label;
+    b.className = k === cur ? 'on' : '';
+    b.addEventListener('click', () => { saveSettings({ timeOfDay: k }); buildTimes(); });
+    box.appendChild(b);
+    if (k === cur) $('tod-note').textContent = note;
+  }
+}
+
 function buildSeasons() {
   const box = $('season-chips'), cur = settings().season || 'briefed';
   box.innerHTML = '';
@@ -121,6 +143,7 @@ function buildSeasons() {
 function buildMenu() {
   buildConditions();
   buildSeasons();
+  buildTimes();
   const rec = records(), done = won();
   const list = $('missions');
   list.innerHTML = '';

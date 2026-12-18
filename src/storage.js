@@ -15,6 +15,7 @@ export const DEFAULTS = {
   haptics: true,
   autoUpdate: true, // download new builds in the background and offer to install
   season: 'briefed', // the time of year: 'briefed' (the theatre's own), 'spring', 'summer', 'autumn', 'winter'
+  timeOfDay: 'briefed', // the hour a mission starts: 'briefed' (one to suit it, a little different each time), 'dawn', 'morning', 'noon', 'afternoon', 'dusk', 'night'
   conditions: 'briefed', // the weather and the light: 'briefed' (the mission's own), 'clear', 'duststorm', 'sandstorm', 'fog', 'night'
 };
 

@@ -11,7 +11,7 @@ import { buildStreets } from './streets.js';
 import { buildHighways, buildRails } from './railway.js';
 import { buildBarriers } from './barriers.js';
 import { buildRefinery } from './refinery.js';
-import { THEATRES } from './theatres.js';
+import { THEATRES, WEATHER } from './theatres.js';
 import { TreeFx, TREE_MAT } from './treefx.js';
 import { buildCity, cityClutter, buildVillage, forest, river, lakes, riverLevel, RIVER_HALF, streams, nearStream, sea, wallSet, setWall, bridgeModels } from './city.js';
 
@@ -60,10 +60,19 @@ export function createWorld(renderer, quality, theatre = 'desert') {
   const skyG = new THREE.SphereGeometry(2800, 24, 12);
   const pos = skyG.attributes.position;
   skyG.setAttribute('color', new THREE.Float32BufferAttribute(new Float32Array(pos.count * 3), 3));
-  const paintSky = (topC, horC) => {
-    const top = new THREE.Color(topC), hor = new THREE.Color(horC), c = new THREE.Color(), a = skyG.attributes.color;
+  // (glow: the sunrise or sunset low over the horizon on the sun's side, toward g, a direction
+  // {x, z}; anti: the pink band opposite it)
+  const SKY = { top: new THREE.Color(), hor: new THREE.Color(), glow: new THREE.Color('#ff7d3c'), anti: new THREE.Color('#b77f94'), c: new THREE.Color() };
+  const paintSky = (topC, horC, glow = 0, gd = null, anti = 0) => {
+    const top = SKY.top.set(topC), hor = SKY.hor.set(horC), c = SKY.c, a = skyG.attributes.color;
     for (let i = 0; i < pos.count; i++) {
-      c.copy(hor).lerp(top, Math.pow(Math.max(0, pos.getY(i) / 2800), 0.55));
+      const y = pos.getY(i) / 2800;
+      c.copy(hor).lerp(top, Math.pow(Math.max(0, y), 0.55));
+      if (glow > 0 || anti > 0) {
+        const vx = pos.getX(i), vz = pos.getZ(i), l = Math.hypot(vx, vz) || 1, dot = (vx * gd.x + vz * gd.z) / l, low = 1 - Math.min(1, Math.abs(y));
+        if (glow > 0) c.lerp(SKY.glow, Math.min(1, glow * (0.25 + 0.75 * Math.pow(Math.max(0, dot), 2.5)) * Math.pow(low, 5)));
+        if (anti > 0) c.lerp(SKY.anti, Math.min(1, anti * Math.pow(Math.max(0, -dot), 2) * Math.pow(low, 7)));
+      }
       a.setXYZ(i, c.r, c.g, c.b);
     }
     a.needsUpdate = true;
@@ -82,12 +91,26 @@ export function createWorld(renderer, quality, theatre = 'desert') {
   }
   const starG = new THREE.BufferGeometry();
   starG.setAttribute('position', new THREE.Float32BufferAttribute(starPos, 3));
-  const stars = new THREE.Points(starG, new THREE.PointsMaterial({ color: '#dfe6f2', size: 1.6, sizeAttenuation: false, fog: false, depthWrite: false }));
+  const stars = new THREE.Points(starG, new THREE.PointsMaterial({ color: '#dfe6f2', size: 1.6, sizeAttenuation: false, fog: false, depthWrite: false, transparent: true }));
   const moon = new THREE.Mesh(new THREE.CircleGeometry(55, 24), new THREE.MeshBasicMaterial({ color: '#f1efe2', fog: false, depthWrite: false }));
-  moon.position.set(1700, 1000, 1700); moon.lookAt(0, 0, 0);
+  moon.position.set(-2000, 900, -1000); // (east-south-east) moon.lookAt(0, 0, 0);
   stars.renderOrder = moon.renderOrder = -9.5;
   stars.visible = moon.visible = false;
   sky.add(stars, moon);
+  // the sun's disc, low and swollen and red at sunrise and sunset, white and small overhead
+  const sunDisc = new THREE.Mesh(new THREE.CircleGeometry(48, 24), new THREE.MeshBasicMaterial({ color: '#fff4d6', fog: false, depthWrite: false, transparent: true }));
+  sunDisc.renderOrder = -9.6; sunDisc.visible = false;
+  sky.add(sunDisc);
+  const MOON_DIR = moon.position.clone().normalize();
+  // the night's look (theatres.js WEATHER.night), and the colours of sunrise and sunset
+  const DUSK = WEATHER.dusk, N8 = WEATHER.night;
+  const NIGHT_FOG = new THREE.Color(N8.fog.color), NIGHT_TOP = new THREE.Color(N8.sky[0]), NIGHT_HOR = new THREE.Color(N8.sky[1]);
+  const NOON_DIR = new THREE.Vector3(300, 420, 180).normalize();
+  const LIGHT = {
+    c: new THREE.Color(), fog: new THREE.Color(), top: new THREE.Color(), hor: new THREE.Color(),
+    warmFog: new THREE.Color('#d9926a'), warmSun: new THREE.Color('#ff8a48'), moon: new THREE.Color(N8.sunColor),
+    twilight: new THREE.Color('#3b4a7a'), discLow: new THREE.Color('#ff6a2a'),
+  };
   if (peaks) peaks.paint(T.sky.horizon, T.fog.far);
 
   // ---- light ----
@@ -475,31 +498,75 @@ export function createWorld(renderer, quality, theatre = 'desert') {
   // in a big town, only the houses near enough to see are drawn
   const cull = buildings.length > 120 ? (quality === 'low' ? 420 : 620) : 0;
   let cullT = 0;
+  const ORIGIN = { x: 0, y: 0, z: 0 };
   const world = {
+    lightDir: NOON_DIR.clone(), light: null, look: null,
     railPaths, roadTracks: tracks, scene, sun, hemi, ground, groundColorAt, crush, buildings, shadows, reset, sky, fogCol, solids, props, propsNear, setProp, burn,
     theatre, roads: T.roads, fires, T, streets, wet: 0, snow: 0, treefx, stoneBridges,
     // the river for the maps: its course, its width, and the fords across it (each a line from
     // bank to bank)
     river: T.river ? riverMap() : null,
     lakes: T.river ? LAKES : [],
-    /** A mission's weather (theatres.js WEATHER), or null for the theatre's own. */
+    /** A mission's weather (theatres.js WEATHER), or null for the theatre's own. Its look by
+     *  day is kept: the time of day (setLight) darkens and colours it. Night and dusk are times
+     *  of day here, not weather: their look is the theatre's own, and the clock does the rest. */
     setWeather(w, vis = 1, sea = null) {
-      const f0 = (w && w.fog) || T.fog;
-      const f = { color: f0.color, near: f0.near * vis, far: f0.far * vis }; // (humid air hazes the view: climate.js)
-      fogCol.set(f.color); scene.fog.color.copy(fogCol);
-      scene.fog.near = f.near; scene.fog.far = Math.min(f.far, quality === 'low' ? 1500 : 2300);
-      sun.intensity = T.sun[1] * ((w && w.sun) ?? 1);
-      sun.color.set((w && w.sunColor) || T.sun[0]);
-      stars.visible = moon.visible = !!(w && w.night);
-      hemi.intensity = world.hemiBase = T.hemi[2] * ((w && w.hemi) ?? 1);
-      world.sunBase = sun.intensity;
+      const lw = w && !w.night && w !== DUSK ? w : null; // (what the air looks like by day)
+      const f0 = (lw && lw.fog) || T.fog;
+      world.look = {
+        fog: new THREE.Color(f0.color), near: f0.near * vis, far: f0.far * vis, vis, // (humid air hazes the view: climate.js)
+        sunI: T.sun[1] * ((lw && lw.sun) ?? 1), sunColor: new THREE.Color((lw && lw.sunColor) || T.sun[0]),
+        hemiI: T.hemi[2] * ((lw && lw.hemi) ?? 1),
+        top: (lw && lw.sky && lw.sky[0]) || T.sky.top, hor: (lw && lw.sky && lw.sky[1]) || T.sky.horizon,
+        // (how much of the sky the cloud hides: no red sunset behind an overcast)
+        cloud: Math.max(0, Math.min(1, (1 - ((lw && lw.sun) ?? 1)) * 1.6)) + (lw && (lw.dust || lw.mist) ? 0.3 : 0),
+      };
+      // (the thermal sight sees by heat, not light: its picture lit as by the day)
+      world.thermalSun = world.look.sunI; world.thermalHemi = world.look.hemiI;
       treefx.setGale((w && w.gale) || 1);
       world.wet = Math.max((w && w.wet) || 0, sea ? sea.wet : 0); world.snow = Math.max((w && w.snow) || 0, sea ? sea.snow : 0); world.glaze = (w && w.glaze) || 0; world.slush = !!(w && w.slush);
       paintGround(world.wet, world.snow, sea ? sea.ground : null);
       const lc = sea ? sea.leaf : [1, 1, 1]; TREE_MAT.color.setRGB(lc[0], lc[1], lc[2]);
       tracks.setWeather(world.wet, world.snow);
-      if (w && w.sky) paintSky(w.sky[0], w.sky[1]); else paintSky(T.sky.top, T.sky.horizon);
-      if (peaks) peaks.paint((w && w.sky && w.sky[1]) || T.sky.horizon, f.far);
+      world.setLight(world.light);
+    },
+    /** The time of day (daylight.js): L = { dir (toward the sun), dark, sun, gold }, or null for
+     *  the old fixed afternoon sun. */
+    setLight(L) {
+      world.light = L;
+      const K = world.look;
+      if (!K) return;
+      L = L || { dir: NOON_DIR, dark: 0, sun: 1, gold: 0 };
+      const dark = L.dark, warm = L.gold * (1 - Math.min(1, K.cloud)) * (1 - dark * 0.6), c = LIGHT.c;
+      // the fog: thickening to the night's, the colour of the sky low down
+      const fog = LIGHT.fog.copy(K.fog).lerp(NIGHT_FOG, dark).lerp(LIGHT.warmFog, warm * 0.35 * (1 - dark));
+      fogCol.copy(fog); scene.fog.color.copy(fogCol);
+      scene.fog.near = K.near + (Math.min(K.near, 25 * K.vis) - K.near) * dark;
+      scene.fog.far = Math.min(K.far + (Math.min(K.far, 520 * K.vis) - K.far) * dark, quality === 'low' ? 1500 : 2300);
+      // the sun above the horizon; below it the moon gives a little light
+      const up = L.dir.y > -0.05;
+      const moonI = T.sun[1] * 0.07 * dark * (1 - K.cloud * 0.6);
+      const d = up ? L.dir : MOON_DIR;
+      world.lightDir.set(d.x, Math.max(0.03, d.y), d.z).normalize();
+      sun.intensity = world.sunBase = K.sunI * L.sun + moonI;
+      sun.color.copy(up ? c.copy(K.sunColor).lerp(LIGHT.warmSun, Math.min(1, L.gold * 0.9)) : LIGHT.moon);
+      hemi.intensity = world.hemiBase = K.hemiI * (1 + (0.14 - 1) * dark) * (0.8 + 0.2 * L.sun);
+      // the sky: deepening to night, glowing on the sun's side at sunrise and sunset
+      const top = LIGHT.top.set(K.top).lerp(NIGHT_TOP, dark).lerp(LIGHT.twilight, warm * 0.4);
+      const hor = LIGHT.hor.set(K.hor).lerp(NIGHT_HOR, dark * 0.92);
+      const gd = { x: L.dir.x, z: L.dir.z };
+      paintSky(top, hor, warm * 0.85, gd, warm * 0.5);
+      if (peaks) peaks.paint(hor, scene.fog.far);
+      stars.visible = moon.visible = dark > 0.25;
+      stars.material.opacity = Math.min(1, (dark - 0.25) / 0.5) * (1 - K.cloud * 0.8);
+      // the sun's disc, where the cloud and the haze let it through
+      sunDisc.visible = L.dir.y > -0.03 && K.cloud < 0.6;
+      if (sunDisc.visible) {
+        sunDisc.position.set(L.dir.x * 2600, L.dir.y * 2600, L.dir.z * 2600); sunDisc.lookAt(0, 0, 0);
+        sunDisc.scale.setScalar(1 + L.gold * 0.5);
+        sunDisc.material.color.set('#fff4d6').lerp(LIGHT.discLow, Math.min(1, L.gold * 1.1));
+        sunDisc.material.opacity = (1 - K.cloud) * Math.min(1, (L.dir.y + 0.03) * 25);
+      }
     },
     /** What the ground is at a spot (ground.js SURFACES' key): road, packed, sand, wetsand, grass,
      *  mud or rock. */
@@ -536,10 +603,10 @@ export function createWorld(renderer, quality, theatre = 'desert') {
         const c2 = cull * cull, cx = cam.position.x, cz = cam.position.z;
         for (const b of buildings) if (b.mesh) b.mesh.visible = b.alive && (b.x - cx) ** 2 + (b.z - cz) ** 2 < c2;
       }
-      if (shadows && focus) {
-        sun.target.position.set(focus.x, focus.y, focus.z);
-        sun.position.set(focus.x + 300, focus.y + 420, focus.z + 180);
-      }
+      // the light from where the sun (or the moon) is: with shadows, kept over the viewer
+      const D = world.lightDir, F = shadows && focus ? focus : ORIGIN;
+      sun.target.position.set(F.x, F.y, F.z);
+      sun.position.set(F.x + D.x * 560, F.y + D.y * 560, F.z + D.z * 560);
     },
   };
   return world;
