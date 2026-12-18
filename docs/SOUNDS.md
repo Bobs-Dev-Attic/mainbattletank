@@ -197,8 +197,8 @@ is still what plays for the old use, but the new weapon only sounds like it unti
 | `civ_chat_f_children_so` | 0.81.0 | nothing (silent, the words show on screen) | ✅ recorded |
 | `civ_chat_m_soldiers_ar` | 0.81.0 | nothing (silent, the words show on screen) | ✅ recorded |
 | `civ_chat_m_soldiers_sq` | 0.81.0 | nothing (silent, the words show on screen) | needs a recording |
-| `civ_chat_m_soldiers_bs` | 0.81.0 | nothing (silent, the words show on screen) | needs a recording |
-| `civ_chat_m_soldiers_so` | 0.81.0 | nothing (silent, the words show on screen) | needs a recording |
+| `civ_chat_m_soldiers_bs` | 0.81.0 | nothing (silent, the words show on screen) | ✅ recorded |
+| `civ_chat_m_soldiers_so` | 0.81.0 | nothing (silent, the words show on screen) | ✅ recorded |
 | `civ_chat_m_cousin_ar` | 0.81.0 | nothing (silent, the words show on screen) | ✅ recorded |
 | `civ_chat_m_cousin_sq` | 0.81.0 | nothing (silent, the words show on screen) | ✅ recorded |
 | `civ_chat_m_cousin_bs` | 0.81.0 | nothing (silent, the words show on screen) | ✅ recorded |
@@ -660,8 +660,8 @@ is still what plays for the old use, but the new weapon only sounds like it unti
 | `civ_chat_m_cousin_bs` | voice | 3 s | ✅ civ_chat_m_cousin_bs_01.mp3, civ_chat_m_cousin_bs_02.mp3, civ_chat_m_cousin_bs_03.mp3, civ_chat_m_cousin_bs_04.mp3, civ_chat_m_cousin_bs_05.mp3 | man sharing news with a friend, pleased, speaking Bosnian: "Brat od tetke mi je poslao pare iz Njemačke.", outdoors, a city street |
 | `civ_chat_m_cousin_sq` | voice | 3 s | ✅ civ_chat_m_cousin_sq_01.mp3, civ_chat_m_cousin_sq_02.mp3, civ_chat_m_cousin_sq_03.mp3, civ_chat_m_cousin_sq_04.mp3, civ_chat_m_cousin_sq_05.mp3 | man sharing news with a friend, pleased, speaking Albanian: "Kushëriri më dërgoi pare nga Gjermania.", outdoors, a city street |
 | `civ_chat_m_cousin_ar` | voice | 3 s | ✅ civ_chat_m_cousin_ar_01.mp3, civ_chat_m_cousin_ar_02.mp3, civ_chat_m_cousin_ar_03.mp3, civ_chat_m_cousin_ar_04.mp3, civ_chat_m_cousin_ar_05.mp3 | man sharing news with a friend, pleased, speaking Iraqi Arabic: "Ibn ‘ammi dazz-li flus min Amrika.", outdoors, a city street |
-| `civ_chat_m_soldiers_so` | voice | 3 s | placeholder | man muttering to a friend about the soldiers, wary, low voice, speaking Somali: "Askartan mar walba halkan way joogaan.", outdoors, a city street |
-| `civ_chat_m_soldiers_bs` | voice | 3 s | placeholder | man muttering to a friend about the soldiers, wary, low voice, speaking Bosnian: "Opet ti vojnici. Svaki dan prolaze.", outdoors, a city street |
+| `civ_chat_m_soldiers_so` | voice | 3 s | ✅ civ_chat_m_soldiers_so_01.mp3, civ_chat_m_soldiers_so_02.mp3, civ_chat_m_soldiers_so_03.mp3, civ_chat_m_soldiers_so_04.mp3, civ_chat_m_soldiers_so_05.mp3 | man muttering to a friend about the soldiers, wary, low voice, speaking Somali: "Askartan mar walba halkan way joogaan.", outdoors, a city street |
+| `civ_chat_m_soldiers_bs` | voice | 3 s | ✅ civ_chat_m_soldiers_bs_01.mp3, civ_chat_m_soldiers_bs_02.mp3, civ_chat_m_soldiers_bs_03.mp3, civ_chat_m_soldiers_bs_04.mp3, civ_chat_m_soldiers_bs_05.mp3 | man muttering to a friend about the soldiers, wary, low voice, speaking Bosnian: "Opet ti vojnici. Svaki dan prolaze.", outdoors, a city street |
 | `civ_chat_m_soldiers_sq` | voice | 3 s | placeholder | man muttering to a friend about the soldiers, wary, low voice, speaking Albanian: "Prapë këta ushtarë. Çdo ditë kalojnë.", outdoors, a city street |
 | `civ_chat_m_soldiers_ar` | voice | 3 s | ✅ civ_chat_m_soldiers_ar_01.mp3, civ_chat_m_soldiers_ar_02.mp3, civ_chat_m_soldiers_ar_03.mp3, civ_chat_m_soldiers_ar_04.mp3, civ_chat_m_soldiers_ar_05.mp3 | man muttering to a friend about the soldiers, wary, low voice, speaking Iraqi Arabic: "Hal-jinood kull yom ymurrun minnaa.", outdoors, a city street |
 | `civ_chat_f_children_so` | voice | 3 s | ✅ civ_chat_f_children_so_01.mp3, civ_chat_f_children_so_02.mp3, civ_chat_f_children_so_03.mp3, civ_chat_f_children_so_04.mp3, civ_chat_f_children_so_05.mp3 | woman chatting with a neighbour about her children, warm, speaking Somali: "Carruurtu maanta dugsiga way tageen, Ilaah mahadii.", outdoors, a city street |
