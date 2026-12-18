@@ -181,8 +181,8 @@ is still what plays for the old use, but the new weapon only sounds like it unti
 | `civ_chat_f_baby_so` | 0.81.0 | nothing (silent, the words show on screen) | ✅ recorded |
 | `civ_chat_f_wedding_ar` | 0.81.0 | nothing (silent, the words show on screen) | ✅ recorded |
 | `civ_chat_f_wedding_sq` | 0.81.0 | nothing (silent, the words show on screen) | needs a recording |
-| `civ_chat_f_wedding_bs` | 0.81.0 | nothing (silent, the words show on screen) | needs a recording |
-| `civ_chat_f_wedding_so` | 0.81.0 | nothing (silent, the words show on screen) | needs a recording |
+| `civ_chat_f_wedding_bs` | 0.81.0 | nothing (silent, the words show on screen) | ✅ recorded |
+| `civ_chat_f_wedding_so` | 0.81.0 | nothing (silent, the words show on screen) | ✅ recorded |
 | `civ_chat_f_water_ar` | 0.81.0 | nothing (silent, the words show on screen) | ✅ recorded |
 | `civ_chat_f_water_sq` | 0.81.0 | nothing (silent, the words show on screen) | ✅ recorded |
 | `civ_chat_f_water_bs` | 0.81.0 | nothing (silent, the words show on screen) | ✅ recorded |
@@ -676,8 +676,8 @@ is still what plays for the old use, but the new weapon only sounds like it unti
 | `civ_chat_f_water_bs` | voice | 3 s | ✅ civ_chat_f_water_bs_01.mp3, civ_chat_f_water_bs_02.mp3, civ_chat_f_water_bs_03.mp3, civ_chat_f_water_bs_04.mp3, civ_chat_f_water_bs_05.mp3 | woman complaining to a neighbour, fed up, speaking Bosnian: "Vode nema od jutros.", outdoors, a city street |
 | `civ_chat_f_water_sq` | voice | 3 s | ✅ civ_chat_f_water_sq_01.mp3, civ_chat_f_water_sq_02.mp3, civ_chat_f_water_sq_03.mp3, civ_chat_f_water_sq_04.mp3, civ_chat_f_water_sq_05.mp3 | woman complaining to a neighbour, fed up, speaking Albanian: "S’ka ujë që nga mëngjesi.", outdoors, a city street |
 | `civ_chat_f_water_ar` | voice | 3 s | ✅ civ_chat_f_water_ar_01.mp3, civ_chat_f_water_ar_02.mp3, civ_chat_f_water_ar_03.mp3, civ_chat_f_water_ar_04.mp3, civ_chat_f_water_ar_05.mp3 | woman complaining to a neighbour, fed up, speaking Iraqi Arabic: "Il-mayy ma ija min is-subuh.", outdoors, a city street |
-| `civ_chat_f_wedding_so` | voice | 3 s | placeholder | woman excitedly telling a friend about a wedding, speaking Somali: "Arooska Faadumo waa toddobaadka dambe!", outdoors, a city street |
-| `civ_chat_f_wedding_bs` | voice | 3 s | placeholder | woman excitedly telling a friend about a wedding, speaking Bosnian: "Svadba je iduće subote! Šta ćeš obući?", outdoors, a city street |
+| `civ_chat_f_wedding_so` | voice | 3 s | ✅ civ_chat_f_wedding_so_01.mp3, civ_chat_f_wedding_so_02.mp3, civ_chat_f_wedding_so_03.mp3, civ_chat_f_wedding_so_04.mp3, civ_chat_f_wedding_so_05.mp3 | woman excitedly telling a friend about a wedding, speaking Somali: "Arooska Faadumo waa toddobaadka dambe!", outdoors, a city street |
+| `civ_chat_f_wedding_bs` | voice | 3 s | ✅ civ_chat_f_wedding_bs_01.mp3, civ_chat_f_wedding_bs_02.mp3, civ_chat_f_wedding_bs_03.mp3, civ_chat_f_wedding_bs_04.mp3, civ_chat_f_wedding_bs_05.mp3 | woman excitedly telling a friend about a wedding, speaking Bosnian: "Svadba je iduće subote! Šta ćeš obući?", outdoors, a city street |
 | `civ_chat_f_wedding_sq` | voice | 3 s | placeholder | woman excitedly telling a friend about a wedding, speaking Albanian: "Dasma është të shtunën tjetër! Çka do të veshësh?", outdoors, a city street |
 | `civ_chat_f_wedding_ar` | voice | 3 s | ✅ civ_chat_f_wedding_ar_01.mp3, civ_chat_f_wedding_ar_02.mp3, civ_chat_f_wedding_ar_03.mp3, civ_chat_f_wedding_ar_04.mp3, civ_chat_f_wedding_ar_05.mp3 | woman excitedly telling a friend about a wedding, speaking Iraqi Arabic: "Il-‘iris il-khamis ij-jaay! Shi-raah tilbisin?", outdoors, a city street |
 | `civ_chat_f_baby_so` | voice | 3 s | ✅ civ_chat_f_baby_so_01.mp3, civ_chat_f_baby_so_02.mp3, civ_chat_f_baby_so_03.mp3, civ_chat_f_baby_so_04.mp3, civ_chat_f_baby_so_05.mp3 | woman sharing happy news with a neighbour, speaking Somali: "Deriskayaga ayaa gabar dhashay.", outdoors, a city street |
