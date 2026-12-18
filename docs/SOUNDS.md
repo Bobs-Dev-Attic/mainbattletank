@@ -169,7 +169,7 @@ is still what plays for the old use, but the new weapon only sounds like it unti
 | `vo_mlrs_request` | 0.24.0 | nothing (silent, the words show on screen) | ✅ recorded |
 | `bomb_blast` | 0.24.0 | `explosion_big` | ✅ recorded |
 | `m230_shot` | 0.24.0 | `autocannon` | ✅ recorded |
-| `zu23_shot` | 0.24.0 | `autocannon` | needs a recording |
+| `zu23_shot` | 0.24.0 | `autocannon` | ✅ recorded |
 | `atgm_launch` | 0.24.0 | `rpg_launch` | ✅ recorded |
 | `mlrs_launch` | 0.24.0 | `rpg_launch` | ✅ recorded |
 | `cow_moo` | 0.55.0 | nothing | ✅ recorded |
@@ -232,7 +232,7 @@ is still what plays for the old use, but the new weapon only sounds like it unti
 | `collapse` | one-shot | 4 s | ✅ collapse_01.mp3, collapse_02.mp3, collapse_03.mp3, collapse_04.mp3, collapse_05.mp3 | mud brick building collapsing, rubble crumbling, dust, wooden beams breaking |
 | `crush` | one-shot | 1.5 s | ✅ crush_01.mp3, crush_02.mp3, crush_03.mp3, crush_04.mp3, crush_05.mp3 | heavy tank crushing a wall and bushes, cracking wood, breaking bricks |
 | `dog_bark` | one-shot | 1 s | ✅ dog_bark_01.mp3, dog_bark_02.mp3, dog_bark_03.mp3, dog_bark_04.mp3, dog_bark_05.mp3, dog_bark_06.mp3, dog_bark_07.mp3, dog_bark_08.mp3, dog_bark_09.mp3, dog_bark_10.mp3, dog_bark_11.mp3, dog_bark_12.mp3, dog_bark_13.mp3, dog_bark_14.mp3, dog_bark_15.mp3, dog_bark_16.mp3 | stray dog barking twice in a city street, medium sized dog, outdoors, slight echo |
-| `wings_flap` | one-shot | 1.2 s | placeholder | a large bird taking off in alarm, a few heavy wingbeats, feathers whooshing, close, outdoors |
+| `wings_flap` | one-shot | 1.2 s | ✅ wings_flap_01.mp3, wings_flap_02.mp3, wings_flap_03.mp3, wings_flap_04.mp3, wings_flap_05.mp3 | a large bird taking off in alarm, a few heavy wingbeats, feathers whooshing, close, outdoors |
 | `vulture_hiss` | one-shot | 1.5 s | ✅ vulture_hiss_01.mp3, vulture_hiss_02.mp3, vulture_hiss_03.mp3, vulture_hiss_04.mp3, vulture_hiss_05.mp3 | vultures squabbling over a carcass, harsh hisses, grunts and raspy croaks, wings flapping, close, outdoors |
 | `crow_caw` | one-shot | 1.2 s | ✅ crow_caw_01.mp3, crow_caw_02.mp3, crow_caw_03.mp3, crow_caw_04.mp3, crow_caw_05.mp3 | a carrion crow cawing twice, harsh, outdoors, some distance away |
 | `flies_buzz` | one-shot | 2.5 s | ✅ flies_buzz_01.mp3, flies_buzz_02.mp3, flies_buzz_03.mp3, flies_buzz_04.mp3, flies_buzz_05.mp3 | a swarm of flies buzzing close by, droning and darting, outdoors, quiet background |
@@ -345,7 +345,7 @@ is still what plays for the old use, but the new weapon only sounds like it unti
 | `vo_air_wait` | voice | 2.5 s | ✅ vo_air_wait_01.mp3, vo_air_wait_02.mp3, vo_air_wait_03.mp3, vo_air_wait_04.mp3 | operations officer on military radio: "Negative, no air available. Wait one." |
 | `mlrs_launch` | one-shot | 4 s | ✅ mlrs_launch_01.mp3, mlrs_launch_02.mp3, mlrs_launch_03.mp3, mlrs_launch_04.mp3, mlrs_launch_05.mp3 | M270 MLRS rocket launcher firing a ripple salvo of twelve rockets, a rolling series of deep whooshing roars and cracks, each rocket rushing away, long echo across open ground, heard from a few hundred metres |
 | `atgm_launch` | one-shot | 2.5 s | ✅ atgm_launch_01.mp3, atgm_launch_02.mp3, atgm_launch_03.mp3, atgm_launch_04.mp3, atgm_launch_05.mp3 | anti-tank guided missile launching from a helicopter, a sharp pop then a hissing rocket motor rushing away into the distance, outdoors |
-| `zu23_shot` | one-shot | 0.6 s | placeholder | single shot of a ZU-23-2 twin 23mm anti-aircraft gun firing at ground targets, sharp, fast and hard, a double crack, outdoors, medium distance |
+| `zu23_shot` | one-shot | 0.6 s | ✅ zu23_shot_01.mp3, zu23_shot_02.mp3, zu23_shot_03.mp3, zu23_shot_04.mp3, zu23_shot_05.mp3 | single shot of a ZU-23-2 twin 23mm anti-aircraft gun firing at ground targets, sharp, fast and hard, a double crack, outdoors, medium distance |
 | `m230_shot` | one-shot | 0.5 s | ✅ m230_shot_01.mp3, m230_shot_02.mp3, m230_shot_03.mp3, m230_shot_04.mp3, m230_shot_05.mp3 | single shot of the 30mm M230 chain gun on an Apache helicopter, a hard thudding bang, outdoors, medium distance |
 | `bomb_blast` | one-shot | 7 s | ✅ bomb_blast_01.mp3, bomb_blast_02.mp3, bomb_blast_03.mp3, bomb_blast_04.mp3, bomb_blast_05.mp3 | enormous explosion of a 2,000 pound laser-guided bomb, a deep thunderous blast and shock wave, rolling roar, rubble and debris raining down for seconds, heard from half a kilometre |
 | `vo_mlrs_request` | voice | 3.5 s | ✅ vo_mlrs_request_06.mp3, vo_mlrs_request_07.mp3, vo_mlrs_request_08.mp3, vo_mlrs_request_09.mp3, vo_mlrs_request_10.mp3 | tank commander on military radio: "Thunder, Red One. Fire mission, target marked by laser, over." |

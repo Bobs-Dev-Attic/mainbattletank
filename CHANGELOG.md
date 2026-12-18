@@ -10,7 +10,8 @@
   crowds, crunching metal, the missile warning, the rocket artillery launch, moped horns,
   passing mopeds, parts breaking, planks breaking, rain, crew repairs, ropes snapping, sheep,
   smoke grenade launchers, squirrels, market stalls crushed, thunder cracks, rolling thunder,
-  train horns, passing trains and squabbling vultures.
+  train horns, passing trains, squabbling vultures, birds taking off and the ZU-23 anti-aircraft
+  gun.
 
 ## 0.76.8
 - Behind the scenes: a new sheet lists the 66 sound effects still waiting for a recording, with
