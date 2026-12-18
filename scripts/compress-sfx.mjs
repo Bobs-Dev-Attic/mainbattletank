@@ -69,15 +69,18 @@ export async function compressSfx(dir, { cache = fileURLToPath(new URL('../node_
     const key = createHash('sha1').update(readFileSync(path)).update(args.join(' ')).digest('hex');
     return { f, path, args, out: join(cache, `${key}.mp3`) };
   });
+  // (files with the same content share one encode: two at once would write the same file)
+  const pending = new Map();
+  const made = (j) => {
+    if (!pending.has(j.out)) pending.set(j.out, existsSync(j.out) ? Promise.resolve(null) : encode(j.path, j.out, j.args).then((err) => { if (!err) stats.encoded++; return err; }));
+    return pending.get(j.out);
+  };
   let next = 0;
   const worker = async () => {
     while (next < jobs.length) {
       const j = jobs[next++];
-      if (!existsSync(j.out)) {
-        const err = await encode(j.path, j.out, j.args);
-        if (err) { stats.failed++; log(`compress-sfx: ${j.f} kept as it is (${err.split('\n')[0]})`); continue; }
-        stats.encoded++;
-      }
+      const err = await made(j);
+      if (err) { stats.failed++; log(`compress-sfx: ${j.f} kept as it is (${err.split('\n')[0]})`); continue; }
       const a = statSync(j.path).size, b = statSync(j.out).size;
       stats.files++; stats.before += a; stats.after += Math.min(a, b);
       if (b < a) copyFileSync(j.out, j.path);
