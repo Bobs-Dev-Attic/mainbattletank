@@ -5,7 +5,8 @@
 // WEAPONS FREE or HOLD FIRE. The map shows the ground, the town and roads, the platoon, and the
 // enemy wherever the platoon has seen him.
 import { WORLD, GRID, vertexHeight, groundHeight } from './terrain.js';
-import { hasRecording, voiceRemaining } from './audio.js';
+import { hasRecording, voiceRemaining, play } from './audio.js';
+import { callsignId, WING_WORDS } from './sounds.js';
 
 // slots: (right, forward) metres from the leader, in the leader's heading
 const FORMATIONS = {
@@ -75,7 +76,7 @@ export class Squad {
     this.weaponsFree = true;
     this.speed = 0.7;
     this.seen = new Map(); // enemy → time last seen
-    this.called = new WeakSet(); this.calledAt = -99; // targets a wingman has already called out
+    this.called = new WeakSet(); this.calledAt = -99; this.engAt = -99; // targets a wingman has already called out
     this.members = this.game.units.filter((u) => u.side === 'blue' && !u.convoy);
     this.buttons();
   }
@@ -192,16 +193,54 @@ export class Squad {
   }
 
   /** A wingman calls a target he has picked up, once each, with its bearing and range from our tank:
-   *  "SABRE 2: TANK, BEARING 045, RANGE 1200, ELEVATION 12." */
+   *  "SABRE 2: CONTACT, TANK, BEARING 045, RANGE 1200, ELEVATION 12." Heard on the radio: his
+   *  callsign, then "Contact, armor!" (the bearing and range are on the screen). Not over the
+   *  crew talking: it waits for them to finish. */
   callOut(u, e) {
     const g = this.game, P = g.player;
     if (u === P || !e.alive || !P.alive || this.called.has(e) || g.time - this.calledAt < 4) return;
-    this.called.add(e); this.calledAt = g.time;
     const st = e.st || e;
     const brg = Math.round(((Math.atan2(-(st.x - P.st.x), st.z - P.st.z) * 180 / Math.PI) + 360) % 360) % 360;
     const rng = Math.round(Math.hypot(st.x - P.st.x, st.z - P.st.z) / 10) * 10;
-    const what = e.kind === 'enemyTank' ? 'TANK' : e.kind === 'ifv' ? 'PC' : e.kind === 'hind' ? 'HIND' : e.kind === 'truck' ? 'TECHNICAL' : 'TROOPS';
-    g.say(`${u.name}: ${what}, BEARING ${String(brg).padStart(3, '0')}, RANGE ${rng}, ELEVATION ${Math.round(st.y ?? 0)}.`, 'radio');
+    if (!this.radio(u, e, 'spot', `, BEARING ${String(brg).padStart(3, '0')}, RANGE ${rng}, ELEVATION ${Math.round(st.y ?? 0)}.`)) return;
+    this.called.add(e); this.calledAt = g.time;
+    // troops come in groups: the ones round him have been called with him
+    if (!e.st) for (const s of g.soldiers || []) if (s.alive && s.side === e.side && Math.hypot(s.x - e.x, s.z - e.z) < 40) this.called.add(s);
+  }
+
+  /** A wingman opening fire with his main gun: "SABRE 3: ENGAGING PC!" on the radio, once for each
+   *  target and not too often for the platoon, and his target marked on the screen for a while. */
+  engaging(u, e) {
+    const g = this.game;
+    if (u === g.player || !e || !e.alive) return;
+    u.ai.engaged = e; u.ai.engagedAt = g.time;
+    if (u.ai.calledEng === e || g.time - this.engAt < 6) return;
+    if (this.radio(u, e, 'eng', '!')) { u.ai.calledEng = e; this.engAt = g.time; }
+  }
+
+  /** A wingman on the platoon radio: his callsign, then the call, one straight after the other,
+   *  if they're recorded; else the squelch, with the words on the screen. False when the crew is
+   *  talking and a recorded call has to wait. what: 'spot' or 'eng'. */
+  radio(u, e, what, tail) {
+    const g = this.game, type = wingType(e), line = `vo_wing_${what}_${type}`, cs = callsignId(u.name);
+    const text = `${u.name}: ${what === 'spot' ? 'CONTACT' : 'ENGAGING'}, ${WING_WORDS[type][0]}${tail}`;
+    if (!hasRecording(line)) { g.say(text, 'radio'); return true; }
+    if (voiceRemaining() > 0.3) return false;
+    if (cs && hasRecording(cs)) { g.say(text, cs); play(line, { vol: 0.9, chain: true }); } else g.say(text, line);
+    return true;
+  }
+
+  /** Where the wingmen's guns are pointed: each one's target, for a few seconds after he fires on
+   *  it, as a mark with his callsign, so it's clear what they're shooting at. */
+  marks() {
+    const g = this.game, out = [];
+    for (const u of this.members) {
+      const e = u.ai && u.ai.engaged;
+      if (u === g.player || !u.alive || !e || !e.alive || g.time - u.ai.engagedAt > 5) continue;
+      const st = e.st || { x: e.x, y: e.cy ?? e.y, z: e.z }, h = e.st ? (e.spec ? e.spec.height : 2) + 2 : 2.2;
+      out.push({ x: st.x, y: st.y + h, z: st.z, r: 10, label: `${u.name}`, color: '#60c0ff', from: u });
+    }
+    return out;
   }
 
   /** Where each member should be. */
@@ -520,4 +559,10 @@ function slot(x, z, h, right, fwd) {
 export function gridRef(x, z) {
   const e = Math.round((1600 - x) / 10), n = Math.round((z + 1600) / 10);
   return `${String(e).padStart(3, '0')} ${String(n).padStart(3, '0')}`;
+}
+
+/** The kind of a target, as the wingmen call it (a key of WING_WORDS). */
+export function wingType(e) {
+  if (!e.st) return e.rpg ? 'rpg' : 'troops';
+  return e.kind === 'enemyTank' ? 'armor' : e.kind === 'ifv' ? 'pc' : e.kind === 'hind' ? 'hind' : e.kind === 'truck' ? 'technical' : 'troops';
 }

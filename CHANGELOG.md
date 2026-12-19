@@ -1,5 +1,26 @@
 # Changelog
 
+## 0.92.0
+- Downed power lines don't stay live for ever. Once a line is damaged it goes dead on its own,
+  somewhere between half a minute and a minute and a half later, with one last flash.
+- When one of the platoon's tanks is knocked out and its crew calls for a medic, a medevac
+  helicopter is sometimes sent for the wounded. The radio warns you about a minute ahead and
+  marks the landing zone (LZ) by the wreck. The enemy see it coming and send a section, with an
+  RPG and a machine gun, to the landing zone. Keep them off it while it lands, the medics bring
+  the wounded aboard, and it lifts off. Every soldier flown out scores; losing the helicopter
+  costs you. It's built to take some fire, but not a battle's worth.
+- The wingmen talk on the radio. Each call is the wingman's callsign, then what he's seen
+  ("Sabre Two, contact, armor!") or what he's opening fire on ("Engaging P-C!"). The bearing and
+  range are on screen. A group of troops is called once, not man by man.
+- You can see what the wingmen are shooting at. For a few seconds after each shot, a blue marker
+  with his callsign hangs over his target, and a dotted line runs to it on the minimap.
+- Buildings block sight. Tanks on both sides no longer see, or fire, through houses and compound
+  walls at what's behind them. Wingmen choosing a firing position look for a gap between the
+  buildings, not a wall. Flattened buildings no longer hide anything.
+- New voice lines waiting for recordings: the six callsigns, the wingmen's spotting and engaging
+  calls, and three lines for the medevac. Until then you hear the radio squelch and read the
+  call. Their prompts are in docs/SOUNDS.md.
+
 ## 0.91.0
 - Telephone poles and power lines now break like the real thing. A pole takes damage from
   rounds, blasts and vehicles. Knocked, it wavers and settles leaning; hit hard enough, it gives

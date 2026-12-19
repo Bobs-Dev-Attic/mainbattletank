@@ -49,6 +49,8 @@ export class Hud {
       if (settings().markers) this.markers(x, W, H);
       if (g.mission.cue) this.cue(x, W, H, g.mission.cue(g));
       for (const q of g.support.marks()) this.cue(x, W, H, q);
+      for (const q of g.casevac.marks()) this.cue(x, W, H, q);
+      if (g.squad) for (const q of g.squad.marks()) this.cue(x, W, H, q);
       this.compass(x, W, H);
       this.turretIcon(x, 172, 40);
     }
@@ -157,9 +159,15 @@ export class Hud {
       x.restore();
     }
     // the mission's objectives, and where to go next
-    for (const o of g.mission.marks ? g.mission.marks(g) : []) {
+    for (const o of [...(g.mission.marks ? g.mission.marks(g) : []), ...g.casevac.marks()]) {
       x.strokeStyle = o.color || '#ffd24a'; x.lineWidth = 1.5;
       x.beginPath(); x.arc(mx(o.x), my(o.z), Math.max(4, (o.r || 60) * k), 0, Math.PI * 2); x.stroke();
+    }
+    // the wingmen's lines of fire, for a few seconds after each shot
+    if (g.squad) for (const q of g.squad.marks()) {
+      x.strokeStyle = '#60c0ffb0'; x.lineWidth = 1; x.setLineDash([3, 3]);
+      x.beginPath(); x.moveTo(mx(q.from.st.x), my(q.from.st.z)); x.lineTo(mx(q.x), my(q.z)); x.stroke();
+      x.setLineDash([]);
     }
     const q = g.mission.cue && g.mission.cue(g);
     if (q) {
@@ -350,7 +358,7 @@ export class Hud {
     if (behind) { sx = W - sx; sy = H - 60; }
     sx = Math.max(40, Math.min(W - 40, sx)); sy = Math.max(110, Math.min(H - 90, sy));
     const d = Math.hypot(q.x - cam.position.x, q.z - cam.position.z);
-    x.fillStyle = '#ffb030'; x.strokeStyle = '#000a'; x.lineWidth = 1;
+    x.fillStyle = q.color || '#ffb030'; x.strokeStyle = '#000a'; x.lineWidth = 1;
     x.beginPath(); x.moveTo(sx, sy + 8); x.lineTo(sx - 8, sy - 4); x.lineTo(sx + 8, sy - 4); x.closePath(); x.fill(); x.stroke();
     x.font = 'bold 11px monospace'; x.textAlign = 'center';
     x.fillText(`${q.label} ${Math.round(d)} M`, sx, sy - 10);

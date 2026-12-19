@@ -8,6 +8,7 @@ import { AMMO, stepRound, armourDamage } from './ballistics.js';
 import { groundHeight, groundNormal } from './terrain.js';
 import { play } from './audio.js';
 import { segSeg } from './infantry.js';
+import { hitBuildingSeg } from './world.js';
 
 const tracerColors = {};
 const tcol = (h) => (tracerColors[h] ||= new THREE.Color(h));
@@ -359,17 +360,3 @@ function hitBox(u, a, b) {
   return { kind: 'vehicle', unit: u, t: t0, face };
 }
 
-function hitBuildingSeg(bd, a, b) {
-  const c = Math.cos(bd.rot), s = Math.sin(bd.rot);
-  const L = (p) => { const dx = p.x - bd.x, dz = p.z - bd.z; return { x: dx * c - dz * s, y: p.y - bd.y, z: dx * s + dz * c }; };
-  const A = L(a), B = L(b);
-  let t0 = 0, t1 = 1;
-  for (const [p, d, lo, hi] of [[A.x, B.x - A.x, -bd.hw, bd.hw], [A.z, B.z - A.z, -bd.hd, bd.hd], [A.y, B.y - A.y, 0, bd.h + 0.6]]) {
-    if (Math.abs(d) < 1e-9) { if (p < lo || p > hi) return null; continue; }
-    let ta = (lo - p) / d, tb = (hi - p) / d;
-    if (ta > tb) [ta, tb] = [tb, ta];
-    t0 = Math.max(t0, ta); t1 = Math.min(t1, tb);
-    if (t0 > t1) return null;
-  }
-  return t0;
-}

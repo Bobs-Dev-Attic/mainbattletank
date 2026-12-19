@@ -273,7 +273,11 @@ export class Unit {
   canSee(tx, ty, tz) {
     const st = this.st;
     if (this.game.smoke && this.game.smoke.blocks(st.x, st.z, tx, tz)) return false; // a smoke screen
-    return lineOfSight(st.x, st.y + this.spec.height + 0.3, st.z, tx, ty, tz);
+    const ey = st.y + this.spec.height + 0.3;
+    if (!lineOfSight(st.x, ey, st.z, tx, ty, tz)) return false;
+    // a house or a compound wall in the way: no shooting into the brickwork at what's behind it
+    const B = this.game.world && this.game.world.buildings;
+    return !(B && B.masks && B.masks({ x: st.x, y: ey, z: st.z }, { x: tx, y: ty, z: tz }));
   }
 
   /** Choose a target: the nearest threat in sight and in range. */

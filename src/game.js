@@ -52,6 +52,7 @@ import { Recon } from './recon.js';
 import { Ice, iceThickness } from './ice.js';
 import { RepairCrew } from './crewfx.js';
 import { Bailouts } from './bailout.js';
+import { Casevac } from './casevac.js';
 import { climateOf, moraleBase, moraleSlack } from './climate.js';
 import { Support } from './support.js';
 import { BombCam } from './bombcam.js';
@@ -107,6 +108,7 @@ export class Game {
     this.fauna = new Fauna(this);
     this.thrown = new Thrown(this);
     this.bailouts = new Bailouts(this);
+    this.casevac = new Casevac(this);
     this.scav = new Scavengers(this);
     this.phys = world.phys = physicsReady() ? new Physics(world.scene, settings().quality) : null;
     if (this.phys) this.phys.host = this;
@@ -179,6 +181,7 @@ export class Game {
     this.gibs.clear();
     this.thrown.clear();
     this.bailouts.clear();
+    this.casevac.clear();
     this.scav.clear();
     this.combat.clear();
     this.support.clear();
@@ -778,6 +781,7 @@ export class Game {
     this.gibs.update(dt);
     this.thrown.update(dt);
     this.bailouts.update(dt);
+    this.casevac.update(dt);
     this.scav.update(dt);
     this.lay(dt);
     if (this.phys) this.phys.update(dt, this.units);
@@ -1155,6 +1159,8 @@ export class Game {
     const a = AMMO[key];
     const { p, d } = u.muzzle();
     const big = a.size >= 85;
+    // a wingman opening up (main gun or coax) calls it on the platoon radio, and his target is marked
+    if (!mine && u.side === 'blue' && this.squad && u.ai && u.ai.target && this.squad.members.includes(u)) this.squad.engaging(u, u.ai.target);
     const spread = big ? (mine ? 0.00012 : 0.0003) : 0.002;
     const r = this.combat.fire(u, key, p, d, spread);
     if (mine) r.counts = true;

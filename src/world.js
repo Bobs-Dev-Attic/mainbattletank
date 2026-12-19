@@ -458,25 +458,7 @@ export function createWorld(renderer, quality, theatre = 'desert') {
   const tracks = new RoadTracks(scene, trackLines(T.roads.filter((_, i) => !(T.paved || []).some((p) => p.road === i)), seeded(777), quality === 'low' ? 5 : 3, (x, z) => !!T.river && Math.abs(x - riverX(z)) < RIVER_HALF + 3), quality);
   // the compound walls, all one instanced mesh, join the buildings
   if (walls.length) { wallSet(scene, walls, shadows); for (const w of walls) buildings.push(w); }
-  // a grid of the buildings by 32 m square, so the ones near a point are quick to find
-  const BCELL = 16, bgrid = new Map();
-  for (const b of buildings) {
-    const k = gkey(Math.floor(b.x / BCELL), Math.floor(b.z / BCELL));
-    if (!bgrid.has(k)) bgrid.set(k, []);
-    bgrid.get(k).push(b);
-  }
-  const reach = Math.max(4, ...buildings.map((b) => Math.max(b.hw, b.hd)));
-  /** The buildings that may be within r of (x, z). */
-  buildings.near = (x, z, r) => {
-    const out = [], R = r + reach;
-    for (let gx = Math.floor((x - R) / BCELL); gx <= Math.floor((x + R) / BCELL); gx++) {
-      for (let gz = Math.floor((z - R) / BCELL); gz <= Math.floor((z + R) / BCELL); gz++) {
-        const cell = bgrid.get(gkey(gx, gz));
-        if (cell) for (const b of cell) out.push(b);
-      }
-    }
-    return out;
-  };
+  indexBuildings(buildings);
 
   /** Put the town and the scrub back as they were, for a new battle. */
   function reset() {
@@ -618,6 +600,69 @@ export function createWorld(renderer, quality, theatre = 'desert') {
     },
   };
   return world;
+}
+
+/** Files the buildings in a grid by 16 m square, so the ones near a point (buildings.near), or
+ *  between two (buildings.masks), are quick to find. */
+export function indexBuildings(buildings) {
+  const gkey = (gx, gz) => gx * 1000 + gz;
+  const BCELL = 16, bgrid = new Map();
+  for (const b of buildings) {
+    const k = gkey(Math.floor(b.x / BCELL), Math.floor(b.z / BCELL));
+    if (!bgrid.has(k)) bgrid.set(k, []);
+    bgrid.get(k).push(b);
+  }
+  const reach = Math.max(4, ...buildings.map((b) => Math.max(b.hw, b.hd)));
+  /** The buildings that may be within r of (x, z). */
+  buildings.near = (x, z, r) => {
+    const out = [], R = r + reach;
+    for (let gx = Math.floor((x - R) / BCELL); gx <= Math.floor((x + R) / BCELL); gx++) {
+      for (let gz = Math.floor((z - R) / BCELL); gz <= Math.floor((z + R) / BCELL); gz++) {
+        const cell = bgrid.get(gkey(gx, gz));
+        if (cell) for (const b of cell) out.push(b);
+      }
+    }
+    return out;
+  };
+  /** Does a standing building (or wall) stand between a and b ({x,y,z})? The one either end is
+   *  in, or right against, doesn't count: a soldier at a window, a tank in a street. */
+  buildings.masks = (a, b) => {
+    const dx = b.x - a.x, dz = b.z - a.z, n = Math.max(1, Math.ceil(Math.hypot(dx, dz) / 8));
+    const span = Math.ceil(reach / BCELL), seen = new Set();
+    for (let i = 0; i <= n; i++) {
+      const cx = Math.floor((a.x + dx * i / n) / BCELL), cz = Math.floor((a.z + dz * i / n) / BCELL);
+      for (let gx = cx - span; gx <= cx + span; gx++) {
+        for (let gz = cz - span; gz <= cz + span; gz++) {
+          const k = gkey(gx, gz);
+          if (seen.has(k)) continue;
+          seen.add(k);
+          const cell = bgrid.get(k);
+          if (cell) for (const bd of cell) {
+            if (!bd.alive || inFootprint(bd, a.x, a.z, 1.5) || inFootprint(bd, b.x, b.z, 1.5)) continue;
+            if (hitBuildingSeg(bd, a, b) !== null) return bd;
+          }
+        }
+      }
+    }
+    return null;
+  };
+  return buildings;
+}
+
+/** Where along the segment a→b ({x,y,z}) it enters building bd's box (0..1), or null. */
+export function hitBuildingSeg(bd, a, b) {
+  const c = Math.cos(bd.rot), s = Math.sin(bd.rot);
+  const L = (p) => { const dx = p.x - bd.x, dz = p.z - bd.z; return { x: dx * c - dz * s, y: p.y - bd.y, z: dx * s + dz * c }; };
+  const A = L(a), B = L(b);
+  let t0 = 0, t1 = 1;
+  for (const [p, d, lo, hi] of [[A.x, B.x - A.x, -bd.hw, bd.hw], [A.z, B.z - A.z, -bd.hd, bd.hd], [A.y, B.y - A.y, 0, bd.h + 0.6]]) {
+    if (Math.abs(d) < 1e-9) { if (p < lo || p > hi) return null; continue; }
+    let ta = (lo - p) / d, tb = (hi - p) / d;
+    if (ta > tb) [ta, tb] = [tb, ta];
+    t0 = Math.max(t0, ta); t1 = Math.min(t1, tb);
+    if (t0 > t1) return null;
+  }
+  return t0;
 }
 
 /** Is a point inside a building's footprint (expanded by r)? Returns the building. */
