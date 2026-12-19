@@ -89,6 +89,11 @@ update installed copies. The Google Play bundle (`play` flavour, version tags on
 it is signed with `ANDROID_UPLOAD_KEYSTORE_B64`, `ANDROID_UPLOAD_KEY_PASSWORD` and
 `ANDROID_UPLOAD_KEY_ALIAS`.
 
+**Google Play listing.** `docs/STORE.md` has the store text, the answers for the Console's forms
+and how to make the upload key; `PRIVACY.md` is the privacy policy. `node scripts/make-store-art.cjs`
+renders the store icon, feature graphic and screenshots from the game into `store/` (not kept in
+git).
+
 ## Code map
 | File | Purpose |
 | --- | --- |

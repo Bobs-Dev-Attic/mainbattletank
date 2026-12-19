@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.95.4
+- A privacy policy, ahead of a Google Play release: the game collects no data at all (no
+  accounts, ads, analytics or tracking), and it now says so in writing.
+
 ## 0.95.3
 - Recorded voices for the townsfolk's "Fire! Bring water!" shout in all four languages. Every
   sound and voice in the game now has a recording.
