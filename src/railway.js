@@ -181,6 +181,11 @@ function wagon(kind, paint) {
   return p;
 }
 
+/** How much each car takes before it is wrecked, and how thick its steel is (as armour). */
+const CAR_HP = { loco: 700, tank: 200, box: 300, flat: 300, hopper: 340 };
+const CAR_ARMOR = { loco: 0.03, tank: 0.01, box: 0.015, flat: 0.015, hopper: 0.02 };
+const rnd = Math.random;
+
 const LIVERY = ['#8a3a2a', '#3e5a78', '#5e6a4a', '#9a9488', '#b8a27a', '#2e4a3a'];
 
 /**
@@ -198,11 +203,14 @@ export class Trains {
 
   make(path, i) {
     const n = 6 + (i * 3) % 5, rnd = Math.random;
-    const cars = [{ len: LOCO, geo: locomotive('#c8a02a') }];
+    const cars = [{ len: LOCO, kind: 'loco', geo: locomotive('#c8a02a') }];
     const kinds = ['box', 'tank', 'flat', 'hopper'];
-    for (let k = 0; k < n; k++) cars.push({ len: WAGON, geo: wagon(kinds[Math.floor(rnd() * 4)], LIVERY[Math.floor(rnd() * LIVERY.length)]) });
+    for (let k = 0; k < n; k++) { const kind = kinds[Math.floor(rnd() * 4)]; cars.push({ len: WAGON, kind, geo: wagon(kind, LIVERY[Math.floor(rnd() * LIVERY.length)]) }); }
     let off = 0;
-    for (const c of cars) { c.off = off + c.len / 2; off += c.len + 0.8; c.mesh = c.geo.mesh(PAINT); c.mesh.visible = false; c.mesh.castShadow = false; this.group.add(c.mesh); }
+    for (const c of cars) {
+      c.off = off + c.len / 2; off += c.len + 0.8; c.mesh = c.geo.mesh(PAINT); c.mesh.visible = false; c.mesh.castShadow = false; this.group.add(c.mesh);
+      c.hp = CAR_HP[c.kind]; c.p = { x: 0, y: 0, z: 0, hd: 0, roll: 0 };
+    }
     const L = path[path.length - 1].s;
     return { path, cars, length: off, L, state: 'wait', t: 12 + rnd() * 25, s: 0, dir: -1, speed: 0, hornT: 0, rumbleT: 0 };
   }
@@ -210,7 +218,10 @@ export class Trains {
   update(dt) {
     const g = this.game, cam = g.camera.position;
     this.crossings(dt);
+    this.fuses(dt);
     for (const T of this.list) {
+      if (T.state === 'crash') { this.slide(T, dt); continue; }
+      if (T.state === 'wreck') { this.wreckWait(T, dt); continue; }
       if (T.state === 'wait') {
         T.t -= dt;
         if (T.t <= 0) { T.state = 'run'; T.dir = -T.dir || 1; T.speed = T.cruise = 12 + Math.random() * 6; T.s = T.dir > 0 ? -2 : T.L + 2; for (const c of T.cars) c.mesh.visible = true; T.hornT = 0; }
@@ -230,6 +241,7 @@ export class Trains {
         c.mesh.position.set(m.x, groundHeight(m.x, m.z) + 0.2, m.z);
         c.mesh.rotation.set(0, hd, 0);
         c.mesh.rotateX(-Math.atan2(ya - yb, Math.hypot(ax, az) || 1) * T.dir);
+        const P = c.p; P.x = m.x; P.y = c.mesh.position.y; P.z = m.z; P.hd = hd; P.roll = 0;
         pos.push({ x: m.x, z: m.z, r: c.len / 2, hd });
       }
       T.pos = pos;
@@ -241,6 +253,7 @@ export class Trains {
         if (T.rumbleT <= 0) { T.rumbleT = 9; play('train_pass', { at: { x: head.x, y: 2, z: head.z }, ref: 60, vol: 0.9 }); }
       }
       this.hit(T, dt);
+      if (T.state !== 'run') continue; // it came off the rails
       // off the far end: it waits, then goes back the other way
       const tail = T.s - T.dir * T.length;
       if ((T.dir > 0 && tail > T.L + 4) || (T.dir < 0 && tail < -4)) { T.state = 'wait'; T.t = 70 + Math.random() * 90; for (const c of T.cars) c.mesh.visible = false; T.pos = null; }
@@ -342,6 +355,11 @@ export class Trains {
           u.trainT = 1;
           g.damageUnit(u, u.spec.hp * 0.7, null, { kind: 'train' });
           if (u === g.player) { g.crew.shake = 1.5; g.radioCall('THE TRAIN HIT US!', 'vo_train_hit'); }
+          // something heavy struck at speed: the locomotive is thrown off the rails, and the rest follow
+          if (!u.trainTried && T.speed > 7 && u.spec.mass >= 14000) {
+            u.trainTried = true;
+            if (rnd() < (u.spec.mass >= 40000 ? 0.75 : 0.4)) { T.cars[0].hp -= 200; this.derail(T, 0); return; }
+          }
         }
         // thrown clear, sideways to the line
         const c = T.pos[0], nx = Math.cos(c.hd), nz = -Math.sin(c.hd), sgn = Math.sign((st.x - c.x) * nx + (st.z - c.z) * nz) || 1;
@@ -349,6 +367,275 @@ export class Trains {
       }
     }
     for (const s of g.soldiers) if (s.alive && !s.air && near(s.x, s.z, 0.4)) g.hurtSoldier(s, 500, null, { dir: { x: 0, y: 0.5, z: 0 }, loc: 0.5 });
+  }
+
+  // ---- shot at, wrecked, derailed ------------------------------------------------------------------
+
+  /** The cars of every train that is out on the map: [{ T, i, c }]. */
+  *carsOut() {
+    for (const T of this.list) if (T.state !== 'wait') for (let i = 0; i < T.cars.length; i++) yield { T, i, c: T.cars[i] };
+  }
+
+  /** The first car the segment a→b strikes: { kind: 'train', T, car, t }, or null. A car is a box
+   *  3 m wide and 4.6 high; one on its side is lower and wider. */
+  rayHit(a, b) {
+    let best = null;
+    const mx = (a.x + b.x) / 2, mz = (a.z + b.z) / 2, half = Math.hypot(b.x - a.x, b.z - a.z) / 2;
+    for (const { T, i, c } of this.carsOut()) {
+      const P = c.p;
+      if (Math.abs(P.x - mx) > half + c.len && Math.abs(P.z - mz) > half + c.len) continue;
+      if (Math.hypot(P.x - mx, P.z - mz) > half + c.len / 2 + 2) continue;
+      const side = Math.abs(P.roll) > 0.7, co = Math.cos(P.hd), si = Math.sin(P.hd);
+      const toL = (q) => { const dx = q.x - P.x, dz = q.z - P.z; return { x: dx * co - dz * si, y: q.y - P.y, z: dx * si + dz * co }; };
+      const A = toL(a), B = toL(b);
+      let t0 = 0, t1 = 1;
+      const slab = (p, d, lo, hi) => {
+        if (Math.abs(d) < 1e-9) return p >= lo && p <= hi;
+        let ta = (lo - p) / d, tb = (hi - p) / d;
+        if (ta > tb) [ta, tb] = [tb, ta];
+        t0 = Math.max(t0, ta); t1 = Math.min(t1, tb);
+        return t0 <= t1;
+      };
+      const hw = side ? 2.3 : 1.5;
+      if (!slab(A.x, B.x - A.x, -hw, hw) || !slab(A.z, B.z - A.z, -c.len / 2, c.len / 2) || !slab(A.y, B.y - A.y, side ? -1.4 : 0.4, side ? 1.6 : 4.6)) continue;
+      if (!best || t0 < best.t) best = { kind: 'train', T, car: i, t: t0 };
+    }
+    return best;
+  }
+
+  /** A round strikes a car (hit from rayHit): through its thin steel, by how hard it hits. */
+  hitBy(hit, ammo, P, by) {
+    const c = hit.T.cars[hit.car], arm = CAR_ARMOR[c.kind];
+    const dmg = ammo.pen >= arm ? ammo.dmg : ammo.dmg * (ammo.pen / arm) ** 2 * 0.25;
+    this.damage(hit.T, hit.car, dmg, P, by);
+  }
+
+  /** Damage car i of train T: a holed tank car leaks and catches, and at nothing left it's wrecked. */
+  damage(T, i, dmg, P, by) {
+    const c = T.cars[i], g = this.game;
+    if (c.dead || dmg <= 0) return;
+    c.hp -= dmg;
+    if (by && by.side === 'blue') T.hitBy = by;
+    // a tank car holed by a heavy round: burning fuel pours out, and before long the whole car goes up
+    if (c.kind === 'tank' && dmg >= 40 && c.hp > 0 && !c.leak) {
+      c.leak = 4 + rnd() * 8;
+      g.effects.burn(c.mesh, 30, 0.8, 20);
+    }
+    if (c.hp <= 0) this.wreckCar(T, i, by);
+  }
+
+  /** A blast at P: the cars within reach take its share. Those it wrecks go up a moment later, so a
+   *  train's cars set each other off one after another rather than all at once. */
+  blast(P, r, dmg, by) {
+    for (const { T, i, c } of this.carsOut()) {
+      if (c.dead) continue;
+      const d = Math.max(0, Math.hypot(c.p.x - P.x, c.p.z - P.z) - c.len / 2);
+      if (d > r) continue;
+      const k = dmg * 0.5 * (1 - d / r);
+      if (c.hp - k > 0) c.hp -= k;
+      else (this.queue ||= []).push({ T, i, by, t: 0.25 + rnd() * 0.9 });
+    }
+  }
+
+  /** The fuses burning: cars a blast has wrecked, and holed tank cars, go up when their time comes. */
+  fuses(dt) {
+    const q = this.queue || [];
+    for (let k = q.length - 1; k >= 0; k--) {
+      if ((q[k].t -= dt) > 0) continue;
+      const { T, i, by } = q.splice(k, 1)[0];
+      if (T.state !== 'wait' && !T.cars[i].dead) this.wreckCar(T, i, by);
+    }
+    for (const { T, i, c } of this.carsOut()) if (c.leak && !c.dead && (c.leak -= dt) <= 0) this.wreckCar(T, i, T.hitBy);
+  }
+
+  /** Car i is wrecked: the locomotive's fuel and a tank car's load go up in a fireball; anything
+   *  else burns. A train still on the rails comes off them. */
+  wreckCar(T, i, by) {
+    const g = this.game, fx = g.effects, c = T.cars[i];
+    if (c.dead) return;
+    c.dead = true; c.hp = 0; c.leak = 0;
+    if (c.mesh.material === PAINT) { c.mesh.material = PAINT.clone(); c.mesh.material.color.setRGB(0.32, 0.3, 0.28); }
+    const P = new THREE.Vector3(c.p.x, c.p.y + 2.5, c.p.z);
+    if (c.kind === 'tank') {
+      // a tank car of fuel: a huge fireball, a blast that throws men flat across the yard, and a fire
+      fx.explosion(P, 3.4, { secondary: 4, smoulder: 240 });
+      fx.burn(c.mesh, 240, 2.6, 240);
+      g.blast(P, 22, 420, by);
+      play('explosion_big', { at: P, ref: 200, vol: 1 });
+      g.nearby(P, 300, 220);
+    } else if (c.kind === 'loco') {
+      fx.explosion(P, 2.4, { secondary: 2, smoulder: 180 });
+      fx.burn(c.mesh, 200, 1.8, 180);
+      g.blast(P, 12, 220, by);
+      play('explosion_big', { at: P, ref: 140, vol: 1 });
+      g.nearby(P, 200, 140);
+    } else {
+      fx.explosion(P, 1.3, { secondary: 1 });
+      fx.burn(c.mesh, 150, c.kind === 'flat' ? 0.9 : 1.2, 120);
+      g.blast(P, 7, 120, by);
+      play('explosion_big', { at: P, ref: 90, vol: 0.8 });
+      g.nearby(P, 120, 80);
+    }
+    c.fire = true;
+    // a civilian train: our fire wrecking it is a crime
+    if (by && by.side === 'blue' && !T.counted) {
+      T.counted = true;
+      g.kills.civilian = (g.kills.civilian || 0) + 1;
+      g.score -= 200;
+      if (g.time - (g.roeAt ?? -99) > 8) { g.roeAt = g.time; g.radioCall('CIVILIAN VEHICLE DESTROYED! CHECK FIRE!', 'vo_roe_civ_vehicle'); }
+    }
+    if (T.state === 'run') this.derail(T, i);
+  }
+
+  /** The train comes off the rails at car i0: that car digs in and slews round, the ones behind
+   *  run on into it and fold up, cars roll over onto their sides, and the whole lot ploughs along
+   *  in a storm of dust and sparks until it stops. */
+  derail(T, i0) {
+    const v0 = Math.max(T.speed, 3);
+    T.state = 'crash'; T.crashT = 0; T.v0 = v0; T.dustT = 0; T.pos = null;
+    const head = T.cars[0].p;
+    play('train_derail', { at: { x: head.x, y: 3, z: head.z }, ref: 180, vol: 1 });
+    this.game.nearby(head, 200, 120);
+    T.cars.forEach((c, i) => {
+      const k = i - i0, P = c.p, s = (i % 2 ? 1 : -1) * (rnd() < 0.8 ? 1 : -1);
+      c.v = { x: Math.sin(P.hd) * v0, z: Math.cos(P.hd) * v0 };
+      // the car that left the rails stops hard; those ahead are dragged off after it; those behind
+      // have nothing to stop them but the cars in front
+      c.mu = k === 0 ? 7 + rnd() * 3 : k < 0 ? 4 + rnd() * 2 : 1.6 + rnd() * 1.6;
+      c.yawRate = (rnd() - 0.5) * 0.4 + (k >= 0 ? s * (0.25 + rnd() * 0.45) * Math.min(1, v0 / 12) : 0);
+      c.tip = rnd() < (k === 0 ? 0.85 : Math.abs(k) < 3 ? 0.55 : 0.3) ? (rnd() < 0.5 ? -1 : 1) : 0;
+      c.tipAt = 0.3 + Math.abs(k) * 0.25 + rnd() * 0.8;
+      c.hitT = new Map();
+      // a tank car near the break may split open and go up as it tumbles
+      if (c.kind === 'tank' && !c.dead && Math.abs(k) <= 2 && rnd() < 0.6) (this.queue ||= []).push({ T, i, by: T.hitBy, t: 0.6 + rnd() * 2.5 });
+    });
+  }
+
+  /** The derailed train sliding to a stop. */
+  slide(T, dt) {
+    const g = this.game, fx = g.effects;
+    T.crashT += dt;
+    let moving = false;
+    const cars = T.cars;
+    for (const c of cars) {
+      const v = Math.hypot(c.v.x, c.v.z);
+      if (v > 0.05) {
+        moving = true;
+        const nv = Math.max(0, v - c.mu * dt), k = nv / v;
+        c.v.x *= k; c.v.z *= k;
+        c.p.x += c.v.x * dt; c.p.z += c.v.z * dt;
+        c.p.hd += c.yawRate * dt * Math.min(1, v / 4);
+      }
+      c.yawRate *= Math.max(0, 1 - 0.8 * dt);
+      if (c.tip && T.crashT > c.tipAt) c.p.roll += (c.tip * 1.5 - c.p.roll) * Math.min(1, dt * 2.2);
+    }
+    // a car running into the one ahead: shoved aside, both slewing round (the train folding up)
+    for (let i = 0; i < cars.length; i++) for (let j = i + 1; j < cars.length; j++) {
+      const a = cars[i], b = cars[j], dx = b.p.x - a.p.x, dz = b.p.z - a.p.z, d = Math.hypot(dx, dz) || 0.01;
+      const min = (a.len + b.len) / 2 * (j === i + 1 ? 0.72 : 0.42);
+      if (d >= min) continue;
+      const push = (min - d) / 2, nx = dx / d, nz = dz / d;
+      a.p.x -= nx * push; a.p.z -= nz * push; b.p.x += nx * push; b.p.z += nz * push;
+      const rv = (b.v.x - a.v.x) * nx + (b.v.z - a.v.z) * nz;
+      if (rv < 0) {
+        // they share what's left of the speed, and the blow turns them
+        a.v.x += nx * rv * 0.5; a.v.z += nz * rv * 0.5; b.v.x -= nx * rv * 0.5; b.v.z -= nz * rv * 0.5;
+        const kick = Math.min(0.8, -rv * 0.08) * (Math.sign(Math.sin(b.p.hd - a.p.hd)) || (j % 2 ? 1 : -1));
+        a.yawRate -= kick; b.yawRate += kick;
+        if (-rv > 4) { fx.sparks(new THREE.Vector3(a.p.x + nx * a.len / 2, a.p.y + 1.5, a.p.z + nz * a.len / 2), { x: 0, y: 1, z: 0 }, 10); play('metal_crunch', { at: { x: b.p.x, y: 2, z: b.p.z }, ref: 80, vol: 1 }); }
+      }
+    }
+    // the cars on the ground, the dust and sparks they throw up, and what they plough into
+    T.dustT -= dt;
+    const puff = T.dustT <= 0;
+    if (puff) T.dustT = 0.07;
+    for (let i = 0; i < cars.length; i++) {
+      const c = cars[i], P = c.p, v = Math.hypot(c.v.x, c.v.z);
+      P.y = groundHeight(P.x, P.z) + 0.2 + 1.45 * Math.abs(Math.sin(P.roll));
+      c.mesh.position.set(P.x, P.y, P.z);
+      c.mesh.rotation.set(0, P.hd, 0);
+      c.mesh.rotateZ(P.roll);
+      if (v < 1) continue;
+      if (puff) {
+        const e = (rnd() - 0.5) * c.len;
+        fx.dust(P.x + Math.sin(P.hd) * e, P.y, P.z + Math.cos(P.hd) * e, c.v.x * 0.3, c.v.z * 0.3, 1.5 + v / 8);
+        if (rnd() < 0.5) fx.sparks(new THREE.Vector3(P.x + Math.sin(P.hd) * e, groundHeight(P.x, P.z) + 0.4, P.z + Math.cos(P.hd) * e), { x: -c.v.x / v, y: 0.6, z: -c.v.z / v }, 6);
+      }
+      this.plough(c, v, dt);
+    }
+    if (!moving && T.crashT > 2) this.settle(T);
+  }
+
+  /** A sliding car strikes what's in its way: vehicles are smashed and shoved, people killed. */
+  plough(c, v, dt) {
+    const g = this.game, P = c.p, co = Math.cos(P.hd), si = Math.sin(P.hd), hw = Math.abs(P.roll) > 0.7 ? 2.3 : 1.6;
+    const inside = (x, z, r) => { const dx = x - P.x, dz = z - P.z; return Math.abs(dx * co - dz * si) < hw + r && Math.abs(dx * si + dz * co) < c.len / 2 + r; };
+    for (const u of g.units) {
+      if (u.air || !inside(u.st.x, u.st.z, u.spec.width * 0.45)) continue;
+      const t = c.hitT.get(u) ?? 0;
+      if (g.time - t > 0.8 && u.alive) { c.hitT.set(u, g.time); g.damageUnit(u, Math.min(u.spec.hp * 0.8, v * 18), null, { kind: 'train', through: true, face: 'side', ammo: { size: 0 }, p: { x: u.st.x, y: u.st.y + 1, z: u.st.z } }); }
+      u.st.x += c.v.x * dt * 0.9; u.st.z += c.v.z * dt * 0.9; // carried along before it
+    }
+    for (const s of g.soldiers) if (s.alive && !s.air && inside(s.x, s.z, 0.4)) g.hurtSoldier(s, 500, null, { dir: { x: c.v.x / v, y: 0.4, z: c.v.z / v }, loc: 0.5 });
+  }
+
+  /** The wreck at rest: the locomotive's fuel and the tank cars may yet go up, fires take hold,
+   *  and whoever was on the footplate climbs down out of the cab, if they can. */
+  settle(T) {
+    const g = this.game, fx = g.effects;
+    T.state = 'wreck'; T.wreckT = 0;
+    T.cars.forEach((c, i) => {
+      fx.scar(c.p.x, c.p.z, c.len * 0.4, 0.6);
+      if (c.dead) return;
+      if (c.kind === 'loco' && rnd() < 0.55) (this.queue ||= []).push({ T, i, by: T.hitBy, t: 1 + rnd() * 4 });
+      else if (c.kind === 'tank' && rnd() < 0.4) (this.queue ||= []).push({ T, i, by: T.hitBy, t: 3 + rnd() * 20 });
+      else if (rnd() < 0.3) { c.fire = true; fx.burn(c.mesh, 120 + rnd() * 120, 0.8 + rnd() * 0.6, 120); }
+    });
+    // the driver and his mate
+    const L = T.cars[0];
+    if (g.traffic) g.traffic.getOut({ x: L.p.x, z: L.p.z, heading: L.p.hd, width: 3, length: L.len * 0.3, off: L.len * 0.3 }, 2, { killed: L.dead ? 0.7 : 0.3, hurt: 0.7, delay: 2, wail: true });
+  }
+
+  /** A wreck lies across the line until the mission ends, or until long after, once nobody's near. */
+  wreckWait(T, dt) {
+    T.wreckT += dt;
+    if (T.wreckT < 600) return;
+    const cam = this.game.camera.position;
+    if (T.cars.every((c) => Math.hypot(c.p.x - cam.x, c.p.z - cam.z) > 450)) this.clearTrain(T, 60 + rnd() * 60);
+  }
+
+  /** Is a body of radius r at (x, z) inside a derailed car? With push, the shove {x, z} that puts
+   *  it outside, by the nearer side, or null. */
+  solid(x, z, r, push = false) {
+    if (!this.list.some((T) => T.state === 'crash' || T.state === 'wreck')) return push ? null : false;
+    for (const { T, c } of this.carsOut()) {
+      if (T.state === 'run') continue;
+      const P = c.p, dx = x - P.x, dz = z - P.z;
+      if (Math.abs(dx) > c.len && Math.abs(dz) > c.len) continue;
+      const co = Math.cos(P.hd), si = Math.sin(P.hd), hw = (Math.abs(P.roll) > 0.7 ? 2.3 : 1.5) + r, hl = c.len / 2 + r;
+      const lx = dx * co - dz * si, lz = dx * si + dz * co;
+      if (Math.abs(lx) >= hw || Math.abs(lz) >= hl) continue;
+      if (!push) return true;
+      // out across (local x is (cos, -sin) in the world) or along (sin, cos), whichever is nearer
+      if (hw - Math.abs(lx) < hl - Math.abs(lz)) { const m = (hw - Math.abs(lx)) * Math.sign(lx || 1); return { x: co * m, z: -si * m }; }
+      const m = (hl - Math.abs(lz)) * Math.sign(lz || 1);
+      return { x: si * m, z: co * m };
+    }
+    return push ? null : false;
+  }
+
+  /** The derailed and wrecked cars, as boxes on the ground: [{ x, z, heading, length, width }]. */
+  wrecks() {
+    const out = [];
+    for (const { T, c } of this.carsOut()) if (T.state !== 'run') out.push({ x: c.p.x, z: c.p.z, heading: c.p.hd, length: c.len, width: Math.abs(c.p.roll) > 0.7 ? 4.4 : 3 });
+    return out;
+  }
+
+  /** The cars of a train coming down the line, as boxes: [{ x, z, heading, length, width, speed }]. */
+  running() {
+    const out = [];
+    for (const T of this.list) if (T.state === 'run' && T.pos) for (let i = 0; i < T.cars.length; i++) { const P = T.cars[i].p; out.push({ x: P.x, z: P.z, heading: P.hd, length: T.cars[i].len, width: 3, speed: T.speed }); }
+    return out;
   }
 
   reset() {
@@ -359,5 +646,16 @@ export class Trains {
       path.rails.instanceMatrix.needsUpdate = true;
       path.orig.clear(); path.broken.clear(); path.brokenS = [];
     }
-    for (const T of this.list) { T.state = 'wait'; T.t = 12 + Math.random() * 25; T.pos = null; for (const c of T.cars) c.mesh.visible = false; } }
+    for (const T of this.list) this.clearTrain(T, 12 + Math.random() * 25);
+    this.queue = [];
+  }
+
+  /** A train back to new, off the map, waiting t seconds to come again. */
+  clearTrain(T, t) {
+    T.state = 'wait'; T.t = t; T.pos = null; T.hitBy = null;
+    for (const c of T.cars) {
+      c.mesh.visible = false; c.hp = CAR_HP[c.kind]; c.dead = false; c.v = null; c.leak = 0; c.fire = false;
+      if (c.mesh.material !== PAINT) { c.mesh.material.dispose(); c.mesh.material = PAINT; }
+    }
+  }
 }

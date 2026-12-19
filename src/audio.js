@@ -164,6 +164,8 @@ function makeSynth() {
   l = 0;
   synth.train_pass = render(10, (t) => { const sw = Math.sin(Math.PI * t / 10) ** 1.5; const clack = Math.exp(-((t * 7.5) % 1) * 18) * Math.sin(TAU * 140 * t) * 0.5; l = l * 0.95 + noise() * 0.05; return (clack + l * 2.2 + Math.sin(TAU * 52 * t) * 0.18) * sw; });
   l = 0;
+  synth.train_derail = render(9, (t) => { const shriek = Math.sin(TAU * (2100 + 300 * Math.sin(t * 7)) * t) * 0.18 * Math.max(0, 1 - t / 2.5); l = l * 0.9 + noise() * 0.1; const grind = l * 3 * (t < 7 ? 1 : Math.max(0, 1 - (t - 7) / 2)); let v = shriek + grind; for (let k = 0; k < 7; k++) { const u = t - 0.6 - k * 0.8 - (k % 3) * 0.13; if (u > 0) v += clang0(u, 120 + k * 40, 260 + k * 50, 6) * 0.5 * (1 - k / 9); } return v * Math.min(1, t * 200); });
+  l = 0;
   synth.part_break = render(1.2, (t) => { const hit = (s, f) => (t > s ? Math.exp(-(t - s) * 22) * Math.sin(TAU * f * (t - s)) * 0.5 : 0); l = l * 0.6 + noise() * 0.4; return (hit(0, 900) + hit(0.02, 1450) * 0.6 + hit(0.35, 700) * 0.5 + hit(0.55, 1100) * 0.3 + l * 0.5 * Math.exp(-t * 14)) * Math.min(1, t * 400); });
   l = 0;
   synth.thunder_crack = render(5, (t) => { l = l * 0.93 + noise() * 0.07; return (noise() * Math.exp(-t * 30) * 0.9 + l * 6 * (0.5 + 0.5 * Math.abs(Math.sin(t * 9))) * Math.exp(-t * 0.7)) * Math.min(1, t * 400); });
