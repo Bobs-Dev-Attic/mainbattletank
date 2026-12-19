@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.90.1
+- The commander's contact calls are now fully voiced in one voice: "Hind! Bearing
+  zero-four-five!", "RPG! Bearing two-seven-zero!", and armor, PC, technical, machine gun and
+  troops, with every bearing round the compass re-recorded to match.
+
 ## 0.90.0
 - The commander now says what is shooting at you before its bearing: "Hind! Bearing
   zero-four-five!", "RPG! Bearing two-seven-zero!", and the same for armor, PCs, technicals,
