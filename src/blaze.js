@@ -116,7 +116,9 @@ export class Blaze {
     const g = this.game, b = F.b, fx = g.effects;
     if (F.out) return;
     F.t += dt;
-    const grow = F.t > F.life ? -0.025 : (dry ? 0.012 : 0.004) * (b.alive ? 1 : 0.5);
+    // people beating at it with water and wet sacks keep it from taking hold
+    F.crew = this.crew(F);
+    const grow = F.t > F.life ? -0.025 : (dry ? 0.011 : 0.004) * (b.alive ? 1 : 0.5) / (1 + 0.2 * F.crew);
     F.k = Math.min(1, F.k + grow * dt);
     if (F.k <= 0) { this.quench(F, true); return; }
     // the flames: more of them, and bigger, as it takes hold
@@ -138,7 +140,7 @@ export class Blaze {
     const cam = g.camera.position;
     if (F.soundT <= 0 && Math.hypot(cam.x - b.x, cam.z - b.z) < 140) { F.soundT = 5.5; play('building_fire', { at: { x: b.x, y: b.y + b.h, z: b.z }, ref: 40, vol: 0.4 + F.k * 0.6 }); }
     // the townsfolk come to fight it, while it can still be fought
-    if ((F.recruitT -= dt) <= 0) { F.recruitT = 2; if (F.k < 0.8 && b.alive) this.recruit(F); }
+    if ((F.recruitT -= dt) <= 0) { F.recruitT = 1.5; if (F.k < 0.85 && b.alive) this.recruit(F); }
   }
 
   /** Out: the flames die, it smoulders; what's left is burnt (it won't catch again). */
@@ -152,20 +154,26 @@ export class Blaze {
     this.list = this.list.filter((o) => o !== F);
   }
 
+  /** How many are fighting fire F now. */
+  crew(F) {
+    let n = 0;
+    for (const s of this.game.soldiers) if (s.alive && s.mode === 'firefight' && s.fireJob && s.fireJob.F === F) n++;
+    return n;
+  }
+
   /** Townsfolk close by come to fight the fire: grown men and women who aren't frightened. */
   recruit(F) {
     const g = this.game, b = F.b;
-    const crew = g.soldiers.filter((s) => s.alive && s.fireJob && s.fireJob.F === F && s.mode === 'firefight').length;
-    let want = Math.min(6, 2 + Math.floor(b.hw * b.hd / 40)) - crew;
+    let want = Math.min(8, 3 + Math.floor(b.hw * b.hd / 30)) - this.crew(F);
     if (want <= 0) return;
     const cands = [];
     for (const s of g.soldiers) {
-      if (!s.civ || !s.alive || s.burning || s.lying || s.supp > 0.5) continue;
+      if (!s.civ || !s.alive || s.burning || s.lying || s.supp > 0.8) continue;
       const pe = s.persona;
       if (!pe || pe.age === 'child' || pe.age === 'elder' || pe.temper === 'timid') continue;
       if (!['idle', 'chat', 'watch', 'mob', 'mourn', 'play'].includes(s.mode)) continue;
       const d = gapTo(b, s.x, s.z);
-      if (d < 80) cands.push([d, s]);
+      if (d < 110) cands.push([d, s]);
     }
     cands.sort((a, c) => a[0] - c[0]);
     for (const [, s] of cands) {
@@ -209,8 +217,8 @@ export class Blaze {
       }
     }
     play('bucket_splash', { at: { x: s.x, y: s.y + 1.5, z: s.z }, ref: 20, vol: 0.8 });
-    F.k -= 0.045;
-    if (F.k <= 0.02) this.quench(F, true);
+    F.k -= 0.05;
+    if (F.k <= 0.02) { F.beaten = true; this.quench(F, true); }
   }
 
   /** The people inside: they come out one by one as it catches, some of them alight. */

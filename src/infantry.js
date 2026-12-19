@@ -684,7 +684,7 @@ export class Soldier {
           const k0 = this.throwP;
           this.throwP += dt / 0.8;
           if (k0 < 0.62 && this.throwP >= 0.62 && g.blaze) g.blaze.douse(this, F);
-          if (this.throwP >= 1) { this.throwP = 0; j.fetch = 2.5 + rnd() * 2.5; }
+          if (this.throwP >= 1) { this.throwP = 0; j.fetch = 1.5 + rnd() * 1.5; }
           break;
         }
         this.stance = 'stand';
