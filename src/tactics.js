@@ -11,10 +11,10 @@ const HULL = 1.15; // the height of the hull's top above the ground, m
 /** From (x, z), can the threat be seen from the turret, and from the hull? */
 export function exposure(u, x, z, t) {
   const y = groundHeight(x, z), step = 14;
-  return {
-    turret: lineOfSight(x, y + u.spec.height + 0.3, z, t.x, t.y, t.z, step),
-    hull: lineOfSight(x, y + HULL, z, t.x, t.y, t.z, step),
-  };
+  const B = u.game && u.game.world && u.game.world.buildings, masks = B && B.masks;
+  // the ground, and the houses: a wingman looks for a gap between the buildings, not a wall
+  const clear = (h) => lineOfSight(x, y + h, z, t.x, t.y, t.z, step) && !(masks && masks({ x, y: y + h, z }, t));
+  return { turret: clear(u.spec.height + 0.3), hull: clear(HULL) };
 }
 
 /** The enemy the platoon has seen in the last few seconds, nearest (and most dangerous) first:

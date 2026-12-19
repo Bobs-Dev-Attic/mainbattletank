@@ -300,6 +300,10 @@ export const SOUNDS = [
   { id: 'airframe_hit', sec: 0.8, since: '0.89.0', was: 'ricochet', prompt: 'rifle and machine gun bullets punching through the thin aluminium skin of a helicopter: sharp metallic pops and tinny bangs, a short burst, outdoors' },
   { id: 'tree_fall', sec: 3, since: '0.89.0', was: 'crush', prompt: 'a tree snapped by a tank: a loud splintering crack of the trunk, creaking wood, then the crash and swish of branches hitting the ground, outdoors' },
   { id: 'vehicle_rollover', sec: 2.5, since: '0.89.0', was: 'crush', prompt: 'an armoured vehicle rolling onto its side: grinding steel, a huge heavy crunch and thud into dirt, loose equipment clattering, outdoors, close' },
+  // ---- 0.92.0: a medevac sent for a knocked-out tank's wounded ----
+  { id: 'vo_casevac_coming', sec: 4, voice: true, since: '0.92.0', prompt: 'US Army medevac helicopter pilot on military radio, rotor noise behind him, urgent: "Dustoff is on the way for your wounded, one minute out. Secure the landing zone!", radio filter' },
+  { id: 'vo_casevac_inbound', sec: 3, voice: true, since: '0.92.0', prompt: 'US Army medevac helicopter pilot on military radio, loud rotor noise: "Dustoff inbound, low and fast. Keep that landing zone clear!", radio filter' },
+  { id: 'vo_casevac_down', sec: 2.5, voice: true, since: '0.92.0', prompt: 'male US soldier on military radio, shouting, horrified, an explosion behind him: "Dustoff is down! The medevac is down!", radio filter' },
   // ---- 0.91.0: power lines ----
   { id: 'pole_crack', sec: 1.5, since: '0.91.0', prompt: 'a wooden telephone pole snapping: a sharp, loud splintering crack of thick timber breaking, creaking fibres tearing, outdoors, close' },
   { id: 'pole_fall', sec: 2.5, since: '0.91.0', prompt: 'a heavy wooden utility pole crashing to the ground: a deep thud into dirt, the crossarm and glass insulators smashing, slack wires twanging and slapping, outdoors' },
@@ -579,6 +583,26 @@ export const TARGET_WORDS = {
 export const targetId = (type) => `vo_tgt_${type}`;
 for (const [type, [, said, what]] of Object.entries(TARGET_WORDS)) {
   SOUNDS.push({ id: targetId(type), sec: 0.9, voice: true, since: '0.90.0', prompt: `male US Army tank commander over intercom, urgent and clipped, one word: "${said}" (${what}; said straight before its bearing, e.g. "${said} Bearing zero-four-five!", so cut it tight, no breath after)` });
+}
+
+// ---- 0.92.0: the wingmen on the platoon radio. Each call is the wingman's callsign ("Sabre Two,")
+// then what he's doing ("Contact, armor!" or "Engaging P-C!"), one straight after the other ----
+const NUMBERS = ['one', 'two', 'three', 'four', 'five', 'six'];
+/** The id of a wingman's callsign, from his name ("SABRE 3"), or null. */
+export const callsignId = (name) => { const m = /^SABRE ([1-6])$/.exec(name || ''); return m ? `vo_cs_${m[1]}` : null; };
+NUMBERS.forEach((n, i) => SOUNDS.push({ id: `vo_cs_${i + 1}`, sec: 0.9, voice: true, since: '0.92.0', prompt: `male US Army tank commander on military radio, clipped, just his callsign: "Sabre ${n[0].toUpperCase() + n.slice(1)}," (said straight before his report, e.g. "Sabre ${n}, contact, armor!", so cut it tight, no breath after), radio filter` }));
+/** What a wingman calls, by what he's seen: type → [the words on the screen, spotted, engaging]. */
+export const WING_WORDS = {
+  armor: ['TANK', 'Contact, armor!', 'Engaging armor!'],
+  pc: ['PC', 'Contact, P-C!', 'Engaging P-C!'],
+  technical: ['TECHNICAL', 'Contact, technical!', 'Engaging technical!'],
+  hind: ['HIND', 'Contact, Hind!', 'Engaging Hind!'],
+  rpg: ['RPG TEAM', 'Contact, R-P-G team!', 'Engaging R-P-G team!'],
+  troops: ['TROOPS', 'Contact, troops!', 'Engaging troops!'],
+};
+for (const [type, [, spot, eng]] of Object.entries(WING_WORDS)) {
+  SOUNDS.push({ id: `vo_wing_spot_${type}`, sec: 1.4, voice: true, since: '0.92.0', prompt: `male US Army tank commander on military radio, alert and clipped: "${spot}" (a wingman reporting an enemy he has just seen; it follows his callsign, so no breath before), radio filter` });
+  SOUNDS.push({ id: `vo_wing_eng_${type}`, sec: 1.4, voice: true, since: '0.92.0', prompt: `male US Army tank commander on military radio, firm, his gun about to fire: "${eng}" (a wingman opening fire on it; it follows his callsign, so no breath before), radio filter` });
 }
 
 // ---- 0.80.0: the commander calling out what's in the way, while the player drives from the

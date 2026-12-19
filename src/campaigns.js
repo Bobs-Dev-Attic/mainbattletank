@@ -7,7 +7,7 @@ import { Parts, PAINT, box, cyl } from './geom.js';
 import { alliedColumn, driveColumn } from './allies.js';
 import { play } from './audio.js';
 import { nearEnd } from './sappers.js';
-import { Medevac } from './medevac.js';
+import { Medevac, board, loadCasualties } from './medevac.js';
 import { townsfolk as desertFolk, platoon as platoonAt, enemy, squadOf, aliveRed, playerDead, mmss, radioCall, ambush, vary } from './missions.js';
 
 const rnd = Math.random;
@@ -171,46 +171,12 @@ function rollColumn(g, list, road, speed) {
   });
 }
 
-/** A man climbs aboard: off the field, counted as safe (not as a casualty). */
-function board(g, s) {
-  s.boarded = true; s.alive = false; s.model.visible = false;
-  const i = g.soldiers.indexOf(s);
-  if (i >= 0) g.soldiers.splice(i, 1);
-}
-
 /** One of ours knocked out before the mission begins: a burning wreck. */
 function downTank(g, u) {
   u.alive = false; u.hp = 0; u.wreckHittable = true; u.deadAt = 0; u.st.mobility = 0;
   u.model.wreck();
   g.effects.burn(u.model.turret, 900, 1.1, 900);
   g.effects.scar(u.st.x, u.st.z, 7, 1);
-}
-
-/** The medevac's medics bring the wounded in: each goes to the nearest one nobody has reached yet,
- *  gets him up, and walks him to the door at his pace; the unhurt crewman makes his own way. After
- *  35 s on the ground, any of the wounded still waiting start for it on their own. */
-function loadCasualties(g, H) {
-  const door = H.door(), d = (a, b) => Math.hypot(a.x - b.x, a.z - b.z);
-  const go = (s, p, walk) => {
-    s.holdFire = true; s.supp = Math.min(s.supp, 0.3); s.cover = null; s.target = null;
-    s.advance = { x: p.x, z: p.z, r: 1.2, walk };
-    if (s.mode !== 'idle') s.setMode('idle');
-  };
-  const waiting = (s) => s.alive && !s.boarded;
-  for (const m of H.medics) {
-    if (!waiting(m)) continue;
-    if (m.patient && !waiting(m.patient)) m.patient = null;
-    if (!m.patient) m.patient = g.wounded.filter((s) => waiting(s) && !s.helped && !H.medics.some((o) => o !== m && o.patient === s)).sort((a, b) => d(a, m) - d(b, m))[0] || null;
-    const c = m.patient;
-    if (!c) { go(m, door, false); if (d(m, door) < 3.5) board(g, m); continue; }
-    if (!c.helped) { go(m, c, false); if (d(m, c) < 2.2) { c.helped = m; c.crew = null; c.calling = 0; } }
-    else go(m, { x: c.x + Math.cos(c.heading) * 0.8, z: c.z - Math.sin(c.heading) * 0.8 }, true); // at his side
-  }
-  for (const s of [...g.wounded, g.fit]) {
-    if (!s || !waiting(s)) continue;
-    if (s === g.fit || s.helped || H.groundT > 35) { if (s.crew && s !== g.fit) s.crew = null; go(s, door, true); }
-    if (d(s, door) < 3.5) { board(g, s); if (s !== g.fit) g.saved++; }
-  }
 }
 
 /** Groups waiting in ambush, holding their fire: each opens up when one of `bait` (soldiers or
@@ -1313,7 +1279,7 @@ export const CAMPAIGN_MISSIONS = {
   sp_dustoff: {
     name: 'DUSTOFF',
     brief: 'Iraq, 1991. SABRE 4 ran onto a mine out in the open desert and is burning. Its crew got out, three of them badly hurt, and the enemy has seen the smoke. A medevac helicopter is on its way. Get to them, hold the ground round the wreck till it comes, then keep the landing zone clear while it sets down, its medics bring the wounded aboard, and it lifts off. At least two of the wounded must be flown out.',
-    theatre: 'desert', traffic: 0, station: 'gunner', recon: 'plane', support: true,
+    theatre: 'desert', traffic: 0, station: 'gunner', recon: 'plane', support: true, casevac: false, // (its own medevac)
     setup(g) {
       const W = g.site = { x: 260, z: -240 };
       g.lz = { x: W.x - 8, z: W.z - 30 };
@@ -1381,7 +1347,7 @@ export const CAMPAIGN_MISSIONS = {
       if (g.phase === 'inbound') return null;
       if (g.phase === 'load') {
         H.groundT = (H.groundT || 0) + dt;
-        loadCasualties(g, H);
+        loadCasualties(g, H, g.wounded, g.fit, () => g.saved++);
         const left = g.wounded.filter((s) => s.alive && !s.boarded).length;
         const out = H.medics.filter((m) => m.alive && !m.boarded).length;
         if ((left === 0 && out === 0 && (!g.fit || !g.fit.alive || g.fit.boarded)) || H.groundT > 120) {

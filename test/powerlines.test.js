@@ -136,6 +136,23 @@ describe('power lines', () => {
     expect(pl.circuits[0].state).toBe('on');
   });
 
+  it('a damaged line, even an unprotected one, goes dead in time', () => {
+    const { pl, P, run } = line(4, 9);
+    const c = pl.circuits[0];
+    c.prot = false;
+    pl.snapWire(P(1).pl.spans[1], 1, 3);
+    run(POWER.life[0] - 1);
+    expect(c.state).toBe('on');
+    run(POWER.life[1] - POWER.life[0] + 2);
+    expect(c.state).toBe('dead');
+  });
+
+  it('an undamaged line stays live', () => {
+    const { pl, run } = line(4, 9);
+    run(POWER.life[1] + 2);
+    expect(pl.circuits[0].state).toBe('on');
+  });
+
   it('a dead line kills no one', () => {
     const { pl, P, run, game } = line(4, 5);
     const sp = P(1).pl.spans[1];

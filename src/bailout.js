@@ -102,6 +102,7 @@ export class Bailouts {
       const w = u.bailing ? u.bailing.wounded : 1;
       const msg = q.own ? `THE CREW IS OUT: ${w} WOUNDED! MEDIC!` : `${u.name}: CREW IS OUT, ${w} WOUNDED! WE NEED A MEDIC!`;
       this.lines.push({ at: g.time + 2.5, msg, id: q.own ? 'vo_bail_own' : 'vo_bail_wing' });
+      if (g.casevac) g.casevac.request(u); // sometimes a helicopter is sent for them (casevac.js)
     }
   }
 

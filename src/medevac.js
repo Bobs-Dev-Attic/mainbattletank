@@ -26,6 +26,41 @@ export function fireOn(shooters) {
   return dps;
 }
 
+/** A man climbs aboard: off the field, counted as safe (not as a casualty). */
+export function board(g, s) {
+  s.boarded = true; s.alive = false; s.model.visible = false;
+  const i = g.soldiers.indexOf(s);
+  if (i >= 0) g.soldiers.splice(i, 1);
+}
+
+/** The medevac's medics bring the wounded in: each goes to the nearest one nobody has reached yet,
+ *  gets him up, and walks him to the door at his pace; the unhurt crewman (fit) makes his own way.
+ *  After 35 s on the ground, any of the wounded still waiting start for it on their own. saved()
+ *  is called for each of the wounded who gets aboard. */
+export function loadCasualties(g, H, wounded, fit, saved) {
+  const door = H.door(), d = (a, b) => Math.hypot(a.x - b.x, a.z - b.z);
+  const go = (s, p, walk) => {
+    s.holdFire = true; s.supp = Math.min(s.supp, 0.3); s.cover = null; s.target = null;
+    s.advance = { x: p.x, z: p.z, r: 1.2, walk };
+    if (s.mode !== 'idle') s.setMode('idle');
+  };
+  const waiting = (s) => s.alive && !s.boarded;
+  for (const m of H.medics) {
+    if (!waiting(m)) continue;
+    if (m.patient && !waiting(m.patient)) m.patient = null;
+    if (!m.patient) m.patient = wounded.filter((s) => waiting(s) && !s.helped && !H.medics.some((o) => o !== m && o.patient === s)).sort((a, b) => d(a, m) - d(b, m))[0] || null;
+    const c = m.patient;
+    if (!c) { go(m, door, false); if (d(m, door) < 3.5) board(g, m); continue; }
+    if (!c.helped) { go(m, c, false); if (d(m, c) < 2.2) { c.helped = m; c.crew = null; c.calling = 0; } }
+    else go(m, { x: c.x + Math.cos(c.heading) * 0.8, z: c.z - Math.sin(c.heading) * 0.8 }, true); // at his side
+  }
+  for (const s of [...wounded, fit]) {
+    if (!s || !waiting(s)) continue;
+    if (s === fit || s.helped || H.groundT > 35) { if (s.crew && s !== fit) s.crew = null; go(s, door, true); }
+    if (d(s, door) < 3.5) { board(g, s); if (s !== fit) saved(s); }
+  }
+}
+
 export class Medevac {
   /** lz: { x, z } where it lands; from: { x, z } where it comes from (and goes back to). */
   constructor(game, lz, from) {

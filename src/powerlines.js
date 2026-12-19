@@ -33,6 +33,7 @@ export const POWER = {
   touch: 0.55, // m: this close to a live wire a person is killed (one on the ground: a little more)
   reach: 2.1, // m: a wire hanging lower than this over the ground can be touched
   tries: 3, // a protected line's breaker closes again this many times before it locks out
+  life: [25, 90], // s: a line with a fault on it goes dead within this, protected or not (the power is cut)
   seg: 8, // links in a wire
   maxBodies: 48, // poles simulated at once (the oldest still ones are left where they lie)
 };
@@ -61,7 +62,7 @@ export class PowerLines {
     this.bodies = []; this.game = null; this.t = 0; this.zapT = 0;
     this.geos = new Map();
     // a circuit for each line of poles: live, tripped (and closing again soon), locked out
-    this.circuits = lines.map(() => ({ state: 'on', prot: this.rnd() < 0.7, tries: 0, t: 0, fault: 0, clear: 0.4 + this.rnd() * 0.9, was: false }));
+    this.circuits = lines.map(() => ({ state: 'on', prot: this.rnd() < 0.7, tries: 0, t: 0, fault: 0, clear: 0.4 + this.rnd() * 0.9, was: false, life: this.life() }));
     lines.forEach((line, li) => { for (const q of line) if (q.prop) { q.prop.pl = { spot: q, line: li, spans: [], hp: POWER.hp, body: null, stump: null }; } });
     this.spans = spans.map((s, n) => {
       const sp = { n, a: s.a, b: s.b, c: this.circuits[s.a.prop.pl.line], dyn: false, wires: null, jerkA: 0, jerkB: 0 };
@@ -82,6 +83,8 @@ export class PowerLines {
     this.dirty = true;
   }
   attach(game) { this.game = game; }
+  /** How long a line stays live once something is wrong with it. */
+  life() { return POWER.life[0] + this.rnd() * (POWER.life[1] - POWER.life[0]); }
 
   // ---- where things are ----------------------------------------------------------------------
   geo(from, to) {
@@ -150,6 +153,7 @@ export class PowerLines {
     const wr = sp.wires[wi];
     if (wr.cut >= 0) return;
     wr.cut = k;
+    sp.c.damaged = true;
     const x = wr.x, v = wr.v, live = sp.c.state === 'on';
     const P = _c.set((x[k * 3] + x[k * 3 + 3]) / 2, (x[k * 3 + 1] + x[k * 3 + 4]) / 2, (x[k * 3 + 2] + x[k * 3 + 5]) / 2);
     for (let j = 0; j <= SEG; j++) {
@@ -592,6 +596,13 @@ export class PowerLines {
     }
     for (const c of this.circuits) {
       const list = faults.get(c);
+      if (list) c.damaged = true;
+      // a damaged line doesn't stay live for ever: the power is cut, or the wire burns clear
+      if (c.damaged && c.state !== 'dead' && (c.life -= dt) <= 0) {
+        if (c.state === 'on' && list) { const f = list[0], i = f.j * 3; this.arc(f.wr.x[i], f.wr.x[i + 1], f.wr.x[i + 2], true); }
+        c.state = 'dead';
+        continue;
+      }
       if (c.state === 'off') {
         c.t -= dt;
         if (c.t <= 0) { c.state = 'on'; c.fault = 0; c.was = false; } // the breaker closes again
@@ -662,7 +673,7 @@ export class PowerLines {
       pl.body = null; pl.hp = POWER.hp;
     }
     this.bodies = [];
-    for (const c of this.circuits) Object.assign(c, { state: 'on', tries: 0, t: 0, fault: 0, was: false });
+    for (const c of this.circuits) Object.assign(c, { state: 'on', tries: 0, t: 0, fault: 0, was: false, damaged: false, life: this.life() });
     for (const sp of this.spans) this.drawStatic(sp);
     this.wires.geometry.attributes.position.needsUpdate = true;
   }
