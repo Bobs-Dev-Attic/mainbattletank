@@ -32,11 +32,17 @@ the menu says how many of the ${SOUNDS.length} sounds are recordings.
 Making them in ComfyUI: the prompts below are starting points for a text-to-audio model (Stable
 Audio Open, for instance). Tips:
 - **Loops** (the turbine, the tracks, the turret drive, the hum, the wind) should be steady, with no
-  start or end to them; the game crossfades each loop's last 0.15 s into its start, and changes the
-  playback rate with speed and load, so record them at a middling pitch.
+  start or end to them and an even level throughout. The game trims any silence at the ends, evens
+  out slow drift and crossfades the end into the start over half a second, but a steadier take
+  loops better. It changes the playback rate with speed and load, so record them at a middling pitch.
 - **One-shots** should start right on the sound (trim any silence before it).
-- **Voices** are optional: the words are shown on screen anyway. A text-to-speech node with a
-  radio/intercom filter works well.
+- **Voices** are optional: the words are shown on screen anyway.
+  - **Civilians** (\`civ_*\`) are people in the street: record them natural, with no radio or
+    intercom filter, just the street around them.
+  - **The crew and the military** on the radio or the tank's intercom (their prompts say so) want
+    that filter on the recording. The exception is the lines marked \`radio\` in \`src/sounds.js\`
+    (the wingmen's calls and the medevac): the game puts those through a radio itself, so a clean
+    take works there too.
 - Mono or stereo, any sample rate. Normalise to about -1 dBFS peak; the game sets the levels.
 
 This table is made from \`src/sounds.js\` by \`npm run sounds:doc\` (run it again to update the
