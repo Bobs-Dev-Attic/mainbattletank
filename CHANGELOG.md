@@ -1,5 +1,21 @@
 # Changelog
 
+## 0.97.0
+Townsfolk under fire:
+- **Finding the way.** People on foot now plan a route round houses, compound walls, market
+  stalls, wrecks and parked trucks, through the alleys and gaps between them. Before, they
+  walked straight at where they were going and slid along whatever was in the way. Anyone who
+  makes no headway for a second and a half gives up and tries another way, and strolls are only
+  ever to spots they can actually stand on. In tests, time spent standing stuck against
+  something fell from 30–50% to 10–15%.
+- **Hitting the dirt.** When a shell, bomb or exploding vehicle lands close by, most people throw
+  themselves flat the instant it goes off, diving away from it. The nearer the blast, the more
+  likely: the timid and children most, the angry and the old least. After a moment they get up
+  and run.
+- **Running from the shelling.** People remember where blasts have landed in the last 25 seconds
+  and run away from those spots, as well as from the shooting. Each dash of their run avoids
+  freshly hit ground and turns with the streets instead of running into a wall.
+
 ## 0.96.1
 - Replays play out differently. Each enemy wave now arrives up to a fifth sooner or later than
   last time, and from up to 150 m to one side or the other. Start positions were already

@@ -62,6 +62,7 @@ import { Hud } from './hud.js';
 import { MISSIONS } from './missions.js';
 import { AMMO, superElevation, flightTime, armourDamage } from './ballistics.js';
 import { groundHeight } from './terrain.js';
+import { DANGER_LIFE } from './footpath.js';
 import { hitBuilding, inFootprint, propBlocks, collapse, clearAlong, liftClear, holeIn, scorch, crumble } from './world.js';
 import { gunWorld, SPECS } from './vehicle.js';
 import { AIR } from './ballistics.js';
@@ -537,7 +538,7 @@ export class Game {
     if (this.world.streets) this.world.streets.power.attach(this);
     for (const f of this.world.fires) this.effects.fireSource(f.x, f.y, f.z, f.size, f.smoke);
     // each mission's own state starts afresh
-    this.civAt = {};
+    this.civAt = {}; this.dangers = [];
     for (const k of ['wave', 'waveI', 'waveT', 'pushed', 'lineAwake', 'halted', 'wps', 'wpI', 'site', 'trucks', 'road', 'timeLimit']) this[k] = undefined;
     // the bridges whole again before the mission sets its scene (it may start with one down)
     this.bridgefx.reset();
@@ -760,6 +761,7 @@ export class Game {
   update(dt) {
     if (!this.running || this.paused) { this.render(); return; }
     this.time += dt;
+    this.footBudget = 4; // way-round searches for people on foot this frame (footpath.js)
     this.clock.hour = (this.clock.hour + dt / HOUR) % 24;
     this.fronts.update(dt);
     if ((this.clock.t -= dt) <= 0) this.daylight();
@@ -1481,7 +1483,25 @@ export class Game {
   }
 
   /** A blast's shock against the infantry: hurts, throws, knocks flat, pins down. */
+  /** A blast at P (a shell, a bomb, a vehicle going up): remembered for a while, so the
+   *  townsfolk keep away from where things have been landing (infantry.js fleeFrom), and whoever
+   *  is on foot near it throws themselves flat. */
+  blastAt(P, rad) {
+    const now = this.time, D = this.dangers ||= [];
+    while (D.length && now - D[0].t > DANGER_LIFE) D.shift();
+    if (D.some((d) => now - d.t < 0.4 && Math.hypot(d.x - P.x, d.z - P.z) < 4)) return; // (the same one)
+    D.push({ x: P.x, z: P.z, t: now, r: rad });
+    if (D.length > 32) D.shift();
+    const R = Math.max(rad * 2.2, 16);
+    for (const s of this.soldiers) {
+      if (!s.civ || !s.alive) continue;
+      const d = Math.hypot(s.x - P.x, s.z - P.z);
+      if (d < R) s.hitTheDirt(P, d / R);
+    }
+  }
+
   shockwave(P, r, dmg, by) {
+    if (r >= 6) this.blastAt(P, r);
     this.town.market.blast(P, r);
     for (const d of this.dogs) {
       if (!d.alive) continue;
@@ -1519,6 +1539,7 @@ export class Game {
 
   /** Rounds striking near soldiers of the other side (side: the shooter's) pin them down. */
   suppress(P, rad, amt, side, from) {
+    if (rad >= 8) this.blastAt(P, rad);
     this.scav.scare(P, rad * 3 + 12);
     this.fauna.scare(P, rad * 3 + 12);
     for (const d of this.dogs) if (d.alive && Math.abs(d.x - P.x) < rad * 2 && Math.abs(d.z - P.z) < rad * 2) d.scare(amt, from && from.x, from && from.z);
