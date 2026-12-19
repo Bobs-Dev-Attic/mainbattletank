@@ -418,6 +418,7 @@ export function play(id, o = {}) {
   const g = ctx.createGain(); g.gain.value = vol;
   let node = s;
   if (cut < 19000) { const f = ctx.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = cut; node.connect(f); node = f; }
+  if (META[id] && META[id].radio) node = radioBand(node);
   node.connect(g).connect(master);
   // o.chain: straight on from the end of the words of the crew line playing, skipping the silence
   // at the end of that one and at the start of this one ("Hind!" + "Bearing zero-four-five!")
@@ -425,6 +426,7 @@ export function play(id, o = {}) {
   const [lead, tail] = o.chain ? quiet(buf) : [0, buf.duration];
   if (o.chain) delay = Math.max(delay, voiceWords - ctx.currentTime + 0.03);
   s.start(ctx.currentTime + delay, lead);
+  if (META[id] && META[id].radio) radioAir(s, ctx.currentTime + delay, (buf.duration - lead) / rate, vol);
   // one intercom: a new crew or radio line cuts off the one before (a chained one starts after it)
   if (META[id] && META[id].voice && !o.at) {
     if (voiceSrc && !o.chain) { try { voiceSrc.stop(ctx.currentTime + 0.05); } catch { /* already over */ } }
@@ -434,6 +436,33 @@ export function play(id, o = {}) {
   }
 }
 let voiceSrc = null, voiceEnd = 0, voiceWords = 0;
+
+// ---- the radio: a line marked radio (sounds.js) is played as if over a military set: the voice
+// squeezed into a narrow band and driven a little hard, a hiss under it, and the squelch breaking
+// as the key is pressed and released ----
+let hissBuf = null, crunch = null;
+/** A voice through the radio's band: no bass or top, a nasal middle, a touch of distortion. */
+function radioBand(node) {
+  const f = (type, freq, o = {}) => { const b = ctx.createBiquadFilter(); b.type = type; b.frequency.value = freq; if (o.q) b.Q.value = o.q; if (o.gain) b.gain.value = o.gain; return b; };
+  if (!crunch) { crunch = new Float32Array(1024); for (let i = 0; i < 1024; i++) { const x = i / 511.5 - 1; crunch[i] = Math.tanh(x * 2.2) / Math.tanh(2.2); } }
+  const ws = ctx.createWaveShaper(); ws.curve = crunch; ws.oversample = '2x';
+  const out = ctx.createGain(); out.gain.value = 1.15;
+  node.connect(f('highpass', 380, { q: 0.9 })).connect(f('peaking', 1700, { q: 1.1, gain: 6 })).connect(ws).connect(f('lowpass', 3000, { q: 0.9 })).connect(f('highpass', 300)).connect(out);
+  return out;
+}
+/** The air round a radio line: a squelch burst as it opens, hiss while he talks, a burst as it
+ *  closes. Stops with the line if a newer one cuts it off. */
+function radioAir(src, at, dur, vol) {
+  if (!hissBuf) { hissBuf = ctx.createBuffer(1, ctx.sampleRate, ctx.sampleRate); const d = hissBuf.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = noise(); }
+  const band = () => { const b = ctx.createBiquadFilter(); b.type = 'bandpass'; b.frequency.value = 2200; b.Q.value = 0.7; return b; };
+  const n = ctx.createBufferSource(); n.buffer = hissBuf; n.loop = true;
+  const g = ctx.createGain(), v = vol * 0.07, end = at + dur;
+  g.gain.setValueAtTime(0, at); g.gain.linearRampToValueAtTime(vol * 0.5, at + 0.01); g.gain.linearRampToValueAtTime(v, at + 0.08); // key down: the squelch breaks
+  g.gain.setValueAtTime(v, end); g.gain.linearRampToValueAtTime(vol * 0.45, end + 0.01); g.gain.linearRampToValueAtTime(0, end + 0.12); // key up
+  n.connect(band()).connect(g).connect(master);
+  n.start(at, Math.random() * 0.5); n.stop(end + 0.13);
+  src.addEventListener('ended', () => { if (ctx.currentTime < end - 0.05) { try { g.gain.cancelScheduledValues(ctx.currentTime); g.gain.setValueAtTime(0, ctx.currentTime + 0.02); n.stop(ctx.currentTime + 0.03); } catch { /* already over */ } } });
+}
 /** Where the sound in a buffer starts and ends, s (the silence before and after it trimmed). */
 function quiet(buf) {
   if (buf.quiet) return buf.quiet;
