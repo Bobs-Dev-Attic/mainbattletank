@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.92.3
+- The wingmen speak. Their radio calls are recorded: each callsign, "Sabre One" to "Sabre Six",
+  and what they've seen or are firing on, for tanks, PCs, technicals, Hinds, RPG teams and troops.
+  So are the three calls for the medevac sent to a knocked-out tank. Five takes of each.
+- Radio calls no longer come in much louder than the crew. The radio sound was pushing them up
+  by about 12 dB; they're now as loud as any other voice, with the same radio tone.
+
 ## 0.92.2
 - The wingmen's radio calls get the same radio sound as the medevac crew: the six callsigns and
   the contact and engaging calls ("Sabre Two, contact, armor!"). A callsign and its call are one
