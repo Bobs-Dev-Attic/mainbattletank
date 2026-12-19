@@ -4,7 +4,7 @@ Every sound in the game is synthesized as a placeholder until a recording replac
 one, put a file named after its id in `public/sfx/`: `main_gun.mp3` (or `.ogg`, `.wav`, `.flac`,
 `.m4a`). For variety, give several takes as `main_gun_01.mp3`, `main_gun_02.mp3`…: each time the
 sound plays, one is picked at random. Rebuild (or restart `npm run dev`) and the game uses them;
-the menu says how many of the 615 sounds are recordings.
+the menu says how many of the 616 sounds are recordings.
 
 Making them in ComfyUI: the prompts below are starting points for a text-to-audio model (Stable
 Audio Open, for instance). Tips:
@@ -300,6 +300,7 @@ is still what plays for the old use, but the new weapon only sounds like it unti
 | `vo_enemy_arty` | 0.89.0 | nothing (silent, the words show on screen) | ✅ recorded |
 | `vo_flare_shot` | 0.89.0 | nothing (silent, the words show on screen) | ✅ recorded |
 | `vo_flank` | 0.89.0 | nothing (silent, the words show on screen) | ✅ recorded |
+| `vo_wing_flank` | 0.96.0 | nothing (silent, the words show on screen) | needs a recording |
 | `vo_wing_smoke` | 0.89.0 | nothing (silent, the words show on screen) | ✅ recorded |
 | `vo_smoke_empty` | 0.89.0 | nothing (silent, the words show on screen) | ✅ recorded |
 | `vo_smoke` | 0.89.0 | nothing (silent, the words show on screen) | ✅ recorded |
@@ -739,6 +740,7 @@ is still what plays for the old use, but the new weapon only sounds like it unti
 | `vo_smoke` | voice | 1.5 s | ✅ vo_smoke_01.mp3, vo_smoke_02.mp3, vo_smoke_03.mp3, vo_smoke_04.mp3, vo_smoke_05.mp3 | male US Army tank commander over the tank intercom, sharp: "Smoke, smoke, smoke!" (firing the smoke grenade launchers) |
 | `vo_smoke_empty` | voice | 1.5 s | ✅ vo_smoke_empty_01.mp3, vo_smoke_empty_02.mp3, vo_smoke_empty_03.mp3, vo_smoke_empty_04.mp3, vo_smoke_empty_05.mp3 | male US Army tank crewman over the tank intercom: "Smoke launchers empty." |
 | `vo_wing_smoke` | voice | 2.5 s | ✅ vo_wing_smoke_01.mp3, vo_wing_smoke_02.mp3, vo_wing_smoke_03.mp3, vo_wing_smoke_04.mp3, vo_wing_smoke_05.mp3 | male tank wingman on military radio, urgent: "Smoke, smoke. Breaking contact." |
+| `vo_wing_flank` | voice | 2.5 s | placeholder | male tank wingman on military radio, calm but quick, engine noise behind: "Moving to flank. Cover me." |
 | `vo_flank` | voice | 2.5 s | ✅ vo_flank_01.mp3, vo_flank_02.mp3, vo_flank_03.mp3, vo_flank_04.mp3, vo_flank_05.mp3 | male US Army tank commander over the tank intercom, urgent: "Contact! Tank swinging wide for our flank!" |
 | `vo_flare_shot` | voice | 2.5 s | ✅ vo_flare_shot_01.mp3, vo_flare_shot_02.mp3, vo_flare_shot_03.mp3, vo_flare_shot_04.mp3, vo_flare_shot_05.mp3 | male artillery radio operator on military radio, calm: "Illumination, shot. Stand by." |
 | `vo_enemy_arty` | voice | 2.5 s | ✅ vo_enemy_arty_01.mp3, vo_enemy_arty_02.mp3, vo_enemy_arty_03.mp3, vo_enemy_arty_04.mp3, vo_enemy_arty_05.mp3 | male US Army tank commander over the tank intercom, shouting: "Incoming! Enemy artillery! Get us out of here!" |

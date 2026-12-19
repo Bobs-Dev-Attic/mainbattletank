@@ -1,5 +1,22 @@
 # Changelog
 
+## 0.96.0
+Tank tactics, after how armoured platoons are taught to fight:
+- **Fire distribution.** Wingmen spread their fire instead of all shooting at the same tank.
+  Each takes the targets on its own side of the platoon, left or right, and avoids one another
+  tank is already shooting at while others are left alone.
+- **Flank shots.** When choosing a firing position, a tank (ours or theirs) prefers one off its
+  target's flank or behind it, where the armour is thinner.
+- **Fire and manoeuvre.** With three or more tanks in the platoon, when an enemy tank or
+  fighting vehicle holds its ground, the outermost wingman calls "Moving to flank, cover me" and
+  swings wide on its own side while the rest keep the enemy busy with fire. One tank at a time,
+  at most once a minute, and not in among houses.
+- **Enemy attacks in line.** Enemy armour waves now come on line abreast, each vehicle in its
+  own lane, closing up a little toward the objective, instead of following one another down
+  the same track.
+- **Enemy fire and movement.** An attacking enemy group never halts all at once. While half of
+  it stops to shoot, the rest keep rolling and fire on the move.
+
 ## 0.95.5
 - Tanks no longer fire into cover. Just before each shot, the gunner checks the target can still
   be seen, and holds the round if it has just gone behind a house or over a crest. Before, a few

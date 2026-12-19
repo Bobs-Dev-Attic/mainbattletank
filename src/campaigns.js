@@ -124,9 +124,15 @@ function waves(g, list, dt) {
     g.waveT -= dt;
     if (g.waveT <= 0 || (beaten && g.waveI > 0 && g.waveT > 6)) {
       const w = list[g.waveI++];
-      const route = [{ x: (w.from.x + w.to.x) / 2, z: (w.from.z + w.to.z) / 2 }, { x: w.to.x, z: w.to.z, speed: 0.5 }];
+      // armour attacks in line abreast across its line of advance, each on its own lane, closing
+      // up a little toward the objective (not nose to tail down one track)
+      const dx = w.to.x - w.from.x, dz = w.to.z - w.from.z, dl = Math.hypot(dx, dz) || 1, lx = dz / dl, lz = -dx / dl;
       // a kind can name a technical's weapon: 'truck:zu23'
-      w.kinds.forEach((k, i) => { const [kind, variant] = k.split(':'); enemy(g, kind, w.from.x + (i - w.kinds.length / 2) * 70, w.from.z + rnd() * 80, route, undefined, { variant }); });
+      w.kinds.forEach((k, i) => {
+        const [kind, variant] = k.split(':'), o = (i - (w.kinds.length - 1) / 2) * 70, back = rnd() * 60;
+        const route = [{ x: (w.from.x + w.to.x) / 2 + lx * o * 0.8, z: (w.from.z + w.to.z) / 2 + lz * o * 0.8 }, { x: w.to.x + lx * o * 0.5, z: w.to.z + lz * o * 0.5, speed: 0.5 }];
+        enemy(g, kind, w.from.x + lx * o - dx / dl * back, w.from.z + lz * o - dz / dl * back, route, undefined, { variant });
+      });
       for (let i = 0; i < (w.hinds || 0); i++) g.addHind(w.from.x + (i - (w.hinds - 1) / 2) * 140, w.from.z + 150, { heading: Math.PI });
       for (const s of w.squads || []) squadOf(g, s.x, s.z, s.n ?? 5, s.rpgs ?? 2, { outfit: s.outfit || w.outfit, mgs: s.mgs ?? 1 }).forEach((sd) => { sd.advance = { x: w.to.x, z: w.to.z, r: 120 }; });
       radioCall(g, w.call, w.voice);
