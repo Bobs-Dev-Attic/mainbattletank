@@ -14,7 +14,24 @@ const WIPE = new THREE.ShaderMaterial({
   fragmentShader: 'void main(){ gl_FragColor = vec4(0.0); }',
   colorWrite: false, depthTest: false, depthWrite: true,
 });
-const DARK = new THREE.Color('#33291f'), EARTH = new THREE.Color('#76624a');
+const DARK = new THREE.Color('#33291f'), EARTH = new THREE.Color('#76624a'), TAR = new THREE.Color('#47474a');
+
+/** Is (x, z) on (or within pad of) a paved road or highway of theatre T? The lines are kept on T. */
+export function pavedAt(T, x, z, pad = 0) {
+  if (!T) return false;
+  const lines = T._pavedLines ||= [
+    ...(T.highways || []).map((h) => ({ pts: h.pts, hw: (h.width || 12) / 2 })),
+    ...(T.paved || []).map((p) => ({ pts: (T.roads || [])[p.road] || [], hw: p.width / 2 })),
+  ];
+  for (const L of lines) {
+    for (let i = 0; i < L.pts.length - 1; i++) {
+      const [ax, az] = L.pts[i], [bx, bz] = L.pts[i + 1], dx = bx - ax, dz = bz - az, l2 = dx * dx + dz * dz || 1;
+      const t = Math.max(0, Math.min(1, ((x - ax) * dx + (z - az) * dz) / l2));
+      if (Math.hypot(x - ax - dx * t, z - az - dz * t) < L.hw + pad) return true;
+    }
+  }
+  return false;
+}
 
 export class ShellHoles {
   constructor(game) { this.game = game; this.list = []; }
@@ -35,7 +52,9 @@ export class ShellHoles {
   dig(x, z, r) {
     const g = this.game, w = g.world;
     r = Math.min(16, Math.max(1.6, r));
-    if (hitBuilding(w.buildings, x, z, r)) return;
+    const hb = hitBuilding(w.buildings, x, z, r * 0.4); // (the rim may run up to a wall)
+    if (hb && !hb.barrier) return;
+    const paved = pavedAt(w.T, x, z, r * 0.3);
     if (this.list.length >= MAX) { this.remove(this.list.shift()); dropDent(); }
     const k = this.list.length;
     const pos = [], col = [], idx = [], c = new THREE.Color();
@@ -45,7 +64,7 @@ export class ShellHoles {
         const vx = x + Math.cos(a) * d, vz = z + Math.sin(a) * d;
         pos.push(vx - x, groundHeight(vx, vz) + dentProfile(r, d) - groundHeight(x, z), vz - z);
         const q = RINGS[i];
-        const tone = w.groundColorAt(vx, vz), earth = c.copy(EARTH).lerp(tone, 0.35).clone();
+        const tone = paved && pavedAt(w.T, vx, vz) ? TAR : w.groundColorAt(vx, vz), earth = c.copy(EARTH).lerp(tone, 0.35).clone();
         if (q < 1) c.copy(DARK).lerp(earth, Math.max(0, (q - 0.45) / 0.55)); else c.copy(earth).lerp(tone, Math.min(1, (q - 1) / 0.9));
         c.offsetHSL(0, 0, (Math.random() - 0.5) * 0.04);
         col.push(c.r, c.g, c.b);
@@ -71,6 +90,8 @@ export class ShellHoles {
     root.add(wipe, bowl);
     w.scene.add(root);
     addDent(x, z, r);
+    // a barrier on its edge tips in, the rails are torn up, the tarmac thrown about (game.js)
+    if (g.cratered) g.cratered(x, z, r);
     // what stood where the ground went: scrub is flattened, rocks broken, palms thrown down
     for (const p of w.propsNear(x, z, r * 1.9)) {
       if (p.state !== 'ok' || Math.hypot(p.x - x, p.z - z) > r * 1.9) continue;

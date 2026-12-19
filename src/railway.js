@@ -80,6 +80,7 @@ export function buildHighways(scene, list) {
   for (const h of list) {
     const m = new THREE.Mesh(ribbon(walk(h.pts, 4), h.width || 12, 0.09, 24), mat);
     m.frustumCulled = false; m.receiveShadow = true;
+    m.renderOrder = -4.95; // (after the ground, before shell holes, so a hole shows through it)
     group.add(m);
   }
   scene.add(group);
@@ -101,7 +102,7 @@ export function buildRails(scene, list) {
     const path = walk(r.pts, 3);
     paths.push(path);
     const b = new THREE.Mesh(ribbon(path, 4.4, 0.16, 8), bed);
-    b.frustumCulled = false; group.add(b);
+    b.frustumCulled = false; b.renderOrder = -4.95; group.add(b);
     // sleepers and rails, instanced
     const ties = [], rails = [];
     for (let s = path[0].s; s < path[path.length - 1].s; s += TIE_STEP) ties.push(pathAt(path, s));
@@ -114,6 +115,7 @@ export function buildRails(scene, list) {
       m4.compose(ps, q, sc); T.setMatrixAt(i, m4);
     });
     T.frustumCulled = false; group.add(T);
+    path.ties = T; path.tieAt = ties;
     const R = new THREE.InstancedMesh(new THREE.BoxGeometry(0.12, 0.17, 3.15), steel, rails.length * 2);
     rails.forEach((p, i) => {
       q.setFromAxisAngle(up, Math.atan2(p.dx, p.dz));
@@ -229,7 +231,10 @@ export class Trains {
       }
       // a stretch of bent rail ahead: the driver brings it down to a crawl over it
       let lim = T.cruise ?? T.speed;
-      for (const bs of T.path.brokenS || []) { const ahead = (bs - T.s) * T.dir; if (ahead > -T.length && ahead < 90) lim = Math.min(lim, 4); }
+      let onBreak = false;
+      for (const bs of T.path.brokenS || []) { const ahead = (bs - T.s) * T.dir; if (ahead > -T.length && ahead < 90) lim = Math.min(lim, 4); if (ahead > -3 && ahead < 2) onBreak = true; }
+      // onto broken rails too fast to stop (they were torn up just ahead of it): off it comes
+      if (onBreak && T.speed > 7) { this.derail(T, 0); continue; }
       T.speed += Math.max(-2.5 * dt, Math.min(1.2 * dt, lim - T.speed));
       T.s += T.dir * T.speed * dt;
       // the head runs ahead, the wagons follow it down the line
@@ -310,6 +315,39 @@ export class Trains {
         else if (v > 6 && g.time - (this.saidAt ?? -99) > 30) { this.saidAt = g.time; g.radioCall('DRIVER: OVER THE RAILS. SLOW DOWN FOR THEM NEXT TIME.', 'vo_rails'); }
       }
       if (u.hp <= 0) g.destroy(u, null, { kind: 'rail' });
+    }
+  }
+
+  /** A crater dug at (x, z), rim radius r: the rails across it are torn and twisted down into it,
+   *  the sleepers thrown about. A train coming fast onto the break comes off the rails. */
+  crater(x, z, r) {
+    const near = this.railNear(x, z, r + 2.5);
+    if (!near) return;
+    const path = near.path, step = path[1].s - path[0].s, n = Math.ceil((r + 1) / step);
+    const hd = Math.atan2(path[near.i].dx, path[near.i].dz) + Math.PI / 2;
+    for (let j = Math.max(0, near.i - n); j <= Math.min(path.length - 1, near.i + n); j++) {
+      const d = Math.hypot(path[j].x - x, path[j].z - z);
+      if (d > r + 1.5) continue;
+      for (let k = 0; k < (d < r * 0.6 ? 3 : 1); k++) this.bend(path, j, hd + (rnd() - 0.5) * 2);
+    }
+    // the sleepers in the hole: thrown out of line, tilted, dropped into it
+    const Ti = path.ties;
+    if (Ti) {
+      const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), e = new THREE.Euler(), ps = new THREE.Vector3(), sc = new THREE.Vector3(1, 1, 1);
+      path.tieOrig ||= new Map();
+      path.tieAt.forEach((p, i) => {
+        const d = Math.hypot(p.x - x, p.z - z);
+        if (d > r * 1.1) return;
+        if (!path.tieOrig.has(i)) { const o = new THREE.Matrix4(); Ti.getMatrixAt(i, o); path.tieOrig.set(i, o); }
+        const a = Math.atan2(p.x - x, p.z - z), out = rnd() * r * 0.5;
+        const tx = p.x + Math.sin(a) * out, tz = p.z + Math.cos(a) * out;
+        e.set((rnd() - 0.5) * 1.2, Math.atan2(p.dx, p.dz) + (rnd() - 0.5) * 1.6, (rnd() - 0.5) * 0.8);
+        q.setFromEuler(e);
+        ps.set(tx, groundHeight(tx, tz) + 0.15, tz);
+        if (d < r * 0.3 && rnd() < 0.5) sc.set(0, 0, 0); else sc.set(1, 1, 1); // (some blown to bits)
+        m4.compose(ps, q, sc); Ti.setMatrixAt(i, m4);
+      });
+      Ti.instanceMatrix.needsUpdate = true;
     }
   }
 
@@ -645,6 +683,12 @@ export class Trains {
       for (const [n, m] of path.orig) path.rails.setMatrixAt(n, m);
       path.rails.instanceMatrix.needsUpdate = true;
       path.orig.clear(); path.broken.clear(); path.brokenS = [];
+    }
+    for (const path of this.paths || []) {
+      if (!path.tieOrig || !path.ties) continue;
+      for (const [i, m] of path.tieOrig) path.ties.setMatrixAt(i, m);
+      path.ties.instanceMatrix.needsUpdate = true;
+      path.tieOrig.clear();
     }
     for (const T of this.list) this.clearTrain(T, 12 + Math.random() * 25);
     this.queue = [];

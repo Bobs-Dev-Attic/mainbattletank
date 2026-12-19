@@ -23,7 +23,7 @@ import { seasonOf, seasonGround, LeafFall } from './seasons.js';
 import { Flares } from './flares.js';
 import { Smoke } from './smoke.js';
 import { Mines } from './mines.js';
-import { ShellHoles } from './shellholes.js';
+import { ShellHoles, pavedAt } from './shellholes.js';
 import { Wildfire } from './wildfire.js';
 import { DustVeil } from './duststreaks.js';
 import { StormFX } from './stormfx.js';
@@ -38,6 +38,7 @@ import { DriveCalls } from './drivecalls.js';
 import { HeatPass } from './heat.js';
 import { Devils } from './devils.js';
 import { Trains } from './railway.js';
+import { batterBarrier } from './barriers.js';
 import { Traffic } from './traffic.js';
 import { Depot } from './allies.js';
 import { Fauna } from './fauna.js';
@@ -75,7 +76,8 @@ const STATIONS = ['driver', 'gunner', 'commander', 'loader', 'squad'];
 export const STATION_NAMES = { driver: 'DRIVER', gunner: 'GUNNER', commander: 'COMMANDER', loader: 'LOADER', squad: 'PLATOON' };
 const ZOOMS = { gunner: [18, 5.5, 2.2], commander: [32, 9], loader: [62], driver: [72] };
 const GLASS_C = new THREE.Color('#d8ecf4');
-const FRAG = { name: 'fragment', size: 8 }; // broken masonry, as it strikes a soldier
+const FRAG = { name: 'fragment', size: 8 };
+const TARMAC = new THREE.Color('#3e3e40'); // broken masonry, as it strikes a soldier
 const VALUE = { abrams: 0, enemyTank: 500, ifv: 300, truck: 150, hind: 600, soldier: 25 };
 const VOICE = {
   vo_gunner_sabot: 'GUNNER, SABOT, TANK!', vo_enemy_armor_north: 'CONTACT! ENEMY ARMOUR, NORTH!', vo_gunner_heat_pc: 'GUNNER, HEAT, PC!', vo_gunner_coax_troops: 'GUNNER, COAX, TROOPS!', vo_no_target: 'GUNNER: NO TARGET', vo_identified: 'IDENTIFIED!', vo_up: 'UP!', vo_fire: 'FIRE!',
@@ -1625,6 +1627,7 @@ export class Game {
    *  darkening; past 60 % the top crumbles off; at nothing left it falls into a heap. */
   damageBuilding(b, dmg, P, hole = 0) {
     if (!b.alive) return;
+    if (b.barrier) { this.barrierHit(b, dmg, P); return; }
     // a shell, or a burst or two of machine-gun fire, and the people inside come out
     b.hitAcc = (b.hitAcc || 0) + dmg;
     if (b.hitAcc >= 8) { b.hitAcc = 0; this.residents(b); }
@@ -1658,6 +1661,42 @@ export class Game {
       for (let i = 0; i < 10; i++) this.effects.dust(b.x + (Math.random() - 0.5) * b.hw * 2, b.y + b.h * 0.8, b.z + (Math.random() - 0.5) * b.hd * 2, 0, 0, 1.8);
       play('collapse', { at: P, ref: 40, vol: 0.6 });
     }
+  }
+
+  /** An anti-tank barrier struck (barriers.js): chips of concrete (sparks off a hedgehog's steel),
+   *  the piece knocked askew; at the end concrete teeth are a heap of rubble and a hedgehog is
+   *  thrown down flat: either way, no longer in the way. crater: dug out from under it. */
+  barrierHit(b, dmg, P, crater = 0) {
+    const fx = this.effects, hog = b.hw < 1, at = P || new THREE.Vector3(b.x, b.y + 1, b.z);
+    if (dmg > 15) {
+      if (hog) fx.sparks(at, { x: 0, y: 1, z: 0 }, 8);
+      else this.chips(at, new THREE.Color(b.color), Math.min(12, 2 + dmg / 60), 0.15 + Math.min(0.2, dmg / 3000));
+    }
+    if (!batterBarrier(b, dmg, at, crater)) return;
+    if (hog) {
+      b.alive = false;
+      fx.dust(b.x, b.y + 0.5, b.z, 0, 0, 1.5);
+      play('metal_crunch', { at, ref: 50, vol: 0.9 });
+    } else {
+      collapse(this.world.scene, b);
+      b.rubble.scale.y = 0.5;
+      this.chips(new THREE.Vector3(b.x, b.y + 0.6, b.z), new THREE.Color(b.color), 16, 0.3, 8);
+      for (let i = 0; i < 6; i++) fx.dust(b.x + (Math.random() - 0.5) * b.hw * 2, b.y + 0.5, b.z + (Math.random() - 0.5) * b.hd * 2, 0, 0, 1.8);
+      play('brick_debris', { at, ref: 40, vol: 0.8 });
+    }
+  }
+
+  /** A crater dug at (x, z), rim radius r (shellholes.js): barriers on its edge tip into it and are
+   *  battered, the railway is torn up, and a paved road's tarmac is thrown about in lumps. */
+  cratered(x, z, r) {
+    const W = this.world, P = new THREE.Vector3(x, groundHeight(x, z) + 0.5, z);
+    for (const b of W.buildings.near ? W.buildings.near(x, z, r + 3) : W.buildings) {
+      if (!b.alive || !b.barrier) continue;
+      const d = Math.hypot(b.x - x, b.z - z);
+      if (d < r + b.hw + 0.5) this.barrierHit(b, 120 * r * (1 - d / (r + b.hw + 0.5)), P, 1 - d / (r + b.hw + 0.5));
+    }
+    if (this.trains) this.trains.crater(x, z, r);
+    if (pavedAt(W.T, x, z, r * 0.6)) this.effects.bricksFrom(P, TARMAC, 6 + r * 3, 5 + r, null, 0.4);
   }
 
   /** A wall turns to brickwork and the bricks round P fly (dmg: how hard it was hit; push: a
