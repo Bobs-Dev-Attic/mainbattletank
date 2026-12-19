@@ -514,7 +514,7 @@ export class Trains {
       play('explosion_big', { at: P, ref: 90, vol: 0.8 });
       g.nearby(P, 120, 80);
     }
-    c.fire = true;
+    c.fire = true; c.fireAt = g.time;
     // a civilian train: our fire wrecking it is a crime
     if (by && by.side === 'blue' && !T.counted) {
       T.counted = true;
@@ -627,7 +627,7 @@ export class Trains {
       if (c.dead) return;
       if (c.kind === 'loco' && rnd() < 0.55) (this.queue ||= []).push({ T, i, by: T.hitBy, t: 1 + rnd() * 4 });
       else if (c.kind === 'tank' && rnd() < 0.4) (this.queue ||= []).push({ T, i, by: T.hitBy, t: 3 + rnd() * 20 });
-      else if (rnd() < 0.3) { c.fire = true; fx.burn(c.mesh, 120 + rnd() * 120, 0.8 + rnd() * 0.6, 120); }
+      else if (rnd() < 0.3) { c.fire = true; c.fireAt = this.game.time; fx.burn(c.mesh, 120 + rnd() * 120, 0.8 + rnd() * 0.6, 120); }
     });
     // the driver and his mate
     const L = T.cars[0];

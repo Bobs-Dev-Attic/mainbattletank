@@ -489,6 +489,7 @@ export class Soldier {
     this.flinch = Math.max(0, this.flinch - dt * 4);
     this.modeT += dt; this.jumpCd -= dt;
     this.quiet = this.supp < 0.2 ? (this.quiet || 0) + dt : 0;
+    if (this.burning) { this.onFire(dt); return; }
     if (this.mode !== 'down' && this.dodge()) return;
     // gunfire or a blast close by (the timid take fright sooner, the angry last): see takeFright.
     // Someone hiding stays hidden; someone crouched in the open is moved on by fire coming closer
@@ -659,6 +660,38 @@ export class Soldier {
         if (this.cowerT <= 0 && this.supp < 0.2) { this.cover = null; this.home = { x: this.x, z: this.z }; this.setMode('idle'); }
         break;
       }
+      case 'firefight': { // fighting a burning house (blaze.js): up close, a bucket thrown, back for more
+        const j = this.fireJob, F = j && j.F;
+        if (!F || F.out || F.k > 0.9 || this.modeT > 150) {
+          this.fireJob = null; this.throwP = 0;
+          if (F && !F.out && F.k > 0.9) { this.threat = { x: F.b.x, z: F.b.z }; g.civVoice(this, 'god'); this.fleeFrom(); this.fleeLeft = 12 + rnd() * 10; }
+          else { this.home = { x: this.x, z: this.z }; this.dest = null; this.setMode('idle'); }
+          break;
+        }
+        this.threat = { x: F.b.x, z: F.b.z };
+        if (j.fetch > 0) { // off for more water: back a few steps, stooped at the bucket, and up again
+          j.fetch -= dt;
+          const db = Math.hypot(j.bx - this.x, j.bz - this.z);
+          if (j.fetch > 1.2 && db > 1) { this.dest = { x: j.bx, z: j.bz }; this.gait = 'run'; this.stance = 'stand'; }
+          else { this.dest = null; this.stance = 'crouch'; }
+          break;
+        }
+        const d = Math.hypot(j.x - this.x, j.z - this.z);
+        if (d > 1.2) { this.dest = { x: j.x, z: j.z }; this.gait = 'run'; this.stance = 'stand'; break; }
+        this.dest = null;
+        if (this.throwP > 0) {
+          this.stance = 'throw';
+          const k0 = this.throwP;
+          this.throwP += dt / 0.8;
+          if (k0 < 0.62 && this.throwP >= 0.62 && g.blaze) g.blaze.douse(this, F);
+          if (this.throwP >= 1) { this.throwP = 0; j.fetch = 2.5 + rnd() * 2.5; }
+          break;
+        }
+        this.stance = 'stand';
+        if (Math.abs(wrap(Math.atan2(F.b.x - this.x, F.b.z - this.z) - this.heading)) < 0.5) this.throwP = 0.001;
+        if (rnd() < dt * 0.15) g.civVoice(this, rnd() < 0.6 ? 'fire' : 'cough');
+        break;
+      }
       case 'mourn': { // kneeling by the dead, keening
         const b = this.body;
         if (!b || !b.model.visible || this.modeT > 25 + rnd() * 20) { this.body = null; this.setMode('idle'); break; }
@@ -679,6 +712,37 @@ export class Soldier {
         if (this.downT <= 0) { if (this.wound === 'leg') this.setMode('wounded'); else { this.lie = HALF_PI; this.supp = 2; this.setMode('cower'); this.cowerT = 3; } }
         break;
       default: this.setMode('idle');
+    }
+    this.move(dt);
+  }
+
+  /** On fire (blaze.js): running blind, jinking, screaming, burning; then down, rolling, the flames
+   *  out and badly hurt, or dead. */
+  onFire(dt) {
+    const g = this.game, B = this.burning;
+    B.t += dt; B.zigT -= dt;
+    this.hp -= dt * 0.55;
+    this.stance = 'stand'; this.gait = 'run'; this.mode = 'flee';
+    if (B.zigT <= 0 || !this.dest) {
+      B.zigT = 0.4 + rnd() * 0.6;
+      const a = this.heading + (rnd() - 0.5) * 2.4, r = 3 + rnd() * 4;
+      this.dest = { x: this.x + Math.sin(a) * r, z: this.z + Math.cos(a) * r };
+    }
+    if (rnd() < dt * 1.2) g.civVoice(this, 'scream', rnd() < 0.3);
+    const end = () => { if (B.fx) B.fx.life = Math.min(B.fx.life, B.fx.t + 0.3); this.burning = null; };
+    if (this.hp <= 0) {
+      end(); this.hp = 0;
+      this.die({ x: Math.sin(this.heading), y: 0, z: Math.cos(this.heading) }, 0);
+      g.soldierKilled(this, null);
+      return;
+    }
+    if (B.t > B.life) {
+      // down, rolling it out: burnt, crawling, calling for help
+      end();
+      this.wound = 'leg'; this.dest = null;
+      this.downT = 1.5 + rnd(); this.lie = HALF_PI;
+      this.setMode('down');
+      return;
     }
     this.move(dt);
   }

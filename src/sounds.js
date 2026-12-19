@@ -250,6 +250,8 @@ export const SOUNDS = [
   // ---- railways (0.40.0) ----
   { id: 'train_horn', sec: 4, since: '0.40.0', prompt: 'a freight locomotive air horn: two long deep blasts and a short one, a loud two-tone chord, outdoors, echoing across open ground' },
   { id: 'train_pass', sec: 10, since: '0.40.0', prompt: 'a long freight train passing close on steel rails: the diesel engine throbbing and then the clatter of wagon wheels over rail joints, rhythmic clack-clack, flanges squealing, fading away' },
+  { id: 'building_fire', sec: 6, since: '0.95.0', prompt: 'a house burning fiercely: a deep roaring fire, wood cracking and popping, glass breaking in the heat, timbers groaning, a beam crashing down, outdoors, medium distance' },
+  { id: 'bucket_splash', sec: 1.5, since: '0.95.0', prompt: 'a bucket of water thrown hard onto a burning wall: a slosh and splash, then a loud hiss of steam, outdoors, close' },
   { id: 'train_derail', sec: 9, since: '0.93.0', prompt: 'a freight train derailing at speed: a shriek of steel wheels and brakes, then a long grinding crash of heavy wagons ploughing into the ground and slamming into each other, steel tearing and crumpling, ballast spraying, slowing to a groaning stop, outdoors, huge and close' },
   // ---- engine trouble, repairs, barriers, dust devils (0.38.1) ----
   { id: 'engine_stall', sec: 3, since: '0.38.1', prompt: 'M1 Abrams gas turbine engine dying: the jet whine falling away in pitch with a coughing sputter, a last clank, then silence and a metallic tick as it cools, outdoors, close' },
@@ -414,6 +416,8 @@ export const CIV_LINES = [
     so: 'Eeg! Taangi!', bs: 'Gledaj, tenk!', sq: 'Shiko, tank!', ar: 'Shuf! Dabbaba!' }],
   ['god', 'frightened person praying aloud as explosions go off', 2, {
     so: 'Ilaahow! Ilaahow naga badbaadi!', bs: 'Bože moj! Bože, sačuvaj!', sq: 'O Zot! O Zot i madh!', ar: 'Ya Allah! Ya Rabb!' }],
+  ['fire', 'man shouting urgently that a house is on fire, calling for water, panicked', 1.8, {
+    so: 'Dab! Biyo keena!', bs: 'Požar! Donesite vodu!', sq: 'Zjarr! Sillni ujë!', ar: 'Hariqa! Jibu mai!' }],
   ['elder', 'old man muttering wearily to himself as soldiers go by', 2.5, {
     so: 'Dagaal mar kale…', bs: 'Opet rat… opet.', sq: 'Përsëri luftë…', ar: 'Harb marra thanya…' }],
 ];
