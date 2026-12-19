@@ -15,7 +15,7 @@ import { hitBuilding } from './world.js';
 import { traction, markLife } from './ground.js';
 import { play } from './audio.js';
 import { moraleSlack } from './climate.js';
-import { knownThreats, pickPosition } from './tactics.js';
+import { knownThreats, pickPosition, fireShare, flankPosition } from './tactics.js';
 
 const wrap = (a) => Math.atan2(Math.sin(a), Math.cos(a));
 const clamp = (v, a, b) => (v < a ? a : v > b ? b : v);
@@ -292,7 +292,7 @@ export class Unit {
       // threats first: tanks, then fighting vehicles
       const w = u.kind === 'abrams' || u.kind === 'enemyTank' ? 1 : u.kind === 'ifv' ? 1.3 : 1.8;
       let score = d * w;
-      if (this.side === 'blue' && g.squad && g.squad.members.some((m) => m !== this && m.alive && m.ai.target === u)) score *= 0.8; // focus fire
+      if (this.side === 'blue' && g.squad) score *= fireShare(this, u, g); // each its own target, in its own sector
       if (score < bestScore && this.canSee(u.st.x, u.st.y + 1.6, u.st.z)) { best = u; bestScore = score; }
     }
     // helicopters (our side shoots at the enemy's)
@@ -520,6 +520,7 @@ export class Unit {
       return true;
     }
     if (t) {
+      if (this.tryFlank(t)) return true;
       // two rounds from one place and it's time to move
       if ((ai.shots || 0) >= 2 && ai.tacT <= 0) {
         const th = { unit: t, x: t.st.x, y: t.st.y + t.spec.height * 0.6, z: t.st.z, d: Math.hypot(t.st.x - this.st.x, t.st.z - this.st.z) };
@@ -545,6 +546,46 @@ export class Unit {
       }
     }
     return false;
+  }
+
+  /** Enemy armour on the move with others close by: are half of them already halted to shoot? */
+  keepRolling() {
+    if (!this.route || this.routeI >= this.route.length || (this.kind !== 'enemyTank' && this.kind !== 'ifv')) return false;
+    let n = 1, halted = 0;
+    for (const u of this.game.units) {
+      if (u === this || !u.alive || u.side !== this.side || (u.kind !== 'enemyTank' && u.kind !== 'ifv')) continue;
+      if (Math.hypot(u.st.x - this.st.x, u.st.z - this.st.z) > 250) continue;
+      n++; if (u.ai.halt > 0) halted++;
+    }
+    return n >= 2 && halted >= Math.ceil(n / 2);
+  }
+
+  /** Fire and manoeuvre: with three or more tanks in the platoon and an enemy vehicle holding its
+   *  ground against us, the outermost wingman leaves the rest to hold him with fire and swings
+   *  round to take him in the flank (one at a time, and not in among the houses). */
+  tryFlank(t) {
+    const g = this.game, ai = this.ai, sq = g.squad, L = g.player;
+    if (!sq || !L || !L.st || (t.kind !== 'enemyTank' && t.kind !== 'ifv') || Math.abs(t.st.speed) > 2) return false;
+    // the platoon has been at him a while (whichever of us), and he's still there
+    const since = (sq.firstEngaged ||= new WeakMap()).get(t);
+    if (since === undefined) { sq.firstEngaged.set(t, g.time); return false; }
+    if (g.time - since < 8 || g.time - (sq.flankAt ?? -99) < 60) return false;
+    const d = Math.hypot(t.st.x - this.st.x, t.st.z - this.st.z);
+    if (d < 400) return false;
+    const tanks = sq.tanks().filter((u) => u.alive);
+    if (tanks.length < 3) return false;
+    const h = L.st.heading, rx = -Math.cos(h), rz = Math.sin(h);
+    const lat = (u) => (u.st.x - L.st.x) * rx + (u.st.z - L.st.z) * rz;
+    const outer = tanks.filter((u) => u !== L && !u.holdFire).sort((a, b) => Math.abs(lat(b)) - Math.abs(lat(a)))[0];
+    if (outer !== this) return false;
+    const B = g.world && g.world.buildings;
+    if (B && B.near && B.near(this.st.x, this.st.z, 120).some((b) => b.alive)) return false;
+    sq.flankAt = g.time; // (tried: not again for a minute, whether or not there was a way round)
+    const p = flankPosition(this, t, Math.sign(lat(this)) || 1);
+    if (!p) return false;
+    ai.pos = { ...p, for: t, until: g.time + 60 }; ai.halt = 0; ai.shots = 0;
+    g.radioCall(`${this.name || 'WINGMAN'}, MOVING TO FLANK. COVER ME.`, 'vo_wing_flank');
+    return true;
   }
 
   think(dt) {
@@ -635,7 +676,9 @@ export class Unit {
       }
     } else this.ai.pos = null;
     // the enemy: drive the route; tanks and fighting vehicles halt to shoot
-    if (engaging && (this.kind !== 'truck' || this.variant === 'spg9') && this.ai.fireDelay < 1.5) {
+    // fire and movement: a group of armour on the attack never stops all at once. With half of it
+    // halted to shoot, the rest keep rolling and fire on the move (rougher, but the attack goes on)
+    if (engaging && (this.kind !== 'truck' || this.variant === 'spg9') && this.ai.fireDelay < 1.5 && !this.ai.halt && !this.keepRolling()) {
       this.ai.halt = 3 + Math.random() * 3;
     }
     if (this.ai.halt > 0) {
@@ -742,3 +785,4 @@ export class Unit {
     return this.arms.main;
   }
 }
+

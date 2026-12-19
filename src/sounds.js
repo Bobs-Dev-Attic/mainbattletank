@@ -329,6 +329,7 @@ export const SOUNDS = [
   { id: 'vo_smoke', sec: 1.5, voice: true, since: '0.89.0', prompt: 'male US Army tank commander over the tank intercom, sharp: "Smoke, smoke, smoke!" (firing the smoke grenade launchers)' },
   { id: 'vo_smoke_empty', sec: 1.5, voice: true, since: '0.89.0', prompt: 'male US Army tank crewman over the tank intercom: "Smoke launchers empty."' },
   { id: 'vo_wing_smoke', sec: 2.5, voice: true, since: '0.89.0', prompt: 'male tank wingman on military radio, urgent: "Smoke, smoke. Breaking contact."' },
+  { id: 'vo_wing_flank', sec: 2.5, voice: true, since: '0.96.0', prompt: 'male tank wingman on military radio, calm but quick, engine noise behind: "Moving to flank. Cover me."' },
   { id: 'vo_flank', sec: 2.5, voice: true, since: '0.89.0', prompt: 'male US Army tank commander over the tank intercom, urgent: "Contact! Tank swinging wide for our flank!"' },
   { id: 'vo_flare_shot', sec: 2.5, voice: true, since: '0.89.0', prompt: 'male artillery radio operator on military radio, calm: "Illumination, shot. Stand by."' },
   { id: 'vo_enemy_arty', sec: 2.5, voice: true, since: '0.89.0', prompt: 'male US Army tank commander over the tank intercom, shouting: "Incoming! Enemy artillery! Get us out of here!"' },
