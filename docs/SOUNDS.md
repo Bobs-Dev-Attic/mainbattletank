@@ -281,11 +281,11 @@ is still what plays for the old use, but the new weapon only sounds like it unti
 | `vo_crew_down` | 0.89.0 | nothing (silent, the words show on screen) | ✅ recorded |
 | `vo_bail_wing` | 0.89.0 | nothing (silent, the words show on screen) | ✅ recorded |
 | `vo_bail_own` | 0.89.0 | nothing (silent, the words show on screen) | ✅ recorded |
-| `vehicle_rollover` | 0.89.0 | `crush` | needs a recording |
-| `tree_fall` | 0.89.0 | `crush` | needs a recording |
-| `airframe_hit` | 0.89.0 | `ricochet` | needs a recording |
-| `blackhawk_rotor` | 0.89.0 | `heli_rotor` | needs a recording |
-| `grenade_blast` | 0.89.0 | `explosion_small` | needs a recording |
+| `vehicle_rollover` | 0.89.0 | `crush` | ✅ recorded |
+| `tree_fall` | 0.89.0 | `crush` | ✅ recorded |
+| `airframe_hit` | 0.89.0 | `ricochet` | ✅ recorded |
+| `blackhawk_rotor` | 0.89.0 | `heli_rotor` | ✅ recorded |
+| `grenade_blast` | 0.89.0 | `explosion_small` | ✅ recorded |
 | `vo_check_fire_pow` | 0.76.0 | nothing (silent, the words show on screen) | ✅ recorded |
 | `vo_enemy_surrender` | 0.76.0 | nothing (silent, the words show on screen) | ✅ recorded |
 | `vo_enemy_surrender_vehicle` | 0.76.0 | nothing (silent, the words show on screen) | ✅ recorded |
@@ -340,12 +340,12 @@ is still what plays for the old use, but the new weapon only sounds like it unti
 | `vo_dustoff_contact` | 0.88.0 | nothing (silent, the words show on screen) | ✅ recorded |
 | `vo_dustoff_eta` | 0.88.0 | nothing (silent, the words show on screen) | ✅ recorded |
 | `vo_dustoff_down` | 0.88.0 | nothing (silent, the words show on screen) | ✅ recorded |
-| `crew_help` | 0.87.0 | nothing | needs a recording |
-| `crew_medic` | 0.87.0 | nothing | needs a recording |
-| `crew_shout` | 0.87.0 | nothing | needs a recording |
-| `hatch_open` | 0.87.0 | `part_break` | needs a recording |
-| `thunder_distant` | 0.86.1 | `thunder_roll` | needs a recording |
-| `wind_gust` | 0.86.1 | `wind` | needs a recording |
+| `crew_help` | 0.87.0 | nothing | ✅ recorded |
+| `crew_medic` | 0.87.0 | nothing | ✅ recorded |
+| `crew_shout` | 0.87.0 | nothing | ✅ recorded |
+| `hatch_open` | 0.87.0 | `part_break` | ✅ recorded |
+| `thunder_distant` | 0.86.1 | `thunder_roll` | ✅ recorded |
+| `wind_gust` | 0.86.1 | `wind` | ✅ recorded |
 | `thunder_roll` | 0.27.0 | `wind` | ✅ recorded |
 | `ice_crack` | 0.37.0 | `crush` | ✅ recorded |
 | `thunder_crack` | 0.27.0 | `explosion_big` | ✅ recorded |
@@ -445,7 +445,7 @@ is still what plays for the old use, but the new weapon only sounds like it unti
 | `throw_whoosh` | one-shot | 0.4 s | ✅ throw_whoosh_01.mp3, throw_whoosh_02.mp3, throw_whoosh_03.mp3, throw_whoosh_04.mp3, throw_whoosh_05.mp3 | a stone thrown hard by hand, short swish of the arm and the stone whirring away, close |
 | `glass_break` | one-shot | 1.2 s | ✅ glass_break_01.mp3, glass_break_02.mp3, glass_break_03.mp3, glass_break_04.mp3, glass_break_05.mp3 | window pane shattering, sharp crash of breaking glass then shards tinkling onto a hard floor, close, outdoors |
 | `shell_incoming` | one-shot | 1.4 s | ✅ shell_incoming_01.mp3, shell_incoming_02.mp3, shell_incoming_03.mp3, shell_incoming_04.mp3, shell_incoming_05.mp3 | artillery shell incoming, falling whistle rising in pitch and loudness, ends abruptly just before impact, outdoors, no explosion |
-| `gau8` | one-shot | 3 s | ✅ gau8_01.mp3, gau8_02.mp3, gau8_03.mp3, gau8_04.mp3, gau8_05.mp3, gau8_06.mp3, gau8_07.mp3, gau8_08.mp3 | A-10 Warthog GAU-8 Avenger 30mm rotary cannon firing a two second burst, a deep continuous tearing BRRRT, heard from a distance on the ground, with echo rolling across hills |
+| `gau8` | one-shot | 3 s | ✅ gau8_01.mp3, gau8_02.mp3, gau8_03.mp3, gau8_04.mp3, gau8_05.mp3, gau8_06.mp3, gau8_07.mp3, gau8_08.mp3, gau8_09.mp3, gau8_10.mp3, gau8_11.mp3, gau8_12.mp3 | A-10 Warthog GAU-8 Avenger 30mm rotary cannon firing a two second burst, a deep continuous tearing BRRRT, heard from a distance on the ground, with echo rolling across hills |
 | `heli_rotor` | one-shot | 4 s | ✅ heli_rotor_01.mp3, heli_rotor_02.mp3, heli_rotor_03.mp3, heli_rotor_04.mp3, heli_rotor_05.mp3, heli_rotor_06.mp3 | AH-64 Apache attack helicopter hovering at a distance, deep rhythmic rotor blade thump and turbine whine, steady, outdoors, no doppler |
 | `jet_pass` | one-shot | 8 s | ✅ jet_pass_01.mp3, jet_pass_02.mp3, jet_pass_03.mp3, jet_pass_04.mp3, jet_pass_05.mp3 | A-10 Warthog jet low pass overhead, rising turbofan whine and roar, doppler shift as it passes, fading away, outdoors, desert |
 | `collapse` | one-shot | 4 s | ✅ collapse_01.mp3, collapse_02.mp3, collapse_03.mp3, collapse_04.mp3, collapse_05.mp3 | mud brick building collapsing, rubble crumbling, dust, wooden beams breaking |
@@ -604,15 +604,15 @@ is still what plays for the old use, but the new weapon only sounds like it unti
 | `vo_sp_man_down` | voice | 2 s | ✅ vo_sp_man_down_01.mp3, vo_sp_man_down_02.mp3, vo_sp_man_down_03.mp3, vo_sp_man_down_04.mp3, vo_sp_man_down_05.mp3 | infantry patrol leader on a handheld radio, breathless and shaken, rifle fire around him: "Man down! I've got a man down!", radio filter (one of the patrol hit) |
 | `vo_af_contact` | voice | 3 s | ✅ vo_af_contact_01.mp3, vo_af_contact_02.mp3, vo_af_contact_03.mp3, vo_af_contact_04.mp3, vo_af_contact_05.mp3 | male soldier on military radio, urgent: "Contact! Soviet armour in the valley!", radio filter |
 | `rain` | loop | 10 s | ✅ rain_01.mp3, rain_02.mp3, rain_03.mp3, rain_04.mp3, rain_05.mp3, rain_06.mp3 | steady heavy rain falling on a tank hull and wet ground, hiss of drops, patter on steel, no thunder, seamless loop |
-| `thunder_crack` | one-shot | 5 s | ✅ thunder_crack_01.mp3, thunder_crack_02.mp3, thunder_crack_03.mp3, thunder_crack_04.mp3, thunder_crack_05.mp3 | a close lightning strike: a sharp tearing crack and a huge thunderclap, then a long deep rolling rumble across an open valley |
+| `thunder_crack` | one-shot | 5 s | ✅ thunder_crack_01.mp3, thunder_crack_02.mp3, thunder_crack_03.mp3, thunder_crack_04.mp3, thunder_crack_05.mp3, thunder_crack_06.mp3 | a close lightning strike: a sharp tearing crack and a huge thunderclap, then a long deep rolling rumble across an open valley |
 | `ice_crack` | one-shot | 2 s | ✅ ice_crack_01.mp3, ice_crack_02.mp3, ice_crack_03.mp3, ice_crack_04.mp3, ice_crack_05.mp3 | ice on a frozen river cracking and giving way under a heavy tank: a sharp groaning crack that runs away across the surface, then a heavy splash and plates of ice grinding together |
 | `thunder_roll` | one-shot | 8 s | ✅ thunder_roll_01.mp3, thunder_roll_02.mp3, thunder_roll_03.mp3, thunder_roll_04.mp3, thunder_roll_05.mp3 | distant thunder, a long low rolling rumble that swells and fades over several seconds, heavy storm, far away |
-| `wind_gust` | one-shot | 4 s | placeholder | a single strong gust of wind sweeping across open ground and past a tank, a rising roar and whoosh through grass and trees, flapping canvas, then dying away, outdoors |
-| `thunder_distant` | one-shot | 9 s | placeholder | thunder rolling in from very far away before a storm: a faint, deep, muffled rumble low on the horizon that grumbles on for several seconds, no crack, calm air |
-| `hatch_open` | one-shot | 1.2 s | placeholder | a heavy steel tank hatch flung open from inside: the clunk of the latch, a hinge squeal and a loud ringing clang as the lid slams back against its stop, outdoors, close |
-| `crew_shout` | one-shot | 2 s | placeholder | two soldiers shouting urgently to each other as they scramble out of a burning tank, panicked, coughing in smoke, words unclear, crackling fire behind, outdoors |
-| `crew_medic` | one-shot | 2.5 s | placeholder | wounded American soldier on the ground shouting for help, hoarse and in pain, urgent: "Medic! Medic! I need a medic over here!", gunfire far off, outdoors |
-| `crew_help` | one-shot | 2.5 s | placeholder | wounded American tank crewman calling out weakly, in pain, desperate: "Help! I'm hit! Somebody help me!", outdoors |
+| `wind_gust` | one-shot | 4 s | ✅ wind_gust_01.mp3, wind_gust_02.mp3, wind_gust_03.mp3, wind_gust_04.mp3, wind_gust_05.mp3 | a single strong gust of wind sweeping across open ground and past a tank, a rising roar and whoosh through grass and trees, flapping canvas, then dying away, outdoors |
+| `thunder_distant` | one-shot | 9 s | ✅ thunder_distant_01.mp3, thunder_distant_02.mp3, thunder_distant_03.mp3, thunder_distant_04.mp3, thunder_distant_05.mp3 | thunder rolling in from very far away before a storm: a faint, deep, muffled rumble low on the horizon that grumbles on for several seconds, no crack, calm air |
+| `hatch_open` | one-shot | 1.2 s | ✅ hatch_open_01.mp3, hatch_open_02.mp3, hatch_open_03.mp3, hatch_open_04.mp3, hatch_open_05.mp3 | a heavy steel tank hatch flung open from inside: the clunk of the latch, a hinge squeal and a loud ringing clang as the lid slams back against its stop, outdoors, close |
+| `crew_shout` | one-shot | 2 s | ✅ crew_shout_01.mp3, crew_shout_02.mp3, crew_shout_03.mp3, crew_shout_04.mp3, crew_shout_05.mp3 | two soldiers shouting urgently to each other as they scramble out of a burning tank, panicked, coughing in smoke, words unclear, crackling fire behind, outdoors |
+| `crew_medic` | one-shot | 2.5 s | ✅ crew_medic_01.mp3, crew_medic_02.mp3, crew_medic_03.mp3, crew_medic_04.mp3, crew_medic_05.mp3 | wounded American soldier on the ground shouting for help, hoarse and in pain, urgent: "Medic! Medic! I need a medic over here!", gunfire far off, outdoors |
+| `crew_help` | one-shot | 2.5 s | ✅ crew_help_01.mp3, crew_help_02.mp3, crew_help_03.mp3, crew_help_04.mp3, crew_help_05.mp3 | wounded American tank crewman calling out weakly, in pain, desperate: "Help! I'm hit! Somebody help me!", outdoors |
 | `vo_dustoff_down` | voice | 4.5 s | ✅ vo_dustoff_down_01.mp3, vo_dustoff_down_02.mp3, vo_dustoff_down_03.mp3, vo_dustoff_down_04.mp3, vo_dustoff_down_05.mp3 | male US Army platoon sergeant on military radio, urgent, the sound of a burning vehicle near him: "Sabre Four has hit a mine! The crew is out, three wounded. Dustoff is spinning up: get to them and hold that ground!", radio filter |
 | `vo_dustoff_eta` | voice | 3 s | ✅ vo_dustoff_eta_01.mp3, vo_dustoff_eta_02.mp3, vo_dustoff_eta_03.mp3, vo_dustoff_eta_04.mp3, vo_dustoff_eta_05.mp3 | US Army medevac helicopter pilot on military radio, calm, rotor noise behind him: "Dustoff Two-One is airborne. E.T.A. two and a half minutes. Keep them alive till then.", radio filter |
 | `vo_dustoff_contact` | voice | 2.5 s | ✅ vo_dustoff_contact_01.mp3, vo_dustoff_contact_02.mp3, vo_dustoff_contact_03.mp3, vo_dustoff_contact_04.mp3, vo_dustoff_contact_05.mp3 | male US soldier on military radio, shouting, gunfire around him: "Troops in the open! They're going for the wreck!", radio filter |
@@ -667,11 +667,11 @@ is still what plays for the old use, but the new weapon only sounds like it unti
 | `vo_enemy_surrender_vehicle` | voice | 3.5 s | ✅ vo_enemy_surrender_vehicle_01.mp3, vo_enemy_surrender_vehicle_02.mp3, vo_enemy_surrender_vehicle_03.mp3, vo_enemy_surrender_vehicle_04.mp3, vo_enemy_surrender_vehicle_05.mp3 | male soldier on military radio, urgent: "White flag! The crew is surrendering! Cease fire on that vehicle!", radio filter |
 | `vo_enemy_surrender` | voice | 3 s | ✅ vo_enemy_surrender_01.mp3, vo_enemy_surrender_02.mp3, vo_enemy_surrender_03.mp3, vo_enemy_surrender_04.mp3, vo_enemy_surrender_05.mp3 | male soldier on military radio, urgent: "Hands up out there! Infantry surrendering! Check your fire!", radio filter |
 | `vo_check_fire_pow` | voice | 2.5 s | ✅ vo_check_fire_pow_01.mp3, vo_check_fire_pow_02.mp3, vo_check_fire_pow_03.mp3, vo_check_fire_pow_04.mp3, vo_check_fire_pow_05.mp3 | male US Army officer on military radio, shouting, angry: "Cease fire! Cease fire! They were surrendering!", radio filter |
-| `grenade_blast` | one-shot | 1.6 s | placeholder | a hand grenade exploding on open ground nearby: a sharp, cracking bang, much smaller than a shell, a quick burst of dirt and fragments whizzing, short echo, outdoors |
-| `blackhawk_rotor` | one-shot | 4 s | placeholder | a UH-60 Black Hawk helicopter hovering low nearby: a deep, heavy four-blade rotor thump, turbine whine, rotor wash blasting sand, outdoors, seamless loop |
-| `airframe_hit` | one-shot | 0.8 s | placeholder | rifle and machine gun bullets punching through the thin aluminium skin of a helicopter: sharp metallic pops and tinny bangs, a short burst, outdoors |
-| `tree_fall` | one-shot | 3 s | placeholder | a tree snapped by a tank: a loud splintering crack of the trunk, creaking wood, then the crash and swish of branches hitting the ground, outdoors |
-| `vehicle_rollover` | one-shot | 2.5 s | placeholder | an armoured vehicle rolling onto its side: grinding steel, a huge heavy crunch and thud into dirt, loose equipment clattering, outdoors, close |
+| `grenade_blast` | one-shot | 1.6 s | ✅ grenade_blast_01.mp3, grenade_blast_02.mp3, grenade_blast_03.mp3, grenade_blast_04.mp3, grenade_blast_05.mp3 | a hand grenade exploding on open ground nearby: a sharp, cracking bang, much smaller than a shell, a quick burst of dirt and fragments whizzing, short echo, outdoors |
+| `blackhawk_rotor` | one-shot | 4 s | ✅ blackhawk_rotor_01.mp3, blackhawk_rotor_02.mp3, blackhawk_rotor_03.mp3, blackhawk_rotor_04.mp3, blackhawk_rotor_05.mp3 | a UH-60 Black Hawk helicopter hovering low nearby: a deep, heavy four-blade rotor thump, turbine whine, rotor wash blasting sand, outdoors, seamless loop |
+| `airframe_hit` | one-shot | 0.8 s | ✅ airframe_hit_01.mp3, airframe_hit_02.mp3, airframe_hit_03.mp3, airframe_hit_04.mp3, airframe_hit_05.mp3 | rifle and machine gun bullets punching through the thin aluminium skin of a helicopter: sharp metallic pops and tinny bangs, a short burst, outdoors |
+| `tree_fall` | one-shot | 3 s | ✅ tree_fall_01.mp3, tree_fall_02.mp3, tree_fall_03.mp3, tree_fall_04.mp3, tree_fall_05.mp3 | a tree snapped by a tank: a loud splintering crack of the trunk, creaking wood, then the crash and swish of branches hitting the ground, outdoors |
+| `vehicle_rollover` | one-shot | 2.5 s | ✅ vehicle_rollover_01.mp3, vehicle_rollover_02.mp3, vehicle_rollover_03.mp3, vehicle_rollover_04.mp3, vehicle_rollover_05.mp3 | an armoured vehicle rolling onto its side: grinding steel, a huge heavy crunch and thud into dirt, loose equipment clattering, outdoors, close |
 | `vo_bail_own` | voice | 2.5 s | ✅ vo_bail_own_01.mp3, vo_bail_own_02.mp3, vo_bail_own_03.mp3, vo_bail_own_04.mp3, vo_bail_own_05.mp3 | male US Army tank crewman over the tank intercom, urgent, in pain: "Crew's out! We've got wounded! Medic!" (the player's own tank knocked out, crew bailing out) |
 | `vo_bail_wing` | voice | 3 s | ✅ vo_bail_wing_01.mp3, vo_bail_wing_02.mp3, vo_bail_wing_03.mp3, vo_bail_wing_04.mp3, vo_bail_wing_05.mp3 | male soldier on military radio, urgent, shouting over gunfire: "Crew is out, we have wounded! We need a medic!" (a wingman's crew bailing out) |
 | `vo_crew_down` | voice | 1.5 s | ✅ vo_crew_down_01.mp3, vo_crew_down_02.mp3, vo_crew_down_03.mp3, vo_crew_down_04.mp3, vo_crew_down_05.mp3 | male soldier on military radio, shocked: "A tank crewman is down!" |
