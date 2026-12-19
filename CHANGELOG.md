@@ -1,5 +1,26 @@
 # Changelog
 
+## 0.98.0
+Vehicles die in different ways, depending on what hit them and where:
+- **Catastrophic.** When the ammunition or fuel goes up, there's a huge blast. A tank's turret
+  is thrown clear. Trucks lose their tyres, which fly off, bounce and roll to rest on their
+  sides. Doors are blown out and chunks of twisted, burnt metal are flung about. The wreck
+  burns hard for a few minutes, with rounds cooking off in the fire, and leaves a wide black
+  scorch with grey ash in the middle. A T-72 penetrated through the side or from above goes up
+  this way most often; so does a truck hit by a tank round or a shell.
+- **Ammunition blow-out (Abrams).** An Abrams' ammunition doesn't throw the turret: it burns off
+  through the blow-out panels in a roaring jet of flame from the back of the turret, then a fire.
+- **Burn-out.** The hit starts a fire that takes hold: a smaller blast, a few pieces off, a fire
+  that lasts a couple of minutes, then a scorch and ash.
+- **Knocked out.** Killed without much fire: a puff, a piece or two off, and a hull left smoking
+  and smouldering for a long time.
+- Debris now bounces and tumbles across the ground before it settles, instead of stopping dead
+  where it first lands.
+- How long a wreck burns also decides how long it glows in the thermal sight and how strongly it
+  can set nearby houses alight.
+- New sound slot: ammunition cooking off in a burning wreck (`cookoff_pop`), with a placeholder
+  until it's recorded.
+
 ## 0.97.0
 Townsfolk under fire:
 - **Finding the way.** People on foot now plan a route round houses, compound walls, market

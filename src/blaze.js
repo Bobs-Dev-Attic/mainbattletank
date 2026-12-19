@@ -58,10 +58,13 @@ export class Blaze {
     const g = this.game, out = [];
     for (const u of g.units) {
       if (u.alive || u.overturned || u.air || u.deadAt === undefined) continue;
-      const left = (u.kind === 'truck' ? 40 : 90) - (g.time - u.deadAt);
+      // as long as it burns (wrecks.js: a catastrophic kill longest and hottest, one only smoking
+      // hardly at all)
+      const left = (u.burnFor ?? (u.kind === 'truck' ? 40 : 90)) - (g.time - u.deadAt);
       if (left <= 0) continue;
       const tanker = u.civ && u.civ.variant === 'tanker';
-      out.push({ x: u.st.x, z: u.st.z, power: (tanker ? 2.5 : u.spec.mass > 20000 ? 1.5 : 1) * Math.min(1, left / 20) });
+      const how = { catastrophic: 1.3, blowout: 0.9, burnout: 1, knocked: 0.3 }[u.killKind] ?? 1;
+      out.push({ x: u.st.x, z: u.st.z, power: (tanker ? 2.5 : (u.spec.mass > 20000 ? 1.5 : 1) * how) * Math.min(1, left / 20) });
     }
     if (g.trains) for (const { c } of g.trains.carsOut()) if (c.fire && g.time - (c.fireAt ?? g.time) < 300) out.push({ x: c.p.x, z: c.p.z, power: c.kind === 'tank' ? 2 : c.kind === 'loco' ? 1.5 : 1 });
     for (const F of this.list) if (!F.out && F.k > 0.4) out.push({ x: F.b.x, z: F.b.z, power: 1.2 * F.k, from: F.b });

@@ -62,6 +62,7 @@ import { Hud } from './hud.js';
 import { MISSIONS } from './missions.js';
 import { AMMO, superElevation, flightTime, armourDamage } from './ballistics.js';
 import { groundHeight } from './terrain.js';
+import { killKind, killFx, wreckFx } from './wrecks.js';
 import { DANGER_LIFE } from './footpath.js';
 import { hitBuilding, inFootprint, propBlocks, collapse, clearAlong, liftClear, holeIn, scorch, crumble } from './world.js';
 import { gunWorld, SPECS } from './vehicle.js';
@@ -1362,33 +1363,24 @@ export class Game {
   destroy(u, by, info = {}) {
     u.alive = false; u.hp = 0; u.wreckHittable = true; u.deadAt = this.time;
     u.model.wreck();
-    this.wildfire.near(u.st.x, u.st.z, 9); // a burning wreck sets the scrub round it alight
     const p = u.model.turret.getWorldPosition(new THREE.Vector3());
-    const tint = u.kind === 'abrams' ? '#b49c6c' : u.kind === 'truck' ? '#d9d2bf' : '#56603f';
-    this.effects.explosion(p, u.kind === 'truck' ? 0.8 : 1.4, { color: new THREE.Color(tint), smoulder: 60 });
-    this.nearby(p, 150, 90);
-    this.shockwave(p, 11, 120, by); // the infantry round it
-    this.effects.burn(u.model.turret, u.kind === 'truck' ? 40 : 90, u.kind === 'truck' ? 0.7 : 1.2);
-    play('explosion_big', { at: p, ref: 80 });
+    // how it dies (wrecks.js): what hit it and where decide between a catastrophic blast, an
+    // ammunition blow-out, a fire that burns it out, or a kill that only leaves it smoking
+    const kind = u.killKind = killKind(u, info);
+    const F = killFx(kind, u.kind === 'enemyTank' || u.kind === 'abrams' || u.kind === 'ifv');
+    u.burnFor = F.fire;
+    if (kind !== 'knocked') this.wildfire.near(u.st.x, u.st.z, kind === 'catastrophic' ? 14 : 9); // a burning wreck sets the scrub round it alight
+    this.nearby(p, kind === 'catastrophic' ? 250 : 150, kind === 'catastrophic' ? 160 : 90);
+    this.shockwave(p, kind === 'catastrophic' ? 14 : kind === 'knocked' ? 7 : 11, kind === 'catastrophic' ? 180 : kind === 'knocked' ? 40 : 120, by); // the infantry round it
+    play(kind === 'knocked' ? 'explosion_small' : 'explosion_big', { at: p, ref: 80 });
     u.st.mobility = 0;
-    this.breakVehicle(u, p, u.maxHp, 3 + Math.floor(Math.random() * 3)); // the explosion tears bits off
-    // a tank's ammunition may go up and throw the turret
-    const cooked = u.kind === 'enemyTank' && (info.through ? Math.random() < 0.45 : false);
-    if (cooked) {
-      const t = u.model.turret;
-      t.updateWorldMatrix(true, false);
-      const obj = t; const wp = new THREE.Vector3(), wq = new THREE.Quaternion();
-      t.matrixWorld.decompose(wp, wq, new THREE.Vector3());
-      t.parent.remove(t);
-      obj.position.copy(wp); obj.quaternion.copy(wq);
-      this.world.scene.add(obj);
-      this.tossed.push({ obj, v: new THREE.Vector3((Math.random() - 0.5) * 6, 12 + Math.random() * 8, (Math.random() - 0.5) * 6), w: new THREE.Vector3(Math.random() * 3, Math.random() * 2, Math.random() * 3) });
-      this.effects.explosion(p, 2);
-    }
+    wreckFx(this, u, kind, p);
+    tidy(this.tossed, this.world.scene);
+    const cooked = kind === 'catastrophic';
     this.bailouts.start(u, { cooked, by }); // whoever lived through it comes out of the hatches
     if (u.side === 'civ') {
       // a civilian vehicle: shooting it is a crime, and a tanker of fuel goes up
-      if (u.civ.variant === 'tanker') { this.effects.explosion(p, 2.2, { smoulder: 90 }); this.effects.burn(u.model.hull, 90, 1.6); this.shockwave(p, 14, 200, by); }
+      if (u.civ.variant === 'tanker') { this.effects.explosion(p, 2.2, { smoulder: 90 }); this.effects.burn(u.model.hull, 240, 1.9, 400); this.shockwave(p, 16, 200, by); }
       // a bike's rider (and passenger) thrown off
       if (u.model.rider && u.model.rider.visible) { u.model.rider.visible = false; this.thrownOff(u, by); }
       // nobody in a parked car: shooting it up is damage to property, not a casualty
@@ -1968,11 +1960,20 @@ export class Game {
       t.v.y -= 9.81 * dt;
       t.obj.position.addScaledVector(t.v, dt);
       t.obj.rotation.x += t.w.x * dt; t.obj.rotation.y += t.w.y * dt; t.obj.rotation.z += t.w.z * dt;
-      const gy = groundHeight(t.obj.position.x, t.obj.position.z);
-      if (t.obj.position.y < gy + 0.4 && t.v.y < 0) {
-        t.obj.position.y = gy + 0.4; t.v = null;
-        this.effects.impact(t.obj.position, 'ground', 2);
-        play('impact_ground', { at: t.obj.position, ref: 40 });
+      const gy = groundHeight(t.obj.position.x, t.obj.position.z), rest = t.rest ?? 0.4;
+      if (t.obj.position.y < gy + rest && t.v.y < 0) {
+        t.obj.position.y = gy + rest;
+        const hard = -t.v.y;
+        if (hard > 3) this.effects.impact(t.obj.position, 'ground', Math.min(2, hard / 5));
+        if (hard > 4) play('impact_ground', { at: t.obj.position, ref: 40, vol: Math.min(1, hard / 12) });
+        // a bounce and a tumble along the ground, losing speed each time, then still
+        if (t.bounce && hard > 2.5) {
+          t.v.y = hard * t.bounce; t.v.x *= 0.55; t.v.z *= 0.55; t.w.multiplyScalar(0.6);
+        } else {
+          t.v = null;
+          // (a tyre comes to rest lying on its side)
+          if (t.flat) { t.obj.rotation.set(0, t.obj.rotation.y, Math.PI / 2 + (Math.random() - 0.5) * 0.3); }
+        }
       }
     }
   }
@@ -2174,8 +2175,8 @@ export class Game {
       if (u.lights && u.lights.visible) { dark.push(u.lights); u.lights.visible = false; }
       if (u === this.player) continue;
       // a wreck stays hot while it burns, then cools
-      const mat = pal ? this.temp(u.alive ? 0.72 + 0.2 * Math.min(1, Math.abs(u.st.speed) / 12) : 0.72 - 0.42 * Math.min(1, (this.time - (u.deadAt ?? -1e9)) / 90))
-        : u.alive || this.time - (u.deadAt ?? -1e9) < 90 ? this.HOT : this.WARM;
+      const mat = pal ? this.temp(u.alive ? 0.72 + 0.2 * Math.min(1, Math.abs(u.st.speed) / 12) : 0.72 - 0.42 * Math.min(1, (this.time - (u.deadAt ?? -1e9)) / (u.burnFor ?? 90)))
+        : u.alive || this.time - (u.deadAt ?? -1e9) < (u.burnFor ?? 90) ? this.HOT : this.WARM;
       for (const m of u.model.meshes) swap(m, mat);
       if (u.model.gear) for (const g of [u.model.gear.wheels, u.model.gear.links, u.model.gear.sprockets]) swap(g, mat);
     }
