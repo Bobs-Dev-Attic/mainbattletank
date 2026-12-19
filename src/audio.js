@@ -441,12 +441,15 @@ let voiceSrc = null, voiceEnd = 0, voiceWords = 0;
 // squeezed into a narrow band and driven a little hard, a hiss under it, and the squelch breaking
 // as the key is pressed and released ----
 let hissBuf = null, crunch = null;
+// drive: how hard the voice is pushed into the radio's distortion; level: brings the line back to
+// the loudness it has without the radio (the presence boost adds some)
+const RADIO = { drive: 1.8, level: 0.62 };
 /** A voice through the radio's band: no bass or top, a nasal middle, a touch of distortion. */
 function radioBand(node) {
   const f = (type, freq, o = {}) => { const b = ctx.createBiquadFilter(); b.type = type; b.frequency.value = freq; if (o.q) b.Q.value = o.q; if (o.gain) b.gain.value = o.gain; return b; };
-  if (!crunch) { crunch = new Float32Array(1024); for (let i = 0; i < 1024; i++) { const x = i / 511.5 - 1; crunch[i] = Math.tanh(x * 2.2) / Math.tanh(2.2); } }
+  if (!crunch) { crunch = new Float32Array(1024); for (let i = 0; i < 1024; i++) { const x = i / 511.5 - 1; crunch[i] = Math.tanh(x * RADIO.drive) / RADIO.drive; } } // as loud as it was, the peaks squashed
   const ws = ctx.createWaveShaper(); ws.curve = crunch; ws.oversample = '2x';
-  const out = ctx.createGain(); out.gain.value = 1.15;
+  const out = ctx.createGain(); out.gain.value = RADIO.level;
   node.connect(f('highpass', 380, { q: 0.9 })).connect(f('peaking', 1700, { q: 1.1, gain: 6 })).connect(ws).connect(f('lowpass', 3000, { q: 0.9 })).connect(f('highpass', 300)).connect(out);
   return out;
 }

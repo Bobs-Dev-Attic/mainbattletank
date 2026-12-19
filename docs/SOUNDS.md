@@ -43,24 +43,24 @@ is still what plays for the old use, but the new weapon only sounds like it unti
 | `vo_hz_barrier` | 0.80.0 | nothing (silent, the words show on screen) | ✅ recorded |
 | `vo_hz_wall` | 0.80.0 | nothing (silent, the words show on screen) | ✅ recorded |
 | `vo_hz_building` | 0.80.0 | nothing (silent, the words show on screen) | ✅ recorded |
-| `vo_wing_eng_troops` | 0.92.0 | nothing (silent, the words show on screen) | needs a recording |
-| `vo_wing_spot_troops` | 0.92.0 | nothing (silent, the words show on screen) | needs a recording |
-| `vo_wing_eng_rpg` | 0.92.0 | nothing (silent, the words show on screen) | needs a recording |
-| `vo_wing_spot_rpg` | 0.92.0 | nothing (silent, the words show on screen) | needs a recording |
-| `vo_wing_eng_hind` | 0.92.0 | nothing (silent, the words show on screen) | needs a recording |
-| `vo_wing_spot_hind` | 0.92.0 | nothing (silent, the words show on screen) | needs a recording |
-| `vo_wing_eng_technical` | 0.92.0 | nothing (silent, the words show on screen) | needs a recording |
-| `vo_wing_spot_technical` | 0.92.0 | nothing (silent, the words show on screen) | needs a recording |
-| `vo_wing_eng_pc` | 0.92.0 | nothing (silent, the words show on screen) | needs a recording |
-| `vo_wing_spot_pc` | 0.92.0 | nothing (silent, the words show on screen) | needs a recording |
-| `vo_wing_eng_armor` | 0.92.0 | nothing (silent, the words show on screen) | needs a recording |
-| `vo_wing_spot_armor` | 0.92.0 | nothing (silent, the words show on screen) | needs a recording |
-| `vo_cs_6` | 0.92.0 | nothing (silent, the words show on screen) | needs a recording |
-| `vo_cs_5` | 0.92.0 | nothing (silent, the words show on screen) | needs a recording |
-| `vo_cs_4` | 0.92.0 | nothing (silent, the words show on screen) | needs a recording |
-| `vo_cs_3` | 0.92.0 | nothing (silent, the words show on screen) | needs a recording |
-| `vo_cs_2` | 0.92.0 | nothing (silent, the words show on screen) | needs a recording |
-| `vo_cs_1` | 0.92.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_wing_eng_troops` | 0.92.0 | nothing (silent, the words show on screen) | ✅ recorded |
+| `vo_wing_spot_troops` | 0.92.0 | nothing (silent, the words show on screen) | ✅ recorded |
+| `vo_wing_eng_rpg` | 0.92.0 | nothing (silent, the words show on screen) | ✅ recorded |
+| `vo_wing_spot_rpg` | 0.92.0 | nothing (silent, the words show on screen) | ✅ recorded |
+| `vo_wing_eng_hind` | 0.92.0 | nothing (silent, the words show on screen) | ✅ recorded |
+| `vo_wing_spot_hind` | 0.92.0 | nothing (silent, the words show on screen) | ✅ recorded |
+| `vo_wing_eng_technical` | 0.92.0 | nothing (silent, the words show on screen) | ✅ recorded |
+| `vo_wing_spot_technical` | 0.92.0 | nothing (silent, the words show on screen) | ✅ recorded |
+| `vo_wing_eng_pc` | 0.92.0 | nothing (silent, the words show on screen) | ✅ recorded |
+| `vo_wing_spot_pc` | 0.92.0 | nothing (silent, the words show on screen) | ✅ recorded |
+| `vo_wing_eng_armor` | 0.92.0 | nothing (silent, the words show on screen) | ✅ recorded |
+| `vo_wing_spot_armor` | 0.92.0 | nothing (silent, the words show on screen) | ✅ recorded |
+| `vo_cs_6` | 0.92.0 | nothing (silent, the words show on screen) | ✅ recorded |
+| `vo_cs_5` | 0.92.0 | nothing (silent, the words show on screen) | ✅ recorded |
+| `vo_cs_4` | 0.92.0 | nothing (silent, the words show on screen) | ✅ recorded |
+| `vo_cs_3` | 0.92.0 | nothing (silent, the words show on screen) | ✅ recorded |
+| `vo_cs_2` | 0.92.0 | nothing (silent, the words show on screen) | ✅ recorded |
+| `vo_cs_1` | 0.92.0 | nothing (silent, the words show on screen) | ✅ recorded |
 | `vo_tgt_troops` | 0.90.0 | nothing (silent, the words show on screen) | ✅ recorded |
 | `vo_tgt_mg` | 0.90.0 | nothing (silent, the words show on screen) | ✅ recorded |
 | `vo_tgt_rpg` | 0.90.0 | nothing (silent, the words show on screen) | ✅ recorded |
@@ -312,9 +312,9 @@ is still what plays for the old use, but the new weapon only sounds like it unti
 | `wire_snap` | 0.91.0 | nothing | needs a recording |
 | `pole_fall` | 0.91.0 | nothing | needs a recording |
 | `pole_crack` | 0.91.0 | nothing | needs a recording |
-| `vo_casevac_down` | 0.92.0 | nothing (silent, the words show on screen) | needs a recording |
-| `vo_casevac_inbound` | 0.92.0 | nothing (silent, the words show on screen) | needs a recording |
-| `vo_casevac_coming` | 0.92.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_casevac_down` | 0.92.0 | nothing (silent, the words show on screen) | ✅ recorded |
+| `vo_casevac_inbound` | 0.92.0 | nothing (silent, the words show on screen) | ✅ recorded |
+| `vo_casevac_coming` | 0.92.0 | nothing (silent, the words show on screen) | ✅ recorded |
 | `vehicle_rollover` | 0.89.0 | `crush` | ✅ recorded |
 | `tree_fall` | 0.89.0 | `crush` | ✅ recorded |
 | `airframe_hit` | 0.89.0 | `ricochet` | ✅ recorded |
@@ -706,9 +706,9 @@ is still what plays for the old use, but the new weapon only sounds like it unti
 | `airframe_hit` | one-shot | 0.8 s | ✅ airframe_hit_01.mp3, airframe_hit_02.mp3, airframe_hit_03.mp3, airframe_hit_04.mp3, airframe_hit_05.mp3 | rifle and machine gun bullets punching through the thin aluminium skin of a helicopter: sharp metallic pops and tinny bangs, a short burst, outdoors |
 | `tree_fall` | one-shot | 3 s | ✅ tree_fall_01.mp3, tree_fall_02.mp3, tree_fall_03.mp3, tree_fall_04.mp3, tree_fall_05.mp3 | a tree snapped by a tank: a loud splintering crack of the trunk, creaking wood, then the crash and swish of branches hitting the ground, outdoors |
 | `vehicle_rollover` | one-shot | 2.5 s | ✅ vehicle_rollover_01.mp3, vehicle_rollover_02.mp3, vehicle_rollover_03.mp3, vehicle_rollover_04.mp3, vehicle_rollover_05.mp3 | an armoured vehicle rolling onto its side: grinding steel, a huge heavy crunch and thud into dirt, loose equipment clattering, outdoors, close |
-| `vo_casevac_coming` | voice | 4 s | placeholder | US Army medevac helicopter pilot on military radio, rotor noise behind him, urgent: "Dustoff is on the way for your wounded, one minute out. Secure the landing zone!", radio filter |
-| `vo_casevac_inbound` | voice | 3 s | placeholder | US Army medevac helicopter pilot on military radio, loud rotor noise: "Dustoff inbound, low and fast. Keep that landing zone clear!", radio filter |
-| `vo_casevac_down` | voice | 2.5 s | placeholder | male US soldier on military radio, shouting, horrified, an explosion behind him: "Dustoff is down! The medevac is down!", radio filter |
+| `vo_casevac_coming` | voice | 4 s | ✅ vo_casevac_coming_01.mp3, vo_casevac_coming_02.mp3, vo_casevac_coming_03.mp3, vo_casevac_coming_04.mp3, vo_casevac_coming_05.mp3 | US Army medevac helicopter pilot on military radio, rotor noise behind him, urgent: "Dustoff is on the way for your wounded, one minute out. Secure the landing zone!", radio filter |
+| `vo_casevac_inbound` | voice | 3 s | ✅ vo_casevac_inbound_01.mp3, vo_casevac_inbound_02.mp3, vo_casevac_inbound_03.mp3, vo_casevac_inbound_04.mp3, vo_casevac_inbound_05.mp3 | US Army medevac helicopter pilot on military radio, loud rotor noise: "Dustoff inbound, low and fast. Keep that landing zone clear!", radio filter |
+| `vo_casevac_down` | voice | 2.5 s | ✅ vo_casevac_down_01.mp3, vo_casevac_down_02.mp3, vo_casevac_down_03.mp3, vo_casevac_down_04.mp3, vo_casevac_down_05.mp3 | male US soldier on military radio, shouting, horrified, an explosion behind him: "Dustoff is down! The medevac is down!", radio filter |
 | `pole_crack` | one-shot | 1.5 s | placeholder | a wooden telephone pole snapping: a sharp, loud splintering crack of thick timber breaking, creaking fibres tearing, outdoors, close |
 | `pole_fall` | one-shot | 2.5 s | placeholder | a heavy wooden utility pole crashing to the ground: a deep thud into dirt, the crossarm and glass insulators smashing, slack wires twanging and slapping, outdoors |
 | `wire_snap` | one-shot | 1.2 s | placeholder | a taut overhead power cable snapping under strain: a sharp metallic twang and a whipping whoosh as the loose end lashes away, outdoors |
@@ -1014,24 +1014,24 @@ is still what plays for the old use, but the new weapon only sounds like it unti
 | `vo_tgt_rpg` | voice | 0.9 s | ✅ vo_tgt_rpg_01.mp3, vo_tgt_rpg_02.mp3, vo_tgt_rpg_03.mp3 | male US Army tank commander over intercom, urgent and clipped, one word: "R-P-G!" (a rocket-propelled grenade fired at us; said straight before its bearing, e.g. "R-P-G! Bearing zero-four-five!", so cut it tight, no breath after) |
 | `vo_tgt_mg` | voice | 0.9 s | ✅ vo_tgt_mg_01.mp3, vo_tgt_mg_02.mp3, vo_tgt_mg_03.mp3 | male US Army tank commander over intercom, urgent and clipped, one word: "Machine gun!" (a machine gun firing on us; said straight before its bearing, e.g. "Machine gun! Bearing zero-four-five!", so cut it tight, no breath after) |
 | `vo_tgt_troops` | voice | 0.9 s | ✅ vo_tgt_troops_01.mp3, vo_tgt_troops_02.mp3, vo_tgt_troops_03.mp3 | male US Army tank commander over intercom, urgent and clipped, one word: "Troops!" (enemy infantry firing rifles at us; said straight before its bearing, e.g. "Troops! Bearing zero-four-five!", so cut it tight, no breath after) |
-| `vo_cs_1` | voice | 0.9 s | placeholder | male US Army tank commander on military radio, clipped, just his callsign: "Sabre One," (said straight before his report, e.g. "Sabre one, contact, armor!", so cut it tight, no breath after), radio filter |
-| `vo_cs_2` | voice | 0.9 s | placeholder | male US Army tank commander on military radio, clipped, just his callsign: "Sabre Two," (said straight before his report, e.g. "Sabre two, contact, armor!", so cut it tight, no breath after), radio filter |
-| `vo_cs_3` | voice | 0.9 s | placeholder | male US Army tank commander on military radio, clipped, just his callsign: "Sabre Three," (said straight before his report, e.g. "Sabre three, contact, armor!", so cut it tight, no breath after), radio filter |
-| `vo_cs_4` | voice | 0.9 s | placeholder | male US Army tank commander on military radio, clipped, just his callsign: "Sabre Four," (said straight before his report, e.g. "Sabre four, contact, armor!", so cut it tight, no breath after), radio filter |
-| `vo_cs_5` | voice | 0.9 s | placeholder | male US Army tank commander on military radio, clipped, just his callsign: "Sabre Five," (said straight before his report, e.g. "Sabre five, contact, armor!", so cut it tight, no breath after), radio filter |
-| `vo_cs_6` | voice | 0.9 s | placeholder | male US Army tank commander on military radio, clipped, just his callsign: "Sabre Six," (said straight before his report, e.g. "Sabre six, contact, armor!", so cut it tight, no breath after), radio filter |
-| `vo_wing_spot_armor` | voice | 1.4 s | placeholder | male US Army tank commander on military radio, alert and clipped: "Contact, armor!" (a wingman reporting an enemy he has just seen; it follows his callsign, so no breath before), radio filter |
-| `vo_wing_eng_armor` | voice | 1.4 s | placeholder | male US Army tank commander on military radio, firm, his gun about to fire: "Engaging armor!" (a wingman opening fire on it; it follows his callsign, so no breath before), radio filter |
-| `vo_wing_spot_pc` | voice | 1.4 s | placeholder | male US Army tank commander on military radio, alert and clipped: "Contact, P-C!" (a wingman reporting an enemy he has just seen; it follows his callsign, so no breath before), radio filter |
-| `vo_wing_eng_pc` | voice | 1.4 s | placeholder | male US Army tank commander on military radio, firm, his gun about to fire: "Engaging P-C!" (a wingman opening fire on it; it follows his callsign, so no breath before), radio filter |
-| `vo_wing_spot_technical` | voice | 1.4 s | placeholder | male US Army tank commander on military radio, alert and clipped: "Contact, technical!" (a wingman reporting an enemy he has just seen; it follows his callsign, so no breath before), radio filter |
-| `vo_wing_eng_technical` | voice | 1.4 s | placeholder | male US Army tank commander on military radio, firm, his gun about to fire: "Engaging technical!" (a wingman opening fire on it; it follows his callsign, so no breath before), radio filter |
-| `vo_wing_spot_hind` | voice | 1.4 s | placeholder | male US Army tank commander on military radio, alert and clipped: "Contact, Hind!" (a wingman reporting an enemy he has just seen; it follows his callsign, so no breath before), radio filter |
-| `vo_wing_eng_hind` | voice | 1.4 s | placeholder | male US Army tank commander on military radio, firm, his gun about to fire: "Engaging Hind!" (a wingman opening fire on it; it follows his callsign, so no breath before), radio filter |
-| `vo_wing_spot_rpg` | voice | 1.4 s | placeholder | male US Army tank commander on military radio, alert and clipped: "Contact, R-P-G team!" (a wingman reporting an enemy he has just seen; it follows his callsign, so no breath before), radio filter |
-| `vo_wing_eng_rpg` | voice | 1.4 s | placeholder | male US Army tank commander on military radio, firm, his gun about to fire: "Engaging R-P-G team!" (a wingman opening fire on it; it follows his callsign, so no breath before), radio filter |
-| `vo_wing_spot_troops` | voice | 1.4 s | placeholder | male US Army tank commander on military radio, alert and clipped: "Contact, troops!" (a wingman reporting an enemy he has just seen; it follows his callsign, so no breath before), radio filter |
-| `vo_wing_eng_troops` | voice | 1.4 s | placeholder | male US Army tank commander on military radio, firm, his gun about to fire: "Engaging troops!" (a wingman opening fire on it; it follows his callsign, so no breath before), radio filter |
+| `vo_cs_1` | voice | 0.9 s | ✅ vo_cs_1_01.mp3, vo_cs_1_02.mp3, vo_cs_1_03.mp3, vo_cs_1_04.mp3, vo_cs_1_05.mp3 | male US Army tank commander on military radio, clipped, just his callsign: "Sabre One," (said straight before his report, e.g. "Sabre one, contact, armor!", so cut it tight, no breath after), radio filter |
+| `vo_cs_2` | voice | 0.9 s | ✅ vo_cs_2_01.mp3, vo_cs_2_02.mp3, vo_cs_2_03.mp3, vo_cs_2_04.mp3, vo_cs_2_05.mp3 | male US Army tank commander on military radio, clipped, just his callsign: "Sabre Two," (said straight before his report, e.g. "Sabre two, contact, armor!", so cut it tight, no breath after), radio filter |
+| `vo_cs_3` | voice | 0.9 s | ✅ vo_cs_3_01.mp3, vo_cs_3_02.mp3, vo_cs_3_03.mp3, vo_cs_3_04.mp3, vo_cs_3_05.mp3 | male US Army tank commander on military radio, clipped, just his callsign: "Sabre Three," (said straight before his report, e.g. "Sabre three, contact, armor!", so cut it tight, no breath after), radio filter |
+| `vo_cs_4` | voice | 0.9 s | ✅ vo_cs_4_01.mp3, vo_cs_4_02.mp3, vo_cs_4_03.mp3, vo_cs_4_04.mp3, vo_cs_4_05.mp3 | male US Army tank commander on military radio, clipped, just his callsign: "Sabre Four," (said straight before his report, e.g. "Sabre four, contact, armor!", so cut it tight, no breath after), radio filter |
+| `vo_cs_5` | voice | 0.9 s | ✅ vo_cs_5_01.mp3, vo_cs_5_02.mp3, vo_cs_5_03.mp3, vo_cs_5_04.mp3, vo_cs_5_05.mp3 | male US Army tank commander on military radio, clipped, just his callsign: "Sabre Five," (said straight before his report, e.g. "Sabre five, contact, armor!", so cut it tight, no breath after), radio filter |
+| `vo_cs_6` | voice | 0.9 s | ✅ vo_cs_6_01.mp3, vo_cs_6_02.mp3, vo_cs_6_03.mp3, vo_cs_6_04.mp3, vo_cs_6_05.mp3 | male US Army tank commander on military radio, clipped, just his callsign: "Sabre Six," (said straight before his report, e.g. "Sabre six, contact, armor!", so cut it tight, no breath after), radio filter |
+| `vo_wing_spot_armor` | voice | 1.4 s | ✅ vo_wing_spot_armor_01.mp3, vo_wing_spot_armor_02.mp3, vo_wing_spot_armor_03.mp3, vo_wing_spot_armor_04.mp3, vo_wing_spot_armor_05.mp3 | male US Army tank commander on military radio, alert and clipped: "Contact, armor!" (a wingman reporting an enemy he has just seen; it follows his callsign, so no breath before), radio filter |
+| `vo_wing_eng_armor` | voice | 1.4 s | ✅ vo_wing_eng_armor_01.mp3, vo_wing_eng_armor_02.mp3, vo_wing_eng_armor_03.mp3, vo_wing_eng_armor_04.mp3, vo_wing_eng_armor_05.mp3 | male US Army tank commander on military radio, firm, his gun about to fire: "Engaging armor!" (a wingman opening fire on it; it follows his callsign, so no breath before), radio filter |
+| `vo_wing_spot_pc` | voice | 1.4 s | ✅ vo_wing_spot_pc_01.mp3, vo_wing_spot_pc_02.mp3, vo_wing_spot_pc_03.mp3, vo_wing_spot_pc_04.mp3, vo_wing_spot_pc_05.mp3 | male US Army tank commander on military radio, alert and clipped: "Contact, P-C!" (a wingman reporting an enemy he has just seen; it follows his callsign, so no breath before), radio filter |
+| `vo_wing_eng_pc` | voice | 1.4 s | ✅ vo_wing_eng_pc_01.mp3, vo_wing_eng_pc_02.mp3, vo_wing_eng_pc_03.mp3, vo_wing_eng_pc_04.mp3, vo_wing_eng_pc_05.mp3 | male US Army tank commander on military radio, firm, his gun about to fire: "Engaging P-C!" (a wingman opening fire on it; it follows his callsign, so no breath before), radio filter |
+| `vo_wing_spot_technical` | voice | 1.4 s | ✅ vo_wing_spot_technical_01.mp3, vo_wing_spot_technical_02.mp3, vo_wing_spot_technical_03.mp3, vo_wing_spot_technical_04.mp3, vo_wing_spot_technical_05.mp3 | male US Army tank commander on military radio, alert and clipped: "Contact, technical!" (a wingman reporting an enemy he has just seen; it follows his callsign, so no breath before), radio filter |
+| `vo_wing_eng_technical` | voice | 1.4 s | ✅ vo_wing_eng_technical_01.mp3, vo_wing_eng_technical_02.mp3, vo_wing_eng_technical_03.mp3, vo_wing_eng_technical_04.mp3, vo_wing_eng_technical_05.mp3 | male US Army tank commander on military radio, firm, his gun about to fire: "Engaging technical!" (a wingman opening fire on it; it follows his callsign, so no breath before), radio filter |
+| `vo_wing_spot_hind` | voice | 1.4 s | ✅ vo_wing_spot_hind_01.mp3, vo_wing_spot_hind_02.mp3, vo_wing_spot_hind_03.mp3, vo_wing_spot_hind_04.mp3, vo_wing_spot_hind_05.mp3 | male US Army tank commander on military radio, alert and clipped: "Contact, Hind!" (a wingman reporting an enemy he has just seen; it follows his callsign, so no breath before), radio filter |
+| `vo_wing_eng_hind` | voice | 1.4 s | ✅ vo_wing_eng_hind_01.mp3, vo_wing_eng_hind_02.mp3, vo_wing_eng_hind_03.mp3, vo_wing_eng_hind_04.mp3, vo_wing_eng_hind_05.mp3 | male US Army tank commander on military radio, firm, his gun about to fire: "Engaging Hind!" (a wingman opening fire on it; it follows his callsign, so no breath before), radio filter |
+| `vo_wing_spot_rpg` | voice | 1.4 s | ✅ vo_wing_spot_rpg_01.mp3, vo_wing_spot_rpg_02.mp3, vo_wing_spot_rpg_03.mp3, vo_wing_spot_rpg_04.mp3, vo_wing_spot_rpg_05.mp3 | male US Army tank commander on military radio, alert and clipped: "Contact, R-P-G team!" (a wingman reporting an enemy he has just seen; it follows his callsign, so no breath before), radio filter |
+| `vo_wing_eng_rpg` | voice | 1.4 s | ✅ vo_wing_eng_rpg_01.mp3, vo_wing_eng_rpg_02.mp3, vo_wing_eng_rpg_03.mp3, vo_wing_eng_rpg_04.mp3, vo_wing_eng_rpg_05.mp3 | male US Army tank commander on military radio, firm, his gun about to fire: "Engaging R-P-G team!" (a wingman opening fire on it; it follows his callsign, so no breath before), radio filter |
+| `vo_wing_spot_troops` | voice | 1.4 s | ✅ vo_wing_spot_troops_01.mp3, vo_wing_spot_troops_02.mp3, vo_wing_spot_troops_03.mp3, vo_wing_spot_troops_04.mp3, vo_wing_spot_troops_05.mp3 | male US Army tank commander on military radio, alert and clipped: "Contact, troops!" (a wingman reporting an enemy he has just seen; it follows his callsign, so no breath before), radio filter |
+| `vo_wing_eng_troops` | voice | 1.4 s | ✅ vo_wing_eng_troops_01.mp3, vo_wing_eng_troops_02.mp3, vo_wing_eng_troops_03.mp3, vo_wing_eng_troops_04.mp3, vo_wing_eng_troops_05.mp3 | male US Army tank commander on military radio, firm, his gun about to fire: "Engaging troops!" (a wingman opening fire on it; it follows his callsign, so no breath before), radio filter |
 | `vo_hz_building` | voice | 2 s | ✅ vo_hz_building_01.mp3, vo_hz_building_02.mp3, vo_hz_building_03.mp3, vo_hz_building_04.mp3, vo_hz_building_05.mp3 | male US Army tank commander over intercom, sharp warning, warning the driver of an obstacle: "Building ahead! Steer clear!" |
 | `vo_hz_wall` | voice | 2 s | ✅ vo_hz_wall_01.mp3, vo_hz_wall_02.mp3, vo_hz_wall_03.mp3, vo_hz_wall_04.mp3, vo_hz_wall_05.mp3 | male US Army tank commander over intercom, sharp warning, warning the driver of an obstacle: "Wall ahead! Go round it!" |
 | `vo_hz_barrier` | voice | 2 s | ✅ vo_hz_barrier_01.mp3, vo_hz_barrier_02.mp3, vo_hz_barrier_03.mp3, vo_hz_barrier_04.mp3, vo_hz_barrier_05.mp3 | male US Army tank commander over intercom, urgent, warning the driver of an obstacle: "Tank barrier ahead! Find the gap!" |
