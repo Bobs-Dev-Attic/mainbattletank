@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.89.4
+- Every sound in the game is now a real recording, no more synthesized stand-ins: wind gusts,
+  distant thunder, hatches clanging open, crewmen shouting and calling for a medic or for help,
+  grenades, the Black Hawk's rotors and bullets punching through its skin, trees snapping and
+  vehicles rolling over.
+- More variety: four more takes of the A-10's cannon and one more thunderclap.
+
 ## 0.89.3
 - Every radio and intercom line is now spoken: 95 lines, five takes each. The crews bailing out
   and calling for a medic, the whole DUSTOFF mission from the Black Hawk's calls to the lift-off,

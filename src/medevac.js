@@ -66,7 +66,7 @@ export class Medevac {
     }
     this.rotor.rotation.y += dt * (this.state === 'down' ? 4 : 26);
     this.tail.rotation.x += dt * 60;
-    if ((this.soundT -= dt) <= 0 && this.state !== 'down') { this.soundT = 3.2; play('blackhawk_rotor', { at: p, ref: 160, vol: 1.1 }); }
+    if ((this.soundT -= dt) <= 0 && this.state !== 'down') { this.soundT = 4.4; play('blackhawk_rotor', { at: p, ref: 160, vol: 1.1 }); }
     const gl = groundHeight(lz.x, lz.z);
     switch (this.state) {
       case 'inbound': { // low and fast to the gate
