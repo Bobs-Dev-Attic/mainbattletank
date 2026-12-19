@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.94.0
+- Anti-tank obstacles show the punishment they take. Each hit from the main gun, artillery or an
+  air strike knocks a block of dragon's teeth askew, chips it down and blackens it, until it's a
+  heap of rubble you can drive over; three or four HE rounds break one. A hedgehog is shoved
+  about and then thrown down flat. A shell landing beside them tips them into its crater.
+- Shell and bomb craters now tear up the railway: the rails are twisted and pressed down into the
+  hole and the sleepers are thrown about. A train with time to see it slows to a crawl over the
+  break; one coming fast onto a stretch torn up just ahead of it comes off the rails.
+- Craters now show on paved streets and highways (before, the tarmac was drawn over them), with
+  broken tarmac round the rim and lumps of it thrown out. Shells can now crater a street between
+  houses, and the ground right beside the barriers.
+
 ## 0.93.0
 - Trains can be hit. Rounds and blasts damage the locomotive and wagons, and a wrecked car goes up:
   a tank car of fuel in a huge fireball that knocks people flat a long way off, the locomotive's

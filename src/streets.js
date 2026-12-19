@@ -64,7 +64,7 @@ function pave(scene, T) {
     const mat = mats[P.kind] ||= new THREE.MeshLambertMaterial({ map: tarmac(P.kind), polygonOffset: true, polygonOffsetFactor: -3, polygonOffsetUnits: -3 });
     let run = [];
     const flush = () => {
-      if (run.length > 1) { const m = new THREE.Mesh(ribbon(run, P.width, 0.08, P.width * 2.2), mat); m.frustumCulled = false; m.receiveShadow = true; group.add(m); }
+      if (run.length > 1) { const m = new THREE.Mesh(ribbon(run, P.width, 0.08, P.width * 2.2), mat); m.frustumCulled = false; m.receiveShadow = true; m.renderOrder = -4.95; group.add(m); }
       run = [];
     };
     for (const p of walk(T.roads[P.road], 4)) { if (dry(p.x, p.z, T)) run.push(p); else flush(); }
