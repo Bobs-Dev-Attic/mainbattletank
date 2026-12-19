@@ -368,9 +368,9 @@ is still what plays for the old use, but the new weapon only sounds like it unti
 | `barrier_hit` | 0.38.1 | `crush` | ✅ recorded |
 | `repair_work` | 0.38.1 | nothing | ✅ recorded |
 | `engine_stall` | 0.38.1 | nothing | ✅ recorded |
-| `train_derail` | 0.93.0 | nothing | needs a recording |
-| `bucket_splash` | 0.95.0 | nothing | needs a recording |
-| `building_fire` | 0.95.0 | nothing | needs a recording |
+| `train_derail` | 0.93.0 | nothing | ✅ recorded |
+| `bucket_splash` | 0.95.0 | nothing | ✅ recorded |
+| `building_fire` | 0.95.0 | nothing | ✅ recorded |
 | `train_pass` | 0.40.0 | nothing | ✅ recorded |
 | `train_horn` | 0.40.0 | nothing | ✅ recorded |
 | `part_break` | 0.41.0 | `ricochet` | ✅ recorded |
@@ -668,9 +668,9 @@ is still what plays for the old use, but the new weapon only sounds like it unti
 | `part_break` | one-shot | 1.2 s | ✅ part_break_01.mp3, part_break_02.mp3, part_break_03.mp3, part_break_04.mp3, part_break_05.mp3 | a piece of armour skirt or stowage box torn off a tank by a hit: a hard metallic clang, a rending tear of thin steel and the clatter of it tumbling over the ground |
 | `train_horn` | one-shot | 4 s | ✅ train_horn_01.mp3, train_horn_02.mp3, train_horn_03.mp3, train_horn_04.mp3, train_horn_05.mp3 | a freight locomotive air horn: two long deep blasts and a short one, a loud two-tone chord, outdoors, echoing across open ground |
 | `train_pass` | one-shot | 10 s | ✅ train_pass_01.mp3, train_pass_02.mp3, train_pass_03.mp3, train_pass_04.mp3, train_pass_05.mp3 | a long freight train passing close on steel rails: the diesel engine throbbing and then the clatter of wagon wheels over rail joints, rhythmic clack-clack, flanges squealing, fading away |
-| `building_fire` | one-shot | 6 s | placeholder | a house burning fiercely: a deep roaring fire, wood cracking and popping, glass breaking in the heat, timbers groaning, a beam crashing down, outdoors, medium distance |
-| `bucket_splash` | one-shot | 1.5 s | placeholder | a bucket of water thrown hard onto a burning wall: a slosh and splash, then a loud hiss of steam, outdoors, close |
-| `train_derail` | one-shot | 9 s | placeholder | a freight train derailing at speed: a shriek of steel wheels and brakes, then a long grinding crash of heavy wagons ploughing into the ground and slamming into each other, steel tearing and crumpling, ballast spraying, slowing to a groaning stop, outdoors, huge and close |
+| `building_fire` | one-shot | 6 s | ✅ building_fire_01.mp3, building_fire_02.mp3, building_fire_03.mp3, building_fire_04.mp3, building_fire_05.mp3 | a house burning fiercely: a deep roaring fire, wood cracking and popping, glass breaking in the heat, timbers groaning, a beam crashing down, outdoors, medium distance |
+| `bucket_splash` | one-shot | 1.5 s | ✅ bucket_splash_01.mp3, bucket_splash_02.mp3, bucket_splash_03.mp3, bucket_splash_04.mp3, bucket_splash_05.mp3 | a bucket of water thrown hard onto a burning wall: a slosh and splash, then a loud hiss of steam, outdoors, close |
+| `train_derail` | one-shot | 9 s | ✅ train_derail_01.mp3, train_derail_02.mp3, train_derail_03.mp3, train_derail_04.mp3, train_derail_05.mp3 | a freight train derailing at speed: a shriek of steel wheels and brakes, then a long grinding crash of heavy wagons ploughing into the ground and slamming into each other, steel tearing and crumpling, ballast spraying, slowing to a groaning stop, outdoors, huge and close |
 | `engine_stall` | one-shot | 3 s | ✅ engine_stall_01.mp3, engine_stall_02.mp3, engine_stall_03.mp3, engine_stall_04.mp3, engine_stall_05.mp3 | M1 Abrams gas turbine engine dying: the jet whine falling away in pitch with a coughing sputter, a last clank, then silence and a metallic tick as it cools, outdoors, close |
 | `repair_work` | one-shot | 2 s | ✅ repair_work_01.mp3, repair_work_02.mp3, repair_work_03.mp3, repair_work_04.mp3, repair_work_05.mp3 | two soldiers repairing a tank in the field: a hammer ringing on steel, a wrench ratcheting, a short burst of cutting torch hiss, grunts of effort, outdoors |
 | `barrier_hit` | one-shot | 1.5 s | ✅ barrier_hit_01.mp3, barrier_hit_02.mp3, barrier_hit_03.mp3, barrier_hit_04.mp3, barrier_hit_05.mp3 | a heavy tank running into a concrete anti-tank barrier: a deep dull concrete thud, steel hull groan, a scrape and a shower of gravel, close |

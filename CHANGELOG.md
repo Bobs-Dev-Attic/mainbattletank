@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.95.2
+- Townsfolk put out house fires much more often. More of them come (up to eight for a big
+  house, from further away), they're back with more water sooner, each bucket does more, and a
+  fire with people beating at it grows more slowly. A fire caught early is usually put out; one
+  that has taken hold before help arrives can still get away from them.
+- Recorded sounds for a house burning, a bucket of water thrown on a fire, and a train
+  derailing.
+
 ## 0.95.1
 - New civilian voices: every spoken line in all four languages (shouts, chatter, street
   conversations and replies) has been re-recorded to sound like people in the street rather than
