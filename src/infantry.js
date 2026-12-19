@@ -14,6 +14,7 @@ import { hitBuilding, inFootprint } from './world.js';
 import { play } from './audio.js';
 import { markLife } from './ground.js';
 import { throwVelocity } from './thrown.js';
+import { footPath, clearWalk, awayFrom, dangerAt } from './footpath.js';
 
 const rnd = Math.random;
 const TAU = Math.PI * 2, HALF_PI = Math.PI / 2;
@@ -511,8 +512,12 @@ export class Soldier {
         this.moveT -= dt;
         if (this.moveT <= 0) {
           this.moveT = (pe.age === 'elder' ? 9 : 5) + rnd() * 12;
-          const a = rnd() * TAU, r = 3 + rnd() * 16;
-          this.dest = { x: this.home.x + Math.cos(a) * r, z: this.home.z + Math.sin(a) * r };
+          // a stroll somewhere about home they can stand (not inside a stall or a house)
+          for (let k = 0; k < 4; k++) {
+            const a = rnd() * TAU, r = 3 + rnd() * 16;
+            const x = this.home.x + Math.cos(a) * r, z = this.home.z + Math.sin(a) * r;
+            if (!g.blocked(x, z, 0.4)) { this.dest = { x, z }; break; }
+          }
           this.gait = pe.hurry && rnd() < 0.3 ? 'run' : 'walk';
         }
         break;
@@ -610,8 +615,8 @@ export class Soldier {
         if (this.fleeLeft > 0 && (this.zigT <= 0 || !this.dest)) {
           // a dash a few metres at a time, each a little off the line, so no two run the same way
           this.zigT = 0.7 + rnd() * 1.1;
-          const a = (rnd() - 0.5) * 0.9, c = Math.cos(a), s = Math.sin(a), fd = this.fleeDir, step = Math.min(this.fleeLeft, 7 + rnd() * 6);
-          this.dest = { x: this.x + (fd.x * c - fd.z * s) * step, z: this.z + (fd.z * c + fd.x * s) * step };
+          const step = Math.min(this.fleeLeft, 7 + rnd() * 6);
+          this.dest = this.fleeStep(step);
           this.fleeLeft -= step;
         }
         if (this.supp > 5 && rnd() < dt * 0.8) { this.drop(null); break; } // caught in the open: flat
@@ -640,8 +645,9 @@ export class Soldier {
           const dx = this.x - this.threat.x, dz = this.z - this.threat.z, l = Math.hypot(dx, dz) || 1, sd = rnd() < 0.5 ? 1 : -1;
           this.dest = { x: this.x + (dx / l) * 1.2 + (dz / l) * sd * 2.2, z: this.z + (dz / l) * 1.2 - (dx / l) * sd * 2.2 };
         }
-        if (this.dropT <= 0 && this.supp < pe.nerve * 0.8) {
-          // a lull: up and away
+        if (this.dropT <= 0 && (this.supp < pe.nerve * 0.8 || (this.blastDive && rnd() < dt * 0.8))) {
+          // a lull (or, flat after a blast, the ground's stopped shaking): up and away
+          this.blastDive = false;
           const c = findCover(this, 20);
           if (c) this.hideAt(c); else this.fleeFrom();
         }
@@ -811,8 +817,9 @@ export class Soldier {
   /** Run from the threat: away from it and from the others close by (a crowd scatters). */
   fleeFrom() {
     const g = this.game, th = this.threat || { x: this.x - Math.sin(this.heading), z: this.z - Math.cos(this.heading) };
-    let ux = this.x - th.x, uz = this.z - th.z, l = Math.hypot(ux, uz) || 1;
-    ux /= l; uz /= l;
+    // away from the threat, and from wherever the shells have been landing lately
+    const away = awayFrom(this.x, this.z, th, g.dangers, g.time) || { x: Math.sin(this.heading), z: Math.cos(this.heading) };
+    let ux = away.x, uz = away.z, l;
     for (const o of g.soldiers) {
       if (o === this || !o.alive || !o.civ) continue;
       const dx = this.x - o.x, dz = this.z - o.z, d2 = dx * dx + dz * dz;
@@ -825,6 +832,56 @@ export class Soldier {
     this.zigT = 0; this.dest = null; this.cover = null;
     this.setMode('flee'); this.gait = 'run';
   }
+  /** The next dash of a run for it, about len metres: as near the way it's running (fleeDir,
+   *  a little off the line) as the walls, wrecks and parked trucks allow, and not into where a
+   *  shell has just landed. A street corner turns the run; a dead end turns it right round. */
+  fleeStep(len) {
+    const g = this.game, fd = this.fleeDir || { x: Math.sin(this.heading), z: Math.cos(this.heading) }, blocked = (x, z) => g.blocked(x, z, 0.3);
+    const jit = (rnd() - 0.5) * 0.9, sg = rnd() < 0.5 ? 1 : -1;
+    let best = null, bestScore = -Infinity;
+    for (const k of [0, 0.5, -0.5, 1, -1, 1.5, -1.5, 2.1, -2.1, 2.7, -2.7]) {
+      const a = jit + k * sg, c = Math.cos(a), s = Math.sin(a);
+      const dx = fd.x * c - fd.z * s, dz = fd.z * c + fd.x * s;
+      // how far it can run that way before something's in the way
+      let free = 0;
+      for (let r = 1; r <= len; r++) { if (blocked(this.x + dx * r, this.z + dz * r)) break; free = r; }
+      if (free < 2) continue;
+      const ex = this.x + dx * free, ez = this.z + dz * free;
+      const score = free * 1.2 - Math.abs(k) * 4 - dangerAt(ex, ez, g.dangers, g.time) * 12;
+      if (score > bestScore) { bestScore = score; best = { x: ex, z: ez, dx, dz }; }
+      if (free >= len && Math.abs(k) < 0.6) break; // the way it wanted, clear: go
+    }
+    if (!best) return null;
+    // the run bends with the streets: on from here, the new way
+    const nd = Math.hypot(best.dx * 0.6 + fd.x * 0.4, best.dz * 0.6 + fd.z * 0.4) || 1;
+    this.fleeDir = { x: (best.dx * 0.6 + fd.x * 0.4) / nd, z: (best.dz * 0.6 + fd.z * 0.4) / nd };
+    return { x: best.x, z: best.z };
+  }
+
+  /** A blast close by (game.blastAt; k: how far off, as a share of its reach): most throw
+   *  themselves flat on the instant (the nearer, the likelier; the timid and children more, the
+   *  angry and the old less), then up and away from it once the ground stops shaking. */
+  hitTheDirt(P, k) {
+    if (!this.alive || this.air || this.burning || this.inert) return;
+    if (this.mode === 'drop' || this.mode === 'down' || this.mode === 'wounded' || this.mode === 'casualty' || LYING.has(this.state)) { this.threat = { x: P.x, z: P.z }; return; }
+    if (this.mode === 'cower' && this.cover) return; // already down behind something
+    const pe = this.persona;
+    const t = pe.temper === 'timid' ? 1.2 : pe.temper === 'angry' ? 0.7 : 1, a = pe.age === 'elder' ? 0.6 : pe.age === 'child' ? 1.1 : 1;
+    this.threat = { x: P.x, z: P.z };
+    if (rnd() > (0.35 + 0.6 * (1 - k)) * t * a) return; // (the rest run for it: suppress → takeFright)
+    this.leaveChat();
+    this.follow = null; this.pelt = null; this.throwP = 0;
+    this.drop(null);
+    this.dropT = 1.2 + rnd() * 2.5; this.blastDive = true;
+    // a dive away from it, if not already diving (drop() throws a runner forward)
+    if (!this.air && this.jumpCd <= 0) {
+      const dx = this.x - P.x, dz = this.z - P.z, l = Math.hypot(dx, dz) || 1;
+      this.heading = Math.atan2(dx, dz);
+      this.launch('dive', (dx / l) * 2.6, 1.6, (dz / l) * 2.6);
+    }
+    if (rnd() < 0.5) this.game.civVoice(this, pe.age === 'child' ? 'scream' : 'gasp');
+  }
+
   /** Make for cover c, and hide there. */
   hideAt(c) { this.cover = c; this.dest = { x: c.x, z: c.z }; this.setMode('hide'); }
   /** Crouch where they are, hands over the head. */
@@ -1238,7 +1295,11 @@ export class Soldier {
       // someone already inside one (a house came down round them) is let walk out of it
       const stuck = g.blocked(this.x, this.z, 0.2);
       const solid = (x, z) => !stuck && g.blocked(x, z, 0.25);
-      const dx = d.x - this.x, dz = d.z - this.z, dist = Math.hypot(dx, dz);
+      // townsfolk find their way round what's in the way (footpath.js), and don't stand pressed
+      // against a wall: on to the next corner of the way round, if there is one
+      const aim = this.civ && !stuck ? this.wayTo(d, dt) : d;
+      if (!this.dest) { this.y = this.floorAt(this.x, this.z); return; }
+      const dx = aim.x - this.x, dz = aim.z - this.z, dist = aim === d ? Math.hypot(dx, dz) : Math.max(Math.hypot(dx, dz), 1);
       if (dist < 0.3) this.dest = null;
       else {
         const gt = this.mode === 'prone' ? 'crawl' : this.mode === 'wounded' || this.mode === 'casualty' ? 'woundedCrawl' : this.gait;
@@ -1253,14 +1314,18 @@ export class Soldier {
             if (free(want + k * sg)) { found = want + k * sg; this.detour = sg; break; }
             if (!this.detour && free(want - k * sg)) { found = want - k * sg; this.detour = -sg; break; }
           }
-          if (found === null) { this.dest = null; this.detour = 0; this.y = groundHeight(this.x, this.z); return; }
+          if (found === null) {
+            // boxed in: a soldier gives it up; townsfolk stand a moment and try another way (wayTo)
+            if (this.civ) this.way = null; else this.dest = null;
+            this.detour = 0; this.y = groundHeight(this.x, this.z); return;
+          }
           want = found; this.detourT = 1;
         } else if ((this.detourT -= dt) <= 0) this.detour = 0;
         const turn = LYING.has(gt) ? 2.5 : 9;
         this.heading += clamp(wrap(want - this.heading), -turn * dt, turn * dt);
         const step = Math.min(dist, sp * dt * Math.max(0.2, Math.cos(wrap(want - this.heading))));
         const nx = this.x + Math.sin(this.heading) * step, nz = this.z + Math.cos(this.heading) * step;
-        if (solid(nx, nz)) { if (dist < 1.5) this.dest = null; }
+        if (solid(nx, nz)) { if (dist < 1.5 && aim === d) this.dest = null; }
         else {
           this.x = nx; this.z = nz; this.moving = true;
           this.ph += step / (STRIDE[gt] * this.size) * TAU;
@@ -1291,6 +1356,55 @@ export class Soldier {
       if (t) this.aimPitch = Math.atan2(t.st.y + 1.3 - this.ey, Math.hypot(t.st.x - this.x, t.st.z - this.z));
       this.setState(this.stance, LYING.has(this.stance) !== LYING.has(this.state) ? 0.55 : 0.3);
     }
+  }
+
+  /** Where to walk now on the way to d: d itself while the way is clear, else the next corner of
+   *  a way round (searched for when the straight walk is blocked, at most every second and a
+   *  half). Gets them unstuck, too: no headway for a second and a half and they give it up (a
+   *  run turns, a stroll is dropped). */
+  wayTo(d, dt) {
+    const g = this.game;
+    const W = this.way;
+    if (W && Math.hypot(W.goal.x - d.x, W.goal.z - d.z) > 1.5) this.way = null; // somewhere else now
+    // headway
+    const pr = this.prog ||= { x: this.x, z: this.z, t: 0 };
+    pr.t += dt;
+    if (pr.t > 1.5) {
+      const moved = Math.hypot(this.x - pr.x, this.z - pr.z);
+      pr.x = this.x; pr.z = this.z; pr.t = 0;
+      if (moved < 0.4 && !this.air && !LYING.has(this.state) && Math.hypot(d.x - this.x, d.z - this.z) > 1) { this.unstick(); return this.dest || d; }
+    }
+    const dist = Math.hypot(d.x - this.x, d.z - this.z);
+    if (this.way) {
+      const p = this.way.pts[this.way.i];
+      if (p && Math.hypot(p.x - this.x, p.z - this.z) < 0.9) this.way.i++;
+      const q = this.way.pts[this.way.i];
+      if (q) return q;
+      this.way = null;
+      return d;
+    }
+    if (dist < 4 || g.time - (this.wayAt ?? -9) < 1.5 || !(g.footBudget > 0)) return d;
+    const blocked = (x, z, r = 0.3) => g.blocked(x, z, r);
+    this.wayAt = g.time; // (looked: not again for a second and a half, clear or not)
+    if (clearWalk(blocked, this.x, this.z, d.x, d.z, 1.5)) return d;
+    g.footBudget--;
+    const pts = footPath(blocked, this.x, this.z, d.x, d.z);
+    if (pts) { this.way = { goal: { x: d.x, z: d.z }, pts, i: 0 }; return pts[0]; }
+    // no way there at all (inside a walled yard, the far side of a block too big to search)
+    if (this.mode === 'flee') { this.dest = this.fleeStep(8); return this.dest || d; }
+    return d;
+  }
+
+  /** No headway: try something else. A run turns away from what it's up against; a hide gives
+   *  up that cover; anything else drops where it was going (the mode picks somewhere new). */
+  unstick() {
+    this.way = null; this.wayAt = this.game.time;
+    if (this.mode === 'flee' && this.fleeDir) {
+      const sg = rnd() < 0.5 ? 1 : -1, a = sg * (1.2 + rnd()), c = Math.cos(a), s = Math.sin(a), f = this.fleeDir;
+      this.fleeDir = { x: f.x * c - f.z * s, z: f.z * c + f.x * s };
+      this.dest = this.fleeStep(8); this.zigT = 0.8;
+    } else if (this.mode === 'hide') { this.cover = null; this.dest = null; this.fleeFrom(); }
+    else { this.dest = null; this.moveT = Math.min(this.moveT ?? 0, 1 + rnd() * 2); }
   }
 
   shoot(dt) {
