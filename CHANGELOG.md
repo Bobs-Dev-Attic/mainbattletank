@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.95.3
+- Recorded voices for the townsfolk's "Fire! Bring water!" shout in all four languages. Every
+  sound and voice in the game now has a recording.
+
 ## 0.95.2
 - Townsfolk put out house fires much more often. More of them come (up to eight for a big
   house, from further away), they're back with more water sooner, each bucket does more, and a

@@ -49,6 +49,10 @@ civ_god_so,frightened person praying aloud as explosions go off,Ilaahow! Ilaahow
 civ_god_bs,frightened person praying aloud as explosions go off,"Bože moj! Bože, sačuvaj!",Bosnian,"outdoors, a city street",Oh God! God save us!,2.0,3,7
 civ_god_sq,frightened person praying aloud as explosions go off,O Zot! O Zot i madh!,Albanian,"outdoors, a city street",Oh God! God save us!,2.0,3,7
 civ_god_ar,frightened person praying aloud as explosions go off,Ya Allah! Ya Rabb!,Iraqi Arabic,"outdoors, a city street",Oh God! God save us!,2.0,3,7
+civ_fire_so,"man shouting urgently that a house is on fire, calling for water, panicked",Dab! Biyo keena!,Somali,"outdoors, a city street",,1.6,6,4
+civ_fire_bs,"man shouting urgently that a house is on fire, calling for water, panicked",Požar! Donesite vodu!,Bosnian,"outdoors, a city street",,1.6,6,4
+civ_fire_sq,"man shouting urgently that a house is on fire, calling for water, panicked",Zjarr! Sillni ujë!,Albanian,"outdoors, a city street",,1.6,6,4
+civ_fire_ar,"man shouting urgently that a house is on fire, calling for water, panicked",Hariqa! Jibu mai!,Iraqi Arabic,"outdoors, a city street",,1.6,6,4
 civ_elder_so,old man muttering wearily to himself as soldiers go by,Dagaal mar kale…,Somali,"outdoors, a city street",War again…,1.5,3,7
 civ_elder_bs,old man muttering wearily to himself as soldiers go by,Opet rat… opet.,Bosnian,"outdoors, a city street",War again…,1.6,3,7
 civ_elder_sq,old man muttering wearily to himself as soldiers go by,Përsëri luftë…,Albanian,"outdoors, a city street",War again…,1.1,3,7
