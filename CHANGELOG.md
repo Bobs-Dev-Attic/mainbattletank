@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.95.5
+- Tanks no longer fire into cover. Just before each shot, the gunner checks the target can still
+  be seen, and holds the round if it has just gone behind a house or over a crest. Before, a few
+  rounds in every hundred went into walls and hillsides.
+- A wingman who knows where enemy armour is but can't see it from close by now looks further
+  afield, up to about 200 m, for a firing position, instead of waiting blind.
+
 ## 0.95.4
 - A privacy policy, ahead of a Google Play release: the game collects no data at all (no
   accounts, ads, analytics or tracking), and it now says so in writing.
