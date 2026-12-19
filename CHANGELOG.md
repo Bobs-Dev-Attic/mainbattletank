@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.95.0
+- Fire spreads to buildings. A burning wreck (a vehicle, a fuel tanker, a train's wagon) heats the
+  houses close beside it, and one that gets hot enough catches: a small fire at first, then flames
+  from the windows and roof and a column of black smoke. A house that burns long enough falls in,
+  and a big fire spreads to the houses next to it, more so downwind. Rain slows it a lot, and mud
+  brick is harder to set alight.
+- The people inside run out one after another. Some come out on fire, running blind and
+  screaming until they drop and roll, badly burnt, or die.
+- Townsfolk try to fight it. Grown men and women who aren't frightened come running, stand by the
+  walls throwing buckets of water (a splash and a puff of steam), run back for more, and shout for
+  help. Enough of them can put out a fire that hasn't taken hold. One fully alight drives them off.
+- New sounds: a house burning, a bucket of water thrown on a fire, and a "Fire! Bring water!" shout
+  in each theatre's language (synthesized placeholders until they're recorded).
+
 ## 0.94.0
 - Anti-tank obstacles show the punishment they take. Each hit from the main gun, artillery or an
   air strike knocks a block of dragon's teeth askew, chips it down and blackens it, until it's a

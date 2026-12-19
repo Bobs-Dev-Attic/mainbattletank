@@ -25,6 +25,7 @@ import { Smoke } from './smoke.js';
 import { Mines } from './mines.js';
 import { ShellHoles, pavedAt } from './shellholes.js';
 import { Wildfire } from './wildfire.js';
+import { Blaze } from './blaze.js';
 import { DustVeil } from './duststreaks.js';
 import { StormFX } from './stormfx.js';
 import { Sappers } from './sappers.js';
@@ -126,6 +127,7 @@ export class Game {
     this.driveCalls = new DriveCalls(this);
     this.holes = new ShellHoles(this);
     this.wildfire = new Wildfire(this);
+    this.blaze = new Blaze(this);
     this.dustVeil = new DustVeil();
     this.storm = null;
     this.town = new TownLife(this);
@@ -193,6 +195,7 @@ export class Game {
     this.driveCalls.reset();
     this.holes.clear();
     this.wildfire.clear();
+    this.blaze.clear();
     this.bombcam.reset();
     this.effects.clear();
     this.tracks.clear();
@@ -312,7 +315,7 @@ export class Game {
    *  it. The angry shake their fists (and may throw a stone) first; the rest just shout and go. Each
    *  house has only so many people in it, and they come out as it's hit again. */
   residents(b) {
-    if (!b.alive || b.wall || b.tower || b.hw * b.hd < 9 || this.mission.noStrays) return;
+    if (!b.alive || b.wall || b.tower || b.hw * b.hd < 9 || this.mission.noStrays || b.burning) return; // (a burning house empties itself: blaze.js)
     if (this.time - (b.outAt ?? -99) < 5) return;
     const pl = this.player && this.player.st;
     if (!pl || Math.hypot(b.x - pl.x, b.z - pl.z) > 220) return;
@@ -431,7 +434,7 @@ export class Game {
     if (!pe) return;
     const cp = this.camera.position;
     if ((s.x - cp.x) ** 2 + (s.z - cp.z) ** 2 > 140 * 140) return;
-    const gap = { chatter: 1.6, laugh: 1.5, cry: 2.5, scream: 0.6, pain: 1.8, help: 3, run: 1.5, child: 3, angry: 2, look: 4, god: 3, elder: 5, kids: 2, wail: 3, gasp: 1, cough: 2 }[what] ?? 2;
+    const gap = { fire: 2.5, chatter: 1.6, laugh: 1.5, cry: 2.5, scream: 0.6, pain: 1.8, help: 3, run: 1.5, child: 3, angry: 2, look: 4, god: 3, elder: 5, kids: 2, wail: 3, gasp: 1, cough: 2 }[what] ?? 2;
     this.civAt ||= {};
     if (!force && this.time - (this.civAt[what] ?? -99) < gap) return;
     const who = pe.age === 'child' ? 'kid' : pe.sex;
@@ -439,7 +442,7 @@ export class Game {
     let id = { laugh: `civ_laugh_${who}`, cry: `civ_cry_${who}`, scream: `civ_scream_${who}`, pain: `civ_pain_${pe.sex}`, wail: 'civ_wail_f', gasp: 'civ_gasp', cough: 'civ_cough' }[what];
     if (!id) {
       id = what === 'chatter' ? (pe.age === 'child' ? `civ_kids_${lang}` : this.chatLine(s, pe, lang)) : `civ_${what}_${lang}`;
-      if (!hasRecording(id)) id = { run: `civ_scream_${who}`, help: `civ_pain_${pe.sex}`, god: 'civ_gasp', child: `civ_scream_${who}`, kids: 'civ_laugh_kid' }[what];
+      if (!hasRecording(id)) id = { fire: `civ_scream_${who}`, run: `civ_scream_${who}`, help: `civ_pain_${pe.sex}`, god: 'civ_gasp', child: `civ_scream_${who}`, kids: 'civ_laugh_kid' }[what];
       if (!id) return;
     }
     this.civAt[what] = this.time;
@@ -808,6 +811,7 @@ export class Game {
     this.mines.update();
     this.driveCalls.update(dt);
     this.wildfire.update(dt);
+    this.blaze.update(dt);
     this.bombcam.update(dt);
     this.collisions(dt);
     this.combat.update(dt);

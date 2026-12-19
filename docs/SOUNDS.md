@@ -4,7 +4,7 @@ Every sound in the game is synthesized as a placeholder until a recording replac
 one, put a file named after its id in `public/sfx/`: `main_gun.mp3` (or `.ogg`, `.wav`, `.flac`,
 `.m4a`). For variety, give several takes as `main_gun_01.mp3`, `main_gun_02.mp3`…: each time the
 sound plays, one is picked at random. Rebuild (or restart `npm run dev`) and the game uses them;
-the menu says how many of the 609 sounds are recordings.
+the menu says how many of the 615 sounds are recordings.
 
 Making them in ComfyUI: the prompts below are starting points for a text-to-audio model (Stable
 Audio Open, for instance). Tips:
@@ -369,6 +369,8 @@ is still what plays for the old use, but the new weapon only sounds like it unti
 | `repair_work` | 0.38.1 | nothing | ✅ recorded |
 | `engine_stall` | 0.38.1 | nothing | ✅ recorded |
 | `train_derail` | 0.93.0 | nothing | needs a recording |
+| `bucket_splash` | 0.95.0 | nothing | needs a recording |
+| `building_fire` | 0.95.0 | nothing | needs a recording |
 | `train_pass` | 0.40.0 | nothing | ✅ recorded |
 | `train_horn` | 0.40.0 | nothing | ✅ recorded |
 | `part_break` | 0.41.0 | `ricochet` | ✅ recorded |
@@ -666,6 +668,8 @@ is still what plays for the old use, but the new weapon only sounds like it unti
 | `part_break` | one-shot | 1.2 s | ✅ part_break_01.mp3, part_break_02.mp3, part_break_03.mp3, part_break_04.mp3, part_break_05.mp3 | a piece of armour skirt or stowage box torn off a tank by a hit: a hard metallic clang, a rending tear of thin steel and the clatter of it tumbling over the ground |
 | `train_horn` | one-shot | 4 s | ✅ train_horn_01.mp3, train_horn_02.mp3, train_horn_03.mp3, train_horn_04.mp3, train_horn_05.mp3 | a freight locomotive air horn: two long deep blasts and a short one, a loud two-tone chord, outdoors, echoing across open ground |
 | `train_pass` | one-shot | 10 s | ✅ train_pass_01.mp3, train_pass_02.mp3, train_pass_03.mp3, train_pass_04.mp3, train_pass_05.mp3 | a long freight train passing close on steel rails: the diesel engine throbbing and then the clatter of wagon wheels over rail joints, rhythmic clack-clack, flanges squealing, fading away |
+| `building_fire` | one-shot | 6 s | placeholder | a house burning fiercely: a deep roaring fire, wood cracking and popping, glass breaking in the heat, timbers groaning, a beam crashing down, outdoors, medium distance |
+| `bucket_splash` | one-shot | 1.5 s | placeholder | a bucket of water thrown hard onto a burning wall: a slosh and splash, then a loud hiss of steam, outdoors, close |
 | `train_derail` | one-shot | 9 s | placeholder | a freight train derailing at speed: a shriek of steel wheels and brakes, then a long grinding crash of heavy wagons ploughing into the ground and slamming into each other, steel tearing and crumpling, ballast spraying, slowing to a groaning stop, outdoors, huge and close |
 | `engine_stall` | one-shot | 3 s | ✅ engine_stall_01.mp3, engine_stall_02.mp3, engine_stall_03.mp3, engine_stall_04.mp3, engine_stall_05.mp3 | M1 Abrams gas turbine engine dying: the jet whine falling away in pitch with a coughing sputter, a last clank, then silence and a metallic tick as it cools, outdoors, close |
 | `repair_work` | one-shot | 2 s | ✅ repair_work_01.mp3, repair_work_02.mp3, repair_work_03.mp3, repair_work_04.mp3, repair_work_05.mp3 | two soldiers repairing a tank in the field: a hammer ringing on steel, a wrench ratcheting, a short burst of cutting torch hiss, grunts of effort, outdoors |
@@ -827,6 +831,10 @@ is still what plays for the old use, but the new weapon only sounds like it unti
 | `civ_god_bs` | voice | 2 s | ✅ civ_god_bs_01.mp3, civ_god_bs_02.mp3, civ_god_bs_03.mp3, civ_god_bs_04.mp3, civ_god_bs_05.mp3 | frightened person praying aloud as explosions go off, speaking Bosnian: "Bože moj! Bože, sačuvaj!", outdoors, a city street |
 | `civ_god_sq` | voice | 2 s | ✅ civ_god_sq_01.mp3, civ_god_sq_02.mp3, civ_god_sq_03.mp3, civ_god_sq_04.mp3, civ_god_sq_05.mp3 | frightened person praying aloud as explosions go off, speaking Albanian: "O Zot! O Zot i madh!", outdoors, a city street |
 | `civ_god_ar` | voice | 2 s | ✅ civ_god_ar_01.mp3, civ_god_ar_02.mp3, civ_god_ar_03.mp3, civ_god_ar_04.mp3, civ_god_ar_05.mp3 | frightened person praying aloud as explosions go off, speaking Iraqi Arabic: "Ya Allah! Ya Rabb!", outdoors, a city street |
+| `civ_fire_so` | voice | 1.8 s | placeholder | man shouting urgently that a house is on fire, calling for water, panicked, speaking Somali: "Dab! Biyo keena!", outdoors, a city street |
+| `civ_fire_bs` | voice | 1.8 s | placeholder | man shouting urgently that a house is on fire, calling for water, panicked, speaking Bosnian: "Požar! Donesite vodu!", outdoors, a city street |
+| `civ_fire_sq` | voice | 1.8 s | placeholder | man shouting urgently that a house is on fire, calling for water, panicked, speaking Albanian: "Zjarr! Sillni ujë!", outdoors, a city street |
+| `civ_fire_ar` | voice | 1.8 s | placeholder | man shouting urgently that a house is on fire, calling for water, panicked, speaking Iraqi Arabic: "Hariqa! Jibu mai!", outdoors, a city street |
 | `civ_elder_so` | voice | 2.5 s | ✅ civ_elder_so_01.mp3, civ_elder_so_02.mp3, civ_elder_so_03.mp3, civ_elder_so_04.mp3, civ_elder_so_05.mp3 | old man muttering wearily to himself as soldiers go by, speaking Somali: "Dagaal mar kale…", outdoors, a city street |
 | `civ_elder_bs` | voice | 2.5 s | ✅ civ_elder_bs_01.mp3, civ_elder_bs_02.mp3, civ_elder_bs_03.mp3, civ_elder_bs_04.mp3, civ_elder_bs_05.mp3 | old man muttering wearily to himself as soldiers go by, speaking Bosnian: "Opet rat… opet.", outdoors, a city street |
 | `civ_elder_sq` | voice | 2.5 s | ✅ civ_elder_sq_01.mp3, civ_elder_sq_02.mp3, civ_elder_sq_03.mp3, civ_elder_sq_04.mp3, civ_elder_sq_05.mp3 | old man muttering wearily to himself as soldiers go by, speaking Albanian: "Përsëri luftë…", outdoors, a city street |
