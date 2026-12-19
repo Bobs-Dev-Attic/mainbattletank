@@ -536,8 +536,12 @@ export class Unit {
       ai.tacT = 3;
       const th = knownThreats(this, this.arms.range)[0];
       if (th && !this.canSee(th.x, th.y, th.z)) {
-        const p = pickPosition(this, th, anchor, { spin: Math.random() });
-        if (p) { ai.pos = { ...p, for: th.unit, until: g.time + 18 }; return true; }
+        // nothing close: look further out (over the next rise, round the next house) rather than
+        // sit blind while the rest of the platoon fights
+        // (for armour only: a technical isn't worth leaving the column for)
+        const armour = th.unit.kind === 'enemyTank' || th.unit.kind === 'ifv';
+        const p = pickPosition(this, th, anchor, { spin: Math.random() }) || (armour ? pickPosition(this, th, anchor, { spin: Math.random(), maxFrom: 220, rings: [100, 140, 180] }) : null);
+        if (p) { ai.pos = { ...p, for: th.unit, until: g.time + (Math.hypot(p.x - this.st.x, p.z - this.st.z) > 90 ? 35 : 18) }; return true; }
       }
     }
     return false;
@@ -702,6 +706,12 @@ export class Unit {
     const arms = this.arms;
     const useMg = isSoldier && this.kind === 'abrams'; // the coax for infantry
     if (sol.d > arms.range) return;
+    // the target can slip behind a house or a crest between looks (scan() every half second or
+    // so): look again before the trigger, and hold the round rather than put it into the cover
+    if ((this.reload <= 0 || useMg || this.burstLeft > 0) && !(isSoldier ? this.canSee(tx, ty + 0.35, tz) : this.canSee(tx, t.st.y + 1.6, tz))) {
+      if (this.ai.forced !== t) this.ai.target = null;
+      return;
+    }
     if (useMg) { this.game.fireMg(this, 'coax', dt, true); return; }
     if (arms.burst) {
       // bursts from an autocannon or a heavy machine gun

@@ -35,14 +35,14 @@ export function knownThreats(u, maxRange) {
 /** The best firing position within maxFrom of the anchor, or null. A position is only worth
  *  taking if the turret sees the threat from it; the better ones are hull-down, near, near the
  *  platoon's line, and not out in the open to the threat's friends. opts.minMove: shoot-and-scoot,
- *  nowhere closer than that to where it stands. */
+ *  nowhere closer than that to where it stands; opts.rings: how far out from it to look. */
 export function pickPosition(u, threat, anchor, opts = {}) {
   const st = u.st, g = u.game, maxFrom = opts.maxFrom ?? 80, minMove = opts.minMove ?? 0;
   const others = g.units.filter((o) => o !== u && o.alive && o.side === u.side && o.st);
   const rivals = u.side === 'blue' ? knownThreats(u, 3000).filter((r) => r.unit !== threat.unit).slice(0, 3) : [];
   const hw = u.spec.width * 0.6;
   let best = null, bestScore = -Infinity;
-  for (const r of [18, 32, 50, 70]) {
+  for (const r of opts.rings || [18, 32, 50, 70]) {
     if (r < minMove * 0.7) continue;
     for (let k = 0; k < 16; k++) {
       const a = (k / 16) * Math.PI * 2 + (opts.spin || 0);
