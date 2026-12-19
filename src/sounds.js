@@ -5,6 +5,8 @@
 //
 // loop: the sound loops (make its end run into its start); sec: a good length; prompt: a
 // starting point for a text-to-audio model (Stable Audio Open and the like).
+// radio: a voice heard over the radio; the game plays it through a radio's narrow band, with
+// hiss and squelch, so a clean recording sounds right too.
 
 export const SOUNDS = [
   // ---- the Abrams ----
@@ -234,15 +236,15 @@ export const SOUNDS = [
   { id: 'crew_medic', sec: 2.5, since: '0.87.0', prompt: 'wounded American soldier on the ground shouting for help, hoarse and in pain, urgent: "Medic! Medic! I need a medic over here!", gunfire far off, outdoors' },
   { id: 'crew_help', sec: 2.5, since: '0.87.0', prompt: 'wounded American tank crewman calling out weakly, in pain, desperate: "Help! I\'m hit! Somebody help me!", outdoors' },
   // ---- 0.88.0: Dustoff, the medevac mission ----
-  { id: 'vo_dustoff_down', sec: 4.5, voice: true, since: '0.88.0', prompt: 'male US Army platoon sergeant on military radio, urgent, the sound of a burning vehicle near him: "Sabre Four has hit a mine! The crew is out, three wounded. Dustoff is spinning up: get to them and hold that ground!", radio filter' },
-  { id: 'vo_dustoff_eta', sec: 3, voice: true, since: '0.88.0', prompt: 'US Army medevac helicopter pilot on military radio, calm, rotor noise behind him: "Dustoff Two-One is airborne. E.T.A. two and a half minutes. Keep them alive till then.", radio filter' },
-  { id: 'vo_dustoff_contact', sec: 2.5, voice: true, since: '0.88.0', prompt: 'male US soldier on military radio, shouting, gunfire around him: "Troops in the open! They\'re going for the wreck!", radio filter' },
-  { id: 'vo_dustoff_aa', sec: 3.5, voice: true, since: '0.88.0', prompt: 'male US soldier on military radio, urgent: "More of them, east! An anti-aircraft gun with them: kill it before the bird comes in!", radio filter' },
-  { id: 'vo_dustoff_inbound', sec: 2.5, voice: true, since: '0.88.0', prompt: 'US Army medevac helicopter pilot on military radio, rotor noise behind him: "Dustoff Two-One inbound from the south, low. One minute.", radio filter' },
-  { id: 'vo_dustoff_final', sec: 2.5, voice: true, since: '0.88.0', prompt: 'US Army medevac helicopter pilot on military radio, loud rotor noise, tense: "Dustoff Two-One, short final. Keep their heads down!", radio filter' },
-  { id: 'vo_dustoff_land', sec: 2.5, voice: true, since: '0.88.0', prompt: 'US Army helicopter crew chief on military radio, shouting over rotor wash: "Dustoff is down! Medics are out. Get them aboard!", radio filter' },
-  { id: 'vo_dustoff_fire', sec: 2.5, voice: true, since: '0.88.0', prompt: 'US Army medevac helicopter pilot on military radio, alarmed, rounds striking the airframe: "Dustoff taking fire! Clear that L.Z.!", radio filter' },
-  { id: 'vo_dustoff_lift', sec: 3, voice: true, since: '0.88.0', prompt: 'US Army medevac helicopter pilot on military radio, rotor noise rising: "Dustoff lifting! We have your wounded. Thanks for the cover!", radio filter' },
+  { id: 'vo_dustoff_down', sec: 4.5, voice: true, radio: true, since: '0.88.0', prompt: 'male US Army platoon sergeant on military radio, urgent, the sound of a burning vehicle near him: "Sabre Four has hit a mine! The crew is out, three wounded. Dustoff is spinning up: get to them and hold that ground!", radio filter' },
+  { id: 'vo_dustoff_eta', sec: 3, voice: true, radio: true, since: '0.88.0', prompt: 'US Army medevac helicopter pilot on military radio, calm, rotor noise behind him: "Dustoff Two-One is airborne. E.T.A. two and a half minutes. Keep them alive till then.", radio filter' },
+  { id: 'vo_dustoff_contact', sec: 2.5, voice: true, radio: true, since: '0.88.0', prompt: 'male US soldier on military radio, shouting, gunfire around him: "Troops in the open! They\'re going for the wreck!", radio filter' },
+  { id: 'vo_dustoff_aa', sec: 3.5, voice: true, radio: true, since: '0.88.0', prompt: 'male US soldier on military radio, urgent: "More of them, east! An anti-aircraft gun with them: kill it before the bird comes in!", radio filter' },
+  { id: 'vo_dustoff_inbound', sec: 2.5, voice: true, radio: true, since: '0.88.0', prompt: 'US Army medevac helicopter pilot on military radio, rotor noise behind him: "Dustoff Two-One inbound from the south, low. One minute.", radio filter' },
+  { id: 'vo_dustoff_final', sec: 2.5, voice: true, radio: true, since: '0.88.0', prompt: 'US Army medevac helicopter pilot on military radio, loud rotor noise, tense: "Dustoff Two-One, short final. Keep their heads down!", radio filter' },
+  { id: 'vo_dustoff_land', sec: 2.5, voice: true, radio: true, since: '0.88.0', prompt: 'US Army helicopter crew chief on military radio, shouting over rotor wash: "Dustoff is down! Medics are out. Get them aboard!", radio filter' },
+  { id: 'vo_dustoff_fire', sec: 2.5, voice: true, radio: true, since: '0.88.0', prompt: 'US Army medevac helicopter pilot on military radio, alarmed, rounds striking the airframe: "Dustoff taking fire! Clear that L.Z.!", radio filter' },
+  { id: 'vo_dustoff_lift', sec: 3, voice: true, radio: true, since: '0.88.0', prompt: 'US Army medevac helicopter pilot on military radio, rotor noise rising: "Dustoff lifting! We have your wounded. Thanks for the cover!", radio filter' },
   // ---- vehicle breakage (0.41.0) ----
   { id: 'part_break', sec: 1.2, since: '0.41.0', was: 'ricochet', prompt: 'a piece of armour skirt or stowage box torn off a tank by a hit: a hard metallic clang, a rending tear of thin steel and the clatter of it tumbling over the ground' },
   // ---- railways (0.40.0) ----
@@ -301,9 +303,9 @@ export const SOUNDS = [
   { id: 'tree_fall', sec: 3, since: '0.89.0', was: 'crush', prompt: 'a tree snapped by a tank: a loud splintering crack of the trunk, creaking wood, then the crash and swish of branches hitting the ground, outdoors' },
   { id: 'vehicle_rollover', sec: 2.5, since: '0.89.0', was: 'crush', prompt: 'an armoured vehicle rolling onto its side: grinding steel, a huge heavy crunch and thud into dirt, loose equipment clattering, outdoors, close' },
   // ---- 0.92.0: a medevac sent for a knocked-out tank's wounded ----
-  { id: 'vo_casevac_coming', sec: 4, voice: true, since: '0.92.0', prompt: 'US Army medevac helicopter pilot on military radio, rotor noise behind him, urgent: "Dustoff is on the way for your wounded, one minute out. Secure the landing zone!", radio filter' },
-  { id: 'vo_casevac_inbound', sec: 3, voice: true, since: '0.92.0', prompt: 'US Army medevac helicopter pilot on military radio, loud rotor noise: "Dustoff inbound, low and fast. Keep that landing zone clear!", radio filter' },
-  { id: 'vo_casevac_down', sec: 2.5, voice: true, since: '0.92.0', prompt: 'male US soldier on military radio, shouting, horrified, an explosion behind him: "Dustoff is down! The medevac is down!", radio filter' },
+  { id: 'vo_casevac_coming', sec: 4, voice: true, radio: true, since: '0.92.0', prompt: 'US Army medevac helicopter pilot on military radio, rotor noise behind him, urgent: "Dustoff is on the way for your wounded, one minute out. Secure the landing zone!", radio filter' },
+  { id: 'vo_casevac_inbound', sec: 3, voice: true, radio: true, since: '0.92.0', prompt: 'US Army medevac helicopter pilot on military radio, loud rotor noise: "Dustoff inbound, low and fast. Keep that landing zone clear!", radio filter' },
+  { id: 'vo_casevac_down', sec: 2.5, voice: true, radio: true, since: '0.92.0', prompt: 'male US soldier on military radio, shouting, horrified, an explosion behind him: "Dustoff is down! The medevac is down!", radio filter' },
   // ---- 0.91.0: power lines ----
   { id: 'pole_crack', sec: 1.5, since: '0.91.0', prompt: 'a wooden telephone pole snapping: a sharp, loud splintering crack of thick timber breaking, creaking fibres tearing, outdoors, close' },
   { id: 'pole_fall', sec: 2.5, since: '0.91.0', prompt: 'a heavy wooden utility pole crashing to the ground: a deep thud into dirt, the crossarm and glass insulators smashing, slack wires twanging and slapping, outdoors' },

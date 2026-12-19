@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.92.1
+- The medevac crew now sound like they're on the radio. Their lines play through a radio's narrow
+  band, slightly overdriven, with hiss under the words and the squelch breaking as the key opens
+  and closes. That covers the helicopter pilot and crew chief, and the calls about the helicopter.
+
 ## 0.92.0
 - Downed power lines don't stay live for ever. Once a line is damaged it goes dead on its own,
   somewhere between half a minute and a minute and a half later, with one last flash.
