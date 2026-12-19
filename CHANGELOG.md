@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.92.4
+- The engine, tracks and the hum inside the tank loop smoothly. Before, the sound dipped every
+  four and a half seconds, each time a loop came round, because most recordings start with a
+  moment of silence and drift louder or quieter from start to end. The game now trims the silence,
+  evens out the drift, and joins each loop where its end best matches its start, with a longer
+  crossfade that holds the volume steady.
+
 ## 0.92.3
 - The wingmen speak. Their radio calls are recorded: each callsign, "Sabre One" to "Sabre Six",
   and what they've seen or are firing on, for tanks, PCs, technicals, Hinds, RPG teams and troops.

@@ -304,15 +304,57 @@ async function loadRecordings() {
   await Promise.all([worker(), worker(), worker(), worker()]);
 }
 
-/** Crossfade a loop's tail into its head so it runs round without a click. */
+/** Make a recording run round without a seam. The generated takes start with a few hundredths
+ *  of a second of silence, and drift louder or quieter from start to end, which a short loop
+ *  (4–5 s) makes into a dip or a pulse every time it goes round. So: trim the silence off both
+ *  ends, even out the slow drift (not the faster rhythm of the tracks or the turbine's whine), and
+ *  join it where the tail best matches the head, crossfading over half a second at constant
+ *  loudness (a plain crossfade of two stretches of engine noise dips 3 dB in the middle). */
 function seamless(buf) {
-  const fade = Math.min(Math.floor(buf.sampleRate * 0.15), Math.floor(buf.length / 4));
-  const n = buf.length - fade;
-  const out = ctx.createBuffer(buf.numberOfChannels, n, buf.sampleRate);
-  for (let c = 0; c < buf.numberOfChannels; c++) {
-    const s = buf.getChannelData(c), o = out.getChannelData(c);
-    for (let i = 0; i < n; i++) o[i] = s[i];
-    for (let i = 0; i < fade; i++) { const k = i / fade; o[i] = s[i] * k + s[n + i] * (1 - k); }
+  const sr = buf.sampleRate, C = buf.numberOfChannels, ch = [];
+  for (let c = 0; c < C; c++) ch.push(buf.getChannelData(c));
+  // 1. the silence at each end
+  let a = buf.length, z = 0;
+  for (const d of ch) {
+    let i = 0; while (i < d.length && Math.abs(d[i]) < 1e-3) i++;
+    let j = d.length - 1; while (j > i && Math.abs(d[j]) < 1e-3) j--;
+    a = Math.min(a, i); z = Math.max(z, j);
+  }
+  const len = z - a + 1;
+  if (len < sr) return buf; // (too short to work on)
+  // 2. the drift: the level in 1 s steps, each brought to the whole take's, the gain eased between
+  const W = sr, nw = Math.max(1, Math.round(len / W)), lv = [];
+  let all = 0;
+  for (let w = 0; w < nw; w++) {
+    const i0 = a + Math.floor(w * len / nw), i1 = a + Math.floor((w + 1) * len / nw);
+    let e = 0; for (const d of ch) for (let i = i0; i < i1; i++) e += d[i] * d[i];
+    all += e; lv.push(Math.sqrt(e / ((i1 - i0) * C)));
+  }
+  const mean = Math.sqrt(all / (len * C));
+  const gw = lv.map((r) => Math.max(0.5, Math.min(2, mean / (r || mean))));
+  const gain = (i) => { const x = (i + 0.5) / len * nw - 0.5, k = Math.max(0, Math.min(nw - 1, Math.floor(x))), f = Math.max(0, Math.min(1, x - k)); return gw[k] * (1 - f) + gw[Math.min(nw - 1, k + 1)] * f; };
+  const g = new Float32Array(len); for (let i = 0; i < len; i++) g[i] = gain(i);
+  const y = ch.map((d) => { const o = new Float32Array(len); for (let i = 0; i < len; i++) o[i] = d[a + i] * g[i]; return o; });
+  // 3. where to join: the end point in the last second or so where what follows sounds most like the
+  // head (same phase of the turbine's whine, of the tracks' clatter), searched coarse then fine
+  const fade = Math.min(Math.floor(sr * 0.5), Math.floor(len / 4)), D = 16, Wc = Math.floor(sr * 0.25 / D);
+  const mono = new Float32Array(len); for (const o of y) for (let i = 0; i < len; i++) mono[i] += o[i];
+  const lo = Math.max(fade, len - fade - sr), hi = len - fade;
+  const head = new Float32Array(Wc); for (let k = 0; k < Wc; k++) head[k] = mono[k * D];
+  const corr = (m, step, w) => { let xy = 0, xx = 0, yy = 0; for (let k = 0; k < w; k++) { const p = step === D ? head[k] : mono[k * step], q = mono[m + k * step]; xy += p * q; xx += p * p; yy += q * q; } return xy / Math.sqrt(xx * yy + 1e-12); };
+  let n = hi, best = -2;
+  for (let m = lo; m <= hi; m += D) { const r = corr(m, D, Wc); if (r > best) { best = r; n = m; } }
+  const n0 = n, Wf = Math.floor(sr * 0.05 / 2);
+  let fine = -2;
+  for (let m = Math.max(lo, n0 - D); m <= Math.min(hi, n0 + D); m++) { const r = corr(m, 2, Wf); if (r > fine) { fine = r; n = m; } }
+  // 4. the crossfade, tail into head: equal power, eased by how alike the two are (two alike
+  // stretches add up louder than two unlike ones), so it neither dips nor swells
+  const rho = Math.max(-0.5, Math.min(1, best));
+  const out = ctx.createBuffer(C, n, sr);
+  for (let c = 0; c < C; c++) {
+    const s = y[c], o = out.getChannelData(c);
+    o.set(s.subarray(0, n));
+    for (let i = 0; i < fade; i++) { const t = (i / fade) * Math.PI / 2; o[i] = (s[i] * Math.sin(t) + s[n + i] * Math.cos(t)) / Math.sqrt(1 + rho * Math.sin(2 * t)); }
   }
   return out;
 }
