@@ -1,5 +1,25 @@
 # Changelog
 
+## 0.93.0
+- Trains can be hit. Rounds and blasts damage the locomotive and wagons, and a wrecked car goes up:
+  a tank car of fuel in a huge fireball that knocks people flat a long way off, the locomotive's
+  fuel tank in a smaller one, anything else in flames. A holed tank car leaks burning fuel and goes
+  up a few seconds later, and blasts set the cars round them off, one after another.
+- A train that loses a car, or hits a tank on the line at speed, comes off the rails. The car at
+  the break digs in, the cars behind run into it and fold up, some roll onto their sides, and the
+  lot ploughs along in dust and sparks, smashing whatever is in the way, until it stops. More
+  tank cars and the locomotive may go up after it stops, and fires keep burning for minutes. The
+  wreck stays across the line, solid to walk or drive into, and the driver and his mate climb
+  out of the cab, if they lived. Shooting up a train counts against you, as for any civilian
+  vehicle. New sound: the train derailing.
+- Road traffic shot up badly enough stops where it is, smoking from under the bonnet, and the
+  people in it get out and run, some of them hurt. A car or truck blown up or rolled over leaves
+  survivors too, most of them hurt, unless nobody lived. A bike's rider is thrown off.
+- Wrecks and disabled vehicles are roadblocks. The traffic behind slows, waits for the other
+  lane to clear, drives round them and pulls back into its lane; with no way past, it turns round.
+  Cars also stop for trains at the crossings. Wrecks stay on the road for longer, and are only
+  cleared once you're well away.
+
 ## 0.92.5
 - Behind the scenes: the recording notes for the game's sounds now say that civilians should
   sound like people in the street, not voices on a radio, ahead of new, natural recordings of

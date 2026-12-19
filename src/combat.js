@@ -85,6 +85,8 @@ export class Combat {
       if (u === r.owner || (u.side === r.side && r.side)) continue;
       consider(hitBox(u, a, b));
     }
+    // a train's cars, coming down the line or lying wrecked
+    if (g.trains) consider(g.trains.rayHit(a, b));
     // infantry: a capsule from the feet to the head, standing, kneeling or lying
     const halfS = Math.hypot(b.x - a.x, b.z - a.z) / 2 + 2.5, mx0 = (a.x + b.x) / 2, mz0 = (a.z + b.z) / 2;
     for (const s of g.soldiers) {
@@ -163,6 +165,7 @@ export class Combat {
       const [nx, nz] = Math.abs(lx) / b.hw > Math.abs(lz) / b.hd ? [Math.sign(lx), 0] : [0, Math.sign(lz)];
       return { x: nx * c + nz * s, y: 0, z: -nx * s + nz * c };
     }
+    if (hit.kind === 'train') { const c = hit.T.cars[hit.car].p, dx = P.x - c.x, dz = P.z - c.z, l = Math.hypot(dx, dz) || 1; return { x: dx / l, y: 0, z: dz / l }; }
     if (hit.kind === 'brick') { const v = this._v, l = Math.hypot(v.x, v.z) || 1; return { x: -v.x / l, y: 0.2, z: -v.z / l }; }
     if (hit.kind === 'prop') { const p = hit.prop, dx = P.x - p.x, dy = P.y - p.y, dz = P.z - p.z, l = Math.hypot(dx, dy, dz) || 1; return { x: dx / l, y: dy / l, z: dz / l }; }
     if (hit.kind === 'vehicle') {
@@ -221,6 +224,12 @@ export class Combat {
       const armour = u.spec.armor[hit.face] ?? 0.5;
       g.damageUnit(u, armourDamage(a, armour), r.owner, { through: a.pen >= armour, face: hit.face, ammo: a, p: P });
       glance = a.pen >= armour ? 0.1 : 0.6;
+    } else if (hit.kind === 'train') {
+      fx.impact(P, 'armor', 0.6);
+      fx.sparks(P, n, 6);
+      if (Math.random() < 0.3) play('bullet_ping', { at: P, ref: 15, vol: 0.3, rate: 1.2 + Math.random() * 0.6 });
+      g.trains.hitBy(hit, a, P, r.owner);
+      glance = graze > 0.7 ? 0.5 : 0.1;
     } else if (hit.kind === 'dog') {
       hit.dog.kill({ x: r.v.x / sp, y: 0, z: r.v.z / sp });
     } else if (hit.kind === 'brick') {
@@ -286,6 +295,11 @@ export class Combat {
         if (u === g.player) play('bullet_ping', { vol: 0.4 });
       }
       g.damageUnit(u, dmg, r.owner, { through, face: hit.face, ammo: a, p: P });
+    } else if (hit.kind === 'train') {
+      fx.impact(P, 'armor', heavy ? 2 : 0.6);
+      if (a.splash > 2) { fx.explosion(P, 0.6); play('explosion_small', { at: P, ref: 40 }); }
+      else if (heavy) play('hit_armor', { at: P, ref: 40 });
+      g.trains.hitBy(hit, a, P, r.owner);
     }
     // blast against everything round it (infantry and thin-skinned vehicles)
     if (a.splash > 0) g.blast(P, a.splash, a.dmg * 0.5, r.owner, hit.kind === 'vehicle' ? hit.unit : null);

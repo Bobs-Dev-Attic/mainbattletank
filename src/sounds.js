@@ -250,6 +250,7 @@ export const SOUNDS = [
   // ---- railways (0.40.0) ----
   { id: 'train_horn', sec: 4, since: '0.40.0', prompt: 'a freight locomotive air horn: two long deep blasts and a short one, a loud two-tone chord, outdoors, echoing across open ground' },
   { id: 'train_pass', sec: 10, since: '0.40.0', prompt: 'a long freight train passing close on steel rails: the diesel engine throbbing and then the clatter of wagon wheels over rail joints, rhythmic clack-clack, flanges squealing, fading away' },
+  { id: 'train_derail', sec: 9, since: '0.93.0', prompt: 'a freight train derailing at speed: a shriek of steel wheels and brakes, then a long grinding crash of heavy wagons ploughing into the ground and slamming into each other, steel tearing and crumpling, ballast spraying, slowing to a groaning stop, outdoors, huge and close' },
   // ---- engine trouble, repairs, barriers, dust devils (0.38.1) ----
   { id: 'engine_stall', sec: 3, since: '0.38.1', prompt: 'M1 Abrams gas turbine engine dying: the jet whine falling away in pitch with a coughing sputter, a last clank, then silence and a metallic tick as it cools, outdoors, close' },
   { id: 'repair_work', sec: 2, since: '0.38.1', prompt: 'two soldiers repairing a tank in the field: a hammer ringing on steel, a wrench ratcheting, a short burst of cutting torch hiss, grunts of effort, outdoors' },

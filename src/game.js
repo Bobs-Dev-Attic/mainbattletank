@@ -1296,6 +1296,7 @@ export class Game {
     if (u === this.player) dmg *= this.assistDmg;
     if (u.side === 'blue' && u !== this.player) dmg *= 0.7;
     u.hp -= dmg;
+    if (by) u.lastHitBy = by;
     if (by === this.player) this.hits++;
     if (u === this.player && dmg > 2) {
       const c = this.crew;
@@ -1346,6 +1347,7 @@ export class Game {
     u.st.mobility = 0;
     if (this.crew.designated === u) this.crew.designated = null;
     if (u === this.player) { this.report("WE'RE GOING OVER! HOLD ON!", 'vo_rollover'); return; }
+    if (u.side === 'civ' && this.traffic) { this.traffic.crashOut(u, null, true); return; }
     if (u.side === 'blue') this.radioCall(`${u.name} HAS ROLLED OVER AND IS OUT OF ACTION!`, 'vo_wing_hit');
   }
 
@@ -1383,6 +1385,8 @@ export class Game {
       if (u.model.rider && u.model.rider.visible) { u.model.rider.visible = false; this.thrownOff(u, by); }
       // nobody in a parked car: shooting it up is damage to property, not a casualty
       if (u.parked) { if (by && by.side === 'blue') this.score -= 40; return; }
+      // whoever lived through it climbs out, most of them hurt
+      if (this.traffic) this.traffic.crashOut(u, by);
       if (by && by.side === 'blue') {
         this.kills.civilian = (this.kills.civilian || 0) + 1;
         this.score -= 200;
@@ -1532,6 +1536,7 @@ export class Game {
     if (hitBuilding(W.buildings, x, z, r)) return true;
     if (this.phys && this.phys.solidAt(x, z, r)) return true;
     for (const p of W.propsNear(x, z, r + 0.5)) if (propBlocks(p, x, z, r)) return true;
+    if (this.trains && this.trains.solid(x, z, r)) return true;
     if (!o.noUnits) {
       for (const u of this.units) {
         const st = u.st, dx = x - st.x, dz = z - st.z;
@@ -1603,6 +1608,7 @@ export class Game {
       if (d < r) this.damageBuilding(b, dmg * 0.8 * (1 - d / r), P, d < r * 0.5 && d > 0.05 ? 1.6 : 0);
     }
     this.damageProps(P, r, dmg);
+    if (this.trains) this.trains.blast(P, r, dmg, by);
     for (const u of [...this.units, ...this.hinds]) {
       if (!u.alive || u === exclude || (by && u.side === by.side)) continue;
       if (u.air && Math.abs(u.st.y - P.y) > r + 4) continue; // a helicopter overhead isn't touched by a blast on the ground
@@ -1967,6 +1973,13 @@ export class Game {
           else this.chips(new THREE.Vector3(p.x, p.y + 0.8, p.z), p.kind === 'palm' || p.kind === 'pole' ? WOOD : BRUSH, 4, 0.1, 3);
           if (a === this.player) play('crush', { vol: p.kind === 'bush' ? 0.3 : 0.7 });
         }
+      }
+      // a derailed train's cars: as solid as a building, for anything lighter than a tank to stop
+      // against; a tank shoves its way along them
+      const tw = this.trains && !a.air ? this.trains.solid(A.x, A.z, a.spec.width * 0.5, true) : null;
+      if (tw) {
+        A.x += tw.x; A.z += tw.z;
+        if (Math.abs(A.speed) > 2) { if (a === this.player) { this.crew.shake = 0.5; play('crush', { vol: 0.6 }); } A.speed *= a.spec.mass > 30000 ? 0.7 : -0.2; }
       }
       for (let j = i + 1; j < us.length; j++) {
         const B = us[j].st;
