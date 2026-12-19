@@ -426,7 +426,7 @@ export function play(id, o = {}) {
   const [lead, tail] = o.chain ? quiet(buf) : [0, buf.duration];
   if (o.chain) delay = Math.max(delay, voiceWords - ctx.currentTime + 0.03);
   s.start(ctx.currentTime + delay, lead);
-  if (META[id] && META[id].radio) radioAir(s, ctx.currentTime + delay, (buf.duration - lead) / rate, vol);
+  if (META[id] && META[id].radio) radioAir(s, ctx.currentTime + delay, (buf.duration - lead) / rate, vol, o.chain);
   // one intercom: a new crew or radio line cuts off the one before (a chained one starts after it)
   if (META[id] && META[id].voice && !o.at) {
     if (voiceSrc && !o.chain) { try { voiceSrc.stop(ctx.currentTime + 0.05); } catch { /* already over */ } }
@@ -451,16 +451,28 @@ function radioBand(node) {
   return out;
 }
 /** The air round a radio line: a squelch burst as it opens, hiss while he talks, a burst as it
- *  closes. Stops with the line if a newer one cuts it off. */
-function radioAir(src, at, dur, vol) {
+ *  closes. Stops with the line if a newer one cuts it off. A line chained on to the one before
+ *  ("Sabre Two," + "contact, armor!") is the same transmission: no squelch at the join, the
+ *  hiss runs on, and the key comes up at the end of the second. */
+let lastAir = null;
+function radioAir(src, at, dur, vol, chain) {
   if (!hissBuf) { hissBuf = ctx.createBuffer(1, ctx.sampleRate, ctx.sampleRate); const d = hissBuf.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = noise(); }
   const band = () => { const b = ctx.createBiquadFilter(); b.type = 'bandpass'; b.frequency.value = 2200; b.Q.value = 0.7; return b; };
   const n = ctx.createBufferSource(); n.buffer = hissBuf; n.loop = true;
   const g = ctx.createGain(), v = vol * 0.07, end = at + dur;
-  g.gain.setValueAtTime(0, at); g.gain.linearRampToValueAtTime(vol * 0.5, at + 0.01); g.gain.linearRampToValueAtTime(v, at + 0.08); // key down: the squelch breaks
+  const join = chain && lastAir && lastAir.end > ctx.currentTime && lastAir.end + 0.3 > at;
+  if (join) {
+    // the line before keeps its hiss up to this one's start, then hands over: no key-up
+    const p = lastAir;
+    try { const from = Math.max(ctx.currentTime, Math.min(at, p.end) - 0.001); p.g.gain.cancelScheduledValues(from); p.g.gain.setValueAtTime(p.v, from); p.g.gain.setValueAtTime(p.v, at); p.g.gain.linearRampToValueAtTime(0, at + 0.05); p.n.stop(at + 0.06); } catch { /* already over */ }
+    g.gain.setValueAtTime(0, at); g.gain.linearRampToValueAtTime(v, at + 0.05);
+  } else {
+    g.gain.setValueAtTime(0, at); g.gain.linearRampToValueAtTime(vol * 0.5, at + 0.01); g.gain.linearRampToValueAtTime(v, at + 0.08); // key down: the squelch breaks
+  }
   g.gain.setValueAtTime(v, end); g.gain.linearRampToValueAtTime(vol * 0.45, end + 0.01); g.gain.linearRampToValueAtTime(0, end + 0.12); // key up
   n.connect(band()).connect(g).connect(master);
   n.start(at, Math.random() * 0.5); n.stop(end + 0.13);
+  lastAir = { g, n, v, end };
   src.addEventListener('ended', () => { if (ctx.currentTime < end - 0.05) { try { g.gain.cancelScheduledValues(ctx.currentTime); g.gain.setValueAtTime(0, ctx.currentTime + 0.02); n.stop(ctx.currentTime + 0.03); } catch { /* already over */ } } });
 }
 /** Where the sound in a buffer starts and ends, s (the silence before and after it trimmed). */

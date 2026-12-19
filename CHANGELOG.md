@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.92.2
+- The wingmen's radio calls get the same radio sound as the medevac crew: the six callsigns and
+  the contact and engaging calls ("Sabre Two, contact, armor!"). A callsign and its call are one
+  transmission, with one squelch at the start and one at the end, not a click in the middle.
+  These lines are still waiting for recordings; once recorded, they'll sound right however
+  clean the recording is.
+
 ## 0.92.1
 - The medevac crew now sound like they're on the radio. Their lines play through a radio's narrow
   band, slightly overdriven, with hiss under the words and the squelch breaking as the key opens
