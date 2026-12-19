@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.89.3
+- Every radio and intercom line is now spoken: 95 lines, five takes each. The crews bailing out
+  and calling for a medic, the whole DUSTOFF mission from the Black Hawk's calls to the lift-off,
+  the commander's warnings while you drive (ice, mines, drops, walls, people, rails and more),
+  the support operations convoy and patrol calls, check fire, smoke, flank warnings, enemy
+  artillery, the bridge layer and the sappers, the ranges, nightfall and first light, and every
+  weather forecast.
+
 ## 0.89.2
 - A much smaller download: the sound recordings are now packed for phone speakers when the app is
   built, which takes them from about 190 MB to about 41 MB. The app and every update should be
