@@ -526,6 +526,7 @@ export class Game {
     this.lying = null;
     (this.fronts ||= new Fronts(this)).reset(wk === 'dusk' ? null : wk, theatre, cond === 'briefed' && wk !== 'night');
     this.world.treefx.attach(this);
+    if (this.world.streets) this.world.streets.power.attach(this);
     for (const f of this.world.fires) this.effects.fireSource(f.x, f.y, f.z, f.size, f.smoke);
     // each mission's own state starts afresh
     this.civAt = {};
@@ -860,6 +861,7 @@ export class Game {
     this.dustVeil.update(dt, this);
     this.mist.update(dt, this.camera.position);
     this.world.treefx.update(dt, this.camera.position);
+    if (this.world.streets) this.world.streets.power.update(dt, this);
     this.leafFall.update(dt, this.camera.position, this.world);
     this.devils.update(dt, this);
     this.trains.update(dt);
@@ -1850,7 +1852,7 @@ export class Game {
     } else if (p.kind === 'palm') {
       this.chips(P, WOOD, heavy ? 8 : 2, heavy ? 0.2 : 0.06);
       this.world.treefx.hit(p, ammo, P, dir);
-    }
+    } else if (p.kind === 'pole' && this.world.streets) this.world.streets.power.hit(p, ammo, P, dir);
   }
 
   breakRock(p) {
@@ -1864,6 +1866,7 @@ export class Game {
   /** A blast among the scrub, palms and rocks: scrub scorched, flattened and smouldering, palms
    *  blown over, rocks cracked and shattered. */
   damageProps(P, r, dmg) {
+    if (this.world.streets) this.world.streets.power.blast(P, r, dmg); // the poles and their wires
     for (const p of this.world.propsNear(P.x, P.z, r * 1.3)) {
       const d = Math.hypot(p.x - P.x, p.z - P.z);
       if (p.kind === 'bush') {
@@ -1874,7 +1877,7 @@ export class Game {
         if (d < r * 0.7 && p.state === 'ok') this.world.setProp(p, 'flat');
       } else if (p.kind === 'palm') {
         if (d < r * 1.3) this.world.treefx.blast(p, d, r, Math.atan2(p.x - P.x, p.z - P.z));
-      } else if ((p.kind === 'pole' || p.kind === 'lamp') && p.state === 'ok') {
+      } else if (p.kind === 'lamp' && p.state === 'ok') {
         if (d < r * 0.9) this.world.setProp(p, 'fallen', Math.atan2(p.x - P.x, p.z - P.z)); // blown over
       } else if (p.kind === 'rock' && p.state !== 'broken') {
         p.hp -= dmg * Math.max(0, 1 - d / (r * 1.3));
@@ -1953,6 +1956,7 @@ export class Game {
       }
       if (a.alive && Math.abs(A.speed) > 0.5) {
         for (const p of this.world.crush(A.x, A.z, a.spec.width * 0.6)) {
+          if (p.kind === 'pole') { if (this.world.streets) this.world.streets.power.ram(p, A.speed, A.heading, a.kind === 'abrams' || a.kind === 'enemyTank'); continue; }
           if (p.kind === 'rock') this.chips(new THREE.Vector3(p.x, p.y + 0.3, p.z), ROCK, 6, 0.12, 4);
           else this.chips(new THREE.Vector3(p.x, p.y + 0.8, p.z), p.kind === 'palm' || p.kind === 'pole' ? WOOD : BRUSH, 4, 0.1, 3);
           if (a === this.player) play('crush', { vol: p.kind === 'bush' ? 0.3 : 0.7 });

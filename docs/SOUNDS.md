@@ -4,7 +4,7 @@ Every sound in the game is synthesized as a placeholder until a recording replac
 one, put a file named after its id in `public/sfx/`: `main_gun.mp3` (or `.ogg`, `.wav`, `.flac`,
 `.m4a`). For variety, give several takes as `main_gun_01.mp3`, `main_gun_02.mp3`…: each time the
 sound plays, one is picked at random. Rebuild (or restart `npm run dev`) and the game uses them;
-the menu says how many of the 581 sounds are recordings.
+the menu says how many of the 587 sounds are recordings.
 
 Making them in ComfyUI: the prompts below are starting points for a text-to-audio model (Stable
 Audio Open, for instance). Tips:
@@ -288,6 +288,12 @@ is still what plays for the old use, but the new weapon only sounds like it unti
 | `vo_crew_down` | 0.89.0 | nothing (silent, the words show on screen) | ✅ recorded |
 | `vo_bail_wing` | 0.89.0 | nothing (silent, the words show on screen) | ✅ recorded |
 | `vo_bail_own` | 0.89.0 | nothing (silent, the words show on screen) | ✅ recorded |
+| `electrocute` | 0.91.0 | nothing | needs a recording |
+| `arc_buzz` | 0.91.0 | nothing | needs a recording |
+| `arc_bang` | 0.91.0 | nothing | needs a recording |
+| `wire_snap` | 0.91.0 | nothing | needs a recording |
+| `pole_fall` | 0.91.0 | nothing | needs a recording |
+| `pole_crack` | 0.91.0 | nothing | needs a recording |
 | `vehicle_rollover` | 0.89.0 | `crush` | ✅ recorded |
 | `tree_fall` | 0.89.0 | `crush` | ✅ recorded |
 | `airframe_hit` | 0.89.0 | `ricochet` | ✅ recorded |
@@ -679,6 +685,12 @@ is still what plays for the old use, but the new weapon only sounds like it unti
 | `airframe_hit` | one-shot | 0.8 s | ✅ airframe_hit_01.mp3, airframe_hit_02.mp3, airframe_hit_03.mp3, airframe_hit_04.mp3, airframe_hit_05.mp3 | rifle and machine gun bullets punching through the thin aluminium skin of a helicopter: sharp metallic pops and tinny bangs, a short burst, outdoors |
 | `tree_fall` | one-shot | 3 s | ✅ tree_fall_01.mp3, tree_fall_02.mp3, tree_fall_03.mp3, tree_fall_04.mp3, tree_fall_05.mp3 | a tree snapped by a tank: a loud splintering crack of the trunk, creaking wood, then the crash and swish of branches hitting the ground, outdoors |
 | `vehicle_rollover` | one-shot | 2.5 s | ✅ vehicle_rollover_01.mp3, vehicle_rollover_02.mp3, vehicle_rollover_03.mp3, vehicle_rollover_04.mp3, vehicle_rollover_05.mp3 | an armoured vehicle rolling onto its side: grinding steel, a huge heavy crunch and thud into dirt, loose equipment clattering, outdoors, close |
+| `pole_crack` | one-shot | 1.5 s | placeholder | a wooden telephone pole snapping: a sharp, loud splintering crack of thick timber breaking, creaking fibres tearing, outdoors, close |
+| `pole_fall` | one-shot | 2.5 s | placeholder | a heavy wooden utility pole crashing to the ground: a deep thud into dirt, the crossarm and glass insulators smashing, slack wires twanging and slapping, outdoors |
+| `wire_snap` | one-shot | 1.2 s | placeholder | a taut overhead power cable snapping under strain: a sharp metallic twang and a whipping whoosh as the loose end lashes away, outdoors |
+| `arc_bang` | one-shot | 1.5 s | placeholder | a high voltage power line fault: a violent electric arc flash, a loud crackling bang like a gunshot with a buzzing, sizzling tail, outdoors |
+| `arc_buzz` | one-shot | 2 s | placeholder | a live downed power line arcing on wet ground: an angry crackling, sputtering electric buzz and sizzle, sparks popping, irregular, outdoors, close |
+| `electrocute` | one-shot | 1.5 s | placeholder | a person touching a live power line: a loud electric zap and harsh buzzing crackle, a body thrown to the ground with a thud, no voice |
 | `vo_bail_own` | voice | 2.5 s | ✅ vo_bail_own_01.mp3, vo_bail_own_02.mp3, vo_bail_own_03.mp3, vo_bail_own_04.mp3, vo_bail_own_05.mp3 | male US Army tank crewman over the tank intercom, urgent, in pain: "Crew's out! We've got wounded! Medic!" (the player's own tank knocked out, crew bailing out) |
 | `vo_bail_wing` | voice | 3 s | ✅ vo_bail_wing_01.mp3, vo_bail_wing_02.mp3, vo_bail_wing_03.mp3, vo_bail_wing_04.mp3, vo_bail_wing_05.mp3 | male soldier on military radio, urgent, shouting over gunfire: "Crew is out, we have wounded! We need a medic!" (a wingman's crew bailing out) |
 | `vo_crew_down` | voice | 1.5 s | ✅ vo_crew_down_01.mp3, vo_crew_down_02.mp3, vo_crew_down_03.mp3, vo_crew_down_04.mp3, vo_crew_down_05.mp3 | male soldier on military radio, shocked: "A tank crewman is down!" |

@@ -76,6 +76,7 @@ export class ShellHoles {
       if (p.state !== 'ok' || Math.hypot(p.x - x, p.z - z) > r * 1.9) continue;
       if (p.kind === 'rock') g.breakRock(p);
       else if (p.kind === 'palm') w.treefx.fell(p, Math.atan2(p.x - x, p.z - z), 1.3);
+      else if (p.kind === 'pole' && w.streets && w.streets.power) { w.streets.power.uproot(p); w.streets.power.push(p, p.x - x, p.z - z, 3); }
       else if (p.kind === 'pole' || p.kind === 'lamp') w.setProp(p, 'fallen', Math.atan2(p.x - x, p.z - z));
       else w.setProp(p, 'flat');
     }
