@@ -1,7 +1,7 @@
 // The campaigns: Desert Storm (Iraq and Kuwait, 1991), Somalia (Mogadishu, 1993) and Yugoslavia
 // (Bosnia and Kosovo, 1996–99). Each is three missions, fought in its theatre (theatres.js), won
 // one after another. The battles are made up; the places and the years are history.
-import { groundHeight, FLATS, bridges, bridgeLocal } from './terrain.js';
+import { groundHeight, FLATS, bridges, bridgeLocal, waterLevel } from './terrain.js';
 import { hitBuilding, collapse } from './world.js';
 import { Parts, PAINT, box, cyl } from './geom.js';
 import { alliedColumn, driveColumn } from './allies.js';
@@ -118,7 +118,10 @@ function crashedHelicopter(g, x, z) {
 /** Waves of vehicles: each wave { t (seconds after the last was beaten), list of kinds, from
  *  (x, z), to (x, z) }. Returns true once all have come and been destroyed. */
 function waves(g, list, dt) {
-  g.waveI ??= 0; g.waveT ??= list[0].t;
+  // each run, a wave comes a little sooner or later (a fifth either way), and from a little to
+  // one side or the other of where it came from last time (up to 150 m)
+  const soon = (t) => t * (0.8 + rnd() * 0.4);
+  g.waveI ??= 0; g.waveT ??= soon(list[0].t);
   const beaten = aliveRed(g, (u) => !!u.st) === 0;
   if (g.waveI < list.length) {
     g.waveT -= dt;
@@ -127,16 +130,19 @@ function waves(g, list, dt) {
       // armour attacks in line abreast across its line of advance, each on its own lane, closing
       // up a little toward the objective (not nose to tail down one track)
       const dx = w.to.x - w.from.x, dz = w.to.z - w.from.z, dl = Math.hypot(dx, dz) || 1, lx = dz / dl, lz = -dx / dl;
+      let side = (rnd() - 0.5) * 300;
+      if (waterLevel(w.from.x + lx * side, w.from.z + lz * side) !== null) side = 0; // (not out of a lake)
+      const from = { x: w.from.x + lx * side, z: w.from.z + lz * side };
       // a kind can name a technical's weapon: 'truck:zu23'
       w.kinds.forEach((k, i) => {
         const [kind, variant] = k.split(':'), o = (i - (w.kinds.length - 1) / 2) * 70, back = rnd() * 60;
-        const route = [{ x: (w.from.x + w.to.x) / 2 + lx * o * 0.8, z: (w.from.z + w.to.z) / 2 + lz * o * 0.8 }, { x: w.to.x + lx * o * 0.5, z: w.to.z + lz * o * 0.5, speed: 0.5 }];
-        enemy(g, kind, w.from.x + lx * o - dx / dl * back, w.from.z + lz * o - dz / dl * back, route, undefined, { variant });
+        const route = [{ x: (from.x + w.to.x) / 2 + lx * o * 0.8, z: (from.z + w.to.z) / 2 + lz * o * 0.8 }, { x: w.to.x + lx * o * 0.5, z: w.to.z + lz * o * 0.5, speed: 0.5 }];
+        enemy(g, kind, from.x + lx * o - dx / dl * back, from.z + lz * o - dz / dl * back, route, undefined, { variant });
       });
-      for (let i = 0; i < (w.hinds || 0); i++) g.addHind(w.from.x + (i - (w.hinds - 1) / 2) * 140, w.from.z + 150, { heading: Math.PI });
+      for (let i = 0; i < (w.hinds || 0); i++) g.addHind(from.x + (i - (w.hinds - 1) / 2) * 140, from.z + 150, { heading: Math.PI });
       for (const s of w.squads || []) squadOf(g, s.x, s.z, s.n ?? 5, s.rpgs ?? 2, { outfit: s.outfit || w.outfit, mgs: s.mgs ?? 1 }).forEach((sd) => { sd.advance = { x: w.to.x, z: w.to.z, r: 120 }; });
       radioCall(g, w.call, w.voice);
-      if (g.waveI < list.length) g.waveT = list[g.waveI].t;
+      if (g.waveI < list.length) g.waveT = soon(list[g.waveI].t);
     }
     return false;
   }

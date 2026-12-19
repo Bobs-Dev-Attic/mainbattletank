@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.96.1
+- Replays play out differently. Each enemy wave now arrives up to a fifth sooner or later than
+  last time, and from up to 150 m to one side or the other. Start positions were already
+  scattered: the platoon's start shifts by up to 25 m and turns a little, enemy vehicles start up
+  to 32 m from their posts, foot soldiers up to 24 m, patrol routes wander by up to 30 m, and the
+  size of the crowds changes by up to 30%.
+
 ## 0.96.0
 Tank tactics, after how armoured platoons are taught to fight:
 - **Fire distribution.** Wingmen spread their fire instead of all shooting at the same tank.
