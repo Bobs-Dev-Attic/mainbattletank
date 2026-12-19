@@ -1,4 +1,4 @@
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect, vi } from 'vitest';
 import * as THREE from 'three';
 import { Trains, walk } from '../src/railway.js';
 import { Traffic, passLine, DISABLED_AT } from '../src/traffic.js';
@@ -144,7 +144,9 @@ describe('traffic round roadblocks', () => {
     const u = { kind: 'pickup', st: { x: 0, z: 0, y: 0, heading: 0, speed: 5 }, spec: { length: 5.3, width: 2, mass: 2400 }, hp: 40 * DISABLED_AT - 1, maxHp: 40, alive: true, input: {}, model: {} };
     const c = { u, path: walk([[0, -500], [0, 500]], 6), len: 1000, dir: 1, s: 500, cruise: 10, lane: 2.1, off: 0, offWant: 0, wait: 0, stuck: 0 };
     t.cars.push(c); g.units.push(u);
-    for (let i = 0; i < 60; i++) { g.time += 0.1; t.update(0.1); }
+    // (a rider has a small chance of being killed outright: not this time)
+    const rand = vi.spyOn(Math, 'random').mockReturnValue(0.5);
+    try { for (let i = 0; i < 60; i++) { g.time += 0.1; t.update(0.1); } } finally { rand.mockRestore(); }
     expect(c.disabled).toBe(true);
     expect(u.input.brake).toBe(true);
     expect(added.length).toBeGreaterThanOrEqual(1);
