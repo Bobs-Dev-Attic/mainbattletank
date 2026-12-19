@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.95.1
+- New civilian voices: every spoken line in all four languages (shouts, chatter, street
+  conversations and replies) has been re-recorded to sound like people in the street rather than
+  over a radio, with three takes each in place of the old five.
+- Recorded sounds for felled telephone poles: the crack as one breaks, its crash to the ground,
+  snapping wires, and the bang, buzz and shock of live wires arcing.
+
 ## 0.95.0
 - Fire spreads to buildings. A burning wreck (a vehicle, a fuel tanker, a train's wagon) heats the
   houses close beside it, and one that gets hot enough catches: a small fire at first, then flames
