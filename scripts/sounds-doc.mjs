@@ -68,9 +68,11 @@ function parseCsv(text) {
   if (f || row.length) { row.push(f); rows.push(row); }
   return rows;
 }
+const MORE = new URL('../docs/more-takes.csv', import.meta.url);
 const old = {};
-if (existsSync(CSV)) {
-  const [head, ...rows] = parseCsv(readFileSync(CSV, 'utf8'));
+for (const file of [MORE, CSV]) {
+  if (!existsSync(file)) continue;
+  const [head, ...rows] = parseCsv(readFileSync(file, 'utf8'));
   for (const r of rows) if (r[0]) old[r[0]] = Object.fromEntries(head.map((h, i) => [h, r[i] ?? '']));
 }
 const LANG_OF = Object.fromEntries(Object.entries(CIV_LANGS).map(([k, v]) => [k, v]));
@@ -83,17 +85,22 @@ function speak(quote, sec, lang) {
   return Math.min(sec, Math.max(0.6, words / rate + pauses * 0.12 + 0.2)).toFixed(1);
 }
 const cell = (v) => (/[",\n]/.test(v) ? `"${v.replace(/"/g, '""')}"` : v);
-const lines = [];
-for (const s of SOUNDS) {
-  if (!s.voice || have[s.id]) continue;
+/** A spoken line's row of the sheet: id, voice, quote, language, sound, translation, seconds. */
+function voiceRow(s) {
   const m = /^(.*?):\s*"([^"]*)"\s*,?\s*(.*)$/.exec(s.prompt);
-  if (!m) continue;
+  if (!m) return null;
   const lang = s.civ ? LANG_OF[s.id.slice(-2)] || 'English' : 'English';
   const o = old[s.id];
   const voice = o ? o.Voice : m[1].replace(/, speaking [A-Za-z ]+$/, '');
   const quote = o ? o.Quote : m[2];
   const sound = o ? o.Sound : m[3].replace(/\s*\([^)]*\)\s*/g, ' ').trim() || (/intercom/.test(voice) ? 'tank intercom' : '');
-  lines.push([s.id, voice, quote, o ? o.Language : lang, sound, o && o.Translation ? o.Translation : s.en || '', speak(quote, s.sec, lang)].map(cell).join(','));
+  return [s.id, voice, quote, o ? o.Language : lang, sound, o && o.Translation ? o.Translation : s.en || '', speak(quote, s.sec, lang)];
+}
+const lines = [];
+for (const s of SOUNDS) {
+  if (!s.voice || have[s.id]) continue;
+  const row = voiceRow(s);
+  if (row) lines.push(row.map(cell).join(','));
 }
 writeFileSync(CSV, ['Id,Voice,Quote,Language,Sound,Translation,Seconds', ...lines].join('\n') + '\n');
 console.log(`docs/placeholder-voices.csv: ${lines.length} lines without a recording`);
@@ -106,3 +113,29 @@ const fx = SOUNDS.filter((s) => !s.voice && !have[s.id])
   .map((s) => [s.id, s.loop ? 'loop' : 'one-shot', s.sec, s.prompt].map((v) => cell(String(v))).join(','));
 writeFileSync(SFX_CSV, ['Id,Kind,Seconds,Prompt', ...fx].join('\n') + '\n');
 console.log(`docs/placeholder-sounds.csv: ${fx.length} sounds without a recording`);
+
+// ---- docs/more-takes.csv ----
+// The civilians' voices that have a recording but want more takes, for variety in a crowd: each
+// is heard over and over. Takes: how many there are now; Wanted: how many to make. The rows keep
+// their wording when edited by hand, as in placeholder-voices.csv. New takes go in as
+// <id>_06.mp3 and on (or a ComfyUI batch, renumbered on the way in).
+const TAKES = 10;
+const more = [];
+for (const s of SOUNDS) {
+  if (!s.id.startsWith('civ_') || !have[s.id] || have[s.id].length >= TAKES) continue;
+  const row = s.voice ? voiceRow(s) : [s.id, '', '', '', s.prompt, '', String(s.sec)];
+  if (!row) continue;
+  more.push([...row, String(have[s.id].length), String(TAKES - have[s.id].length)].map(cell).join(','));
+}
+writeFileSync(MORE, ['Id,Voice,Quote,Language,Sound,Translation,Seconds,Takes,Wanted', ...more].join('\n') + '\n');
+console.log(`docs/more-takes.csv: ${more.length} civilian sounds that want more takes`);
+
+// ---- docs/bearing-callouts.csv ----
+// The commander's contact calls, made as one set in one voice: the target words ("Hind!") and the
+// 72 bearings ("Bearing zero-four-five!") the game plays straight after them. Recorded: the takes
+// there are now (new recordings of a bearing replace its old takes).
+const BEARINGS = new URL('../docs/bearing-callouts.csv', import.meta.url);
+const calls = SOUNDS.filter((s) => s.id.startsWith('vo_tgt_') || s.id.startsWith('vo_bearing_'))
+  .map((s) => { const r = voiceRow(s); return [r[0], r[2], r[1], r[6], String(have[s.id] ? have[s.id].length : 0)].map(cell).join(','); });
+writeFileSync(BEARINGS, ['Id,Quote,Voice,Seconds,Recorded', ...calls].join('\n') + '\n');
+console.log(`docs/bearing-callouts.csv: ${calls.length} target words and bearings`);

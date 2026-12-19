@@ -62,7 +62,7 @@ import { groundHeight } from './terrain.js';
 import { hitBuilding, inFootprint, propBlocks, collapse, clearAlong, liftClear, holeIn, scorch, crumble } from './world.js';
 import { gunWorld, SPECS } from './vehicle.js';
 import { AIR } from './ballistics.js';
-import { bearingId, CHAT_TOPICS, REPLY_COUNT } from './sounds.js';
+import { bearingId, targetId, TARGET_WORDS, CHAT_TOPICS, REPLY_COUNT } from './sounds.js';
 import { play, mixLoops, setListener, freshLoops, hasRecording, voiceRemaining, setDuck } from './audio.js';
 import { settings, recordScore, markWon } from './storage.js';
 
@@ -1106,26 +1106,36 @@ export class Game {
   // ---------------------------------------------------------------------------------------------
   // Weapons
 
+  /** The commander calling out fire at us, on the intercom: what it is, then which way, to the
+   *  nearest 5° ("Hind! Bearing zero-four-five!"), from the recorded word for the target and the
+   *  recorded bearing, one straight after the other. Without a recording of the word it's
+   *  "Contact front!" before the bearing. Once in 45 s, or 12 s for a new kind of target; never
+   *  over the crew talking, or for fire far away. type: a key of TARGET_WORDS, or null. */
+  callContact(type, x, z) {
+    const P = this.player && this.player.alive && this.player.st;
+    if (!P || Math.hypot(x - P.x, z - P.z) > 2200) return;
+    const since = this.time - (this.contactAt ?? -1e9);
+    if (!(since > 45 || since < 0 || (type && type !== this.contactType && since > 12))) return;
+    if (voiceRemaining() >= 0.3) return;
+    this.contactAt = this.time; this.contactType = type;
+    const id = bearingId(((-Math.atan2(x - P.x, z - P.z) * 180 / Math.PI) % 360 + 360) % 360);
+    const tid = type && targetId(type), word = type ? `${TARGET_WORDS[type][0]}, ` : '';
+    const text = `${word}BEARING ${id.slice(-3)}!`;
+    if (tid && hasRecording(tid)) {
+      this.say(text, tid);
+      if (hasRecording(id)) play(id, { vol: 0.9, chain: true });
+      return;
+    }
+    this.voice('vo_contact');
+    setTimeout(() => { if (this.running) this.say(text, hasRecording(id) ? id : null); }, (voiceRemaining() + 0.15) * 1000);
+  }
+
   /** Fire a vehicle's main gun (or one round of its burst weapon). */
   fireGun(u, key) {
     const c = this.crew;
     const mine = u === this.player;
-    // an enemy gun opening up gets "Contact front!", unless the crew is already talking
-    if (u.side === 'red') {
-      const since = this.time - (this.contactAt ?? -1e9);
-      if (since > 45 || since < 0) {
-        this.contactAt = this.time;
-        if (voiceRemaining() < 0.3) {
-          this.voice('vo_contact');
-          // and which way: the bearing from us to the gun, to the nearest 5°
-          const P = this.player && this.player.st;
-          if (P && u.st) {
-            const brg = ((-Math.atan2(u.st.x - P.x, u.st.z - P.z) * 180 / Math.PI) % 360 + 360) % 360, id = bearingId(brg);
-            setTimeout(() => { if (this.running) this.say(`BEARING ${id.slice(-3)}!`, hasRecording(id) ? id : null); }, (voiceRemaining() + 0.15) * 1000);
-          }
-        }
-      }
-    }
+    // an enemy gun opening up: "Armor! Bearing two-seven-five!"
+    if (u.side === 'red' && u.st) this.callContact(u.kind === 'enemyTank' ? 'armor' : u.kind === 'ifv' ? 'pc' : u.kind === 'truck' ? 'technical' : null, u.st.x, u.st.z);
     if (mine) {
       if (!c.loaded) return false;
       if (this.repair) this.stopRepair('CREW: REPAIRS STOPPED. FIRING.');
@@ -1236,6 +1246,7 @@ export class Game {
     const yaw = Math.atan2(tx - s.x, tz - s.z);
     const dir = new THREE.Vector3(Math.sin(yaw) * Math.cos(pitch), Math.sin(pitch), Math.cos(yaw) * Math.cos(pitch));
     this.combat.fire({ side: s.side, st: null }, 'rpg', p, dir, 0.012);
+    if (s.side === 'red') this.callContact('rpg', s.x, s.z);
     this.effects.smallFlash(p, dir);
     for (let i = 0; i < 6; i++) this.effects.dust(s.x - dir.x * 2, s.y, s.z - dir.z * 2, -dir.x * 4, -dir.z * 4, 0.7);
     play('rpg_launch', { at: p, ref: 40 });
@@ -1247,6 +1258,7 @@ export class Game {
     const dir = new THREE.Vector3(t.st.x - p.x, t.st.y + 1.5 - p.y, t.st.z - p.z).normalize();
     const tracer = mg && (s.burst % 4 === 0);
     this.combat.fire({ side: s.side, st: null }, mg ? 'pk' : 'rifle', p, dir, spread, tracer);
+    if (s.side === 'red' && t === this.player) this.callContact(mg ? 'mg' : 'troops', s.x, s.z);
     play('rifle', { at: p, ref: mg ? 40 : 30, vol: mg ? 0.6 : 0.5 });
   }
 

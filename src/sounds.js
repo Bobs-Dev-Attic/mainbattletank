@@ -554,7 +554,24 @@ export const bearingId = (b) => `vo_bearing_${String(((Math.round(b / 5) * 5) % 
 /** A bearing as it's spoken: 275 → "two-seven-five". */
 export const bearingWords = (b) => String(b).padStart(3, '0').split('').map((d) => DIGITS[+d]).join('-');
 for (let b = 0; b < 360; b += 5) {
-  SOUNDS.push({ id: `vo_bearing_${String(b).padStart(3, '0')}`, sec: 1.8, voice: true, since: '0.75.1', prompt: `male US Army tank commander over intercom, urgent and clipped: "Bearing ${bearingWords(b)}!" (said straight after "Contact front!": which way the enemy fire came from, in degrees)` });
+  SOUNDS.push({ id: `vo_bearing_${String(b).padStart(3, '0')}`, sec: 1.8, voice: true, since: '0.75.1', prompt: `male US Army tank commander over intercom, urgent and clipped: "Bearing ${bearingWords(b)}!" (said straight after the target word, e.g. "Hind!", or "Contact front!": which way the enemy fire came from, in degrees; the same voice as the target words)` });
+}
+
+// ---- 0.90.0: what is shooting at us, called on the intercom just before its bearing: "Hind!
+// Bearing zero-four-five!". One word each, the same voice and urgency as the bearings ----
+export const TARGET_WORDS = {
+  armor: ['ARMOR', 'Armor!', 'an enemy tank firing on us'],
+  pc: ['PC', 'P-C!', 'an armoured personnel carrier or BMP firing on us'],
+  technical: ['TECHNICAL', 'Technical!', 'a pickup truck with a gun mounted on it'],
+  hind: ['HIND', 'Hind!', 'a Soviet Mi-24 attack helicopter'],
+  rpg: ['RPG', 'R-P-G!', 'a rocket-propelled grenade fired at us'],
+  mg: ['MACHINE GUN', 'Machine gun!', 'a machine gun firing on us'],
+  troops: ['TROOPS', 'Troops!', 'enemy infantry firing rifles at us'],
+};
+/** The id of the intercom word for a kind of target. */
+export const targetId = (type) => `vo_tgt_${type}`;
+for (const [type, [, said, what]] of Object.entries(TARGET_WORDS)) {
+  SOUNDS.push({ id: targetId(type), sec: 0.9, voice: true, since: '0.90.0', prompt: `male US Army tank commander over intercom, urgent and clipped, one word: "${said}" (${what}; said straight before its bearing, e.g. "${said} Bearing zero-four-five!", so cut it tight, no breath after)` });
 }
 
 // ---- 0.80.0: the commander calling out what's in the way, while the player drives from the
