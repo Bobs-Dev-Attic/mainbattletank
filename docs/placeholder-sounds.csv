@@ -1,1 +1,7 @@
 Id,Kind,Seconds,Prompt
+pole_crack,one-shot,1.5,"a wooden telephone pole snapping: a sharp, loud splintering crack of thick timber breaking, creaking fibres tearing, outdoors, close"
+pole_fall,one-shot,2.5,"a heavy wooden utility pole crashing to the ground: a deep thud into dirt, the crossarm and glass insulators smashing, slack wires twanging and slapping, outdoors"
+wire_snap,one-shot,1.2,"a taut overhead power cable snapping under strain: a sharp metallic twang and a whipping whoosh as the loose end lashes away, outdoors"
+arc_bang,one-shot,1.5,"a high voltage power line fault: a violent electric arc flash, a loud crackling bang like a gunshot with a buzzing, sizzling tail, outdoors"
+arc_buzz,one-shot,2,"a live downed power line arcing on wet ground: an angry crackling, sputtering electric buzz and sizzle, sparks popping, irregular, outdoors, close"
+electrocute,one-shot,1.5,"a person touching a live power line: a loud electric zap and harsh buzzing crackle, a body thrown to the ground with a thud, no voice"

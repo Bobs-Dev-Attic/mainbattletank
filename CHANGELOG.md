@@ -1,5 +1,21 @@
 # Changelog
 
+## 0.91.0
+- Telephone poles and power lines now break like the real thing. A pole takes damage from
+  rounds, blasts and vehicles. Knocked, it wavers and settles leaning; hit hard enough, it gives
+  way at the foot and goes over, or snaps low down. Some snapped poles leave their top half
+  hanging in the wires from the poles either side; others tear loose and drop.
+- The wires are cables now: they sag, swing, drape over the ground and fall when cut. A falling
+  pole jerks its wires, which hold it leaning, tear off it one by one, or drag the next pole
+  over. Shells landing under a line cut the wires, and the cut ends whip back towards their poles.
+- The lines are live. Snapped ends and wires on the ground arc with blue-white flashes, sparks
+  and a crackling buzz, and wires slapping together flash too. Most lines trip their breaker, try
+  again a few times with another bang each time, then go dead. Some never do and stay live.
+- Anyone who walks into a live wire on the ground, or one hanging low, is electrocuted, and so
+  is a dog. A pole falling on someone hurts them. These deaths aren't counted against you.
+- Six new sounds are waiting for recordings (a pole cracking and falling, a wire snapping, an
+  arc's bang and buzz, a shock). Their prompts are in docs/SOUNDS.md.
+
 ## 0.90.1
 - The commander's contact calls are now fully voiced in one voice: "Hind! Bearing
   zero-four-five!", "RPG! Bearing two-seven-zero!", and armor, PC, technical, machine gun and

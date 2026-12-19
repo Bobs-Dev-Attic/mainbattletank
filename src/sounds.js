@@ -300,6 +300,13 @@ export const SOUNDS = [
   { id: 'airframe_hit', sec: 0.8, since: '0.89.0', was: 'ricochet', prompt: 'rifle and machine gun bullets punching through the thin aluminium skin of a helicopter: sharp metallic pops and tinny bangs, a short burst, outdoors' },
   { id: 'tree_fall', sec: 3, since: '0.89.0', was: 'crush', prompt: 'a tree snapped by a tank: a loud splintering crack of the trunk, creaking wood, then the crash and swish of branches hitting the ground, outdoors' },
   { id: 'vehicle_rollover', sec: 2.5, since: '0.89.0', was: 'crush', prompt: 'an armoured vehicle rolling onto its side: grinding steel, a huge heavy crunch and thud into dirt, loose equipment clattering, outdoors, close' },
+  // ---- 0.91.0: power lines ----
+  { id: 'pole_crack', sec: 1.5, since: '0.91.0', prompt: 'a wooden telephone pole snapping: a sharp, loud splintering crack of thick timber breaking, creaking fibres tearing, outdoors, close' },
+  { id: 'pole_fall', sec: 2.5, since: '0.91.0', prompt: 'a heavy wooden utility pole crashing to the ground: a deep thud into dirt, the crossarm and glass insulators smashing, slack wires twanging and slapping, outdoors' },
+  { id: 'wire_snap', sec: 1.2, since: '0.91.0', prompt: 'a taut overhead power cable snapping under strain: a sharp metallic twang and a whipping whoosh as the loose end lashes away, outdoors' },
+  { id: 'arc_bang', sec: 1.5, since: '0.91.0', prompt: 'a high voltage power line fault: a violent electric arc flash, a loud crackling bang like a gunshot with a buzzing, sizzling tail, outdoors' },
+  { id: 'arc_buzz', sec: 2, since: '0.91.0', prompt: 'a live downed power line arcing on wet ground: an angry crackling, sputtering electric buzz and sizzle, sparks popping, irregular, outdoors, close' },
+  { id: 'electrocute', sec: 1.5, since: '0.91.0', prompt: 'a person touching a live power line: a loud electric zap and harsh buzzing crackle, a body thrown to the ground with a thud, no voice' },
   // ---- 0.89.0: radio and intercom lines that were text only ----
   { id: 'vo_bail_own', sec: 2.5, voice: true, since: '0.89.0', prompt: 'male US Army tank crewman over the tank intercom, urgent, in pain: "Crew\'s out! We\'ve got wounded! Medic!" (the player\'s own tank knocked out, crew bailing out)' },
   { id: 'vo_bail_wing', sec: 3, voice: true, since: '0.89.0', prompt: 'male soldier on military radio, urgent, shouting over gunfire: "Crew is out, we have wounded! We need a medic!" (a wingman\'s crew bailing out)' },

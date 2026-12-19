@@ -1,14 +1,15 @@
 // What a road brings with it: tarmac on the main roads, a line of wooden utility poles alongside
 // carrying their sagging wires, and street lights through the towns, lit at night (the ones that
 // still work: in Mogadishu, not many). The poles and the lights are props (world.js): a tank
-// knocks them flat, a blast or a crater throws them down, and the wires on a fallen pole drop to
-// the ground. Everything comes from the theatre's roads (theatres.js): `paved` (which roads
+// knocks a light flat and a blast throws it down; the poles and their live wires lean, snap,
+// fall, hang and spark as powerlines.js has them. Everything comes from the theatre's roads (theatres.js): `paved` (which roads
 // have tarmac, how wide, what kind), `poles` (which roads have a pole line; all by default) and
 // `lamps` (the share of the street lights that work; none, no lights).
 import * as THREE from 'three';
 import { Parts, box, cyl } from './geom.js';
 import { groundHeight, waterLevel, bridgeAt, riverX, RIVER_HALF, FLATS } from './terrain.js';
 import { walk, ribbon } from './railway.js';
+import { PowerLines } from './powerlines.js';
 
 export const STREETS = {
   poleStep: 42, citySteps: 34, // m between poles: in the open, in a city
@@ -75,13 +76,20 @@ function pave(scene, T) {
 
 // ---- the poles and the lights ------------------------------------------------------------------
 
-/** A wooden utility pole, unit size: the post, a crossarm across (along x), three insulators. */
-function poleGeo(wood) {
-  const p = new Parts();
-  p.add(cyl(0.12, 0.17, 9.2, 6, 'y', { y: 4.6 }), wood);
-  p.add(box(2 * STREETS.arm + 0.3, 0.12, 0.12, { y: STREETS.poleH - 0.1 }), wood);
-  for (const k of [-1, 0, 1]) p.add(cyl(0.05, 0.06, 0.18, 5, 'y', { x: k * STREETS.arm, y: STREETS.poleH + 0.04 }), '#d4d2c8');
-  p.add(box(0.5, 0.06, 0.06, { y: STREETS.poleH - 0.5, rz: 0.7, x: 0.18 }), wood); // a brace
+const POST = 9.2; // m: a pole's whole length
+/** A wooden utility pole, unit size: the post, a crossarm across (along x), three insulators.
+ *  from, to: just the part of it between these heights (a stump, or the top of a broken pole),
+ *  the broken end splintered. */
+export function poleGeo(wood, from = 0, to = POST) {
+  const p = new Parts(), r = (h) => 0.17 - 0.05 * h / POST, raw = new THREE.Color(wood).offsetHSL(0, -0.05, 0.14);
+  p.add(cyl(r(to), r(from), to - from, 6, 'y', { y: (from + to) / 2 }), wood);
+  if (from > 0) p.add(new THREE.ConeGeometry(r(from) * 0.85, 0.5, 5).rotateX(Math.PI).translate(0.03, from - 0.22, 0.02), raw);
+  if (to < POST) p.add(new THREE.ConeGeometry(r(to) * 0.85, 0.45, 5).translate(-0.03, to + 0.2, 0.02), raw);
+  if (to > STREETS.poleH) {
+    p.add(box(2 * STREETS.arm + 0.3, 0.12, 0.12, { y: STREETS.poleH - 0.1 }), wood);
+    for (const k of [-1, 0, 1]) p.add(cyl(0.05, 0.06, 0.18, 5, 'y', { x: k * STREETS.arm, y: STREETS.poleH + 0.04 }), '#d4d2c8');
+    p.add(box(0.5, 0.06, 0.06, { y: STREETS.poleH - 0.5, rz: 0.7, x: 0.18 }), wood); // a brace
+  }
   return p.geometry();
 }
 
@@ -145,45 +153,19 @@ export function buildStreets(ctx, T) {
   }, 0.35);
   spots.forEach((p, i) => { p.prop = poles[i]; });
 
-  // the wires: three along each span between two poles in a line, sagging; dropped to the
-  // ground beside a pole that has been knocked down
+  // the wires: three along each span between two poles in a line, sagging; they and the poles
+  // break, fall and spark (powerlines.js)
   const spans = [];
   for (const line of lines) for (let i = 1; i < line.length; i++) {
     const a = line[i - 1], b = line[i];
     if (!a.prop || !b.prop || b.s - a.s > step * 1.6) continue;
     spans.push({ a, b });
   }
-  const SEG = 8, per = 3 * SEG * 2 * 3;
-  const pos = new Float32Array(Math.max(1, spans.length) * per);
-  const wg = new THREE.BufferGeometry();
-  wg.setAttribute('position', new THREE.BufferAttribute(pos, 3));
-  const wires = new THREE.LineSegments(wg, new THREE.LineBasicMaterial({ color: '#2a2724' }));
-  wires.frustumCulled = false;
-  scene.add(wires);
-  const end = (q, w) => {
-    const P = q.prop, o = w * STREETS.arm * P.s;
-    if (P.state === 'ok') return [q.x + q.nx * o, P.y + STREETS.poleH * P.s, q.z + q.nz * o, false];
-    return [q.x + q.nx * o, groundHeight(q.x, q.z) + 0.1, q.z + q.nz * o, true];
-  };
-  function drawSpan(n) {
-    const { a, b } = spans[n];
-    let o = n * per;
-    for (const w of [-1, 0, 1]) {
-      const [ax, ay, az, af] = end(a, w), [bx, by, bz, bf] = end(b, w), sag = af || bf ? 3 : STREETS.sag;
-      let prev = null;
-      for (let s = 0; s <= SEG; s++) {
-        const t = s / SEG, x = ax + (bx - ax) * t, z = az + (bz - az) * t;
-        const y = Math.max(groundHeight(x, z) + 0.06, ay + (by - ay) * t - sag * 4 * t * (1 - t));
-        if (prev) { pos.set(prev, o); pos.set([x, y, z], o + 3); o += 6; }
-        prev = [x, y, z];
-      }
-    }
-  }
-  spans.forEach((_, n) => drawSpan(n));
-  wg.attributes.position.needsUpdate = true;
-  // when a pole goes down (or is put back up), its spans are drawn again
-  for (const [n, s] of spans.entries()) for (const q of [s.a, s.b]) (q.prop.spans ||= []).push(n);
-  for (const P of poles) P.onState = (p) => { for (const n of p.spans || []) drawSpan(n); wg.attributes.position.needsUpdate = true; };
+  const power = new PowerLines(scene, lines, spans, {
+    geo: (from, to) => poleGeo(wood, from, to), material: poles.mesh.material, post: POST,
+    poleH: STREETS.poleH, arm: STREETS.arm, sag: STREETS.sag, setProp: ctx.setProp, rnd,
+  });
+  for (const P of poles) P.onState = (p) => power.onState(p);
 
   // the street lights: along the roads through the town, every so often, sides in turn, the arm
   // reaching out over the road
@@ -233,7 +215,7 @@ export function buildStreets(ctx, T) {
   glowPts.geometry.attributes.position.needsUpdate = true; pool.instanceMatrix.needsUpdate = true;
 
   return {
-    poles, lamps, wires, glow: glowGroup,
+    poles, lamps, wires: power.wires, power, glow: glowGroup,
     /** Night or day: the working lights on or off. */
     setNight(on) { glowGroup.visible = !!on && lit.length > 0; },
   };

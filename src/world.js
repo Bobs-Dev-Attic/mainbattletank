@@ -269,6 +269,7 @@ export function createWorld(renderer, quality, theatre = 'desert') {
   const fires = []; // fires burning from the start: { x, y, z, size, smoke }
   const ctx = {
     scene, buildings, walls, fires, rnd, roadDist, quality, shadows, scatter, decor, lots: [],
+    setProp: (p, state, dir) => setProp(p, state, dir),
     hit: (x, z, r) => !!(hitBuilding(buildings, x, z, r) || hitBuilding(walls, x, z, r) || (T.river && (nearStream(x, z, r) || !!lakeIn(x, z, 1.25 + r / 60)))),
   };
   if (T.river) streams(ctx);
@@ -370,7 +371,8 @@ export function createWorld(renderer, quality, theatre = 'desert') {
       if (c.state !== 'ok' || Math.hypot(c.x - x, c.z - z) > r + c.r) continue;
       if (c.kind === 'rock') { if (c.s < 1.05) { setProp(c, 'broken'); hit.push(c); } continue; }
       if (c.kind === 'palm') treefx.fell(c, Math.atan2(c.x - x, c.z - z), 1.3);
-      else if (c.kind === 'pole' || c.kind === 'lamp') setProp(c, 'fallen', Math.atan2(c.x - x, c.z - z)); // knocked over
+      else if (c.kind === 'pole') { hit.push(c); continue; } // (rammed: powerlines.js, from game.js)
+      else if (c.kind === 'lamp') setProp(c, 'fallen', Math.atan2(c.x - x, c.z - z)); // knocked over
       else setProp(c, 'flat', Math.atan2(c.x - x, c.z - z));
       hit.push(c);
     }
@@ -479,6 +481,7 @@ export function createWorld(renderer, quality, theatre = 'desert') {
   /** Put the town and the scrub back as they were, for a new battle. */
   function reset() {
     treefx.reset();
+    if (streets && streets.power) streets.power.reset();
     for (const b of buildings) {
       if (b.rubble) { scene.remove(b.rubble); b.rubble = null; }
       b.alive = true; b.hp = b.hp0;

@@ -114,6 +114,9 @@ export class Combat {
         const rad = p.s * (p.state === 'broken' ? 0.45 : 1.15);
         const t = segSphere(a, b, p.x, p.y, p.z, rad);
         if (t !== null) consider({ kind: 'prop', prop: p, t });
+      } else if (p.kind === 'pole' && p.state === 'ok') {
+        const t = segCylinder(a, b, p.x, p.z, 0.16 * p.s, p.y, p.y + 9 * p.s);
+        if (t !== null) consider({ kind: 'prop', prop: p, t });
       } else if (p.kind === 'palm' && p.state === 'ok' && r.ammo.size >= 12) {
         const t = segCylinder(a, b, p.x, p.z, 0.3 * p.s, p.y, p.y + 7 * p.s);
         if (t !== null) consider({ kind: 'prop', prop: p, t });
