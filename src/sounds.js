@@ -592,7 +592,7 @@ for (const [type, [, said, what]] of Object.entries(TARGET_WORDS)) {
 const NUMBERS = ['one', 'two', 'three', 'four', 'five', 'six'];
 /** The id of a wingman's callsign, from his name ("SABRE 3"), or null. */
 export const callsignId = (name) => { const m = /^SABRE ([1-6])$/.exec(name || ''); return m ? `vo_cs_${m[1]}` : null; };
-NUMBERS.forEach((n, i) => SOUNDS.push({ id: `vo_cs_${i + 1}`, sec: 0.9, voice: true, since: '0.92.0', prompt: `male US Army tank commander on military radio, clipped, just his callsign: "Sabre ${n[0].toUpperCase() + n.slice(1)}," (said straight before his report, e.g. "Sabre ${n}, contact, armor!", so cut it tight, no breath after), radio filter` }));
+NUMBERS.forEach((n, i) => SOUNDS.push({ id: `vo_cs_${i + 1}`, sec: 0.9, voice: true, radio: true, since: '0.92.0', prompt: `male US Army tank commander on military radio, clipped, just his callsign: "Sabre ${n[0].toUpperCase() + n.slice(1)}," (said straight before his report, e.g. "Sabre ${n}, contact, armor!", so cut it tight, no breath after), radio filter` }));
 /** What a wingman calls, by what he's seen: type → [the words on the screen, spotted, engaging]. */
 export const WING_WORDS = {
   armor: ['TANK', 'Contact, armor!', 'Engaging armor!'],
@@ -603,8 +603,8 @@ export const WING_WORDS = {
   troops: ['TROOPS', 'Contact, troops!', 'Engaging troops!'],
 };
 for (const [type, [, spot, eng]] of Object.entries(WING_WORDS)) {
-  SOUNDS.push({ id: `vo_wing_spot_${type}`, sec: 1.4, voice: true, since: '0.92.0', prompt: `male US Army tank commander on military radio, alert and clipped: "${spot}" (a wingman reporting an enemy he has just seen; it follows his callsign, so no breath before), radio filter` });
-  SOUNDS.push({ id: `vo_wing_eng_${type}`, sec: 1.4, voice: true, since: '0.92.0', prompt: `male US Army tank commander on military radio, firm, his gun about to fire: "${eng}" (a wingman opening fire on it; it follows his callsign, so no breath before), radio filter` });
+  SOUNDS.push({ id: `vo_wing_spot_${type}`, sec: 1.4, voice: true, radio: true, since: '0.92.0', prompt: `male US Army tank commander on military radio, alert and clipped: "${spot}" (a wingman reporting an enemy he has just seen; it follows his callsign, so no breath before), radio filter` });
+  SOUNDS.push({ id: `vo_wing_eng_${type}`, sec: 1.4, voice: true, radio: true, since: '0.92.0', prompt: `male US Army tank commander on military radio, firm, his gun about to fire: "${eng}" (a wingman opening fire on it; it follows his callsign, so no breath before), radio filter` });
 }
 
 // ---- 0.80.0: the commander calling out what's in the way, while the player drives from the
