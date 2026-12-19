@@ -257,7 +257,7 @@ export class Effects {
     scene.add(this.marks);
     this.markN = 0; this.markOwner = new Array(MARKS).fill(null);
     this.smoulders = []; // { x, y, z, t, life, size, acc, eacc }
-    this.pending = []; // delayed secondary blasts { t, p, size }
+    this.pending = []; // delayed secondary blasts { t, p, size, go (called as it goes off) }
     // tracers: stretched glowing boxes, rebuilt every frame from the live rounds
     this.tracers = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 1, 1), new THREE.MeshBasicMaterial({ toneMapped: false, fog: false }), 400);
     this.tracers.instanceColor = new THREE.InstancedBufferAttribute(new Float32Array(400 * 3), 3);
@@ -635,7 +635,7 @@ export class Effects {
     for (let i = this.pending.length - 1; i >= 0; i--) {
       const b = this.pending[i];
       b.t -= dt;
-      if (b.t <= 0) { this.pending.splice(i, 1); this.explosion(b.p, b.size, { secondary: 0, scar: false }); }
+      if (b.t <= 0) { this.pending.splice(i, 1); this.explosion(b.p, b.size, { secondary: 0, scar: false }); if (b.go) b.go(b.p); }
     }
     // fires that keep burning; far away from the camera they only smoulder unseen
     for (let i = this.sources.length - 1; i >= 0; i--) {
