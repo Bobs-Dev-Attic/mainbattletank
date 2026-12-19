@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.92.5
+- Behind the scenes: the recording notes for the game's sounds now say that civilians should
+  sound like people in the street, not voices on a radio, ahead of new, natural recordings of
+  their lines. Nothing changes in the game yet.
+
 ## 0.92.4
 - The engine, tracks and the hum inside the tank loop smoothly. Before, the sound dipped every
   four and a half seconds, each time a loop came round, because most recordings start with a
