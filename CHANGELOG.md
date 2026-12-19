@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.90.0
+- The commander now says what is shooting at you before its bearing: "Hind! Bearing
+  zero-four-five!", "RPG! Bearing two-seven-zero!", and the same for armor, PCs, technicals,
+  machine guns and troops. Hind attacks, RPG launches and small-arms fire at your tank get called
+  now too, not only enemy vehicles' guns. A new kind of threat gets called within 12 seconds of
+  the last call; the same kind waits 45 seconds.
+- Until the new target words are recorded you hear "Contact front!" before the bearing as before;
+  the text on screen already names the target.
+
 ## 0.89.4
 - Every sound in the game is now a real recording, no more synthesized stand-ins: wind gusts,
   distant thunder, hatches clanging open, crewmen shouting and calling for a medic or for help,

@@ -146,6 +146,7 @@ export class Hind {
     const on = Math.abs(wrap(Math.atan2(t.st.x - st.x, t.st.z - st.z) - st.heading)) < 0.25;
     if (!on) return;
     if (!lineOfSight(st.x, st.y - 1, st.z, t.st.x, t.st.y + 1.8, t.st.z)) return;
+    if (t.side === 'blue') g.callContact?.('hind', st.x, st.z);
     this.salvoT -= dt; this.msT -= dt; this.gunT -= dt;
     if (this.salvo > 0) {
       this.salvoN = (this.salvoN || 0) - dt;

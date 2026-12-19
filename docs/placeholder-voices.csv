@@ -1,1 +1,8 @@
 Id,Voice,Quote,Language,Sound,Translation,Seconds
+vo_tgt_armor,"male US Army tank commander over intercom, urgent and clipped, one word",Armor!,English,tank intercom,,0.7
+vo_tgt_pc,"male US Army tank commander over intercom, urgent and clipped, one word",P-C!,English,tank intercom,,0.9
+vo_tgt_technical,"male US Army tank commander over intercom, urgent and clipped, one word",Technical!,English,tank intercom,,0.7
+vo_tgt_hind,"male US Army tank commander over intercom, urgent and clipped, one word",Hind!,English,tank intercom,,0.7
+vo_tgt_rpg,"male US Army tank commander over intercom, urgent and clipped, one word",R-P-G!,English,tank intercom,,0.9
+vo_tgt_mg,"male US Army tank commander over intercom, urgent and clipped, one word",Machine gun!,English,tank intercom,,0.9
+vo_tgt_troops,"male US Army tank commander over intercom, urgent and clipped, one word",Troops!,English,tank intercom,,0.7

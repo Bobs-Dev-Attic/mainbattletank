@@ -412,15 +412,31 @@ export function play(id, o = {}) {
   let node = s;
   if (cut < 19000) { const f = ctx.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = cut; node.connect(f); node = f; }
   node.connect(g).connect(master);
-  s.start(ctx.currentTime + delay);
-  // one intercom: a new crew or radio line cuts off the one before
+  // o.chain: straight on from the end of the words of the crew line playing, skipping the silence
+  // at the end of that one and at the start of this one ("Hind!" + "Bearing zero-four-five!")
+  const rate = s.playbackRate.value;
+  const [lead, tail] = o.chain ? quiet(buf) : [0, buf.duration];
+  if (o.chain) delay = Math.max(delay, voiceWords - ctx.currentTime + 0.03);
+  s.start(ctx.currentTime + delay, lead);
+  // one intercom: a new crew or radio line cuts off the one before (a chained one starts after it)
   if (META[id] && META[id].voice && !o.at) {
-    if (voiceSrc) { try { voiceSrc.stop(ctx.currentTime + 0.05); } catch { /* already over */ } }
+    if (voiceSrc && !o.chain) { try { voiceSrc.stop(ctx.currentTime + 0.05); } catch { /* already over */ } }
     voiceSrc = s;
-    voiceEnd = ctx.currentTime + delay + buf.duration / s.playbackRate.value;
+    voiceEnd = ctx.currentTime + delay + (buf.duration - lead) / rate;
+    voiceWords = ctx.currentTime + delay + ((o.chain ? tail : quiet(buf)[1]) - lead) / rate;
   }
 }
-let voiceSrc = null, voiceEnd = 0;
+let voiceSrc = null, voiceEnd = 0, voiceWords = 0;
+/** Where the sound in a buffer starts and ends, s (the silence before and after it trimmed). */
+function quiet(buf) {
+  if (buf.quiet) return buf.quiet;
+  const d = buf.getChannelData(0), n = d.length, th = 0.02;
+  let a = 0, b = n - 1;
+  while (a < n && Math.abs(d[a]) < th) a++;
+  while (b > a && Math.abs(d[b]) < th) b--;
+  buf.quiet = a >= n ? [0, buf.duration] : [Math.max(0, a / buf.sampleRate - 0.01), Math.min(buf.duration, (b + 1) / buf.sampleRate + 0.04)];
+  return buf.quiet;
+}
 /** Seconds until the crew line now playing has finished (0 if none). */
 export function voiceRemaining() { return ctx ? Math.max(0, voiceEnd - ctx.currentTime) : 0; }
 
