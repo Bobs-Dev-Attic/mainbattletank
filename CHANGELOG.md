@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.101.2
+**Falls hurt, and more so for the wounded.** How badly a soldier is hurt by a fall now depends on
+how far he drops: a stumble does nothing, a fall from one storey leaves him hurt and limping, and
+a fall from three storeys is usually fatal. A wounded man can't break his fall, so he takes more
+harm from the same drop and often dies of it.
+- **Roofs that come down:** whoever is on the roof (wounded, pinned down or still fighting) falls
+  the full height into the rubble and takes the damage of that drop.
+- **Blown off a roof:** a man thrown off a rooftop by a shell now takes the fall. Before, he got up
+  from a 9 m drop unhurt.
+- **Crumbling buildings:** when the top of a building crumbles off, everyone on the roof is knocked
+  down and bruised as it drops under them, or falls off the edge.
+
 ## 0.101.1
 **No more floating bodies.** A gunman killed on a rooftop used to stay hanging in mid-air when
 the building came down under him. Now the body goes down with the building: it drops into the

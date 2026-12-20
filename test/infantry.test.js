@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { poseFor, POSE_KEYS, bodyPoint, coverBehindBox, coverBehindRound, segSeg, Soldier } from '../src/infantry.js';
+import { poseFor, POSE_KEYS, bodyPoint, coverBehindBox, coverBehindRound, segSeg, Soldier, fallDamage } from '../src/infantry.js';
 
 const STATES = ['stand', 'aim', 'kneelAim', 'crouch', 'walk', 'run', 'crouchRun', 'prone', 'proneHide', 'crawl',
   'woundedCrawl', 'woundedLie', 'jump', 'dive', 'flail', 'buckle', 'down', 'dead'];
@@ -148,5 +148,18 @@ describe('the dead on a roof', () => {
     b.crumbled = true;
     for (let i = 0; i < 30; i++) s.deadUpdate(0.1);
     expect(s.y).toBeCloseTo(6.05 - 6 * 0.28);
+  });
+});
+
+describe('fall damage', () => {
+  it('is nothing for a stumble, a bad landing off a storey, deadly off three', () => {
+    expect(fallDamage(1.5)).toBe(0);
+    expect(fallDamage(3.5)).toBeGreaterThan(1.5);
+    expect(fallDamage(3.5)).toBeLessThan(5);
+    expect(fallDamage(10.5)).toBeGreaterThan(12);
+  });
+  it('hurts the wounded more', () => {
+    expect(fallDamage(6, 'leg')).toBeGreaterThan(fallDamage(6));
+    expect(fallDamage(NaN)).toBe(0);
   });
 });
