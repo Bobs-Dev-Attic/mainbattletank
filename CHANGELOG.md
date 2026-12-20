@@ -1,5 +1,23 @@
 # Changelog
 
+## 0.114.0
+**Hear the tracks.** Your tank's tracks now sound like what they're doing:
+- **Speed**: a slow creak and clank at a crawl, a steady clatter at a cruise, a roar and whir at
+  full speed.
+- **Ground**: steel ringing on roads, rock and hard-packed dirt; a muffled crunch and hiss in
+  sand, mud and snow.
+- **Pivot turns**: turning on the spot, the tracks scrub sideways with a grinding squeal.
+- **A damaged track** slaps and drags as you limp along, until the crew gets it back on.
+- **Moving off** after a stop, the slack runs out with a clunk. **Braking hard** from speed, the
+  tracks lock and grind.
+
+Other tracked vehicles now have tracks you can hear too: allied Abrams and enemy T-72s (heavy
+clanking), BMPs (a lighter, quicker rattle) and the bridge layer. Their tracks get louder with
+speed and as they turn.
+
+The bridge layer also gets an engine of its own at last, a deep diesel, since it's built on an
+M60's hull.
+
 ## 0.113.1
 **Real engine sounds.** 180 new recordings replace the synthesized stand-ins for engines:
 - **Your Abrams**: rough, wrecked and straining turbine, spool up and down, gear shifts, surges,
