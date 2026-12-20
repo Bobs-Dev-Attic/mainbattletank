@@ -4,7 +4,7 @@ Every sound in the game is synthesized as a placeholder until a recording replac
 one, put a file named after its id in `public/sfx/`: `main_gun.mp3` (or `.ogg`, `.wav`, `.flac`,
 `.m4a`). For variety, give several takes as `main_gun_01.mp3`, `main_gun_02.mp3`…: each time the
 sound plays, one is picked at random. Rebuild (or restart `npm run dev`) and the game uses them;
-the menu says how many of the 683 sounds are recordings.
+the menu says how many of the 689 sounds are recordings.
 
 Making them in ComfyUI: the prompts below are starting points for a text-to-audio model (Stable
 Audio Open, for instance). Tips:
@@ -407,6 +407,12 @@ is still what plays for the old use, but the new weapon only sounds like it unti
 | `dust_devil` | 0.38.1 | nothing | ✅ recorded |
 | `barrier_hit` | 0.38.1 | `crush` | ✅ recorded |
 | `repair_work` | 0.38.1 | nothing | ✅ recorded |
+| `enemy_diesel_rev` | 0.108.0 | nothing | needs a recording |
+| `enemy_diesel_drive` | 0.108.0 | nothing | needs a recording |
+| `enemy_diesel_idle` | 0.108.0 | nothing | needs a recording |
+| `ally_turbine_spool` | 0.108.0 | nothing | needs a recording |
+| `ally_turbine_drive` | 0.108.0 | nothing | needs a recording |
+| `ally_turbine_idle` | 0.108.0 | nothing | needs a recording |
 | `engine_start_cold` | 0.107.0 | nothing | needs a recording |
 | `turbine_surge` | 0.107.0 | nothing | needs a recording |
 | `turbine_strain` | 0.107.0 | nothing | needs a recording |
@@ -768,6 +774,12 @@ is still what plays for the old use, but the new weapon only sounds like it unti
 | `turbine_strain` | loop | 8 s | placeholder | a tank gas turbine labouring and overheating: a strained high-pitched whine, a droning roar, ticking hot metal and a hissing cooling fan, outdoors, close, seamless loop |
 | `turbine_surge` | one-shot | 1.5 s | placeholder | a damaged gas turbine engine surging: a sharp compressor stall bang and cough, a burst of exhaust, the whine dipping then recovering, outdoors, close |
 | `engine_start_cold` | one-shot | 7 s | placeholder | a frozen M1 Abrams gas turbine struggling to start in deep cold: the starter whirring and labouring, a failed light-off, then a cough and the jet whine finally spooling up to idle, outdoors, close |
+| `ally_turbine_idle` | loop | 8 s | placeholder | another M1 Abrams tank idling about 30 metres away: a steady high gas turbine whine over a low rumble, heard from outside, stationary, outdoors, seamless loop |
+| `ally_turbine_drive` | loop | 8 s | placeholder | another M1 Abrams tank driving past about 40 metres away: a loud gas turbine whine and roar with steel tracks clanking and squealing, heard from outside, outdoors, no doppler, seamless loop |
+| `ally_turbine_spool` | one-shot | 2.5 s | placeholder | an M1 Abrams tank about 40 metres away moving off: its gas turbine whine rising sharply and the exhaust roar building, heard from outside, outdoors |
+| `enemy_diesel_idle` | loop | 8 s | placeholder | a Soviet T-72 tank idling about 30 metres away: a lumpy throbbing V-12 diesel engine, a deep uneven chug with a mechanical clatter, heard from outside, outdoors, seamless loop |
+| `enemy_diesel_drive` | loop | 8 s | placeholder | a Soviet T-72 tank driving past about 40 metres away: a loud labouring V-12 diesel roar with a rough throb, steel tracks clanking and squealing, heard from outside, outdoors, no doppler, seamless loop |
+| `enemy_diesel_rev` | one-shot | 2.5 s | placeholder | a Soviet T-72 tank about 40 metres away revving to move off: the V-12 diesel bellowing up from idle with a rough snarl and a puff of exhaust, heard from outside, outdoors |
 | `repair_work` | one-shot | 2 s | ✅ repair_work_01.mp3, repair_work_02.mp3, repair_work_03.mp3, repair_work_04.mp3, repair_work_05.mp3 | two soldiers repairing a tank in the field: a hammer ringing on steel, a wrench ratcheting, a short burst of cutting torch hiss, grunts of effort, outdoors |
 | `barrier_hit` | one-shot | 1.5 s | ✅ barrier_hit_01.mp3, barrier_hit_02.mp3, barrier_hit_03.mp3, barrier_hit_04.mp3, barrier_hit_05.mp3 | a heavy tank running into a concrete anti-tank barrier: a deep dull concrete thud, steel hull groan, a scrape and a shower of gravel, close |
 | `dust_devil` | one-shot | 8 s | ✅ dust_devil_01.mp3, dust_devil_02.mp3, dust_devil_03.mp3, dust_devil_04.mp3, dust_devil_05.mp3 | a dust devil passing in a desert: a rising and falling hollow whirl of wind with hissing sand and the rattle of small debris, outdoors, no voices |

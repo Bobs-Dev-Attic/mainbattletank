@@ -2,8 +2,9 @@
 // name it looks for, its length and a prompt for generating it (npm run sounds:doc). And
 // docs/placeholder-voices.csv: every spoken line still without a recording, with its words, the
 // voice, the language, the sound around it, a translation, and how long to say it in. And
-// docs/placeholder-sounds.csv: every sound effect still on its placeholder, with its length.
-import { writeFileSync, readdirSync, readFileSync, existsSync } from 'node:fs';
+// docs/placeholder-sounds.csv: every sound effect still on its placeholder, with its length. The
+// sheets list only what is still to make: a recorded sound comes off, and an empty sheet goes.
+import { writeFileSync, readdirSync, readFileSync, existsSync, rmSync } from 'node:fs';
 import { SOUNDS, recordingsFor, CIV_LANGS } from '../src/sounds.js';
 
 const have = recordingsFor(readdirSync(new URL('../public/sfx/', import.meta.url)));
@@ -90,6 +91,11 @@ function speak(quote, sec, lang) {
   const rate = lang === 'English' ? 3 : 2.6; // words a second
   return Math.min(sec, Math.max(0.6, words / rate + pauses * 0.12 + 0.2)).toFixed(1);
 }
+/** Write a sheet of what is still wanted; with nothing left to make, take the sheet away. */
+function sheet(file, head, rows) {
+  if (rows.length) writeFileSync(file, [head, ...rows].join('\n') + '\n');
+  else if (existsSync(file)) rmSync(file);
+}
 const cell = (v) => (/[",\n]/.test(v) ? `"${v.replace(/"/g, '""')}"` : v);
 /** A spoken line's row of the sheet: id, voice, quote, language, sound, translation, seconds. */
 function voiceRow(s) {
@@ -108,7 +114,7 @@ for (const s of SOUNDS) {
   const row = voiceRow(s);
   if (row) lines.push(row.map(cell).join(','));
 }
-writeFileSync(CSV, ['Id,Voice,Quote,Language,Sound,Translation,Seconds', ...lines].join('\n') + '\n');
+sheet(CSV, 'Id,Voice,Quote,Language,Sound,Translation,Seconds', lines);
 console.log(`docs/placeholder-voices.csv: ${lines.length} lines without a recording`);
 
 // ---- docs/placeholder-sounds.csv ----
@@ -117,15 +123,15 @@ console.log(`docs/placeholder-voices.csv: ${lines.length} lines without a record
 const SFX_CSV = new URL('../docs/placeholder-sounds.csv', import.meta.url);
 const fx = SOUNDS.filter((s) => !s.voice && !have[s.id])
   .map((s) => [s.id, s.loop ? 'loop' : 'one-shot', s.sec, s.prompt].map((v) => cell(String(v))).join(','));
-writeFileSync(SFX_CSV, ['Id,Kind,Seconds,Prompt', ...fx].join('\n') + '\n');
+sheet(SFX_CSV, 'Id,Kind,Seconds,Prompt', fx);
 console.log(`docs/placeholder-sounds.csv: ${fx.length} sounds without a recording`);
 
 // ---- docs/more-takes.csv ----
-// The civilians' voices that have a recording but want more takes, for variety in a crowd: each
-// is heard over and over. Takes: how many there are now; Wanted: how many to make. The rows keep
-// their wording when edited by hand, as in placeholder-voices.csv. New takes go in as
-// <id>_06.mp3 and on (or a ComfyUI batch, renumbered on the way in).
-const TAKES = 10;
+// The civilians' voices that have a recording but too few takes for a crowd, where each is heard
+// over and over: under TAKES. Takes: how many there are now; Wanted: how many more to make. New
+// takes go in as <id>_04.mp3 and on (or a ComfyUI batch, renumbered on the way in). With none
+// short, the sheet is taken away.
+const TAKES = 3;
 const more = [];
 for (const s of SOUNDS) {
   if (!s.id.startsWith('civ_') || !have[s.id] || have[s.id].length >= TAKES) continue;
@@ -133,15 +139,15 @@ for (const s of SOUNDS) {
   if (!row) continue;
   more.push([...row, String(have[s.id].length), String(TAKES - have[s.id].length)].map(cell).join(','));
 }
-writeFileSync(MORE, ['Id,Voice,Quote,Language,Sound,Translation,Seconds,Takes,Wanted', ...more].join('\n') + '\n');
+sheet(MORE, 'Id,Voice,Quote,Language,Sound,Translation,Seconds,Takes,Wanted', more);
 console.log(`docs/more-takes.csv: ${more.length} civilian sounds that want more takes`);
 
 // ---- docs/bearing-callouts.csv ----
-// The commander's contact calls, made as one set in one voice: the target words ("Hind!") and the
-// 72 bearings ("Bearing zero-four-five!") the game plays straight after them. Recorded: the takes
-// there are now (new recordings of a bearing replace its old takes).
+// The commander's contact calls still to record, made as one set in one voice: the target words
+// ("Hind!") and the 72 bearings ("Bearing zero-four-five!") the game plays straight after them.
+// Those already recorded are left off; with all of them done, the sheet is taken away.
 const BEARINGS = new URL('../docs/bearing-callouts.csv', import.meta.url);
-const calls = SOUNDS.filter((s) => s.id.startsWith('vo_tgt_') || s.id.startsWith('vo_bearing_'))
-  .map((s) => { const r = voiceRow(s); return [r[0], r[2], r[1], r[6], String(have[s.id] ? have[s.id].length : 0)].map(cell).join(','); });
-writeFileSync(BEARINGS, ['Id,Quote,Voice,Seconds,Recorded', ...calls].join('\n') + '\n');
-console.log(`docs/bearing-callouts.csv: ${calls.length} target words and bearings`);
+const calls = SOUNDS.filter((s) => (s.id.startsWith('vo_tgt_') || s.id.startsWith('vo_bearing_')) && !have[s.id])
+  .map((s) => { const r = voiceRow(s); return [r[0], r[2], r[1], r[6]].map(cell).join(','); });
+sheet(BEARINGS, 'Id,Quote,Voice,Seconds', calls);
+console.log(`docs/bearing-callouts.csv: ${calls.length} target words and bearings to record`);

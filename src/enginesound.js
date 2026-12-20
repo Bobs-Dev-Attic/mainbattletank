@@ -52,3 +52,30 @@ export function engineEvents(s, m, t, rnd = Math.random) {
   else if (t >= s.surgeAt) { out.push('turbine_surge'); s.surgeAt = t + (5 + rnd() * 15) * (1.5 - dmg); }
   return out;
 }
+
+// ---- the other tanks' engines ------------------------------------------------------------------
+// Each of the nearest few armoured vehicles gets an engine of its own in the mix, heard from where
+// it is: our Abrams a turbine's whine, the enemy's T-72s and BMPs a diesel's throb. Kinds, the
+// loops they use and their pitch (a BMP's smaller diesel runs higher).
+export const OTHER_ENGINES = {
+  abrams: { idle: 'ally_turbine_idle', drive: 'ally_turbine_drive', rev: 'ally_turbine_spool', rate: 1 },
+  enemyTank: { idle: 'enemy_diesel_idle', drive: 'enemy_diesel_drive', rev: 'enemy_diesel_rev', rate: 1 },
+  ifv: { idle: 'enemy_diesel_idle', drive: 'enemy_diesel_drive', rev: 'enemy_diesel_rev', rate: 1.25 },
+};
+export const OTHER_MAX = 4; // engines heard at once
+export const OTHER_RANGE = 450; // m: beyond this a tank's engine is lost in the rest
+
+/**
+ * The vehicles whose engines are heard: the nearest few running ones within range, not the
+ * player's own (its engine is the cab's loops). Returns [{ u, d, eng }], nearest first.
+ */
+export function otherEngines(units, player, at, max = OTHER_MAX, range = OTHER_RANGE) {
+  const out = [];
+  for (const u of units) {
+    const eng = OTHER_ENGINES[u.kind];
+    if (!eng || u === player || !u.alive || !u.st || u.st.stall > 0) continue;
+    const d = Math.hypot(u.st.x - at.x, u.st.z - at.z);
+    if (d < range) out.push({ u, d, eng });
+  }
+  return out.sort((a, b) => a.d - b.d).slice(0, max);
+}

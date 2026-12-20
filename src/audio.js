@@ -109,6 +109,46 @@ function makeSynth() {
     return (crank * Math.sin(TAU * 220 * t) + cough + (t > 3.4 ? Math.sin(TAU * f * t) * 0.08 + a * 2 * k : 0)) * Math.min(1, t * 4) * Math.min(1, (7 - t) * 2);
   });
 
+  // the other tanks' engines (placeholders): our Abrams' turbine, the enemy's diesel, heard from
+  // outside at a distance, with their tracks; and the rev as one moves off
+  a = 0; b = 0;
+  synth.ally_turbine_idle = render(L, (t) => {
+    a = a * 0.99 + noise() * 0.01; b = b * 0.9 + noise() * 0.1;
+    return Math.sin(TAU * cyc(1850) * t) * 0.05 + Math.sin(TAU * cyc(60) * t) * 0.15 + a * 2.4 + b * 0.05;
+  });
+  a = 0; b = 0;
+  synth.ally_turbine_drive = render(L, (t) => {
+    a = a * 0.99 + noise() * 0.01; b = b * 0.8 + noise() * 0.2;
+    const ph = (t * 10) % 1, clank = Math.exp(-ph * 25) * (Math.sin(TAU * 700 * ph) * 0.4 + noise() * 0.4);
+    return Math.sin(TAU * cyc(2200) * t) * 0.05 + Math.sin(TAU * cyc(70) * t) * 0.2 + a * 2.4 + clank * 0.35 + b * 0.08;
+  });
+  a = 0; b = 0;
+  synth.enemy_diesel_idle = render(L, (t) => {
+    a = a * 0.9 + noise() * 0.1;
+    const ph = (t * 30) % 1, fire = Math.exp(-ph * 9) * (0.8 + 0.2 * Math.sin(TAU * 2.5 * t));
+    return (Math.sin(TAU * cyc(30) * t) * 0.25 + Math.sin(TAU * cyc(60) * t) * 0.15) * fire + a * 0.3 * fire + Math.sin(TAU * cyc(90) * t) * 0.05;
+  });
+  a = 0; b = 0;
+  synth.enemy_diesel_drive = render(L, (t) => {
+    a = a * 0.85 + noise() * 0.15; b = b * 0.97 + noise() * 0.03;
+    const ph = (t * 50) % 1, fire = Math.exp(-ph * 7);
+    const tp = (t * 9) % 1, clank = Math.exp(-tp * 25) * (Math.sin(TAU * 650 * tp) * 0.4 + noise() * 0.4);
+    return (Math.sin(TAU * cyc(50) * t) * 0.3 + Math.sin(TAU * cyc(100) * t) * 0.15) * fire + a * 0.35 * fire + b * 1.5 + clank * 0.35;
+  });
+  a = 0;
+  synth.ally_turbine_spool = render(2.5, (t) => {
+    const k = Math.min(1, t / 1.4), f = 1800 + k * k * 600;
+    a = a * 0.985 + noise() * 0.015;
+    return (Math.sin(TAU * f * t) * 0.06 + a * (1.5 + k * 2.5)) * Math.min(1, t * 8) * Math.min(1, (2.5 - t) * 1.5);
+  });
+  a = 0;
+  synth.enemy_diesel_rev = render(2.5, (t) => {
+    const k = Math.min(1, t / 0.8), f = 28 + k * 30;
+    a = a * 0.85 + noise() * 0.15;
+    const ph = (t * f) % 1, fire = Math.exp(-ph * 6);
+    return ((Math.sin(TAU * f * t) * 0.35 + Math.sin(TAU * f * 2 * t) * 0.15) * fire + a * (0.3 + k * 0.4) * fire) * Math.min(1, t * 10) * Math.min(1, (2.5 - t) * 1.2);
+  });
+
   // one-shots
   const boom = (sec, k1, k2, low, crack) => {
     let l1 = 0, l2 = 0;
@@ -499,6 +539,48 @@ export function mixLoops(m) {
     const L = loops[id];
     L.gain.gain.setTargetAtTime(g, t, k);
     if (L.src) L.src.playbackRate.setTargetAtTime(rate, t, k);
+  }
+}
+
+// ---- the other tanks' engines -------------------------------------------------------------------
+// One voice for each of the nearest few tanks (enginesound.js picks them): its idle and drive loops
+// crossfaded by its load, quieter and duller with distance and through the hull.
+const others = new Map();
+function otherVoice(eng) {
+  const filt = ctx.createBiquadFilter(); filt.type = 'lowpass'; filt.frequency.value = 8000;
+  filt.connect(master);
+  const loop = (id) => {
+    const gain = ctx.createGain(); gain.gain.value = 0; gain.connect(filt);
+    const src = ctx.createBufferSource(); src.buffer = pick(id); src.loop = true;
+    src.connect(gain); src.start(0, Math.random() * src.buffer.duration);
+    return { gain, src };
+  };
+  return { filt, idle: loop(eng.idle), drive: loop(eng.drive), ev: {} };
+}
+/** Mix the other tanks' engines (call every frame): list from otherEngines(); [] to silence them. */
+export function mixOthers(list, inside) {
+  if (!ctx) return;
+  const t = ctx.currentTime, keep = new Set();
+  for (const { u, d, eng } of list) {
+    keep.add(u.id);
+    let o = others.get(u.id);
+    if (!o) { o = otherVoice(eng); others.set(u.id, o); }
+    const st = u.st, rpm = Math.max(st.rpm || 0, Math.min(1, Math.abs(st.speed || 0) / 12));
+    const vol = (inside ? 0.45 : 1) / (1 + Math.max(0, d - 25) / 25);
+    o.idle.gain.gain.setTargetAtTime(vol * (1 - rpm * 0.8) * 0.55, t, 0.15);
+    o.drive.gain.gain.setTargetAtTime(vol * rpm * 0.85, t, 0.15);
+    o.idle.src.playbackRate.setTargetAtTime(eng.rate * (0.92 + rpm * 0.15), t, 0.15);
+    o.drive.src.playbackRate.setTargetAtTime(eng.rate * (0.85 + rpm * 0.3), t, 0.15);
+    o.filt.frequency.setTargetAtTime(Math.min(inside ? 2200 : 16000, d > 60 ? Math.max(700, 14000 - d * 28) : 16000), t, 0.2);
+    for (const id of engineEvents(o.ev, { running: true, rpm, speed: st.speed }, t)) {
+      if (id === 'turbine_spool_up') play(eng.rev, { at: { x: st.x, y: st.y, z: st.z }, ref: 25, vol: 0.9, rate: eng.rate });
+    }
+  }
+  for (const [k, o] of others) {
+    if (keep.has(k)) continue;
+    for (const L of [o.idle, o.drive]) { L.gain.gain.setTargetAtTime(0, t, 0.12); try { L.src.stop(t + 0.7); } catch { /* already stopped */ } }
+    setTimeout(() => { try { o.filt.disconnect(); } catch { /* gone */ } }, 900);
+    others.delete(k);
   }
 }
 

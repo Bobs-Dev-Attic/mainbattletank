@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { ENGINE, engineLayers, engineEvents, gearFor } from '../src/enginesound.js';
+import { ENGINE, engineLayers, engineEvents, gearFor, otherEngines, OTHER_ENGINES, OTHER_MAX } from '../src/enginesound.js';
 import { SOUND_IDS } from '../src/sounds.js';
 
 const run = (s, frames, t0 = 0) => frames.flatMap((m, i) => engineEvents(s, { running: true, ...m }, t0 + i * 0.1, () => 0.5));
@@ -51,5 +51,26 @@ describe('engine sounds', () => {
     run(s, [{ rpm: 0.1 }, { rpm: 0.9 }]);
     expect(engineEvents(s, { running: false, rpm: 0 }, 1)).toEqual([]);
     expect(engineEvents(s, { running: true, rpm: 0.9, speed: 10 }, 2)).toEqual([]);
+  });
+});
+
+describe('the other tanks\' engines', () => {
+  const tank = (id, kind, x, z, o = {}) => ({ id, kind, alive: true, st: { x, z, rpm: 0.2, speed: 0 }, ...o });
+  it('the nearest running tanks and IFVs, not the player, a truck, a wreck or a stalled one', () => {
+    const P = tank(1, 'abrams', 0, 0);
+    const units = [P, tank(2, 'abrams', 50, 0), tank(3, 'enemyTank', 300, 0), tank(4, 'ifv', 120, 0), tank(5, 'truck', 10, 0),
+      tank(6, 'enemyTank', 20, 0, { alive: false }), tank(7, 'enemyTank', 30, 0, { st: { x: 30, z: 0, stall: 5 } }), tank(8, 'enemyTank', 900, 0)];
+    const got = otherEngines(units, P, { x: 0, z: 0 });
+    expect(got.map((o) => o.u.id)).toEqual([2, 4, 3]);
+    expect(got[0].eng.idle).toBe('ally_turbine_idle');
+    expect(got[1].eng.idle).toBe('enemy_diesel_idle');
+    expect(got[1].eng.rate).toBeGreaterThan(1);
+  });
+  it('at most a few at once', () => {
+    const units = Array.from({ length: 10 }, (_, i) => tank(i, 'enemyTank', i * 10, 0));
+    expect(otherEngines(units, null, { x: 0, z: 0 })).toHaveLength(OTHER_MAX);
+  });
+  it('every engine has its sounds', () => {
+    for (const e of Object.values(OTHER_ENGINES)) for (const id of [e.idle, e.drive, e.rev]) expect(SOUND_IDS.has(id)).toBe(true);
   });
 });
