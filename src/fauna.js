@@ -106,6 +106,7 @@ export class Fauna {
     if (!this.flushAt || this.t - this.flushAt > 1.5) {
       this.flushAt = this.t;
       play('wings_flap', { at: { x: b.x, y: b.y, z: b.z }, ref: 30, vol: 0.6, rate: 1.4 });
+      play('bird_alarm', { at: { x: b.x, y: b.y, z: b.z }, ref: 25, vol: 0.5, rate: 0.9 + rnd() * 0.2 });
     }
   }
 

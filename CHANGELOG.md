@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.117.0
+**Animal sounds.** The dogs and the other animals have more to say:
+- **Dogs** growl over their food at anyone who comes close, whine when they're frightened, and
+  howl at night, which carries further than a bark. When two of a pack bark at once, the whole
+  pack goes off together, then falls quiet for a while.
+- **Herds** drum away when they run, light and quick for deer and goats, heavy for cattle and
+  camels.
+- **Bells**: some of the goats, sheep and cows wear bells. They clank now and then as they graze,
+  quicken as the animals walk on, and jangle when they run.
+- **Boar** squeal when they're hit.
+- **Birds** chatter in alarm as a flock bursts out of the trees.
+
 ## 0.116.0
 **Footsteps.** Soldiers and civilians near you can be heard walking and running, every step
 sounding like the ground under it:

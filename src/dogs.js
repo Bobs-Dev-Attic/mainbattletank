@@ -4,6 +4,7 @@ import { makeDog, makeBeast, beastLeg } from './models.js';
 import { animateLegs } from './gait.js';
 import { groundHeight } from './terrain.js';
 import { play } from './audio.js';
+import { dogCall, packBark, gallop, bellFor, bellGap, deathCry, ANIMAL } from './animalsound.js';
 
 const rnd = Math.random, TAU = Math.PI * 2;
 const wrap = (a) => Math.atan2(Math.sin(a), Math.cos(a));
@@ -39,7 +40,7 @@ export class Dog {
       const dx = this.x - (fx ?? this.x + rnd() - 0.5), dz = this.z - (fz ?? this.z + rnd() - 0.5), l = Math.hypot(dx, dz) || 1;
       this.dest = { x: this.x + dx / l * (40 + rnd() * 30), z: this.z + dz / l * (40 + rnd() * 30) };
       this.mode = 'bolt';
-      if (rnd() < 0.5) play('dog_bark', { at: { x: this.x, y: this.y, z: this.z }, ref: 20, vol: 0.6, rate: 1.1 + rnd() * 0.3 });
+      if (rnd() < 0.5) this.voice(0.6, 1.1 + rnd() * 0.3);
     }
   }
 
@@ -48,7 +49,7 @@ export class Dog {
     if (!this.alive) return;
     this.alive = false; this.deadT = 0;
     this.side = (dir && (dir.x * Math.cos(this.heading) - dir.z * Math.sin(this.heading)) > 0) ? -1 : 1;
-    play(this.cry || 'dog_yelp', { at: { x: this.x, y: this.y, z: this.z }, ref: 15, vol: 0.8 });
+    play(deathCry(this.kind, this.cry || 'dog_yelp'), { at: { x: this.x, y: this.y, z: this.z }, ref: 15, vol: 0.8 });
     this.game.effects.blood({ x: this.x, y: this.y + 0.5, z: this.z }, dir || { x: 0, y: 1, z: 0 }, 1);
   }
 
@@ -105,8 +106,31 @@ export class Dog {
     if (this.barkT <= 0) {
       this.barkT = 4 + rnd() * 12;
       const P = g.player && g.player.st;
-      if (P && Math.hypot(P.x - this.x, P.z - this.z) < 60) play('dog_bark', { at: { x: this.x, y: this.y, z: this.z }, ref: 20, vol: 0.5, rate: 0.9 + rnd() * 0.4 });
+      const d = P ? Math.hypot(P.x - this.x, P.z - this.z) : Infinity;
+      // a bark carries to the tank close by; a howl in the night much further
+      if (d < 60 || (g.night && d < 160)) this.voice(0.5, 0.9 + rnd() * 0.4, d >= 60);
     }
+  }
+
+  /** Give voice (animalsound.js): a growl over its food at someone close, a whine when it's
+   *  frightened, a howl at night, or a bark, which sets the pack off if another's just barked.
+   *  far: only a howl will do (the tank's too far off to hear a bark). */
+  voice(vol, rate, far = false) {
+    const g = this.game, at = { x: this.x, y: this.y, z: this.z };
+    let id = dogCall({ mode: this.mode, fear: this.fear, night: g.night, near: this.mode === 'feed' ? this.nearest() : Infinity });
+    if (far && id !== 'dog_howl') return;
+    if (id === 'dog_bark') { id = packBark(this.pack, g.time || 0); if (!id) return; }
+    const R = { dog_howl: [45, 0.55], dog_pack: [30, 0.75], dog_growl: [8, 0.6], dog_whine: [8, 0.45] }[id];
+    play(id, { at, ref: R ? R[0] : 20, vol: R ? R[1] : vol, rate: id === 'dog_bark' ? rate : 0.92 + rnd() * 0.16 });
+  }
+
+  /** How far (m) to the nearest person on foot or vehicle, looking only close by. */
+  nearest() {
+    const g = this.game, R = ANIMAL.growl;
+    let best = Infinity;
+    for (const s of g.soldiers) { if (!s.alive || Math.abs(s.x - this.x) > R || Math.abs(s.z - this.z) > R) continue; best = Math.min(best, Math.hypot(s.x - this.x, s.z - this.z)); }
+    for (const u of g.units) { if (!u.alive || Math.abs(u.st.x - this.x) > R + 4 || Math.abs(u.st.z - this.z) > R + 4) continue; best = Math.min(best, Math.hypot(u.st.x - this.x, u.st.z - this.z) - 3); }
+    return best;
   }
 
   /** Watch the vehicles every few frames: one moving that will reach this dog (it's in the strip
@@ -125,7 +149,7 @@ export class Dog {
       if (along < -u.spec.length * 0.5 || along > reach || Math.abs(across) > half) continue;
       const side = across >= 0 ? 1 : -1, run = half - Math.abs(across) + 8 + rnd() * 8;
       this.dest = { x: this.x + fz * side * run + fx * 2, z: this.z - fx * side * run + fz * 2 };
-      if (this.mode !== 'bolt' && rnd() < 0.35) play('dog_bark', { at: { x: this.x, y: this.y, z: this.z }, ref: 20, vol: 0.6, rate: 1.1 + rnd() * 0.3 });
+      if (this.mode !== 'bolt' && rnd() < 0.35) this.voice(0.6, 1.1 + rnd() * 0.3);
       this.mode = 'bolt'; this.fear = Math.max(this.fear, 2.5); this.food = null;
       return;
     }
@@ -193,6 +217,7 @@ export class Beast extends Dog {
     this.sp = { ...K.sp, bolt: K.sp.bolt + rnd() * 2 };
     this.cry = K.cry; this.stock = !!K.stock;
     this.model.scale.setScalar(K.size[0] + rnd() * K.size[1]);
+    this.bell = bellFor(kind, rnd()); this.bellT = rnd() * 4; // some of the herd wear a bell
   }
 
   /** Livestock is somebody's living: a kill costs points. */
@@ -222,6 +247,7 @@ export class Beast extends Dog {
     if (!this.pack.fled || this.game.time - this.pack.fled > 4) {
       this.pack.fled = this.game.time; this.pack.from = { x: fx ?? this.x, z: fz ?? this.z };
       play(this.cry, { at: { x: this.x, y: this.y, z: this.z }, ref: 25, vol: 0.7, rate: 0.9 + rnd() * 0.25 });
+      this.hooves();
     }
   }
 
@@ -238,12 +264,26 @@ export class Beast extends Dog {
     if (B.fl2) { const gait = animateLegs(this, dt, B, s, (this.legH ??= beastLeg(this.kind))); if (gait === 1 && this.mode !== 'feed') B.head.rotation.x += Math.sin(this.gp * 2) * 0.06; }
     // a deer bounds: the whole body lifts at each stride
     if (this.K.bound && s > 5) this.model.position.y = this.y + Math.abs(Math.sin(this.ph)) * 0.35;
+    // the herd's hooves drumming as it runs; the bells clanking
+    if (this.mode === 'bolt' && s > 3 && this.game.time - (this.pack.hoofAt ?? -99) > 2.2) this.hooves();
+    if (this.bell && (this.bellT -= dt) <= 0) {
+      this.bellT = bellGap(s);
+      const cp = this.game.camera.position;
+      if ((cp.x - this.x) ** 2 + (cp.z - this.z) ** 2 < ANIMAL.bellRange ** 2) play('stock_bell', { at: { x: this.x, y: this.y + 0.8, z: this.z }, ref: 8, vol: s > 4 ? 0.45 : 0.3, rate: this.bell.rate * (0.95 + rnd() * 0.1) });
+    }
     this.gruntT -= dt;
     if ((this.kind === 'boar' || this.K.call) && this.gruntT <= 0) {
       this.gruntT = (this.K.call || 6) + rnd() * 18;
       const cp = this.game.camera.position;
       if ((cp.x - this.x) ** 2 + (cp.z - this.z) ** 2 < 60 * 60) play(this.cry, { at: { x: this.x, y: this.y, z: this.z }, ref: 10, vol: 0.4, rate: 0.85 + rnd() * 0.3 });
     }
+  }
+
+  /** The herd's hooves as it runs, from this one (once every couple of seconds for the herd). */
+  hooves() {
+    const h = gallop(this.kind), cp = this.game.camera.position;
+    this.pack.hoofAt = this.game.time;
+    if (h && (cp.x - this.x) ** 2 + (cp.z - this.z) ** 2 < 180 * 180) play(h.id, { at: { x: this.x, y: this.y, z: this.z }, ref: 20, vol: h.vol, rate: h.rate * (0.95 + rnd() * 0.1) });
   }
 
   think() {
