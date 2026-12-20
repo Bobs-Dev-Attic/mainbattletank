@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.101.1
+**No more floating bodies.** A gunman killed on a rooftop used to stay hanging in mid-air when
+the building came down under him. Now the body goes down with the building: it drops into the
+rubble when the house collapses or its roof falls in, falls through when a shell knocks a hole
+in the roof beneath it, and sinks with what's left when the top of the house crumbles away.
+
 ## 0.101.0
 **Big buildings in Mogadishu.** The city now has a skyline:
 - **The stadium.** The run on 4 October ends at a stadium you can drive into, instead of at an

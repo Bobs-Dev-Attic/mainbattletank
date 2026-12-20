@@ -1833,7 +1833,7 @@ export class Game {
   /** A roof falls in: whoever's on it falls with it, in a cloud of dust. */
   roofFalls(H) {
     const b = H.b;
-    for (const sd of this.soldiers) if (sd.alive && sd.perch && sd.perch.b === b) sd.fallFromRoof();
+    for (const sd of this.soldiers) if (sd.perch && sd.perch.b === b) sd.fallFromRoof(); // the dead too
     for (let i = 0; i < 12; i++) this.effects.dust(b.x + (Math.random() - 0.5) * b.hw * 2, b.y + b.h * (0.3 + Math.random() * 0.7), b.z + (Math.random() - 0.5) * b.hd * 2, (Math.random() - 0.5) * 2, (Math.random() - 0.5) * 2, 2);
     play('collapse', { at: new THREE.Vector3(b.x, b.y + b.h / 2, b.z), ref: 45, vol: 0.8 });
   }
@@ -1841,7 +1841,7 @@ export class Game {
   /** A slab of roof is knocked through: whoever stood on it drops. */
   roofHole(H, pc) {
     for (const sd of this.soldiers) {
-      if (!sd.alive || !sd.perch || sd.perch.b !== H.b) continue;
+      if (!sd.perch || sd.perch.b !== H.b) continue; // the dead drop through too
       if (Math.abs(sd.x - pc.p.x) < pc.w / 2 + 0.4 && Math.abs(sd.z - pc.p.z) < Math.max(pc.w, pc.t) / 2 + 0.4) sd.fallFromRoof();
     }
   }

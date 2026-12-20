@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { poseFor, POSE_KEYS, bodyPoint, coverBehindBox, coverBehindRound, segSeg } from '../src/infantry.js';
+import { poseFor, POSE_KEYS, bodyPoint, coverBehindBox, coverBehindRound, segSeg, Soldier } from '../src/infantry.js';
 
 const STATES = ['stand', 'aim', 'kneelAim', 'crouch', 'walk', 'run', 'crouchRun', 'prone', 'proneHide', 'crawl',
   'woundedCrawl', 'woundedLie', 'jump', 'dive', 'flail', 'buckle', 'down', 'dead'];
@@ -115,5 +115,38 @@ describe('the dead', () => {
       return hi - lo;
     };
     expect(swing(true)).toBeLessThan(swing(false) * 0.3);
+  });
+});
+
+describe('the dead on a roof', () => {
+  // a body lying on a flat roof, without the rest of the soldier (only what deadUpdate touches)
+  const body = (b) => {
+    const s = Object.create(Soldier.prototype);
+    Object.assign(s, { game: { effects: { mark() {} } }, alive: false, state: 'dead', blend: 0, deadT: 0, sink: 0, stained: true, flinch: 0, x: b.x, y: b.y + b.h + 0.05, z: b.z, heading: 0, perch: { b, y: b.y + b.h + 0.05 } });
+    s.launched = null;
+    s.launch = (kind) => { s.launched = kind; };
+    s.setState = (st) => { s.state = st; };
+    return s;
+  };
+  const house = () => ({ x: 0, z: 0, hw: 4, hd: 4, rot: 0, y: 0, h: 6, alive: true });
+  it('stays put while the roof holds', () => {
+    const b = house(), s = body(b);
+    s.deadUpdate(0.1);
+    expect(s.y).toBeCloseTo(6.05);
+    expect(s.perch).not.toBe(null);
+  });
+  it('goes down with the house when it falls', () => {
+    const b = house(), s = body(b);
+    b.alive = false;
+    s.deadUpdate(0.1);
+    expect(s.perch).toBe(null);
+    expect(s.launched).toBe('thrown');
+    expect(s.state).toBe('dead');
+  });
+  it('sinks with the top of the house when it crumbles', () => {
+    const b = house(), s = body(b);
+    b.crumbled = true;
+    for (let i = 0; i < 30; i++) s.deadUpdate(0.1);
+    expect(s.y).toBeCloseTo(6.05 - 6 * 0.28);
   });
 });
