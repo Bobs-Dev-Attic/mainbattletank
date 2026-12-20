@@ -4,7 +4,7 @@ Every sound in the game is synthesized as a placeholder until a recording replac
 one, put a file named after its id in `public/sfx/`: `main_gun.mp3` (or `.ogg`, `.wav`, `.flac`,
 `.m4a`). For variety, give several takes as `main_gun_01.mp3`, `main_gun_02.mp3`…: each time the
 sound plays, one is picked at random. Rebuild (or restart `npm run dev`) and the game uses them;
-the menu says how many of the 675 sounds are recordings.
+the menu says how many of the 683 sounds are recordings.
 
 Making them in ComfyUI: the prompts below are starting points for a text-to-audio model (Stable
 Audio Open, for instance). Tips:
@@ -407,6 +407,14 @@ is still what plays for the old use, but the new weapon only sounds like it unti
 | `dust_devil` | 0.38.1 | nothing | ✅ recorded |
 | `barrier_hit` | 0.38.1 | `crush` | ✅ recorded |
 | `repair_work` | 0.38.1 | nothing | ✅ recorded |
+| `engine_start_cold` | 0.107.0 | nothing | needs a recording |
+| `turbine_surge` | 0.107.0 | nothing | needs a recording |
+| `turbine_strain` | 0.107.0 | nothing | needs a recording |
+| `turbine_wrecked` | 0.107.0 | nothing | needs a recording |
+| `turbine_rough` | 0.107.0 | nothing | needs a recording |
+| `transmission_shift` | 0.107.0 | nothing | needs a recording |
+| `turbine_spool_down` | 0.107.0 | nothing | needs a recording |
+| `turbine_spool_up` | 0.107.0 | nothing | needs a recording |
 | `engine_stall` | 0.38.1 | nothing | ✅ recorded |
 | `train_derail` | 0.93.0 | nothing | ✅ recorded |
 | `bucket_splash` | 0.95.0 | nothing | ✅ recorded |
@@ -752,6 +760,14 @@ is still what plays for the old use, but the new weapon only sounds like it unti
 | `bucket_splash` | one-shot | 1.5 s | ✅ bucket_splash_01.mp3, bucket_splash_02.mp3, bucket_splash_03.mp3, bucket_splash_04.mp3, bucket_splash_05.mp3 | a bucket of water thrown hard onto a burning wall: a slosh and splash, then a loud hiss of steam, outdoors, close |
 | `train_derail` | one-shot | 9 s | ✅ train_derail_01.mp3, train_derail_02.mp3, train_derail_03.mp3, train_derail_04.mp3, train_derail_05.mp3 | a freight train derailing at speed: a shriek of steel wheels and brakes, then a long grinding crash of heavy wagons ploughing into the ground and slamming into each other, steel tearing and crumpling, ballast spraying, slowing to a groaning stop, outdoors, huge and close |
 | `engine_stall` | one-shot | 3 s | ✅ engine_stall_01.mp3, engine_stall_02.mp3, engine_stall_03.mp3, engine_stall_04.mp3, engine_stall_05.mp3 | M1 Abrams gas turbine engine dying: the jet whine falling away in pitch with a coughing sputter, a last clank, then silence and a metallic tick as it cools, outdoors, close |
+| `turbine_spool_up` | one-shot | 3 s | placeholder | M1 Abrams gas turbine accelerating hard from idle: the jet whine rising steeply in pitch, a deepening exhaust roar building under it, the tank starting to move, outdoors, close |
+| `turbine_spool_down` | one-shot | 3 s | placeholder | M1 Abrams gas turbine throttling back from full power: the jet whine falling away in pitch, the exhaust roar sighing down to a steady idle, outdoors, close |
+| `transmission_shift` | one-shot | 1 s | placeholder | a heavy tank automatic transmission changing gear under a running gas turbine: a dull mechanical clunk, a brief dip and recovery in the turbine whine, outdoors, close |
+| `turbine_rough` | loop | 8 s | placeholder | a damaged M1 Abrams gas turbine running rough: an uneven surging jet whine that wavers up and down, stuttering and sputtering, a loose panel rattling, outdoors, close, seamless loop |
+| `turbine_wrecked` | loop | 8 s | placeholder | a badly damaged tank gas turbine barely running: a grinding failing bearing screeching, metal scraping and rattling, a wheezing labouring whine, intermittent hissing, outdoors, close, seamless loop |
+| `turbine_strain` | loop | 8 s | placeholder | a tank gas turbine labouring and overheating: a strained high-pitched whine, a droning roar, ticking hot metal and a hissing cooling fan, outdoors, close, seamless loop |
+| `turbine_surge` | one-shot | 1.5 s | placeholder | a damaged gas turbine engine surging: a sharp compressor stall bang and cough, a burst of exhaust, the whine dipping then recovering, outdoors, close |
+| `engine_start_cold` | one-shot | 7 s | placeholder | a frozen M1 Abrams gas turbine struggling to start in deep cold: the starter whirring and labouring, a failed light-off, then a cough and the jet whine finally spooling up to idle, outdoors, close |
 | `repair_work` | one-shot | 2 s | ✅ repair_work_01.mp3, repair_work_02.mp3, repair_work_03.mp3, repair_work_04.mp3, repair_work_05.mp3 | two soldiers repairing a tank in the field: a hammer ringing on steel, a wrench ratcheting, a short burst of cutting torch hiss, grunts of effort, outdoors |
 | `barrier_hit` | one-shot | 1.5 s | ✅ barrier_hit_01.mp3, barrier_hit_02.mp3, barrier_hit_03.mp3, barrier_hit_04.mp3, barrier_hit_05.mp3 | a heavy tank running into a concrete anti-tank barrier: a deep dull concrete thud, steel hull groan, a scrape and a shower of gravel, close |
 | `dust_devil` | one-shot | 8 s | ✅ dust_devil_01.mp3, dust_devil_02.mp3, dust_devil_03.mp3, dust_devil_04.mp3, dust_devil_05.mp3 | a dust devil passing in a desert: a rising and falling hollow whirl of wind with hissing sand and the rattle of small debris, outdoors, no voices |

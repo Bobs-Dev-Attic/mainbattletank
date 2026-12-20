@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.107.0
+**The turbine has moods.** The engine now sounds like what it's doing and what it's been
+through:
+- **Accelerating and decelerating:** floor it and the turbine spools up with a rising whine
+  and roar. Let off and it sighs back down to idle.
+- **Gear changes:** a dull clunk from the transmission as you pick up speed or slow down.
+- **Running rough:** past about a third damage, the engine surges, stutters and rattles. Badly
+  hit, it grinds and screeches, and now and then coughs with a sharp compressor bang.
+- **Straining:** a damaged engine labouring in great heat or deep cold drones and ticks before
+  it overheats or freezes.
+- **Cold start:** a frozen engine cranks and coughs before it finally catches.
+- A stalled engine is now silent until it restarts, rather than idling on.
+
 ## 0.106.3
 - The status panel at the top left is narrower: the time, temperature, humidity and morale line
   now wraps onto two short lines, and the ammunition box fits its contents. The panel went from

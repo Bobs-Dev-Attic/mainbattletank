@@ -647,7 +647,7 @@ export class Game {
       u.strain = u.strain || 0;
       if (st.stall > 0) {
         st.stall -= dt; u.strain = Math.max(0, u.strain - dt * 0.06);
-        if (st.stall <= 0) { st.stall = 0; if (u === this.player) { this.radioCall('DRIVER: ENGINE IS BACK. WE ARE MOVING.', 'vo_engine_back'); play('engine_start', { vol: 0.7 }); } }
+        if (st.stall <= 0) { st.stall = 0; if (u === this.player) { this.radioCall('DRIVER: ENGINE IS BACK. WE ARE MOVING.', 'vo_engine_back'); play(C.temp <= -2 ? 'engine_start_cold' : 'engine_start', { vol: 0.7 }); } }
         continue;
       }
       const moving = Math.abs(st.speed) > 1;
@@ -906,7 +906,7 @@ export class Game {
     // sound
     const inside = c.view === 'inside' && c.station !== 'squad' && c.station !== 'loader';
     setListener(this.camera.position.x, this.camera.position.y, this.camera.position.z, inside);
-    mixLoops({ running: P.alive, rpm: st.rpm, speed: st.speed, slew: st.turretSlew, inside, open: c.station === 'loader' || c.view === 'outside', rain: this.precip.level, snowy: this.weather && this.weather.snow ? 1 : 0 });
+    mixLoops({ running: P.alive && !(st.stall > 0), dmg: 1 - P.hp / P.maxHp, strain: P.strain || 0, rpm: st.rpm, speed: st.speed, slew: st.turretSlew, inside, open: c.station === 'loader' || c.view === 'outside', rain: this.precip.level, snowy: this.weather && this.weather.snow ? 1 : 0 });
     this.hud.update(dt, inp);
     this.render();
   }

@@ -312,7 +312,7 @@ function drawShowcase(dt) {
   game.effects.update(dt, game.camera.position);
   world.update(cam, s);
   setListener(cam.position.x, cam.position.y, cam.position.z, false);
-  mixLoops({ running: true, rpm: s.rpm * 0.6, speed: s.speed, slew: s.turretSlew, inside: false, open: true });
+  mixLoops({ running: true, rpm: s.rpm * 0.6, speed: s.speed, slew: s.turretSlew, inside: false, open: true, events: false });
 }
 
 // --- Android ---------------------------------------------------------------------------------
