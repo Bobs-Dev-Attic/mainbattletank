@@ -1,5 +1,26 @@
 # Changelog
 
+## 0.103.0
+**Big buildings come apart piece by piece.** Mogadishu's office blocks, the multi-storey car park
+and the stadium stands no longer collapse all at once. They break up in stages:
+- **Sections.** Each big building is made of sections: bays side by side, a storey or two high
+  (a deck of the car park, a tier of a stand). A shell wears down the section it hits, and the
+  sections next to it a little.
+- **Pieces and parts.** A section that's shot through shatters where it stands. Concrete chunks
+  and dust fly, and you'll see the parts of the building come out with them: floor slabs,
+  columns, beams, rebar, window frames, air conditioners and desks from the offices, water tanks
+  off the roof, deck barriers and stripped cars from the car park, terrace steps, seats and roof
+  sheeting from the stadium. A heap of rubble is left below.
+- **What it held up comes down.** The sections above lose their support and drop one after
+  another, each falling whole and tipping as it goes, then breaking up on the ground. Anyone
+  underneath is crushed, and gunmen on the roof fall with it. Knock out a bay's ground floor and
+  the whole bay comes down, leaving the rest of the building standing round the gap.
+- **Bring it all down.** Once less than a third of a building is left standing, the rest gives
+  way.
+- **Ramming.** A tank can't plough through an office block any more. It's stopped by the wall,
+  but ramming a ground-floor section at speed breaks it in, and then you can drive through
+  where it's down. AI tanks route round big buildings.
+
 ## 0.102.0
 **Mind the gun.** The gun reaches about 7 m out past the front of the tank, and the turret's back
 end (the bustle) 3.5 m behind the turret. Both now hit buildings:

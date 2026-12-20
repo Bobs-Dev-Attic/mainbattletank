@@ -60,6 +60,7 @@ import { Support } from './support.js';
 import { BombCam } from './bombcam.js';
 import { KillCam } from './killcam.js';
 import { TurretClash } from './turretclash.js';
+import { BigBreak } from './bigbreak.js';
 import { Flyover } from './flyover.js';
 import { Hud } from './hud.js';
 import { MISSIONS } from './missions.js';
@@ -143,6 +144,7 @@ export class Game {
     this.bombcam = new BombCam(this);
     this.killcam = new KillCam(this);
     this.clash = new TurretClash(this);
+    this.bigbreak = new BigBreak(this);
     this.killcam.onHit = () => play('killcam_impact', { vol: 1.6 });
     this.flyover = new Flyover(this);
     this.running = false; this.paused = false; this.ended = false;
@@ -546,7 +548,7 @@ export class Game {
     if (this.world.streets) this.world.streets.power.attach(this);
     for (const f of this.world.fires) this.effects.fireSource(f.x, f.y, f.z, f.size, f.smoke);
     // each mission's own state starts afresh
-    this.civAt = {}; this.dangers = []; this.killcam.clear();
+    this.civAt = {}; this.dangers = []; this.killcam.clear(); this.bigbreak.clear();
     for (const k of ['wave', 'waveI', 'waveT', 'waveList', 'pushed', 'lineAwake', 'halted', 'wps', 'wpI', 'site', 'trucks', 'road', 'timeLimit']) this[k] = undefined;
     // the bridges whole again before the mission sets its scene (it may start with one down)
     this.bridgefx.reset();
@@ -837,6 +839,7 @@ export class Game {
     this.collisions(dt);
     this.combat.update(dt);
     this.updateTossed(dt);
+    this.bigbreak.update(dt);
     // the loader
     if (c.loadT > 0 && P.alive) {
       c.loadT -= dt;
@@ -1718,6 +1721,14 @@ export class Game {
       else this.effects.bricksFrom(P, new THREE.Color(b.color), 1, 3, null, 0);
       return;
     }
+    if (b.sections) {
+      // a big building: it comes apart a section at a time (bigbreak.js)
+      if (hole) holeIn(b, P, hole);
+      this.bigbreak.damage(b, dmg, P, hole);
+      scorch(b, 1 - Math.max(0, b.hp) / b.hp0);
+      if (dmg > 20) this.chips(P, new THREE.Color(b.color), Math.min(14, 3 + dmg / 40), 0.12 + Math.min(0.25, dmg / 2000));
+      return;
+    }
     if (this.phys && b.plan && !b.tower && (hole || dmg >= 60 || b.hp <= dmg)) {
       // a house: a shell and it's built from its parts, and the parts round the hit fly
       b.hp -= dmg;
@@ -1886,6 +1897,7 @@ export class Game {
   }
 
   knockDown(b, P) {
+    if (b.sections) { this.bigbreak.fell(b, P); return; }
     if (b.wall && this.phys) { this.wallBreak(b, P, 200); return; }
     if (this.phys && b.plan && !b.tower) {
       if (b.house) { this.houseDown(b, P || new THREE.Vector3(b.x, b.y + 2, b.z)); return; }
@@ -2084,6 +2096,15 @@ export class Game {
           this.effects.clearMarks(b);
           A.speed *= 0.85;
           if (a === this.player) { this.crew.shake = 0.7; play('crush', { vol: 0.9 }); }
+        } else if (b.sections && this.bigbreak.ram(a, b, A.speed)) {
+          // a big building: through where it's down (or where the hull has just broken in)
+          if (a === this.player && Math.abs(A.speed) > 1.5) { this.crew.shake = 0.6; play('crush', { vol: 0.8 }); }
+        } else if (b.sections) {
+          const back = Math.sign(A.speed) || 1;
+          A.x -= Math.sin(A.heading) * back * Math.max(0.3, Math.abs(A.speed) * dt * 1.5);
+          A.z -= Math.cos(A.heading) * back * Math.max(0.3, Math.abs(A.speed) * dt * 1.5);
+          if (a === this.player && Math.abs(A.speed) > 2) { this.crew.shake = 0.7; play('barrier_hit', { vol: 0.8 }); }
+          A.speed *= -0.2;
         } else if (((a.kind === 'abrams' || a.kind === 'enemyTank') && Math.abs(A.speed) > 2.2 && !b.tower) || (b.wall && Math.abs(A.speed) > 3)) {
           this.knockDown(b, new THREE.Vector3(A.x, A.y + 2, A.z));
           A.speed *= 0.6;
