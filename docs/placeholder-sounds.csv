@@ -1,4 +1,5 @@
 Id,Kind,Seconds,Prompt
 killcam_rewind,one-shot,1.6,"a cinematic rewind effect for an instant replay: a fast reversed whoosh that sweeps down in pitch, tape-spool chatter and a soft low thump as it stops, clean, no music"
 killcam_impact,one-shot,3,"a slow-motion tank round strike for a replay: a deep stretched boom, pitched down and drawn out, a ringing metallic hit and a long low rumble tailing off, cinematic, no music"
+turret_strike,one-shot,1.4,"a tank turret or gun barrel swinging into a brick and concrete wall: a heavy dull thud of steel on masonry, a hollow ring of the steel, cracking plaster and bricks and grit pattering down, outdoors, close"
 cookoff_pop,one-shot,1.5,"ammunition cooking off inside a burning tank wreck: a sharp muffled bang, a rattle of smaller cracks and a whoosh of flame, metal ringing, heard from 50 metres"

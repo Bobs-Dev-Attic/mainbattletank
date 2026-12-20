@@ -59,6 +59,7 @@ import { climateOf, moraleBase, moraleSlack } from './climate.js';
 import { Support } from './support.js';
 import { BombCam } from './bombcam.js';
 import { KillCam } from './killcam.js';
+import { TurretClash } from './turretclash.js';
 import { Flyover } from './flyover.js';
 import { Hud } from './hud.js';
 import { MISSIONS } from './missions.js';
@@ -141,6 +142,7 @@ export class Game {
     this.avlbs = new Avlbs(this);
     this.bombcam = new BombCam(this);
     this.killcam = new KillCam(this);
+    this.clash = new TurretClash(this);
     this.killcam.onHit = () => play('killcam_impact', { vol: 1.6 });
     this.flyover = new Flyover(this);
     this.running = false; this.paused = false; this.ended = false;
@@ -1189,7 +1191,7 @@ export class Game {
     const big = a.size >= 85;
     // a wingman opening up (main gun or coax) calls it on the platoon radio, and his target is marked
     if (!mine && u.side === 'blue' && this.squad && u.ai && u.ai.target && this.squad.members.includes(u)) this.squad.engaging(u, u.ai.target);
-    const spread = big ? (mine ? 0.00012 : 0.0003) : 0.002;
+    const spread = (big ? (mine ? 0.00012 : 0.0003) : 0.002) + (big ? u.gunBent || 0 : 0); // a tube knocked out of true throws wide
     const r = this.combat.fire(u, key, p, d, spread);
     if (mine) r.counts = true;
     if (big) {
@@ -1346,6 +1348,43 @@ export class Game {
     // a real blow knocks pieces off: skirts, stowage, lights, hatches, a truck's doors and bed sides
     if (dmg > 3) this.breakVehicle(u, info && info.p ? info.p : new THREE.Vector3(u.st.x, u.st.y + 1.2, u.st.z), dmg);
     if (u.hp <= 0) this.destroy(u, by, info);
+  }
+
+  /** The gun tube or the turret bustle (part) strikes building b at P, moving at v m/s
+   *  (turretclash.js): the wall is knocked in, the tank takes its share. */
+  turretStrike(u, b, pt, part, v) {
+    const P = new THREE.Vector3(pt.x, pt.y, pt.z), gun = part === 'gun', k = Math.min(1, v / 4);
+    const mine = u === this.player;
+    // the building: a 60-tonne turret swinging round is a battering ram; the tube punches holes
+    const dmg = (gun ? 7 : 12) * v;
+    if (b.alive) this.damageBuilding(b, dmg, P, v > 1.2 ? (gun ? 0.35 : 0.6) * k : 0);
+    else if (b.house && this.phys) {
+      // a house already in its parts: the blow knocks the bricks round it loose
+      this.phys.blast(P, 0.5 + 0.5 * k, 2 + 4 * k);
+      b.hp -= dmg;
+      if (b.hp <= 0) this.houseDown(b, P);
+    }
+    this.chips(P, new THREE.Color(b.color || '#b0a590'), 3 + Math.round(5 * k), 0.08 + 0.1 * k, 3 + v);
+    this.effects.dust(P.x, P.y, P.z, 0, 0, 1 + k);
+    if (v > 1) this.effects.sparks(P, { x: 0, y: 1, z: 0 }, 3 + Math.round(4 * k));
+    play('turret_strike', { at: P, ref: 30, vol: 0.4 + 0.6 * k });
+    // the tank: a scrape never kills it, but it costs
+    u.hp = Math.max(1, u.hp - (gun ? 0.6 : 1.2) * v);
+    if (mine) { this.crew.shake = Math.max(this.crew.shake, 0.25 + 0.4 * k); u.st.shake = Math.max(u.st.shake || 0, 0.3 * k); }
+    const now = this.time;
+    const tell = (text, id) => { if (mine && now - (this.clashSaid || -99) > 5) { this.clashSaid = now; this.report(text, id); } };
+    if (gun) {
+      // the tube knocked out of true: the rounds go wide until it's seen to at a supply point
+      const was = u.gunBent || 0;
+      u.gunBent = Math.min(0.0016, was + 0.00012 * v);
+      if (u.gunBent >= 0.0006 && was < 0.0006) tell('GUNNER: THE GUN HIT THE WALL! TUBE IS OUT OF TRUE!', 'vo_gun_struck');
+      else tell('DRIVER: WATCH THE GUN!', 'vo_watch_gun');
+    } else {
+      // stowage torn off the rack; a hard knock strains the turret drive
+      this.breakVehicle(u, P, 6 + 8 * v);
+      if (v > 2.5 && Math.random() < 0.35 && u.spec.turretRate > 0.4) { u.spec = { ...u.spec, turretRate: 0.3 }; tell('GUNNER: TURRET DRIVE DAMAGED!', 'vo_turret_damaged'); }
+      else tell('LOADER: BUSTLE HIT THE WALL!', 'vo_bustle_hit');
+    }
   }
 
   /** Knock pieces off a vehicle near the world point P: more of them the harder the blow against
@@ -2009,6 +2048,8 @@ export class Game {
     const us = this.units;
     for (let i = 0; i < us.length; i++) {
       const a = us[i], A = a.st;
+      // the gun tube and the turret bustle against buildings (turretclash.js)
+      if (a.kind === 'abrams' || a.kind === 'enemyTank') this.clash.update(a, dt);
       // buildings: tanks drive through them, the rest are stopped
       const b = hitBuilding(this.world.buildings, A.x, A.z, a.spec.width * 0.5);
       if (!b && this.phys && a.kind !== 'abrams' && a.kind !== 'enemyTank' && Math.abs(A.speed) > 0.05) {

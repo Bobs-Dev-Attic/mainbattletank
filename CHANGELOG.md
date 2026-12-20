@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.102.0
+**Mind the gun.** The gun reaches about 7 m out past the front of the tank, and the turret's back
+end (the bustle) 3.5 m behind the turret. Both now hit buildings:
+- **Traverse into a wall** and the turret stops against it. Keep pushing and the turret drive
+  grinds on, knocking the wall in bit by bit until it gives way. You can always traverse back
+  out the way you came.
+- **The building takes the blow.** Plaster and bricks fly, holes are punched in, and a house you
+  keep hitting comes down in the end.
+- **The tank takes it too.** A gun that hits a wall is knocked out of true: your rounds go wider
+  until the tube is checked at a supply point. A bustle swung into a wall tears stowage off the
+  rack, and a hard knock can damage the turret drive. The crew call it out: "WATCH THE GUN!",
+  "BUSTLE HIT THE WALL!"
+- Enemy tanks follow the same rules.
+
 ## 0.101.2
 **Falls hurt, and more so for the wounded.** How badly a soldier is hurt by a fall now depends on
 how far he drops: a stumble does nothing, a fall from one storey leaves him hurt and limping, and
