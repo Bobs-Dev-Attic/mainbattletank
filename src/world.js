@@ -15,6 +15,7 @@ import { THEATRES, WEATHER } from './theatres.js';
 import { TreeFx, TREE_MAT } from './treefx.js';
 import { buildCity, cityClutter, buildVillage, forest, river, lakes, riverLevel, RIVER_HALF, streams, nearStream, sea, wallSet, setWall, bridgeModels } from './city.js';
 import { cityLandmarks } from './landmarks.js';
+import { resetSections } from './bigbreak.js';
 
 const seeded = (seed) => { let s = seed; return () => ((s = Math.imul(s ^ (s >>> 15), 2246822507) + 0x9e3779b9 | 0) >>> 0) / 4294967296; };
 let rnd = seeded(12345);
@@ -476,7 +477,7 @@ export function createWorld(renderer, quality, theatre = 'desert') {
       if (p.state !== 'ok') setProp(p, 'ok');
       if (p.burnt) { p.burnt = false; p.mesh.setColorAt(p.i, new THREE.Color(1, 1, 1)); p.mesh.instanceColor.needsUpdate = true; }
     }
-    for (const b of buildings) resetDamage(scene, b);
+    for (const b of buildings) { resetDamage(scene, b); resetSections(b); }
   }
   for (const b of buildings) b.hp0 = b.hp;
   const treefx = new TreeFx({ scene, setProp, propsNear, burn }, rnd);

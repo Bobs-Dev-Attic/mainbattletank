@@ -92,7 +92,7 @@ export class Pather {
       let worst = 1;
       for (const b of w.buildings.near ? w.buildings.near(x, z, r) : w.buildings) {
         if (!b.alive || !inFootprint(b, x, z, r)) continue;
-        if (b.barrier || b.tower) return Infinity;
+        if (b.barrier || b.tower || b.big) return Infinity; // nor through an office block or the stadium
         worst = Math.max(worst, b.wall ? PATH.wall : PATH.house);
       }
       if (worst > 1) return worst;

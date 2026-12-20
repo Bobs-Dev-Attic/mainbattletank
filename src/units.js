@@ -324,7 +324,7 @@ export class Unit {
     const g = this.game, w = g.world, tank = this.kind === 'abrams' || this.kind === 'enemyTank';
     if (this.side === 'blue' && g.mines && g.mines.blocked(x, z, r)) return true; // the platoon knows the minefields
     const b = hitBuilding(w.buildings, x, z, r);
-    if (b && (b.barrier || !tank || this.side === 'blue')) return true;
+    if (b && (b.barrier || b.big || !tank || this.side === 'blue')) return true;
     if (!tank && g.phys && g.phys.solidAt(x, z, r, { vehicle: true })) return true;
     for (const p of w.propsNear(x, z, r + 3)) {
       if (p.kind !== 'rock' || !p.solid || p.state === 'flat') continue;
