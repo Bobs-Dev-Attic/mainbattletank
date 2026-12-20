@@ -125,6 +125,14 @@ function makeSynth() {
   a = 0;
   synth.crawl_rustle = render(0.8, (t) => { a = a * 0.5 + noise() * 0.5; return a * 0.3 * Math.sin(Math.PI * t / 0.8); });
   synth.kit_rattle = render(0.6, (t) => { let v = 0; for (const [o, f] of [[0.02, 2300], [0.09, 3100], [0.15, 1800], [0.24, 2700]]) { const u = t - o; if (u > 0) v += Math.sin(TAU * f * u) * Math.exp(-u * 70) * 0.25 + noise() * Math.exp(-u * 120) * 0.2; } return v; });
+  synth.dog_growl = render(1.5, (t) => { a = a * 0.9 + noise() * 0.1; return (Math.sign(Math.sin(TAU * (88 + Math.sin(t * 23) * 9) * t)) * 0.18 + a * 1.4) * (0.6 + 0.4 * Math.sin(t * 17)) * Math.min(1, t * 5, (1.5 - t) * 5); });
+  synth.dog_whine = render(1.2, (t) => { const w = (u) => (u > 0 && u < 0.45 ? Math.sin(TAU * (1100 + Math.sin(u * 14) * 180) * u) * 0.28 * Math.sin(Math.PI * u / 0.45) : 0); return w(t) + w(t - 0.6) * 0.8; });
+  synth.dog_howl = render(3, (t) => Math.sin(TAU * (520 + 180 * Math.sin(Math.PI * t / 3) + Math.sin(t * 30) * 8) * t) * 0.3 * Math.sin(Math.PI * t / 3));
+  synth.dog_pack = render(2.5, (t) => { let v = 0; for (const [o, f] of [[0, 520], [0.13, 640], [0.3, 470], [0.45, 600], [0.7, 540], [0.86, 680], [1.1, 500], [1.32, 620], [1.6, 560], [1.85, 650]]) { const u = t - o; if (u > 0 && u < 0.15) v += (Math.sin(TAU * (f - u * 900) * u) * 0.35 + noise() * 0.15) * Math.sin(Math.PI * u / 0.15); } return v; });
+  synth.herd_hooves = render(2.5, (t) => { let v = 0; for (let k = 0; k < 24; k++) { const u = t - k * 0.1 - (k % 3) * 0.031; if (u > 0) v += Math.exp(-u * 40) * (Math.sin(TAU * 140 * u) * 0.4 + noise() * 0.3); } return v * 0.6 * Math.sin(Math.PI * t / 2.5); });
+  synth.stock_bell = render(1.2, (t) => (Math.sin(TAU * 820 * t) * 0.3 + Math.sin(TAU * 1370 * t) * 0.18 + Math.sin(TAU * 2210 * t) * 0.1 + noise() * 0.2 * Math.exp(-t * 80)) * Math.exp(-t * 6));
+  synth.boar_squeal = render(1, (t) => (t < 0.8 ? (Math.sign(Math.sin(TAU * (1500 - t * 600 + Math.sin(t * 50) * 80) * t)) * 0.2 + noise() * 0.1) * Math.sin(Math.PI * t / 0.8) : 0));
+  synth.bird_alarm = render(1.5, (t) => { let v = 0; for (let k = 0; k < 14; k++) { const u = t - k * 0.09 - (k % 2) * 0.03; if (u > 0 && u < 0.05) v += Math.sin(TAU * (3400 + (k % 4) * 350 - u * 8000) * u) * 0.25 * Math.sin(Math.PI * u / 0.05); } return v + noise() * 0.06 * Math.exp(-t * 3); });
   synth.turret_traverse = render(L, (t) => Math.sin(TAU * cyc(410) * t) * 0.18 + Math.sin(TAU * cyc(820) * t) * 0.08 + Math.sin(TAU * cyc(1230) * t) * 0.04 + noise() * 0.05);
   a = 0;
   synth.interior_hum = render(L, (t) => { a = a * 0.97 + noise() * 0.03; return Math.sin(TAU * 120 * t) * 0.12 + Math.sin(TAU * 240 * t) * 0.05 + a * 1.4; });
@@ -793,6 +801,11 @@ export const listenerAt = () => lis;
  * Play a sound. o: { vol, rate, at: {x,y,z} (a place in the world), ref (m at which it's at full
  * volume), near (no travel delay) }.
  */
+let tally = null;
+/** Count the one-shots played from now (for checking): returns the counts, kept up to date; off
+ *  with false. */
+export function tallyPlays(on = true) { tally = on ? {} : null; return tally; }
+
 export function play(id, o = {}) {
   if (!ctx || ctx.state !== 'running') return;
   const R = resolve(id);
@@ -812,6 +825,7 @@ export function play(id, o = {}) {
     cut = Math.min(cut, H.cut); vol *= H.vol;
   }
   if (o.cut) cut = Math.min(cut, o.cut);
+  if (tally) tally[id] = (tally[id] || 0) + 1;
   const s = ctx.createBufferSource();
   s.buffer = buf;
   s.playbackRate.value = (o.rate ?? 1) * R.rate * (0.96 + Math.random() * 0.08);

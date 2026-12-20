@@ -1,0 +1,75 @@
+// The animals' voices, beyond a single bark or bleat: a dog growling over its meal at whoever
+// comes close, whining when it's frightened, howling in the dark; a pack going off all together;
+// the drum of a herd's hooves as it runs (light and quick for deer and goats, heavy for cattle
+// and camels); the bells on the goats, sheep and cows, clanking as they graze and jangling as they
+// run; a boar's squeal when it's hit; a flock's alarm chatter as it bursts from the trees. Pure, so
+// it can be tested without audio.
+
+export const ANIMAL = {
+  growl: 9, // m: someone on foot or a vehicle this close to a feeding dog gets growled at
+  chorus: 1.5, // s: a second dog of the pack barking within this of the first sets them all off
+  hush: 6, // s: and then the pack's quiet a while
+  bellRange: 70, // m: bells further from the ear than this aren't played
+};
+
+// a herd's running hooves: how quick (rate) and how loud, by kind
+const GALLOP = {
+  deer: { rate: 1.2, vol: 0.55 },
+  boar: { rate: 1.05, vol: 0.5 },
+  goat: { rate: 1.25, vol: 0.45 },
+  sheep: { rate: 1.1, vol: 0.5 },
+  cow: { rate: 0.75, vol: 0.75 },
+  camel: { rate: 0.8, vol: 0.7 },
+};
+
+// the bells: who wears them (the share of the herd) and their pitch
+const BELL = { goat: { share: 0.4, rate: 1.3 }, sheep: { share: 0.35, rate: 1.1 }, cow: { share: 0.5, rate: 0.72 } };
+
+/** A dog's call when it's barking anyway (a timer, a fright): o: { mode, fear, night, near (m to the
+ *  nearest person or vehicle) }. A dog over its food growls at someone close; a frightened one that
+ *  isn't running whines; at night it may howl; otherwise it barks. */
+export function dogCall(o, rnd = Math.random) {
+  if (o.mode === 'feed' && (o.near ?? Infinity) < ANIMAL.growl) return 'dog_growl';
+  if (o.mode !== 'bolt' && (o.fear || 0) > 1) return 'dog_whine';
+  if (o.night && o.mode !== 'bolt' && rnd() < 0.3) return 'dog_howl';
+  return 'dog_bark';
+}
+
+/** One dog of a pack (pack: shared {}) barking at time t: 'dog_bark', or 'dog_pack' when it's the
+ *  second to go off in a moment (the whole pack, together), or null while the pack's hushed after
+ *  a chorus (they're all in it already). */
+export function packBark(pack, t) {
+  if (t < (pack.hushUntil ?? -Infinity)) return null;
+  if (t - (pack.barkAt ?? -Infinity) < ANIMAL.chorus) {
+    pack.hushUntil = t + ANIMAL.hush;
+    return 'dog_pack';
+  }
+  pack.barkAt = t;
+  return 'dog_bark';
+}
+
+/** A herd's hooves as it bolts: { id, rate, vol }, or null for a kind that has none. */
+export function gallop(kind) {
+  const G = GALLOP[kind];
+  return G ? { id: 'herd_hooves', rate: G.rate, vol: G.vol } : null;
+}
+
+/** Whether a beast of this kind wears a bell (decided once, with roll 0..1), and its pitch. */
+export function bellFor(kind, roll) {
+  const B = BELL[kind];
+  return B && roll < B.share ? { rate: B.rate } : null;
+}
+
+/** How long (s) until a bell next clanks: a slow clank now and then grazing, a quick jangle when
+ *  it walks on, constantly when it runs. */
+export function bellGap(speed, rnd = Math.random) {
+  const s = Math.abs(speed);
+  if (s > 4) return 0.35 + rnd() * 0.25;
+  if (s > 0.3) return 1.2 + rnd() * 1.5;
+  return 4 + rnd() * 8;
+}
+
+/** The cry of a beast hit and killed: a boar squeals; the others give their own cry. */
+export function deathCry(kind, cry) {
+  return kind === 'boar' ? 'boar_squeal' : cry;
+}
