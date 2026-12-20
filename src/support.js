@@ -448,7 +448,7 @@ export class Support {
     obj.rotation.order = 'YXZ';
     obj.rotation.y = Math.atan2(dx, dz);
     g.world.scene.add(obj);
-    this.jet = { obj, spot, dx, dz, t: -t, life: 14, high: type === 'f117' ? 900 : 0 };
+    this.jet = { obj, spot, dx, dz, t: -t, life: 14, high: type === 'f117' ? 900 : 0, type };
     if (type === 'a10') play('jet_pass', { at: { x: spot.x, y: spot.y + 150, z: spot.z }, ref: 400, near: true });
   }
 

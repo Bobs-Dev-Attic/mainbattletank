@@ -75,15 +75,26 @@ export const OTHER_ENGINES = {
   // way out (ref, m); a Black Hawk spools up to lift off and winds down as it settles at the LZ
   hind: { idle: 'hind_turbine', drive: 'hind_turbine_load', rate: 1, vol: 1, range: 1500, ref: 120 },
   apache: { idle: 'apache_turbine', drive: 'apache_turbine_load', rate: 1, vol: 0.9, range: 1300, ref: 100 },
+  // jets: the A-10's turbofans (its gun and its low pass have sounds of their own) and the F-117
+  // far overhead; fast enough that their pitch rises coming in and falls going away (doppler)
+  a10: { idle: 'a10_engine', drive: 'a10_engine_power', rate: 1, vol: 1.2, range: 3000, ref: 300, doppler: true },
+  f117: { idle: 'f117_engine', drive: 'f117_engine', rate: 1, vol: 0.9, range: 3000, ref: 400, doppler: true },
   blackhawk: { idle: 'blackhawk_turbine', drive: 'blackhawk_turbine_load', rev: 'blackhawk_spool_up', stop: 'blackhawk_spool_down', rate: 1, vol: 1, range: 1400, ref: 110 },
 };
 export const OTHER_MAX = 6; // engines heard at once
-export const OTHER_RANGE = 1500; // m: the furthest any is heard (each kind has its own range)
+export const OTHER_RANGE = 3000; // m: the furthest any is heard (each kind has its own range)
+
+/** How loud an engine is d m off, as the mix plays it: full within its ref distance, falling away
+ *  beyond (a jet's carries far further than a car's). */
+export function loudness(eng, d) {
+  const ref = eng.ref || 25;
+  return eng.vol / (1 + Math.max(0, d - ref) / ref);
+}
 
 /**
- * The vehicles whose engines are heard: the loudest few running ones (the nearest, a tank counting
- * for more than a car), each within its range, not the player's own (its engine is the cab's
- * loops). Returns [{ u, d, eng }], loudest first.
+ * The vehicles whose engines are heard: the loudest few running ones (by loudness(): the nearest,
+ * a tank counting for more than a car, a jet carrying furthest), each within its range, not the
+ * player's own (its engine is the cab's loops). Returns [{ u, d, eng, loud }], loudest first.
  */
 export function otherEngines(units, player, at, max = OTHER_MAX, range = OTHER_RANGE) {
   const out = [];
@@ -92,9 +103,9 @@ export function otherEngines(units, player, at, max = OTHER_MAX, range = OTHER_R
     if (!eng || u === player || !u.alive || u.disabled || !u.st || u.st.stall > 0) continue;
     const dy = at.y === undefined || u.st.y === undefined ? 0 : u.st.y - at.y;
     const d = Math.hypot(u.st.x - at.x, dy, u.st.z - at.z);
-    if (d < Math.min(range, eng.range)) out.push({ u, d, eng });
+    if (d < Math.min(range, eng.range)) out.push({ u, d, eng, loud: loudness(eng, d) });
   }
-  return out.sort((a, b) => a.d / a.eng.vol - b.d / b.eng.vol).slice(0, max);
+  return out.sort((a, b) => b.loud - a.loud).slice(0, max);
 }
 
 /** A helicopter's engine load (0..1): ground idle when it is down on its skids, flight power in
@@ -104,10 +115,11 @@ export function heliLoad(flying, speed, vmax = 60) {
 }
 
 /**
- * The helicopters in the air (or on the ground with their engines running), as things the engine
- * mix can hear: { id, kind, alive, st: { x, y, z, speed }, rpm }. Each keeps one such record.
+ * The aircraft: the helicopters in the air (or on the ground with their engines running) and the
+ * support jet on its run, as things the engine mix can hear: { id, kind, alive, st: { x, y, z,
+ * speed }, rpm }. Each keeps one such record.
  */
-export function helicopters(g) {
+export function aircraft(g) {
   const out = [];
   for (const h of g.hinds || []) {
     if (!h.alive) continue;
@@ -116,6 +128,13 @@ export function helicopters(g) {
   }
   const H = g.support && g.support.helo;
   if (H && H.obj) out.push(follow(H, 'apache', H.obj.position, true));
+  // the jet: an A-10 throttled back diving in on the target, full power climbing out after
+  const J = g.support && g.support.jet;
+  if (J && J.obj && OTHER_ENGINES[J.type]) {
+    const e = follow(J, J.type, J.obj.position, true);
+    e.rpm = J.type === 'a10' ? (J.t < 0 ? 0.5 : 1) : 0.6;
+    out.push(e);
+  }
   for (const m of g.choppers || []) {
     if (!m.obj || !m.alive || m.state === 'falling' || m.state === 'down' || m.state === 'gone') continue;
     out.push(follow(m, 'blackhawk', m.p, m.state !== 'ground'));
@@ -123,7 +142,7 @@ export function helicopters(g) {
   return out;
 }
 let heliId = 0;
-/** The engine's record for a helicopter that isn't a unit, kept on it, its speed from how far it
+/** The engine's record for an aircraft that isn't a unit, kept on it, its speed from how far it
  *  moved since the last frame. */
 function follow(obj, kind, p, flying) {
   const e = obj.engine ||= { id: `heli${++heliId}`, kind, alive: true, st: { x: p.x, y: p.y, z: p.z, speed: 0 }, rpm: 0 };
