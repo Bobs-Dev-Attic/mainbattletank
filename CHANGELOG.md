@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.106.1
+**New recordings.** 51 new takes replace the synthesized placeholders:
+- The kill cam's rewind and impact, a tank cooking off, and the turret striking a wall.
+- The crew's calls when the turret hits something: the gunner's "GUN TUBE STRUCK!" and
+  "TRAVERSE BLOCKED!", the bustle hit, the commander's "HOLD TRAVERSE!" and "WATCH THE GUN!".
+- The wingman's "Moving to flank. Cover me."
+Every game sound now has a real recording; only some voice lines are still waiting for theirs.
+
 ## 0.106.0
 **New campaign: UKRAINE · NATO.** Three new missions on the river-valley map.
 - **Through the Belt** (southern Ukraine, summer 2023): your Ukrainian Abrams platoon leads the

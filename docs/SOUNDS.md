@@ -339,7 +339,7 @@ is still what plays for the old use, but the new weapon only sounds like it unti
 | `vo_enemy_arty` | 0.89.0 | nothing (silent, the words show on screen) | ✅ recorded |
 | `vo_flare_shot` | 0.89.0 | nothing (silent, the words show on screen) | ✅ recorded |
 | `vo_flank` | 0.89.0 | nothing (silent, the words show on screen) | ✅ recorded |
-| `vo_wing_flank` | 0.96.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_wing_flank` | 0.96.0 | nothing (silent, the words show on screen) | ✅ recorded |
 | `vo_wing_smoke` | 0.89.0 | nothing (silent, the words show on screen) | ✅ recorded |
 | `vo_smoke_empty` | 0.89.0 | nothing (silent, the words show on screen) | ✅ recorded |
 | `vo_smoke` | 0.89.0 | nothing (silent, the words show on screen) | ✅ recorded |
@@ -414,7 +414,7 @@ is still what plays for the old use, but the new weapon only sounds like it unti
 | `train_pass` | 0.40.0 | nothing | ✅ recorded |
 | `train_horn` | 0.40.0 | nothing | ✅ recorded |
 | `part_break` | 0.41.0 | `ricochet` | ✅ recorded |
-| `cookoff_pop` | 0.98.0 | nothing | needs a recording |
+| `cookoff_pop` | 0.98.0 | nothing | ✅ recorded |
 | `vo_nato_relief` | 0.106.0 | nothing (silent, the words show on screen) | needs a recording |
 | `vo_nato_last` | 0.106.0 | nothing (silent, the words show on screen) | needs a recording |
 | `vo_nato_more` | 0.106.0 | nothing (silent, the words show on screen) | needs a recording |
@@ -426,14 +426,14 @@ is still what plays for the old use, but the new weapon only sounds like it unti
 | `vo_ua_counter` | 0.106.0 | nothing (silent, the words show on screen) | needs a recording |
 | `vo_ua_crossroads` | 0.106.0 | nothing (silent, the words show on screen) | needs a recording |
 | `vo_ua_belt_through` | 0.106.0 | nothing (silent, the words show on screen) | needs a recording |
-| `vo_traverse_blocked` | 0.104.0 | nothing (silent, the words show on screen) | needs a recording |
-| `vo_hold_traverse` | 0.104.0 | nothing (silent, the words show on screen) | needs a recording |
-| `vo_bustle_hit` | 0.102.0 | nothing (silent, the words show on screen) | needs a recording |
-| `vo_watch_gun` | 0.102.0 | nothing (silent, the words show on screen) | needs a recording |
-| `vo_gun_struck` | 0.102.0 | nothing (silent, the words show on screen) | needs a recording |
-| `turret_strike` | 0.102.0 | `barrier_hit` | needs a recording |
-| `killcam_impact` | 0.100.2 | nothing | needs a recording |
-| `killcam_rewind` | 0.100.2 | nothing | needs a recording |
+| `vo_traverse_blocked` | 0.104.0 | nothing (silent, the words show on screen) | ✅ recorded |
+| `vo_hold_traverse` | 0.104.0 | nothing (silent, the words show on screen) | ✅ recorded |
+| `vo_bustle_hit` | 0.102.0 | nothing (silent, the words show on screen) | ✅ recorded |
+| `vo_watch_gun` | 0.102.0 | nothing (silent, the words show on screen) | ✅ recorded |
+| `vo_gun_struck` | 0.102.0 | nothing (silent, the words show on screen) | ✅ recorded |
+| `turret_strike` | 0.102.0 | `barrier_hit` | ✅ recorded |
+| `killcam_impact` | 0.100.2 | nothing | ✅ recorded |
+| `killcam_rewind` | 0.100.2 | nothing | ✅ recorded |
 | `vo_dustoff_lift` | 0.88.0 | nothing (silent, the words show on screen) | ✅ recorded |
 | `vo_dustoff_fire` | 0.88.0 | nothing (silent, the words show on screen) | ✅ recorded |
 | `vo_dustoff_land` | 0.88.0 | nothing (silent, the words show on screen) | ✅ recorded |
@@ -725,14 +725,14 @@ is still what plays for the old use, but the new weapon only sounds like it unti
 | `vo_dustoff_land` | voice | 2.5 s | ✅ vo_dustoff_land_01.mp3, vo_dustoff_land_02.mp3, vo_dustoff_land_03.mp3, vo_dustoff_land_04.mp3, vo_dustoff_land_05.mp3 | US Army helicopter crew chief on military radio, shouting over rotor wash: "Dustoff is down! Medics are out. Get them aboard!", radio filter |
 | `vo_dustoff_fire` | voice | 2.5 s | ✅ vo_dustoff_fire_01.mp3, vo_dustoff_fire_02.mp3, vo_dustoff_fire_03.mp3, vo_dustoff_fire_04.mp3, vo_dustoff_fire_05.mp3 | US Army medevac helicopter pilot on military radio, alarmed, rounds striking the airframe: "Dustoff taking fire! Clear that L.Z.!", radio filter |
 | `vo_dustoff_lift` | voice | 3 s | ✅ vo_dustoff_lift_01.mp3, vo_dustoff_lift_02.mp3, vo_dustoff_lift_03.mp3, vo_dustoff_lift_04.mp3, vo_dustoff_lift_05.mp3 | US Army medevac helicopter pilot on military radio, rotor noise rising: "Dustoff lifting! We have your wounded. Thanks for the cover!", radio filter |
-| `killcam_rewind` | one-shot | 1.6 s | placeholder | a cinematic rewind effect for an instant replay: a fast reversed whoosh that sweeps down in pitch, tape-spool chatter and a soft low thump as it stops, clean, no music |
-| `killcam_impact` | one-shot | 3 s | placeholder | a slow-motion tank round strike for a replay: a deep stretched boom, pitched down and drawn out, a ringing metallic hit and a long low rumble tailing off, cinematic, no music |
-| `turret_strike` | one-shot | 1.4 s | placeholder | a tank turret or gun barrel swinging into a brick and concrete wall: a heavy dull thud of steel on masonry, a hollow ring of the steel, cracking plaster and bricks and grit pattering down, outdoors, close |
-| `vo_gun_struck` | voice | 2.5 s | placeholder | male tank gunner shouting over intercom, annoyed: "Gun hit the wall! Tube's out of true!" |
-| `vo_watch_gun` | voice | 1.5 s | placeholder | male tank driver over intercom, sharp: "Watch the gun!" |
-| `vo_bustle_hit` | voice | 1.5 s | placeholder | male tank loader over intercom, sharp: "Bustle hit the wall!" |
-| `vo_hold_traverse` | voice | 2.5 s | placeholder | male US Army tank commander over intercom, sharp warning: "Gunner, hold your traverse! You're going to hit it!" |
-| `vo_traverse_blocked` | voice | 1.8 s | placeholder | male tank gunner over intercom, frustrated: "Traverse blocked!" |
+| `killcam_rewind` | one-shot | 1.6 s | ✅ killcam_rewind_01.mp3, killcam_rewind_02.mp3, killcam_rewind_03.mp3, killcam_rewind_04.mp3, killcam_rewind_05.mp3 | a cinematic rewind effect for an instant replay: a fast reversed whoosh that sweeps down in pitch, tape-spool chatter and a soft low thump as it stops, clean, no music |
+| `killcam_impact` | one-shot | 3 s | ✅ killcam_impact_01.mp3, killcam_impact_02.mp3, killcam_impact_03.mp3, killcam_impact_04.mp3, killcam_impact_05.mp3 | a slow-motion tank round strike for a replay: a deep stretched boom, pitched down and drawn out, a ringing metallic hit and a long low rumble tailing off, cinematic, no music |
+| `turret_strike` | one-shot | 1.4 s | ✅ turret_strike_01.mp3, turret_strike_02.mp3, turret_strike_03.mp3, turret_strike_04.mp3, turret_strike_05.mp3 | a tank turret or gun barrel swinging into a brick and concrete wall: a heavy dull thud of steel on masonry, a hollow ring of the steel, cracking plaster and bricks and grit pattering down, outdoors, close |
+| `vo_gun_struck` | voice | 2.5 s | ✅ vo_gun_struck_01.mp3, vo_gun_struck_02.mp3, vo_gun_struck_03.mp3, vo_gun_struck_04.mp3, vo_gun_struck_05.mp3, vo_gun_struck_06.mp3 | male tank gunner shouting over intercom, annoyed: "Gun hit the wall! Tube's out of true!" |
+| `vo_watch_gun` | voice | 1.5 s | ✅ vo_watch_gun_01.mp3, vo_watch_gun_02.mp3, vo_watch_gun_03.mp3, vo_watch_gun_04.mp3, vo_watch_gun_05.mp3 | male tank driver over intercom, sharp: "Watch the gun!" |
+| `vo_bustle_hit` | voice | 1.5 s | ✅ vo_bustle_hit_01.mp3, vo_bustle_hit_02.mp3, vo_bustle_hit_03.mp3, vo_bustle_hit_04.mp3, vo_bustle_hit_05.mp3 | male tank loader over intercom, sharp: "Bustle hit the wall!" |
+| `vo_hold_traverse` | voice | 2.5 s | ✅ vo_hold_traverse_01.mp3, vo_hold_traverse_02.mp3, vo_hold_traverse_03.mp3, vo_hold_traverse_04.mp3, vo_hold_traverse_05.mp3 | male US Army tank commander over intercom, sharp warning: "Gunner, hold your traverse! You're going to hit it!" |
+| `vo_traverse_blocked` | voice | 1.8 s | ✅ vo_traverse_blocked_01.mp3, vo_traverse_blocked_02.mp3, vo_traverse_blocked_03.mp3, vo_traverse_blocked_04.mp3, vo_traverse_blocked_05.mp3 | male tank gunner over intercom, frustrated: "Traverse blocked!" |
 | `vo_ua_belt_through` | voice | 3 s | placeholder | Ukrainian army officer on military radio, speaking English with a Ukrainian accent, urgent: "Through the belt. Strongpoint at the crossroads, ahead!", radio filter |
 | `vo_ua_crossroads` | voice | 2.5 s | placeholder | Ukrainian army officer on military radio, speaking English with a Ukrainian accent, fierce: "Crossroads clear! On to the village!", radio filter |
 | `vo_ua_counter` | voice | 4.5 s | placeholder | Ukrainian army officer on military radio, speaking English with a Ukrainian accent, urgent: "Village is ours. Drone sees armour from the north, counterattack! Hold the village!", radio filter |
@@ -744,7 +744,7 @@ is still what plays for the old use, but the new weapon only sounds like it unti
 | `vo_nato_more` | voice | 3.5 s | placeholder | male US Army officer on military radio, shouting: "Second echelon, tanks and a gunship! Call the guns in on them!", radio filter |
 | `vo_nato_last` | voice | 4 s | placeholder | male US Army officer on military radio, shouting over explosions: "Their main body! The brigade is ten minutes out, hold that bridge!", radio filter |
 | `vo_nato_relief` | voice | 3 s | placeholder | male US Army officer on military radio, relieved, calm: "Brigade is up. You held the bridge. Well done.", radio filter |
-| `cookoff_pop` | one-shot | 1.5 s | placeholder | ammunition cooking off inside a burning tank wreck: a sharp muffled bang, a rattle of smaller cracks and a whoosh of flame, metal ringing, heard from 50 metres |
+| `cookoff_pop` | one-shot | 1.5 s | ✅ cookoff_pop_01.mp3, cookoff_pop_02.mp3, cookoff_pop_03.mp3, cookoff_pop_04.mp3, cookoff_pop_05.mp3 | ammunition cooking off inside a burning tank wreck: a sharp muffled bang, a rattle of smaller cracks and a whoosh of flame, metal ringing, heard from 50 metres |
 | `part_break` | one-shot | 1.2 s | ✅ part_break_01.mp3, part_break_02.mp3, part_break_03.mp3, part_break_04.mp3, part_break_05.mp3 | a piece of armour skirt or stowage box torn off a tank by a hit: a hard metallic clang, a rending tear of thin steel and the clatter of it tumbling over the ground |
 | `train_horn` | one-shot | 4 s | ✅ train_horn_01.mp3, train_horn_02.mp3, train_horn_03.mp3, train_horn_04.mp3, train_horn_05.mp3 | a freight locomotive air horn: two long deep blasts and a short one, a loud two-tone chord, outdoors, echoing across open ground |
 | `train_pass` | one-shot | 10 s | ✅ train_pass_01.mp3, train_pass_02.mp3, train_pass_03.mp3, train_pass_04.mp3, train_pass_05.mp3 | a long freight train passing close on steel rails: the diesel engine throbbing and then the clatter of wagon wheels over rail joints, rhythmic clack-clack, flanges squealing, fading away |
@@ -819,7 +819,7 @@ is still what plays for the old use, but the new weapon only sounds like it unti
 | `vo_smoke` | voice | 1.5 s | ✅ vo_smoke_01.mp3, vo_smoke_02.mp3, vo_smoke_03.mp3, vo_smoke_04.mp3, vo_smoke_05.mp3 | male US Army tank commander over the tank intercom, sharp: "Smoke, smoke, smoke!" (firing the smoke grenade launchers) |
 | `vo_smoke_empty` | voice | 1.5 s | ✅ vo_smoke_empty_01.mp3, vo_smoke_empty_02.mp3, vo_smoke_empty_03.mp3, vo_smoke_empty_04.mp3, vo_smoke_empty_05.mp3 | male US Army tank crewman over the tank intercom: "Smoke launchers empty." |
 | `vo_wing_smoke` | voice | 2.5 s | ✅ vo_wing_smoke_01.mp3, vo_wing_smoke_02.mp3, vo_wing_smoke_03.mp3, vo_wing_smoke_04.mp3, vo_wing_smoke_05.mp3 | male tank wingman on military radio, urgent: "Smoke, smoke. Breaking contact." |
-| `vo_wing_flank` | voice | 2.5 s | placeholder | male tank wingman on military radio, calm but quick, engine noise behind: "Moving to flank. Cover me." |
+| `vo_wing_flank` | voice | 2.5 s | ✅ vo_wing_flank_01.mp3, vo_wing_flank_02.mp3, vo_wing_flank_03.mp3, vo_wing_flank_04.mp3, vo_wing_flank_05.mp3 | male tank wingman on military radio, calm but quick, engine noise behind: "Moving to flank. Cover me." |
 | `vo_flank` | voice | 2.5 s | ✅ vo_flank_01.mp3, vo_flank_02.mp3, vo_flank_03.mp3, vo_flank_04.mp3, vo_flank_05.mp3 | male US Army tank commander over the tank intercom, urgent: "Contact! Tank swinging wide for our flank!" |
 | `vo_flare_shot` | voice | 2.5 s | ✅ vo_flare_shot_01.mp3, vo_flare_shot_02.mp3, vo_flare_shot_03.mp3, vo_flare_shot_04.mp3, vo_flare_shot_05.mp3 | male artillery radio operator on military radio, calm: "Illumination, shot. Stand by." |
 | `vo_enemy_arty` | voice | 2.5 s | ✅ vo_enemy_arty_01.mp3, vo_enemy_arty_02.mp3, vo_enemy_arty_03.mp3, vo_enemy_arty_04.mp3, vo_enemy_arty_05.mp3 | male US Army tank commander over the tank intercom, shouting: "Incoming! Enemy artillery! Get us out of here!" |
