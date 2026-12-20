@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.110.0
+**Helicopters have engines.** Over the beat of their rotors you now hear their turbines:
+- **Hinds:** the shrill whine of twin turbines and a hot exhaust roar, rising as they make a
+  fast run. You can hear one coming from well over a kilometre out.
+- **The Apache:** a smoother turbine whine that climbs to full power on its attack runs.
+- **Black Hawk medevacs:** flight power on the way in. On the landing zone the turbines wind down
+  to ground idle as it settles, then spool up with a rising whine and a quickening rotor as it
+  lifts off.
+
+A helicopter's height counts in how far away it sounds. A shot-down one goes quiet.
+
 ## 0.109.1
 - **Motorbikes have engines too:** the buzzing two-stroke of a small motorbike, popping as it
   idles, rasping along the street and snarling as it pulls away. You still hear the drive-by

@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { ENGINE, engineLayers, engineEvents, gearFor, otherEngines, OTHER_ENGINES, OTHER_MAX } from '../src/enginesound.js';
+import { ENGINE, engineLayers, engineEvents, gearFor, otherEngines, OTHER_ENGINES, OTHER_MAX, helicopters, heliLoad } from '../src/enginesound.js';
 import { SOUND_IDS } from '../src/sounds.js';
 
 const run = (s, frames, t0 = 0) => frames.flatMap((m, i) => engineEvents(s, { running: true, ...m }, t0 + i * 0.1, () => 0.5));
@@ -71,7 +71,7 @@ describe('the other tanks\' engines', () => {
     expect(otherEngines(units, null, { x: 0, z: 0 })).toHaveLength(OTHER_MAX);
   });
   it('every engine has its sounds', () => {
-    for (const e of Object.values(OTHER_ENGINES)) for (const id of [e.idle, e.drive, e.rev]) expect(SOUND_IDS.has(id)).toBe(true);
+    for (const e of Object.values(OTHER_ENGINES)) for (const id of [e.idle, e.drive, e.rev, e.stop].filter(Boolean)) expect(SOUND_IDS.has(id)).toBe(true);
   });
 });
 
@@ -94,5 +94,39 @@ describe('the trucks\' and technicals\' engines', () => {
     expect(OTHER_ENGINES.semi.stop).toBe('truck_air_brake');
     expect(OTHER_ENGINES.truck.stop).toBeUndefined();
     for (const e of Object.values(OTHER_ENGINES)) if (e.stop) expect(SOUND_IDS.has(e.stop)).toBe(true);
+  });
+});
+
+describe('the helicopters\' engines', () => {
+  const at = { x: 0, y: 0, z: 0 };
+  it('Hinds, the Apache and the Black Hawks are heard a long way off, counting their height', () => {
+    const hind = { id: 1, kind: 'hind', alive: true, st: { x: 900, y: 60, z: 0, speed: 40 } };
+    expect(otherEngines([hind], null, at)).toHaveLength(1);
+    expect(otherEngines([{ ...hind, st: { x: 0, y: 1600, z: 0 } }], null, at)).toHaveLength(0);
+    expect(otherEngines([{ id: 2, kind: 'pickup', alive: true, st: { x: 900, y: 0, z: 0 } }], null, at)).toHaveLength(0);
+  });
+  it('flight power in the air, ground idle on the skids', () => {
+    expect(heliLoad(true, 0)).toBeGreaterThanOrEqual(ENGINE.up);
+    expect(heliLoad(true, 60)).toBe(1);
+    expect(heliLoad(false, 0)).toBeLessThanOrEqual(ENGINE.down);
+  });
+  it('a Black Hawk spools up to lift off and winds down to land', () => {
+    const s = {}, ev = (rpm, t) => engineEvents(s, { running: true, rpm, speed: 0 }, t);
+    ev(heliLoad(true, 30), 0);
+    expect(ev(heliLoad(false, 0), 1)).toContain('turbine_spool_down');
+    expect(ev(heliLoad(true, 0), 2)).toContain('turbine_spool_up');
+    expect(OTHER_ENGINES.blackhawk.stop).toBe('blackhawk_spool_down');
+  });
+  it('gathers the live helicopters, not the shot-down or gone', () => {
+    const p = { x: 10, y: 50, z: 10 };
+    const g = {
+      hinds: [{ id: 'h1', kind: 'hind', alive: true, st: { x: 0, y: 40, z: 0, speed: 30 } }, { id: 'h2', kind: 'hind', alive: false, st: {} }],
+      support: { helo: { obj: { position: p } } },
+      choppers: new Set([{ obj: {}, alive: true, state: 'ground', p }, { obj: {}, alive: true, state: 'falling', p }, { obj: null, alive: true, state: 'gone', p }]),
+    };
+    const got = helicopters(g);
+    expect(got.map((h) => h.kind)).toEqual(['hind', 'apache', 'blackhawk']);
+    expect(got[2].rpm).toBeLessThan(ENGINE.down);
+    expect(helicopters(g)[1]).toBe(got[1]); // the same record each frame
   });
 });

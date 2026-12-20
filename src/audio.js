@@ -175,6 +175,34 @@ function makeSynth() {
     });
   };
   synth.technical_rev = rev(2, 30, 95, 0.6);
+  // helicopter turbines: a shrill whine over an exhaust's hiss, a faint rotor beat under it
+  const heliTurbine = (f, beat, roar) => {
+    let n1 = 0, n2 = 0;
+    return (t) => {
+      n1 = n1 * 0.97 + noise() * 0.03; n2 = n2 * 0.6 + noise() * 0.4;
+      const ph = (t * cyc(beat)) % 1;
+      return Math.sin(TAU * cyc(f) * t) * 0.06 + Math.sin(TAU * cyc(f * 1.5) * t) * 0.025 + n1 * roar + n2 * 0.06 + n1 * 1.2 * Math.exp(-ph * 8);
+    };
+  };
+  synth.hind_turbine = render(L, heliTurbine(2400, 3.5, 1.6));
+  synth.hind_turbine_load = render(L, heliTurbine(2750, 4, 2.4));
+  synth.apache_turbine = render(L, heliTurbine(2900, 5, 1.3));
+  synth.apache_turbine_load = render(L, heliTurbine(3250, 5.5, 2));
+  synth.blackhawk_turbine = render(L, heliTurbine(2200, 2, 0.9));
+  synth.blackhawk_turbine_load = render(L, heliTurbine(2600, 4.5, 2));
+  const heliSpool = (up) => {
+    let n1 = 0, ph = 0, pf = 0;
+    return render(5, (t) => {
+      const k = Math.min(1, t / 4), e = up ? k * (2 - k) : 1 - k * (2 - k);
+      const f = 2200 + 450 * e, beat = 2 + 2.5 * e;
+      ph += f / ctx.sampleRate; pf += beat / ctx.sampleRate;
+      n1 = n1 * 0.97 + noise() * 0.03;
+      return (Math.sin(TAU * ph) * 0.06 + n1 * (1 + e * 1.4) + n1 * 1.4 * Math.exp(-(pf % 1) * 8) * (0.4 + e * 0.6)) * Math.min(1, t * 4) * Math.min(1, (5 - t) * 1.5);
+    });
+  };
+  synth.blackhawk_spool_up = heliSpool(true);
+  synth.blackhawk_spool_down = heliSpool(false);
+
   // a motorbike's two-stroke: a buzzing square-ish pulse, nasal and thin
   const twoStroke = (f, k1, grit) => {
     let n1 = 0;
@@ -605,8 +633,8 @@ export function mixOthers(list, inside) {
     keep.add(u.id);
     let o = others.get(u.id);
     if (!o) { o = otherVoice(eng); others.set(u.id, o); }
-    const st = u.st, rpm = Math.max(st.rpm || 0, Math.min(1, Math.abs(st.speed || 0) * 1.5 / ((u.spec && u.spec.vmax) || 18)));
-    const vol = eng.vol * (inside ? 0.45 : 1) / (1 + Math.max(0, d - 25) / 25);
+    const st = u.st, rpm = u.rpm ?? Math.max(st.rpm || 0, Math.min(1, Math.abs(st.speed || 0) * 1.5 / ((u.spec && u.spec.vmax) || 18)));
+    const ref = eng.ref || 25, vol = eng.vol * (inside ? 0.45 : 1) / (1 + Math.max(0, d - ref) / ref);
     o.idle.gain.gain.setTargetAtTime(vol * (1 - rpm * 0.8) * 0.55, t, 0.15);
     o.drive.gain.gain.setTargetAtTime(vol * rpm * 0.85, t, 0.15);
     o.idle.src.playbackRate.setTargetAtTime(eng.rate * (0.92 + rpm * 0.15), t, 0.15);
@@ -614,8 +642,8 @@ export function mixOthers(list, inside) {
     o.filt.frequency.setTargetAtTime(Math.min(inside ? 2200 : 16000, d > 60 ? Math.max(700, 14000 - d * 28) : 16000), t, 0.2);
     for (const id of engineEvents(o.ev, { running: true, rpm, speed: st.speed }, t)) {
       const at = { x: st.x, y: st.y, z: st.z };
-      if (id === 'turbine_spool_up') play(eng.rev, { at, ref: 25, vol: 0.9 * eng.vol, rate: eng.rate });
-      else if (id === 'turbine_spool_down' && eng.stop) play(eng.stop, { at, ref: 20, vol: 0.8 * eng.vol });
+      if (id === 'turbine_spool_up' && eng.rev) play(eng.rev, { at, ref, vol: 0.9 * eng.vol, rate: eng.rate });
+      else if (id === 'turbine_spool_down' && eng.stop) play(eng.stop, { at, ref, vol: 0.8 * eng.vol });
     }
   }
   for (const [k, o] of others) {
