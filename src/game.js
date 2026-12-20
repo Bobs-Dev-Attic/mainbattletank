@@ -6,6 +6,7 @@
 // or the PLATOON command map. The computer crew mans every other seat: the driver follows the
 // commander's orders or the platoon's, the gunner engages designated targets (and anything else
 // when the platoon's weapons are free), and the loader keeps the gun loaded.
+import { otherEngines } from './enginesound.js';
 import { gpuParts, freeGone } from './gpu.js';
 import * as THREE from 'three';
 import { Effects } from './effects.js';
@@ -72,7 +73,7 @@ import { hitBuilding, inFootprint, propBlocks, collapse, clearAlong, liftClear, 
 import { gunWorld, SPECS } from './vehicle.js';
 import { AIR } from './ballistics.js';
 import { bearingId, targetId, TARGET_WORDS, CHAT_TOPICS, REPLY_COUNT } from './sounds.js';
-import { play, mixLoops, setListener, freshLoops, hasRecording, voiceRemaining, setDuck } from './audio.js';
+import { play, mixLoops, mixOthers, setListener, freshLoops, hasRecording, voiceRemaining, setDuck } from './audio.js';
 import { settings, recordScore, markWon } from './storage.js';
 
 const wrap = (a) => Math.atan2(Math.sin(a), Math.cos(a));
@@ -907,6 +908,7 @@ export class Game {
     const inside = c.view === 'inside' && c.station !== 'squad' && c.station !== 'loader';
     setListener(this.camera.position.x, this.camera.position.y, this.camera.position.z, inside);
     mixLoops({ running: P.alive && !(st.stall > 0), dmg: 1 - P.hp / P.maxHp, strain: P.strain || 0, rpm: st.rpm, speed: st.speed, slew: st.turretSlew, inside, open: c.station === 'loader' || c.view === 'outside', rain: this.precip.level, snowy: this.weather && this.weather.snow ? 1 : 0 });
+    mixOthers(otherEngines(this.units, P, this.camera.position), inside);
     this.hud.update(dt, inp);
     this.render();
   }

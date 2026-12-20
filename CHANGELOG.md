@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.108.0
+**Hear the other tanks.** The nearest few tanks and fighting vehicles around you now have
+engines of their own, heard from where they are:
+- **Your platoon's Abrams:** the high whine of a gas turbine, with a rising roar as they move off.
+- **Enemy T-72s and BMPs:** the deep, lumpy throb of a diesel, bellowing as they rev up. A BMP's
+  smaller engine runs higher.
+
+Their engines are louder the closer they are, duller far away, and muffled through the hull from
+inside your tank. A wreck or a stalled engine goes quiet. You can hear an enemy tank start up
+behind a ridge before you see it.
+
 ## 0.107.0
 **The turbine has moods.** The engine now sounds like what it's doing and what it's been
 through:
