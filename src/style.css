@@ -46,8 +46,9 @@ body.menu #ver-tag { display: none; } /* the menu shows the version by the title
 #hp { height: 100%; width: 100%; background: #8fd06a; transition: width 0.2s; }
 #hp.low { background: #e0523a; }
 #status .score b { font-size: 14px; }
-#ammo-panel { margin-top: 8px; background: #0005; border: 1px solid #ffffff22; border-radius: 6px; padding: 5px 7px; }
-#ammo span { display: inline-block; margin-right: 7px; color: #b9b6a2; }
+#status .climate { max-width: 150px; line-height: 1.35; } /* (two short lines, not one long one stretching the panel) */
+#ammo-panel { width: max-content; letter-spacing: 0.3px; margin-top: 8px; background: #0005; border: 1px solid #ffffff22; border-radius: 6px; padding: 5px 7px; }
+#ammo span { display: inline-block; margin-right: 5px; color: #b9b6a2; }
 #ammo span.sel { color: #ffe08a; text-decoration: underline; }
 #ammo span.ld { color: #8fe06a; }
 #gun-state { margin-top: 3px; }
