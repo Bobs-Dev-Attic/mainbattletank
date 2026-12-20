@@ -1,5 +1,24 @@
 # Changelog
 
+## 0.113.0
+**Under fire, people duck.** Rounds cracking past someone on foot now make them duck at once:
+head and shoulders down, knees bent, hands thrown up over the head (a soldier tucks in behind
+his rifle). Then they react the way they would:
+- **Civilians** run for cover, hide or throw themselves flat.
+- **Soldiers** get down or into cover, and fire back less while it lasts.
+
+Rounds are felt further from their path than before, and the bigger the round, the further it's
+felt and the more it frightens:
+
+| Round | Felt within |
+|---|---|
+| Rifle and machine gun | 6 m |
+| Heavy machine gun | 7 m |
+| Cannon | 8 m |
+| Tank gun | 9 m |
+
+Someone running when the rounds go by ducks their head and keeps running.
+
 ## 0.112.0
 **Feel the shock wave.** An explosion's blast no longer stops at the edge of its own fire: its
 shock rolls outward at the speed of sound and reaches people a moment later the further off they
