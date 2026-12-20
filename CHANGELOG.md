@@ -1,5 +1,20 @@
 # Changelog
 
+## 0.100.0
+**Opening fly-over.** Every combat mission now opens with a short flight over the battlefield,
+so you know what you're heading into:
+- **Taking off.** The camera starts high behind your platoon while the briefing's first line
+  shows.
+- **Flying over the battlefield.** It flies low over each place that matters: the objectives,
+  enemy already in position (named, for example "ENEMY: 2 × MBT · IFV"), and the ground an
+  attack is expected to come from. It slows over each place and banks into its turns. An orange
+  marker shows each place, with its name in the caption.
+- **Back to your tank.** The flight comes down behind your tank and hands over to you.
+- **Time and skipping.** The battle doesn't start until the fly-over is done. The flight takes
+  between 8 and 20 seconds; tap anywhere to skip it. Practice missions don't have one.
+- **New Cinematics option.** In Options, Cinematics turns off both the opening fly-over and the
+  kill cam.
+
 ## 0.99.0
 **Kill cam.** When your tank is knocked out, you now see how it happened:
 - **Replay.** The last five seconds play back from the eyes of whoever got you, through their

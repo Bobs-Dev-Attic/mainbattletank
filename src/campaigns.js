@@ -121,6 +121,7 @@ function waves(g, list, dt) {
   // each run, a wave comes a little sooner or later (a fifth either way), and from a little to
   // one side or the other of where it came from last time (up to 150 m)
   const soon = (t) => t * (0.8 + rnd() * 0.4);
+  g.waveList ??= list; // (for the opening fly-over: where they'll come from)
   g.waveI ??= 0; g.waveT ??= soon(list[0].t);
   const beaten = aliveRed(g, (u) => !!u.st) === 0;
   if (g.waveI < list.length) {

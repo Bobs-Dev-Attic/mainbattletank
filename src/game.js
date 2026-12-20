@@ -59,6 +59,7 @@ import { climateOf, moraleBase, moraleSlack } from './climate.js';
 import { Support } from './support.js';
 import { BombCam } from './bombcam.js';
 import { KillCam } from './killcam.js';
+import { Flyover } from './flyover.js';
 import { Hud } from './hud.js';
 import { MISSIONS } from './missions.js';
 import { AMMO, superElevation, flightTime, armourDamage } from './ballistics.js';
@@ -140,6 +141,7 @@ export class Game {
     this.avlbs = new Avlbs(this);
     this.bombcam = new BombCam(this);
     this.killcam = new KillCam(this);
+    this.flyover = new Flyover(this);
     this.running = false; this.paused = false; this.ended = false;
     this.onEnd = null; this.onPause = null;
     this.player = null;
@@ -542,7 +544,7 @@ export class Game {
     for (const f of this.world.fires) this.effects.fireSource(f.x, f.y, f.z, f.size, f.smoke);
     // each mission's own state starts afresh
     this.civAt = {}; this.dangers = []; this.killcam.clear();
-    for (const k of ['wave', 'waveI', 'waveT', 'pushed', 'lineAwake', 'halted', 'wps', 'wpI', 'site', 'trucks', 'road', 'timeLimit']) this[k] = undefined;
+    for (const k of ['wave', 'waveI', 'waveT', 'waveList', 'pushed', 'lineAwake', 'halted', 'wps', 'wpI', 'site', 'trucks', 'road', 'timeLimit']) this[k] = undefined;
     // the bridges whole again before the mission sets its scene (it may start with one down)
     this.bridgefx.reset();
     this.sappers.reset();
@@ -574,6 +576,9 @@ export class Game {
     freshLoops();
     play('engine_start', { vol: 0.8 });
     this.say(this.mission.brief.split('.')[0].toUpperCase() + '.', 'radio');
+    // the fly-over over what lies ahead (flyover.js), once the mission's first step has set it all out
+    this.flyover.on = null;
+    this.introPending = settings().cinematics !== false && !this.mission.drill;
     const C = this.climate;
     if (C.temp <= -5) setTimeout(() => this.running && this.say(`CREW: ${C.temp}°C OUT THERE. KEEP MOVING OR THE ENGINE WILL FREEZE.${this.ice.thick > 0 ? ' THE RIVER AND THE LAKES ARE FROZEN, ' + Math.round(this.ice.thick * 100) + ' CM OF ICE.' : ''}`), 4000);
     else if (this.ice.thick > 0 && C.temp > -5) setTimeout(() => this.running && this.say(`CREW: THE RIVER AND THE LAKES HAVE FROZEN, ABOUT ${Math.round(this.ice.thick * 100)} CM OF ICE. DON'T TRUST IT.`), 4000);
@@ -763,6 +768,14 @@ export class Game {
 
   update(dt) {
     if (!this.running || this.paused) { this.render(); return; }
+    if (this.flyover.on) {
+      // the battle waits while the bird flies
+      this.controls.takeEvents();
+      this.cameraUpdate(dt);
+      this.hud.update(dt);
+      this.render();
+      return;
+    }
     this.time += dt;
     this.footBudget = 4; // way-round searches for people on foot this frame (footpath.js)
     this.clock.hour = (this.clock.hour + dt / HOUR) % 24;
@@ -869,6 +882,7 @@ export class Game {
     if (r) this.finish(r);
     this.killcam.record(dt);
     this.killcam.tick(dt);
+    if (this.introPending) { this.introPending = false; this.flyover.begin(); }
     this.effects.drawTracers(this.combat.rounds, this.camera.position);
     this.effects.update(dt, this.camera.position);
     this.tracks.update(dt);
@@ -1402,7 +1416,7 @@ export class Game {
     if (u === this.player) {
       this.report('THE TANK IS KNOCKED OUT! BAIL OUT!', 'vo_knocked_out');
       // the last seconds again, from whoever did it, then a pass round the wreck (killcam.js)
-      if (this.killcam.start(by, info.from)) { setDuck(0.45, 0.6); this.killcam.on.then = () => setDuck(1, 1); }
+      if (settings().cinematics !== false && this.killcam.start(by, info.from)) { setDuck(0.45, 0.6); this.killcam.on.then = () => setDuck(1, 1); }
       return;
     }
     if (u.side === 'red') {
@@ -2084,7 +2098,9 @@ export class Game {
     const dirOf = (yaw, pitch) => this.v2.set(Math.sin(yaw) * Math.cos(pitch), Math.sin(pitch), Math.cos(yaw) * Math.cos(pitch));
     cam.up.set(0, 1, 0);
     let near = null;
-    if (this.killcam.on) {
+    if (this.flyover.on) {
+      fov = this.flyover.camera(dt); near = 0.25;
+    } else if (this.killcam.on) {
       const k = this.killcam.camera(dt);
       fov = k.fov; near = k.near;
     } else if (this.after) {
@@ -2149,7 +2165,7 @@ export class Game {
     const c = this.crew;
     // (the thermal sight only while we look through it: not over the kill cam or the camera
     // that circles the field after a lost battle)
-    const sight = c && c.thermal && c.view === 'inside' && (c.station === 'gunner' || c.station === 'commander') && !this.after && !this.killcam.on;
+    const sight = c && c.thermal && c.view === 'inside' && (c.station === 'gunner' || c.station === 'commander') && !this.after && !this.killcam.on && !this.flyover.on;
     const replay = this.killcam.pose();
     const el = this.renderer.domElement;
     const want = sight && !hueOf(c).palette ? 'grayscale(1) contrast(1.25)' : '';
