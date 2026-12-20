@@ -481,8 +481,17 @@ export class Soldier {
       this.setState('dead', 0.1);
       return;
     }
-    this.fallDmg = 5 + rnd() * 5;
+    this.fallDmg = 2 + rnd() * 3; // battered by the masonry coming down with him (and the drop: land)
     this.launch('thrown', Math.cos(a) * 2, 1.5, Math.sin(a) * 2, (rnd() - 0.5) * 6, (rnd() - 0.5) * 3);
+  }
+
+  /** The top of the house under him crumbles off: he goes down with what's left of the roof,
+   *  knocked off his feet and bruised, still on it. */
+  dropWithRoof() {
+    if (!this.perch || this.air) return;
+    if (this.alive) this.fallDmg = 1 + rnd() * 2;
+    this.launch('thrown', (rnd() - 0.5) * 0.6, 0.6, (rnd() - 0.5) * 0.6, (rnd() - 0.5) * 3, (rnd() - 0.5) * 2);
+    if (!this.alive) this.setState('dead', 0.1);
   }
 
   /** A civilian, by his or her nature (persona: age, temper): about their business, talking in
@@ -1567,7 +1576,7 @@ export class Soldier {
   launch(kind, vx, vy, vz, pv = 0, rv = 0) {
     const p = this.pose;
     const c = bodyPoint(this.x, this.y + p[K.lift] * this.size, this.z, this.heading, p[K.pitch], p[K.roll], this.size);
-    this.air = { kind, cx: c.x, cy: c.y + 0.05, cz: c.z, vx, vy, vz, pitch: p[K.pitch], roll: p[K.roll], pv, rv, t: 0 };
+    this.air = { kind, cx: c.x, cy: c.y + 0.05, cz: c.z, vx, vy, vz, pitch: p[K.pitch], roll: p[K.roll], pv, rv, t: 0, y0: this.y };
     this.bail = null; this.nade = null;
     if (kind === 'dive') this.air.pv = (HALF_PI - p[K.pitch]) / 0.42;
     this.jumpCd = kind === 'jump' ? 0.6 : 2.5;
@@ -1614,6 +1623,7 @@ export class Soldier {
     this.x = a.cx - c.x; this.z = a.cz - c.z;
     if (this.perch && !((this.perch.b.alive || this.perch.b.roofUp) && inFootprint(this.perch.b, this.x, this.z, 0.4))) this.perch = null; // off the edge
     this.y = this.floorAt(this.x, this.z);
+    if (this.alive) this.fallDmg = (this.fallDmg || 0) + fallDamage((a.y0 ?? this.y) - this.y, this.wound);
     if (this.fallDmg && this.alive) { this.hp -= this.fallDmg; this.fallDmg = 0; if (this.hp <= 0) { this.alive = false; this.diedAt = g.time; g.soldierKilled(this, null); } else this.wound = 'leg'; }
     this.pose[K.pitch] = p; this.pose[K.roll] = wrap(a.roll);
     g.effects.puffAt(a.cx, groundHeight(a.cx, a.cz), a.cz, a.kind === 'thrown' ? 1.4 : 0.8);
@@ -1783,6 +1793,13 @@ export class Gibs {
 }
 
 // ------------------------------------------------------------------------------------------------
+
+/** What a fall of `drop` metres does to a man (his hp is 10–12): nothing up to 2 m, a bad landing
+ *  by a storey (~3.5 m), likely death from three storeys. The wounded can't break their fall. */
+export function fallDamage(drop, wound) {
+  if (!(drop > 2)) return 0;
+  return (drop - 2) * 1.5 * (wound ? 1.6 : 1);
+}
 
 /** Closest approach of segment a→b to segment c→d: { d (distance), s (along a→b, 0..1), t (along
  *  c→d) }. Points are {x, y, z}. */

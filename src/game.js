@@ -1697,7 +1697,7 @@ export class Game {
     if (b.hp <= 0) this.knockDown(b, P);
     else if (frac > 0.6 && !b.crumbled) {
       crumble(this.world.scene, b);
-      for (const sd of this.soldiers) if (sd.alive && sd.perch && sd.perch.b === b && Math.random() < 0.6) sd.fallFromRoof();
+      for (const sd of this.soldiers) if (sd.perch && sd.perch.b === b) { if (sd.alive && Math.random() < 0.6) sd.fallFromRoof(); else sd.dropWithRoof(); }
       this.effects.clearMarks(b);
       for (let i = 0; i < 10; i++) this.effects.dust(b.x + (Math.random() - 0.5) * b.hw * 2, b.y + b.h * 0.8, b.z + (Math.random() - 0.5) * b.hd * 2, 0, 0, 1.8);
       play('collapse', { at: P, ref: 40, vol: 0.6 });
