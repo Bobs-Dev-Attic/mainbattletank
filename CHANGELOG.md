@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.101.0
+**Big buildings in Mogadishu.** The city now has a skyline:
+- **The stadium.** The run on 4 October ends at a stadium you can drive into, instead of at an
+  empty field. Its stands of concrete terraces ring a worn pitch, and the main stand has a roof.
+  There are four floodlight towers, and a gap in the stands where the airfield road comes in.
+- **Downtown.** Office blocks and hotels, 3 to 9 storeys, now line the roads around the central
+  crossroads, with the tallest in the middle. Some are burnt out or blackened, or holed by years
+  of fighting, with water tanks and aerials on the roofs.
+- **A multi-storey car park.** It has four open decks, a ramp and a stair tower, with a few
+  stripped cars left on the decks.
+- **Fighting around them.** Like the houses, these buildings take shell holes, scorch,
+  crumble, and fall into rubble, but they take a lot more to bring down. You can see them from
+  across the city, and they block line of sight.
+
 ## 0.100.2
 - **Kill cam sounds.** The kill cam now has its own sound: a rewind whoosh as the replay
   starts, and a deep, drawn-out slow-motion boom as the round strikes. These are synthesized

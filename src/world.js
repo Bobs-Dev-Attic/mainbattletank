@@ -14,6 +14,7 @@ import { buildRefinery } from './refinery.js';
 import { THEATRES, WEATHER } from './theatres.js';
 import { TreeFx, TREE_MAT } from './treefx.js';
 import { buildCity, cityClutter, buildVillage, forest, river, lakes, riverLevel, RIVER_HALF, streams, nearStream, sea, wallSet, setWall, bridgeModels } from './city.js';
+import { cityLandmarks } from './landmarks.js';
 
 const seeded = (seed) => { let s = seed; return () => ((s = Math.imul(s ^ (s >>> 15), 2246822507) + 0x9e3779b9 | 0) >>> 0) / 4294967296; };
 let rnd = seeded(12345);
@@ -273,7 +274,7 @@ export function createWorld(renderer, quality, theatre = 'desert') {
     hit: (x, z, r) => !!(hitBuilding(buildings, x, z, r) || hitBuilding(walls, x, z, r) || (T.river && (nearStream(x, z, r) || !!lakeIn(x, z, 1.25 + r / 60)))),
   };
   if (T.river) streams(ctx);
-  if (T.town === 'city') { buildCity(ctx); cityClutter(ctx); }
+  if (T.town === 'city') { ctx.kept = cityLandmarks(ctx); buildCity(ctx); cityClutter(ctx); }
   else if (T.town === 'village') { buildVillage(ctx); forest(ctx); }
   if (T.flora === 'desert') {
     const bushG = new Parts();
@@ -591,7 +592,7 @@ export function createWorld(renderer, quality, theatre = 'desert') {
       if (cull && --cullT <= 0) {
         cullT = 10;
         const c2 = cull * cull, cx = cam.position.x, cz = cam.position.z;
-        for (const b of buildings) if (b.mesh) b.mesh.visible = b.alive && (b.x - cx) ** 2 + (b.z - cz) ** 2 < c2;
+        for (const b of buildings) if (b.mesh) b.mesh.visible = b.alive && (b.big || (b.x - cx) ** 2 + (b.z - cz) ** 2 < c2); // (the big ones stand out over the roofs from far off)
       }
       // the light from where the sun (or the moon) is: with shadows, kept over the viewer
       const D = world.lightDir, F = shadows && focus ? focus : ORIGIN;
