@@ -1,7 +1,8 @@
 // The opening fly-over: before the fighting starts, the camera takes off high over the platoon
 // and flies like a bird over what lies ahead: the objectives, the enemy already in place, and
-// the ground the enemy is expected to come across. It then comes down behind our tank and hands
-// over. The battle waits until it's done, and a tap skips it.
+// the ground the enemy is expected to come across. Coming home it circles our tank, spiralling
+// slowly down, and lands into the commander's sight. The battle waits until it's done, and a tap
+// skips it (straight to the commander's sight).
 import * as THREE from 'three';
 import { groundHeight } from './terrain.js';
 import { liftClear } from './world.js';
@@ -72,6 +73,27 @@ export function legParam(w, times) {
   return (i + 0.55 * e + 0.45 * f) / times.length;
 }
 
+const ORBIT_R = [60, 16], ORBIT_H = [40, 6]; // the circle round our tank: from wide and high to close and low
+export const LAND_T = 4.5; // s, from the end of the circle down into the commander's sight
+
+/** The way round our tank: from `a0` (the bearing the bird comes in on) to behind the tank
+ *  (heading + π), always turning the same way, half a turn at least and the rest a full lap or so.
+ *  Returns { a0, sweep (rad), T (s) }. */
+export function orbitPlan(a0, heading) {
+  const TAU = Math.PI * 2;
+  let d = (((heading + Math.PI - a0) % TAU) + TAU) % TAU;
+  if (d < Math.PI / 2) d += TAU;
+  return { a0, sweep: d, T: 5 + d * 1.2 }; // (a slow circle: 7 to 14 s)
+}
+
+/** Where the bird is on the circle at fraction f (0..1) of it, round a tank at (x, y, z):
+ *  closing in and coming down as it goes, slow at the start and the end. */
+export function orbitPoint(o, f, x, y, z, out) {
+  const e = f * f * (3 - 2 * f), a = o.a0 + o.sweep * (0.15 * f + 0.85 * e);
+  const r = ORBIT_R[0] + (ORBIT_R[1] - ORBIT_R[0]) * e, h = ORBIT_H[0] + (ORBIT_H[1] - ORBIT_H[0]) * e;
+  return out.set(x + Math.sin(a) * r, y + h, z + Math.cos(a) * r);
+}
+
 /** Everything worth showing, from the mission as it stands: its objectives and marks, the enemy
  *  in place, and where its attack waves come from. */
 export function pointsOfInterest(g) {
@@ -124,15 +146,17 @@ export class Flyover {
       look.push(new THREE.Vector3(s.x, gy(s.x, s.z) + 2, s.z));
       prev = s;
     }
-    // back over our tank: home
-    const back = { x: P.x - fx * 18, z: P.z - fz * 18 };
-    pos.push(new THREE.Vector3(back.x, gy(P.x, P.z) + 7, back.z));
-    look.push(new THREE.Vector3(P.x + fx * 40, gy(P.x, P.z) + 2.4, P.z + fz * 40));
+    // home: on to the circle round our tank, on the side the bird comes in from
+    const ty = (P.y ?? gy(P.x, P.z)), a0 = Math.atan2(prev.x - P.x, prev.z - P.z);
+    const orbit = orbitPlan(stops.length && Math.hypot(prev.x - P.x, prev.z - P.z) > 1 ? a0 : h + Math.PI, h);
+    pos.push(orbitPoint(orbit, 0, P.x, ty, P.z, new THREE.Vector3()));
+    look.push(new THREE.Vector3(P.x, ty + 2, P.z));
     const lengths = [];
     for (let i = 1; i < pos.length; i++) lengths.push(pos[i].distanceTo(pos[i - 1]));
     const times = legTimes(lengths);
+    const Tf = times.reduce((a, b) => a + b, 0);
     this.on = {
-      w: 0, T: times.reduce((a, b) => a + b, 0), times, stops,
+      w: 0, Tf, T: Tf + orbit.T + LAND_T, times, stops, orbit, near: 0.25,
       pos: new THREE.CatmullRomCurve3(pos, false, 'centripetal'), look, aim: look[0].clone(),
       legs: pos.length - 1, label: '', title: (g.mission.name || '').toUpperCase(),
       brief: (g.mission.brief || '').split('.')[0].toUpperCase(),
@@ -142,26 +166,33 @@ export class Flyover {
 
   skip() { this.end(); }
 
+  /** Hands over: we're in the commander's sight, looking where the tank is pointing. */
   end() {
     if (!this.on) return;
     this.on = null;
-    this.g.camSnap = true;
+    const g = this.g, c = g.crew, st = g.player && g.player.st;
+    if (c && st && g.setStation) {
+      g.setStation('commander');
+      c.view = 'inside';
+      c.crowsYaw = st.heading; c.crowsPitch = 0;
+      if (c.zoom) c.zoom.commander = 0;
+    }
+    g.camSnap = true;
   }
 
   /** The camera, each frame: returns the field of view. */
   camera(dt) {
     const k = this.on, g = this.g, cam = g.camera;
     k.w += dt;
-    const s = Math.min(1, k.w / k.T);
+    if (k.w >= k.Tf) return this.home(dt);
     const t = legParam(k.w, k.times);
     const p = k.pos.getPoint(t, this.v);
     // the eye turns early in each leg to what it's flying to, and holds on it
     const x = t * k.legs, i = Math.min(k.legs - 1, Math.floor(x)), f = Math.min(1, (x - i) / 0.4);
     const l = this.v2.lerpVectors(k.look[i], k.look[i + 1], f * f * (3 - 2 * f));
     k.aim.lerp(l, Math.min(1, dt * 4));
-    // over the ground and anything on it: high on the way, down to the turret at the end
-    const floor = 30 + (3 - 30) * Math.max(0, Math.min(1, (s - 0.85) / 0.15));
-    p.y = Math.max(p.y, groundHeight(p.x, p.z) + floor);
+    // over the ground and anything on it
+    p.y = Math.max(p.y, groundHeight(p.x, p.z) + 30);
     liftClear(g.world, p);
     cam.position.copy(p);
     cam.up.set(0, 1, 0);
@@ -176,8 +207,51 @@ export class Flyover {
     const turn = k.dir === undefined ? 0 : Math.atan2(Math.sin(dir - k.dir), Math.cos(dir - k.dir)) / Math.max(dt, 1e-3);
     k.dir = dir;
     k.bank = (k.bank || 0) + (Math.max(-0.35, Math.min(0.35, -turn * 0.25)) - (k.bank || 0)) * Math.min(1, dt * 2);
-    cam.rotateZ(k.bank * (1 - Math.max(0, (s - 0.8) / 0.2)));
-    if (s >= 1) this.end();
+    cam.rotateZ(k.bank);
     return 58;
+  }
+
+  /** Coming home: round our tank, closing in and coming down, then down on to the turret and
+   *  into the commander's sight. */
+  home(dt) {
+    const k = this.on, g = this.g, cam = g.camera, P = g.player, st = P.st;
+    const tank = this.v2.set(st.x, st.y + 2, st.z);
+    const fo = (k.w - k.Tf) / k.orbit.T;
+    k.label = 'YOUR PLATOON'; k.stop = null;
+    let fov = 58, lean = 0.1;
+    if (fo < 1) {
+      const p = orbitPoint(k.orbit, fo, st.x, st.y, st.z, this.v);
+      p.y = Math.max(p.y, groundHeight(p.x, p.z) + 3);
+      liftClear(g.world, p);
+      cam.position.copy(p);
+      k.aim.lerp(tank, Math.min(1, dt * 3));
+      k.near = 0.25;
+    } else {
+      // down on to the turret: from where the circle ends, in over the commander's hatch and into
+      // his sight, the eye coming round from the tank to the way it's pointing
+      const fl = Math.min(1, (k.w - k.Tf - k.orbit.T) / LAND_T);
+      const e = fl * fl * fl * (fl * (fl * 6 - 15) + 10);
+      const a = k.landFrom ||= orbitPoint(k.orbit, 1, st.x, st.y, st.z, new THREE.Vector3());
+      const eye = P.model.crowsEye.getWorldPosition(this.v3);
+      const fx = Math.sin(st.heading), fz = Math.cos(st.heading);
+      const cx = eye.x - fx * 5, cy = eye.y + 3.5, cz = eye.z - fz * 5; // (over the hatch, behind the sight)
+      const u = 1 - e;
+      cam.position.set(u * u * a.x + 2 * u * e * cx + e * e * eye.x, u * u * a.y + 2 * u * e * cy + e * e * eye.y, u * u * a.z + 2 * u * e * cz + e * e * eye.z);
+      if (fl < 0.6) liftClear(g.world, cam.position);
+      const ahead = this.v.set(eye.x + fx * 200, eye.y, eye.z + fz * 200);
+      const lk = Math.min(1, Math.max(0, (fl - 0.15) / 0.75));
+      k.aim.lerpVectors(tank, ahead, lk * lk * (3 - 2 * lk));
+      fov = 58 + (32 - 58) * Math.max(0, (fl - 0.5) / 0.5);
+      lean *= 1 - e;
+      // (the turret roof and the sight's own housing out of the picture as the eye gets there)
+      k.near = fl > 0.9 ? 0.25 + (7 - 0.25) * (fl - 0.9) / 0.1 : 0.25;
+      if (fl >= 1) { this.end(); return 32; }
+    }
+    cam.up.set(0, 1, 0);
+    cam.lookAt(k.aim);
+    // (leaning in to the circle, as a bird does, and level again coming down)
+    k.bank += (lean - k.bank) * Math.min(1, dt * 1.5);
+    cam.rotateZ(k.bank);
+    return fov;
   }
 }
