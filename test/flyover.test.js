@@ -48,3 +48,29 @@ describe('opening fly-over', () => {
     for (const l of ['OBJECTIVE NORTH', 'ENEMY ASSEMBLY', 'THE BRIDGE']) expect(HIDDEN.test(l)).toBe(false);
   });
 });
+
+describe('coming home round the tank', () => {
+  it('ends the circle behind the tank, at least half a turn on', async () => {
+    const { orbitPlan } = await import('../src/flyover.js');
+    for (const a0 of [0, 1, 2.5, -2, 4]) for (const h of [0, 0.7, -1.3, 3]) {
+      const o = orbitPlan(a0, h);
+      expect(o.sweep).toBeGreaterThanOrEqual(Math.PI / 2);
+      expect(o.sweep).toBeLessThan(Math.PI * 2.5 + 1e-9);
+      const end = a0 + o.sweep, want = h + Math.PI;
+      expect(Math.abs(Math.atan2(Math.sin(end - want), Math.cos(end - want)))).toBeLessThan(1e-9);
+    }
+  });
+  it('closes in and comes down as it goes', async () => {
+    const THREE = await import('three');
+    const { orbitPlan, orbitPoint } = await import('../src/flyover.js');
+    const o = orbitPlan(0.3, 1), v = new THREE.Vector3();
+    let lastR = Infinity, lastY = Infinity;
+    for (let f = 0; f <= 1.0001; f += 0.1) {
+      orbitPoint(o, f, 10, 5, -20, v);
+      const r = Math.hypot(v.x - 10, v.z + 20);
+      expect(r).toBeLessThanOrEqual(lastR + 1e-9); expect(v.y).toBeLessThanOrEqual(lastY + 1e-9);
+      lastR = r; lastY = v.y;
+    }
+    expect(lastR).toBeCloseTo(16); expect(lastY).toBeCloseTo(11);
+  });
+});

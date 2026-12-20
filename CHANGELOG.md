@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.105.0
+**Coming home by bird.** The mission's opening fly-over now ends differently. After the bird has
+shown you what lies ahead, it comes back and circles your tank, slowly closing in and coming
+down, then glides in over the turret and lands in the commander's sight. You start every
+mission in the commander's seat, looking the way the tank is pointing.
+- Tapping to skip the fly-over also puts you in the commander's sight.
+
 ## 0.104.0
 **Check your traverse.** The commander now watches the turret come round. If the gun or the
 bustle is about to swing into something, he warns the gunner over the intercom and says what

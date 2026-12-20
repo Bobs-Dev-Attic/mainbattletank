@@ -2178,7 +2178,7 @@ export class Game {
     cam.up.set(0, 1, 0);
     let near = null;
     if (this.flyover.on) {
-      fov = this.flyover.camera(dt); near = 0.25;
+      fov = this.flyover.camera(dt); near = this.flyover.on ? this.flyover.on.near : 0.25;
     } else if (this.killcam.on) {
       const k = this.killcam.camera(dt);
       fov = k.fov; near = k.near;
