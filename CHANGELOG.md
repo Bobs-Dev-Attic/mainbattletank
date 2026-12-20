@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.113.1
+**Real engine sounds.** 180 new recordings replace the synthesized stand-ins for engines:
+- **Your Abrams**: rough, wrecked and straining turbine, spool up and down, gear shifts, surges,
+  and the cold start.
+- **Allied and enemy tanks**: the allied Abrams' turbine and the enemy's diesel, idling, driving
+  and revving.
+- **Wheeled vehicles**: trucks, technicals, Humvees and motorcycles, idling, driving and revving,
+  plus the big trucks' air brakes.
+- **Helicopters**: the Hind's, Apache's and Black Hawk's turbines, and the Black Hawk spooling up
+  and down.
+
+Most come in five takes, so they vary each time you hear them. The jets' engines are still
+stand-ins.
+
 ## 0.113.0
 **Under fire, people duck.** Rounds cracking past someone on foot now make them duck at once:
 head and shoulders down, knees bent, hands thrown up over the head (a soldier tucks in behind
