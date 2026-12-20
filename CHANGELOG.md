@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.112.0
+**Feel the shock wave.** An explosion's blast no longer stops at the edge of its own fire: its
+shock rolls outward at the speed of sound and reaches people a moment later the further off they
+are.
+- **Close by**, it knocks people off their feet. They get up again, or crawl if they're hurt.
+- **Further out**, it staggers them back a step or two, reeling.
+- **At the edge**, they flinch and turn toward it.
+
+Either way it frightens them: soldiers get their heads down, and civilians run or throw
+themselves flat. A big bomb's shock carries well over a hundred metres, and even the tank's own
+main gun makes the people nearest it jump.
+
 ## 0.111.0
 **Jets have engines.** Call in air support and you hear it coming:
 - **The A-10:** the hollow whistling whine of its turbofans as it dives in, then a howl at full
