@@ -72,6 +72,10 @@ export const OTHER_ENGINES = {
   boxtruck: { ...LORRY, rate: 1.08, vol: 0.75, range: 300 },
   semi: { ...LORRY, rate: 0.9, vol: 0.9, range: 350 },
   motorcycle: { idle: 'moto_idle', drive: 'moto_drive', rev: 'moto_rev', rate: 1, vol: 0.45, range: 200 },
+  // the horse-drawn: a horse standing (a snort, a stamp, the harness jingling) and its hooves on
+  // the move, a snort as it starts off (the cart's creaking wheels: tracksound.js's running gear)
+  horsecart: { idle: 'horse_idle', drive: 'hooves', rev: 'horse_snort', rate: 1, vol: 0.4, range: 120, ref: 12 },
+  wagon: { idle: 'horse_idle', drive: 'hooves', rev: 'horse_snort', rate: 0.94, vol: 0.5, range: 140, ref: 14 }, // a pair
   // helicopters: their turbines' whine (the rotor's beat is its own sound), at full volume a long
   // way out (ref, m); a Black Hawk spools up to lift off and winds down as it settles at the LZ
   hind: { idle: 'hind_turbine', drive: 'hind_turbine_load', rate: 1, vol: 1, range: 1500, ref: 120 },
@@ -80,6 +84,10 @@ export const OTHER_ENGINES = {
   // far overhead; fast enough that their pitch rises coming in and falls going away (doppler)
   a10: { idle: 'a10_engine', drive: 'a10_engine_power', rate: 1, vol: 1.2, range: 3000, ref: 300, doppler: true },
   f117: { idle: 'f117_engine', drive: 'f117_engine', rate: 1, vol: 0.9, range: 3000, ref: 400, doppler: true },
+  // the recon overhead (recon.js): HQ's quadcopter drone, the scout helicopter, the spotter plane
+  drone: { idle: 'drone_buzz', drive: 'drone_buzz', rate: 1, vol: 0.6, range: 600, ref: 35 },
+  scout: { idle: 'apache_turbine', drive: 'apache_turbine_load', rate: 1.22, vol: 0.7, range: 1200, ref: 80 }, // an OH-58's lighter turbine
+  spotter: { idle: 'spotter_plane', drive: 'spotter_plane', rate: 1, vol: 0.7, range: 2000, ref: 150 },
   blackhawk: { idle: 'blackhawk_turbine', drive: 'blackhawk_turbine_load', rev: 'blackhawk_spool_up', stop: 'blackhawk_spool_down', rate: 1, vol: 1, range: 1400, ref: 110 },
 };
 export const OTHER_MAX = 6; // engines heard at once
@@ -135,6 +143,12 @@ export function aircraft(g) {
     const e = follow(J, J.type, J.obj.position, true);
     e.rpm = J.type === 'a10' ? (J.t < 0 ? 0.5 : 1) : 0.6;
     out.push(e);
+  }
+  // the recon circling overhead
+  const R = g.recon, RK = { drone: 'drone', helo: 'scout', plane: 'spotter' }[R && R.on && R.kind];
+  if (RK && R.obj) {
+    if (R.engine && R.engine.kind !== RK) R.engine = null; // (a new mission's: a voice of its own)
+    out.push(follow(R, RK, R.obj.position, true));
   }
   for (const m of g.choppers || []) {
     if (!m.obj || !m.alive || m.state === 'falling' || m.state === 'down' || m.state === 'gone') continue;

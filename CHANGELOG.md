@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.115.0
+**Hooves, creaking carts and the drone overhead.**
+- **Horse carts and wagons** now sound like what they are: hooves clip-clopping as they go, a
+  standing horse snorting and stamping with its harness jingling, a snort as it starts off, and
+  the old wooden wheels creaking and rattling. The creak gets quicker as the cart speeds up.
+- **The recon overhead** can be heard now:
+  - HQ's drone buzzes faintly overhead.
+  - The scout helicopter whines like a lighter Apache.
+  - The spotter plane drones far above.
+
 ## 0.114.0
 **Hear the tracks.** Your tank's tracks now sound like what they're doing:
 - **Speed**: a slow creak and clank at a crawl, a steady clatter at a cruise, a roar and whir at

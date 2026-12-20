@@ -77,10 +77,10 @@ describe('the other tanks\' engines', () => {
 
 describe('the trucks\' and technicals\' engines', () => {
   const car = (id, kind, x, o = {}) => ({ id, kind, alive: true, st: { x, z: 0, speed: 10 }, ...o });
-  it('technicals, pickups, Humvees, lorries and motorbikes have engines; bicycles and carts do not', () => {
+  it('technicals, pickups, Humvees, lorries and motorbikes have engines, and a cart its horse; a bicycle is silent', () => {
     const units = [car(1, 'truck', 20), car(2, 'pickup', 30), car(3, 'humvee', 40), car(4, 'boxtruck', 50), car(5, 'semi', 60), car(6, 'bicycle', 5), car(7, 'horsecart', 6), car(8, 'motorcycle', 7)];
-    const got = otherEngines(units, null, { x: 0, z: 0 }).map((o) => o.u.kind);
-    expect(got.sort()).toEqual(['boxtruck', 'humvee', 'motorcycle', 'pickup', 'semi', 'truck']);
+    const got = otherEngines(units, null, { x: 0, z: 0 }, 10).map((o) => o.u.kind);
+    expect(got.sort()).toEqual(['boxtruck', 'horsecart', 'humvee', 'motorcycle', 'pickup', 'semi', 'truck']);
   });
   it('a car is heard less far than a tank, and a tank wins a place over a nearer car', () => {
     expect(otherEngines([car(1, 'pickup', 300)], null, { x: 0, z: 0 })).toHaveLength(0);
@@ -143,5 +143,38 @@ describe('the jets\' engines', () => {
     J.type = 'f117'; delete J.engine;
     expect(aircraft(g)[0].kind).toBe('f117');
     expect(OTHER_ENGINES.a10.doppler && OTHER_ENGINES.f117.doppler).toBe(true);
+  });
+});
+
+describe('the recon overhead', () => {
+  const base = () => ({ hinds: [], support: {}, choppers: new Set() });
+  it('HQ drone, scout helicopter and spotter plane are each heard while circling', async () => {
+    const { aircraft, otherEngines } = await import('../src/enginesound.js');
+    for (const [kind, as] of [['drone', 'drone'], ['helo', 'scout'], ['plane', 'spotter']]) {
+      const g = base();
+      g.recon = { on: true, kind, obj: { position: { x: 0, y: 120, z: 0 } } };
+      const list = aircraft(g);
+      expect(list.map((e) => e.kind)).toEqual([as]);
+      const heard = otherEngines(list, null, { x: 30, y: 2, z: 0 });
+      expect(heard.length).toBe(1);
+    }
+  });
+  it('the ground scouts make no sound, nor does recon that is off', async () => {
+    const { aircraft } = await import('../src/enginesound.js');
+    const g = base();
+    g.recon = { on: true, kind: 'scouts', obj: null };
+    expect(aircraft(g)).toEqual([]);
+    g.recon = { on: false, kind: 'drone', obj: { position: { x: 0, y: 0, z: 0 } } };
+    expect(aircraft(g)).toEqual([]);
+  });
+  it('a new mission recon gets a voice of its own', async () => {
+    const { aircraft } = await import('../src/enginesound.js');
+    const g = base();
+    g.recon = { on: true, kind: 'drone', obj: { position: { x: 0, y: 120, z: 0 } } };
+    const a = aircraft(g)[0];
+    g.recon.kind = 'plane';
+    const b = aircraft(g)[0];
+    expect(b.kind).toBe('spotter');
+    expect(b.id).not.toBe(a.id);
   });
 });
