@@ -6,7 +6,7 @@
 // or the PLATOON command map. The computer crew mans every other seat: the driver follows the
 // commander's orders or the platoon's, the gunner engages designated targets (and anything else
 // when the platoon's weapons are free), and the loader keeps the gun loaded.
-import { otherEngines } from './enginesound.js';
+import { otherEngines, helicopters } from './enginesound.js';
 import { gpuParts, freeGone } from './gpu.js';
 import * as THREE from 'three';
 import { Effects } from './effects.js';
@@ -104,7 +104,7 @@ export class Game {
     this.effects = world.fx = new Effects(world.scene, settings().quality, world.buildings.length > 120);
     this.combat = new Combat(this);
     this.ambushes = [];
-    this.units = []; this.soldiers = []; this.tossed = []; this.dogs = []; this.hinds = []; this.depots = [];
+    this.units = []; this.soldiers = []; this.tossed = []; this.dogs = []; this.hinds = []; this.depots = []; this.choppers = new Set();
     this.gibs = world.gibs = new Gibs(world.scene, this.effects);
     this.tracks = world.tracks = new TrackMarks(world.scene, settings().quality);
     this.prints = world.prints = new TrackMarks(world.scene, settings().quality, { boot: true });
@@ -193,7 +193,7 @@ export class Game {
     for (const m of this.extra || []) this.world.scene.remove(m);
     for (const d of this.dogs || []) this.world.scene.remove(d.model);
     this.ambushes = [];
-    this.units = []; this.soldiers = []; this.tossed = []; this.extra = []; this.dogs = []; this.hinds = [];
+    this.units = []; this.soldiers = []; this.tossed = []; this.extra = []; this.dogs = []; this.hinds = []; this.choppers = new Set();
     this.gibs.clear();
     this.thrown.clear();
     this.bailouts.clear();
@@ -908,7 +908,7 @@ export class Game {
     const inside = c.view === 'inside' && c.station !== 'squad' && c.station !== 'loader';
     setListener(this.camera.position.x, this.camera.position.y, this.camera.position.z, inside);
     mixLoops({ running: P.alive && !(st.stall > 0), dmg: 1 - P.hp / P.maxHp, strain: P.strain || 0, rpm: st.rpm, speed: st.speed, slew: st.turretSlew, inside, open: c.station === 'loader' || c.view === 'outside', rain: this.precip.level, snowy: this.weather && this.weather.snow ? 1 : 0 });
-    mixOthers(otherEngines(this.units, P, this.camera.position), inside);
+    mixOthers(otherEngines([...this.units, ...helicopters(this)], P, this.camera.position), inside);
     this.hud.update(dt, inp);
     this.render();
   }

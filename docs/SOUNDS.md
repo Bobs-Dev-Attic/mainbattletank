@@ -4,7 +4,7 @@ Every sound in the game is synthesized as a placeholder until a recording replac
 one, put a file named after its id in `public/sfx/`: `main_gun.mp3` (or `.ogg`, `.wav`, `.flac`,
 `.m4a`). For variety, give several takes as `main_gun_01.mp3`, `main_gun_02.mp3`…: each time the
 sound plays, one is picked at random. Rebuild (or restart `npm run dev`) and the game uses them;
-the menu says how many of the 702 sounds are recordings.
+the menu says how many of the 710 sounds are recordings.
 
 Making them in ComfyUI: the prompts below are starting points for a text-to-audio model (Stable
 Audio Open, for instance). Tips:
@@ -407,6 +407,14 @@ is still what plays for the old use, but the new weapon only sounds like it unti
 | `dust_devil` | 0.38.1 | nothing | ✅ recorded |
 | `barrier_hit` | 0.38.1 | `crush` | ✅ recorded |
 | `repair_work` | 0.38.1 | nothing | ✅ recorded |
+| `blackhawk_spool_down` | 0.110.0 | nothing | needs a recording |
+| `blackhawk_spool_up` | 0.110.0 | nothing | needs a recording |
+| `blackhawk_turbine_load` | 0.110.0 | nothing | needs a recording |
+| `blackhawk_turbine` | 0.110.0 | nothing | needs a recording |
+| `apache_turbine_load` | 0.110.0 | nothing | needs a recording |
+| `apache_turbine` | 0.110.0 | nothing | needs a recording |
+| `hind_turbine_load` | 0.110.0 | nothing | needs a recording |
+| `hind_turbine` | 0.110.0 | nothing | needs a recording |
 | `moto_rev` | 0.109.1 | nothing | needs a recording |
 | `moto_drive` | 0.109.1 | nothing | needs a recording |
 | `moto_idle` | 0.109.1 | nothing | needs a recording |
@@ -806,6 +814,14 @@ is still what plays for the old use, but the new weapon only sounds like it unti
 | `moto_idle` | loop | 6 s | placeholder | a small old two-stroke motorcycle idling about 15 metres away: a thin popping, burbling single-cylinder engine ticking over unevenly, heard from outside, outdoors, seamless loop |
 | `moto_drive` | loop | 6 s | placeholder | a small two-stroke motorcycle riding along a town street about 20 metres away: a nasal rasping buzz held at steady revs, a tinny rattling exhaust, heard from outside, outdoors, no doppler, seamless loop |
 | `moto_rev` | one-shot | 2 s | placeholder | a small two-stroke motorcycle about 20 metres away pulling away: the engine snarling up through its revs with a high nasal whine and a puff of blue smoke, heard from outside, outdoors |
+| `hind_turbine` | loop | 8 s | placeholder | a Soviet Mi-24 Hind helicopter hovering about 150 metres away: the shrill whine of its twin gas turbines and a hot exhaust roar, the rotor beat faint under it, heard from the ground, outdoors, no doppler, seamless loop |
+| `hind_turbine_load` | loop | 8 s | placeholder | a Soviet Mi-24 Hind helicopter flying fast and low about 200 metres away: its twin gas turbines at full power, a harsh rising whine and a heavy exhaust roar, heard from the ground, outdoors, no doppler, seamless loop |
+| `apache_turbine` | loop | 8 s | placeholder | an AH-64 Apache helicopter hovering about 150 metres away: the steady whine of its twin turboshaft engines, a smooth exhaust hiss, the rotor beat faint under it, heard from the ground, outdoors, no doppler, seamless loop |
+| `apache_turbine_load` | loop | 8 s | placeholder | an AH-64 Apache helicopter making a fast attack run about 200 metres away: its turboshaft engines at full power, a strong rising whine and exhaust roar, heard from the ground, outdoors, no doppler, seamless loop |
+| `blackhawk_turbine` | loop | 8 s | placeholder | a UH-60 Black Hawk helicopter idling on the ground at a landing zone about 40 metres away: its twin turbines whining at ground idle, the rotor turning slowly overhead with a soft whoosh, heard from outside, outdoors, seamless loop |
+| `blackhawk_turbine_load` | loop | 8 s | placeholder | a UH-60 Black Hawk helicopter flying about 150 metres away: its twin turbines at flight power, a steady high whine and exhaust roar, heard from the ground, outdoors, no doppler, seamless loop |
+| `blackhawk_spool_up` | one-shot | 5 s | placeholder | a UH-60 Black Hawk helicopter about 40 metres away pulling pitch to lift off: the turbines spooling up to full power with a rising whine, the rotor beat quickening and deepening, a gust of rotor wash, heard from outside, outdoors |
+| `blackhawk_spool_down` | one-shot | 5 s | placeholder | a UH-60 Black Hawk helicopter about 40 metres away settling onto a landing zone: the turbines easing back from flight power to ground idle with a falling whine, the rotor beat slowing and softening, heard from outside, outdoors |
 | `repair_work` | one-shot | 2 s | ✅ repair_work_01.mp3, repair_work_02.mp3, repair_work_03.mp3, repair_work_04.mp3, repair_work_05.mp3 | two soldiers repairing a tank in the field: a hammer ringing on steel, a wrench ratcheting, a short burst of cutting torch hiss, grunts of effort, outdoors |
 | `barrier_hit` | one-shot | 1.5 s | ✅ barrier_hit_01.mp3, barrier_hit_02.mp3, barrier_hit_03.mp3, barrier_hit_04.mp3, barrier_hit_05.mp3 | a heavy tank running into a concrete anti-tank barrier: a deep dull concrete thud, steel hull groan, a scrape and a shower of gravel, close |
 | `dust_devil` | one-shot | 8 s | ✅ dust_devil_01.mp3, dust_devil_02.mp3, dust_devil_03.mp3, dust_devil_04.mp3, dust_devil_05.mp3 | a dust devil passing in a desert: a rising and falling hollow whirl of wind with hissing sand and the rattle of small debris, outdoors, no voices |

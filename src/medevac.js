@@ -69,6 +69,7 @@ export class Medevac {
     this.obj = m.obj; this.rotor = m.rotor; this.tail = m.tail;
     game.world.scene.add(this.obj);
     game.extra.push(this.obj);
+    if (game.choppers) game.choppers.add(this); // its engines in the mix (enginesound.js)
     const gl = groundHeight(lz.x, lz.z);
     this.p = { x: from.x, y: Math.max(groundHeight(from.x, from.z), gl) + 60, z: from.z };
     this.heading = Math.atan2(lz.x - from.x, lz.z - from.z);
@@ -260,6 +261,7 @@ export class Medevac {
   remove() {
     const g = this.game;
     if (this.obj) { g.world.scene.remove(this.obj); this.obj = null; }
+    if (g.choppers) g.choppers.delete(this);
   }
 }
 

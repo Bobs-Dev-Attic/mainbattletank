@@ -71,9 +71,14 @@ export const OTHER_ENGINES = {
   boxtruck: { ...LORRY, rate: 1.08, vol: 0.75, range: 300 },
   semi: { ...LORRY, rate: 0.9, vol: 0.9, range: 350 },
   motorcycle: { idle: 'moto_idle', drive: 'moto_drive', rev: 'moto_rev', rate: 1, vol: 0.45, range: 200 },
+  // helicopters: their turbines' whine (the rotor's beat is its own sound), at full volume a long
+  // way out (ref, m); a Black Hawk spools up to lift off and winds down as it settles at the LZ
+  hind: { idle: 'hind_turbine', drive: 'hind_turbine_load', rate: 1, vol: 1, range: 1500, ref: 120 },
+  apache: { idle: 'apache_turbine', drive: 'apache_turbine_load', rate: 1, vol: 0.9, range: 1300, ref: 100 },
+  blackhawk: { idle: 'blackhawk_turbine', drive: 'blackhawk_turbine_load', rev: 'blackhawk_spool_up', stop: 'blackhawk_spool_down', rate: 1, vol: 1, range: 1400, ref: 110 },
 };
 export const OTHER_MAX = 6; // engines heard at once
-export const OTHER_RANGE = 450; // m: the furthest any is heard
+export const OTHER_RANGE = 1500; // m: the furthest any is heard (each kind has its own range)
 
 /**
  * The vehicles whose engines are heard: the loudest few running ones (the nearest, a tank counting
@@ -85,8 +90,46 @@ export function otherEngines(units, player, at, max = OTHER_MAX, range = OTHER_R
   for (const u of units) {
     const eng = OTHER_ENGINES[u.kind];
     if (!eng || u === player || !u.alive || u.disabled || !u.st || u.st.stall > 0) continue;
-    const d = Math.hypot(u.st.x - at.x, u.st.z - at.z);
+    const dy = at.y === undefined || u.st.y === undefined ? 0 : u.st.y - at.y;
+    const d = Math.hypot(u.st.x - at.x, dy, u.st.z - at.z);
     if (d < Math.min(range, eng.range)) out.push({ u, d, eng });
   }
   return out.sort((a, b) => a.d / a.eng.vol - b.d / b.eng.vol).slice(0, max);
+}
+
+/** A helicopter's engine load (0..1): ground idle when it is down on its skids, flight power in
+ *  the air, more the faster it goes. */
+export function heliLoad(flying, speed, vmax = 60) {
+  return flying ? Math.min(1, 0.6 + 0.4 * Math.abs(speed || 0) / vmax) : 0.15;
+}
+
+/**
+ * The helicopters in the air (or on the ground with their engines running), as things the engine
+ * mix can hear: { id, kind, alive, st: { x, y, z, speed }, rpm }. Each keeps one such record.
+ */
+export function helicopters(g) {
+  const out = [];
+  for (const h of g.hinds || []) {
+    if (!h.alive) continue;
+    h.rpm = heliLoad(true, h.st.speed, 62);
+    out.push(h);
+  }
+  const H = g.support && g.support.helo;
+  if (H && H.obj) out.push(follow(H, 'apache', H.obj.position, true));
+  for (const m of g.choppers || []) {
+    if (!m.obj || !m.alive || m.state === 'falling' || m.state === 'down' || m.state === 'gone') continue;
+    out.push(follow(m, 'blackhawk', m.p, m.state !== 'ground'));
+  }
+  return out;
+}
+let heliId = 0;
+/** The engine's record for a helicopter that isn't a unit, kept on it, its speed from how far it
+ *  moved since the last frame. */
+function follow(obj, kind, p, flying) {
+  const e = obj.engine ||= { id: `heli${++heliId}`, kind, alive: true, st: { x: p.x, y: p.y, z: p.z, speed: 0 }, rpm: 0 };
+  const now = performance.now() / 1000, dt = e.t ? now - e.t : 0;
+  if (dt > 0) e.st.speed += (Math.hypot(p.x - e.st.x, p.z - e.st.z) / dt - e.st.speed) * Math.min(1, dt * 3);
+  e.t = now; e.st.x = p.x; e.st.y = p.y; e.st.z = p.z;
+  e.rpm = heliLoad(flying, e.st.speed);
+  return e;
 }
