@@ -4,4 +4,54 @@ vo_watch_gun,"male tank driver over intercom, sharp",Watch the gun!,English,tank
 vo_bustle_hit,"male tank loader over intercom, sharp",Bustle hit the wall!,English,tank intercom,,1.5
 vo_hold_traverse,"male US Army tank commander over intercom, sharp warning","Gunner, hold your traverse! You're going to hit it!",English,tank intercom,,2.5
 vo_traverse_blocked,"male tank gunner over intercom, frustrated",Traverse blocked!,English,tank intercom,,1.0
+vo_ua_belt_through,"Ukrainian army officer on military radio, speaking English with a Ukrainian accent, urgent","Through the belt. Strongpoint at the crossroads, ahead!",English,radio filter,,3.0
+vo_ua_crossroads,"Ukrainian army officer on military radio, speaking English with a Ukrainian accent, fierce",Crossroads clear! On to the village!,English,radio filter,,2.4
+vo_ua_counter,"Ukrainian army officer on military radio, speaking English with a Ukrainian accent, urgent","Village is ours. Drone sees armour from the north, counterattack! Hold the village!",English,radio filter,,4.5
+vo_ua_counter_contact,"Ukrainian army officer on military radio, speaking English with a Ukrainian accent, shouting",Armour and a helicopter from the north! Here they come!,English,"radio filter, gunfire behind",,3.5
+vo_ua_tree_contact,"Ukrainian army officer on military radio, speaking English with a Ukrainian accent, tense, wind behind",Movement on the road from the north! Armour and infantry!,English,radio filter,,3.5
+vo_ua_tree_more,"Ukrainian army officer on military radio, speaking English with a Ukrainian accent, shouting over gunfire","Second assault, bigger! Infantry on foot in the trees!",English,radio filter,,3.5
+vo_ua_tree_last,"Ukrainian army officer on military radio, speaking English with a Ukrainian accent, shouting, explosions behind","Everything they have, and two helicopters! Hold the line!",English,radio filter,,3.5
+vo_nato_contact,"male US Army officer on military radio, urgent","Column on the east road, heading for the bridge! Weapons free on anything armed!",English,radio filter,,4.0
+vo_nato_more,"male US Army officer on military radio, shouting","Second echelon, tanks and a gunship! Call the guns in on them!",English,radio filter,,3.5
+vo_nato_last,"male US Army officer on military radio, shouting over explosions","Their main body! The brigade is ten minutes out, hold that bridge!",English,radio filter,,4.0
+vo_nato_relief,"male US Army officer on military radio, relieved, calm",Brigade is up. You held the bridge. Well done.,English,radio filter,,3.0
 vo_wing_flank,"male tank wingman on military radio, calm but quick, engine noise behind",Moving to flank. Cover me.,English,,,2.1
+civ_chatter_m_uk,"man chatting casually with a neighbour, relaxed","Чув? Знову світло вимкнули. А ціни, краще не питай.",Ukrainian,"outdoors, a city street",,4.0
+civ_chatter_f_uk,"woman chatting with a neighbour, warm","Діти здорові, слава Богу. Заходь на каву.",Ukrainian,"outdoors, a city street",,3.3
+civ_kids_uk,"children shouting to each other while they play, excited, laughing",Давай! Лови мене!,Ukrainian,"outdoors, a city street",,1.6
+civ_run_uk,"man shouting urgently to everyone to run, panicked",Тікайте! Тікайте!,Ukrainian,"outdoors, a city street",,1.2
+civ_help_uk,"wounded man calling for help, desperate, weak",Допоможіть! Допоможіть мені!,Ukrainian,"outdoors, a city street",,1.6
+civ_child_uk,"mother calling her children inside, frightened, urgent","Діти! Додому, швидко!",Ukrainian,"outdoors, a city street",,1.7
+civ_angry_uk,"young man yelling angrily at soldiers, hostile",Їдьте звідси! Тут люди живуть!,Ukrainian,"outdoors, a city street",,2.0
+civ_look_uk,"curious teenager pointing something out to a friend, excited","Дивись, танк!",Ukrainian,"outdoors, a city street",,1.2
+civ_god_uk,frightened person praying aloud as explosions go off,"Господи! Господи, збережи!",Ukrainian,"outdoors, a city street",,1.7
+civ_fire_uk,"man shouting urgently that a house is on fire, calling for water, panicked",Пожежа! Несіть воду!,Ukrainian,"outdoors, a city street",,1.6
+civ_elder_uk,old man muttering wearily to himself as soldiers go by,Знову війна… знову.,Ukrainian,"outdoors, a city street",,1.6
+civ_chat_m_market_uk,"man grumbling to a neighbour about prices, casual",На ринку сьогодні все дороге.,Ukrainian,"outdoors, a city street",Everything at the market is expensive today.,2.2
+civ_chat_m_power_uk,"man complaining to a neighbour, weary",Знову нема світла. Втретє за тиждень.,Ukrainian,"outdoors, a city street",No power again. Third time this week.,2.7
+civ_chat_m_football_uk,"man talking about last night’s football match, animated",Дивився вчора матч? Програли.,Ukrainian,"outdoors, a city street",Did you watch the match last night? We lost.,2.0
+civ_chat_m_car_uk,"man telling a friend about his car, exasperated",Машина знову не заводиться. Акумулятор.,Ukrainian,"outdoors, a city street",My car won’t start again. The battery.,2.4
+civ_chat_m_work_uk,"man telling a friend there is no work, tired",Роботи нема. Щодня шукаю.,Ukrainian,"outdoors, a city street",There’s no work. I look every day.,2.0
+civ_chat_m_weather_uk,"man remarking on the weather to a neighbour, casual",Зранку холодно. Зима йде.,Ukrainian,"outdoors, a city street",It’s cold this morning. Winter is coming.,2.0
+civ_chat_m_cousin_uk,"man sharing news with a friend, pleased",Двоюрідний брат прислав гроші з Польщі.,Ukrainian,"outdoors, a city street",My cousin sent me money from Poland.,2.6
+civ_chat_m_soldiers_uk,"man muttering to a friend about the soldiers, wary, low voice",Знову ці солдати. Щодня тут їздять.,Ukrainian,"outdoors, a city street",Those soldiers again. They come through every day.,2.7
+civ_chat_f_children_uk,"woman chatting with a neighbour about her children, warm","Діти сьогодні пішли до школи, слава Богу.",Ukrainian,"outdoors, a city street","The children went to school today, thank God.",3.0
+civ_chat_f_cooking_uk,"woman telling a neighbour what she is cooking tonight, cheerful",Сьогодні ввечері варю борщ.,Ukrainian,"outdoors, a city street",Tonight I’m making borscht.,1.9
+civ_chat_f_water_uk,"woman complaining to a neighbour, fed up",З самого ранку нема води.,Ukrainian,"outdoors, a city street",There’s been no water since this morning.,2.2
+civ_chat_f_wedding_uk,woman excitedly telling a friend about a wedding,Весілля наступної суботи! Що вдягнеш?,Ukrainian,"outdoors, a city street",The wedding is next Saturday! What will you wear?,2.4
+civ_chat_f_baby_uk,woman sharing happy news with a neighbour,У сусідів дівчинка народилася.,Ukrainian,"outdoors, a city street",The neighbours had a baby girl.,1.9
+civ_chat_f_flour_uk,"woman grumbling about prices, shaking her head",Борошно знову подорожчало.,Ukrainian,"outdoors, a city street",Flour has gone up again.,1.5
+civ_chat_f_clinic_uk,"woman telling a neighbour about her morning, tired",Цілий ранок просиділа в поліклініці.,Ukrainian,"outdoors, a city street",I waited at the clinic all morning.,2.2
+civ_chat_f_sister_uk,"woman telling a neighbour her sister is visiting, glad",Сестра завтра приїжджає з Києва.,Ukrainian,"outdoors, a city street",My sister is coming tomorrow from Kyiv.,2.2
+civ_chat_e_old_uk,"old man reminiscing to a friend, slow, wistful","До війни було краще, повір мені.",Ukrainian,"outdoors, a city street","It was better before the war, believe me.",2.7
+civ_chat_e_back_uk,"old man complaining about his aches, slow",Спина болить з самого ранку.,Ukrainian,"outdoors, a city street",My back has hurt since this morning.,2.2
+civ_chat_e_young_uk,"old man grumbling about young people, shaking his head",Молодь сьогодні нікого не слухає.,Ukrainian,"outdoors, a city street",Young people today don’t listen to anyone.,2.2
+civ_chat_e_prayer_uk,"old man telling his friends it is time to pray, calm",Дзвонять до служби. Піду до церкви.,Ukrainian,"outdoors, a city street",The bells are ringing for the service. I’m going to church.,2.7
+civ_reply_a_m_uk,"man answering a neighbour in conversation, surprised, “really?”",Справді?,Ukrainian,"outdoors, a city street",Really?,0.7
+civ_reply_a_f_uk,"woman answering a neighbour in conversation, surprised, “really?”",Справді?,Ukrainian,"outdoors, a city street",Really?,0.7
+civ_reply_b_m_uk,"man answering a neighbour in conversation, agreeing, nodding","Так, так. Правду кажеш.",Ukrainian,"outdoors, a city street","Yes, yes. That’s true.",1.5
+civ_reply_b_f_uk,"woman answering a neighbour in conversation, agreeing, nodding","Так, так. Правду кажеш.",Ukrainian,"outdoors, a city street","Yes, yes. That’s true.",1.5
+civ_reply_c_m_uk,"man answering a neighbour in conversation, hopeful, a sigh",Дай Боже.,Ukrainian,"outdoors, a city street",God willing.,1.1
+civ_reply_c_f_uk,"woman answering a neighbour in conversation, hopeful, a sigh",Дай Боже.,Ukrainian,"outdoors, a city street",God willing.,1.1
+civ_reply_d_m_uk,"man answering a neighbour in conversation, amazed, “no way!”",Та ну! Не може бути!,Ukrainian,"outdoors, a city street",No way! It can’t be!,1.2
+civ_reply_d_f_uk,"woman answering a neighbour in conversation, amazed, “no way!”",Та ну! Не може бути!,Ukrainian,"outdoors, a city street",No way! It can’t be!,1.2

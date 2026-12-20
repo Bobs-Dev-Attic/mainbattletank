@@ -1,5 +1,21 @@
 # Changelog
 
+## 0.106.0
+**New campaign: UKRAINE · NATO.** Three new missions on the river-valley map.
+- **Through the Belt** (southern Ukraine, summer 2023): your Ukrainian Abrams platoon leads the
+  assault up the one lane the engineers cleared through a mine belt. Stay in the lane, break the
+  dug-in strongpoint at the crossroads, take the village, then hold it against a counterattack
+  of armour and a helicopter.
+- **The Tree Line** (eastern Ukraine, winter 2024): in the snow, hold the edge of the forest in
+  front of a village against three assaults of tanks, fighting vehicles and infantry coming
+  through the trees, with friendly infantry dug in beside you. If any enemy vehicle gets into the
+  village, the mission is lost.
+- **The Border Bridge** (a what-if on NATO's eastern flank): a US platoon and an allied infantry
+  section hold a river bridge while refugees cross it westward. Let them over, and let nothing
+  armed across. You have artillery, Apaches and A-10s on call.
+- Villagers in these missions speak Ukrainian, once recordings are added (new voice slots are in
+  the sound sheets).
+
 ## 0.105.1
 - Fixed: shooting down a Hind helicopter with the main gun or artillery could crash the game.
   When the kill was a burn-out or a catastrophic one, the game tried to throw doors off a hull
