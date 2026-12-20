@@ -15,6 +15,7 @@ import { play } from './audio.js';
 import { markLife } from './ground.js';
 import { throwVelocity } from './thrown.js';
 import { footPath, clearWalk, awayFrom, dangerAt } from './footpath.js';
+import { shockEffect } from './shockwave.js';
 
 const rnd = Math.random;
 const TAU = Math.PI * 2, HALF_PI = Math.PI / 2;
@@ -418,6 +419,7 @@ export class Soldier {
 
   update(dt) {
     this.t += dt;
+    if (this.shove) this.staggered(dt);
     if (this.air) this.fly(dt);
     else if (!this.alive) this.deadUpdate(dt);
     else if (this.bail) this.bailing(dt);
@@ -1553,6 +1555,29 @@ export class Soldier {
     this.lie = HALF_PI; this.air = null;
     this.setState('dead', 0.12, true);
     this.game.effects.blood({ x: this.cx, y: this.cy, z: this.cz }, { x: 0, y: 1, z: 0 }, 2);
+  }
+
+  /** A blast's shock wave reaching him from P, k (0..1) its strength here (shockwave.js): knocked
+   *  off his feet close in, staggered back a step further off, a flinch at the edge of it; and
+   *  frightened by it every time, his eyes on where it came from. */
+  shock(P, k) {
+    if (!this.alive || this.inert || this.air) return;
+    const dx = this.x - P.x, dz = this.z - P.z, l = Math.hypot(dx, dz) || 1, ux = dx / l, uz = dz / l;
+    this.flinch = 1;
+    this.suppress(0.8 + 3.2 * k, P.x, P.z);
+    if (this.bail || this.perch || this.surrendered || LYING.has(this.state)) return; // (down already, or nowhere to go)
+    const e = shockEffect(k, rnd());
+    if (e === 'down') this.knockDown(ux * (1.5 + 2.5 * k), 0.8 + k, uz * (1.5 + 2.5 * k));
+    else if (e === 'stagger') this.shove = { vx: ux * (1 + 2.5 * k), vz: uz * (1 + 2.5 * k), t: 0.3 + 0.3 * k };
+  }
+  /** Pushed back a step or two by a shock wave, reeling. */
+  staggered(dt) {
+    const s = this.shove;
+    s.t -= dt;
+    if (s.t <= 0 || !this.alive || this.air) { this.shove = null; return; }
+    const nx = this.x + s.vx * dt, nz = this.z + s.vz * dt;
+    if (!this.game.blocked(nx, nz, 0.3)) { this.x = nx; this.z = nz; this.y = this.floorAt(nx, nz); }
+    this.flinch = Math.max(this.flinch, 0.7);
   }
 
   /** Thrown off its feet but alive: lies a moment, then gets up (or crawls, if hurt). */

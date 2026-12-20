@@ -75,6 +75,7 @@ import { AIR } from './ballistics.js';
 import { bearingId, targetId, TARGET_WORDS, CHAT_TOPICS, REPLY_COUNT } from './sounds.js';
 import { play, mixLoops, mixOthers, setListener, freshLoops, hasRecording, voiceRemaining, setDuck } from './audio.js';
 import { settings, recordScore, markWon } from './storage.js';
+import { makeWave, stepWaves, WAVE } from './shockwave.js';
 
 const wrap = (a) => Math.atan2(Math.sin(a), Math.cos(a));
 const ROCK = new THREE.Color('#8f7c62'), WOOD = new THREE.Color('#7a6448'), BRUSH = new THREE.Color('#7d7a46');
@@ -193,7 +194,7 @@ export class Game {
     for (const m of this.extra || []) this.world.scene.remove(m);
     for (const d of this.dogs || []) this.world.scene.remove(d.model);
     this.ambushes = [];
-    this.units = []; this.soldiers = []; this.tossed = []; this.extra = []; this.dogs = []; this.hinds = []; this.choppers = new Set();
+    this.units = []; this.soldiers = []; this.tossed = []; this.extra = []; this.dogs = []; this.hinds = []; this.choppers = new Set(); this.waves = [];
     this.gibs.clear();
     this.thrown.clear();
     this.bailouts.clear();
@@ -903,6 +904,7 @@ export class Game {
     this.leafFall.update(dt, this.camera.position, this.world);
     this.devils.update(dt, this);
     this.trains.update(dt);
+    if (this.waves && this.waves.length) this.waves = stepWaves(this.waves, this.soldiers, this.time, (s, w, k) => s.model.visible && s.shock(w, k));
     this.cameraUpdate(dt);
     // sound
     const inside = c.view === 'inside' && c.station !== 'squad' && c.station !== 'loader';
@@ -1589,6 +1591,8 @@ export class Game {
       const d = Math.hypot(s.cx - P.x, s.cy - P.y, s.cz - P.z);
       if (d < r * 1.7) { const was = s.alive; if (s.blast(P, r, d, dmg) && was) this.soldierKilled(s, by); }
     }
+    // and its shock rolls on outward, reaching those further off a moment later (shockwave.js)
+    if (r >= WAVE.minR) (this.waves ||= []).push(makeWave(P, r, this.time));
   }
 
   /** Lightning strikes the ground at P: a vehicle it hits is damaged (and the crew shaken), one
