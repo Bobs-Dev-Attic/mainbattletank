@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.111.0
+**Jets have engines.** Call in air support and you hear it coming:
+- **The A-10:** the hollow whistling whine of its turbofans as it dives in, then a howl at full
+  power as it climbs away after the gun run.
+- **The F-117:** a deep, distant rumble far overhead, where before it was silent.
+
+Both rise in pitch as they come in and drop as they go away, and carry for a couple of
+kilometres. Engines are now picked by how loud they really are, so a jet overhead isn't drowned
+out by the traffic in the street.
+
 ## 0.110.0
 **Helicopters have engines.** Over the beat of their rotors you now hear their turbines:
 - **Hinds:** the shrill whine of twin turbines and a hot exhaust roar, rising as they make a

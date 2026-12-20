@@ -5,7 +5,7 @@
 // one-shots are placed in the world: they fall off with distance, lose their top end far away,
 // and arrive late (sound travels 343 m/s, so a distant tank's shot is seen before it's heard).
 import { SOUNDS, recordingsFor } from './sounds.js';
-import { engineLayers, engineEvents } from './enginesound.js';
+import { engineLayers, engineEvents, loudness } from './enginesound.js';
 
 /* global __SFX_FILES__ */
 const FILES = typeof __SFX_FILES__ !== 'undefined' ? __SFX_FILES__ : [];
@@ -200,6 +200,14 @@ function makeSynth() {
       return (Math.sin(TAU * ph) * 0.06 + n1 * (1 + e * 1.4) + n1 * 1.4 * Math.exp(-(pf % 1) * 8) * (0.4 + e * 0.6)) * Math.min(1, t * 4) * Math.min(1, (5 - t) * 1.5);
     });
   };
+  // jets: the A-10's twin turbofans, a hollow whine over a broad roar; the F-117 a dull distant rumble
+  const fan = (f, roar, hiss) => {
+    let n1 = 0, n2 = 0;
+    return (t) => { n1 = n1 * 0.985 + noise() * 0.015; n2 = n2 * 0.5 + noise() * 0.5; return Math.sin(TAU * cyc(f) * t) * 0.05 + Math.sin(TAU * cyc(f * 1.33) * t) * 0.02 + n1 * roar + n2 * hiss; };
+  };
+  synth.a10_engine = render(L, fan(1900, 2.2, 0.06));
+  synth.a10_engine_power = render(L, fan(2250, 3.2, 0.1));
+  synth.f117_engine = render(L, fan(700, 3, 0.02));
   synth.blackhawk_spool_up = heliSpool(true);
   synth.blackhawk_spool_down = heliSpool(false);
 
@@ -623,7 +631,7 @@ function otherVoice(eng) {
     src.connect(gain); src.start(0, Math.random() * src.buffer.duration);
     return { gain, src };
   };
-  return { filt, idle: loop(eng.idle), drive: loop(eng.drive), ev: {} };
+  return { filt, idle: loop(eng.idle), drive: loop(eng.drive), ev: {}, dop: 1 };
 }
 /** Mix the other vehicles' engines (call every frame): list from otherEngines(); [] to silence them. */
 export function mixOthers(list, inside) {
@@ -634,11 +642,17 @@ export function mixOthers(list, inside) {
     let o = others.get(u.id);
     if (!o) { o = otherVoice(eng); others.set(u.id, o); }
     const st = u.st, rpm = u.rpm ?? Math.max(st.rpm || 0, Math.min(1, Math.abs(st.speed || 0) * 1.5 / ((u.spec && u.spec.vmax) || 18)));
-    const ref = eng.ref || 25, vol = eng.vol * (inside ? 0.45 : 1) / (1 + Math.max(0, d - ref) / ref);
+    const ref = eng.ref || 25, vol = loudness(eng, d) * (inside ? 0.45 : 1);
     o.idle.gain.gain.setTargetAtTime(vol * (1 - rpm * 0.8) * 0.55, t, 0.15);
     o.drive.gain.gain.setTargetAtTime(vol * rpm * 0.85, t, 0.15);
-    o.idle.src.playbackRate.setTargetAtTime(eng.rate * (0.92 + rpm * 0.15), t, 0.15);
-    o.drive.src.playbackRate.setTargetAtTime(eng.rate * (0.85 + rpm * 0.3), t, 0.15);
+    // something fast (a jet) rises in pitch coming in and falls going away
+    if (eng.doppler && o.lastT !== undefined && t > o.lastT) {
+      const vr = (d - o.lastD) / (t - o.lastT);
+      o.dop += (Math.max(0.7, Math.min(1.5, 343 / (343 + vr))) - o.dop) * Math.min(1, (t - o.lastT) * 4);
+    }
+    o.lastD = d; o.lastT = t;
+    o.idle.src.playbackRate.setTargetAtTime(eng.rate * o.dop * (0.92 + rpm * 0.15), t, 0.15);
+    o.drive.src.playbackRate.setTargetAtTime(eng.rate * o.dop * (0.85 + rpm * 0.3), t, 0.15);
     o.filt.frequency.setTargetAtTime(Math.min(inside ? 2200 : 16000, d > 60 ? Math.max(700, 14000 - d * 28) : 16000), t, 0.2);
     for (const id of engineEvents(o.ev, { running: true, rpm, speed: st.speed }, t)) {
       const at = { x: st.x, y: st.y, z: st.z };

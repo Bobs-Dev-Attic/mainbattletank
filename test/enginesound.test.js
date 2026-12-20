@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { ENGINE, engineLayers, engineEvents, gearFor, otherEngines, OTHER_ENGINES, OTHER_MAX, helicopters, heliLoad } from '../src/enginesound.js';
+import { ENGINE, engineLayers, engineEvents, gearFor, otherEngines, OTHER_ENGINES, OTHER_MAX, aircraft, heliLoad } from '../src/enginesound.js';
 import { SOUND_IDS } from '../src/sounds.js';
 
 const run = (s, frames, t0 = 0) => frames.flatMap((m, i) => engineEvents(s, { running: true, ...m }, t0 + i * 0.1, () => 0.5));
@@ -124,9 +124,24 @@ describe('the helicopters\' engines', () => {
       support: { helo: { obj: { position: p } } },
       choppers: new Set([{ obj: {}, alive: true, state: 'ground', p }, { obj: {}, alive: true, state: 'falling', p }, { obj: null, alive: true, state: 'gone', p }]),
     };
-    const got = helicopters(g);
+    const got = aircraft(g);
     expect(got.map((h) => h.kind)).toEqual(['hind', 'apache', 'blackhawk']);
     expect(got[2].rpm).toBeLessThan(ENGINE.down);
-    expect(helicopters(g)[1]).toBe(got[1]); // the same record each frame
+    expect(aircraft(g)[1]).toBe(got[1]); // the same record each frame
+  });
+});
+
+describe('the jets\' engines', () => {
+  it('the A-10 throttled back diving in, full power climbing out; the F-117 steady', () => {
+    const J = { obj: { position: { x: 0, y: 140, z: -500 } }, type: 'a10', t: -3 };
+    const g = { hinds: [], support: { jet: J }, choppers: new Set() };
+    let e = aircraft(g)[0];
+    expect(e.kind).toBe('a10'); expect(e.rpm).toBeLessThan(ENGINE.up);
+    J.t = 2; e = aircraft(g)[0];
+    expect(e.rpm).toBe(1);
+    expect(otherEngines([e], null, { x: 0, y: 0, z: 2000 })).toHaveLength(1); // heard a long way off
+    J.type = 'f117'; delete J.engine;
+    expect(aircraft(g)[0].kind).toBe('f117');
+    expect(OTHER_ENGINES.a10.doppler && OTHER_ENGINES.f117.doppler).toBe(true);
   });
 });
