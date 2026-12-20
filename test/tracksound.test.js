@@ -70,3 +70,19 @@ describe('the tracks', () => {
     expect(otherTrack(0, 0.5).gain).toBeGreaterThan(0); // pivoting
   });
 });
+
+describe('the horse-drawn and the recon overhead', () => {
+  it('a cart or wagon is heard: a horse standing or its hooves going, and its wheels creaking', () => {
+    for (const k of ['horsecart', 'wagon']) {
+      expect(OTHER_ENGINES[k].idle).toBe('horse_idle');
+      expect(OTHER_ENGINES[k].drive).toBe('hooves');
+      expect(OTHER_TRACKS[k]).toBe('cart_creak');
+    }
+    // the creak follows a cart's own pace (top speed 5.5 m/s): clear at a walk, quicker at a trot
+    const walk = otherTrack(1.5, 0, 5.5), trot = otherTrack(5, 0, 5.5);
+    expect(walk.gain).toBeGreaterThan(0.3);
+    expect(trot.gain).toBeGreaterThan(walk.gain);
+    expect(trot.rate).toBeGreaterThan(walk.rate);
+    expect(otherTrack(0, 0, 5.5).gain).toBe(0);
+  });
+});

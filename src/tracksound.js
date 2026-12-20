@@ -70,10 +70,12 @@ export function trackEvents(s, m, dt) {
 
 // the other tracked vehicles' tracks: the heavy tanks' (ours, the T-72s, the bridge layer on an
 // Abrams' hull) and the lighter, quicker rattle of a BMP's
-export const OTHER_TRACKS = { abrams: 'heavy_tracks', enemyTank: 'heavy_tracks', avlb: 'heavy_tracks', ifv: 'light_tracks' };
+// (and the running gear of the horse-drawn: a cart's or a wagon's wooden wheels creaking and rattling)
+export const OTHER_TRACKS = { abrams: 'heavy_tracks', enemyTank: 'heavy_tracks', avlb: 'heavy_tracks', ifv: 'light_tracks', horsecart: 'cart_creak', wagon: 'cart_creak' };
 
-/** How loud another tracked vehicle's tracks are (0..1 before distance) and how fast they play. */
-export function otherTrack(speed, yawRate) {
-  const run = Math.max(Math.abs(speed || 0), Math.abs(yawRate || 0) * 1.43);
-  return { gain: Math.min(1, run / 2.5) * (0.45 + 0.55 * Math.min(1, run / TRACKS.vmax)), rate: 0.6 + Math.min(1.2, run / TRACKS.vmax) * 0.8 };
+/** How loud another vehicle's tracks (or wheels) are (0..1 before distance) and how fast they
+ *  play, for its speed and turn; vmax: its top speed. */
+export function otherTrack(speed, yawRate, vmax = TRACKS.vmax) {
+  const run = Math.max(Math.abs(speed || 0), Math.abs(yawRate || 0) * 1.43), k = Math.min(1.2, run / vmax);
+  return { gain: Math.min(1, run / Math.min(2.5, vmax * 0.4)) * (0.45 + 0.55 * Math.min(1, k)), rate: 0.6 + k * 0.8 };
 }

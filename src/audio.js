@@ -79,6 +79,35 @@ function makeSynth() {
   synth.track_skid = render(2.5, (t) => { a = a * 0.7 + noise() * 0.3; const k = Math.min(1, t * 20) * Math.max(0, 1 - t / 2.1); return (a * 0.7 + Math.sin(TAU * (1300 - 400 * t) * t) * 0.08) * k + (t > 2 ? clang0(t - 2, 140, 260, 10) * 0.7 : 0); });
   synth.heavy_tracks = trackLoop(10, 620, 0.35, 2400);
   synth.light_tracks = trackLoop(16, 1100, 0.3, 3400);
+  // the horse-drawn: hooves at a walk (four beats a stride, the stride about 1 s), a horse at rest
+  // (a snort and a stamp in it), the snort as it starts off; a cart's creaking wooden wheels
+  synth.hooves = render(L, (t) => {
+    let v = 0;
+    for (const [o, f] of [[0, 900], [0.27, 760], [0.5, 950], [0.77, 820]]) { const u = (t - o + 2) % 1; v += Math.exp(-u * 45) * (Math.sin(TAU * f * u) * 0.5 + noise() * 0.45); }
+    return v * 0.55 + Math.sin(TAU * cyc(3200) * t) * 0.01 * Math.max(0, Math.sin(TAU * 2 * t));
+  });
+  a = 0;
+  synth.horse_idle = render(L * 2, (t) => {
+    a = a * 0.97 + noise() * 0.03;
+    const sn = t > 1.4 && t < 1.9 ? noise() * 0.3 * Math.sin(Math.PI * (t - 1.4) / 0.5) : 0;
+    const st = t > 3.1 ? Math.exp(-(t - 3.1) * 30) * (Math.sin(TAU * 700 * (t - 3.1)) * 0.4 + noise() * 0.4) : 0;
+    const jingle = t > 2.2 && t < 2.6 ? Math.sin(TAU * 4200 * t) * 0.04 * Math.exp(-(t - 2.2) * 8) : 0;
+    return a * 0.8 * (0.6 + 0.4 * Math.sin(TAU * 0.25 * t)) + sn + st + jingle;
+  });
+  a = 0;
+  synth.horse_snort = render(1.5, (t) => { a = a * 0.6 + noise() * 0.4; return a * 0.6 * Math.sin(Math.PI * Math.min(1, t / 0.6)) * (t < 0.6 ? 1 : 0) + (t > 0.7 ? Math.sin(TAU * 3900 * t) * 0.04 * Math.exp(-(t - 0.7) * 6) : 0); });
+  a = 0;
+  synth.cart_creak = render(L, (t) => {
+    a = a * 0.9 + noise() * 0.1;
+    const ph = (t * 1.5) % 1, creak = Math.exp(-((ph - 0.3) ** 2) * 60) * Math.sin(TAU * (380 + 140 * ph) * t + Math.sin(TAU * 31 * t) * 2) * 0.18;
+    const rp = (t * 7) % 1, rattle = Math.exp(-rp * 40) * noise() * 0.25;
+    return creak + rattle + a * 0.25;
+  });
+  // the recon overhead: a quadcopter's four propellers beating against each other, a spotter
+  // plane's distant drone
+  synth.drone_buzz = render(L, (t) => Math.sin(TAU * cyc(186) * t) * 0.1 + Math.sin(TAU * cyc(191) * t) * 0.1 + Math.sin(TAU * cyc(372) * t) * 0.06 + Math.sin(TAU * cyc(381) * t) * 0.05 + noise() * 0.03);
+  a = 0;
+  synth.spotter_plane = render(L, (t) => { a = a * 0.95 + noise() * 0.05; const ph = (t * cyc(42)) % 1; return Math.exp(-ph * 6) * Math.sin(TAU * cyc(84) * t) * 0.2 * (0.8 + 0.2 * Math.sin(TAU * 0.5 * t)) + a * 0.8; });
   synth.turret_traverse = render(L, (t) => Math.sin(TAU * cyc(410) * t) * 0.18 + Math.sin(TAU * cyc(820) * t) * 0.08 + Math.sin(TAU * cyc(1230) * t) * 0.04 + noise() * 0.05);
   a = 0;
   synth.interior_hum = render(L, (t) => { a = a * 0.97 + noise() * 0.03; return Math.sin(TAU * 120 * t) * 0.12 + Math.sin(TAU * 240 * t) * 0.05 + a * 1.4; });
@@ -691,9 +720,9 @@ export function mixOthers(list, inside) {
     o.lastD = d; o.lastT = t;
     o.idle.src.playbackRate.setTargetAtTime(eng.rate * o.dop * (0.92 + rpm * 0.15), t, 0.15);
     o.drive.src.playbackRate.setTargetAtTime(eng.rate * o.dop * (0.85 + rpm * 0.3), t, 0.15);
-    // a tracked vehicle's tracks: with its speed, and as it pivots
+    // a tracked vehicle's tracks (a cart's wheels): with its speed, and as it turns
     if (o.tracks) {
-      const k = otherTrack(st.speed, st.yawRate);
+      const k = otherTrack(st.speed, st.yawRate, u.spec && u.spec.vmax);
       o.tracks.gain.gain.setTargetAtTime(vol * k.gain * 0.6, t, 0.15);
       o.tracks.src.playbackRate.setTargetAtTime(k.rate, t, 0.15);
     }
