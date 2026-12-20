@@ -77,10 +77,10 @@ describe('the other tanks\' engines', () => {
 
 describe('the trucks\' and technicals\' engines', () => {
   const car = (id, kind, x, o = {}) => ({ id, kind, alive: true, st: { x, z: 0, speed: 10 }, ...o });
-  it('technicals, pickups, Humvees, lorries and motorbikes have engines, and a cart its horse; a bicycle is silent', () => {
+  it('technicals, pickups, Humvees, lorries and motorbikes have engines, a cart its horse, a bicycle its chain', () => {
     const units = [car(1, 'truck', 20), car(2, 'pickup', 30), car(3, 'humvee', 40), car(4, 'boxtruck', 50), car(5, 'semi', 60), car(6, 'bicycle', 5), car(7, 'horsecart', 6), car(8, 'motorcycle', 7)];
     const got = otherEngines(units, null, { x: 0, z: 0 }, 10).map((o) => o.u.kind);
-    expect(got.sort()).toEqual(['boxtruck', 'horsecart', 'humvee', 'motorcycle', 'pickup', 'semi', 'truck']);
+    expect(got.sort()).toEqual(['bicycle', 'boxtruck', 'horsecart', 'humvee', 'motorcycle', 'pickup', 'semi', 'truck']);
   });
   it('a car is heard less far than a tank, and a tank wins a place over a nearer car', () => {
     expect(otherEngines([car(1, 'pickup', 300)], null, { x: 0, z: 0 })).toHaveLength(0);
@@ -176,5 +176,23 @@ describe('the recon overhead', () => {
     const b = aircraft(g)[0];
     expect(b.kind).toBe('spotter');
     expect(b.id).not.toBe(a.id);
+  });
+});
+
+describe('a bicycle', () => {
+  it('is silent standing, its chain heard pedalling, its freewheel ticking as it coasts', async () => {
+    const { pedalMix } = await import('../src/enginesound.js');
+    expect(pedalMix(0, 0).gain).toBe(0);
+    const pedal = pedalMix(4, 0.2), coast = pedalMix(4, -0.5);
+    expect(pedal.gain).toBe(1);
+    expect(pedal.rpm).toBe(1);
+    expect(coast.rpm).toBe(0);
+    expect(pedalMix(6, 0).rate).toBeGreaterThan(pedalMix(2, 0).rate);
+    expect(pedalMix(-1.5, 0.5).rpm).toBe(0); // backing up and slowing: coasting
+  });
+  it('one parked takes no place in the mix', async () => {
+    const { otherEngines } = await import('../src/enginesound.js');
+    const bike = (id, speed) => ({ id, kind: 'bicycle', alive: true, st: { x: 3, z: 0, speed } });
+    expect(otherEngines([bike(1, 0), bike(2, 3)], null, { x: 0, z: 0 }).map((o) => o.u.id)).toEqual([2]);
   });
 });
