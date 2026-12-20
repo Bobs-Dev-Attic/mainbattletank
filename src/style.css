@@ -163,3 +163,6 @@ body.menu #ver-tag { display: none; } /* the menu shows the version by the title
 
 #hud .climate { font: 11px/1.3 monospace; color: #cfd6b8; text-shadow: 0 1px 3px #000; margin-top: 2px; }
 #hud .climate .warn { color: #ff8a6a; }
+
+/* the kill cam and the opening fly-over: only the picture and its caption bars */
+#hud.cine > *:not(#overlay) { display: none !important; }
