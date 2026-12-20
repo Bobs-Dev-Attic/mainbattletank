@@ -5,6 +5,7 @@
 // one-shots are placed in the world: they fall off with distance, lose their top end far away,
 // and arrive late (sound travels 343 m/s, so a distant tank's shot is seen before it's heard).
 import { SOUNDS, recordingsFor } from './sounds.js';
+import { engineLayers, engineEvents } from './enginesound.js';
 
 /* global __SFX_FILES__ */
 const FILES = typeof __SFX_FILES__ !== 'undefined' ? __SFX_FILES__ : [];
@@ -60,6 +61,52 @@ function makeSynth() {
     const f = 300 + Math.min(1, t / 3.5) ** 1.5 * 1650;
     a = a * 0.99 + noise() * 0.01;
     return (Math.sin(TAU * f * t) * 0.08 + a * 2 * Math.min(1, t / 2)) * Math.min(1, t * 4) * Math.min(1, (5 - t) * 2);
+  });
+
+  // the turbine's moods (placeholders): rough, wrecked and straining loops; spool up and down, a gear
+  // change, a surge, a cold start
+  a = 0; b = 0;
+  synth.turbine_rough = render(L, (t) => {
+    a = a * 0.99 + noise() * 0.01; b = b * 0.8 + noise() * 0.2;
+    const surge = 0.6 + 0.4 * Math.sin(TAU * 1.5 * t) * Math.sin(TAU * 4 * t);
+    const sput = Math.sin(TAU * 7 * t) > 0.6 ? 1 : 0.35;
+    return (Math.sin(TAU * cyc(2050) * t + Math.sin(TAU * 3 * t) * 6) * 0.07 * surge + a * 2.2 * sput + b * 0.1 + (Math.sin(TAU * 11 * t) > 0.92 ? noise() * 0.25 : 0));
+  });
+  a = 0; b = 0;
+  synth.turbine_wrecked = render(L, (t) => {
+    a = a * 0.98 + noise() * 0.02; b = b * 0.6 + noise() * 0.4;
+    const grind = Math.sin(TAU * cyc(3100) * t + Math.sin(TAU * cyc(37) * t) * 8) * 0.05 * (0.5 + 0.5 * Math.sin(TAU * 2 * t));
+    const rattle = Math.max(0, Math.sin(TAU * 9 * t)) ** 8 * b * 0.6;
+    return grind + rattle + a * 1.8 * (0.6 + 0.4 * Math.sin(TAU * 0.5 * t)) + (Math.sin(TAU * 1.5 * t) > 0.8 ? noise() * 0.08 : 0);
+  });
+  a = 0;
+  synth.turbine_strain = render(L, (t) => {
+    a = a * 0.95 + noise() * 0.05;
+    return Math.sin(TAU * cyc(2700) * t) * 0.06 + Math.sin(TAU * cyc(5400) * t) * 0.02 + Math.sin(TAU * cyc(90) * t) * 0.15 + a * 0.5 + (Math.sin(TAU * 5 * t) > 0.97 ? noise() * 0.15 : 0);
+  });
+  a = 0;
+  synth.turbine_spool_up = render(3, (t) => {
+    const k = Math.min(1, t / 1.6), f = 1900 + k * k * 700;
+    a = a * 0.98 + noise() * 0.02;
+    return (Math.sin(TAU * f * t) * 0.08 + a * (1.5 + k * 2.5)) * Math.min(1, t * 8) * Math.min(1, (3 - t) * 1.5);
+  });
+  a = 0;
+  synth.turbine_spool_down = render(3, (t) => {
+    const k = Math.min(1, t / 2), f = 2500 - (1 - (1 - k) ** 2) * 600;
+    a = a * 0.98 + noise() * 0.02;
+    return (Math.sin(TAU * f * t) * 0.07 + a * (3 - k * 2)) * Math.min(1, t * 8) * Math.min(1, (3 - t) * 1.5);
+  });
+  a = 0;
+  synth.transmission_shift = render(1, (t) => { a = a * 0.85 + noise() * 0.15; return (Math.sin(TAU * 95 * t) * 0.5 + a * 0.8) * Math.exp(-t * 14) * Math.min(1, t * 300) + (t > 0.12 ? Math.sin(TAU * 140 * t) * 0.15 * Math.exp(-(t - 0.12) * 20) : 0); });
+  a = 0;
+  synth.turbine_surge = render(1.5, (t) => { a = a * 0.9 + noise() * 0.1; return (noise() * Math.exp(-t * 30) * 0.9 + a * 2.5 * Math.exp(-t * 4) + Math.sin(TAU * (1800 - 900 * Math.exp(-t * 3)) * t) * 0.06 * Math.min(1, t * 3)) * Math.min(1, t * 500); });
+  a = 0;
+  synth.engine_start_cold = render(7, (t) => {
+    const crank = t < 3.2 ? Math.max(0, Math.sin(TAU * 6 * t)) * 0.2 * (0.7 + 0.3 * Math.sin(TAU * 0.7 * t)) : 0;
+    const cough = t > 3.2 && t < 3.4 ? noise() * 0.6 : 0;
+    const k = Math.max(0, Math.min(1, (t - 3.4) / 3)), f = 300 + k ** 1.5 * 1650;
+    a = a * 0.99 + noise() * 0.01;
+    return (crank * Math.sin(TAU * 220 * t) + cough + (t > 3.4 ? Math.sin(TAU * f * t) * 0.08 + a * 2 * k : 0)) * Math.min(1, t * 4) * Math.min(1, (7 - t) * 2);
   });
 
   // one-shots
@@ -399,7 +446,8 @@ export function freshLoops() {
 export const hasRecording = (id) => !!recs[id];
 
 // ---- loops -------------------------------------------------------------------------------------
-const LOOP_IDS = ['turbine_idle', 'turbine_drive', 'tracks', 'turret_traverse', 'interior_hum', 'wind', 'rain'];
+const engineState = {};
+const LOOP_IDS = ['turbine_idle', 'turbine_drive', 'turbine_rough', 'turbine_wrecked', 'turbine_strain', 'tracks', 'turret_traverse', 'interior_hum', 'wind', 'rain'];
 function startLoop(id) {
   const gain = ctx.createGain(); gain.gain.value = 0;
   const filt = ctx.createBiquadFilter(); filt.type = 'lowpass'; filt.frequency.value = 18000;
@@ -419,7 +467,8 @@ function restartLoop(id) {
 
 /**
  * Mix the loops from the tank's state (call every frame):
- * { rpm 0..1, speed m/s, slew rad/s, inside (a crew view), open (hatch open: wind), running }
+ * { rpm 0..1, speed m/s, slew rad/s, inside (a crew view), open (hatch open: wind), running,
+ *   dmg 0..1 (hull damage), strain 0..1 (heat or cold) }
  */
 export function mixLoops(m) {
   if (!ctx) return;
@@ -429,6 +478,13 @@ export function mixLoops(m) {
   // the turbine: idle and load crossfaded, rising in pitch with the load
   set('turbine_idle', run * (1 - m.rpm * 0.7) * (inside ? 0.35 : 0.7), 0.9 + m.rpm * 0.25);
   set('turbine_drive', run * m.rpm * (inside ? 0.5 : 0.9), 0.85 + m.rpm * 0.3);
+  // a damaged turbine runs rough, then wrecked; one in great heat or cold labours
+  const lay = engineLayers(m), loud = inside ? 0.45 : 0.8;
+  set('turbine_rough', lay.rough * loud, 0.9 + m.rpm * 0.25);
+  set('turbine_wrecked', lay.wreck * loud, 0.9 + m.rpm * 0.2);
+  set('turbine_strain', lay.strain * loud * 0.8, 0.95 + m.rpm * 0.2);
+  // and the one-shots: spooling up or down, a gear change, a surge
+  if (m.events !== false) for (const id of engineEvents(engineState, m, t)) play(id, { vol: (inside ? 0.5 : 0.85) * (id === 'transmission_shift' ? 0.6 : 1), cut: inside ? 2200 : undefined });
   // tracks: louder and faster with speed
   const sp = Math.min(1, Math.abs(m.speed) / 15);
   set('tracks', Math.min(1, sp * 3) * (0.35 + sp * 0.5) * (inside ? 0.7 : 1), 0.4 + sp * 1.3);
@@ -438,7 +494,7 @@ export function mixLoops(m) {
   set('rain', (m.rain || 0) * (inside ? 0.3 : 0.7), 1);
   loops.rain.filt.frequency.setTargetAtTime(inside ? 1800 : 16000, t, 0.1);
   // the hull muffles the outside
-  for (const id of ['turbine_idle', 'turbine_drive', 'tracks']) loops[id].filt.frequency.setTargetAtTime(inside ? 2200 : 16000, t, 0.1);
+  for (const id of ['turbine_idle', 'turbine_drive', 'turbine_rough', 'turbine_wrecked', 'turbine_strain', 'tracks']) loops[id].filt.frequency.setTargetAtTime(inside ? 2200 : 16000, t, 0.1);
   function set(id, g, rate) {
     const L = loops[id];
     L.gain.gain.setTargetAtTime(g, t, k);
@@ -474,6 +530,7 @@ export function play(id, o = {}) {
     // or in the outside view they're clear)
     if (lis.inside && META[id] && META[id].civ) { cut = Math.min(cut, HULL_VOICE.cut); vol *= HULL_VOICE.vol; }
   }
+  if (o.cut) cut = Math.min(cut, o.cut);
   const s = ctx.createBufferSource();
   s.buffer = buf;
   s.playbackRate.value = (o.rate ?? 1) * R.rate * (0.96 + Math.random() * 0.08);
