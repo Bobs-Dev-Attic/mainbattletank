@@ -408,6 +408,8 @@ export const MISSIONS = {
     support: true,
     brief: 'Enemy armour is coming down the valley from the north in three waves. Meet it with the platoon and destroy it.',
     station: 'gunner',
+    // (for the opening fly-over: the waves come down from the north)
+    intel: [{ x: 0, z: 0, label: 'THE VALLEY' }, { x: 0, z: 1200, label: 'EXPECTED ENEMY APPROACH: ARMOUR FROM THE NORTH', prio: 2 }],
     setup(g) {
       platoon(g, 0, -760, 0);
       g.wave = 0; g.waveT = 6;
@@ -464,6 +466,7 @@ export const MISSIONS = {
     name: 'HOLD THE LINE',
     support: true,
     brief: 'Hold the ridge south of the town for five minutes. Do not let the enemy reach the base behind you.',
+    intel: [{ x: 0, z: 300, label: 'THE TOWN' }, { x: 0, z: 1200, label: 'EXPECTED ENEMY APPROACH: FROM THE NORTH', prio: 2 }],
     station: 'gunner',
     setup(g) {
       platoon(g, 0, -600, 0);

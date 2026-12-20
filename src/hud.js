@@ -12,6 +12,7 @@ import { WORLD } from './terrain.js';
 import { SURFACES } from './ground.js';
 import { hueOf } from './thermal.js';
 import { replayLength } from './killcam.js';
+import { groundHeight } from './terrain.js';
 
 const $ = (id) => document.getElementById(id);
 
@@ -41,9 +42,10 @@ export class Hud {
     x.clearRect(0, 0, W, H);
     const inside = c.view === 'inside' && !g.after;
     const s = c.station;
-    const kc = g.killcam && g.killcam.on;
-    $('hud').classList.toggle('cine', !!kc || !!g.after);
-    if (kc) this.killCard(x, W, H, kc);
+    const kc = g.killcam && g.killcam.on, fo = g.flyover && g.flyover.on;
+    $('hud').classList.toggle('cine', !!kc || !!fo || !!g.after);
+    if (fo) this.flyCard(x, W, H, fo);
+    else if (kc) this.killCard(x, W, H, kc);
     else if (s !== 'squad' && !g.after) {
       if (inside && s === 'gunner') { x.save(); this.gunnerSight(x, W, H); x.restore(); }
       else if (inside && s === 'commander') { x.save(); this.crowsSight(x, W, H); x.restore(); }
@@ -59,7 +61,7 @@ export class Hud {
       this.turretIcon(x, 172, 40);
     }
     $('map-wrap').classList.toggle('hidden', s !== 'squad');
-    const mm = s !== 'squad' && !kc && settings().minimap;
+    const mm = s !== 'squad' && !kc && !fo && settings().minimap;
     $('minimap').classList.toggle('hidden', !mm);
     if (mm) this.minimap();
     // the status panel
@@ -226,6 +228,23 @@ export class Hud {
   }
 
   /** The gunner's primary sight. */
+  /** Over the opening fly-over: the mission's name above, what's below us under it. */
+  flyCard(x, W, H, f) {
+    const bar = Math.round(H * 0.09);
+    x.fillStyle = '#000'; x.fillRect(0, 0, W, bar); x.fillRect(0, H - bar, W, bar);
+    x.textAlign = 'center'; x.textBaseline = 'middle';
+    x.fillStyle = '#e8c070'; x.font = `bold ${Math.round(bar * 0.36)}px monospace`;
+    x.fillText(f.title, W / 2, bar / 2);
+    x.fillStyle = '#e8e2d0'; x.font = `${Math.round(bar * 0.28)}px monospace`;
+    let t = f.label;
+    while (t.length > 8 && x.measureText(t).width > W - 260) t = t.slice(0, -2);
+    x.fillText(t === f.label ? t : t + '…', W / 2, H - bar / 2);
+    x.textAlign = 'right'; x.fillStyle = '#8a8478'; x.font = `${Math.round(bar * 0.24)}px monospace`;
+    x.fillText('TAP TO SKIP', W - 16, H - bar / 2);
+    // a marker on what we're flying to
+    if (f.stop) { x.save(); this.cue(x, W, H, { x: f.stop.x, y: groundHeight(f.stop.x, f.stop.z) + 4, z: f.stop.z, label: '' }); x.restore(); }
+  }
+
   /** Over the kill cam: black bars top and bottom, what it is, who did it, and how to skip it. */
   killCard(x, W, H, k) {
     const bar = Math.round(H * 0.09);

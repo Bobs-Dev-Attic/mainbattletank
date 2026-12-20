@@ -10,6 +10,7 @@ export const DEFAULTS = {
   fcs: 'auto', // 'auto': the laser ranges as you aim and when you fire; 'manual': press LASE
   markers: true, // brackets on spotted enemies
   minimap: true, // the round map on the HUD
+  cinematics: true, // the opening fly-over and the kill cam
   quality: 'medium',
   volume: 0.8,
   haptics: true,
