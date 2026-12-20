@@ -141,6 +141,7 @@ export class Game {
     this.avlbs = new Avlbs(this);
     this.bombcam = new BombCam(this);
     this.killcam = new KillCam(this);
+    this.killcam.onHit = () => play('killcam_impact', { vol: 1.6 });
     this.flyover = new Flyover(this);
     this.running = false; this.paused = false; this.ended = false;
     this.onEnd = null; this.onPause = null;
@@ -1416,7 +1417,7 @@ export class Game {
     if (u === this.player) {
       this.report('THE TANK IS KNOCKED OUT! BAIL OUT!', 'vo_knocked_out');
       // the last seconds again, from whoever did it, then a pass round the wreck (killcam.js)
-      if (settings().cinematics !== false && this.killcam.start(by, info.from)) { setDuck(0.45, 0.6); this.killcam.on.then = () => setDuck(1, 1); }
+      if (settings().cinematics !== false && this.killcam.start(by, info.from)) { setDuck(0.45, 0.6); play('killcam_rewind', { vol: 1.6 }); this.killcam.on.then = () => setDuck(1, 1); }
       return;
     }
     if (u.side === 'red') {

@@ -4,7 +4,7 @@ Every sound in the game is synthesized as a placeholder until a recording replac
 one, put a file named after its id in `public/sfx/`: `main_gun.mp3` (or `.ogg`, `.wav`, `.flac`,
 `.m4a`). For variety, give several takes as `main_gun_01.mp3`, `main_gun_02.mp3`…: each time the
 sound plays, one is picked at random. Rebuild (or restart `npm run dev`) and the game uses them;
-the menu says how many of the 617 sounds are recordings.
+the menu says how many of the 619 sounds are recordings.
 
 Making them in ComfyUI: the prompts below are starting points for a text-to-audio model (Stable
 Audio Open, for instance). Tips:
@@ -376,6 +376,8 @@ is still what plays for the old use, but the new weapon only sounds like it unti
 | `train_horn` | 0.40.0 | nothing | ✅ recorded |
 | `part_break` | 0.41.0 | `ricochet` | ✅ recorded |
 | `cookoff_pop` | 0.98.0 | nothing | needs a recording |
+| `killcam_impact` | 0.100.2 | nothing | needs a recording |
+| `killcam_rewind` | 0.100.2 | nothing | needs a recording |
 | `vo_dustoff_lift` | 0.88.0 | nothing (silent, the words show on screen) | ✅ recorded |
 | `vo_dustoff_fire` | 0.88.0 | nothing (silent, the words show on screen) | ✅ recorded |
 | `vo_dustoff_land` | 0.88.0 | nothing (silent, the words show on screen) | ✅ recorded |
@@ -667,6 +669,8 @@ is still what plays for the old use, but the new weapon only sounds like it unti
 | `vo_dustoff_land` | voice | 2.5 s | ✅ vo_dustoff_land_01.mp3, vo_dustoff_land_02.mp3, vo_dustoff_land_03.mp3, vo_dustoff_land_04.mp3, vo_dustoff_land_05.mp3 | US Army helicopter crew chief on military radio, shouting over rotor wash: "Dustoff is down! Medics are out. Get them aboard!", radio filter |
 | `vo_dustoff_fire` | voice | 2.5 s | ✅ vo_dustoff_fire_01.mp3, vo_dustoff_fire_02.mp3, vo_dustoff_fire_03.mp3, vo_dustoff_fire_04.mp3, vo_dustoff_fire_05.mp3 | US Army medevac helicopter pilot on military radio, alarmed, rounds striking the airframe: "Dustoff taking fire! Clear that L.Z.!", radio filter |
 | `vo_dustoff_lift` | voice | 3 s | ✅ vo_dustoff_lift_01.mp3, vo_dustoff_lift_02.mp3, vo_dustoff_lift_03.mp3, vo_dustoff_lift_04.mp3, vo_dustoff_lift_05.mp3 | US Army medevac helicopter pilot on military radio, rotor noise rising: "Dustoff lifting! We have your wounded. Thanks for the cover!", radio filter |
+| `killcam_rewind` | one-shot | 1.6 s | placeholder | a cinematic rewind effect for an instant replay: a fast reversed whoosh that sweeps down in pitch, tape-spool chatter and a soft low thump as it stops, clean, no music |
+| `killcam_impact` | one-shot | 3 s | placeholder | a slow-motion tank round strike for a replay: a deep stretched boom, pitched down and drawn out, a ringing metallic hit and a long low rumble tailing off, cinematic, no music |
 | `cookoff_pop` | one-shot | 1.5 s | placeholder | ammunition cooking off inside a burning tank wreck: a sharp muffled bang, a rattle of smaller cracks and a whoosh of flame, metal ringing, heard from 50 metres |
 | `part_break` | one-shot | 1.2 s | ✅ part_break_01.mp3, part_break_02.mp3, part_break_03.mp3, part_break_04.mp3, part_break_05.mp3 | a piece of armour skirt or stowage box torn off a tank by a hit: a hard metallic clang, a rending tear of thin steel and the clatter of it tumbling over the ground |
 | `train_horn` | one-shot | 4 s | ✅ train_horn_01.mp3, train_horn_02.mp3, train_horn_03.mp3, train_horn_04.mp3, train_horn_05.mp3 | a freight locomotive air horn: two long deep blasts and a short one, a loud two-tone chord, outdoors, echoing across open ground |

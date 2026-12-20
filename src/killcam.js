@@ -122,7 +122,7 @@ export class KillCam {
   skip() {
     const k = this.on;
     if (!k) return;
-    if (k.phase === 'replay') { k.phase = 'flyby'; k.w = 0; } else this.stop();
+    if (k.phase === 'replay') { k.phase = 'flyby'; k.w = 0; k.hit = true; } else this.stop();
   }
 
   stop() {
@@ -138,6 +138,8 @@ export class KillCam {
     const k = this.on;
     if (!k) return;
     k.w += dt;
+    // the moment of the hit, slowed: its sound (game.js)
+    if (k.phase === 'replay' && !k.hit && k.w >= replayLength(k.span) - 0.05) { k.hit = true; if (this.onHit) this.onHit(); }
     if (k.phase === 'replay' && k.w >= replayLength(k.span) + 0.5) { k.phase = 'flyby'; k.w = 0; }
     else if (k.phase === 'flyby' && k.w >= FLYBY) this.stop();
   }
