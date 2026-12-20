@@ -11,6 +11,7 @@ import { settings } from './storage.js';
 import { WORLD } from './terrain.js';
 import { SURFACES } from './ground.js';
 import { hueOf } from './thermal.js';
+import { replayLength } from './killcam.js';
 
 const $ = (id) => document.getElementById(id);
 
@@ -38,9 +39,12 @@ export class Hud {
     const x = this.ctx;
     x.setTransform(dpr, 0, 0, dpr, 0, 0);
     x.clearRect(0, 0, W, H);
-    const inside = c.view === 'inside';
+    const inside = c.view === 'inside' && !g.after;
     const s = c.station;
-    if (s !== 'squad') {
+    const kc = g.killcam && g.killcam.on;
+    $('hud').classList.toggle('cine', !!kc || !!g.after);
+    if (kc) this.killCard(x, W, H, kc);
+    else if (s !== 'squad' && !g.after) {
       if (inside && s === 'gunner') { x.save(); this.gunnerSight(x, W, H); x.restore(); }
       else if (inside && s === 'commander') { x.save(); this.crowsSight(x, W, H); x.restore(); }
       else if (inside && s === 'driver') this.driverView(x, W, H);
@@ -55,7 +59,7 @@ export class Hud {
       this.turretIcon(x, 172, 40);
     }
     $('map-wrap').classList.toggle('hidden', s !== 'squad');
-    const mm = s !== 'squad' && settings().minimap;
+    const mm = s !== 'squad' && !kc && settings().minimap;
     $('minimap').classList.toggle('hidden', !mm);
     if (mm) this.minimap();
     // the status panel
@@ -222,6 +226,24 @@ export class Hud {
   }
 
   /** The gunner's primary sight. */
+  /** Over the kill cam: black bars top and bottom, what it is, who did it, and how to skip it. */
+  killCard(x, W, H, k) {
+    const bar = Math.round(H * 0.09);
+    x.fillStyle = '#000'; x.fillRect(0, 0, W, bar); x.fillRect(0, H - bar, W, bar);
+    x.textAlign = 'center'; x.textBaseline = 'middle';
+    x.font = `bold ${Math.round(bar * 0.36)}px monospace`;
+    x.fillStyle = k.phase === 'replay' ? '#ff4a3a' : '#e8e2d0';
+    const blink = k.phase === 'replay' && Math.floor(k.w * 2) % 2 === 0 ? '● ' : '  ';
+    x.fillText(k.phase === 'replay' ? `${blink}REPLAY` : 'KNOCKED OUT', W / 2, bar / 2);
+    x.fillStyle = '#e8e2d0'; x.font = `${Math.round(bar * 0.3)}px monospace`;
+    x.fillText(k.label, W / 2, H - bar / 2);
+    x.textAlign = 'right'; x.fillStyle = '#8a8478'; x.font = `${Math.round(bar * 0.24)}px monospace`;
+    x.fillText('TAP TO SKIP', W - 16, H - bar / 2);
+    // the hit: a white flash as the replay reaches it
+    const left = k.phase === 'replay' ? k.w - replayLength(k.span) : -1;
+    if (left > -0.05 && left < 0.5) { x.fillStyle = `rgba(255,240,220,${(0.8 * (1 - Math.max(0, left) / 0.5)).toFixed(3)})`; x.fillRect(0, 0, W, H); }
+  }
+
   gunnerSight(x, W, H) {
     const g = this.game, c = g.crew, st = g.player.st;
     const cx = W / 2, cy = H / 2;

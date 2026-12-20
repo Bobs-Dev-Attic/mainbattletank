@@ -332,6 +332,8 @@ if (native) {
 document.addEventListener('visibilitychange', () => { if (document.hidden) { pause(); suspendAudio(); } else resumeAudio(); });
 // the first touch anywhere unlocks the sound and, in a browser, goes full screen locked to
 // landscape (the Android app is locked to landscape by its manifest)
+// a tap during the kill cam skips on to the pass round the wreck, or past it
+window.addEventListener('pointerdown', () => { if (game.killcam && game.killcam.on) game.killcam.skip(); });
 window.addEventListener('pointerdown', () => {
   initAudio();
   if (!native) lockLandscape();

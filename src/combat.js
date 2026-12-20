@@ -222,7 +222,7 @@ export class Combat {
       if (u === g.player) play('bullet_ping', { vol: 0.4 });
       else if (Math.random() < 0.3) play('bullet_ping', { at: P, ref: 15, vol: 0.3, rate: 1.2 + Math.random() * 0.6 });
       const armour = u.spec.armor[hit.face] ?? 0.5;
-      g.damageUnit(u, armourDamage(a, armour), r.owner, { through: a.pen >= armour, face: hit.face, ammo: a, p: P });
+      g.damageUnit(u, armourDamage(a, armour), r.owner, { through: a.pen >= armour, face: hit.face, ammo: a, p: P, from: r.o });
       glance = a.pen >= armour ? 0.1 : 0.6;
     } else if (hit.kind === 'train') {
       fx.impact(P, 'armor', 0.6);
@@ -294,7 +294,7 @@ export class Combat {
         fx.impact(P, 'armor', 0.6);
         if (u === g.player) play('bullet_ping', { vol: 0.4 });
       }
-      g.damageUnit(u, dmg, r.owner, { through, face: hit.face, ammo: a, p: P });
+      g.damageUnit(u, dmg, r.owner, { through, face: hit.face, ammo: a, p: P, from: r.o });
     } else if (hit.kind === 'train') {
       fx.impact(P, 'armor', heavy ? 2 : 0.6);
       if (a.splash > 2) { fx.explosion(P, 0.6); play('explosion_small', { at: P, ref: 40 }); }

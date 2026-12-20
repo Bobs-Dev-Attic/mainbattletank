@@ -197,7 +197,7 @@ export class VehicleModel {
   }
   wreck() {
     this.wrecked = true;
-    for (const m of this.meshes) m.material = BURNT;
+    for (const m of this.meshes) { if (m.material !== BURNT) m.userData.live = m.material; m.material = BURNT; } // (the kill cam's replay puts the paint back for a moment)
     if (this.gear) this.gear.setMaterial(BURNT);
   }
 }

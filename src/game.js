@@ -58,6 +58,7 @@ import { Casevac } from './casevac.js';
 import { climateOf, moraleBase, moraleSlack } from './climate.js';
 import { Support } from './support.js';
 import { BombCam } from './bombcam.js';
+import { KillCam } from './killcam.js';
 import { Hud } from './hud.js';
 import { MISSIONS } from './missions.js';
 import { AMMO, superElevation, flightTime, armourDamage } from './ballistics.js';
@@ -138,6 +139,7 @@ export class Game {
     this.redMorale = new EnemyMorale(this);
     this.avlbs = new Avlbs(this);
     this.bombcam = new BombCam(this);
+    this.killcam = new KillCam(this);
     this.running = false; this.paused = false; this.ended = false;
     this.onEnd = null; this.onPause = null;
     this.player = null;
@@ -539,7 +541,7 @@ export class Game {
     if (this.world.streets) this.world.streets.power.attach(this);
     for (const f of this.world.fires) this.effects.fireSource(f.x, f.y, f.z, f.size, f.smoke);
     // each mission's own state starts afresh
-    this.civAt = {}; this.dangers = [];
+    this.civAt = {}; this.dangers = []; this.killcam.clear();
     for (const k of ['wave', 'waveI', 'waveT', 'pushed', 'lineAwake', 'halted', 'wps', 'wpI', 'site', 'trucks', 'road', 'timeLimit']) this[k] = undefined;
     // the bridges whole again before the mission sets its scene (it may start with one down)
     this.bridgefx.reset();
@@ -679,7 +681,7 @@ export class Game {
   /** Our tank is out and others are not: after a moment the platoon's nearest tank is ours. */
   succession() {
     const P = this.player;
-    if (P.alive || this.ended || this.after || this.time - P.deadAt < (P.overturned ? 3.5 : 2.5)) return;
+    if (P.alive || this.ended || this.after || this.killcam.on || this.time - P.deadAt < (P.overturned ? 3.5 : 2.5)) return;
     const t = this.squad.tanks().filter((u) => u.alive);
     if (!t.length) return;
     t.sort((a, b) => Math.hypot(a.st.x - P.st.x, a.st.z - P.st.z) - Math.hypot(b.st.x - P.st.x, b.st.z - P.st.z));
@@ -865,6 +867,8 @@ export class Game {
     }
     const r = this.ended ? null : this.mission.update(this, dt);
     if (r) this.finish(r);
+    this.killcam.record(dt);
+    this.killcam.tick(dt);
     this.effects.drawTracers(this.combat.rounds, this.camera.position);
     this.effects.update(dt, this.camera.position);
     this.tracks.update(dt);
@@ -1395,7 +1399,12 @@ export class Game {
       return;
     }
     if (u.side === 'pow') { if (by && by.side === 'blue') this.shotPow(); return; } // they had given up
-    if (u === this.player) { this.report('THE TANK IS KNOCKED OUT! BAIL OUT!', 'vo_knocked_out'); return; }
+    if (u === this.player) {
+      this.report('THE TANK IS KNOCKED OUT! BAIL OUT!', 'vo_knocked_out');
+      // the last seconds again, from whoever did it, then a pass round the wreck (killcam.js)
+      if (this.killcam.start(by, info.from)) { setDuck(0.45, 0.6); this.killcam.on.then = () => setDuck(1, 1); }
+      return;
+    }
     if (u.side === 'red') {
       this.redMorale.loss(u);
       if (u.kind === 'hind') this.radioCall('HIND DOWN! SPLASH ONE!', 'vo_hind_down');
@@ -2074,7 +2083,11 @@ export class Game {
     const at = (o) => o.getWorldPosition(this.v);
     const dirOf = (yaw, pitch) => this.v2.set(Math.sin(yaw) * Math.cos(pitch), Math.sin(pitch), Math.cos(yaw) * Math.cos(pitch));
     cam.up.set(0, 1, 0);
-    if (this.after) {
+    let near = null;
+    if (this.killcam.on) {
+      const k = this.killcam.camera(dt);
+      fov = k.fov; near = k.near;
+    } else if (this.after) {
       this.aftermathCam(dt);
       fov = 55;
     } else if (c.station === 'squad') {
@@ -2120,12 +2133,12 @@ export class Game {
       cam.lookAt(this.v.copy(cam.position).add(dirOf(yaw, c.loaderPitch + tilt - 0.1)));
       fov = ZOOMS.loader[0];
     }
-    if (c.shake > 0) {
+    if (c.shake > 0 && near === null && !this.after) {
       const s = c.shake * c.shake * (inside ? 0.012 : 0.02) * (fov / 40);
       cam.rotateX((Math.random() - 0.5) * s); cam.rotateY((Math.random() - 0.5) * s);
     }
     // through a sight the tank's own gun and roof are not in view: start drawing beyond them
-    const near = inside && (c.station === 'gunner' || c.station === 'commander') ? 7 : 0.25;
+    near ??= inside && !this.after && (c.station === 'gunner' || c.station === 'commander') ? 7 : 0.25;
     if (Math.abs(cam.fov - fov) > 0.01 || cam.near !== near) { cam.fov = fov; cam.near = near; cam.updateProjectionMatrix(); }
     this.world.update(cam, st);
   }
@@ -2134,7 +2147,10 @@ export class Game {
 
   render() {
     const c = this.crew;
-    const sight = c && c.thermal && c.view === 'inside' && (c.station === 'gunner' || c.station === 'commander');
+    // (the thermal sight only while we look through it: not over the kill cam or the camera
+    // that circles the field after a lost battle)
+    const sight = c && c.thermal && c.view === 'inside' && (c.station === 'gunner' || c.station === 'commander') && !this.after && !this.killcam.on;
+    const replay = this.killcam.pose();
     const el = this.renderer.domElement;
     const want = sight && !hueOf(c).palette ? 'grayscale(1) contrast(1.25)' : '';
     if (el.style.filter !== want) el.style.filter = want;
@@ -2145,6 +2161,7 @@ export class Game {
     if (sight) this.drawThermal(this.camera);
     else if (heat > 0 || devs.length) (this.heatPass ||= new HeatPass(this.renderer, settings().quality)).render(this.world.scene, this.camera, performance.now() / 1000, heat, devs);
     else this.renderer.render(this.world.scene, this.camera);
+    if (replay) this.killcam.unpose();
     this.bombcam.render(this.renderer);
   }
 
@@ -2238,15 +2255,18 @@ export class Game {
 
   finish(r) {
     this.ended = true; // the battle goes on behind the debrief
+    if (!r.win && !this.killcam.on) setDuck(0.3, 1.2);
     if (!r.win) {
       // not paused behind the debrief: the camera flies round the scene, the sound turned down
       const cam = this.camera, P = this.player.st;
       this.after = { t: 0, fx: P.x, fz: P.z, a0: Math.atan2(cam.position.x - P.x, cam.position.z - P.z) };
-      setDuck(0.3, 1.2);
     }
     const best = recordScore(this.missionKey, this.score);
     if (r.win) markWon(this.missionKey);
-    setTimeout(() => this.onEnd && this.onEnd({ ...r, score: this.score, kills: this.kills, best, mission: this.mission.name, shots: this.shots, hits: this.hits, time: this.time }), r.win ? 1600 : 3500);
+    const end = () => this.onEnd && this.onEnd({ ...r, score: this.score, kills: this.kills, best, mission: this.mission.name, shots: this.shots, hits: this.hits, time: this.time });
+    // a kill cam still running plays out first; then the camera circles a while before the debrief
+    if (this.killcam.on) this.killcam.on.then = () => { if (!r.win) { this.after.t = 0; setDuck(0.3, 1.2); } setTimeout(end, 2500); };
+    else setTimeout(end, r.win ? 1600 : 3500);
   }
 }
 

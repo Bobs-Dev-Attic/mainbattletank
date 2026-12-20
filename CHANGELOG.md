@@ -1,5 +1,21 @@
 # Changelog
 
+## 0.99.0
+**Kill cam.** When your tank is knocked out, you now see how it happened:
+- **Replay.** The last five seconds play back from the eyes of whoever got you, through their
+  sight, zoomed in on your tank, with the incoming round's tracer. The last moment is slowed
+  down, then the screen flashes white at the hit. If an anti-tank team hit you, the replay is
+  seen from where they fired. A mine or a shell is seen from off to the side.
+- **Pass round the wreck.** The camera then flies low past your burning tank before another
+  tank in the platoon takes over.
+- **Losing the battle.** If that was your platoon's last tank, the camera rises into the
+  circling view over the battlefield before the debrief.
+- **Caption and skipping.** Black bars show REPLAY and who got you, and at what range. Tap
+  anywhere to skip to the pass, or tap again to skip the pass.
+- **Thermal off for the circling view.** If your thermal sight was on when you were hit, the
+  circling view after a lost battle is now in normal colour. It no longer stays in thermal. The
+  buttons and gauges are hidden while the kill cam and the circling view run.
+
 ## 0.98.0
 Vehicles die in different ways, depending on what hit them and where:
 - **Catastrophic.** When the ammunition or fuel goes up, there's a huge blast. A tank's turret
