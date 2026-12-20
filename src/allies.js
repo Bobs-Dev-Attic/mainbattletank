@@ -31,7 +31,7 @@ export class Depot {
 
   needs(P) {
     const c = this.g.crew, S = P.spec;
-    return P.hp < P.maxHp - 0.5 || P.st.mobility < 1 || S.turretRate < SPECS[P.kind].turretRate ||
+    return P.hp < P.maxHp - 0.5 || P.st.mobility < 1 || S.turretRate < SPECS[P.kind].turretRate || P.gunBent > 0 ||
       Object.keys(START).some((k) => c.stock[k] < START[k]) || Object.keys(MG).some((k) => c[k] < MG[k]);
   }
 
@@ -67,6 +67,7 @@ export class Depot {
     if (g.time % 1 < dt) play('repair_work', { at: { x: P.st.x, y: P.st.y, z: P.st.z }, ref: 30, vol: 0.6 });
     if (!this.needs(P) || this.t > 14) {
       if (P.spec.turretRate < SPECS[P.kind].turretRate) P.spec = { ...P.spec, turretRate: SPECS[P.kind].turretRate };
+      P.gunBent = 0; // the tube checked and the sight re-boresighted
       this.serving = false; this.left--; this.cool = 8;
       g.say(this.left > 0 ? 'SUPPORT: SERVICED AND REARMED. GOOD LUCK.' : 'SUPPORT: SERVICED AND REARMED. THAT IS THE LAST OF THE SUPPLIES.', 'radio');
     }

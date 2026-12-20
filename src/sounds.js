@@ -248,6 +248,10 @@ export const SOUNDS = [
   // ---- kill cam (0.100.2) ----
   { id: 'killcam_rewind', sec: 1.6, since: '0.100.2', prompt: 'a cinematic rewind effect for an instant replay: a fast reversed whoosh that sweeps down in pitch, tape-spool chatter and a soft low thump as it stops, clean, no music' },
   { id: 'killcam_impact', sec: 3, since: '0.100.2', prompt: 'a slow-motion tank round strike for a replay: a deep stretched boom, pitched down and drawn out, a ringing metallic hit and a long low rumble tailing off, cinematic, no music' },
+  { id: 'turret_strike', sec: 1.4, since: '0.102.0', was: 'barrier_hit', prompt: 'a tank turret or gun barrel swinging into a brick and concrete wall: a heavy dull thud of steel on masonry, a hollow ring of the steel, cracking plaster and bricks and grit pattering down, outdoors, close' },
+  { id: 'vo_gun_struck', sec: 2.5, voice: true, since: '0.102.0', prompt: 'male tank gunner shouting over intercom, annoyed: "Gun hit the wall! Tube\'s out of true!"' },
+  { id: 'vo_watch_gun', sec: 1.5, voice: true, since: '0.102.0', prompt: 'male tank driver over intercom, sharp: "Watch the gun!"' },
+  { id: 'vo_bustle_hit', sec: 1.5, voice: true, since: '0.102.0', prompt: 'male tank loader over intercom, sharp: "Bustle hit the wall!"' },
   // ---- vehicle breakage (0.41.0) ----
   { id: 'cookoff_pop', sec: 1.5, since: '0.98.0', prompt: 'ammunition cooking off inside a burning tank wreck: a sharp muffled bang, a rattle of smaller cracks and a whoosh of flame, metal ringing, heard from 50 metres' },
   { id: 'part_break', sec: 1.2, since: '0.41.0', was: 'ricochet', prompt: 'a piece of armour skirt or stowage box torn off a tank by a hit: a hard metallic clang, a rending tear of thin steel and the clatter of it tumbling over the ground' },
