@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.106.3
+- The status panel at the top left is narrower: the time, temperature, humidity and morale line
+  now wraps onto two short lines, and the ammunition box fits its contents. The panel went from
+  about a quarter of a phone screen's width to under a fifth, leaving more of the view clear.
+
 ## 0.106.2
 **Voices through the armour.** From inside the tank, at the gunner's or commander's sight or
 the driver's seat, you now hear the people outside the way a crew would: muffled and quieter
