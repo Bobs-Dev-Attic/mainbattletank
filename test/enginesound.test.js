@@ -56,15 +56,15 @@ describe('engine sounds', () => {
 
 describe('the other tanks\' engines', () => {
   const tank = (id, kind, x, z, o = {}) => ({ id, kind, alive: true, st: { x, z, rpm: 0.2, speed: 0 }, ...o });
-  it('the nearest running tanks and IFVs, not the player, a truck, a wreck or a stalled one', () => {
+  it('the nearest running tanks and IFVs (and the technical), not the player, a wreck or a stalled one', () => {
     const P = tank(1, 'abrams', 0, 0);
     const units = [P, tank(2, 'abrams', 50, 0), tank(3, 'enemyTank', 300, 0), tank(4, 'ifv', 120, 0), tank(5, 'truck', 10, 0),
       tank(6, 'enemyTank', 20, 0, { alive: false }), tank(7, 'enemyTank', 30, 0, { st: { x: 30, z: 0, stall: 5 } }), tank(8, 'enemyTank', 900, 0)];
     const got = otherEngines(units, P, { x: 0, z: 0 });
-    expect(got.map((o) => o.u.id)).toEqual([2, 4, 3]);
-    expect(got[0].eng.idle).toBe('ally_turbine_idle');
-    expect(got[1].eng.idle).toBe('enemy_diesel_idle');
-    expect(got[1].eng.rate).toBeGreaterThan(1);
+    expect(got.map((o) => o.u.id)).toEqual([5, 2, 4, 3]);
+    expect(got[1].eng.idle).toBe('ally_turbine_idle');
+    expect(got[2].eng.idle).toBe('enemy_diesel_idle');
+    expect(got[2].eng.rate).toBeGreaterThan(1);
   });
   it('at most a few at once', () => {
     const units = Array.from({ length: 10 }, (_, i) => tank(i, 'enemyTank', i * 10, 0));
@@ -72,5 +72,27 @@ describe('the other tanks\' engines', () => {
   });
   it('every engine has its sounds', () => {
     for (const e of Object.values(OTHER_ENGINES)) for (const id of [e.idle, e.drive, e.rev]) expect(SOUND_IDS.has(id)).toBe(true);
+  });
+});
+
+describe('the trucks\' and technicals\' engines', () => {
+  const car = (id, kind, x, o = {}) => ({ id, kind, alive: true, st: { x, z: 0, speed: 10 }, ...o });
+  it('technicals, pickups, Humvees and lorries have engines; bikes and carts do not', () => {
+    const units = [car(1, 'truck', 20), car(2, 'pickup', 30), car(3, 'humvee', 40), car(4, 'boxtruck', 50), car(5, 'semi', 60), car(6, 'bicycle', 5), car(7, 'horsecart', 6), car(8, 'motorcycle', 7)];
+    const got = otherEngines(units, null, { x: 0, z: 0 }).map((o) => o.u.kind);
+    expect(got.sort()).toEqual(['boxtruck', 'humvee', 'pickup', 'semi', 'truck']);
+  });
+  it('a car is heard less far than a tank, and a tank wins a place over a nearer car', () => {
+    expect(otherEngines([car(1, 'pickup', 300)], null, { x: 0, z: 0 })).toHaveLength(0);
+    const units = [...Array.from({ length: OTHER_MAX }, (_, i) => car(i, 'pickup', 40 + i)), car(99, 'enemyTank', 60)];
+    expect(otherEngines(units, null, { x: 0, z: 0 }).map((o) => o.u.id)).toContain(99);
+  });
+  it('a disabled car, its people gone, is silent', () => {
+    expect(otherEngines([car(1, 'semi', 20, { disabled: true })], null, { x: 0, z: 0 })).toHaveLength(0);
+  });
+  it('only the lorries hiss their air brakes', () => {
+    expect(OTHER_ENGINES.semi.stop).toBe('truck_air_brake');
+    expect(OTHER_ENGINES.truck.stop).toBeUndefined();
+    for (const e of Object.values(OTHER_ENGINES)) if (e.stop) expect(SOUND_IDS.has(e.stop)).toBe(true);
   });
 });

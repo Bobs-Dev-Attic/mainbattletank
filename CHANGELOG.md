@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.109.0
+**Trucks and technicals have engines too.** The wheeled vehicles around you are now heard as well
+as the tanks:
+- **Technicals and pickups:** a tired petrol engine, a rattling exhaust and a clanking bed, with
+  a rasp as they tear off.
+- **Humvees:** the gruff clatter of a V8 diesel and a turbo whistle.
+- **Box trucks and 18-wheelers:** a big diesel droning on the road, growling as it pulls away,
+  and a hiss of air brakes as it pulls up.
+
+Up to six engines are heard at once, the loudest first, so a tank still stands out over the
+traffic. A small car is heard less far than a tank. A shot-up car, abandoned by its people, goes
+quiet.
+
 ## 0.108.0
 **Hear the other tanks.** The nearest few tanks and fighting vehicles around you now have
 engines of their own, heard from where they are:

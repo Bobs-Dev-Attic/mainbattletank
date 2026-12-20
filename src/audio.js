@@ -149,6 +149,37 @@ function makeSynth() {
     return ((Math.sin(TAU * f * t) * 0.35 + Math.sin(TAU * f * 2 * t) * 0.15) * fire + a * (0.3 + k * 0.4) * fire) * Math.min(1, t * 10) * Math.min(1, (2.5 - t) * 1.2);
   });
 
+  // trucks and technicals (placeholders): a petrol engine's buzz, a Humvee's and a lorry's diesel,
+  // their revs, and a lorry's air brakes
+  const engine = (fire, k1, tone, tyre, bang) => {
+    let n1 = 0, n2 = 0;
+    return (t) => {
+      n1 = n1 * k1 + noise() * (1 - k1); n2 = n2 * 0.97 + noise() * 0.03;
+      const ph = (t * fire) % 1, p = Math.exp(-ph * 6);
+      return (Math.sin(TAU * cyc(fire) * t) * 0.22 + Math.sin(TAU * cyc(fire * 2) * t) * tone) * p + n1 * 0.4 * p + n2 * tyre + (bang && Math.sin(TAU * 3 * t) > 0.97 ? noise() * bang : 0);
+    };
+  };
+  synth.technical_idle = render(L, engine(24, 0.7, 0.12, 0, 0.12));
+  synth.technical_drive = render(L, engine(70, 0.6, 0.18, 1.2, 0.25));
+  synth.humvee_idle = render(L, engine(20, 0.8, 0.08, 0, 0.05));
+  synth.humvee_drive = render(L, engine(45, 0.75, 0.12, 1.6, 0));
+  synth.truck_diesel_idle = render(L, engine(16, 0.85, 0.1, 0, 0));
+  synth.truck_diesel_drive = render(L, engine(32, 0.85, 0.14, 2.2, 0));
+  const rev = (sec, f0, f1, k1) => {
+    let n1 = 0, ph = 0;
+    return render(sec, (t) => {
+      const k = Math.min(1, t / (sec * 0.5)), f = f0 + (f1 - f0) * k * (2 - k);
+      ph += f / ctx.sampleRate; n1 = n1 * k1 + noise() * (1 - k1);
+      const p = Math.exp(-(ph % 1) * 5);
+      return ((Math.sin(TAU * ph) * 0.3 + Math.sin(TAU * ph * 2) * 0.12) * p + n1 * (0.3 + k * 0.4) * p) * Math.min(1, t * 10) * Math.min(1, (sec - t) * 1.5);
+    });
+  };
+  synth.technical_rev = rev(2, 30, 95, 0.6);
+  synth.humvee_rev = rev(2, 22, 60, 0.75);
+  synth.truck_diesel_rev = rev(3, 16, 42, 0.85);
+  a = 0;
+  synth.truck_air_brake = render(1.5, (t) => { a = a * 0.3 + noise() * 0.7; return (t < 0.35 ? Math.sin(TAU * 2900 * t) * 0.08 * Math.min(1, t * 20) * (1 - t / 0.35) : 0) + (t > 0.4 ? a * 0.5 * Math.exp(-(t - 0.4) * 2.5) * Math.min(1, (t - 0.4) * 60) : 0); });
+
   // one-shots
   const boom = (sec, k1, k2, low, crack) => {
     let l1 = 0, l2 = 0;
@@ -542,8 +573,8 @@ export function mixLoops(m) {
   }
 }
 
-// ---- the other tanks' engines -------------------------------------------------------------------
-// One voice for each of the nearest few tanks (enginesound.js picks them): its idle and drive loops
+// ---- the other vehicles' engines ----------------------------------------------------------------
+// One voice for each of the nearest few vehicles (enginesound.js picks them): its idle and drive loops
 // crossfaded by its load, quieter and duller with distance and through the hull.
 const others = new Map();
 function otherVoice(eng) {
@@ -557,7 +588,7 @@ function otherVoice(eng) {
   };
   return { filt, idle: loop(eng.idle), drive: loop(eng.drive), ev: {} };
 }
-/** Mix the other tanks' engines (call every frame): list from otherEngines(); [] to silence them. */
+/** Mix the other vehicles' engines (call every frame): list from otherEngines(); [] to silence them. */
 export function mixOthers(list, inside) {
   if (!ctx) return;
   const t = ctx.currentTime, keep = new Set();
@@ -565,15 +596,17 @@ export function mixOthers(list, inside) {
     keep.add(u.id);
     let o = others.get(u.id);
     if (!o) { o = otherVoice(eng); others.set(u.id, o); }
-    const st = u.st, rpm = Math.max(st.rpm || 0, Math.min(1, Math.abs(st.speed || 0) / 12));
-    const vol = (inside ? 0.45 : 1) / (1 + Math.max(0, d - 25) / 25);
+    const st = u.st, rpm = Math.max(st.rpm || 0, Math.min(1, Math.abs(st.speed || 0) * 1.5 / ((u.spec && u.spec.vmax) || 18)));
+    const vol = eng.vol * (inside ? 0.45 : 1) / (1 + Math.max(0, d - 25) / 25);
     o.idle.gain.gain.setTargetAtTime(vol * (1 - rpm * 0.8) * 0.55, t, 0.15);
     o.drive.gain.gain.setTargetAtTime(vol * rpm * 0.85, t, 0.15);
     o.idle.src.playbackRate.setTargetAtTime(eng.rate * (0.92 + rpm * 0.15), t, 0.15);
     o.drive.src.playbackRate.setTargetAtTime(eng.rate * (0.85 + rpm * 0.3), t, 0.15);
     o.filt.frequency.setTargetAtTime(Math.min(inside ? 2200 : 16000, d > 60 ? Math.max(700, 14000 - d * 28) : 16000), t, 0.2);
     for (const id of engineEvents(o.ev, { running: true, rpm, speed: st.speed }, t)) {
-      if (id === 'turbine_spool_up') play(eng.rev, { at: { x: st.x, y: st.y, z: st.z }, ref: 25, vol: 0.9, rate: eng.rate });
+      const at = { x: st.x, y: st.y, z: st.z };
+      if (id === 'turbine_spool_up') play(eng.rev, { at, ref: 25, vol: 0.9 * eng.vol, rate: eng.rate });
+      else if (id === 'turbine_spool_down' && eng.stop) play(eng.stop, { at, ref: 20, vol: 0.8 * eng.vol });
     }
   }
   for (const [k, o] of others) {

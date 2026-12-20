@@ -4,7 +4,7 @@ Every sound in the game is synthesized as a placeholder until a recording replac
 one, put a file named after its id in `public/sfx/`: `main_gun.mp3` (or `.ogg`, `.wav`, `.flac`,
 `.m4a`). For variety, give several takes as `main_gun_01.mp3`, `main_gun_02.mp3`…: each time the
 sound plays, one is picked at random. Rebuild (or restart `npm run dev`) and the game uses them;
-the menu says how many of the 689 sounds are recordings.
+the menu says how many of the 699 sounds are recordings.
 
 Making them in ComfyUI: the prompts below are starting points for a text-to-audio model (Stable
 Audio Open, for instance). Tips:
@@ -407,6 +407,16 @@ is still what plays for the old use, but the new weapon only sounds like it unti
 | `dust_devil` | 0.38.1 | nothing | ✅ recorded |
 | `barrier_hit` | 0.38.1 | `crush` | ✅ recorded |
 | `repair_work` | 0.38.1 | nothing | ✅ recorded |
+| `truck_air_brake` | 0.109.0 | nothing | needs a recording |
+| `truck_diesel_rev` | 0.109.0 | nothing | needs a recording |
+| `truck_diesel_drive` | 0.109.0 | nothing | needs a recording |
+| `truck_diesel_idle` | 0.109.0 | nothing | needs a recording |
+| `humvee_rev` | 0.109.0 | nothing | needs a recording |
+| `humvee_drive` | 0.109.0 | nothing | needs a recording |
+| `humvee_idle` | 0.109.0 | nothing | needs a recording |
+| `technical_rev` | 0.109.0 | nothing | needs a recording |
+| `technical_drive` | 0.109.0 | nothing | needs a recording |
+| `technical_idle` | 0.109.0 | nothing | needs a recording |
 | `enemy_diesel_rev` | 0.108.0 | nothing | needs a recording |
 | `enemy_diesel_drive` | 0.108.0 | nothing | needs a recording |
 | `enemy_diesel_idle` | 0.108.0 | nothing | needs a recording |
@@ -780,6 +790,16 @@ is still what plays for the old use, but the new weapon only sounds like it unti
 | `enemy_diesel_idle` | loop | 8 s | placeholder | a Soviet T-72 tank idling about 30 metres away: a lumpy throbbing V-12 diesel engine, a deep uneven chug with a mechanical clatter, heard from outside, outdoors, seamless loop |
 | `enemy_diesel_drive` | loop | 8 s | placeholder | a Soviet T-72 tank driving past about 40 metres away: a loud labouring V-12 diesel roar with a rough throb, steel tracks clanking and squealing, heard from outside, outdoors, no doppler, seamless loop |
 | `enemy_diesel_rev` | one-shot | 2.5 s | placeholder | a Soviet T-72 tank about 40 metres away revving to move off: the V-12 diesel bellowing up from idle with a rough snarl and a puff of exhaust, heard from outside, outdoors |
+| `technical_idle` | loop | 8 s | placeholder | a battered old Toyota pickup truck idling about 20 metres away: a tired four-cylinder engine ticking over unevenly, a rattling exhaust and loose metal, heard from outside, outdoors, seamless loop |
+| `technical_drive` | loop | 8 s | placeholder | a battered old Toyota pickup truck driving fast over rough dirt about 30 metres away: a strained revving engine, a rattling exhaust, the bed and a mounted gun clanking over bumps, heard from outside, outdoors, no doppler, seamless loop |
+| `technical_rev` | one-shot | 2 s | placeholder | a battered old pickup truck about 30 metres away pulling away hard: the engine revving up with a rough rasp, tyres spinning briefly on gravel, heard from outside, outdoors |
+| `humvee_idle` | loop | 8 s | placeholder | a US Army Humvee idling about 20 metres away: a deep clattering V8 diesel ticking over, a steady knock, heard from outside, outdoors, seamless loop |
+| `humvee_drive` | loop | 8 s | placeholder | a US Army Humvee driving past about 30 metres away: a gruff V8 diesel under load, the whine of a turbocharger and the hum of chunky off-road tyres, heard from outside, outdoors, no doppler, seamless loop |
+| `humvee_rev` | one-shot | 2 s | placeholder | a US Army Humvee about 30 metres away moving off: the V8 diesel gunning up with a gruff clatter and a turbo whistle, heard from outside, outdoors |
+| `truck_diesel_idle` | loop | 8 s | placeholder | a big lorry idling about 25 metres away: a large six-cylinder diesel engine rumbling and knocking steadily, heard from outside, outdoors, seamless loop |
+| `truck_diesel_drive` | loop | 8 s | placeholder | a heavy lorry driving past on a road about 30 metres away: a big diesel engine droning under load, a turbo whine, tyres roaring on tarmac, heard from outside, outdoors, no doppler, seamless loop |
+| `truck_diesel_rev` | one-shot | 3 s | placeholder | a heavy lorry about 30 metres away pulling away: a big diesel engine labouring up through its revs with a deep growl, a puff of exhaust, heard from outside, outdoors |
+| `truck_air_brake` | one-shot | 1.5 s | placeholder | a heavy lorry pulling up about 25 metres away: a short squeal of brakes then the sharp hiss of its air brakes releasing, heard from outside, outdoors |
 | `repair_work` | one-shot | 2 s | ✅ repair_work_01.mp3, repair_work_02.mp3, repair_work_03.mp3, repair_work_04.mp3, repair_work_05.mp3 | two soldiers repairing a tank in the field: a hammer ringing on steel, a wrench ratcheting, a short burst of cutting torch hiss, grunts of effort, outdoors |
 | `barrier_hit` | one-shot | 1.5 s | ✅ barrier_hit_01.mp3, barrier_hit_02.mp3, barrier_hit_03.mp3, barrier_hit_04.mp3, barrier_hit_05.mp3 | a heavy tank running into a concrete anti-tank barrier: a deep dull concrete thud, steel hull groan, a scrape and a shower of gravel, close |
 | `dust_devil` | one-shot | 8 s | ✅ dust_devil_01.mp3, dust_devil_02.mp3, dust_devil_03.mp3, dust_devil_04.mp3, dust_devil_05.mp3 | a dust devil passing in a desert: a rising and falling hollow whirl of wind with hissing sand and the rattle of small debris, outdoors, no voices |
