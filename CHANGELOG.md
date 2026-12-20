@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.105.1
+- Fixed: shooting down a Hind helicopter with the main gun or artillery could crash the game.
+  When the kill was a burn-out or a catastrophic one, the game tried to throw doors off a hull
+  the helicopter doesn't have. A downed Hind now burns and falls as it should.
+
 ## 0.105.0
 **Coming home by bird.** The mission's opening fly-over now ends differently. After the bird has
 shown you what lies ahead, it comes back and circles your tank, slowly closing in and coming
