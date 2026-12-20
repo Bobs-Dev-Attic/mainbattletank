@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { clusters, groupLabel, pickStops, legTimes, legParam } from '../src/flyover.js';
+import { clusters, groupLabel, pickStops, legTimes, legParam, HIDDEN } from '../src/flyover.js';
 
 describe('opening fly-over', () => {
   it('groups the enemy and names what each group is', () => {
@@ -41,5 +41,10 @@ describe('opening fly-over', () => {
     // and always onward
     let last = -1;
     for (let w = 0; w <= 7; w += 0.05) { const t = legParam(w, times); expect(t).toBeGreaterThanOrEqual(last); last = t; }
+  });
+
+  it('keeps enemy positions out of the flight', () => {
+    for (const l of ['THE DUG-IN LINE', 'TRENCH LINE · MLRS', 'TANK LAAGER · APACHE', 'COMMAND POST']) expect(HIDDEN.test(l)).toBe(true);
+    for (const l of ['OBJECTIVE NORTH', 'ENEMY ASSEMBLY', 'THE BRIDGE']) expect(HIDDEN.test(l)).toBe(false);
   });
 });
