@@ -4,7 +4,7 @@ Every sound in the game is synthesized as a placeholder until a recording replac
 one, put a file named after its id in `public/sfx/`: `main_gun.mp3` (or `.ogg`, `.wav`, `.flac`,
 `.m4a`). For variety, give several takes as `main_gun_01.mp3`, `main_gun_02.mp3`…: each time the
 sound plays, one is picked at random. Rebuild (or restart `npm run dev`) and the game uses them;
-the menu says how many of the 713 sounds are recordings.
+the menu says how many of the 723 sounds are recordings.
 
 Making them in ComfyUI: the prompts below are starting points for a text-to-audio model (Stable
 Audio Open, for instance). Tips:
@@ -407,6 +407,16 @@ is still what plays for the old use, but the new weapon only sounds like it unti
 | `dust_devil` | 0.38.1 | nothing | ✅ recorded |
 | `barrier_hit` | 0.38.1 | `crush` | ✅ recorded |
 | `repair_work` | 0.38.1 | nothing | ✅ recorded |
+| `light_tracks` | 0.114.0 | nothing | needs a recording |
+| `heavy_tracks` | 0.114.0 | nothing | needs a recording |
+| `track_skid` | 0.114.0 | nothing | needs a recording |
+| `track_slack` | 0.114.0 | nothing | needs a recording |
+| `track_loose` | 0.114.0 | nothing | needs a recording |
+| `tracks_pivot` | 0.114.0 | nothing | needs a recording |
+| `tracks_soft` | 0.114.0 | nothing | needs a recording |
+| `tracks_hard` | 0.114.0 | nothing | needs a recording |
+| `tracks_fast` | 0.114.0 | nothing | needs a recording |
+| `tracks_crawl` | 0.114.0 | nothing | needs a recording |
 | `f117_engine` | 0.111.0 | nothing | needs a recording |
 | `a10_engine_power` | 0.111.0 | nothing | needs a recording |
 | `a10_engine` | 0.111.0 | nothing | needs a recording |
@@ -828,6 +838,16 @@ is still what plays for the old use, but the new weapon only sounds like it unti
 | `a10_engine` | loop | 8 s | placeholder | an A-10 Warthog jet flying about 400 metres away at cruise power: the distinctive hollow whistling whine of its twin turbofan engines over a broad roar, heard from the ground, outdoors, no doppler, steady, seamless loop |
 | `a10_engine_power` | loop | 8 s | placeholder | an A-10 Warthog jet climbing away at full power about 400 metres away: its twin turbofans howling, a loud rising whistle and a heavy roar, heard from the ground, outdoors, no doppler, steady, seamless loop |
 | `f117_engine` | loop | 8 s | placeholder | a jet bomber flying high overhead about a kilometre up: a dull, deep, distant rumbling roar with almost no whine, muffled by the distance, heard from the ground, outdoors, no doppler, steady, seamless loop |
+| `tracks_crawl` | loop | 8 s | placeholder | heavy steel tank tracks creeping forward at walking pace: slow separate clanks of track links over the drive sprocket, creaking road wheels and squeaking idlers, slack track rattling, no engine, close, outdoors, seamless loop |
+| `tracks_fast` | loop | 8 s | placeholder | heavy steel tank tracks at full speed, about 65 km/h: a fast continuous metallic roar and whir of track links, a high squeal, rumbling road wheels and suspension thumping, no engine, close, outdoors, seamless loop |
+| `tracks_hard` | loop | 8 s | placeholder | heavy steel tank tracks running over asphalt and concrete: a sharp ringing clatter and slap of steel links and rubber pads on hard pavement, grit crunching, no engine, close, outdoors, seamless loop |
+| `tracks_soft` | loop | 8 s | placeholder | heavy tank tracks churning through deep sand, mud and snow: a muffled soft crunching and squelching, sand hissing off the track, clods thrown and pattering, dull track clanks, no engine, close, outdoors, seamless loop |
+| `tracks_pivot` | loop | 6 s | placeholder | a 60 tonne tank pivot-turning on the spot: steel tracks scrubbing sideways over the ground with a loud grinding squeal and groan, links straining, dirt and gravel scraping, no engine, close, outdoors, seamless loop |
+| `track_loose` | loop | 6 s | placeholder | a damaged tank track, loose and broken, dragging and slapping as the tank limps along: heavy irregular steel slaps, links clanging against the hull and fenders, a scraping drag, no engine, close, outdoors, seamless loop |
+| `track_slack` | one-shot | 1.5 s | placeholder | a heavy tank moving off from a standstill: the slack in its steel tracks running out with one heavy clunk and a rattling clank of links pulling taut, close, outdoors |
+| `track_skid` | one-shot | 2.5 s | placeholder | a heavy tank braking hard from speed: steel tracks locking and sliding over the ground with a harsh grinding screech, gravel and dirt scraping and spraying, the hull lurching to a stop with a clunk, close, outdoors |
+| `heavy_tracks` | loop | 8 s | placeholder | another heavy tank driving past about 40 metres away: only its steel tracks, a rhythmic deep clanking and squealing of track links and rumbling road wheels, heard from outside, no engine, outdoors, no doppler, seamless loop |
+| `light_tracks` | loop | 8 s | placeholder | a light tracked armoured personnel carrier driving past about 40 metres away: only its tracks, a quicker, lighter, tinny rattle and clatter of thin track links, heard from outside, no engine, outdoors, no doppler, seamless loop |
 | `repair_work` | one-shot | 2 s | ✅ repair_work_01.mp3, repair_work_02.mp3, repair_work_03.mp3, repair_work_04.mp3, repair_work_05.mp3 | two soldiers repairing a tank in the field: a hammer ringing on steel, a wrench ratcheting, a short burst of cutting torch hiss, grunts of effort, outdoors |
 | `barrier_hit` | one-shot | 1.5 s | ✅ barrier_hit_01.mp3, barrier_hit_02.mp3, barrier_hit_03.mp3, barrier_hit_04.mp3, barrier_hit_05.mp3 | a heavy tank running into a concrete anti-tank barrier: a deep dull concrete thud, steel hull groan, a scrape and a shower of gravel, close |
 | `dust_devil` | one-shot | 8 s | ✅ dust_devil_01.mp3, dust_devil_02.mp3, dust_devil_03.mp3, dust_devil_04.mp3, dust_devil_05.mp3 | a dust devil passing in a desert: a rising and falling hollow whirl of wind with hissing sand and the rattle of small debris, outdoors, no voices |

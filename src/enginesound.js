@@ -55,7 +55,7 @@ export function engineEvents(s, m, t, rnd = Math.random) {
 
 // ---- the other vehicles' engines ---------------------------------------------------------------
 // Each of the nearest few vehicles gets an engine of its own in the mix, heard from where it is:
-// our Abrams a turbine's whine, the enemy's T-72s and BMPs a diesel's throb, a technical's tired
+// our Abrams a turbine's whine, the enemy's T-72s and BMPs (and our bridge layer, on an M60's hull) a diesel's throb, a technical's tired
 // petrol engine, a Humvee's diesel, a lorry's big diesel and the hiss of its air brakes, a motorbike's buzzing two-stroke. Kinds, the
 // loops they use, their pitch (a BMP's smaller diesel runs higher, an 18-wheeler's lower), how
 // loud they are (vol) and how far off they're heard (range, m). stop: a one-shot as it pulls up.
@@ -64,6 +64,7 @@ const LORRY = { idle: 'truck_diesel_idle', drive: 'truck_diesel_drive', rev: 'tr
 export const OTHER_ENGINES = {
   abrams: { idle: 'ally_turbine_idle', drive: 'ally_turbine_drive', rev: 'ally_turbine_spool', rate: 1, vol: 1, range: 450 },
   enemyTank: { idle: 'enemy_diesel_idle', drive: 'enemy_diesel_drive', rev: 'enemy_diesel_rev', rate: 1, vol: 1, range: 450 },
+  avlb: { idle: 'enemy_diesel_idle', drive: 'enemy_diesel_drive', rev: 'enemy_diesel_rev', rate: 0.92, vol: 0.95, range: 420 }, // an M60's V-12 diesel
   ifv: { idle: 'enemy_diesel_idle', drive: 'enemy_diesel_drive', rev: 'enemy_diesel_rev', rate: 1.25, vol: 0.85, range: 400 },
   truck: { ...TECH, rate: 1, vol: 0.6, range: 250 }, // the enemy's technicals
   pickup: { ...TECH, rate: 1.06, vol: 0.5, range: 220 },

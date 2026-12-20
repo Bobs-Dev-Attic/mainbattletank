@@ -909,7 +909,7 @@ export class Game {
     // sound
     const inside = c.view === 'inside' && c.station !== 'squad' && c.station !== 'loader';
     setListener(this.camera.position.x, this.camera.position.y, this.camera.position.z, inside);
-    mixLoops({ running: P.alive && !(st.stall > 0), dmg: 1 - P.hp / P.maxHp, strain: P.strain || 0, rpm: st.rpm, speed: st.speed, slew: st.turretSlew, inside, open: c.station === 'loader' || c.view === 'outside', rain: this.precip.level, snowy: this.weather && this.weather.snow ? 1 : 0 });
+    mixLoops({ running: P.alive && !(st.stall > 0), dmg: 1 - P.hp / P.maxHp, strain: P.strain || 0, rpm: st.rpm, speed: st.speed, yawRate: st.yawRate, accel: st.accel, surf: P.surf, mobility: st.mobility, alive: P.alive, dt, slew: st.turretSlew, inside, open: c.station === 'loader' || c.view === 'outside', rain: this.precip.level, snowy: this.weather && this.weather.snow ? 1 : 0 });
     mixOthers(otherEngines([...this.units, ...aircraft(this)], P, this.camera.position), inside);
     this.hud.update(dt, inp);
     this.render();

@@ -6,6 +6,7 @@
 // and arrive late (sound travels 343 m/s, so a distant tank's shot is seen before it's heard).
 import { SOUNDS, recordingsFor } from './sounds.js';
 import { engineLayers, engineEvents, loudness } from './enginesound.js';
+import { trackLayers, trackEvents, OTHER_TRACKS, otherTrack } from './tracksound.js';
 
 /* global __SFX_FILES__ */
 const FILES = typeof __SFX_FILES__ !== 'undefined' ? __SFX_FILES__ : [];
@@ -52,6 +53,32 @@ function makeSynth() {
     const squeal = Math.sin(TAU * 2600 * t + Math.sin(TAU * 4 * t) * 2) * 0.03;
     return clank * 0.6 + a * 0.35 + squeal;
   });
+  // the tracks' other layers: the clank's rate (links a second) and colour vary; looped over 1 s, so
+  // whole numbers of strikes a second loop cleanly
+  const trackLoop = (rate, ring, grit, squeal, irregular = 0) => {
+    let n = 0, j = 0;
+    return render(1, (t) => {
+      const ph = (t * rate) % 1;
+      if (ph < 1 / (rate * 40) && irregular) j = Math.random() * irregular;
+      n = n * 0.8 + noise() * 0.2;
+      const u = Math.max(0, ph - j);
+      const clank = Math.exp(-u * 26) * (Math.sin(TAU * ring * u) * 0.5 + Math.sin(TAU * ring * 1.63 * u) * 0.3 + noise() * 0.5);
+      return clank * 0.6 + n * grit + Math.sin(TAU * squeal * t + Math.sin(TAU * 3 * t) * 3) * 0.03;
+    });
+  };
+  synth.tracks_crawl = trackLoop(4, 640, 0.15, 1900, 0.15);
+  synth.tracks_fast = trackLoop(24, 900, 0.55, 3000);
+  synth.tracks_hard = trackLoop(14, 1250, 0.25, 0);
+  a = 0; b = 0;
+  synth.tracks_soft = render(1, (t) => { a = a * 0.96 + noise() * 0.04; b = b * 0.6 + noise() * 0.4; const ph = (t * 12) % 1; return a * 2.2 + b * 0.12 * (0.6 + 0.4 * Math.sin(TAU * 3 * t)) + Math.exp(-ph * 18) * Math.sin(TAU * 180 * ph) * 0.25; });
+  a = 0;
+  synth.tracks_pivot = render(L, (t) => { a = a * 0.85 + noise() * 0.15; return Math.sin(TAU * cyc(1700) * t + Math.sin(TAU * cyc(5) * t) * 6) * 0.08 * (0.6 + 0.4 * Math.sin(TAU * cyc(1.5) * t)) + a * 0.6 + Math.sin(TAU * cyc(90) * t) * 0.12; });
+  synth.track_loose = render(L, (t) => { const ph = (t * 3) % 1, slap = Math.exp(-ph * 14) * (noise() * 0.6 + Math.sin(TAU * 260 * ph) * 0.4); return slap * 0.8 + noise() * 0.04 + Math.sin(TAU * cyc(45) * t) * 0.06 * (1 - ph); });
+  synth.track_slack = render(1.5, (t) => clang0(t, 170, 310, 9) * 0.9 + (t > 0.22 ? clang0(t - 0.22, 520, 860, 22) * 0.35 : 0) + (t > 0.35 ? clang0(t - 0.35, 610, 990, 26) * 0.25 : 0));
+  a = 0;
+  synth.track_skid = render(2.5, (t) => { a = a * 0.7 + noise() * 0.3; const k = Math.min(1, t * 20) * Math.max(0, 1 - t / 2.1); return (a * 0.7 + Math.sin(TAU * (1300 - 400 * t) * t) * 0.08) * k + (t > 2 ? clang0(t - 2, 140, 260, 10) * 0.7 : 0); });
+  synth.heavy_tracks = trackLoop(10, 620, 0.35, 2400);
+  synth.light_tracks = trackLoop(16, 1100, 0.3, 3400);
   synth.turret_traverse = render(L, (t) => Math.sin(TAU * cyc(410) * t) * 0.18 + Math.sin(TAU * cyc(820) * t) * 0.08 + Math.sin(TAU * cyc(1230) * t) * 0.04 + noise() * 0.05);
   a = 0;
   synth.interior_hum = render(L, (t) => { a = a * 0.97 + noise() * 0.03; return Math.sin(TAU * 120 * t) * 0.12 + Math.sin(TAU * 240 * t) * 0.05 + a * 1.4; });
@@ -562,8 +589,9 @@ export function freshLoops() {
 export const hasRecording = (id) => !!recs[id];
 
 // ---- loops -------------------------------------------------------------------------------------
-const engineState = {};
-const LOOP_IDS = ['turbine_idle', 'turbine_drive', 'turbine_rough', 'turbine_wrecked', 'turbine_strain', 'tracks', 'turret_traverse', 'interior_hum', 'wind', 'rain'];
+const engineState = {}, trackState = {};
+const TRACK_LOOPS = ['tracks', 'tracks_crawl', 'tracks_fast', 'tracks_hard', 'tracks_soft', 'tracks_pivot', 'track_loose'];
+const LOOP_IDS = ['turbine_idle', 'turbine_drive', 'turbine_rough', 'turbine_wrecked', 'turbine_strain', ...TRACK_LOOPS, 'turret_traverse', 'interior_hum', 'wind', 'rain'];
 function startLoop(id) {
   const gain = ctx.createGain(); gain.gain.value = 0;
   const filt = ctx.createBiquadFilter(); filt.type = 'lowpass'; filt.frequency.value = 18000;
@@ -601,16 +629,26 @@ export function mixLoops(m) {
   set('turbine_strain', lay.strain * loud * 0.8, 0.95 + m.rpm * 0.2);
   // and the one-shots: spooling up or down, a gear change, a surge
   if (m.events !== false) for (const id of engineEvents(engineState, m, t)) play(id, { vol: (inside ? 0.5 : 0.85) * (id === 'transmission_shift' ? 0.6 : 1), cut: inside ? 2200 : undefined });
-  // tracks: louder and faster with speed
+  // the tracks (tracksound.js): a crawl's creak, a cruise's clatter, the roar at full speed, the
+  // ground under them, a pivot turn's squeal, a damaged track slapping; and the slack running out
+  // as it moves off, a grinding skid on a hard stop
   const sp = Math.min(1, Math.abs(m.speed) / 15);
-  set('tracks', Math.min(1, sp * 3) * (0.35 + sp * 0.5) * (inside ? 0.7 : 1), 0.4 + sp * 1.3);
+  const tr = trackLayers(m), tv = inside ? 0.7 : 1;
+  set('tracks_crawl', tr.slow * 0.55 * tv, 0.85 + tr.rate * 0.2);
+  set('tracks', tr.mid * 0.75 * tv, tr.rate);
+  set('tracks_fast', tr.fast * 0.8 * tv, 0.8 + tr.rate * 0.25);
+  set('tracks_hard', tr.hard * 0.45 * tv, tr.rate);
+  set('tracks_soft', tr.soft * 0.45 * tv, 0.8 + tr.rate * 0.25);
+  set('tracks_pivot', tr.pivot * 0.6 * tv, 0.9 + tr.pivot * 0.2);
+  set('track_loose', tr.loose * 0.7 * tv, tr.rate);
+  if (m.events !== false) for (const id of trackEvents(trackState, m, m.dt || 1 / 60)) play(id, { vol: inside ? 0.5 : 0.8, cut: inside ? 2200 : undefined });
   set('turret_traverse', Math.min(1, m.slew / 0.5) * (inside ? 0.45 : 0.1), 0.8 + Math.min(1, m.slew) * 0.4);
   set('interior_hum', inside * 0.22, 1);
   set('wind', (m.open ? 0.25 : 0.05) * (1 - inside * 0.7) + sp * 0.1 + (m.snowy ? 0.2 : 0), 1);
   set('rain', (m.rain || 0) * (inside ? 0.3 : 0.7), 1);
   loops.rain.filt.frequency.setTargetAtTime(inside ? 1800 : 16000, t, 0.1);
   // the hull muffles the outside
-  for (const id of ['turbine_idle', 'turbine_drive', 'turbine_rough', 'turbine_wrecked', 'turbine_strain', 'tracks']) loops[id].filt.frequency.setTargetAtTime(inside ? 2200 : 16000, t, 0.1);
+  for (const id of ['turbine_idle', 'turbine_drive', 'turbine_rough', 'turbine_wrecked', 'turbine_strain', ...TRACK_LOOPS]) loops[id].filt.frequency.setTargetAtTime(inside ? 2200 : 16000, t, 0.1);
   function set(id, g, rate) {
     const L = loops[id];
     L.gain.gain.setTargetAtTime(g, t, k);
@@ -622,7 +660,7 @@ export function mixLoops(m) {
 // One voice for each of the nearest few vehicles (enginesound.js picks them): its idle and drive loops
 // crossfaded by its load, quieter and duller with distance and through the hull.
 const others = new Map();
-function otherVoice(eng) {
+function otherVoice(eng, tracks) {
   const filt = ctx.createBiquadFilter(); filt.type = 'lowpass'; filt.frequency.value = 8000;
   filt.connect(master);
   const loop = (id) => {
@@ -631,7 +669,7 @@ function otherVoice(eng) {
     src.connect(gain); src.start(0, Math.random() * src.buffer.duration);
     return { gain, src };
   };
-  return { filt, idle: loop(eng.idle), drive: loop(eng.drive), ev: {}, dop: 1 };
+  return { filt, idle: loop(eng.idle), drive: loop(eng.drive), tracks: tracks ? loop(tracks) : null, ev: {}, dop: 1 };
 }
 /** Mix the other vehicles' engines (call every frame): list from otherEngines(); [] to silence them. */
 export function mixOthers(list, inside) {
@@ -640,7 +678,7 @@ export function mixOthers(list, inside) {
   for (const { u, d, eng } of list) {
     keep.add(u.id);
     let o = others.get(u.id);
-    if (!o) { o = otherVoice(eng); others.set(u.id, o); }
+    if (!o) { o = otherVoice(eng, OTHER_TRACKS[u.kind]); others.set(u.id, o); }
     const st = u.st, rpm = u.rpm ?? Math.max(st.rpm || 0, Math.min(1, Math.abs(st.speed || 0) * 1.5 / ((u.spec && u.spec.vmax) || 18)));
     const ref = eng.ref || 25, vol = loudness(eng, d) * (inside ? 0.45 : 1);
     o.idle.gain.gain.setTargetAtTime(vol * (1 - rpm * 0.8) * 0.55, t, 0.15);
@@ -653,6 +691,12 @@ export function mixOthers(list, inside) {
     o.lastD = d; o.lastT = t;
     o.idle.src.playbackRate.setTargetAtTime(eng.rate * o.dop * (0.92 + rpm * 0.15), t, 0.15);
     o.drive.src.playbackRate.setTargetAtTime(eng.rate * o.dop * (0.85 + rpm * 0.3), t, 0.15);
+    // a tracked vehicle's tracks: with its speed, and as it pivots
+    if (o.tracks) {
+      const k = otherTrack(st.speed, st.yawRate);
+      o.tracks.gain.gain.setTargetAtTime(vol * k.gain * 0.6, t, 0.15);
+      o.tracks.src.playbackRate.setTargetAtTime(k.rate, t, 0.15);
+    }
     o.filt.frequency.setTargetAtTime(Math.min(inside ? 2200 : 16000, d > 60 ? Math.max(700, 14000 - d * 28) : 16000), t, 0.2);
     for (const id of engineEvents(o.ev, { running: true, rpm, speed: st.speed }, t)) {
       const at = { x: st.x, y: st.y, z: st.z };
@@ -662,7 +706,7 @@ export function mixOthers(list, inside) {
   }
   for (const [k, o] of others) {
     if (keep.has(k)) continue;
-    for (const L of [o.idle, o.drive]) { L.gain.gain.setTargetAtTime(0, t, 0.12); try { L.src.stop(t + 0.7); } catch { /* already stopped */ } }
+    for (const L of [o.idle, o.drive, o.tracks]) { if (!L) continue; L.gain.gain.setTargetAtTime(0, t, 0.12); try { L.src.stop(t + 0.7); } catch { /* already stopped */ } }
     setTimeout(() => { try { o.filt.disconnect(); } catch { /* gone */ } }, 900);
     others.delete(k);
   }
