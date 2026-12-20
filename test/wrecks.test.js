@@ -64,3 +64,18 @@ describe('pieces made in code', () => {
     expect(b.max.y - b.min.y).toBeCloseTo(1, 1);
   });
 });
+
+describe('a helicopter shot down', () => {
+  it('wrecks without a hull of its own: the fire burns on its body', async () => {
+    const THREE = await import('three');
+    const { wreckFx } = await import('../src/wrecks.js');
+    const root = new THREE.Group(), turret = new THREE.Group(); root.add(turret);
+    const u = { kind: 'hind', spec: { length: 17, width: 2 }, model: { root, turret, meshes: [] }, st: { x: 0, y: 30, z: 0 } };
+    for (const kind of ['catastrophic', 'burnout', 'knocked']) {
+      const burns = [];
+      const g = { effects: { explosion() {}, burn: (o) => burns.push(o), mark() {}, scar() {}, pending: [] }, world: { scene: new THREE.Scene() }, tossed: [] };
+      expect(() => wreckFx(g, u, kind, new THREE.Vector3(0, 30, 0))).not.toThrow();
+      expect(burns[0]).toBe(root);
+    }
+  });
+});

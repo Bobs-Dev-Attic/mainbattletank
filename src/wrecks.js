@@ -133,10 +133,11 @@ function tearWheel(model, i, P, scene, loose, r, w, kick) {
 export function wreckFx(g, u, kind, P) {
   const heavy = u.kind === 'enemyTank' || u.kind === 'abrams' || u.kind === 'ifv';
   const F = killFx(kind, heavy), fx = g.effects, scene = g.world.scene, model = u.model;
+  const body = model.hull || model.root; // (a helicopter is one body, with no hull of its own)
   const tint = u.kind === 'abrams' ? rgb('#b49c6c') : u.kind === 'enemyTank' || u.kind === 'ifv' ? rgb('#56603f') : rgb('#8a8070');
   fx.explosion(P, F.blast, { color: tint, secondary: F.secondary, smoulder: kind === 'knocked' ? 20 : 60 });
   // the fire: long and hard, or a few flames that die down to a long smoulder
-  fx.burn(kind === 'blowout' ? model.turret : model.hull, F.fire, F.fireSize, F.after);
+  fx.burn(kind === 'blowout' && model.turret ? model.turret : body, F.fire, F.fireSize, F.after);
   if (kind === 'blowout') {
     // the panels blow and the rounds vent up out of the bustle in a roaring jet
     const vent = new THREE.Object3D();
@@ -157,7 +158,7 @@ export function wreckFx(g, u, kind, P) {
   const loose = g.tossed;
   // pieces knocked off the vehicle itself: stowage, skirts, lights; doors from round the cab
   for (let k = 0; k < F.pieces; k++) knockOff(model, P, 3 + F.blast * 2, scene, loose, 1 + F.blast * 1.5);
-  if (F.doors) {
+  if (F.doors && model.hull) {
     const L = (u.spec.length || 5) / 2, Wd = (u.spec.width || 2.4) / 2;
     for (let k = 0; k < F.doors; k++) {
       const side = k % 2 ? 1 : -1;
