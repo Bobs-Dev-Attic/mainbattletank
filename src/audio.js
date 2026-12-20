@@ -5,7 +5,7 @@
 // one-shots are placed in the world: they fall off with distance, lose their top end far away,
 // and arrive late (sound travels 343 m/s, so a distant tank's shot is seen before it's heard).
 import { SOUNDS, recordingsFor } from './sounds.js';
-import { engineLayers, engineEvents, loudness } from './enginesound.js';
+import { engineLayers, engineEvents, loudness, pedalMix } from './enginesound.js';
 import { trackLayers, trackEvents, OTHER_TRACKS, otherTrack } from './tracksound.js';
 
 /* global __SFX_FILES__ */
@@ -108,6 +108,10 @@ function makeSynth() {
   synth.drone_buzz = render(L, (t) => Math.sin(TAU * cyc(186) * t) * 0.1 + Math.sin(TAU * cyc(191) * t) * 0.1 + Math.sin(TAU * cyc(372) * t) * 0.06 + Math.sin(TAU * cyc(381) * t) * 0.05 + noise() * 0.03);
   a = 0;
   synth.spotter_plane = render(L, (t) => { a = a * 0.95 + noise() * 0.05; const ph = (t * cyc(42)) % 1; return Math.exp(-ph * 6) * Math.sin(TAU * cyc(84) * t) * 0.2 * (0.8 + 0.2 * Math.sin(TAU * 0.5 * t)) + a * 0.8; });
+  // a bicycle: the chain's fine whirr and the pedal stroke's pulse; the freewheel's pawls ticking
+  a = 0;
+  synth.bike_chain = render(L, (t) => { a = a * 0.7 + noise() * 0.3; const ph = (t * cyc(1.5)) % 1; return a * 0.12 * (0.7 + 0.3 * Math.sin(TAU * cyc(3) * t)) + Math.sin(TAU * cyc(1400) * t) * 0.015 + Math.exp(-ph * 30) * noise() * 0.08; });
+  synth.bike_freewheel = render(1, (t) => { const ph = (t * 24) % 1; return Math.exp(-ph * 60) * (Math.sin(TAU * 3800 * ph) * 0.35 + noise() * 0.25); });
   synth.turret_traverse = render(L, (t) => Math.sin(TAU * cyc(410) * t) * 0.18 + Math.sin(TAU * cyc(820) * t) * 0.08 + Math.sin(TAU * cyc(1230) * t) * 0.04 + noise() * 0.05);
   a = 0;
   synth.interior_hum = render(L, (t) => { a = a * 0.97 + noise() * 0.03; return Math.sin(TAU * 120 * t) * 0.12 + Math.sin(TAU * 240 * t) * 0.05 + a * 1.4; });
@@ -673,9 +677,10 @@ export function mixLoops(m) {
   if (m.events !== false) for (const id of trackEvents(trackState, m, m.dt || 1 / 60)) play(id, { vol: inside ? 0.5 : 0.8, cut: inside ? 2200 : undefined });
   set('turret_traverse', Math.min(1, m.slew / 0.5) * (inside ? 0.45 : 0.1), 0.8 + Math.min(1, m.slew) * 0.4);
   set('interior_hum', inside * 0.22, 1);
-  set('wind', (m.open ? 0.25 : 0.05) * (1 - inside * 0.7) + sp * 0.1 + (m.snowy ? 0.2 : 0), 1);
+  set('wind', ((m.open ? 0.25 : 0.05) + sp * 0.1 + (m.snowy ? 0.2 : 0)) * (1 - inside * 0.7), 1);
   set('rain', (m.rain || 0) * (inside ? 0.3 : 0.7), 1);
   loops.rain.filt.frequency.setTargetAtTime(inside ? 1800 : 16000, t, 0.1);
+  loops.wind.filt.frequency.setTargetAtTime(inside ? 1800 : 16000, t, 0.1);
   // the hull muffles the outside
   for (const id of ['turbine_idle', 'turbine_drive', 'turbine_rough', 'turbine_wrecked', 'turbine_strain', ...TRACK_LOOPS]) loops[id].filt.frequency.setTargetAtTime(inside ? 2200 : 16000, t, 0.1);
   function set(id, g, rate) {
@@ -708,9 +713,10 @@ export function mixOthers(list, inside) {
     keep.add(u.id);
     let o = others.get(u.id);
     if (!o) { o = otherVoice(eng, OTHER_TRACKS[u.kind]); others.set(u.id, o); }
-    const st = u.st, rpm = u.rpm ?? Math.max(st.rpm || 0, Math.min(1, Math.abs(st.speed || 0) * 1.5 / ((u.spec && u.spec.vmax) || 18)));
-    const ref = eng.ref || 25, vol = loudness(eng, d) * (inside ? 0.45 : 1);
-    o.idle.gain.gain.setTargetAtTime(vol * (1 - rpm * 0.8) * 0.55, t, 0.15);
+    const st = u.st, bike = eng.pedal ? pedalMix(st.speed, st.accel, u.spec && u.spec.vmax) : null;
+    const rpm = bike ? bike.rpm : u.rpm ?? Math.max(st.rpm || 0, Math.min(1, Math.abs(st.speed || 0) * 1.5 / ((u.spec && u.spec.vmax) || 18)));
+    const ref = eng.ref || 25, vol = loudness(eng, d) * (inside ? 0.45 : 1) * (bike ? bike.gain : 1);
+    o.idle.gain.gain.setTargetAtTime(vol * (bike ? 1 - rpm : (1 - rpm * 0.8) * 0.55), t, 0.15);
     o.drive.gain.gain.setTargetAtTime(vol * rpm * 0.85, t, 0.15);
     // something fast (a jet) rises in pitch coming in and falls going away
     if (eng.doppler && o.lastT !== undefined && t > o.lastT) {
@@ -718,8 +724,8 @@ export function mixOthers(list, inside) {
       o.dop += (Math.max(0.7, Math.min(1.5, 343 / (343 + vr))) - o.dop) * Math.min(1, (t - o.lastT) * 4);
     }
     o.lastD = d; o.lastT = t;
-    o.idle.src.playbackRate.setTargetAtTime(eng.rate * o.dop * (0.92 + rpm * 0.15), t, 0.15);
-    o.drive.src.playbackRate.setTargetAtTime(eng.rate * o.dop * (0.85 + rpm * 0.3), t, 0.15);
+    o.idle.src.playbackRate.setTargetAtTime(eng.rate * o.dop * (bike ? bike.rate : 0.92 + rpm * 0.15), t, 0.15);
+    o.drive.src.playbackRate.setTargetAtTime(eng.rate * o.dop * (bike ? bike.rate : 0.85 + rpm * 0.3), t, 0.15);
     // a tracked vehicle's tracks (a cart's wheels): with its speed, and as it turns
     if (o.tracks) {
       const k = otherTrack(st.speed, st.yawRate, u.spec && u.spec.vmax);
@@ -741,9 +747,30 @@ export function mixOthers(list, inside) {
   }
 }
 
+/** The mix as it stands (for checks): each loop's volume and cut-off, and each other vehicle's
+ *  voices' volumes and cut-off. */
+export function mixLevels() {
+  const L = {}, O = {};
+  for (const [id, l] of Object.entries(loops)) L[id] = { vol: l.gain.gain.value, cut: l.filt.frequency.value };
+  for (const [k, o] of others) O[k] = { vol: o.idle.gain.gain.value + o.drive.gain.gain.value + (o.tracks ? o.tracks.gain.gain.value : 0), cut: o.filt.frequency.value };
+  return { loops: L, others: O };
+}
+
 // ---- one-shots ---------------------------------------------------------------------------------
 /** How the hull muffles a voice outside: lowpass cut-off (Hz) and volume. */
 export const HULL_VOICE = { cut: 550, vol: 0.4 };
+/** ... and how it muffles and quietens everything else outside (but not what's on the tank itself,
+ *  within `near` m: a round striking the armour rings loud inside). */
+export const HULL = { near: 6, cut: 3500, vol: 0.55 };
+
+/** What the hull does to a sound d m from a crew member inside: { vol (× its volume), cut (lowpass
+ *  Hz) }. civ: a person's voice. Outside the tank (or the hatch open) nothing: { vol 1, cut ∞ }. */
+export function throughHull(d, inside, civ) {
+  if (!inside) return { vol: 1, cut: Infinity };
+  if (civ) return { vol: HULL_VOICE.vol, cut: HULL_VOICE.cut };
+  if (d < HULL.near) return { vol: 1, cut: HULL.cut };
+  return { vol: HULL.vol, cut: HULL.cut };
+}
 
 export function setListener(x, y, z, inside) { lis.x = x; lis.y = y; lis.z = z; lis.inside = inside; }
 
@@ -764,10 +791,10 @@ export function play(id, o = {}) {
     if (vol < 0.01) return;
     if (!o.near && d > 80) delay = d / 343;
     cut = Math.min(cut, d > 200 ? Math.max(900, 14000 - d * 9) : 20000);
-    if (lis.inside) cut = Math.min(cut, 3500);
-    // people outside, heard through the armour: a dull murmur, the words lost (out of the hatch
-    // or in the outside view they're clear)
-    if (lis.inside && META[id] && META[id].civ) { cut = Math.min(cut, HULL_VOICE.cut); vol *= HULL_VOICE.vol; }
+    // heard from inside the tank: everything outside duller and quieter; people a murmur, the
+    // words lost (out of the hatch or in the outside view they're clear)
+    const H = throughHull(d, lis.inside, META[id] && META[id].civ);
+    cut = Math.min(cut, H.cut); vol *= H.vol;
   }
   if (o.cut) cut = Math.min(cut, o.cut);
   const s = ctx.createBufferSource();

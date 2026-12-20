@@ -72,6 +72,9 @@ export const OTHER_ENGINES = {
   boxtruck: { ...LORRY, rate: 1.08, vol: 0.75, range: 300 },
   semi: { ...LORRY, rate: 0.9, vol: 0.9, range: 350 },
   motorcycle: { idle: 'moto_idle', drive: 'moto_drive', rev: 'moto_rev', rate: 1, vol: 0.45, range: 200 },
+  // a bicycle: the chain whirring over the sprockets as it's pedalled, the freewheel ticking as it
+  // coasts (pedal: pedalMix decides which, and it's silent standing)
+  bicycle: { idle: 'bike_freewheel', drive: 'bike_chain', pedal: true, rate: 1, vol: 0.3, range: 60, ref: 6 },
   // the horse-drawn: a horse standing (a snort, a stamp, the harness jingling) and its hooves on
   // the move, a snort as it starts off (the cart's creaking wheels: tracksound.js's running gear)
   horsecart: { idle: 'horse_idle', drive: 'hooves', rev: 'horse_snort', rate: 1, vol: 0.4, range: 120, ref: 12 },
@@ -110,6 +113,7 @@ export function otherEngines(units, player, at, max = OTHER_MAX, range = OTHER_R
   for (const u of units) {
     const eng = OTHER_ENGINES[u.kind];
     if (!eng || u === player || !u.alive || u.disabled || !u.st || u.st.stall > 0) continue;
+    if (eng.pedal && Math.abs(u.st.speed || 0) < 0.1) continue; // a bicycle standing: nothing to hear
     const dy = at.y === undefined || u.st.y === undefined ? 0 : u.st.y - at.y;
     const d = Math.hypot(u.st.x - at.x, dy, u.st.z - at.z);
     if (d < Math.min(range, eng.range)) out.push({ u, d, eng, loud: loudness(eng, d) });
@@ -166,4 +170,12 @@ function follow(obj, kind, p, flying) {
   e.t = now; e.st.x = p.x; e.st.y = p.y; e.st.z = p.z;
   e.rpm = heliLoad(flying, e.st.speed);
   return e;
+}
+
+/** A bicycle's sound: silent standing; pedalled (the chain) while it holds or gains speed, coasting
+ *  (the freewheel ticking) as it slows; both quicker the faster it goes. Returns { gain 0..1, rpm
+ *  (0 coasting, 1 pedalling: the mix's idle/drive crossfade), rate }. */
+export function pedalMix(speed, accel, vmax = 6.5) {
+  const v = Math.abs(speed || 0);
+  return { gain: Math.min(1, v / 0.8), rpm: (accel || 0) * Math.sign(speed || 1) < -0.15 ? 0 : 1, rate: 0.55 + Math.min(1.3, v / vmax) * 0.75 };
 }

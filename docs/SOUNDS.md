@@ -4,7 +4,7 @@ Every sound in the game is synthesized as a placeholder until a recording replac
 one, put a file named after its id in `public/sfx/`: `main_gun.mp3` (or `.ogg`, `.wav`, `.flac`,
 `.m4a`). For variety, give several takes as `main_gun_01.mp3`, `main_gun_02.mp3`…: each time the
 sound plays, one is picked at random. Rebuild (or restart `npm run dev`) and the game uses them;
-the menu says how many of the 729 sounds are recordings.
+the menu says how many of the 731 sounds are recordings.
 
 Making them in ComfyUI: the prompts below are starting points for a text-to-audio model (Stable
 Audio Open, for instance). Tips:
@@ -407,6 +407,8 @@ is still what plays for the old use, but the new weapon only sounds like it unti
 | `dust_devil` | 0.38.1 | nothing | ✅ recorded |
 | `barrier_hit` | 0.38.1 | `crush` | ✅ recorded |
 | `repair_work` | 0.38.1 | nothing | ✅ recorded |
+| `bike_freewheel` | 0.115.1 | nothing | needs a recording |
+| `bike_chain` | 0.115.1 | nothing | needs a recording |
 | `spotter_plane` | 0.115.0 | nothing | needs a recording |
 | `drone_buzz` | 0.115.0 | nothing | needs a recording |
 | `cart_creak` | 0.115.0 | nothing | needs a recording |
@@ -860,6 +862,8 @@ is still what plays for the old use, but the new weapon only sounds like it unti
 | `cart_creak` | loop | 8 s | placeholder | an old wooden farm cart rolling along a rough dirt road: wooden wheels creaking and groaning, a dry axle squeaking, boards rattling, iron tyres crunching on stones, no horse, close, outdoors, seamless loop |
 | `drone_buzz` | loop | 8 s | placeholder | a large military quadcopter drone hovering and circling about 100 metres overhead: a steady high-pitched electric buzz and whine of four propellers, slowly wavering, heard from the ground, outdoors, no doppler, seamless loop |
 | `spotter_plane` | loop | 8 s | placeholder | a small single-engine propeller spotter plane circling high overhead, about 300 metres up: a distant droning buzz of a piston engine and propeller, slowly wavering as it banks, heard from the ground, outdoors, no doppler, seamless loop |
+| `bike_chain` | loop | 6 s | placeholder | an old steel bicycle being pedalled along a dirt street about 5 metres away: the chain whirring and clicking over the sprockets, the pedal stroke creaking rhythmically, tyres crunching softly on grit, outdoors, no doppler, seamless loop |
+| `bike_freewheel` | loop | 4 s | placeholder | a bicycle coasting without pedalling about 5 metres away: the rear freewheel hub ticking fast and evenly, a light tyre hiss, outdoors, no doppler, seamless loop |
 | `repair_work` | one-shot | 2 s | ✅ repair_work_01.mp3, repair_work_02.mp3, repair_work_03.mp3, repair_work_04.mp3, repair_work_05.mp3 | two soldiers repairing a tank in the field: a hammer ringing on steel, a wrench ratcheting, a short burst of cutting torch hiss, grunts of effort, outdoors |
 | `barrier_hit` | one-shot | 1.5 s | ✅ barrier_hit_01.mp3, barrier_hit_02.mp3, barrier_hit_03.mp3, barrier_hit_04.mp3, barrier_hit_05.mp3 | a heavy tank running into a concrete anti-tank barrier: a deep dull concrete thud, steel hull groan, a scrape and a shower of gravel, close |
 | `dust_devil` | one-shot | 8 s | ✅ dust_devil_01.mp3, dust_devil_02.mp3, dust_devil_03.mp3, dust_devil_04.mp3, dust_devil_05.mp3 | a dust devil passing in a desert: a rising and falling hollow whirl of wind with hissing sand and the rattle of small debris, outdoors, no voices |

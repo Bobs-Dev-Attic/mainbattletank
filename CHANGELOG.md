@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.115.1
+- **Bicycles** can be heard now: the chain whirring as they're pedalled, and the freewheel
+  ticking as they coast, faster the quicker they go. A parked bike is silent.
+- **Inside the tank, the outside is quieter.** Explosions, gunfire, impacts, animals and
+  everything else outside used to be muffled inside the hull but just as loud. They're now
+  quieter too, as engines and voices already were. A round striking your own armour still rings
+  loud inside. The wind from driving fast or snow is also quieter inside now.
+
 ## 0.115.0
 **Hooves, creaking carts and the drone overhead.**
 - **Horse carts and wagons** now sound like what they are: hooves clip-clopping as they go, a
