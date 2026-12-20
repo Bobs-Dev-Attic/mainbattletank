@@ -4,6 +4,7 @@
 // and falls); compound walls are buildings too, drawn all together as one instanced mesh.
 import * as THREE from 'three';
 import { Parts, PAINT, box, cyl, profile } from './geom.js';
+import { kept } from './landmarks.js';
 import { groundHeight, gridHeight, FLATS, LAKES, riverX, streamPaths, riverLevel, RIVER_HALF, bridges, deckAt, bridgeArches, PARAPET } from './terrain.js';
 
 // Instanced buildings (a city's houses and walls): unit-sized shapes, each instance scaled to its
@@ -102,6 +103,7 @@ export function buildCity(ctx) {
       const lx = ox * LOT / 2, lz = oz * LOT / 2;
       const cx = bx + lx * c + lz * s, cz = bz - lx * s + lz * c;
       if (roadDist(cx, cz) < 13) continue;
+      if (ctx.kept && kept(ctx.kept, cx, cz, LOT / 2)) continue; // (a stadium, an office block, the car park)
       if (rnd() < 0.04) { ctx.lots.push({ x: cx, z: cz }); continue; }
       const w = 9 + rnd() * 5, d = 8 + rnd() * 5;
       const hx = -ox * (LOT - w) / 2 * rnd(), hz = -oz * (LOT - d) / 2 * rnd();
