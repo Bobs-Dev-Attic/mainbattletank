@@ -77,10 +77,10 @@ describe('the other tanks\' engines', () => {
 
 describe('the trucks\' and technicals\' engines', () => {
   const car = (id, kind, x, o = {}) => ({ id, kind, alive: true, st: { x, z: 0, speed: 10 }, ...o });
-  it('technicals, pickups, Humvees and lorries have engines; bikes and carts do not', () => {
+  it('technicals, pickups, Humvees, lorries and motorbikes have engines; bicycles and carts do not', () => {
     const units = [car(1, 'truck', 20), car(2, 'pickup', 30), car(3, 'humvee', 40), car(4, 'boxtruck', 50), car(5, 'semi', 60), car(6, 'bicycle', 5), car(7, 'horsecart', 6), car(8, 'motorcycle', 7)];
     const got = otherEngines(units, null, { x: 0, z: 0 }).map((o) => o.u.kind);
-    expect(got.sort()).toEqual(['boxtruck', 'humvee', 'pickup', 'semi', 'truck']);
+    expect(got.sort()).toEqual(['boxtruck', 'humvee', 'motorcycle', 'pickup', 'semi', 'truck']);
   });
   it('a car is heard less far than a tank, and a tank wins a place over a nearer car', () => {
     expect(otherEngines([car(1, 'pickup', 300)], null, { x: 0, z: 0 })).toHaveLength(0);

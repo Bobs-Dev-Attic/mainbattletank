@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.109.1
+- **Motorbikes have engines too:** the buzzing two-stroke of a small motorbike, popping as it
+  idles, rasping along the street and snarling as it pulls away. You still hear the drive-by
+  whine as one passes you close.
+
 ## 0.109.0
 **Trucks and technicals have engines too.** The wheeled vehicles around you are now heard as well
 as the tanks:

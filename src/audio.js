@@ -175,6 +175,15 @@ function makeSynth() {
     });
   };
   synth.technical_rev = rev(2, 30, 95, 0.6);
+  // a motorbike's two-stroke: a buzzing square-ish pulse, nasal and thin
+  const twoStroke = (f, k1, grit) => {
+    let n1 = 0;
+    return (t) => { n1 = n1 * k1 + noise() * (1 - k1); const ph = (t * cyc(f)) % 1; return (ph < 0.35 ? 0.16 : -0.08) * (0.8 + 0.2 * Math.sin(TAU * 1.5 * t)) + Math.sin(TAU * cyc(f * 2) * t) * 0.05 + n1 * grit; };
+  };
+  synth.moto_idle = render(L, twoStroke(22, 0.6, 0.2));
+  synth.moto_drive = render(L, twoStroke(110, 0.4, 0.25));
+  synth.moto_rev = rev(2, 40, 160, 0.4);
+
   synth.humvee_rev = rev(2, 22, 60, 0.75);
   synth.truck_diesel_rev = rev(3, 16, 42, 0.85);
   a = 0;
