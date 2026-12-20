@@ -16,6 +16,7 @@ import { markLife } from './ground.js';
 import { throwVelocity } from './thrown.js';
 import { footPath, clearWalk, awayFrom, dangerAt } from './footpath.js';
 import { shockEffect } from './shockwave.js';
+import { duckFor } from './gunfire.js';
 
 const rnd = Math.random;
 const TAU = Math.PI * 2, HALF_PI = Math.PI / 2;
@@ -86,6 +87,12 @@ export function poseFor(state, o, out) {
     case 'surrender': // kneeling, upright, both hands high
       set(KNEEL);
       add('spX', -0.05); add('hdX', 0.1 + Math.sin(t * 0.6 + sd[0] * 6) * 0.05); add('hdY', Math.sin(t * 0.4 + sd[1] * 5) * 0.2);
+      break;
+    case 'duck': // rounds cracking past: a half-crouch, head tucked, hands (or the rifle) up over it
+      set(o.unarmed ? {} : LOW_READY);
+      add('lift', -0.22); add('thLX', -0.75); add('shLX', 0.8); add('thRX', -0.6); add('shRX', 0.7);
+      add('spX', 0.7); add('hdX', 0.35); add('hdY', Math.sin(t * 1.3 + sd[2] * 5) * 0.1);
+      if (o.unarmed) { out[K.uaLX] = -2.4; out[K.uaRX] = -2.4; out[K.faLX] = -1.9; out[K.faRX] = -1.9; out[K.uaLZ] = -0.35; out[K.uaRZ] = 0.35; }
       break;
     case 'cower': // a civilian caught in it: squatting low, curled over, hands over the head
       set(KNEEL);
@@ -359,6 +366,10 @@ const SPEED = { walk: 1.45, run: 5.2, crouchRun: 3.4, crawl: 0.55, woundedCrawl:
 const STRIDE = { walk: 1.45, run: 2.7, crouchRun: 2.0, crawl: 0.75, woundedCrawl: 0.6 };
 const LYING = new Set(['prone', 'proneHide', 'crawl', 'woundedCrawl', 'woundedLie', 'woundedSit', 'down', 'dead', 'dive']);
 const BREAKABLE = new Set(['engage', 'incover', 'tocover', 'prone']); // a soldier's modes he can break and run from
+const DUCKED = new Set([...LYING, 'crouch', 'cower', 'kneelAim', 'surrender', 'climb', 'thrown', 'buckle']); // low already: no ducking
+const DUCK = new Float32Array(NK);
+const DUCK_ALL = POSE_KEYS.map((k, i) => i).filter((i) => i !== K.pitch && i !== K.roll);
+const DUCK_UPPER = ['spX', 'hdX', 'hdY', 'gunX', 'gunY', 'gunZ', 'uaLX', 'uaLZ', 'faLX', 'uaRX', 'uaRZ', 'faRX'].map((k) => K[k]);
 const FRIGHT = new Set(['flee', 'hide', 'drop', 'wounded', 'down']); // a civilian's modes once frightened
 const LIMB_BONE = { armL: 'uaL', armR: 'uaR', legL: 'thL', legR: 'thR' };
 const BLOOD = new THREE.Color('#3e0d09');
@@ -398,7 +409,7 @@ export class Soldier {
     this.pose = new Float32Array(NK); this.from = new Float32Array(NK); this.goal = new Float32Array(NK);
     this.blend = 1; this.blendDur = 0.25; this.curve = 0;
     this.supp = 0; this.calm = 0; this.cover = null; this.expose = false; this.exposeT = 0;
-    this.wound = null; this.lost = new Set(); this.air = null; this.lie = HALF_PI; this.flinch = 0;
+    this.wound = null; this.lost = new Set(); this.air = null; this.lie = HALF_PI; this.flinch = 0; this.duck = 0;
     this.deadT = 0; this.diedAt = -1e9; this.downT = 0; this.stained = false; this.sink = 0;
     this.jumpCd = 0; this.aimPitch = 0; this.moving = false; this.detour = 0; this.detourT = 0;
     this.cx = x; this.cy = this.y + 1; this.cz = z; this.ex = x; this.ey = this.y + 1.55; this.ez = z;
@@ -1457,6 +1468,7 @@ export class Soldier {
     this.supp = Math.min(8, this.supp + amount);
     if (fx !== undefined && !this.target) this.threat = { x: fx, z: fz };
     if (amount > 0.3) this.flinch = Math.max(this.flinch, Math.min(1, amount));
+    this.duck = Math.max(this.duck || 0, duckFor(amount, this.civ));
     if (this.civ && amount > 1.2) this.game.civVoice(this, 'gasp');
   }
 
@@ -1698,6 +1710,17 @@ export class Soldier {
     const P = this.pose, F = this.from, G = this.goal;
     for (let i = 0; i < NK; i++) P[i] = F[i] + (G[i] - F[i]) * w;
     if (this.air) { P[K.pitch] = this.air.pitch; P[K.roll] = this.air.roll; P[K.lift] = 0; }
+    // ducking from rounds cracking past: head and shoulders down, knees bent, hands up over the head
+    if (this.duck > 0) {
+      this.duck = Math.max(0, this.duck - dt * 1.6);
+      if (this.alive && !this.air && !DUCKED.has(this.state)) {
+        const w = smooth(Math.min(1, this.duck * 1.4));
+        poseFor('duck', o, DUCK);
+        // on the move only the head, shoulders and arms go down (the legs keep running)
+        const keys = this.state === 'stand' || this.state === 'aim' ? DUCK_ALL : DUCK_UPPER;
+        for (const i of keys) P[i] += (DUCK[i] - P[i]) * w;
+      }
+    }
     if (this.flinch > 0 && this.alive) {
       const f = this.flinch;
       P[K.spX] += f * 0.25 * Math.sin(this.t * 31); P[K.hdX] += f * 0.2; P[K.spZ] += f * 0.12 * Math.sin(this.t * 23);

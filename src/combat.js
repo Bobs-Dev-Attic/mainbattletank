@@ -9,6 +9,7 @@ import { groundHeight, groundNormal } from './terrain.js';
 import { play } from './audio.js';
 import { segSeg } from './infantry.js';
 import { hitBuildingSeg } from './world.js';
+import { crackReach, crackAmount } from './gunfire.js';
 
 const tracerColors = {};
 const tcol = (h) => (tracerColors[h] ||= new THREE.Color(h));
@@ -142,15 +143,15 @@ export class Combat {
     return best;
   }
 
-  /** Rounds cracking past soldiers within a few metres. */
+  /** Rounds cracking past people on foot within a few metres: they duck and get down (gunfire.js). */
   nearMiss(r, p0) {
     const g = this.game, p1 = r.p;
     const half = Math.hypot(p1.x - p0.x, p1.z - p0.z) / 2 + 4, mx = (p0.x + p1.x) / 2, mz = (p0.z + p1.z) / 2;
-    const reach = r.ammo.size >= 85 ? 7 : 3.5;
+    const size = r.ammo.size, reach = crackReach(size);
     for (const s of g.soldiers) {
-      if (!s.alive || s.side === r.side || Math.abs(s.cx - mx) > half || Math.abs(s.cz - mz) > half) continue;
+      if (!s.alive || s.side === r.side || Math.abs(s.cx - mx) > half + reach || Math.abs(s.cz - mz) > half + reach) continue;
       const d = segPointDist(p0, p1, s.cx, s.cy, s.cz);
-      if (d < reach) s.suppress((r.ammo.size >= 85 ? 1.5 : 0.35) * (1 - d / reach) + 0.1, r.o.x, r.o.z);
+      if (d < reach) s.suppress(crackAmount(size, d), r.o.x, r.o.z);
     }
   }
 
