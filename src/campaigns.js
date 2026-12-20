@@ -19,6 +19,7 @@ export const CAMPAIGNS = [
   { id: 'afghan', name: 'AFGHANISTAN · 1987', intro: 'The Hindu Kush, 1987. What if American armour had been there: the Soviet 40th Army\'s tanks and fighting vehicles in the valleys, and the Mi-24 Hind gunships hunting overhead. Shoot the helicopters down.', missions: ['af_valley', 'af_hind', 'af_pass', 'af_convoy', 'af_firebase'] },
   { id: 'night', name: 'NIGHT OPERATIONS', intro: 'After dark. Moonlight, gun flashes and fires are all there is to see by: the thermal and night sights, and the commander\'s illumination flares (FLARE, key X), are what you fight with. The roads still have traffic, with its lights on.', missions: ['no_patrol', 'no_raid', 'no_blackout'] },
   { id: 'support', name: 'SUPPORT OPERATIONS', intro: 'The tank is not always the point of the spear. Here it guards the people who are: a supply column on the highway, a rescue team in the city, the engineers who need an oil refinery whole, a foot patrol in the villages, the wounded crew of a tank waiting for a helicopter. Lose them and the mission is lost, however many of the enemy burn.', missions: ['sp_convoy', 'sp_rescue', 'sp_refinery', 'sp_patrol', 'sp_dustoff'] },
+  { id: 'ukraine', name: 'UKRAINE · NATO', intro: 'Ukraine, 2023–24: Ukrainian crews in American Abrams, through the minefields of the south and in the frozen tree lines of the east. Then a what-if on NATO\'s eastern flank: the war comes to the border. The battles are made up.', missions: ['ua_belt', 'ua_treeline', 'nato_border'] },
   { id: 'arms', name: 'COMBINED ARMS', intro: 'Each mission gives you one kind of fire support, and not much ammunition for the gun: lase the target from the commander\'s station and call it in.', missions: ['ca_steel', 'ca_thunder', 'ca_hawg', 'ca_ghost', 'ca_longbow'] },
 ];
 
@@ -1383,5 +1384,160 @@ export const CAMPAIGN_MISSIONS = {
       { x: g.lz.x, z: g.lz.z, r: 18, label: 'LZ', color: '#60ff90' },
     ],
     cue: (g) => (g.phase === 'reach' ? wpCue(g) : g.helo && g.helo.obj && g.phase !== 'load' ? { x: g.helo.p.x, y: g.helo.p.y + 4, z: g.helo.p.z, label: 'DUSTOFF' } : { x: g.lz.x, y: groundHeight(g.lz.x, g.lz.z) + 3, z: g.lz.z, label: 'LZ' }),
+  },
+
+  // ---- Ukraine · NATO ---------------------------------------------------------------------------
+  ua_belt: {
+    name: 'THROUGH THE BELT',
+    brief: 'Southern Ukraine, summer 2023. Your Ukrainian Abrams platoon leads the assault. The engineers have cleared one lane up the road through the mine belt, and the fields either side are sown thick. Stay in the lane, break the strongpoint at the crossroads, then take the village and hold it against the counterattack.',
+    theatre: 'balkans', station: 'gunner', recon: 'drone', support: true, lang: 'uk',
+    setup(g) {
+      platoon(g, 0, -1000, 0, 3);
+      g.addDepot(-60, -1060, 0);
+      g.squad.formation = 'column';
+      // the belt: the fields either side of the cleared lane up the road, and one across the
+      // bend ahead for anyone who strays from it
+      g.mines.field(60, -720, 42, 30); g.mines.field(-30, -690, 16, 10);
+      g.mines.field(70, -600, 34, 22); g.mines.field(-45, -560, 14, 8);
+      // the strongpoint at the crossroads: hulls down, turrets south, holding fire till we come
+      g.strong = [];
+      for (const [k, x, z] of [['enemyTank', -40, -330], ['ifv', 60, -350], ['enemyTank', 90, -300], ['truck', -80, -360]]) {
+        const u = enemy(g, k, x, z, null, Math.PI, k === 'truck' ? { variant: 'zu23' } : undefined);
+        u.holdFire = true; g.strong.push(u);
+      }
+      for (const [x, z] of [[-20, -360], [70, -330]]) g.strong.push(...squadOf(g, x, z, 5, 2, { outfit: 'soviet', mgs: 1 }));
+      for (const s of g.strong) s.holdFire = true;
+      // and in the village
+      const v = FLATS[0];
+      enemy(g, 'enemyTank', v.x + 70, v.z - 40, null, Math.PI);
+      enemy(g, 'ifv', v.x - 50, v.z - 60, null, Math.PI);
+      squadOf(g, v.x + 20, v.z - 30, 6, 2, { outfit: 'soviet', mgs: 1 });
+      roofGunmen(g, v.x, v.z, 110, 4, 0.5, 'soviet');
+      townsfolk(g, v.x, v.z, 100, 10, 0, 'civB');
+      dogs(g, v.x, v.z, 80, 1);
+      waypoints(g, [{ x: 10, z: -520, r: 45, label: 'END OF THE LANE' }]);
+      g.stage = 'lane';
+    },
+    intel: [{ x: 40, z: -660, label: 'THE MINE BELT', prio: 4 }],
+    update(g, dt) {
+      const dead = playerDead(g) || roeCheck(g, 6);
+      if (dead) return dead;
+      const P = g.player.st, v = FLATS[0];
+      if (!g.awake && (P.z > -620 || g.shots > 0 || g.time > 90)) { g.awake = true; for (const u of g.strong) u.holdFire = false; }
+      if (g.stage === 'lane' && wpStep(g)) { g.stage = 'strong'; radioCall(g, 'THROUGH THE BELT. STRONGPOINT AT THE CROSSROADS, AHEAD!', 'vo_ua_belt_through'); }
+      const strongLeft = g.strong.filter((u) => u.alive && !u.surrendered && !!u.st).length;
+      if (g.stage !== 'lane' && g.stage !== 'counter' && g.stage !== 'won' && strongLeft === 0 && !g.strongDone) {
+        g.strongDone = true; g.stage = 'village';
+        radioCall(g, 'CROSSROADS CLEAR! ON TO THE VILLAGE!', 'vo_ua_crossroads');
+        waypoints(g, [{ x: v.x, z: v.z, r: 80, label: 'THE VILLAGE' }]);
+      }
+      if (g.stage === 'village') {
+        const inVillage = g.units.filter((u) => u.side === 'red' && u.alive && !u.surrendered && dist(u.st, v) < 220).length;
+        if (dist(P, v) < 140 && inVillage === 0) {
+          g.stage = 'counter';
+          radioCall(g, 'VILLAGE IS OURS. DRONE SEES ARMOUR FROM THE NORTH, COUNTERATTACK! HOLD THE VILLAGE!', 'vo_ua_counter');
+          g.waveT = undefined; g.waveI = undefined; g.waveList = undefined;
+        }
+      }
+      if (g.stage === 'counter' && waves(g, [
+        { t: 20, kinds: ['enemyTank', 'enemyTank', 'ifv', 'ifv'], hinds: 1, from: { x: -60, z: 1000 }, to: { x: v.x + 40, z: v.z + 60 }, squads: [{ x: -80, z: 760, outfit: 'soviet', n: 6, rpgs: 2, mgs: 1 }], outfit: 'soviet', call: 'ARMOUR AND A HELICOPTER FROM THE NORTH! HERE THEY COME!', voice: 'vo_ua_counter_contact' },
+      ], dt)) { g.stage = 'won'; return { win: true, text: 'Through the belt, the crossroads broken and the village held. The line has moved a kilometre south to north.' }; }
+      return null;
+    },
+    objective: (g) => ({ lane: 'STAY IN THE CLEARED LANE', strong: `STRONGPOINT: ${g.strong.filter((u) => u.alive && !u.surrendered && !!u.st).length} VEHICLES`, village: 'CLEAR THE VILLAGE', counter: `HOLD THE VILLAGE  ·  ENEMY ${aliveRed(g)}`, won: 'DONE' }[g.stage] + `  ·  CIVILIANS KILLED ${g.kills.civilian || 0}/6`),
+    marks: (g) => (g.stage === 'lane' ? [...wpMarks(g), { x: 40, z: -660, r: 90, label: 'MINES', color: '#ffb040' }]
+      : g.stage === 'strong' ? [{ x: 20, z: -335, r: 110, label: 'THE STRONGPOINT', color: '#ff6a50' }]
+        : [{ x: FLATS[0].x, z: FLATS[0].z, r: 120, label: 'THE VILLAGE', color: g.stage === 'village' ? '#ff6a50' : '#60c0ff' }]),
+    cue: (g) => (g.stage === 'lane' || g.stage === 'village' ? wpCue(g) : null),
+  },
+
+  ua_treeline: {
+    name: 'THE TREE LINE',
+    brief: 'Eastern Ukraine, winter 2024. The village at the edge of the forest is the last before the town, and the few people left in it would not leave. Wave after wave of armour and infantry will come down the valley road out of the north. Hold the tree line; nothing gets into the village.',
+    theatre: 'balkans', weather: 'snow', station: 'commander', recon: 'drone', support: true, lang: 'uk',
+    setup(g) {
+      const v = FLATS[0];
+      platoon(g, v.x + 40, v.z + 120, headTo(v.x + 40, v.z + 120, -40, 900), 3);
+      g.addDepot(v.x - 20, v.z - 40, 0);
+      g.squad.mode = 'hold'; g.squad.formation = 'line';
+      // our infantry dug in on the village edge
+      g.ours = squadOf(g, v.x + 10, v.z + 150, 6, 0, { side: 'blue', outfit: 'army', mgs: 2 });
+      townsfolk(g, v.x, v.z, 90, 7, 0, 'civB');
+      dogs(g, v.x, v.z, 80, 1);
+    },
+    update(g, dt) {
+      const dead = playerDead(g) || roeCheck(g, 5);
+      if (dead) return dead;
+      const v = FLATS[0];
+      if (g.units.some((u) => u.side === 'red' && u.alive && !u.surrendered && u.st && dist(u.st, v) < 70)) return { win: false, text: 'Enemy armour is in the village. The tree line is lost.' };
+      const to = { x: v.x + 30, z: v.z + 150 };
+      if (waves(g, [
+        { t: 25, kinds: ['enemyTank', 'ifv', 'ifv'], from: { x: -40, z: 1150 }, to, squads: [{ x: -60, z: 900, outfit: 'soviet', n: 6, rpgs: 2, mgs: 1 }], outfit: 'soviet', call: 'MOVEMENT ON THE ROAD FROM THE NORTH! ARMOUR AND INFANTRY!', voice: 'vo_ua_tree_contact' },
+        { t: 90, kinds: ['enemyTank', 'enemyTank', 'ifv', 'ifv', 'truck:zu23'], from: { x: 20, z: 1250 }, to, squads: [{ x: 0, z: 950, outfit: 'soviet', n: 7, rpgs: 3, mgs: 1 }, { x: -200, z: 800, outfit: 'soviet', n: 5, rpgs: 2 }], outfit: 'soviet', call: 'SECOND ASSAULT, BIGGER! INFANTRY ON FOOT IN THE TREES!', voice: 'vo_ua_tree_more' },
+        { t: 90, kinds: ['enemyTank', 'enemyTank', 'enemyTank', 'ifv', 'ifv', 'ifv'], hinds: 2, from: { x: -20, z: 1300 }, to, squads: [{ x: -40, z: 1000, outfit: 'soviet', n: 8, rpgs: 3, mgs: 2 }], outfit: 'soviet', call: 'EVERYTHING THEY HAVE, AND TWO HELICOPTERS! HOLD THE LINE!', voice: 'vo_ua_tree_last' },
+      ], dt)) return { win: true, text: 'The tree line held through three assaults. The village is still ours, and so are its people.' };
+      return null;
+    },
+    objective: (g) => `WAVE ${g.waveI || 0}/3  ·  ENEMY ${aliveRed(g)}  ·  OUR INFANTRY ${g.ours.filter((s) => s.alive).length}/6  ·  CIVILIANS KILLED ${g.kills.civilian || 0}/5`,
+    marks: () => [{ x: FLATS[0].x + 30, z: FLATS[0].z + 150, r: 90, label: 'THE TREE LINE', color: '#60c0ff' }, { x: FLATS[0].x, z: FLATS[0].z, r: 70, label: 'THE VILLAGE' }],
+  },
+
+  nato_border: {
+    name: 'THE BORDER BRIDGE',
+    brief: 'NATO\'s eastern flank, a what-if. The war has spilled over the border, and a column is coming for the river bridge. Refugees are still crossing it, westward. Your US platoon and an allied infantry section hold the west bank until the brigade comes up: let the refugees over, and let nothing with a gun across. The guns (ARTY) and the Apaches are yours.',
+    theatre: 'balkans', weather: 'rain', station: 'gunner', recon: 'drone', support: { arty: 'paladin', air: ['apache', 'a10'] }, lang: 'uk',
+    setup(g) {
+      const b = (g.bridge = bridges()[0]);
+      platoon(g, b.x - 80, b.z0 - 10, Math.PI / 2, 4);
+      g.addDepot(b.x - 200, b.z0 - 60, Math.PI / 2);
+      g.squad.mode = 'hold'; g.squad.formation = 'line';
+      // the allied section, dug in at the west end of the bridge
+      g.ours = squadOf(g, b.x - 55, b.z0 + 12, 7, 1, { side: 'blue', outfit: 'army', mgs: 2 });
+      // the refugees, still coming over from the east bank: along the deck and on west
+      const along = (d) => ({ x: b.x + b.dx * d, z: b.z0 + b.dz * d });
+      const east = Math.sign(b.dx) || 1;
+      g.refPath = [along(42 * east), along(-42 * east), along(-240 * east)];
+      g.refugees = [];
+      for (let i = 0; i < 14; i++) {
+        const p = along((50 + rnd() * 140) * east), side = (rnd() - 0.5) * 12;
+        const c = g.addCivilian(p.x - b.dz * side, p.z + b.dx * side, { outfit: 'civB' });
+        c.leg = 0; g.refugees.push(c);
+      }
+      g.refT = 0;
+    },
+    update(g, dt) {
+      const dead = playerDead(g) || roeCheck(g, 4);
+      if (dead) return dead;
+      const b = g.bridge;
+      if (bridgeCrossed(g, b, -1)) return { win: false, text: 'Enemy armour is over the bridge. The border is broken.' };
+      // the refugees walk on west over the bridge, a few steps at a time (and pick it up again
+      // when they've got over a scare)
+      g.refT -= dt;
+      if (g.refT <= 0) {
+        g.refT = 2;
+        for (const c of g.refugees) {
+          if (!c.alive || c.mode !== 'idle') continue;
+          const w = g.refPath[c.leg];
+          if (!w) continue;
+          const dx = w.x - c.x, dz = w.z - c.z, d = Math.hypot(dx, dz);
+          if (d < 6) { c.leg++; continue; }
+          const k = Math.min(1, 7 / d);
+          c.home = { x: c.x + dx * k, z: c.z + dz * k }; c.dest = { ...c.home }; c.gait = 'walk'; c.moveT = 3;
+        }
+      }
+      const to = { x: b.x + 60, z: b.z0 };
+      if (waves(g, [
+        { t: 40, kinds: ['ifv', 'enemyTank', 'ifv', 'truck:zu23'], from: { x: b.x + 650, z: b.z0 - 20 }, to, squads: [{ x: b.x + 450, z: b.z0 + 20, outfit: 'soviet', n: 6, rpgs: 2, mgs: 1 }], outfit: 'soviet', call: 'COLUMN ON THE EAST ROAD, HEADING FOR THE BRIDGE! WEAPONS FREE ON ANYTHING ARMED!', voice: 'vo_nato_contact' },
+        { t: 100, kinds: ['enemyTank', 'enemyTank', 'ifv', 'ifv', 'enemyTank'], hinds: 1, from: { x: b.x + 700, z: b.z0 + 40 }, to, squads: [{ x: b.x + 480, z: b.z0 - 30, outfit: 'soviet', n: 7, rpgs: 3, mgs: 1 }], outfit: 'soviet', call: 'SECOND ECHELON, TANKS AND A GUNSHIP! CALL THE GUNS IN ON THEM!', voice: 'vo_nato_more' },
+        { t: 100, kinds: ['enemyTank', 'enemyTank', 'enemyTank', 'enemyTank', 'ifv', 'ifv'], hinds: 2, from: { x: b.x + 750, z: b.z0 }, to, outfit: 'soviet', call: 'THEIR MAIN BODY! THE BRIGADE IS TEN MINUTES OUT, HOLD THAT BRIDGE!', voice: 'vo_nato_last' },
+      ], dt)) {
+        radioCall(g, 'BRIGADE IS UP. YOU HELD THE BRIDGE. WELL DONE.', 'vo_nato_relief');
+        const safe = g.refugees.filter((c) => c.alive).length;
+        return { win: true, text: `The bridge held until the brigade came up. ${safe} of the 14 refugees on it reached the west bank alive.` };
+      }
+      return null;
+    },
+    objective: (g) => `WAVE ${g.waveI || 0}/3  ·  ENEMY ${aliveRed(g)}  ·  REFUGEES ${g.refugees.filter((c) => c.alive).length}/14  ·  HOLD THE BRIDGE`,
+    marks: (g) => [{ x: g.bridge.x, z: g.bridge.z0, r: 50, label: 'THE BORDER BRIDGE', color: '#60c0ff' }],
   },
 };
