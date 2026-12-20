@@ -4,7 +4,7 @@ Every sound in the game is synthesized as a placeholder until a recording replac
 one, put a file named after its id in `public/sfx/`: `main_gun.mp3` (or `.ogg`, `.wav`, `.flac`,
 `.m4a`). For variety, give several takes as `main_gun_01.mp3`, `main_gun_02.mp3`…: each time the
 sound plays, one is picked at random. Rebuild (or restart `npm run dev`) and the game uses them;
-the menu says how many of the 623 sounds are recordings.
+the menu says how many of the 625 sounds are recordings.
 
 Making them in ComfyUI: the prompts below are starting points for a text-to-audio model (Stable
 Audio Open, for instance). Tips:
@@ -376,6 +376,8 @@ is still what plays for the old use, but the new weapon only sounds like it unti
 | `train_horn` | 0.40.0 | nothing | ✅ recorded |
 | `part_break` | 0.41.0 | `ricochet` | ✅ recorded |
 | `cookoff_pop` | 0.98.0 | nothing | needs a recording |
+| `vo_traverse_blocked` | 0.104.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_hold_traverse` | 0.104.0 | nothing (silent, the words show on screen) | needs a recording |
 | `vo_bustle_hit` | 0.102.0 | nothing (silent, the words show on screen) | needs a recording |
 | `vo_watch_gun` | 0.102.0 | nothing (silent, the words show on screen) | needs a recording |
 | `vo_gun_struck` | 0.102.0 | nothing (silent, the words show on screen) | needs a recording |
@@ -679,6 +681,8 @@ is still what plays for the old use, but the new weapon only sounds like it unti
 | `vo_gun_struck` | voice | 2.5 s | placeholder | male tank gunner shouting over intercom, annoyed: "Gun hit the wall! Tube's out of true!" |
 | `vo_watch_gun` | voice | 1.5 s | placeholder | male tank driver over intercom, sharp: "Watch the gun!" |
 | `vo_bustle_hit` | voice | 1.5 s | placeholder | male tank loader over intercom, sharp: "Bustle hit the wall!" |
+| `vo_hold_traverse` | voice | 2.5 s | placeholder | male US Army tank commander over intercom, sharp warning: "Gunner, hold your traverse! You're going to hit it!" |
+| `vo_traverse_blocked` | voice | 1.8 s | placeholder | male tank gunner over intercom, frustrated: "Traverse blocked!" |
 | `cookoff_pop` | one-shot | 1.5 s | placeholder | ammunition cooking off inside a burning tank wreck: a sharp muffled bang, a rattle of smaller cracks and a whoosh of flame, metal ringing, heard from 50 metres |
 | `part_break` | one-shot | 1.2 s | ✅ part_break_01.mp3, part_break_02.mp3, part_break_03.mp3, part_break_04.mp3, part_break_05.mp3 | a piece of armour skirt or stowage box torn off a tank by a hit: a hard metallic clang, a rending tear of thin steel and the clatter of it tumbling over the ground |
 | `train_horn` | one-shot | 4 s | ✅ train_horn_01.mp3, train_horn_02.mp3, train_horn_03.mp3, train_horn_04.mp3, train_horn_05.mp3 | a freight locomotive air horn: two long deep blasts and a short one, a loud two-tone chord, outdoors, echoing across open ground |

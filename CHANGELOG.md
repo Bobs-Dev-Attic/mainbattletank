@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.104.0
+**Check your traverse.** The commander now watches the turret come round. If the gun or the
+bustle is about to swing into something, he warns the gunner over the intercom and says what
+it is and on which side: "GUNNER, HOLD TRAVERSE! GUN TUBE WILL HIT THE BUILDING, RIGHT!"
+- **Some things just stop the turret.** Another tank or vehicle alongside, a boulder, a tree
+  trunk or a telegraph pole won't give way, and neither does the turret. It stops against them
+  with a clunk, nothing breaks on either side, and the gunner calls "TRAVERSE BLOCKED!". Traverse
+  back the other way to clear it.
+- Buildings and walls still take the blow, and so does the gun, as in 0.102.0.
+
 ## 0.103.0
 **Big buildings come apart piece by piece.** Mogadishu's office blocks, the multi-storey car park
 and the stadium stands no longer collapse all at once. They break up in stages:

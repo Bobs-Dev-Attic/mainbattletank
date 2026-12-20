@@ -1390,6 +1390,22 @@ export class Game {
     }
   }
 
+  /** Something the turret can't knock aside (a vehicle, a boulder, a tree, a pole: turretclash.js)
+   *  stops it: a clunk through the hull, and the gunner says so. */
+  turretStop(u, what, pt) {
+    const P = new THREE.Vector3(pt.x, pt.y, pt.z);
+    play('turret_strike', { at: P, ref: 25, vol: 0.35 });
+    if (u !== this.player) return;
+    this.crew.shake = Math.max(this.crew.shake, 0.2);
+    if (this.time - (this.clashSaid || -99) > 5) { this.clashSaid = this.time; this.report(`GUNNER: TRAVERSE BLOCKED. ${what === 'VEHICLE' ? 'WE\'RE FOULED ON A VEHICLE' : `${what} IN THE WAY`}!`, 'vo_traverse_blocked'); }
+  }
+
+  /** The commander sees the turret about to swing the gun (or the bustle) into something. */
+  turretWarn(u, what, side, part) {
+    if (u !== this.player) return;
+    this.report(`COMMANDER: GUNNER, HOLD TRAVERSE! ${part === 'gun' ? 'GUN TUBE' : 'BUSTLE'} WILL HIT THE ${what}, ${side}!`, 'vo_hold_traverse');
+  }
+
   /** Knock pieces off a vehicle near the world point P: more of them the harder the blow against
    *  what the vehicle is made of; `more` adds some for a kill's explosion. */
   breakVehicle(u, P, dmg, more = 0) {
