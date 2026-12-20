@@ -476,6 +476,11 @@ export class Soldier {
     if (!this.perch) return;
     const a = rnd() * TAU;
     this.perch = null;
+    if (!this.alive) { // a body: it slides off and drops with the rubble, limp
+      this.launch('thrown', Math.cos(a) * 0.8, 0.4, Math.sin(a) * 0.8, (rnd() - 0.5) * 2, (rnd() - 0.5) * 2);
+      this.setState('dead', 0.1);
+      return;
+    }
     this.fallDmg = 5 + rnd() * 5;
     this.launch('thrown', Math.cos(a) * 2, 1.5, Math.sin(a) * 2, (rnd() - 0.5) * 6, (rnd() - 0.5) * 3);
   }
@@ -1626,6 +1631,14 @@ export class Soldier {
     const g = this.game;
     this.deadT += dt;
     this.flinch = 0; // the dead don't twitch
+    // killed on a roof: if the roof goes (the house falls, its roof falls in) the body goes down
+    // with it; if the top crumbles off, it sinks with what's left
+    if (this.perch) {
+      const b = this.perch.b;
+      if (!(b.alive || b.roofUp)) { this.fallFromRoof(); return; }
+      const f = this.floorAt(this.x, this.z);
+      if (this.y > f) this.y = Math.max(f, this.y - dt * 6);
+    }
     if (this.falling && this.state === 'buckle' && this.blend >= 1) { this.setState('dead', 0.55, true); }
     if (this.state === 'dead' && this.blend >= 1) {
       this.falling = false;
