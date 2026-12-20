@@ -2,4 +2,6 @@ Id,Voice,Quote,Language,Sound,Translation,Seconds
 vo_gun_struck,"male tank gunner shouting over intercom, annoyed",Gun hit the wall! Tube's out of true!,English,tank intercom,,2.5
 vo_watch_gun,"male tank driver over intercom, sharp",Watch the gun!,English,tank intercom,,1.3
 vo_bustle_hit,"male tank loader over intercom, sharp",Bustle hit the wall!,English,tank intercom,,1.5
+vo_hold_traverse,"male US Army tank commander over intercom, sharp warning","Gunner, hold your traverse! You're going to hit it!",English,tank intercom,,2.5
+vo_traverse_blocked,"male tank gunner over intercom, frustrated",Traverse blocked!,English,tank intercom,,1.0
 vo_wing_flank,"male tank wingman on military radio, calm but quick, engine noise behind",Moving to flank. Cover me.,English,,,2.1

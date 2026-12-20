@@ -252,6 +252,8 @@ export const SOUNDS = [
   { id: 'vo_gun_struck', sec: 2.5, voice: true, since: '0.102.0', prompt: 'male tank gunner shouting over intercom, annoyed: "Gun hit the wall! Tube\'s out of true!"' },
   { id: 'vo_watch_gun', sec: 1.5, voice: true, since: '0.102.0', prompt: 'male tank driver over intercom, sharp: "Watch the gun!"' },
   { id: 'vo_bustle_hit', sec: 1.5, voice: true, since: '0.102.0', prompt: 'male tank loader over intercom, sharp: "Bustle hit the wall!"' },
+  { id: 'vo_hold_traverse', sec: 2.5, voice: true, since: '0.104.0', prompt: 'male US Army tank commander over intercom, sharp warning: "Gunner, hold your traverse! You\'re going to hit it!"' },
+  { id: 'vo_traverse_blocked', sec: 1.8, voice: true, since: '0.104.0', prompt: 'male tank gunner over intercom, frustrated: "Traverse blocked!"' },
   // ---- vehicle breakage (0.41.0) ----
   { id: 'cookoff_pop', sec: 1.5, since: '0.98.0', prompt: 'ammunition cooking off inside a burning tank wreck: a sharp muffled bang, a rattle of smaller cracks and a whoosh of flame, metal ringing, heard from 50 metres' },
   { id: 'part_break', sec: 1.2, since: '0.41.0', was: 'ricochet', prompt: 'a piece of armour skirt or stowage box torn off a tank by a hit: a hard metallic clang, a rending tear of thin steel and the clatter of it tumbling over the ground' },
