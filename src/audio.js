@@ -172,6 +172,11 @@ function makeSynth() {
   l = 0;
   l = 0;
   synth.cookoff_pop = render(1.5, (t) => { l = l * 0.7 + noise() * 0.3; const crack = (s) => (t > s ? noise() * Math.exp(-(t - s) * 40) : 0); return Math.sin(TAU * (70 - t * 30) * t) * 0.7 * Math.exp(-t * 9) + l * 1.6 * Math.exp(-t * 5) + (crack(0.12) + crack(0.21) * 0.7 + crack(0.37) * 0.5) * 0.6 + noise() * 0.15 * Math.exp(-t * 2); });
+  l = 0;
+  // the kill cam: a reversed sweep down into the replay, and the hit drawn out in slow motion
+  synth.killcam_rewind = render(1.6, (t) => { l = l * 0.85 + noise() * 0.15; const sw = Math.min(1, t / 1.3); return (l * 2.2 * (0.4 + sw) * Math.sin(TAU * (900 - 820 * sw) * t * 0.02 + 1) + Math.sin(TAU * (34 + 18 * Math.sin(TAU * 26 * t)) * t) * 0.12 * sw) * Math.min(1, t * 6) * (t < 1.3 ? 1 : Math.exp(-(t - 1.3) * 18)) + (t > 1.3 ? Math.sin(TAU * 55 * (t - 1.3)) * Math.exp(-(t - 1.3) * 14) * 0.7 : 0); });
+  l = 0;
+  synth.killcam_impact = render(3, (t) => { l = l * 0.96 + noise() * 0.04; return Math.sin(TAU * (48 - t * 9) * t) * 0.8 * Math.exp(-t * 1.4) + l * 4 * Math.exp(-t * 1.1) + Math.sin(TAU * 310 * t) * 0.18 * Math.exp(-t * 2.5) + noise() * 0.5 * Math.exp(-t * 12); });
   synth.part_break = render(1.2, (t) => { const hit = (s, f) => (t > s ? Math.exp(-(t - s) * 22) * Math.sin(TAU * f * (t - s)) * 0.5 : 0); l = l * 0.6 + noise() * 0.4; return (hit(0, 900) + hit(0.02, 1450) * 0.6 + hit(0.35, 700) * 0.5 + hit(0.55, 1100) * 0.3 + l * 0.5 * Math.exp(-t * 14)) * Math.min(1, t * 400); });
   l = 0;
   synth.thunder_crack = render(5, (t) => { l = l * 0.93 + noise() * 0.07; return (noise() * Math.exp(-t * 30) * 0.9 + l * 6 * (0.5 + 0.5 * Math.abs(Math.sin(t * 9))) * Math.exp(-t * 0.7)) * Math.min(1, t * 400); });

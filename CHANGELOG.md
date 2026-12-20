@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.100.2
+- **Kill cam sounds.** The kill cam now has its own sound: a rewind whoosh as the replay
+  starts, and a deep, drawn-out slow-motion boom as the round strikes. These are synthesized
+  placeholders for now; recordings can replace them later (see docs/SOUNDS.md:
+  `killcam_rewind` and `killcam_impact`).
+
 ## 0.100.1
 - **Opening fly-over: no more spoilers.** The fly-over no longer shows enemy already in
   position, dug in or waiting in ambush; you have to find them yourself. It still shows where

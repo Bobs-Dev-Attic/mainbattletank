@@ -245,6 +245,9 @@ export const SOUNDS = [
   { id: 'vo_dustoff_land', sec: 2.5, voice: true, radio: true, since: '0.88.0', prompt: 'US Army helicopter crew chief on military radio, shouting over rotor wash: "Dustoff is down! Medics are out. Get them aboard!", radio filter' },
   { id: 'vo_dustoff_fire', sec: 2.5, voice: true, radio: true, since: '0.88.0', prompt: 'US Army medevac helicopter pilot on military radio, alarmed, rounds striking the airframe: "Dustoff taking fire! Clear that L.Z.!", radio filter' },
   { id: 'vo_dustoff_lift', sec: 3, voice: true, radio: true, since: '0.88.0', prompt: 'US Army medevac helicopter pilot on military radio, rotor noise rising: "Dustoff lifting! We have your wounded. Thanks for the cover!", radio filter' },
+  // ---- kill cam (0.100.2) ----
+  { id: 'killcam_rewind', sec: 1.6, since: '0.100.2', prompt: 'a cinematic rewind effect for an instant replay: a fast reversed whoosh that sweeps down in pitch, tape-spool chatter and a soft low thump as it stops, clean, no music' },
+  { id: 'killcam_impact', sec: 3, since: '0.100.2', prompt: 'a slow-motion tank round strike for a replay: a deep stretched boom, pitched down and drawn out, a ringing metallic hit and a long low rumble tailing off, cinematic, no music' },
   // ---- vehicle breakage (0.41.0) ----
   { id: 'cookoff_pop', sec: 1.5, since: '0.98.0', prompt: 'ammunition cooking off inside a burning tank wreck: a sharp muffled bang, a rattle of smaller cracks and a whoosh of flame, metal ringing, heard from 50 metres' },
   { id: 'part_break', sec: 1.2, since: '0.41.0', was: 'ricochet', prompt: 'a piece of armour skirt or stowage box torn off a tank by a hit: a hard metallic clang, a rending tear of thin steel and the clatter of it tumbling over the ground' },
