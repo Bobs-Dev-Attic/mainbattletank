@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.116.0
+**Footsteps.** Soldiers and civilians near you can be heard walking and running, every step
+sounding like the ground under it:
+- A hard slap on roads and concrete, a scuff on dirt, a soft crunch in sand, and gravel shifting
+  on rocky ground.
+- Mud squelching and sucking, snow squeaking, splashes through the stream.
+- A hollow knock on floors indoors and on the rooftops.
+
+Running is louder than walking. Soldiers in boots are louder than townsfolk, and children's steps
+are lighter. A running soldier's kit rattles now and then, and a man crawling on his belly rustles
+and scrapes. You hear footsteps within about 30 m, or 12 m from inside the tank. A crowd running
+past can't drown out everything else.
+
 ## 0.115.1
 - **Bicycles** can be heard now: the chain whirring as they're pedalled, and the freewheel
   ticking as they coast, faster the quicker they go. A parked bike is silent.
