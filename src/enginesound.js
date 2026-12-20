@@ -53,29 +53,39 @@ export function engineEvents(s, m, t, rnd = Math.random) {
   return out;
 }
 
-// ---- the other tanks' engines ------------------------------------------------------------------
-// Each of the nearest few armoured vehicles gets an engine of its own in the mix, heard from where
-// it is: our Abrams a turbine's whine, the enemy's T-72s and BMPs a diesel's throb. Kinds, the
-// loops they use and their pitch (a BMP's smaller diesel runs higher).
+// ---- the other vehicles' engines ---------------------------------------------------------------
+// Each of the nearest few vehicles gets an engine of its own in the mix, heard from where it is:
+// our Abrams a turbine's whine, the enemy's T-72s and BMPs a diesel's throb, a technical's tired
+// petrol engine, a Humvee's diesel, a lorry's big diesel and the hiss of its air brakes. Kinds, the
+// loops they use, their pitch (a BMP's smaller diesel runs higher, an 18-wheeler's lower), how
+// loud they are (vol) and how far off they're heard (range, m). stop: a one-shot as it pulls up.
+const TECH = { idle: 'technical_idle', drive: 'technical_drive', rev: 'technical_rev' };
+const LORRY = { idle: 'truck_diesel_idle', drive: 'truck_diesel_drive', rev: 'truck_diesel_rev', stop: 'truck_air_brake' };
 export const OTHER_ENGINES = {
-  abrams: { idle: 'ally_turbine_idle', drive: 'ally_turbine_drive', rev: 'ally_turbine_spool', rate: 1 },
-  enemyTank: { idle: 'enemy_diesel_idle', drive: 'enemy_diesel_drive', rev: 'enemy_diesel_rev', rate: 1 },
-  ifv: { idle: 'enemy_diesel_idle', drive: 'enemy_diesel_drive', rev: 'enemy_diesel_rev', rate: 1.25 },
+  abrams: { idle: 'ally_turbine_idle', drive: 'ally_turbine_drive', rev: 'ally_turbine_spool', rate: 1, vol: 1, range: 450 },
+  enemyTank: { idle: 'enemy_diesel_idle', drive: 'enemy_diesel_drive', rev: 'enemy_diesel_rev', rate: 1, vol: 1, range: 450 },
+  ifv: { idle: 'enemy_diesel_idle', drive: 'enemy_diesel_drive', rev: 'enemy_diesel_rev', rate: 1.25, vol: 0.85, range: 400 },
+  truck: { ...TECH, rate: 1, vol: 0.6, range: 250 }, // the enemy's technicals
+  pickup: { ...TECH, rate: 1.06, vol: 0.5, range: 220 },
+  humvee: { idle: 'humvee_idle', drive: 'humvee_drive', rev: 'humvee_rev', rate: 1, vol: 0.65, range: 280 },
+  boxtruck: { ...LORRY, rate: 1.08, vol: 0.75, range: 300 },
+  semi: { ...LORRY, rate: 0.9, vol: 0.9, range: 350 },
 };
-export const OTHER_MAX = 4; // engines heard at once
-export const OTHER_RANGE = 450; // m: beyond this a tank's engine is lost in the rest
+export const OTHER_MAX = 6; // engines heard at once
+export const OTHER_RANGE = 450; // m: the furthest any is heard
 
 /**
- * The vehicles whose engines are heard: the nearest few running ones within range, not the
- * player's own (its engine is the cab's loops). Returns [{ u, d, eng }], nearest first.
+ * The vehicles whose engines are heard: the loudest few running ones (the nearest, a tank counting
+ * for more than a car), each within its range, not the player's own (its engine is the cab's
+ * loops). Returns [{ u, d, eng }], loudest first.
  */
 export function otherEngines(units, player, at, max = OTHER_MAX, range = OTHER_RANGE) {
   const out = [];
   for (const u of units) {
     const eng = OTHER_ENGINES[u.kind];
-    if (!eng || u === player || !u.alive || !u.st || u.st.stall > 0) continue;
+    if (!eng || u === player || !u.alive || u.disabled || !u.st || u.st.stall > 0) continue;
     const d = Math.hypot(u.st.x - at.x, u.st.z - at.z);
-    if (d < range) out.push({ u, d, eng });
+    if (d < Math.min(range, eng.range)) out.push({ u, d, eng });
   }
-  return out.sort((a, b) => a.d - b.d).slice(0, max);
+  return out.sort((a, b) => a.d / a.eng.vol - b.d / b.eng.vol).slice(0, max);
 }
