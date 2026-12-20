@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.106.2
+**Voices through the armour.** From inside the tank, at the gunner's or commander's sight or
+the driver's seat, you now hear the people outside the way a crew would: muffled and quieter
+through the hull, more a murmur than words. Switch to the outside view, or put the loader's
+head out of the hatch, and you hear them clearly again.
+
 ## 0.106.1
 **New recordings.** 51 new takes replace the synthesized placeholders:
 - The kill cam's rewind and impact, a tank cooking off, and the turret striking a wall.

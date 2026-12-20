@@ -447,6 +447,9 @@ export function mixLoops(m) {
 }
 
 // ---- one-shots ---------------------------------------------------------------------------------
+/** How the hull muffles a voice outside: lowpass cut-off (Hz) and volume. */
+export const HULL_VOICE = { cut: 550, vol: 0.4 };
+
 export function setListener(x, y, z, inside) { lis.x = x; lis.y = y; lis.z = z; lis.inside = inside; }
 
 /**
@@ -467,6 +470,9 @@ export function play(id, o = {}) {
     if (!o.near && d > 80) delay = d / 343;
     cut = Math.min(cut, d > 200 ? Math.max(900, 14000 - d * 9) : 20000);
     if (lis.inside) cut = Math.min(cut, 3500);
+    // people outside, heard through the armour: a dull murmur, the words lost (out of the hatch
+    // or in the outside view they're clear)
+    if (lis.inside && META[id] && META[id].civ) { cut = Math.min(cut, HULL_VOICE.cut); vol *= HULL_VOICE.vol; }
   }
   const s = ctx.createBufferSource();
   s.buffer = buf;
