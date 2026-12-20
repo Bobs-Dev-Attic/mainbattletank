@@ -56,7 +56,7 @@ export function engineEvents(s, m, t, rnd = Math.random) {
 // ---- the other vehicles' engines ---------------------------------------------------------------
 // Each of the nearest few vehicles gets an engine of its own in the mix, heard from where it is:
 // our Abrams a turbine's whine, the enemy's T-72s and BMPs a diesel's throb, a technical's tired
-// petrol engine, a Humvee's diesel, a lorry's big diesel and the hiss of its air brakes. Kinds, the
+// petrol engine, a Humvee's diesel, a lorry's big diesel and the hiss of its air brakes, a motorbike's buzzing two-stroke. Kinds, the
 // loops they use, their pitch (a BMP's smaller diesel runs higher, an 18-wheeler's lower), how
 // loud they are (vol) and how far off they're heard (range, m). stop: a one-shot as it pulls up.
 const TECH = { idle: 'technical_idle', drive: 'technical_drive', rev: 'technical_rev' };
@@ -70,6 +70,7 @@ export const OTHER_ENGINES = {
   humvee: { idle: 'humvee_idle', drive: 'humvee_drive', rev: 'humvee_rev', rate: 1, vol: 0.65, range: 280 },
   boxtruck: { ...LORRY, rate: 1.08, vol: 0.75, range: 300 },
   semi: { ...LORRY, rate: 0.9, vol: 0.9, range: 350 },
+  motorcycle: { idle: 'moto_idle', drive: 'moto_drive', rev: 'moto_rev', rate: 1, vol: 0.45, range: 200 },
 };
 export const OTHER_MAX = 6; // engines heard at once
 export const OTHER_RANGE = 450; // m: the furthest any is heard

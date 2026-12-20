@@ -4,7 +4,7 @@ Every sound in the game is synthesized as a placeholder until a recording replac
 one, put a file named after its id in `public/sfx/`: `main_gun.mp3` (or `.ogg`, `.wav`, `.flac`,
 `.m4a`). For variety, give several takes as `main_gun_01.mp3`, `main_gun_02.mp3`…: each time the
 sound plays, one is picked at random. Rebuild (or restart `npm run dev`) and the game uses them;
-the menu says how many of the 699 sounds are recordings.
+the menu says how many of the 702 sounds are recordings.
 
 Making them in ComfyUI: the prompts below are starting points for a text-to-audio model (Stable
 Audio Open, for instance). Tips:
@@ -407,6 +407,9 @@ is still what plays for the old use, but the new weapon only sounds like it unti
 | `dust_devil` | 0.38.1 | nothing | ✅ recorded |
 | `barrier_hit` | 0.38.1 | `crush` | ✅ recorded |
 | `repair_work` | 0.38.1 | nothing | ✅ recorded |
+| `moto_rev` | 0.109.1 | nothing | needs a recording |
+| `moto_drive` | 0.109.1 | nothing | needs a recording |
+| `moto_idle` | 0.109.1 | nothing | needs a recording |
 | `truck_air_brake` | 0.109.0 | nothing | needs a recording |
 | `truck_diesel_rev` | 0.109.0 | nothing | needs a recording |
 | `truck_diesel_drive` | 0.109.0 | nothing | needs a recording |
@@ -800,6 +803,9 @@ is still what plays for the old use, but the new weapon only sounds like it unti
 | `truck_diesel_drive` | loop | 8 s | placeholder | a heavy lorry driving past on a road about 30 metres away: a big diesel engine droning under load, a turbo whine, tyres roaring on tarmac, heard from outside, outdoors, no doppler, seamless loop |
 | `truck_diesel_rev` | one-shot | 3 s | placeholder | a heavy lorry about 30 metres away pulling away: a big diesel engine labouring up through its revs with a deep growl, a puff of exhaust, heard from outside, outdoors |
 | `truck_air_brake` | one-shot | 1.5 s | placeholder | a heavy lorry pulling up about 25 metres away: a short squeal of brakes then the sharp hiss of its air brakes releasing, heard from outside, outdoors |
+| `moto_idle` | loop | 6 s | placeholder | a small old two-stroke motorcycle idling about 15 metres away: a thin popping, burbling single-cylinder engine ticking over unevenly, heard from outside, outdoors, seamless loop |
+| `moto_drive` | loop | 6 s | placeholder | a small two-stroke motorcycle riding along a town street about 20 metres away: a nasal rasping buzz held at steady revs, a tinny rattling exhaust, heard from outside, outdoors, no doppler, seamless loop |
+| `moto_rev` | one-shot | 2 s | placeholder | a small two-stroke motorcycle about 20 metres away pulling away: the engine snarling up through its revs with a high nasal whine and a puff of blue smoke, heard from outside, outdoors |
 | `repair_work` | one-shot | 2 s | ✅ repair_work_01.mp3, repair_work_02.mp3, repair_work_03.mp3, repair_work_04.mp3, repair_work_05.mp3 | two soldiers repairing a tank in the field: a hammer ringing on steel, a wrench ratcheting, a short burst of cutting torch hiss, grunts of effort, outdoors |
 | `barrier_hit` | one-shot | 1.5 s | ✅ barrier_hit_01.mp3, barrier_hit_02.mp3, barrier_hit_03.mp3, barrier_hit_04.mp3, barrier_hit_05.mp3 | a heavy tank running into a concrete anti-tank barrier: a deep dull concrete thud, steel hull groan, a scrape and a shower of gravel, close |
 | `dust_devil` | one-shot | 8 s | ✅ dust_devil_01.mp3, dust_devil_02.mp3, dust_devil_03.mp3, dust_devil_04.mp3, dust_devil_05.mp3 | a dust devil passing in a desert: a rising and falling hollow whirl of wind with hissing sand and the rattle of small debris, outdoors, no voices |
