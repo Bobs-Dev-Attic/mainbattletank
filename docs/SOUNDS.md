@@ -410,41 +410,41 @@ is still what plays for the old use, but the new weapon only sounds like it unti
 | `f117_engine` | 0.111.0 | nothing | needs a recording |
 | `a10_engine_power` | 0.111.0 | nothing | needs a recording |
 | `a10_engine` | 0.111.0 | nothing | needs a recording |
-| `blackhawk_spool_down` | 0.110.0 | nothing | needs a recording |
-| `blackhawk_spool_up` | 0.110.0 | nothing | needs a recording |
-| `blackhawk_turbine_load` | 0.110.0 | nothing | needs a recording |
-| `blackhawk_turbine` | 0.110.0 | nothing | needs a recording |
-| `apache_turbine_load` | 0.110.0 | nothing | needs a recording |
-| `apache_turbine` | 0.110.0 | nothing | needs a recording |
-| `hind_turbine_load` | 0.110.0 | nothing | needs a recording |
-| `hind_turbine` | 0.110.0 | nothing | needs a recording |
-| `moto_rev` | 0.109.1 | nothing | needs a recording |
-| `moto_drive` | 0.109.1 | nothing | needs a recording |
-| `moto_idle` | 0.109.1 | nothing | needs a recording |
-| `truck_air_brake` | 0.109.0 | nothing | needs a recording |
-| `truck_diesel_rev` | 0.109.0 | nothing | needs a recording |
-| `truck_diesel_drive` | 0.109.0 | nothing | needs a recording |
-| `truck_diesel_idle` | 0.109.0 | nothing | needs a recording |
-| `humvee_rev` | 0.109.0 | nothing | needs a recording |
-| `humvee_drive` | 0.109.0 | nothing | needs a recording |
-| `humvee_idle` | 0.109.0 | nothing | needs a recording |
-| `technical_rev` | 0.109.0 | nothing | needs a recording |
-| `technical_drive` | 0.109.0 | nothing | needs a recording |
-| `technical_idle` | 0.109.0 | nothing | needs a recording |
-| `enemy_diesel_rev` | 0.108.0 | nothing | needs a recording |
-| `enemy_diesel_drive` | 0.108.0 | nothing | needs a recording |
-| `enemy_diesel_idle` | 0.108.0 | nothing | needs a recording |
-| `ally_turbine_spool` | 0.108.0 | nothing | needs a recording |
-| `ally_turbine_drive` | 0.108.0 | nothing | needs a recording |
-| `ally_turbine_idle` | 0.108.0 | nothing | needs a recording |
-| `engine_start_cold` | 0.107.0 | nothing | needs a recording |
-| `turbine_surge` | 0.107.0 | nothing | needs a recording |
-| `turbine_strain` | 0.107.0 | nothing | needs a recording |
-| `turbine_wrecked` | 0.107.0 | nothing | needs a recording |
-| `turbine_rough` | 0.107.0 | nothing | needs a recording |
-| `transmission_shift` | 0.107.0 | nothing | needs a recording |
-| `turbine_spool_down` | 0.107.0 | nothing | needs a recording |
-| `turbine_spool_up` | 0.107.0 | nothing | needs a recording |
+| `blackhawk_spool_down` | 0.110.0 | nothing | ✅ recorded |
+| `blackhawk_spool_up` | 0.110.0 | nothing | ✅ recorded |
+| `blackhawk_turbine_load` | 0.110.0 | nothing | ✅ recorded |
+| `blackhawk_turbine` | 0.110.0 | nothing | ✅ recorded |
+| `apache_turbine_load` | 0.110.0 | nothing | ✅ recorded |
+| `apache_turbine` | 0.110.0 | nothing | ✅ recorded |
+| `hind_turbine_load` | 0.110.0 | nothing | ✅ recorded |
+| `hind_turbine` | 0.110.0 | nothing | ✅ recorded |
+| `moto_rev` | 0.109.1 | nothing | ✅ recorded |
+| `moto_drive` | 0.109.1 | nothing | ✅ recorded |
+| `moto_idle` | 0.109.1 | nothing | ✅ recorded |
+| `truck_air_brake` | 0.109.0 | nothing | ✅ recorded |
+| `truck_diesel_rev` | 0.109.0 | nothing | ✅ recorded |
+| `truck_diesel_drive` | 0.109.0 | nothing | ✅ recorded |
+| `truck_diesel_idle` | 0.109.0 | nothing | ✅ recorded |
+| `humvee_rev` | 0.109.0 | nothing | ✅ recorded |
+| `humvee_drive` | 0.109.0 | nothing | ✅ recorded |
+| `humvee_idle` | 0.109.0 | nothing | ✅ recorded |
+| `technical_rev` | 0.109.0 | nothing | ✅ recorded |
+| `technical_drive` | 0.109.0 | nothing | ✅ recorded |
+| `technical_idle` | 0.109.0 | nothing | ✅ recorded |
+| `enemy_diesel_rev` | 0.108.0 | nothing | ✅ recorded |
+| `enemy_diesel_drive` | 0.108.0 | nothing | ✅ recorded |
+| `enemy_diesel_idle` | 0.108.0 | nothing | ✅ recorded |
+| `ally_turbine_spool` | 0.108.0 | nothing | ✅ recorded |
+| `ally_turbine_drive` | 0.108.0 | nothing | ✅ recorded |
+| `ally_turbine_idle` | 0.108.0 | nothing | ✅ recorded |
+| `engine_start_cold` | 0.107.0 | nothing | ✅ recorded |
+| `turbine_surge` | 0.107.0 | nothing | ✅ recorded |
+| `turbine_strain` | 0.107.0 | nothing | ✅ recorded |
+| `turbine_wrecked` | 0.107.0 | nothing | ✅ recorded |
+| `turbine_rough` | 0.107.0 | nothing | ✅ recorded |
+| `transmission_shift` | 0.107.0 | nothing | ✅ recorded |
+| `turbine_spool_down` | 0.107.0 | nothing | ✅ recorded |
+| `turbine_spool_up` | 0.107.0 | nothing | ✅ recorded |
 | `engine_stall` | 0.38.1 | nothing | ✅ recorded |
 | `train_derail` | 0.93.0 | nothing | ✅ recorded |
 | `bucket_splash` | 0.95.0 | nothing | ✅ recorded |
@@ -790,41 +790,41 @@ is still what plays for the old use, but the new weapon only sounds like it unti
 | `bucket_splash` | one-shot | 1.5 s | ✅ bucket_splash_01.mp3, bucket_splash_02.mp3, bucket_splash_03.mp3, bucket_splash_04.mp3, bucket_splash_05.mp3 | a bucket of water thrown hard onto a burning wall: a slosh and splash, then a loud hiss of steam, outdoors, close |
 | `train_derail` | one-shot | 9 s | ✅ train_derail_01.mp3, train_derail_02.mp3, train_derail_03.mp3, train_derail_04.mp3, train_derail_05.mp3 | a freight train derailing at speed: a shriek of steel wheels and brakes, then a long grinding crash of heavy wagons ploughing into the ground and slamming into each other, steel tearing and crumpling, ballast spraying, slowing to a groaning stop, outdoors, huge and close |
 | `engine_stall` | one-shot | 3 s | ✅ engine_stall_01.mp3, engine_stall_02.mp3, engine_stall_03.mp3, engine_stall_04.mp3, engine_stall_05.mp3 | M1 Abrams gas turbine engine dying: the jet whine falling away in pitch with a coughing sputter, a last clank, then silence and a metallic tick as it cools, outdoors, close |
-| `turbine_spool_up` | one-shot | 3 s | placeholder | M1 Abrams gas turbine accelerating hard from idle: the jet whine rising steeply in pitch, a deepening exhaust roar building under it, the tank starting to move, outdoors, close |
-| `turbine_spool_down` | one-shot | 3 s | placeholder | M1 Abrams gas turbine throttling back from full power: the jet whine falling away in pitch, the exhaust roar sighing down to a steady idle, outdoors, close |
-| `transmission_shift` | one-shot | 1 s | placeholder | a heavy tank automatic transmission changing gear under a running gas turbine: a dull mechanical clunk, a brief dip and recovery in the turbine whine, outdoors, close |
-| `turbine_rough` | loop | 8 s | placeholder | a damaged M1 Abrams gas turbine running rough: an uneven surging jet whine that wavers up and down, stuttering and sputtering, a loose panel rattling, outdoors, close, seamless loop |
-| `turbine_wrecked` | loop | 8 s | placeholder | a badly damaged tank gas turbine barely running: a grinding failing bearing screeching, metal scraping and rattling, a wheezing labouring whine, intermittent hissing, outdoors, close, seamless loop |
-| `turbine_strain` | loop | 8 s | placeholder | a tank gas turbine labouring and overheating: a strained high-pitched whine, a droning roar, ticking hot metal and a hissing cooling fan, outdoors, close, seamless loop |
-| `turbine_surge` | one-shot | 1.5 s | placeholder | a damaged gas turbine engine surging: a sharp compressor stall bang and cough, a burst of exhaust, the whine dipping then recovering, outdoors, close |
-| `engine_start_cold` | one-shot | 7 s | placeholder | a frozen M1 Abrams gas turbine struggling to start in deep cold: the starter whirring and labouring, a failed light-off, then a cough and the jet whine finally spooling up to idle, outdoors, close |
-| `ally_turbine_idle` | loop | 8 s | placeholder | another M1 Abrams tank idling about 30 metres away: a steady high gas turbine whine over a low rumble, heard from outside, stationary, outdoors, seamless loop |
-| `ally_turbine_drive` | loop | 8 s | placeholder | another M1 Abrams tank driving past about 40 metres away: a loud gas turbine whine and roar with steel tracks clanking and squealing, heard from outside, outdoors, no doppler, seamless loop |
-| `ally_turbine_spool` | one-shot | 2.5 s | placeholder | an M1 Abrams tank about 40 metres away moving off: its gas turbine whine rising sharply and the exhaust roar building, heard from outside, outdoors |
-| `enemy_diesel_idle` | loop | 8 s | placeholder | a Soviet T-72 tank idling about 30 metres away: a lumpy throbbing V-12 diesel engine, a deep uneven chug with a mechanical clatter, heard from outside, outdoors, seamless loop |
-| `enemy_diesel_drive` | loop | 8 s | placeholder | a Soviet T-72 tank driving past about 40 metres away: a loud labouring V-12 diesel roar with a rough throb, steel tracks clanking and squealing, heard from outside, outdoors, no doppler, seamless loop |
-| `enemy_diesel_rev` | one-shot | 2.5 s | placeholder | a Soviet T-72 tank about 40 metres away revving to move off: the V-12 diesel bellowing up from idle with a rough snarl and a puff of exhaust, heard from outside, outdoors |
-| `technical_idle` | loop | 8 s | placeholder | a battered old Toyota pickup truck idling about 20 metres away: a tired four-cylinder engine ticking over unevenly, a rattling exhaust and loose metal, heard from outside, outdoors, seamless loop |
-| `technical_drive` | loop | 8 s | placeholder | a battered old Toyota pickup truck driving fast over rough dirt about 30 metres away: a strained revving engine, a rattling exhaust, the bed and a mounted gun clanking over bumps, heard from outside, outdoors, no doppler, seamless loop |
-| `technical_rev` | one-shot | 2 s | placeholder | a battered old pickup truck about 30 metres away pulling away hard: the engine revving up with a rough rasp, tyres spinning briefly on gravel, heard from outside, outdoors |
-| `humvee_idle` | loop | 8 s | placeholder | a US Army Humvee idling about 20 metres away: a deep clattering V8 diesel ticking over, a steady knock, heard from outside, outdoors, seamless loop |
-| `humvee_drive` | loop | 8 s | placeholder | a US Army Humvee driving past about 30 metres away: a gruff V8 diesel under load, the whine of a turbocharger and the hum of chunky off-road tyres, heard from outside, outdoors, no doppler, seamless loop |
-| `humvee_rev` | one-shot | 2 s | placeholder | a US Army Humvee about 30 metres away moving off: the V8 diesel gunning up with a gruff clatter and a turbo whistle, heard from outside, outdoors |
-| `truck_diesel_idle` | loop | 8 s | placeholder | a big lorry idling about 25 metres away: a large six-cylinder diesel engine rumbling and knocking steadily, heard from outside, outdoors, seamless loop |
-| `truck_diesel_drive` | loop | 8 s | placeholder | a heavy lorry driving past on a road about 30 metres away: a big diesel engine droning under load, a turbo whine, tyres roaring on tarmac, heard from outside, outdoors, no doppler, seamless loop |
-| `truck_diesel_rev` | one-shot | 3 s | placeholder | a heavy lorry about 30 metres away pulling away: a big diesel engine labouring up through its revs with a deep growl, a puff of exhaust, heard from outside, outdoors |
-| `truck_air_brake` | one-shot | 1.5 s | placeholder | a heavy lorry pulling up about 25 metres away: a short squeal of brakes then the sharp hiss of its air brakes releasing, heard from outside, outdoors |
-| `moto_idle` | loop | 6 s | placeholder | a small old two-stroke motorcycle idling about 15 metres away: a thin popping, burbling single-cylinder engine ticking over unevenly, heard from outside, outdoors, seamless loop |
-| `moto_drive` | loop | 6 s | placeholder | a small two-stroke motorcycle riding along a town street about 20 metres away: a nasal rasping buzz held at steady revs, a tinny rattling exhaust, heard from outside, outdoors, no doppler, seamless loop |
-| `moto_rev` | one-shot | 2 s | placeholder | a small two-stroke motorcycle about 20 metres away pulling away: the engine snarling up through its revs with a high nasal whine and a puff of blue smoke, heard from outside, outdoors |
-| `hind_turbine` | loop | 8 s | placeholder | a Soviet Mi-24 Hind helicopter hovering about 150 metres away: the shrill whine of its twin gas turbines and a hot exhaust roar, the rotor beat faint under it, heard from the ground, outdoors, no doppler, seamless loop |
-| `hind_turbine_load` | loop | 8 s | placeholder | a Soviet Mi-24 Hind helicopter flying fast and low about 200 metres away: its twin gas turbines at full power, a harsh rising whine and a heavy exhaust roar, heard from the ground, outdoors, no doppler, seamless loop |
-| `apache_turbine` | loop | 8 s | placeholder | an AH-64 Apache helicopter hovering about 150 metres away: the steady whine of its twin turboshaft engines, a smooth exhaust hiss, the rotor beat faint under it, heard from the ground, outdoors, no doppler, seamless loop |
-| `apache_turbine_load` | loop | 8 s | placeholder | an AH-64 Apache helicopter making a fast attack run about 200 metres away: its turboshaft engines at full power, a strong rising whine and exhaust roar, heard from the ground, outdoors, no doppler, seamless loop |
-| `blackhawk_turbine` | loop | 8 s | placeholder | a UH-60 Black Hawk helicopter idling on the ground at a landing zone about 40 metres away: its twin turbines whining at ground idle, the rotor turning slowly overhead with a soft whoosh, heard from outside, outdoors, seamless loop |
-| `blackhawk_turbine_load` | loop | 8 s | placeholder | a UH-60 Black Hawk helicopter flying about 150 metres away: its twin turbines at flight power, a steady high whine and exhaust roar, heard from the ground, outdoors, no doppler, seamless loop |
-| `blackhawk_spool_up` | one-shot | 5 s | placeholder | a UH-60 Black Hawk helicopter about 40 metres away pulling pitch to lift off: the turbines spooling up to full power with a rising whine, the rotor beat quickening and deepening, a gust of rotor wash, heard from outside, outdoors |
-| `blackhawk_spool_down` | one-shot | 5 s | placeholder | a UH-60 Black Hawk helicopter about 40 metres away settling onto a landing zone: the turbines easing back from flight power to ground idle with a falling whine, the rotor beat slowing and softening, heard from outside, outdoors |
+| `turbine_spool_up` | one-shot | 3 s | ✅ turbine_spool_up_01.mp3, turbine_spool_up_02.mp3, turbine_spool_up_03.mp3, turbine_spool_up_04.mp3, turbine_spool_up_05.mp3 | M1 Abrams gas turbine accelerating hard from idle: the jet whine rising steeply in pitch, a deepening exhaust roar building under it, the tank starting to move, outdoors, close |
+| `turbine_spool_down` | one-shot | 3 s | ✅ turbine_spool_down_01.mp3, turbine_spool_down_02.mp3, turbine_spool_down_03.mp3, turbine_spool_down_04.mp3, turbine_spool_down_05.mp3 | M1 Abrams gas turbine throttling back from full power: the jet whine falling away in pitch, the exhaust roar sighing down to a steady idle, outdoors, close |
+| `transmission_shift` | one-shot | 1 s | ✅ transmission_shift_01.mp3, transmission_shift_02.mp3, transmission_shift_03.mp3, transmission_shift_04.mp3, transmission_shift_05.mp3 | a heavy tank automatic transmission changing gear under a running gas turbine: a dull mechanical clunk, a brief dip and recovery in the turbine whine, outdoors, close |
+| `turbine_rough` | loop | 8 s | ✅ turbine_rough_01.mp3, turbine_rough_02.mp3, turbine_rough_03.mp3, turbine_rough_04.mp3, turbine_rough_05.mp3, turbine_rough_06.mp3, turbine_rough_07.mp3, turbine_rough_08.mp3, turbine_rough_09.mp3, turbine_rough_10.mp3 | a damaged M1 Abrams gas turbine running rough: an uneven surging jet whine that wavers up and down, stuttering and sputtering, a loose panel rattling, outdoors, close, seamless loop |
+| `turbine_wrecked` | loop | 8 s | ✅ turbine_wrecked_01.mp3, turbine_wrecked_02.mp3, turbine_wrecked_03.mp3, turbine_wrecked_04.mp3, turbine_wrecked_05.mp3 | a badly damaged tank gas turbine barely running: a grinding failing bearing screeching, metal scraping and rattling, a wheezing labouring whine, intermittent hissing, outdoors, close, seamless loop |
+| `turbine_strain` | loop | 8 s | ✅ turbine_strain_01.mp3, turbine_strain_02.mp3, turbine_strain_03.mp3, turbine_strain_04.mp3, turbine_strain_05.mp3 | a tank gas turbine labouring and overheating: a strained high-pitched whine, a droning roar, ticking hot metal and a hissing cooling fan, outdoors, close, seamless loop |
+| `turbine_surge` | one-shot | 1.5 s | ✅ turbine_surge_01.mp3, turbine_surge_02.mp3, turbine_surge_03.mp3, turbine_surge_04.mp3, turbine_surge_05.mp3 | a damaged gas turbine engine surging: a sharp compressor stall bang and cough, a burst of exhaust, the whine dipping then recovering, outdoors, close |
+| `engine_start_cold` | one-shot | 7 s | ✅ engine_start_cold_01.mp3, engine_start_cold_02.mp3, engine_start_cold_03.mp3, engine_start_cold_04.mp3, engine_start_cold_05.mp3 | a frozen M1 Abrams gas turbine struggling to start in deep cold: the starter whirring and labouring, a failed light-off, then a cough and the jet whine finally spooling up to idle, outdoors, close |
+| `ally_turbine_idle` | loop | 8 s | ✅ ally_turbine_idle_01.mp3, ally_turbine_idle_02.mp3, ally_turbine_idle_03.mp3, ally_turbine_idle_04.mp3, ally_turbine_idle_05.mp3 | another M1 Abrams tank idling about 30 metres away: a steady high gas turbine whine over a low rumble, heard from outside, stationary, outdoors, seamless loop |
+| `ally_turbine_drive` | loop | 8 s | ✅ ally_turbine_drive_01.mp3, ally_turbine_drive_02.mp3, ally_turbine_drive_03.mp3, ally_turbine_drive_04.mp3, ally_turbine_drive_05.mp3 | another M1 Abrams tank driving past about 40 metres away: a loud gas turbine whine and roar with steel tracks clanking and squealing, heard from outside, outdoors, no doppler, seamless loop |
+| `ally_turbine_spool` | one-shot | 2.5 s | ✅ ally_turbine_spool_01.mp3, ally_turbine_spool_02.mp3, ally_turbine_spool_03.mp3, ally_turbine_spool_04.mp3, ally_turbine_spool_05.mp3 | an M1 Abrams tank about 40 metres away moving off: its gas turbine whine rising sharply and the exhaust roar building, heard from outside, outdoors |
+| `enemy_diesel_idle` | loop | 8 s | ✅ enemy_diesel_idle_01.mp3, enemy_diesel_idle_02.mp3, enemy_diesel_idle_03.mp3, enemy_diesel_idle_04.mp3, enemy_diesel_idle_05.mp3 | a Soviet T-72 tank idling about 30 metres away: a lumpy throbbing V-12 diesel engine, a deep uneven chug with a mechanical clatter, heard from outside, outdoors, seamless loop |
+| `enemy_diesel_drive` | loop | 8 s | ✅ enemy_diesel_drive_01.mp3, enemy_diesel_drive_02.mp3, enemy_diesel_drive_03.mp3, enemy_diesel_drive_04.mp3, enemy_diesel_drive_05.mp3 | a Soviet T-72 tank driving past about 40 metres away: a loud labouring V-12 diesel roar with a rough throb, steel tracks clanking and squealing, heard from outside, outdoors, no doppler, seamless loop |
+| `enemy_diesel_rev` | one-shot | 2.5 s | ✅ enemy_diesel_rev_01.mp3, enemy_diesel_rev_02.mp3, enemy_diesel_rev_03.mp3, enemy_diesel_rev_04.mp3, enemy_diesel_rev_05.mp3 | a Soviet T-72 tank about 40 metres away revving to move off: the V-12 diesel bellowing up from idle with a rough snarl and a puff of exhaust, heard from outside, outdoors |
+| `technical_idle` | loop | 8 s | ✅ technical_idle_01.mp3, technical_idle_02.mp3, technical_idle_03.mp3, technical_idle_04.mp3, technical_idle_05.mp3 | a battered old Toyota pickup truck idling about 20 metres away: a tired four-cylinder engine ticking over unevenly, a rattling exhaust and loose metal, heard from outside, outdoors, seamless loop |
+| `technical_drive` | loop | 8 s | ✅ technical_drive_01.mp3, technical_drive_02.mp3, technical_drive_03.mp3, technical_drive_04.mp3, technical_drive_05.mp3 | a battered old Toyota pickup truck driving fast over rough dirt about 30 metres away: a strained revving engine, a rattling exhaust, the bed and a mounted gun clanking over bumps, heard from outside, outdoors, no doppler, seamless loop |
+| `technical_rev` | one-shot | 2 s | ✅ technical_rev_01.mp3, technical_rev_02.mp3, technical_rev_03.mp3, technical_rev_04.mp3, technical_rev_05.mp3 | a battered old pickup truck about 30 metres away pulling away hard: the engine revving up with a rough rasp, tyres spinning briefly on gravel, heard from outside, outdoors |
+| `humvee_idle` | loop | 8 s | ✅ humvee_idle_01.mp3, humvee_idle_02.mp3, humvee_idle_03.mp3, humvee_idle_04.mp3, humvee_idle_05.mp3 | a US Army Humvee idling about 20 metres away: a deep clattering V8 diesel ticking over, a steady knock, heard from outside, outdoors, seamless loop |
+| `humvee_drive` | loop | 8 s | ✅ humvee_drive_01.mp3, humvee_drive_02.mp3, humvee_drive_03.mp3, humvee_drive_04.mp3, humvee_drive_05.mp3 | a US Army Humvee driving past about 30 metres away: a gruff V8 diesel under load, the whine of a turbocharger and the hum of chunky off-road tyres, heard from outside, outdoors, no doppler, seamless loop |
+| `humvee_rev` | one-shot | 2 s | ✅ humvee_rev_01.mp3, humvee_rev_02.mp3, humvee_rev_03.mp3, humvee_rev_04.mp3, humvee_rev_05.mp3 | a US Army Humvee about 30 metres away moving off: the V8 diesel gunning up with a gruff clatter and a turbo whistle, heard from outside, outdoors |
+| `truck_diesel_idle` | loop | 8 s | ✅ truck_diesel_idle_01.mp3, truck_diesel_idle_02.mp3, truck_diesel_idle_03.mp3, truck_diesel_idle_04.mp3, truck_diesel_idle_05.mp3 | a big lorry idling about 25 metres away: a large six-cylinder diesel engine rumbling and knocking steadily, heard from outside, outdoors, seamless loop |
+| `truck_diesel_drive` | loop | 8 s | ✅ truck_diesel_drive_01.mp3, truck_diesel_drive_02.mp3, truck_diesel_drive_03.mp3, truck_diesel_drive_04.mp3, truck_diesel_drive_05.mp3 | a heavy lorry driving past on a road about 30 metres away: a big diesel engine droning under load, a turbo whine, tyres roaring on tarmac, heard from outside, outdoors, no doppler, seamless loop |
+| `truck_diesel_rev` | one-shot | 3 s | ✅ truck_diesel_rev_01.mp3, truck_diesel_rev_02.mp3, truck_diesel_rev_03.mp3, truck_diesel_rev_04.mp3, truck_diesel_rev_05.mp3 | a heavy lorry about 30 metres away pulling away: a big diesel engine labouring up through its revs with a deep growl, a puff of exhaust, heard from outside, outdoors |
+| `truck_air_brake` | one-shot | 1.5 s | ✅ truck_air_brake_01.mp3, truck_air_brake_02.mp3, truck_air_brake_03.mp3, truck_air_brake_04.mp3, truck_air_brake_05.mp3 | a heavy lorry pulling up about 25 metres away: a short squeal of brakes then the sharp hiss of its air brakes releasing, heard from outside, outdoors |
+| `moto_idle` | loop | 6 s | ✅ moto_idle_01.mp3, moto_idle_02.mp3, moto_idle_03.mp3, moto_idle_04.mp3, moto_idle_05.mp3 | a small old two-stroke motorcycle idling about 15 metres away: a thin popping, burbling single-cylinder engine ticking over unevenly, heard from outside, outdoors, seamless loop |
+| `moto_drive` | loop | 6 s | ✅ moto_drive_01.mp3, moto_drive_02.mp3, moto_drive_03.mp3, moto_drive_04.mp3, moto_drive_05.mp3 | a small two-stroke motorcycle riding along a town street about 20 metres away: a nasal rasping buzz held at steady revs, a tinny rattling exhaust, heard from outside, outdoors, no doppler, seamless loop |
+| `moto_rev` | one-shot | 2 s | ✅ moto_rev_01.mp3, moto_rev_02.mp3, moto_rev_03.mp3, moto_rev_04.mp3, moto_rev_05.mp3 | a small two-stroke motorcycle about 20 metres away pulling away: the engine snarling up through its revs with a high nasal whine and a puff of blue smoke, heard from outside, outdoors |
+| `hind_turbine` | loop | 8 s | ✅ hind_turbine_01.mp3, hind_turbine_02.mp3, hind_turbine_03.mp3, hind_turbine_04.mp3, hind_turbine_05.mp3 | a Soviet Mi-24 Hind helicopter hovering about 150 metres away: the shrill whine of its twin gas turbines and a hot exhaust roar, the rotor beat faint under it, heard from the ground, outdoors, no doppler, seamless loop |
+| `hind_turbine_load` | loop | 8 s | ✅ hind_turbine_load_01.mp3, hind_turbine_load_02.mp3, hind_turbine_load_03.mp3, hind_turbine_load_04.mp3, hind_turbine_load_05.mp3 | a Soviet Mi-24 Hind helicopter flying fast and low about 200 metres away: its twin gas turbines at full power, a harsh rising whine and a heavy exhaust roar, heard from the ground, outdoors, no doppler, seamless loop |
+| `apache_turbine` | loop | 8 s | ✅ apache_turbine_01.mp3, apache_turbine_02.mp3, apache_turbine_03.mp3, apache_turbine_04.mp3, apache_turbine_05.mp3 | an AH-64 Apache helicopter hovering about 150 metres away: the steady whine of its twin turboshaft engines, a smooth exhaust hiss, the rotor beat faint under it, heard from the ground, outdoors, no doppler, seamless loop |
+| `apache_turbine_load` | loop | 8 s | ✅ apache_turbine_load_01.mp3, apache_turbine_load_02.mp3, apache_turbine_load_03.mp3, apache_turbine_load_04.mp3, apache_turbine_load_05.mp3 | an AH-64 Apache helicopter making a fast attack run about 200 metres away: its turboshaft engines at full power, a strong rising whine and exhaust roar, heard from the ground, outdoors, no doppler, seamless loop |
+| `blackhawk_turbine` | loop | 8 s | ✅ blackhawk_turbine_01.mp3, blackhawk_turbine_02.mp3, blackhawk_turbine_03.mp3, blackhawk_turbine_04.mp3, blackhawk_turbine_05.mp3 | a UH-60 Black Hawk helicopter idling on the ground at a landing zone about 40 metres away: its twin turbines whining at ground idle, the rotor turning slowly overhead with a soft whoosh, heard from outside, outdoors, seamless loop |
+| `blackhawk_turbine_load` | loop | 8 s | ✅ blackhawk_turbine_load_01.mp3, blackhawk_turbine_load_02.mp3, blackhawk_turbine_load_03.mp3, blackhawk_turbine_load_04.mp3, blackhawk_turbine_load_05.mp3 | a UH-60 Black Hawk helicopter flying about 150 metres away: its twin turbines at flight power, a steady high whine and exhaust roar, heard from the ground, outdoors, no doppler, seamless loop |
+| `blackhawk_spool_up` | one-shot | 5 s | ✅ blackhawk_spool_up_01.mp3, blackhawk_spool_up_02.mp3, blackhawk_spool_up_03.mp3, blackhawk_spool_up_04.mp3, blackhawk_spool_up_05.mp3 | a UH-60 Black Hawk helicopter about 40 metres away pulling pitch to lift off: the turbines spooling up to full power with a rising whine, the rotor beat quickening and deepening, a gust of rotor wash, heard from outside, outdoors |
+| `blackhawk_spool_down` | one-shot | 5 s | ✅ blackhawk_spool_down_01.mp3, blackhawk_spool_down_02.mp3, blackhawk_spool_down_03.mp3, blackhawk_spool_down_04.mp3, blackhawk_spool_down_05.mp3 | a UH-60 Black Hawk helicopter about 40 metres away settling onto a landing zone: the turbines easing back from flight power to ground idle with a falling whine, the rotor beat slowing and softening, heard from outside, outdoors |
 | `a10_engine` | loop | 8 s | placeholder | an A-10 Warthog jet flying about 400 metres away at cruise power: the distinctive hollow whistling whine of its twin turbofan engines over a broad roar, heard from the ground, outdoors, no doppler, steady, seamless loop |
 | `a10_engine_power` | loop | 8 s | placeholder | an A-10 Warthog jet climbing away at full power about 400 metres away: its twin turbofans howling, a loud rising whistle and a heavy roar, heard from the ground, outdoors, no doppler, steady, seamless loop |
 | `f117_engine` | loop | 8 s | placeholder | a jet bomber flying high overhead about a kilometre up: a dull, deep, distant rumbling roar with almost no whine, muffled by the distance, heard from the ground, outdoors, no doppler, steady, seamless loop |
