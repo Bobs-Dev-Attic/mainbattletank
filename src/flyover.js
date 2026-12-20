@@ -7,7 +7,9 @@ import { groundHeight } from './terrain.js';
 import { liftClear } from './world.js';
 
 const FAR = 2200; // nothing further from the start than this is flown to
-const MERGE = 180; // points of interest closer together than this are one stop
+const MERGE = 180;
+/** Marks that name an enemy position: kept out of the flight. */
+export const HIDDEN = /DUG-IN|TRENCH|LAAGER|COMMAND POST|TRUCK PARK|ARMOUR COLUMN/; // points of interest closer together than this are one stop
 
 /** Groups of red vehicles, `r` metres across at most: [{ x, z, n, names }]. */
 export function clusters(units, r = 260) {
@@ -78,9 +80,12 @@ export function pointsOfInterest(g) {
   for (const w of g.wps || []) add(w.x, w.z, w.label || 'OBJECTIVE', 4);
   const cue = g.mission.cue && g.mission.cue(g);
   if (cue) add(cue.x, cue.z, cue.label || 'OBJECTIVE', 4);
-  for (const m of (g.mission.marks && g.mission.marks(g)) || []) if (m.label && !/BASE|START/.test(m.label)) add(m.x, m.z, m.label, 3);
-  const red = g.units.filter((u) => u.side === 'red' && u.alive && u.st).map((u) => ({ x: u.st.x, z: u.st.z, name: ((u.spec && u.spec.name) || 'VEHICLE').replace(/^enemy /i, '').toUpperCase() }));
-  for (const c of clusters(red)) add(c.x, c.z, `ENEMY: ${groupLabel(c.names)}`, 3);
+  // (not the marks that give away where the enemy sits: those are for finding out)
+  for (const m of (g.mission.marks && g.mission.marks(g)) || []) if (m.label && !/BASE|START/.test(m.label) && !HIDDEN.test(m.label)) add(m.x, m.z, m.label, 3);
+  // enemy already in place and dug in stays hidden; enemy already on the move shows only as the
+  // way it's coming, not what it is
+  const moving = g.units.filter((u) => u.side === 'red' && u.alive && u.st && u.route && u.route.length).map((u) => ({ x: u.st.x, z: u.st.z, name: '' }));
+  for (const c of clusters(moving, 500)) add(c.x, c.z, 'EXPECTED ENEMY APPROACH', 2);
   const seen = [];
   for (const w of g.waveList || []) {
     if (!w.from || seen.length >= 2 || seen.some((s) => Math.hypot(s.x - w.from.x, s.z - w.from.z) < 500)) continue;
@@ -91,11 +96,6 @@ export function pointsOfInterest(g) {
   }
   // what the mission itself points out (where its enemy will come from, if it isn't in place yet)
   for (const q of g.mission.intel || []) add(q.x, q.z, q.label, q.prio ?? 3);
-  // nothing at all: the ground ahead
-  if (!pois.length) {
-    const P = g.player.st;
-    for (const d of [500, 1000]) add(P.x + Math.sin(P.heading) * d, P.z + Math.cos(P.heading) * d, 'THE GROUND AHEAD', 1);
-  }
   return pois;
 }
 
@@ -105,7 +105,9 @@ export class Flyover {
   /** At the mission's start: fly, unless there is nothing to show. */
   begin() {
     const g = this.g, P = g.player.st;
-    const stops = pickStops({ x: P.x, z: P.z }, pointsOfInterest(g));
+    let stops = pickStops({ x: P.x, z: P.z }, pointsOfInterest(g));
+    // nothing to show beyond where we start: the ground ahead
+    if (!stops.length) stops = [500, 1000].map((d) => ({ x: P.x + Math.sin(P.heading) * d, z: P.z + Math.cos(P.heading) * d, label: 'THE GROUND AHEAD', prio: 1 }));
     if (!stops.length) { this.on = null; return false; }
     const h = P.heading, fx = Math.sin(h), fz = Math.cos(h);
     const gy = (x, z) => groundHeight(x, z);

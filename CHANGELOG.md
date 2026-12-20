@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.100.1
+- **Opening fly-over: no more spoilers.** The fly-over no longer shows enemy already in
+  position, dug in or waiting in ambush; you have to find them yourself. It still shows where
+  attacks are expected to come from, but not what is coming. Objectives are still shown.
+- **Ground ahead.** A mission with nothing to show beyond your start point now flies over the
+  ground ahead.
+
 ## 0.100.0
 **Opening fly-over.** Every combat mission now opens with a short flight over the battlefield,
 so you know what you're heading into:
