@@ -11,7 +11,8 @@ import { makeSoldier, limbGeom } from './models.js';
 import { PAINT } from './geom.js';
 import { groundHeight, lineOfSight } from './terrain.js';
 import { hitBuilding, inFootprint } from './world.js';
-import { play } from './audio.js';
+import { play, listenerAt } from './audio.js';
+import { footstep, stepHeard, STEPS } from './footsteps.js';
 import { markLife } from './ground.js';
 import { throwVelocity } from './thrown.js';
 import { footPath, clearWalk, awayFrom, dangerAt } from './footpath.js';
@@ -452,9 +453,19 @@ export class Soldier {
     if (this.pace2 < gap) return;
     this.pace2 = 0;
     const P = g.camera.position;
-    if ((this.x - P.x) ** 2 + (this.z - P.z) ** 2 > 140 * 140 || this.y > groundHeight(this.x, this.z) + 0.4) return;
-    const kind = g.world.surface(this.x, this.z);
-    if (kind === 'rock' || (g.world.water(this.x, this.z)?.depth || 0) > 0.1) return;
+    const d2 = (this.x - P.x) ** 2 + (this.z - P.z) ** 2;
+    if (d2 > 140 * 140) return;
+    const floor = this.y > groundHeight(this.x, this.z) + 0.4;
+    const kind = g.world.surface(this.x, this.z), depth = g.world.water(this.x, this.z)?.depth || 0;
+    // the step heard (footsteps.js): near enough, and within the budget
+    const ear = listenerAt();
+    if (stepHeard(g.steps ||= {}, Math.hypot(this.x - ear.x, this.y - ear.y, this.z - ear.z), ear.inside, g.time)) {
+      const at = { x: this.x, y: this.y, z: this.z };
+      for (const f of footstep({ surf: kind, water: depth, floor, gait: gt, civ: this.civ, child: this.persona && this.persona.age === 'child', size: this.size })) {
+        play(f.id, { at, ref: STEPS.ref, vol: f.vol, rate: f.rate, near: true });
+      }
+    }
+    if (floor || kind === 'rock' || depth > 0.1) return;
     this.foot = -(this.foot || 1);
     const sx = Math.cos(this.heading) * 0.11 * this.size * this.foot, sz = -Math.sin(this.heading) * 0.11 * this.size * this.foot;
     const fx = Math.sin(this.heading), fz = Math.cos(this.heading), L = 0.3 * this.size;

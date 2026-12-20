@@ -112,6 +112,19 @@ function makeSynth() {
   a = 0;
   synth.bike_chain = render(L, (t) => { a = a * 0.7 + noise() * 0.3; const ph = (t * cyc(1.5)) % 1; return a * 0.12 * (0.7 + 0.3 * Math.sin(TAU * cyc(3) * t)) + Math.sin(TAU * cyc(1400) * t) * 0.015 + Math.exp(-ph * 30) * noise() * 0.08; });
   synth.bike_freewheel = render(1, (t) => { const ph = (t * 24) % 1; return Math.exp(-ph * 60) * (Math.sin(TAU * 3800 * ph) * 0.35 + noise() * 0.25); });
+  // footsteps: a heel strike's thump (body, Hz; how quickly it dies) and the ground's grit after it
+  const step = (sec, body, die, grit, gritDie, extra = () => 0) => { let n = 0; return render(sec, (t) => { n = n * 0.6 + noise() * 0.4; return Math.sin(TAU * body * t) * Math.exp(-t * die) * 0.5 + n * grit * Math.exp(-t * gritDie) + extra(t); }); };
+  synth.step_hard = step(0.5, 180, 60, 0.6, 45);
+  synth.step_dirt = step(0.5, 110, 40, 0.35, 25);
+  synth.step_sand = step(0.5, 90, 30, 0.3, 12);
+  synth.step_gravel = step(0.5, 140, 50, 0.3, 10, (t) => (Math.random() < 0.004 * Math.exp(-t * 8) ? noise() * 0.8 : 0));
+  synth.step_mud = step(0.7, 70, 18, 0.15, 6, (t) => Math.sin(TAU * (260 - 120 * t) * t) * 0.12 * Math.exp(-((t - 0.3) ** 2) * 80));
+  synth.step_snow = step(0.6, 120, 35, 0.4, 9, (t) => Math.sin(TAU * 1600 * t) * 0.03 * Math.exp(-t * 12));
+  synth.step_water = step(0.7, 90, 25, 0.5, 5);
+  synth.step_floor = step(0.5, 210, 35, 0.2, 40, (t) => Math.sin(TAU * 420 * t) * 0.15 * Math.exp(-t * 30));
+  a = 0;
+  synth.crawl_rustle = render(0.8, (t) => { a = a * 0.5 + noise() * 0.5; return a * 0.3 * Math.sin(Math.PI * t / 0.8); });
+  synth.kit_rattle = render(0.6, (t) => { let v = 0; for (const [o, f] of [[0.02, 2300], [0.09, 3100], [0.15, 1800], [0.24, 2700]]) { const u = t - o; if (u > 0) v += Math.sin(TAU * f * u) * Math.exp(-u * 70) * 0.25 + noise() * Math.exp(-u * 120) * 0.2; } return v; });
   synth.turret_traverse = render(L, (t) => Math.sin(TAU * cyc(410) * t) * 0.18 + Math.sin(TAU * cyc(820) * t) * 0.08 + Math.sin(TAU * cyc(1230) * t) * 0.04 + noise() * 0.05);
   a = 0;
   synth.interior_hum = render(L, (t) => { a = a * 0.97 + noise() * 0.03; return Math.sin(TAU * 120 * t) * 0.12 + Math.sin(TAU * 240 * t) * 0.05 + a * 1.4; });
@@ -773,6 +786,8 @@ export function throughHull(d, inside, civ) {
 }
 
 export function setListener(x, y, z, inside) { lis.x = x; lis.y = y; lis.z = z; lis.inside = inside; }
+/** Where the ear is: { x, y, z, inside } (the camera; inside the tank or not). */
+export const listenerAt = () => lis;
 
 /**
  * Play a sound. o: { vol, rate, at: {x,y,z} (a place in the world), ref (m at which it's at full
