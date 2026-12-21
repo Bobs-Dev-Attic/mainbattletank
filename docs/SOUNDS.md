@@ -4,7 +4,7 @@ Every sound in the game is synthesized as a placeholder until a recording replac
 one, put a file named after its id in `public/sfx/`: `main_gun.mp3` (or `.ogg`, `.wav`, `.flac`,
 `.m4a`). For variety, give several takes as `main_gun_01.mp3`, `main_gun_02.mp3`…: each time the
 sound plays, one is picked at random. Rebuild (or restart `npm run dev`) and the game uses them;
-the menu says how many of the 821 sounds are recordings.
+the menu says how many of the 1063 sounds are recordings.
 
 Making them in ComfyUI: the prompts below are starting points for a text-to-audio model (Stable
 Audio Open, for instance). Tips:
@@ -49,6 +49,248 @@ is still what plays for the old use, but the new weapon only sounds like it unti
 | `vo_hz_barrier` | 0.80.0 | nothing (silent, the words show on screen) | ✅ recorded |
 | `vo_hz_wall` | 0.80.0 | nothing (silent, the words show on screen) | ✅ recorded |
 | `vo_hz_building` | 0.80.0 | nothing (silent, the words show on screen) | ✅ recorded |
+| `vo_rp_order_bound` | 0.126.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_rp_order_slow` | 0.126.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_rp_order_normal` | 0.126.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_rp_order_fast` | 0.126.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_rp_order_tight` | 0.126.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_rp_order_free` | 0.126.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_rp_order_objective` | 0.126.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_rp_order_move` | 0.126.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_rp_order_hold` | 0.126.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_rp_order_follow` | 0.126.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_rp_order_echelon` | 0.126.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_rp_order_column` | 0.126.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_rp_order_line` | 0.126.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_rp_order_wedge` | 0.126.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_rc_ack_tight` | 0.126.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_rc_ack_free` | 0.126.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_rc_ack_moving` | 0.126.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_rc_ack_hold` | 0.126.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_rc_ack_wilco` | 0.126.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_rc_ack_roger` | 0.126.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_rc_set` | 0.126.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_rc_flank` | 0.126.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_rc_smoke` | 0.126.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_rc_through` | 0.126.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_rc_damaged` | 0.126.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_rc_rolled` | 0.126.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_rc_bail` | 0.126.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_rc_lost_6` | 0.126.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_rc_lost_5` | 0.126.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_rc_lost_4` | 0.126.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_rc_lost_3` | 0.126.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_rc_lost_2` | 0.126.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_rc_kill_any` | 0.126.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_rc_kill_troops` | 0.126.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_rc_kill_rpg` | 0.126.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_rc_kill_hind` | 0.126.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_rc_kill_technical` | 0.126.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_rc_kill_pc` | 0.126.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_rc_kill_armor` | 0.126.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_rc_eng_any` | 0.126.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_rc_eng_troops` | 0.126.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_rc_eng_rpg` | 0.126.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_rc_eng_hind` | 0.126.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_rc_eng_technical` | 0.126.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_rc_eng_pc` | 0.126.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_rc_eng_armor` | 0.126.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_rc_dir_rear` | 0.126.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_rc_dir_right_flank` | 0.126.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_rc_dir_left_flank` | 0.126.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_rc_dir_right_front` | 0.126.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_rc_dir_left_front` | 0.126.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_rc_dir_front` | 0.126.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_rc_spot_troops` | 0.126.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_rc_spot_rpg` | 0.126.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_rc_spot_hind` | 0.126.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_rc_spot_technical` | 0.126.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_rc_spot_pc` | 0.126.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_rc_spot_armor` | 0.126.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_rb_ack_tight` | 0.126.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_rb_ack_free` | 0.126.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_rb_ack_moving` | 0.126.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_rb_ack_hold` | 0.126.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_rb_ack_wilco` | 0.126.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_rb_ack_roger` | 0.126.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_rb_set` | 0.126.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_rb_flank` | 0.126.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_rb_smoke` | 0.126.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_rb_through` | 0.126.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_rb_damaged` | 0.126.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_rb_rolled` | 0.126.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_rb_bail` | 0.126.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_rb_lost_6` | 0.126.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_rb_lost_5` | 0.126.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_rb_lost_4` | 0.126.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_rb_lost_3` | 0.126.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_rb_lost_2` | 0.126.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_rb_kill_any` | 0.126.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_rb_kill_troops` | 0.126.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_rb_kill_rpg` | 0.126.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_rb_kill_hind` | 0.126.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_rb_kill_technical` | 0.126.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_rb_kill_pc` | 0.126.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_rb_kill_armor` | 0.126.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_rb_eng_any` | 0.126.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_rb_eng_troops` | 0.126.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_rb_eng_rpg` | 0.126.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_rb_eng_hind` | 0.126.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_rb_eng_technical` | 0.126.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_rb_eng_pc` | 0.126.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_rb_eng_armor` | 0.126.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_rb_dir_rear` | 0.126.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_rb_dir_right_flank` | 0.126.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_rb_dir_left_flank` | 0.126.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_rb_dir_right_front` | 0.126.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_rb_dir_left_front` | 0.126.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_rb_dir_front` | 0.126.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_rb_spot_troops` | 0.126.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_rb_spot_rpg` | 0.126.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_rb_spot_hind` | 0.126.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_rb_spot_technical` | 0.126.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_rb_spot_pc` | 0.126.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_rb_spot_armor` | 0.126.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_ra_ack_tight` | 0.126.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_ra_ack_free` | 0.126.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_ra_ack_moving` | 0.126.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_ra_ack_hold` | 0.126.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_ra_ack_wilco` | 0.126.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_ra_ack_roger` | 0.126.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_ra_set` | 0.126.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_ra_flank` | 0.126.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_ra_smoke` | 0.126.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_ra_through` | 0.126.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_ra_damaged` | 0.126.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_ra_rolled` | 0.126.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_ra_bail` | 0.126.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_ra_lost_6` | 0.126.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_ra_lost_5` | 0.126.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_ra_lost_4` | 0.126.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_ra_lost_3` | 0.126.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_ra_lost_2` | 0.126.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_ra_kill_any` | 0.126.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_ra_kill_troops` | 0.126.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_ra_kill_rpg` | 0.126.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_ra_kill_hind` | 0.126.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_ra_kill_technical` | 0.126.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_ra_kill_pc` | 0.126.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_ra_kill_armor` | 0.126.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_ra_eng_any` | 0.126.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_ra_eng_troops` | 0.126.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_ra_eng_rpg` | 0.126.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_ra_eng_hind` | 0.126.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_ra_eng_technical` | 0.126.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_ra_eng_pc` | 0.126.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_ra_eng_armor` | 0.126.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_ra_dir_rear` | 0.126.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_ra_dir_right_flank` | 0.126.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_ra_dir_left_flank` | 0.126.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_ra_dir_right_front` | 0.126.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_ra_dir_left_front` | 0.126.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_ra_dir_front` | 0.126.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_ra_spot_troops` | 0.126.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_ra_spot_rpg` | 0.126.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_ra_spot_hind` | 0.126.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_ra_spot_technical` | 0.126.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_ra_spot_pc` | 0.126.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_ra_spot_armor` | 0.126.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_cs_raider_6` | 0.126.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_cs_raider_5` | 0.126.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_cs_raider_4` | 0.126.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_cs_raider_3` | 0.126.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_cs_raider_2` | 0.126.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_net_raider` | 0.126.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_cs_nomad_6` | 0.126.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_cs_nomad_5` | 0.126.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_cs_nomad_4` | 0.126.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_cs_nomad_3` | 0.126.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_cs_nomad_2` | 0.126.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_net_nomad` | 0.126.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_cs_hammer_6` | 0.126.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_cs_hammer_5` | 0.126.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_cs_hammer_4` | 0.126.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_cs_hammer_3` | 0.126.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_cs_hammer_2` | 0.126.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_net_hammer` | 0.126.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_cs_dragoon_6` | 0.126.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_cs_dragoon_5` | 0.126.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_cs_dragoon_4` | 0.126.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_cs_dragoon_3` | 0.126.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_cs_dragoon_2` | 0.126.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_net_dragoon` | 0.126.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_cs_blackjack_6` | 0.126.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_cs_blackjack_5` | 0.126.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_cs_blackjack_4` | 0.126.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_cs_blackjack_3` | 0.126.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_cs_blackjack_2` | 0.126.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_net_blackjack` | 0.126.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_cs_spartan_6` | 0.126.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_cs_spartan_5` | 0.126.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_cs_spartan_4` | 0.126.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_cs_spartan_3` | 0.126.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_cs_spartan_2` | 0.126.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_net_spartan` | 0.126.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_cs_gunslinger_6` | 0.126.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_cs_gunslinger_5` | 0.126.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_cs_gunslinger_4` | 0.126.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_cs_gunslinger_3` | 0.126.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_cs_gunslinger_2` | 0.126.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_net_gunslinger` | 0.126.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_cs_reaper_6` | 0.126.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_cs_reaper_5` | 0.126.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_cs_reaper_4` | 0.126.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_cs_reaper_3` | 0.126.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_cs_reaper_2` | 0.126.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_net_reaper` | 0.126.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_cs_mustang_6` | 0.126.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_cs_mustang_5` | 0.126.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_cs_mustang_4` | 0.126.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_cs_mustang_3` | 0.126.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_cs_mustang_2` | 0.126.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_net_mustang` | 0.126.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_cs_ironhorse_6` | 0.126.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_cs_ironhorse_5` | 0.126.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_cs_ironhorse_4` | 0.126.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_cs_ironhorse_3` | 0.126.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_cs_ironhorse_2` | 0.126.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_net_ironhorse` | 0.126.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_cs_viper_6` | 0.126.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_cs_viper_5` | 0.126.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_cs_viper_4` | 0.126.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_cs_viper_3` | 0.126.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_cs_viper_2` | 0.126.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_net_viper` | 0.126.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_cs_outlaw_6` | 0.126.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_cs_outlaw_5` | 0.126.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_cs_outlaw_4` | 0.126.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_cs_outlaw_3` | 0.126.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_cs_outlaw_2` | 0.126.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_net_outlaw` | 0.126.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_cs_comanche_6` | 0.126.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_cs_comanche_5` | 0.126.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_cs_comanche_4` | 0.126.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_cs_comanche_3` | 0.126.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_cs_comanche_2` | 0.126.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_net_comanche` | 0.126.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_cs_bulldog_6` | 0.126.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_cs_bulldog_5` | 0.126.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_cs_bulldog_4` | 0.126.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_cs_bulldog_3` | 0.126.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_cs_bulldog_2` | 0.126.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_net_bulldog` | 0.126.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_cs_warhorse_6` | 0.126.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_cs_warhorse_5` | 0.126.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_cs_warhorse_4` | 0.126.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_cs_warhorse_3` | 0.126.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_cs_warhorse_2` | 0.126.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_net_warhorse` | 0.126.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_cs_sabre_6` | 0.126.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_cs_sabre_5` | 0.126.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_cs_sabre_4` | 0.126.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_cs_sabre_3` | 0.126.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_cs_sabre_2` | 0.126.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_net_sabre` | 0.126.0 | nothing (silent, the words show on screen) | needs a recording |
 | `vo_wing_eng_troops` | 0.92.0 | nothing (silent, the words show on screen) | ✅ recorded |
 | `vo_wing_spot_troops` | 0.92.0 | nothing (silent, the words show on screen) | ✅ recorded |
 | `vo_wing_eng_rpg` | 0.92.0 | nothing (silent, the words show on screen) | ✅ recorded |
@@ -1031,12 +1273,12 @@ is still what plays for the old use, but the new weapon only sounds like it unti
 | `ammo_crate` | one-shot | 1.5 s | ✅ ammo_crate_01.mp3, ammo_crate_02.mp3, ammo_crate_03.mp3, ammo_crate_04.mp3, ammo_crate_05.mp3 | a soldier cracking open a wooden ammunition crate: the snap of a metal band being cut, latches flipped, a heavy hinged lid thrown back, close, outdoors |
 | `shell_stow` | one-shot | 1.2 s | ✅ shell_stow_01.mp3, shell_stow_02.mp3, shell_stow_03.mp3, shell_stow_04.mp3, shell_stow_05.mp3 | a 120mm tank round in its fibre tube handed up and slid into a steel ammunition rack in a tank turret: a hollow scrape and a solid metallic clunk as it seats, close, outdoors |
 | `hatch_close` | one-shot | 1 s | ✅ hatch_close_01.mp3, hatch_close_02.mp3, hatch_close_03.mp3, hatch_close_04.mp3, hatch_close_05.mp3 | a heavy steel tank hatch pulled shut from inside: a hinge creak and a solid ringing clang, the latch thrown, outdoors, close |
-| `vo_resupply_request` | voice | 4 s | placeholder | male US Army tank commander on military radio, the tank engine idling behind him, urgent but controlled: "Hauler, Sabre Six. Request emergency resupply, class five, main gun, at my position.", radio filter |
-| `vo_resupply_eta` | voice | 4 s | placeholder | US Army CH-47 Chinook pilot on military radio, calm, heavy twin-rotor noise behind him: "Roger, Sabre Six. Wheels up with a full load. E.T.A. under a minute. Pop smoke if you need to.", radio filter |
+| `vo_resupply_request` | voice | 4 s | placeholder | male US Army tank commander on military radio, the tank engine idling behind him, urgent but controlled: "Hauler, Hauler. Request emergency resupply, class five, main gun, at my position, over.", radio filter |
+| `vo_resupply_eta` | voice | 4 s | placeholder | US Army CH-47 Chinook pilot on military radio, calm, heavy twin-rotor noise behind him: "Roger. Wheels up with a full load. E.T.A. under a minute. Pop smoke if you need to.", radio filter |
 | `vo_resupply_final` | voice | 3 s | placeholder | US Army CH-47 Chinook pilot on military radio, calm, heavy twin-rotor noise behind him: loud: "Hauler Two-Six, short final with your load. Keep your heads down.", radio filter |
-| `vo_resupply_release` | voice | 4 s | placeholder | US Army CH-47 Chinook pilot on military radio, calm, heavy twin-rotor noise behind him: "Load is on the deck. Releasing. Hauler is R.T.B. Good hunting, Sabre.", radio filter |
-| `vo_resupply_wait` | voice | 3 s | placeholder | US Army CH-47 Chinook pilot on military radio, calm, heavy twin-rotor noise behind him: "Negative, Sabre. Hauler is turning around for another lift. Wait one.", radio filter |
-| `vo_resupply_nodz` | voice | 3.5 s | placeholder | US Army CH-47 Chinook pilot on military radio, calm, heavy twin-rotor noise behind him: "Sabre, no safe drop zone at your position. Move to open ground.", radio filter |
+| `vo_resupply_release` | voice | 4 s | placeholder | US Army CH-47 Chinook pilot on military radio, calm, heavy twin-rotor noise behind him: "Load is on the deck. Releasing. Hauler is R.T.B. Good hunting.", radio filter |
+| `vo_resupply_wait` | voice | 3 s | placeholder | US Army CH-47 Chinook pilot on military radio, calm, heavy twin-rotor noise behind him: "Negative. Hauler is turning around for another lift. Wait one.", radio filter |
+| `vo_resupply_nodz` | voice | 3.5 s | placeholder | US Army CH-47 Chinook pilot on military radio, calm, heavy twin-rotor noise behind him: "No safe drop zone at your position. Move to open ground.", radio filter |
 | `vo_resupply_low` | voice | 3.5 s | placeholder | male US Army tank loader over the intercom, a little worried: "Main gun rounds running low, sir. Call Hauler for a resupply." |
 | `vo_resupply_full` | voice | 2 s | placeholder | male US Army tank loader over the intercom, matter-of-fact: "We're fully stowed, sir. No need." |
 | `vo_resupply_go` | voice | 2.5 s | placeholder | male US Army tank commander over the intercom, brisk: "Loader, gunner, go get it. Make it quick." |
@@ -1460,6 +1702,248 @@ is still what plays for the old use, but the new weapon only sounds like it unti
 | `vo_wing_eng_rpg` | voice | 1.4 s | ✅ vo_wing_eng_rpg_01.mp3, vo_wing_eng_rpg_02.mp3, vo_wing_eng_rpg_03.mp3, vo_wing_eng_rpg_04.mp3, vo_wing_eng_rpg_05.mp3 | male US Army tank commander on military radio, firm, his gun about to fire: "Engaging R-P-G team!" (a wingman opening fire on it; it follows his callsign, so no breath before), radio filter |
 | `vo_wing_spot_troops` | voice | 1.4 s | ✅ vo_wing_spot_troops_01.mp3, vo_wing_spot_troops_02.mp3, vo_wing_spot_troops_03.mp3, vo_wing_spot_troops_04.mp3, vo_wing_spot_troops_05.mp3 | male US Army tank commander on military radio, alert and clipped: "Contact, troops!" (a wingman reporting an enemy he has just seen; it follows his callsign, so no breath before), radio filter |
 | `vo_wing_eng_troops` | voice | 1.4 s | ✅ vo_wing_eng_troops_01.mp3, vo_wing_eng_troops_02.mp3, vo_wing_eng_troops_03.mp3, vo_wing_eng_troops_04.mp3, vo_wing_eng_troops_05.mp3 | male US Army tank commander on military radio, firm, his gun about to fire: "Engaging troops!" (a wingman opening fire on it; it follows his callsign, so no breath before), radio filter |
+| `vo_net_sabre` | voice | 1.4 s | placeholder | male US Army tank platoon leader, a lieutenant in his mid-20s, calm, clear and measured, General American accent, on the platoon radio, the net call to his whole platoon before an order; the order follows straight on, so no breath after: "Sabre, Sabre One,", radio filter |
+| `vo_cs_sabre_2` | voice | 1 s | placeholder | male US Army tank commander, a staff sergeant in his 30s, gravelly, laid-back Texas drawl, on the platoon radio, just his own call sign, said before his report; it follows straight on, so cut it tight, no breath after: "Sabre Two,", radio filter |
+| `vo_cs_sabre_3` | voice | 1 s | placeholder | male US Army tank commander, a sergeant in his late 20s, quick and sharp, New York accent, on the platoon radio, just his own call sign, said before his report; it follows straight on, so cut it tight, no breath after: "Sabre Three,", radio filter |
+| `vo_cs_sabre_4` | voice | 1 s | placeholder | male US Army platoon sergeant, a sergeant first class in his 40s, deep, slow and steady, Midwestern, on the platoon radio, just his own call sign, said before his report; it follows straight on, so cut it tight, no breath after: "Sabre Four,", radio filter |
+| `vo_cs_sabre_5` | voice | 1 s | placeholder | male US Army tank commander, a staff sergeant in his 30s, gravelly, laid-back Texas drawl, on the platoon radio, just his own call sign, said before his report; it follows straight on, so cut it tight, no breath after: "Sabre Five,", radio filter |
+| `vo_cs_sabre_6` | voice | 1 s | placeholder | male US Army tank commander, a sergeant in his late 20s, quick and sharp, New York accent, on the platoon radio, just his own call sign, said before his report; it follows straight on, so cut it tight, no breath after: "Sabre Six,", radio filter |
+| `vo_net_warhorse` | voice | 1.4 s | placeholder | male US Army tank platoon leader, a lieutenant in his mid-20s, calm, clear and measured, General American accent, on the platoon radio, the net call to his whole platoon before an order; the order follows straight on, so no breath after: "Warhorse, Warhorse One,", radio filter |
+| `vo_cs_warhorse_2` | voice | 1 s | placeholder | male US Army tank commander, a staff sergeant in his 30s, gravelly, laid-back Texas drawl, on the platoon radio, just his own call sign, said before his report; it follows straight on, so cut it tight, no breath after: "Warhorse Two,", radio filter |
+| `vo_cs_warhorse_3` | voice | 1 s | placeholder | male US Army tank commander, a sergeant in his late 20s, quick and sharp, New York accent, on the platoon radio, just his own call sign, said before his report; it follows straight on, so cut it tight, no breath after: "Warhorse Three,", radio filter |
+| `vo_cs_warhorse_4` | voice | 1 s | placeholder | male US Army platoon sergeant, a sergeant first class in his 40s, deep, slow and steady, Midwestern, on the platoon radio, just his own call sign, said before his report; it follows straight on, so cut it tight, no breath after: "Warhorse Four,", radio filter |
+| `vo_cs_warhorse_5` | voice | 1 s | placeholder | male US Army tank commander, a staff sergeant in his 30s, gravelly, laid-back Texas drawl, on the platoon radio, just his own call sign, said before his report; it follows straight on, so cut it tight, no breath after: "Warhorse Five,", radio filter |
+| `vo_cs_warhorse_6` | voice | 1 s | placeholder | male US Army tank commander, a sergeant in his late 20s, quick and sharp, New York accent, on the platoon radio, just his own call sign, said before his report; it follows straight on, so cut it tight, no breath after: "Warhorse Six,", radio filter |
+| `vo_net_bulldog` | voice | 1.4 s | placeholder | male US Army tank platoon leader, a lieutenant in his mid-20s, calm, clear and measured, General American accent, on the platoon radio, the net call to his whole platoon before an order; the order follows straight on, so no breath after: "Bulldog, Bulldog One,", radio filter |
+| `vo_cs_bulldog_2` | voice | 1 s | placeholder | male US Army tank commander, a staff sergeant in his 30s, gravelly, laid-back Texas drawl, on the platoon radio, just his own call sign, said before his report; it follows straight on, so cut it tight, no breath after: "Bulldog Two,", radio filter |
+| `vo_cs_bulldog_3` | voice | 1 s | placeholder | male US Army tank commander, a sergeant in his late 20s, quick and sharp, New York accent, on the platoon radio, just his own call sign, said before his report; it follows straight on, so cut it tight, no breath after: "Bulldog Three,", radio filter |
+| `vo_cs_bulldog_4` | voice | 1 s | placeholder | male US Army platoon sergeant, a sergeant first class in his 40s, deep, slow and steady, Midwestern, on the platoon radio, just his own call sign, said before his report; it follows straight on, so cut it tight, no breath after: "Bulldog Four,", radio filter |
+| `vo_cs_bulldog_5` | voice | 1 s | placeholder | male US Army tank commander, a staff sergeant in his 30s, gravelly, laid-back Texas drawl, on the platoon radio, just his own call sign, said before his report; it follows straight on, so cut it tight, no breath after: "Bulldog Five,", radio filter |
+| `vo_cs_bulldog_6` | voice | 1 s | placeholder | male US Army tank commander, a sergeant in his late 20s, quick and sharp, New York accent, on the platoon radio, just his own call sign, said before his report; it follows straight on, so cut it tight, no breath after: "Bulldog Six,", radio filter |
+| `vo_net_comanche` | voice | 1.4 s | placeholder | male US Army tank platoon leader, a lieutenant in his mid-20s, calm, clear and measured, General American accent, on the platoon radio, the net call to his whole platoon before an order; the order follows straight on, so no breath after: "Comanche, Comanche One,", radio filter |
+| `vo_cs_comanche_2` | voice | 1 s | placeholder | male US Army tank commander, a staff sergeant in his 30s, gravelly, laid-back Texas drawl, on the platoon radio, just his own call sign, said before his report; it follows straight on, so cut it tight, no breath after: "Comanche Two,", radio filter |
+| `vo_cs_comanche_3` | voice | 1 s | placeholder | male US Army tank commander, a sergeant in his late 20s, quick and sharp, New York accent, on the platoon radio, just his own call sign, said before his report; it follows straight on, so cut it tight, no breath after: "Comanche Three,", radio filter |
+| `vo_cs_comanche_4` | voice | 1 s | placeholder | male US Army platoon sergeant, a sergeant first class in his 40s, deep, slow and steady, Midwestern, on the platoon radio, just his own call sign, said before his report; it follows straight on, so cut it tight, no breath after: "Comanche Four,", radio filter |
+| `vo_cs_comanche_5` | voice | 1 s | placeholder | male US Army tank commander, a staff sergeant in his 30s, gravelly, laid-back Texas drawl, on the platoon radio, just his own call sign, said before his report; it follows straight on, so cut it tight, no breath after: "Comanche Five,", radio filter |
+| `vo_cs_comanche_6` | voice | 1 s | placeholder | male US Army tank commander, a sergeant in his late 20s, quick and sharp, New York accent, on the platoon radio, just his own call sign, said before his report; it follows straight on, so cut it tight, no breath after: "Comanche Six,", radio filter |
+| `vo_net_outlaw` | voice | 1.4 s | placeholder | male US Army tank platoon leader, a lieutenant in his mid-20s, calm, clear and measured, General American accent, on the platoon radio, the net call to his whole platoon before an order; the order follows straight on, so no breath after: "Outlaw, Outlaw One,", radio filter |
+| `vo_cs_outlaw_2` | voice | 1 s | placeholder | male US Army tank commander, a staff sergeant in his 30s, gravelly, laid-back Texas drawl, on the platoon radio, just his own call sign, said before his report; it follows straight on, so cut it tight, no breath after: "Outlaw Two,", radio filter |
+| `vo_cs_outlaw_3` | voice | 1 s | placeholder | male US Army tank commander, a sergeant in his late 20s, quick and sharp, New York accent, on the platoon radio, just his own call sign, said before his report; it follows straight on, so cut it tight, no breath after: "Outlaw Three,", radio filter |
+| `vo_cs_outlaw_4` | voice | 1 s | placeholder | male US Army platoon sergeant, a sergeant first class in his 40s, deep, slow and steady, Midwestern, on the platoon radio, just his own call sign, said before his report; it follows straight on, so cut it tight, no breath after: "Outlaw Four,", radio filter |
+| `vo_cs_outlaw_5` | voice | 1 s | placeholder | male US Army tank commander, a staff sergeant in his 30s, gravelly, laid-back Texas drawl, on the platoon radio, just his own call sign, said before his report; it follows straight on, so cut it tight, no breath after: "Outlaw Five,", radio filter |
+| `vo_cs_outlaw_6` | voice | 1 s | placeholder | male US Army tank commander, a sergeant in his late 20s, quick and sharp, New York accent, on the platoon radio, just his own call sign, said before his report; it follows straight on, so cut it tight, no breath after: "Outlaw Six,", radio filter |
+| `vo_net_viper` | voice | 1.4 s | placeholder | male US Army tank platoon leader, a lieutenant in his mid-20s, calm, clear and measured, General American accent, on the platoon radio, the net call to his whole platoon before an order; the order follows straight on, so no breath after: "Viper, Viper One,", radio filter |
+| `vo_cs_viper_2` | voice | 1 s | placeholder | male US Army tank commander, a staff sergeant in his 30s, gravelly, laid-back Texas drawl, on the platoon radio, just his own call sign, said before his report; it follows straight on, so cut it tight, no breath after: "Viper Two,", radio filter |
+| `vo_cs_viper_3` | voice | 1 s | placeholder | male US Army tank commander, a sergeant in his late 20s, quick and sharp, New York accent, on the platoon radio, just his own call sign, said before his report; it follows straight on, so cut it tight, no breath after: "Viper Three,", radio filter |
+| `vo_cs_viper_4` | voice | 1 s | placeholder | male US Army platoon sergeant, a sergeant first class in his 40s, deep, slow and steady, Midwestern, on the platoon radio, just his own call sign, said before his report; it follows straight on, so cut it tight, no breath after: "Viper Four,", radio filter |
+| `vo_cs_viper_5` | voice | 1 s | placeholder | male US Army tank commander, a staff sergeant in his 30s, gravelly, laid-back Texas drawl, on the platoon radio, just his own call sign, said before his report; it follows straight on, so cut it tight, no breath after: "Viper Five,", radio filter |
+| `vo_cs_viper_6` | voice | 1 s | placeholder | male US Army tank commander, a sergeant in his late 20s, quick and sharp, New York accent, on the platoon radio, just his own call sign, said before his report; it follows straight on, so cut it tight, no breath after: "Viper Six,", radio filter |
+| `vo_net_ironhorse` | voice | 1.4 s | placeholder | male US Army tank platoon leader, a lieutenant in his mid-20s, calm, clear and measured, General American accent, on the platoon radio, the net call to his whole platoon before an order; the order follows straight on, so no breath after: "Ironhorse, Ironhorse One,", radio filter |
+| `vo_cs_ironhorse_2` | voice | 1 s | placeholder | male US Army tank commander, a staff sergeant in his 30s, gravelly, laid-back Texas drawl, on the platoon radio, just his own call sign, said before his report; it follows straight on, so cut it tight, no breath after: "Ironhorse Two,", radio filter |
+| `vo_cs_ironhorse_3` | voice | 1 s | placeholder | male US Army tank commander, a sergeant in his late 20s, quick and sharp, New York accent, on the platoon radio, just his own call sign, said before his report; it follows straight on, so cut it tight, no breath after: "Ironhorse Three,", radio filter |
+| `vo_cs_ironhorse_4` | voice | 1 s | placeholder | male US Army platoon sergeant, a sergeant first class in his 40s, deep, slow and steady, Midwestern, on the platoon radio, just his own call sign, said before his report; it follows straight on, so cut it tight, no breath after: "Ironhorse Four,", radio filter |
+| `vo_cs_ironhorse_5` | voice | 1 s | placeholder | male US Army tank commander, a staff sergeant in his 30s, gravelly, laid-back Texas drawl, on the platoon radio, just his own call sign, said before his report; it follows straight on, so cut it tight, no breath after: "Ironhorse Five,", radio filter |
+| `vo_cs_ironhorse_6` | voice | 1 s | placeholder | male US Army tank commander, a sergeant in his late 20s, quick and sharp, New York accent, on the platoon radio, just his own call sign, said before his report; it follows straight on, so cut it tight, no breath after: "Ironhorse Six,", radio filter |
+| `vo_net_mustang` | voice | 1.4 s | placeholder | male US Army tank platoon leader, a lieutenant in his mid-20s, calm, clear and measured, General American accent, on the platoon radio, the net call to his whole platoon before an order; the order follows straight on, so no breath after: "Mustang, Mustang One,", radio filter |
+| `vo_cs_mustang_2` | voice | 1 s | placeholder | male US Army tank commander, a staff sergeant in his 30s, gravelly, laid-back Texas drawl, on the platoon radio, just his own call sign, said before his report; it follows straight on, so cut it tight, no breath after: "Mustang Two,", radio filter |
+| `vo_cs_mustang_3` | voice | 1 s | placeholder | male US Army tank commander, a sergeant in his late 20s, quick and sharp, New York accent, on the platoon radio, just his own call sign, said before his report; it follows straight on, so cut it tight, no breath after: "Mustang Three,", radio filter |
+| `vo_cs_mustang_4` | voice | 1 s | placeholder | male US Army platoon sergeant, a sergeant first class in his 40s, deep, slow and steady, Midwestern, on the platoon radio, just his own call sign, said before his report; it follows straight on, so cut it tight, no breath after: "Mustang Four,", radio filter |
+| `vo_cs_mustang_5` | voice | 1 s | placeholder | male US Army tank commander, a staff sergeant in his 30s, gravelly, laid-back Texas drawl, on the platoon radio, just his own call sign, said before his report; it follows straight on, so cut it tight, no breath after: "Mustang Five,", radio filter |
+| `vo_cs_mustang_6` | voice | 1 s | placeholder | male US Army tank commander, a sergeant in his late 20s, quick and sharp, New York accent, on the platoon radio, just his own call sign, said before his report; it follows straight on, so cut it tight, no breath after: "Mustang Six,", radio filter |
+| `vo_net_reaper` | voice | 1.4 s | placeholder | male US Army tank platoon leader, a lieutenant in his mid-20s, calm, clear and measured, General American accent, on the platoon radio, the net call to his whole platoon before an order; the order follows straight on, so no breath after: "Reaper, Reaper One,", radio filter |
+| `vo_cs_reaper_2` | voice | 1 s | placeholder | male US Army tank commander, a staff sergeant in his 30s, gravelly, laid-back Texas drawl, on the platoon radio, just his own call sign, said before his report; it follows straight on, so cut it tight, no breath after: "Reaper Two,", radio filter |
+| `vo_cs_reaper_3` | voice | 1 s | placeholder | male US Army tank commander, a sergeant in his late 20s, quick and sharp, New York accent, on the platoon radio, just his own call sign, said before his report; it follows straight on, so cut it tight, no breath after: "Reaper Three,", radio filter |
+| `vo_cs_reaper_4` | voice | 1 s | placeholder | male US Army platoon sergeant, a sergeant first class in his 40s, deep, slow and steady, Midwestern, on the platoon radio, just his own call sign, said before his report; it follows straight on, so cut it tight, no breath after: "Reaper Four,", radio filter |
+| `vo_cs_reaper_5` | voice | 1 s | placeholder | male US Army tank commander, a staff sergeant in his 30s, gravelly, laid-back Texas drawl, on the platoon radio, just his own call sign, said before his report; it follows straight on, so cut it tight, no breath after: "Reaper Five,", radio filter |
+| `vo_cs_reaper_6` | voice | 1 s | placeholder | male US Army tank commander, a sergeant in his late 20s, quick and sharp, New York accent, on the platoon radio, just his own call sign, said before his report; it follows straight on, so cut it tight, no breath after: "Reaper Six,", radio filter |
+| `vo_net_gunslinger` | voice | 1.4 s | placeholder | male US Army tank platoon leader, a lieutenant in his mid-20s, calm, clear and measured, General American accent, on the platoon radio, the net call to his whole platoon before an order; the order follows straight on, so no breath after: "Gunslinger, Gunslinger One,", radio filter |
+| `vo_cs_gunslinger_2` | voice | 1 s | placeholder | male US Army tank commander, a staff sergeant in his 30s, gravelly, laid-back Texas drawl, on the platoon radio, just his own call sign, said before his report; it follows straight on, so cut it tight, no breath after: "Gunslinger Two,", radio filter |
+| `vo_cs_gunslinger_3` | voice | 1 s | placeholder | male US Army tank commander, a sergeant in his late 20s, quick and sharp, New York accent, on the platoon radio, just his own call sign, said before his report; it follows straight on, so cut it tight, no breath after: "Gunslinger Three,", radio filter |
+| `vo_cs_gunslinger_4` | voice | 1 s | placeholder | male US Army platoon sergeant, a sergeant first class in his 40s, deep, slow and steady, Midwestern, on the platoon radio, just his own call sign, said before his report; it follows straight on, so cut it tight, no breath after: "Gunslinger Four,", radio filter |
+| `vo_cs_gunslinger_5` | voice | 1 s | placeholder | male US Army tank commander, a staff sergeant in his 30s, gravelly, laid-back Texas drawl, on the platoon radio, just his own call sign, said before his report; it follows straight on, so cut it tight, no breath after: "Gunslinger Five,", radio filter |
+| `vo_cs_gunslinger_6` | voice | 1 s | placeholder | male US Army tank commander, a sergeant in his late 20s, quick and sharp, New York accent, on the platoon radio, just his own call sign, said before his report; it follows straight on, so cut it tight, no breath after: "Gunslinger Six,", radio filter |
+| `vo_net_spartan` | voice | 1.4 s | placeholder | male US Army tank platoon leader, a lieutenant in his mid-20s, calm, clear and measured, General American accent, on the platoon radio, the net call to his whole platoon before an order; the order follows straight on, so no breath after: "Spartan, Spartan One,", radio filter |
+| `vo_cs_spartan_2` | voice | 1 s | placeholder | male US Army tank commander, a staff sergeant in his 30s, gravelly, laid-back Texas drawl, on the platoon radio, just his own call sign, said before his report; it follows straight on, so cut it tight, no breath after: "Spartan Two,", radio filter |
+| `vo_cs_spartan_3` | voice | 1 s | placeholder | male US Army tank commander, a sergeant in his late 20s, quick and sharp, New York accent, on the platoon radio, just his own call sign, said before his report; it follows straight on, so cut it tight, no breath after: "Spartan Three,", radio filter |
+| `vo_cs_spartan_4` | voice | 1 s | placeholder | male US Army platoon sergeant, a sergeant first class in his 40s, deep, slow and steady, Midwestern, on the platoon radio, just his own call sign, said before his report; it follows straight on, so cut it tight, no breath after: "Spartan Four,", radio filter |
+| `vo_cs_spartan_5` | voice | 1 s | placeholder | male US Army tank commander, a staff sergeant in his 30s, gravelly, laid-back Texas drawl, on the platoon radio, just his own call sign, said before his report; it follows straight on, so cut it tight, no breath after: "Spartan Five,", radio filter |
+| `vo_cs_spartan_6` | voice | 1 s | placeholder | male US Army tank commander, a sergeant in his late 20s, quick and sharp, New York accent, on the platoon radio, just his own call sign, said before his report; it follows straight on, so cut it tight, no breath after: "Spartan Six,", radio filter |
+| `vo_net_blackjack` | voice | 1.4 s | placeholder | male US Army tank platoon leader, a lieutenant in his mid-20s, calm, clear and measured, General American accent, on the platoon radio, the net call to his whole platoon before an order; the order follows straight on, so no breath after: "Blackjack, Blackjack One,", radio filter |
+| `vo_cs_blackjack_2` | voice | 1 s | placeholder | male US Army tank commander, a staff sergeant in his 30s, gravelly, laid-back Texas drawl, on the platoon radio, just his own call sign, said before his report; it follows straight on, so cut it tight, no breath after: "Blackjack Two,", radio filter |
+| `vo_cs_blackjack_3` | voice | 1 s | placeholder | male US Army tank commander, a sergeant in his late 20s, quick and sharp, New York accent, on the platoon radio, just his own call sign, said before his report; it follows straight on, so cut it tight, no breath after: "Blackjack Three,", radio filter |
+| `vo_cs_blackjack_4` | voice | 1 s | placeholder | male US Army platoon sergeant, a sergeant first class in his 40s, deep, slow and steady, Midwestern, on the platoon radio, just his own call sign, said before his report; it follows straight on, so cut it tight, no breath after: "Blackjack Four,", radio filter |
+| `vo_cs_blackjack_5` | voice | 1 s | placeholder | male US Army tank commander, a staff sergeant in his 30s, gravelly, laid-back Texas drawl, on the platoon radio, just his own call sign, said before his report; it follows straight on, so cut it tight, no breath after: "Blackjack Five,", radio filter |
+| `vo_cs_blackjack_6` | voice | 1 s | placeholder | male US Army tank commander, a sergeant in his late 20s, quick and sharp, New York accent, on the platoon radio, just his own call sign, said before his report; it follows straight on, so cut it tight, no breath after: "Blackjack Six,", radio filter |
+| `vo_net_dragoon` | voice | 1.4 s | placeholder | male US Army tank platoon leader, a lieutenant in his mid-20s, calm, clear and measured, General American accent, on the platoon radio, the net call to his whole platoon before an order; the order follows straight on, so no breath after: "Dragoon, Dragoon One,", radio filter |
+| `vo_cs_dragoon_2` | voice | 1 s | placeholder | male US Army tank commander, a staff sergeant in his 30s, gravelly, laid-back Texas drawl, on the platoon radio, just his own call sign, said before his report; it follows straight on, so cut it tight, no breath after: "Dragoon Two,", radio filter |
+| `vo_cs_dragoon_3` | voice | 1 s | placeholder | male US Army tank commander, a sergeant in his late 20s, quick and sharp, New York accent, on the platoon radio, just his own call sign, said before his report; it follows straight on, so cut it tight, no breath after: "Dragoon Three,", radio filter |
+| `vo_cs_dragoon_4` | voice | 1 s | placeholder | male US Army platoon sergeant, a sergeant first class in his 40s, deep, slow and steady, Midwestern, on the platoon radio, just his own call sign, said before his report; it follows straight on, so cut it tight, no breath after: "Dragoon Four,", radio filter |
+| `vo_cs_dragoon_5` | voice | 1 s | placeholder | male US Army tank commander, a staff sergeant in his 30s, gravelly, laid-back Texas drawl, on the platoon radio, just his own call sign, said before his report; it follows straight on, so cut it tight, no breath after: "Dragoon Five,", radio filter |
+| `vo_cs_dragoon_6` | voice | 1 s | placeholder | male US Army tank commander, a sergeant in his late 20s, quick and sharp, New York accent, on the platoon radio, just his own call sign, said before his report; it follows straight on, so cut it tight, no breath after: "Dragoon Six,", radio filter |
+| `vo_net_hammer` | voice | 1.4 s | placeholder | male US Army tank platoon leader, a lieutenant in his mid-20s, calm, clear and measured, General American accent, on the platoon radio, the net call to his whole platoon before an order; the order follows straight on, so no breath after: "Hammer, Hammer One,", radio filter |
+| `vo_cs_hammer_2` | voice | 1 s | placeholder | male US Army tank commander, a staff sergeant in his 30s, gravelly, laid-back Texas drawl, on the platoon radio, just his own call sign, said before his report; it follows straight on, so cut it tight, no breath after: "Hammer Two,", radio filter |
+| `vo_cs_hammer_3` | voice | 1 s | placeholder | male US Army tank commander, a sergeant in his late 20s, quick and sharp, New York accent, on the platoon radio, just his own call sign, said before his report; it follows straight on, so cut it tight, no breath after: "Hammer Three,", radio filter |
+| `vo_cs_hammer_4` | voice | 1 s | placeholder | male US Army platoon sergeant, a sergeant first class in his 40s, deep, slow and steady, Midwestern, on the platoon radio, just his own call sign, said before his report; it follows straight on, so cut it tight, no breath after: "Hammer Four,", radio filter |
+| `vo_cs_hammer_5` | voice | 1 s | placeholder | male US Army tank commander, a staff sergeant in his 30s, gravelly, laid-back Texas drawl, on the platoon radio, just his own call sign, said before his report; it follows straight on, so cut it tight, no breath after: "Hammer Five,", radio filter |
+| `vo_cs_hammer_6` | voice | 1 s | placeholder | male US Army tank commander, a sergeant in his late 20s, quick and sharp, New York accent, on the platoon radio, just his own call sign, said before his report; it follows straight on, so cut it tight, no breath after: "Hammer Six,", radio filter |
+| `vo_net_nomad` | voice | 1.4 s | placeholder | male US Army tank platoon leader, a lieutenant in his mid-20s, calm, clear and measured, General American accent, on the platoon radio, the net call to his whole platoon before an order; the order follows straight on, so no breath after: "Nomad, Nomad One,", radio filter |
+| `vo_cs_nomad_2` | voice | 1 s | placeholder | male US Army tank commander, a staff sergeant in his 30s, gravelly, laid-back Texas drawl, on the platoon radio, just his own call sign, said before his report; it follows straight on, so cut it tight, no breath after: "Nomad Two,", radio filter |
+| `vo_cs_nomad_3` | voice | 1 s | placeholder | male US Army tank commander, a sergeant in his late 20s, quick and sharp, New York accent, on the platoon radio, just his own call sign, said before his report; it follows straight on, so cut it tight, no breath after: "Nomad Three,", radio filter |
+| `vo_cs_nomad_4` | voice | 1 s | placeholder | male US Army platoon sergeant, a sergeant first class in his 40s, deep, slow and steady, Midwestern, on the platoon radio, just his own call sign, said before his report; it follows straight on, so cut it tight, no breath after: "Nomad Four,", radio filter |
+| `vo_cs_nomad_5` | voice | 1 s | placeholder | male US Army tank commander, a staff sergeant in his 30s, gravelly, laid-back Texas drawl, on the platoon radio, just his own call sign, said before his report; it follows straight on, so cut it tight, no breath after: "Nomad Five,", radio filter |
+| `vo_cs_nomad_6` | voice | 1 s | placeholder | male US Army tank commander, a sergeant in his late 20s, quick and sharp, New York accent, on the platoon radio, just his own call sign, said before his report; it follows straight on, so cut it tight, no breath after: "Nomad Six,", radio filter |
+| `vo_net_raider` | voice | 1.4 s | placeholder | male US Army tank platoon leader, a lieutenant in his mid-20s, calm, clear and measured, General American accent, on the platoon radio, the net call to his whole platoon before an order; the order follows straight on, so no breath after: "Raider, Raider One,", radio filter |
+| `vo_cs_raider_2` | voice | 1 s | placeholder | male US Army tank commander, a staff sergeant in his 30s, gravelly, laid-back Texas drawl, on the platoon radio, just his own call sign, said before his report; it follows straight on, so cut it tight, no breath after: "Raider Two,", radio filter |
+| `vo_cs_raider_3` | voice | 1 s | placeholder | male US Army tank commander, a sergeant in his late 20s, quick and sharp, New York accent, on the platoon radio, just his own call sign, said before his report; it follows straight on, so cut it tight, no breath after: "Raider Three,", radio filter |
+| `vo_cs_raider_4` | voice | 1 s | placeholder | male US Army platoon sergeant, a sergeant first class in his 40s, deep, slow and steady, Midwestern, on the platoon radio, just his own call sign, said before his report; it follows straight on, so cut it tight, no breath after: "Raider Four,", radio filter |
+| `vo_cs_raider_5` | voice | 1 s | placeholder | male US Army tank commander, a staff sergeant in his 30s, gravelly, laid-back Texas drawl, on the platoon radio, just his own call sign, said before his report; it follows straight on, so cut it tight, no breath after: "Raider Five,", radio filter |
+| `vo_cs_raider_6` | voice | 1 s | placeholder | male US Army tank commander, a sergeant in his late 20s, quick and sharp, New York accent, on the platoon radio, just his own call sign, said before his report; it follows straight on, so cut it tight, no breath after: "Raider Six,", radio filter |
+| `vo_ra_spot_armor` | voice | 1.2 s | placeholder | male US Army tank commander, a staff sergeant in his 30s, gravelly, laid-back Texas drawl, on the platoon radio, alert and clipped, an enemy he has just seen; the direction follows straight on, so no breath after and the voice left up: "contact, tank,", radio filter |
+| `vo_ra_spot_pc` | voice | 1.2 s | placeholder | male US Army tank commander, a staff sergeant in his 30s, gravelly, laid-back Texas drawl, on the platoon radio, alert and clipped, an enemy he has just seen; the direction follows straight on, so no breath after and the voice left up: "contact, P-C,", radio filter |
+| `vo_ra_spot_technical` | voice | 1.2 s | placeholder | male US Army tank commander, a staff sergeant in his 30s, gravelly, laid-back Texas drawl, on the platoon radio, alert and clipped, an enemy he has just seen; the direction follows straight on, so no breath after and the voice left up: "contact, technical,", radio filter |
+| `vo_ra_spot_hind` | voice | 1.2 s | placeholder | male US Army tank commander, a staff sergeant in his 30s, gravelly, laid-back Texas drawl, on the platoon radio, alert and clipped, an enemy he has just seen; the direction follows straight on, so no breath after and the voice left up: "contact, Hind,", radio filter |
+| `vo_ra_spot_rpg` | voice | 1.5 s | placeholder | male US Army tank commander, a staff sergeant in his 30s, gravelly, laid-back Texas drawl, on the platoon radio, alert and clipped, an enemy he has just seen; the direction follows straight on, so no breath after and the voice left up: "contact, R-P-G team,", radio filter |
+| `vo_ra_spot_troops` | voice | 1.2 s | placeholder | male US Army tank commander, a staff sergeant in his 30s, gravelly, laid-back Texas drawl, on the platoon radio, alert and clipped, an enemy he has just seen; the direction follows straight on, so no breath after and the voice left up: "contact, dismounts,", radio filter |
+| `vo_ra_dir_front` | voice | 1.2 s | placeholder | male US Army tank commander, a staff sergeant in his 30s, gravelly, laid-back Texas drawl, on the platoon radio, clipped, finishing a contact report straight after "contact, tank," so no breath before: "direct front!", radio filter |
+| `vo_ra_dir_left_front` | voice | 1.2 s | placeholder | male US Army tank commander, a staff sergeant in his 30s, gravelly, laid-back Texas drawl, on the platoon radio, clipped, finishing a contact report straight after "contact, tank," so no breath before: "left front!", radio filter |
+| `vo_ra_dir_right_front` | voice | 1.2 s | placeholder | male US Army tank commander, a staff sergeant in his 30s, gravelly, laid-back Texas drawl, on the platoon radio, clipped, finishing a contact report straight after "contact, tank," so no breath before: "right front!", radio filter |
+| `vo_ra_dir_left_flank` | voice | 1.2 s | placeholder | male US Army tank commander, a staff sergeant in his 30s, gravelly, laid-back Texas drawl, on the platoon radio, clipped, finishing a contact report straight after "contact, tank," so no breath before: "left flank!", radio filter |
+| `vo_ra_dir_right_flank` | voice | 1.2 s | placeholder | male US Army tank commander, a staff sergeant in his 30s, gravelly, laid-back Texas drawl, on the platoon radio, clipped, finishing a contact report straight after "contact, tank," so no breath before: "right flank!", radio filter |
+| `vo_ra_dir_rear` | voice | 0.8 s | placeholder | male US Army tank commander, a staff sergeant in his 30s, gravelly, laid-back Texas drawl, on the platoon radio, clipped, finishing a contact report straight after "contact, tank," so no breath before: "rear!", radio filter |
+| `vo_ra_eng_armor` | voice | 1.2 s | placeholder | male US Army tank commander, a staff sergeant in his 30s, gravelly, laid-back Texas drawl, on the platoon radio, firm, his gun about to fire: "engaging tank!", radio filter |
+| `vo_ra_eng_pc` | voice | 1.2 s | placeholder | male US Army tank commander, a staff sergeant in his 30s, gravelly, laid-back Texas drawl, on the platoon radio, firm, his gun about to fire: "engaging P-C!", radio filter |
+| `vo_ra_eng_technical` | voice | 1.2 s | placeholder | male US Army tank commander, a staff sergeant in his 30s, gravelly, laid-back Texas drawl, on the platoon radio, firm, his gun about to fire: "engaging technical!", radio filter |
+| `vo_ra_eng_hind` | voice | 1.2 s | placeholder | male US Army tank commander, a staff sergeant in his 30s, gravelly, laid-back Texas drawl, on the platoon radio, firm, his gun about to fire: "engaging Hind!", radio filter |
+| `vo_ra_eng_rpg` | voice | 1.5 s | placeholder | male US Army tank commander, a staff sergeant in his 30s, gravelly, laid-back Texas drawl, on the platoon radio, firm, his gun about to fire: "engaging R-P-G team!", radio filter |
+| `vo_ra_eng_troops` | voice | 1.2 s | placeholder | male US Army tank commander, a staff sergeant in his 30s, gravelly, laid-back Texas drawl, on the platoon radio, firm, his gun about to fire: "engaging dismounts!", radio filter |
+| `vo_ra_eng_any` | voice | 1.9 s | placeholder | male US Army tank commander, a staff sergeant in his 30s, gravelly, laid-back Texas drawl, on the platoon radio, firm, his gunner firing: "identified, on the way!", radio filter |
+| `vo_ra_kill_armor` | voice | 1.2 s | placeholder | male US Army tank commander, a staff sergeant in his 30s, gravelly, laid-back Texas drawl, on the platoon radio, steady, satisfied, a kill: "Tank destroyed.", radio filter |
+| `vo_ra_kill_pc` | voice | 1.2 s | placeholder | male US Army tank commander, a staff sergeant in his 30s, gravelly, laid-back Texas drawl, on the platoon radio, steady, satisfied, a kill: "P-C destroyed.", radio filter |
+| `vo_ra_kill_technical` | voice | 1.2 s | placeholder | male US Army tank commander, a staff sergeant in his 30s, gravelly, laid-back Texas drawl, on the platoon radio, steady, satisfied, a kill: "Technical destroyed.", radio filter |
+| `vo_ra_kill_hind` | voice | 1.9 s | placeholder | male US Army tank commander, a staff sergeant in his 30s, gravelly, laid-back Texas drawl, on the platoon radio, steady, satisfied, a kill: "Hind down! Splash one!", radio filter |
+| `vo_ra_kill_rpg` | voice | 1.5 s | placeholder | male US Army tank commander, a staff sergeant in his 30s, gravelly, laid-back Texas drawl, on the platoon radio, steady, satisfied, a kill: "R-P-G team down.", radio filter |
+| `vo_ra_kill_troops` | voice | 1.2 s | placeholder | male US Army tank commander, a staff sergeant in his 30s, gravelly, laid-back Texas drawl, on the platoon radio, steady, satisfied, a kill: "Dismounts down.", radio filter |
+| `vo_ra_kill_any` | voice | 1.2 s | placeholder | male US Army tank commander, a staff sergeant in his 30s, gravelly, laid-back Texas drawl, on the platoon radio, steady, a kill: "target destroyed.", radio filter |
+| `vo_ra_lost_2` | voice | 2.7 s | placeholder | male US Army tank commander, a staff sergeant in his 30s, gravelly, laid-back Texas drawl, on the platoon radio, shouting, shocked, another tank of the platoon just blown up beside him: "Two's hit! Two's hit! No movement!", radio filter |
+| `vo_ra_lost_3` | voice | 2.7 s | placeholder | male US Army tank commander, a staff sergeant in his 30s, gravelly, laid-back Texas drawl, on the platoon radio, shouting, shocked, another tank of the platoon just blown up beside him: "Three's hit! Three's hit! No movement!", radio filter |
+| `vo_ra_lost_4` | voice | 2.7 s | placeholder | male US Army tank commander, a staff sergeant in his 30s, gravelly, laid-back Texas drawl, on the platoon radio, shouting, shocked, another tank of the platoon just blown up beside him: "Four's hit! Four's hit! No movement!", radio filter |
+| `vo_ra_lost_5` | voice | 2.7 s | placeholder | male US Army tank commander, a staff sergeant in his 30s, gravelly, laid-back Texas drawl, on the platoon radio, shouting, shocked, another tank of the platoon just blown up beside him: "Five's hit! Five's hit! No movement!", radio filter |
+| `vo_ra_lost_6` | voice | 2.7 s | placeholder | male US Army tank commander, a staff sergeant in his 30s, gravelly, laid-back Texas drawl, on the platoon radio, shouting, shocked, another tank of the platoon just blown up beside him: "Six's hit! Six's hit! No movement!", radio filter |
+| `vo_ra_bail` | voice | 2.7 s | placeholder | male US Army tank commander, a staff sergeant in his 30s, gravelly, laid-back Texas drawl, on the platoon radio, shouting, alarmed, his own tank knocked out, the crew getting out: "we're hit, we're hit! Bailing out!", radio filter |
+| `vo_ra_rolled` | voice | 3 s | placeholder | male US Army tank commander, a staff sergeant in his 30s, gravelly, laid-back Texas drawl, on the platoon radio, shaken, urgent: "we've rolled over! We're out of the fight!", radio filter |
+| `vo_ra_damaged` | voice | 2.7 s | placeholder | male US Army tank commander, a staff sergeant in his 30s, gravelly, laid-back Texas drawl, on the platoon radio, tense, breathing hard, his tank just took a round but kept going: "we're hit! Still in the fight.", radio filter |
+| `vo_ra_through` | voice | 3 s | placeholder | male US Army tank commander, a staff sergeant in his 30s, gravelly, laid-back Texas drawl, on the platoon radio, matter-of-fact, engine revving: "no way round. Going through the buildings.", radio filter |
+| `vo_ra_smoke` | voice | 1.9 s | placeholder | male US Army tank commander, a staff sergeant in his 30s, gravelly, laid-back Texas drawl, on the platoon radio, urgent, his tank hurt: "popping smoke! Backing out!", radio filter |
+| `vo_ra_flank` | voice | 2.7 s | placeholder | male US Army tank commander, a staff sergeant in his 30s, gravelly, laid-back Texas drawl, on the platoon radio, calm but quick, engine noise: "moving to the flank. Cover me.", radio filter |
+| `vo_ra_set` | voice | 0.8 s | placeholder | male US Army tank commander, a staff sergeant in his 30s, gravelly, laid-back Texas drawl, on the platoon radio, calm, he has halted in a firing position covering the others: "set.", radio filter |
+| `vo_ra_ack_roger` | voice | 0.8 s | placeholder | male US Army tank commander, a staff sergeant in his 30s, gravelly, laid-back Texas drawl, on the platoon radio, calm, acknowledging an order: "roger.", radio filter |
+| `vo_ra_ack_wilco` | voice | 0.8 s | placeholder | male US Army tank commander, a staff sergeant in his 30s, gravelly, laid-back Texas drawl, on the platoon radio, calm, acknowledging an order: "wilco.", radio filter |
+| `vo_ra_ack_hold` | voice | 1.2 s | placeholder | male US Army tank commander, a staff sergeant in his 30s, gravelly, laid-back Texas drawl, on the platoon radio, calm, acknowledging an order to halt: "roger, holding.", radio filter |
+| `vo_ra_ack_moving` | voice | 1.2 s | placeholder | male US Army tank commander, a staff sergeant in his 30s, gravelly, laid-back Texas drawl, on the platoon radio, acknowledging an order to move, engine revving: "roger, moving.", radio filter |
+| `vo_ra_ack_free` | voice | 1.5 s | placeholder | male US Army tank commander, a staff sergeant in his 30s, gravelly, laid-back Texas drawl, on the platoon radio, firm, acknowledging: "roger, weapons free.", radio filter |
+| `vo_ra_ack_tight` | voice | 1.5 s | placeholder | male US Army tank commander, a staff sergeant in his 30s, gravelly, laid-back Texas drawl, on the platoon radio, calm, acknowledging: "roger, weapons tight.", radio filter |
+| `vo_rb_spot_armor` | voice | 1.2 s | placeholder | male US Army tank commander, a sergeant in his late 20s, quick and sharp, New York accent, on the platoon radio, alert and clipped, an enemy he has just seen; the direction follows straight on, so no breath after and the voice left up: "contact, tank,", radio filter |
+| `vo_rb_spot_pc` | voice | 1.2 s | placeholder | male US Army tank commander, a sergeant in his late 20s, quick and sharp, New York accent, on the platoon radio, alert and clipped, an enemy he has just seen; the direction follows straight on, so no breath after and the voice left up: "contact, P-C,", radio filter |
+| `vo_rb_spot_technical` | voice | 1.2 s | placeholder | male US Army tank commander, a sergeant in his late 20s, quick and sharp, New York accent, on the platoon radio, alert and clipped, an enemy he has just seen; the direction follows straight on, so no breath after and the voice left up: "contact, technical,", radio filter |
+| `vo_rb_spot_hind` | voice | 1.2 s | placeholder | male US Army tank commander, a sergeant in his late 20s, quick and sharp, New York accent, on the platoon radio, alert and clipped, an enemy he has just seen; the direction follows straight on, so no breath after and the voice left up: "contact, Hind,", radio filter |
+| `vo_rb_spot_rpg` | voice | 1.5 s | placeholder | male US Army tank commander, a sergeant in his late 20s, quick and sharp, New York accent, on the platoon radio, alert and clipped, an enemy he has just seen; the direction follows straight on, so no breath after and the voice left up: "contact, R-P-G team,", radio filter |
+| `vo_rb_spot_troops` | voice | 1.2 s | placeholder | male US Army tank commander, a sergeant in his late 20s, quick and sharp, New York accent, on the platoon radio, alert and clipped, an enemy he has just seen; the direction follows straight on, so no breath after and the voice left up: "contact, dismounts,", radio filter |
+| `vo_rb_dir_front` | voice | 1.2 s | placeholder | male US Army tank commander, a sergeant in his late 20s, quick and sharp, New York accent, on the platoon radio, clipped, finishing a contact report straight after "contact, tank," so no breath before: "direct front!", radio filter |
+| `vo_rb_dir_left_front` | voice | 1.2 s | placeholder | male US Army tank commander, a sergeant in his late 20s, quick and sharp, New York accent, on the platoon radio, clipped, finishing a contact report straight after "contact, tank," so no breath before: "left front!", radio filter |
+| `vo_rb_dir_right_front` | voice | 1.2 s | placeholder | male US Army tank commander, a sergeant in his late 20s, quick and sharp, New York accent, on the platoon radio, clipped, finishing a contact report straight after "contact, tank," so no breath before: "right front!", radio filter |
+| `vo_rb_dir_left_flank` | voice | 1.2 s | placeholder | male US Army tank commander, a sergeant in his late 20s, quick and sharp, New York accent, on the platoon radio, clipped, finishing a contact report straight after "contact, tank," so no breath before: "left flank!", radio filter |
+| `vo_rb_dir_right_flank` | voice | 1.2 s | placeholder | male US Army tank commander, a sergeant in his late 20s, quick and sharp, New York accent, on the platoon radio, clipped, finishing a contact report straight after "contact, tank," so no breath before: "right flank!", radio filter |
+| `vo_rb_dir_rear` | voice | 0.8 s | placeholder | male US Army tank commander, a sergeant in his late 20s, quick and sharp, New York accent, on the platoon radio, clipped, finishing a contact report straight after "contact, tank," so no breath before: "rear!", radio filter |
+| `vo_rb_eng_armor` | voice | 1.2 s | placeholder | male US Army tank commander, a sergeant in his late 20s, quick and sharp, New York accent, on the platoon radio, firm, his gun about to fire: "engaging tank!", radio filter |
+| `vo_rb_eng_pc` | voice | 1.2 s | placeholder | male US Army tank commander, a sergeant in his late 20s, quick and sharp, New York accent, on the platoon radio, firm, his gun about to fire: "engaging P-C!", radio filter |
+| `vo_rb_eng_technical` | voice | 1.2 s | placeholder | male US Army tank commander, a sergeant in his late 20s, quick and sharp, New York accent, on the platoon radio, firm, his gun about to fire: "engaging technical!", radio filter |
+| `vo_rb_eng_hind` | voice | 1.2 s | placeholder | male US Army tank commander, a sergeant in his late 20s, quick and sharp, New York accent, on the platoon radio, firm, his gun about to fire: "engaging Hind!", radio filter |
+| `vo_rb_eng_rpg` | voice | 1.5 s | placeholder | male US Army tank commander, a sergeant in his late 20s, quick and sharp, New York accent, on the platoon radio, firm, his gun about to fire: "engaging R-P-G team!", radio filter |
+| `vo_rb_eng_troops` | voice | 1.2 s | placeholder | male US Army tank commander, a sergeant in his late 20s, quick and sharp, New York accent, on the platoon radio, firm, his gun about to fire: "engaging dismounts!", radio filter |
+| `vo_rb_eng_any` | voice | 1.9 s | placeholder | male US Army tank commander, a sergeant in his late 20s, quick and sharp, New York accent, on the platoon radio, firm, his gunner firing: "identified, on the way!", radio filter |
+| `vo_rb_kill_armor` | voice | 1.2 s | placeholder | male US Army tank commander, a sergeant in his late 20s, quick and sharp, New York accent, on the platoon radio, steady, satisfied, a kill: "Tank destroyed.", radio filter |
+| `vo_rb_kill_pc` | voice | 1.2 s | placeholder | male US Army tank commander, a sergeant in his late 20s, quick and sharp, New York accent, on the platoon radio, steady, satisfied, a kill: "P-C destroyed.", radio filter |
+| `vo_rb_kill_technical` | voice | 1.2 s | placeholder | male US Army tank commander, a sergeant in his late 20s, quick and sharp, New York accent, on the platoon radio, steady, satisfied, a kill: "Technical destroyed.", radio filter |
+| `vo_rb_kill_hind` | voice | 1.9 s | placeholder | male US Army tank commander, a sergeant in his late 20s, quick and sharp, New York accent, on the platoon radio, steady, satisfied, a kill: "Hind down! Splash one!", radio filter |
+| `vo_rb_kill_rpg` | voice | 1.5 s | placeholder | male US Army tank commander, a sergeant in his late 20s, quick and sharp, New York accent, on the platoon radio, steady, satisfied, a kill: "R-P-G team down.", radio filter |
+| `vo_rb_kill_troops` | voice | 1.2 s | placeholder | male US Army tank commander, a sergeant in his late 20s, quick and sharp, New York accent, on the platoon radio, steady, satisfied, a kill: "Dismounts down.", radio filter |
+| `vo_rb_kill_any` | voice | 1.2 s | placeholder | male US Army tank commander, a sergeant in his late 20s, quick and sharp, New York accent, on the platoon radio, steady, a kill: "target destroyed.", radio filter |
+| `vo_rb_lost_2` | voice | 2.7 s | placeholder | male US Army tank commander, a sergeant in his late 20s, quick and sharp, New York accent, on the platoon radio, shouting, shocked, another tank of the platoon just blown up beside him: "Two's hit! Two's hit! No movement!", radio filter |
+| `vo_rb_lost_3` | voice | 2.7 s | placeholder | male US Army tank commander, a sergeant in his late 20s, quick and sharp, New York accent, on the platoon radio, shouting, shocked, another tank of the platoon just blown up beside him: "Three's hit! Three's hit! No movement!", radio filter |
+| `vo_rb_lost_4` | voice | 2.7 s | placeholder | male US Army tank commander, a sergeant in his late 20s, quick and sharp, New York accent, on the platoon radio, shouting, shocked, another tank of the platoon just blown up beside him: "Four's hit! Four's hit! No movement!", radio filter |
+| `vo_rb_lost_5` | voice | 2.7 s | placeholder | male US Army tank commander, a sergeant in his late 20s, quick and sharp, New York accent, on the platoon radio, shouting, shocked, another tank of the platoon just blown up beside him: "Five's hit! Five's hit! No movement!", radio filter |
+| `vo_rb_lost_6` | voice | 2.7 s | placeholder | male US Army tank commander, a sergeant in his late 20s, quick and sharp, New York accent, on the platoon radio, shouting, shocked, another tank of the platoon just blown up beside him: "Six's hit! Six's hit! No movement!", radio filter |
+| `vo_rb_bail` | voice | 2.7 s | placeholder | male US Army tank commander, a sergeant in his late 20s, quick and sharp, New York accent, on the platoon radio, shouting, alarmed, his own tank knocked out, the crew getting out: "we're hit, we're hit! Bailing out!", radio filter |
+| `vo_rb_rolled` | voice | 3 s | placeholder | male US Army tank commander, a sergeant in his late 20s, quick and sharp, New York accent, on the platoon radio, shaken, urgent: "we've rolled over! We're out of the fight!", radio filter |
+| `vo_rb_damaged` | voice | 2.7 s | placeholder | male US Army tank commander, a sergeant in his late 20s, quick and sharp, New York accent, on the platoon radio, tense, breathing hard, his tank just took a round but kept going: "we're hit! Still in the fight.", radio filter |
+| `vo_rb_through` | voice | 3 s | placeholder | male US Army tank commander, a sergeant in his late 20s, quick and sharp, New York accent, on the platoon radio, matter-of-fact, engine revving: "no way round. Going through the buildings.", radio filter |
+| `vo_rb_smoke` | voice | 1.9 s | placeholder | male US Army tank commander, a sergeant in his late 20s, quick and sharp, New York accent, on the platoon radio, urgent, his tank hurt: "popping smoke! Backing out!", radio filter |
+| `vo_rb_flank` | voice | 2.7 s | placeholder | male US Army tank commander, a sergeant in his late 20s, quick and sharp, New York accent, on the platoon radio, calm but quick, engine noise: "moving to the flank. Cover me.", radio filter |
+| `vo_rb_set` | voice | 0.8 s | placeholder | male US Army tank commander, a sergeant in his late 20s, quick and sharp, New York accent, on the platoon radio, calm, he has halted in a firing position covering the others: "set.", radio filter |
+| `vo_rb_ack_roger` | voice | 0.8 s | placeholder | male US Army tank commander, a sergeant in his late 20s, quick and sharp, New York accent, on the platoon radio, calm, acknowledging an order: "roger.", radio filter |
+| `vo_rb_ack_wilco` | voice | 0.8 s | placeholder | male US Army tank commander, a sergeant in his late 20s, quick and sharp, New York accent, on the platoon radio, calm, acknowledging an order: "wilco.", radio filter |
+| `vo_rb_ack_hold` | voice | 1.2 s | placeholder | male US Army tank commander, a sergeant in his late 20s, quick and sharp, New York accent, on the platoon radio, calm, acknowledging an order to halt: "roger, holding.", radio filter |
+| `vo_rb_ack_moving` | voice | 1.2 s | placeholder | male US Army tank commander, a sergeant in his late 20s, quick and sharp, New York accent, on the platoon radio, acknowledging an order to move, engine revving: "roger, moving.", radio filter |
+| `vo_rb_ack_free` | voice | 1.5 s | placeholder | male US Army tank commander, a sergeant in his late 20s, quick and sharp, New York accent, on the platoon radio, firm, acknowledging: "roger, weapons free.", radio filter |
+| `vo_rb_ack_tight` | voice | 1.5 s | placeholder | male US Army tank commander, a sergeant in his late 20s, quick and sharp, New York accent, on the platoon radio, calm, acknowledging: "roger, weapons tight.", radio filter |
+| `vo_rc_spot_armor` | voice | 1.2 s | placeholder | male US Army platoon sergeant, a sergeant first class in his 40s, deep, slow and steady, Midwestern, on the platoon radio, alert and clipped, an enemy he has just seen; the direction follows straight on, so no breath after and the voice left up: "contact, tank,", radio filter |
+| `vo_rc_spot_pc` | voice | 1.2 s | placeholder | male US Army platoon sergeant, a sergeant first class in his 40s, deep, slow and steady, Midwestern, on the platoon radio, alert and clipped, an enemy he has just seen; the direction follows straight on, so no breath after and the voice left up: "contact, P-C,", radio filter |
+| `vo_rc_spot_technical` | voice | 1.2 s | placeholder | male US Army platoon sergeant, a sergeant first class in his 40s, deep, slow and steady, Midwestern, on the platoon radio, alert and clipped, an enemy he has just seen; the direction follows straight on, so no breath after and the voice left up: "contact, technical,", radio filter |
+| `vo_rc_spot_hind` | voice | 1.2 s | placeholder | male US Army platoon sergeant, a sergeant first class in his 40s, deep, slow and steady, Midwestern, on the platoon radio, alert and clipped, an enemy he has just seen; the direction follows straight on, so no breath after and the voice left up: "contact, Hind,", radio filter |
+| `vo_rc_spot_rpg` | voice | 1.5 s | placeholder | male US Army platoon sergeant, a sergeant first class in his 40s, deep, slow and steady, Midwestern, on the platoon radio, alert and clipped, an enemy he has just seen; the direction follows straight on, so no breath after and the voice left up: "contact, R-P-G team,", radio filter |
+| `vo_rc_spot_troops` | voice | 1.2 s | placeholder | male US Army platoon sergeant, a sergeant first class in his 40s, deep, slow and steady, Midwestern, on the platoon radio, alert and clipped, an enemy he has just seen; the direction follows straight on, so no breath after and the voice left up: "contact, dismounts,", radio filter |
+| `vo_rc_dir_front` | voice | 1.2 s | placeholder | male US Army platoon sergeant, a sergeant first class in his 40s, deep, slow and steady, Midwestern, on the platoon radio, clipped, finishing a contact report straight after "contact, tank," so no breath before: "direct front!", radio filter |
+| `vo_rc_dir_left_front` | voice | 1.2 s | placeholder | male US Army platoon sergeant, a sergeant first class in his 40s, deep, slow and steady, Midwestern, on the platoon radio, clipped, finishing a contact report straight after "contact, tank," so no breath before: "left front!", radio filter |
+| `vo_rc_dir_right_front` | voice | 1.2 s | placeholder | male US Army platoon sergeant, a sergeant first class in his 40s, deep, slow and steady, Midwestern, on the platoon radio, clipped, finishing a contact report straight after "contact, tank," so no breath before: "right front!", radio filter |
+| `vo_rc_dir_left_flank` | voice | 1.2 s | placeholder | male US Army platoon sergeant, a sergeant first class in his 40s, deep, slow and steady, Midwestern, on the platoon radio, clipped, finishing a contact report straight after "contact, tank," so no breath before: "left flank!", radio filter |
+| `vo_rc_dir_right_flank` | voice | 1.2 s | placeholder | male US Army platoon sergeant, a sergeant first class in his 40s, deep, slow and steady, Midwestern, on the platoon radio, clipped, finishing a contact report straight after "contact, tank," so no breath before: "right flank!", radio filter |
+| `vo_rc_dir_rear` | voice | 0.8 s | placeholder | male US Army platoon sergeant, a sergeant first class in his 40s, deep, slow and steady, Midwestern, on the platoon radio, clipped, finishing a contact report straight after "contact, tank," so no breath before: "rear!", radio filter |
+| `vo_rc_eng_armor` | voice | 1.2 s | placeholder | male US Army platoon sergeant, a sergeant first class in his 40s, deep, slow and steady, Midwestern, on the platoon radio, firm, his gun about to fire: "engaging tank!", radio filter |
+| `vo_rc_eng_pc` | voice | 1.2 s | placeholder | male US Army platoon sergeant, a sergeant first class in his 40s, deep, slow and steady, Midwestern, on the platoon radio, firm, his gun about to fire: "engaging P-C!", radio filter |
+| `vo_rc_eng_technical` | voice | 1.2 s | placeholder | male US Army platoon sergeant, a sergeant first class in his 40s, deep, slow and steady, Midwestern, on the platoon radio, firm, his gun about to fire: "engaging technical!", radio filter |
+| `vo_rc_eng_hind` | voice | 1.2 s | placeholder | male US Army platoon sergeant, a sergeant first class in his 40s, deep, slow and steady, Midwestern, on the platoon radio, firm, his gun about to fire: "engaging Hind!", radio filter |
+| `vo_rc_eng_rpg` | voice | 1.5 s | placeholder | male US Army platoon sergeant, a sergeant first class in his 40s, deep, slow and steady, Midwestern, on the platoon radio, firm, his gun about to fire: "engaging R-P-G team!", radio filter |
+| `vo_rc_eng_troops` | voice | 1.2 s | placeholder | male US Army platoon sergeant, a sergeant first class in his 40s, deep, slow and steady, Midwestern, on the platoon radio, firm, his gun about to fire: "engaging dismounts!", radio filter |
+| `vo_rc_eng_any` | voice | 1.9 s | placeholder | male US Army platoon sergeant, a sergeant first class in his 40s, deep, slow and steady, Midwestern, on the platoon radio, firm, his gunner firing: "identified, on the way!", radio filter |
+| `vo_rc_kill_armor` | voice | 1.2 s | placeholder | male US Army platoon sergeant, a sergeant first class in his 40s, deep, slow and steady, Midwestern, on the platoon radio, steady, satisfied, a kill: "Tank destroyed.", radio filter |
+| `vo_rc_kill_pc` | voice | 1.2 s | placeholder | male US Army platoon sergeant, a sergeant first class in his 40s, deep, slow and steady, Midwestern, on the platoon radio, steady, satisfied, a kill: "P-C destroyed.", radio filter |
+| `vo_rc_kill_technical` | voice | 1.2 s | placeholder | male US Army platoon sergeant, a sergeant first class in his 40s, deep, slow and steady, Midwestern, on the platoon radio, steady, satisfied, a kill: "Technical destroyed.", radio filter |
+| `vo_rc_kill_hind` | voice | 1.9 s | placeholder | male US Army platoon sergeant, a sergeant first class in his 40s, deep, slow and steady, Midwestern, on the platoon radio, steady, satisfied, a kill: "Hind down! Splash one!", radio filter |
+| `vo_rc_kill_rpg` | voice | 1.5 s | placeholder | male US Army platoon sergeant, a sergeant first class in his 40s, deep, slow and steady, Midwestern, on the platoon radio, steady, satisfied, a kill: "R-P-G team down.", radio filter |
+| `vo_rc_kill_troops` | voice | 1.2 s | placeholder | male US Army platoon sergeant, a sergeant first class in his 40s, deep, slow and steady, Midwestern, on the platoon radio, steady, satisfied, a kill: "Dismounts down.", radio filter |
+| `vo_rc_kill_any` | voice | 1.2 s | placeholder | male US Army platoon sergeant, a sergeant first class in his 40s, deep, slow and steady, Midwestern, on the platoon radio, steady, a kill: "target destroyed.", radio filter |
+| `vo_rc_lost_2` | voice | 2.7 s | placeholder | male US Army platoon sergeant, a sergeant first class in his 40s, deep, slow and steady, Midwestern, on the platoon radio, shouting, shocked, another tank of the platoon just blown up beside him: "Two's hit! Two's hit! No movement!", radio filter |
+| `vo_rc_lost_3` | voice | 2.7 s | placeholder | male US Army platoon sergeant, a sergeant first class in his 40s, deep, slow and steady, Midwestern, on the platoon radio, shouting, shocked, another tank of the platoon just blown up beside him: "Three's hit! Three's hit! No movement!", radio filter |
+| `vo_rc_lost_4` | voice | 2.7 s | placeholder | male US Army platoon sergeant, a sergeant first class in his 40s, deep, slow and steady, Midwestern, on the platoon radio, shouting, shocked, another tank of the platoon just blown up beside him: "Four's hit! Four's hit! No movement!", radio filter |
+| `vo_rc_lost_5` | voice | 2.7 s | placeholder | male US Army platoon sergeant, a sergeant first class in his 40s, deep, slow and steady, Midwestern, on the platoon radio, shouting, shocked, another tank of the platoon just blown up beside him: "Five's hit! Five's hit! No movement!", radio filter |
+| `vo_rc_lost_6` | voice | 2.7 s | placeholder | male US Army platoon sergeant, a sergeant first class in his 40s, deep, slow and steady, Midwestern, on the platoon radio, shouting, shocked, another tank of the platoon just blown up beside him: "Six's hit! Six's hit! No movement!", radio filter |
+| `vo_rc_bail` | voice | 2.7 s | placeholder | male US Army platoon sergeant, a sergeant first class in his 40s, deep, slow and steady, Midwestern, on the platoon radio, shouting, alarmed, his own tank knocked out, the crew getting out: "we're hit, we're hit! Bailing out!", radio filter |
+| `vo_rc_rolled` | voice | 3 s | placeholder | male US Army platoon sergeant, a sergeant first class in his 40s, deep, slow and steady, Midwestern, on the platoon radio, shaken, urgent: "we've rolled over! We're out of the fight!", radio filter |
+| `vo_rc_damaged` | voice | 2.7 s | placeholder | male US Army platoon sergeant, a sergeant first class in his 40s, deep, slow and steady, Midwestern, on the platoon radio, tense, breathing hard, his tank just took a round but kept going: "we're hit! Still in the fight.", radio filter |
+| `vo_rc_through` | voice | 3 s | placeholder | male US Army platoon sergeant, a sergeant first class in his 40s, deep, slow and steady, Midwestern, on the platoon radio, matter-of-fact, engine revving: "no way round. Going through the buildings.", radio filter |
+| `vo_rc_smoke` | voice | 1.9 s | placeholder | male US Army platoon sergeant, a sergeant first class in his 40s, deep, slow and steady, Midwestern, on the platoon radio, urgent, his tank hurt: "popping smoke! Backing out!", radio filter |
+| `vo_rc_flank` | voice | 2.7 s | placeholder | male US Army platoon sergeant, a sergeant first class in his 40s, deep, slow and steady, Midwestern, on the platoon radio, calm but quick, engine noise: "moving to the flank. Cover me.", radio filter |
+| `vo_rc_set` | voice | 0.8 s | placeholder | male US Army platoon sergeant, a sergeant first class in his 40s, deep, slow and steady, Midwestern, on the platoon radio, calm, he has halted in a firing position covering the others: "set.", radio filter |
+| `vo_rc_ack_roger` | voice | 0.8 s | placeholder | male US Army platoon sergeant, a sergeant first class in his 40s, deep, slow and steady, Midwestern, on the platoon radio, calm, acknowledging an order: "roger.", radio filter |
+| `vo_rc_ack_wilco` | voice | 0.8 s | placeholder | male US Army platoon sergeant, a sergeant first class in his 40s, deep, slow and steady, Midwestern, on the platoon radio, calm, acknowledging an order: "wilco.", radio filter |
+| `vo_rc_ack_hold` | voice | 1.2 s | placeholder | male US Army platoon sergeant, a sergeant first class in his 40s, deep, slow and steady, Midwestern, on the platoon radio, calm, acknowledging an order to halt: "roger, holding.", radio filter |
+| `vo_rc_ack_moving` | voice | 1.2 s | placeholder | male US Army platoon sergeant, a sergeant first class in his 40s, deep, slow and steady, Midwestern, on the platoon radio, acknowledging an order to move, engine revving: "roger, moving.", radio filter |
+| `vo_rc_ack_free` | voice | 1.5 s | placeholder | male US Army platoon sergeant, a sergeant first class in his 40s, deep, slow and steady, Midwestern, on the platoon radio, firm, acknowledging: "roger, weapons free.", radio filter |
+| `vo_rc_ack_tight` | voice | 1.5 s | placeholder | male US Army platoon sergeant, a sergeant first class in his 40s, deep, slow and steady, Midwestern, on the platoon radio, calm, acknowledging: "roger, weapons tight.", radio filter |
+| `vo_rp_order_wedge` | voice | 1.5 s | placeholder | male US Army tank platoon leader, a lieutenant in his mid-20s, calm, clear and measured, General American accent, on the platoon radio, an order to his platoon, following the net call straight on: "form wedge, over.", radio filter |
+| `vo_rp_order_line` | voice | 1.5 s | placeholder | male US Army tank platoon leader, a lieutenant in his mid-20s, calm, clear and measured, General American accent, on the platoon radio, an order to his platoon, following the net call straight on: "form line, over.", radio filter |
+| `vo_rp_order_column` | voice | 1.5 s | placeholder | male US Army tank platoon leader, a lieutenant in his mid-20s, calm, clear and measured, General American accent, on the platoon radio, an order to his platoon, following the net call straight on: "form column, over.", radio filter |
+| `vo_rp_order_echelon` | voice | 1.5 s | placeholder | male US Army tank platoon leader, a lieutenant in his mid-20s, calm, clear and measured, General American accent, on the platoon radio, an order to his platoon, following the net call straight on: "form echelon, over.", radio filter |
+| `vo_rp_order_follow` | voice | 1.5 s | placeholder | male US Army tank platoon leader, a lieutenant in his mid-20s, calm, clear and measured, General American accent, on the platoon radio, an order to his platoon, following the net call straight on: "follow me, over.", radio filter |
+| `vo_rp_order_hold` | voice | 2.3 s | placeholder | male US Army tank platoon leader, a lieutenant in his mid-20s, calm, clear and measured, General American accent, on the platoon radio, an order to his platoon, following the net call straight on: "halt, hold present positions, over.", radio filter |
+| `vo_rp_order_move` | voice | 2.7 s | placeholder | male US Army tank platoon leader, a lieutenant in his mid-20s, calm, clear and measured, General American accent, on the platoon radio, an order to his platoon, following the net call straight on: "move to the marked grid, over.", radio filter |
+| `vo_rp_order_objective` | voice | 2.7 s | placeholder | male US Army tank platoon leader, a lieutenant in his mid-20s, calm, clear and measured, General American accent, on the platoon radio, an order to his platoon, following the net call straight on: "move out to the objective, over.", radio filter |
+| `vo_rp_order_free` | voice | 3.4 s | placeholder | male US Army tank platoon leader, a lieutenant in his mid-20s, calm, clear and measured, General American accent, on the platoon radio, an order to his platoon, following the net call straight on: "weapons free, I say again, weapons free, over.", radio filter |
+| `vo_rp_order_tight` | voice | 2.7 s | placeholder | male US Army tank platoon leader, a lieutenant in his mid-20s, calm, clear and measured, General American accent, on the platoon radio, an order to his platoon, following the net call straight on: "weapons tight, hold your fire, over.", radio filter |
+| `vo_rp_order_fast` | voice | 2.3 s | placeholder | male US Army tank platoon leader, a lieutenant in his mid-20s, calm, clear and measured, General American accent, on the platoon radio, an order to his platoon, following the net call straight on: "pick up the pace, over.", radio filter |
+| `vo_rp_order_normal` | voice | 1.5 s | placeholder | male US Army tank platoon leader, a lieutenant in his mid-20s, calm, clear and measured, General American accent, on the platoon radio, an order to his platoon, following the net call straight on: "normal speed, over.", radio filter |
+| `vo_rp_order_slow` | voice | 1.9 s | placeholder | male US Army tank platoon leader, a lieutenant in his mid-20s, calm, clear and measured, General American accent, on the platoon radio, an order to his platoon, following the net call straight on: "slow it down, over.", radio filter |
+| `vo_rp_order_bound` | voice | 1.5 s | placeholder | male US Army tank platoon leader, a lieutenant in his mid-20s, calm, clear and measured, General American accent, on the platoon radio, an order to his platoon, following the net call straight on: "bounding overwatch, over.", radio filter |
 | `vo_hz_building` | voice | 2 s | ✅ vo_hz_building_01.mp3, vo_hz_building_02.mp3, vo_hz_building_03.mp3, vo_hz_building_04.mp3, vo_hz_building_05.mp3 | male US Army tank commander over intercom, sharp warning, warning the driver of an obstacle: "Building ahead! Steer clear!" |
 | `vo_hz_wall` | voice | 2 s | ✅ vo_hz_wall_01.mp3, vo_hz_wall_02.mp3, vo_hz_wall_03.mp3, vo_hz_wall_04.mp3, vo_hz_wall_05.mp3 | male US Army tank commander over intercom, sharp warning, warning the driver of an obstacle: "Wall ahead! Go round it!" |
 | `vo_hz_barrier` | voice | 2 s | ✅ vo_hz_barrier_01.mp3, vo_hz_barrier_02.mp3, vo_hz_barrier_03.mp3, vo_hz_barrier_04.mp3, vo_hz_barrier_05.mp3 | male US Army tank commander over intercom, urgent, warning the driver of an obstacle: "Tank barrier ahead! Find the gap!" |

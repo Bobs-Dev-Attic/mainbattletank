@@ -49,11 +49,11 @@ describe('the wingmen on the radio', () => {
     const said = [];
     const P = { alive: true, st: { x: 0, z: 0 }, ai: {} };
     const w = { name: 'SABRE 2', alive: true, st: { x: 20, z: 0 }, ai: {} };
-    const g = { time: 10, player: P, say: (t) => said.push(t) };
+    const g = { time: 10, player: P, net: { engaging: (u, type) => said.push(`${u.name}: ENGAGING ${type}`) } }; // (the net itself: radionet.js)
     const sq = Object.assign(Object.create(Squad.prototype), { game: g, members: [P, w], engAt: -99 });
     const e = { alive: true, kind: 'ifv', spec: { height: 2.2 }, st: { x: 0, y: 5, z: 800 } };
     sq.engaging(w, e);
-    expect(said[0]).toMatch(/^SABRE 2: ENGAGING, PC!/);
+    expect(said[0]).toBe('SABRE 2: ENGAGING pc');
     const m = sq.marks();
     expect(m).toHaveLength(1);
     expect(m[0].label).toBe('SABRE 2');

@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.126.0
+**Your platoon has call signs, and a new radio net to use them.**
+- Each mission gives the platoon one of 16 call signs: Sabre, Warhorse, Bulldog, Comanche,
+  Outlaw, Viper, Ironhorse, Mustang, Reaper, Gunslinger, Spartan, Blackjack, Dragoon, Hammer,
+  Nomad or Raider. Tanks are named by it ("BULLDOG 3"), and the crews use it on the radio.
+- Your wingmen report in their own voices: contacts with the target type and where it is (direct
+  front, left flank, rear...), engaging, kills, taking hits but still fighting, rolling over,
+  bailing out, and a tank lost.
+- Your orders go out on the net (formations, halt, move out, weapons free or tight, speed,
+  bounding overwatch) and each wingman acknowledges by call sign.
+- Radio calls queue up and wait their turn instead of talking over each other.
+- New script for the voice actors: docs/platoon-radio.csv, 242 lines sorted by speaker. Until
+  they are recorded, the old recordings and the on-screen text fill in.
+
 ## 0.125.1
 **Real recordings for 29 more sounds, five takes each.**
 - Resupply: the Chinook's rotors, the cargo hook taking the weight and letting go, the pallet
