@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.129.0
+**Russian-speaking villagers in eastern Ukraine.**
+- In The Tree Line, nearly half the villagers now speak Russian, as many do at home in the east;
+  the rest speak Ukrainian. They shout, pray, call their children in and chat in the street in
+  Russian, and in a conversation each answers in their own language.
+- 39 new Russian lines to record are in docs/placeholder-voices.csv, with what each means. Until
+  they're recorded, those villagers scream and cry without words.
+
 ## 0.128.0
 **Your platoon talks, and the thermal sight sees through fog.**
 - The platoon net is recorded: all 16 call signs and every report, order and acknowledgement, in

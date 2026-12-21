@@ -262,7 +262,14 @@ export class Game {
   addDepot(x, z, h, left) { const d = new Depot(this, x, z, h, left); this.depots.push(d); return d; }
   addHind(x, z, o) { const h = new Hind(this, x, z, o); this.hinds.push(h); return h; }
   addSoldier(x, z, rpg, o) { const s = new Soldier(this, x, z, rpg, (o && o.side) || 'red', o); this.soldiers.push(s); return s; }
-  addCivilian(x, z, o = {}) { const s = new Soldier(this, x, z, false, 'civ', { outfit: 'civ', ...o, civ: true }); this.soldiers.push(s); return s; }
+  addCivilian(x, z, o = {}) {
+    const s = new Soldier(this, x, z, false, 'civ', { outfit: 'civ', ...o, civ: true });
+    // a village where some speak another language than the mission's (mission.langMix: { ru: 0.4 })
+    const mix = this.mission && this.mission.langMix;
+    if (mix) for (const [l, p] of Object.entries(mix)) if (Math.random() < p) { s.lang = l; break; }
+    this.soldiers.push(s);
+    return s;
+  }
   /** Wild dogs in every town and village: a pack or two in each cluster of houses the mission
    *  hasn't already given dogs, none right by the tank at the start. */
   strays() {

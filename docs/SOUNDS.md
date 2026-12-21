@@ -4,7 +4,7 @@ Every sound in the game is synthesized as a placeholder until a recording replac
 one, put a file named after its id in `public/sfx/`: `main_gun.mp3` (or `.ogg`, `.wav`, `.flac`,
 `.m4a`). For variety, give several takes as `main_gun_01.mp3`, `main_gun_02.mp3`…: each time the
 sound plays, one is picked at random. Rebuild (or restart `npm run dev`) and the game uses them;
-the menu says how many of the 1180 sounds are recordings.
+the menu says how many of the 1219 sounds are recordings.
 
 Making them in ComfyUI: the prompts below are starting points for a text-to-audio model (Stable
 Audio Open, for instance). Tips:
@@ -388,6 +388,7 @@ is still what plays for the old use, but the new weapon only sounds like it unti
 | `vo_bearing_010` | 0.75.1 | nothing (silent, the words show on screen) | ✅ recorded |
 | `vo_bearing_005` | 0.75.1 | nothing (silent, the words show on screen) | ✅ recorded |
 | `vo_bearing_000` | 0.75.1 | nothing (silent, the words show on screen) | ✅ recorded |
+| `civ_reply_d_f_ru` | 0.129.0 | nothing (silent, the words show on screen) | needs a recording |
 | `civ_reply_d_f_prs` | 0.127.0 | nothing (silent, the words show on screen) | needs a recording |
 | `civ_reply_d_f_ps` | 0.127.0 | nothing (silent, the words show on screen) | needs a recording |
 | `civ_reply_d_f_pl` | 0.127.0 | nothing (silent, the words show on screen) | needs a recording |
@@ -396,6 +397,7 @@ is still what plays for the old use, but the new weapon only sounds like it unti
 | `civ_reply_d_f_sq` | 0.81.0 | nothing (silent, the words show on screen) | ✅ recorded |
 | `civ_reply_d_f_bs` | 0.81.0 | nothing (silent, the words show on screen) | ✅ recorded |
 | `civ_reply_d_f_so` | 0.81.0 | nothing (silent, the words show on screen) | ✅ recorded |
+| `civ_reply_d_m_ru` | 0.129.0 | nothing (silent, the words show on screen) | needs a recording |
 | `civ_reply_d_m_prs` | 0.127.0 | nothing (silent, the words show on screen) | needs a recording |
 | `civ_reply_d_m_ps` | 0.127.0 | nothing (silent, the words show on screen) | needs a recording |
 | `civ_reply_d_m_pl` | 0.127.0 | nothing (silent, the words show on screen) | needs a recording |
@@ -404,6 +406,7 @@ is still what plays for the old use, but the new weapon only sounds like it unti
 | `civ_reply_d_m_sq` | 0.81.0 | nothing (silent, the words show on screen) | ✅ recorded |
 | `civ_reply_d_m_bs` | 0.81.0 | nothing (silent, the words show on screen) | ✅ recorded |
 | `civ_reply_d_m_so` | 0.81.0 | nothing (silent, the words show on screen) | ✅ recorded |
+| `civ_reply_c_f_ru` | 0.129.0 | nothing (silent, the words show on screen) | needs a recording |
 | `civ_reply_c_f_prs` | 0.127.0 | nothing (silent, the words show on screen) | needs a recording |
 | `civ_reply_c_f_ps` | 0.127.0 | nothing (silent, the words show on screen) | needs a recording |
 | `civ_reply_c_f_pl` | 0.127.0 | nothing (silent, the words show on screen) | needs a recording |
@@ -412,6 +415,7 @@ is still what plays for the old use, but the new weapon only sounds like it unti
 | `civ_reply_c_f_sq` | 0.81.0 | nothing (silent, the words show on screen) | ✅ recorded |
 | `civ_reply_c_f_bs` | 0.81.0 | nothing (silent, the words show on screen) | ✅ recorded |
 | `civ_reply_c_f_so` | 0.81.0 | nothing (silent, the words show on screen) | ✅ recorded |
+| `civ_reply_c_m_ru` | 0.129.0 | nothing (silent, the words show on screen) | needs a recording |
 | `civ_reply_c_m_prs` | 0.127.0 | nothing (silent, the words show on screen) | needs a recording |
 | `civ_reply_c_m_ps` | 0.127.0 | nothing (silent, the words show on screen) | needs a recording |
 | `civ_reply_c_m_pl` | 0.127.0 | nothing (silent, the words show on screen) | needs a recording |
@@ -420,6 +424,7 @@ is still what plays for the old use, but the new weapon only sounds like it unti
 | `civ_reply_c_m_sq` | 0.81.0 | nothing (silent, the words show on screen) | ✅ recorded |
 | `civ_reply_c_m_bs` | 0.81.0 | nothing (silent, the words show on screen) | ✅ recorded |
 | `civ_reply_c_m_so` | 0.81.0 | nothing (silent, the words show on screen) | ✅ recorded |
+| `civ_reply_b_f_ru` | 0.129.0 | nothing (silent, the words show on screen) | needs a recording |
 | `civ_reply_b_f_prs` | 0.127.0 | nothing (silent, the words show on screen) | needs a recording |
 | `civ_reply_b_f_ps` | 0.127.0 | nothing (silent, the words show on screen) | needs a recording |
 | `civ_reply_b_f_pl` | 0.127.0 | nothing (silent, the words show on screen) | needs a recording |
@@ -428,6 +433,7 @@ is still what plays for the old use, but the new weapon only sounds like it unti
 | `civ_reply_b_f_sq` | 0.81.0 | nothing (silent, the words show on screen) | ✅ recorded |
 | `civ_reply_b_f_bs` | 0.81.0 | nothing (silent, the words show on screen) | ✅ recorded |
 | `civ_reply_b_f_so` | 0.81.0 | nothing (silent, the words show on screen) | ✅ recorded |
+| `civ_reply_b_m_ru` | 0.129.0 | nothing (silent, the words show on screen) | needs a recording |
 | `civ_reply_b_m_prs` | 0.127.0 | nothing (silent, the words show on screen) | needs a recording |
 | `civ_reply_b_m_ps` | 0.127.0 | nothing (silent, the words show on screen) | needs a recording |
 | `civ_reply_b_m_pl` | 0.127.0 | nothing (silent, the words show on screen) | needs a recording |
@@ -436,6 +442,7 @@ is still what plays for the old use, but the new weapon only sounds like it unti
 | `civ_reply_b_m_sq` | 0.81.0 | nothing (silent, the words show on screen) | ✅ recorded |
 | `civ_reply_b_m_bs` | 0.81.0 | nothing (silent, the words show on screen) | ✅ recorded |
 | `civ_reply_b_m_so` | 0.81.0 | nothing (silent, the words show on screen) | ✅ recorded |
+| `civ_reply_a_f_ru` | 0.129.0 | nothing (silent, the words show on screen) | needs a recording |
 | `civ_reply_a_f_prs` | 0.127.0 | nothing (silent, the words show on screen) | needs a recording |
 | `civ_reply_a_f_ps` | 0.127.0 | nothing (silent, the words show on screen) | needs a recording |
 | `civ_reply_a_f_pl` | 0.127.0 | nothing (silent, the words show on screen) | needs a recording |
@@ -444,6 +451,7 @@ is still what plays for the old use, but the new weapon only sounds like it unti
 | `civ_reply_a_f_sq` | 0.81.0 | nothing (silent, the words show on screen) | ✅ recorded |
 | `civ_reply_a_f_bs` | 0.81.0 | nothing (silent, the words show on screen) | ✅ recorded |
 | `civ_reply_a_f_so` | 0.81.0 | nothing (silent, the words show on screen) | ✅ recorded |
+| `civ_reply_a_m_ru` | 0.129.0 | nothing (silent, the words show on screen) | needs a recording |
 | `civ_reply_a_m_prs` | 0.127.0 | nothing (silent, the words show on screen) | needs a recording |
 | `civ_reply_a_m_ps` | 0.127.0 | nothing (silent, the words show on screen) | needs a recording |
 | `civ_reply_a_m_pl` | 0.127.0 | nothing (silent, the words show on screen) | needs a recording |
@@ -452,6 +460,7 @@ is still what plays for the old use, but the new weapon only sounds like it unti
 | `civ_reply_a_m_sq` | 0.81.0 | nothing (silent, the words show on screen) | ✅ recorded |
 | `civ_reply_a_m_bs` | 0.81.0 | nothing (silent, the words show on screen) | ✅ recorded |
 | `civ_reply_a_m_so` | 0.81.0 | nothing (silent, the words show on screen) | ✅ recorded |
+| `civ_chat_e_prayer_ru` | 0.129.0 | nothing (silent, the words show on screen) | needs a recording |
 | `civ_chat_e_prayer_prs` | 0.127.0 | nothing (silent, the words show on screen) | needs a recording |
 | `civ_chat_e_prayer_ps` | 0.127.0 | nothing (silent, the words show on screen) | needs a recording |
 | `civ_chat_e_prayer_pl` | 0.127.0 | nothing (silent, the words show on screen) | needs a recording |
@@ -460,6 +469,7 @@ is still what plays for the old use, but the new weapon only sounds like it unti
 | `civ_chat_e_prayer_sq` | 0.81.0 | nothing (silent, the words show on screen) | ✅ recorded |
 | `civ_chat_e_prayer_bs` | 0.81.0 | nothing (silent, the words show on screen) | ✅ recorded |
 | `civ_chat_e_prayer_so` | 0.81.0 | nothing (silent, the words show on screen) | ✅ recorded |
+| `civ_chat_e_young_ru` | 0.129.0 | nothing (silent, the words show on screen) | needs a recording |
 | `civ_chat_e_young_prs` | 0.127.0 | nothing (silent, the words show on screen) | needs a recording |
 | `civ_chat_e_young_ps` | 0.127.0 | nothing (silent, the words show on screen) | needs a recording |
 | `civ_chat_e_young_pl` | 0.127.0 | nothing (silent, the words show on screen) | needs a recording |
@@ -468,6 +478,7 @@ is still what plays for the old use, but the new weapon only sounds like it unti
 | `civ_chat_e_young_sq` | 0.81.0 | nothing (silent, the words show on screen) | ✅ recorded |
 | `civ_chat_e_young_bs` | 0.81.0 | nothing (silent, the words show on screen) | ✅ recorded |
 | `civ_chat_e_young_so` | 0.81.0 | nothing (silent, the words show on screen) | ✅ recorded |
+| `civ_chat_e_back_ru` | 0.129.0 | nothing (silent, the words show on screen) | needs a recording |
 | `civ_chat_e_back_prs` | 0.127.0 | nothing (silent, the words show on screen) | needs a recording |
 | `civ_chat_e_back_ps` | 0.127.0 | nothing (silent, the words show on screen) | needs a recording |
 | `civ_chat_e_back_pl` | 0.127.0 | nothing (silent, the words show on screen) | needs a recording |
@@ -476,6 +487,7 @@ is still what plays for the old use, but the new weapon only sounds like it unti
 | `civ_chat_e_back_sq` | 0.81.0 | nothing (silent, the words show on screen) | ✅ recorded |
 | `civ_chat_e_back_bs` | 0.81.0 | nothing (silent, the words show on screen) | ✅ recorded |
 | `civ_chat_e_back_so` | 0.81.0 | nothing (silent, the words show on screen) | ✅ recorded |
+| `civ_chat_e_old_ru` | 0.129.0 | nothing (silent, the words show on screen) | needs a recording |
 | `civ_chat_e_old_prs` | 0.127.0 | nothing (silent, the words show on screen) | needs a recording |
 | `civ_chat_e_old_ps` | 0.127.0 | nothing (silent, the words show on screen) | needs a recording |
 | `civ_chat_e_old_pl` | 0.127.0 | nothing (silent, the words show on screen) | needs a recording |
@@ -484,6 +496,7 @@ is still what plays for the old use, but the new weapon only sounds like it unti
 | `civ_chat_e_old_sq` | 0.81.0 | nothing (silent, the words show on screen) | ✅ recorded |
 | `civ_chat_e_old_bs` | 0.81.0 | nothing (silent, the words show on screen) | ✅ recorded |
 | `civ_chat_e_old_so` | 0.81.0 | nothing (silent, the words show on screen) | ✅ recorded |
+| `civ_chat_f_sister_ru` | 0.129.0 | nothing (silent, the words show on screen) | needs a recording |
 | `civ_chat_f_sister_prs` | 0.127.0 | nothing (silent, the words show on screen) | needs a recording |
 | `civ_chat_f_sister_ps` | 0.127.0 | nothing (silent, the words show on screen) | needs a recording |
 | `civ_chat_f_sister_pl` | 0.127.0 | nothing (silent, the words show on screen) | needs a recording |
@@ -492,6 +505,7 @@ is still what plays for the old use, but the new weapon only sounds like it unti
 | `civ_chat_f_sister_sq` | 0.81.0 | nothing (silent, the words show on screen) | ✅ recorded |
 | `civ_chat_f_sister_bs` | 0.81.0 | nothing (silent, the words show on screen) | ✅ recorded |
 | `civ_chat_f_sister_so` | 0.81.0 | nothing (silent, the words show on screen) | ✅ recorded |
+| `civ_chat_f_clinic_ru` | 0.129.0 | nothing (silent, the words show on screen) | needs a recording |
 | `civ_chat_f_clinic_prs` | 0.127.0 | nothing (silent, the words show on screen) | needs a recording |
 | `civ_chat_f_clinic_ps` | 0.127.0 | nothing (silent, the words show on screen) | needs a recording |
 | `civ_chat_f_clinic_pl` | 0.127.0 | nothing (silent, the words show on screen) | needs a recording |
@@ -500,6 +514,7 @@ is still what plays for the old use, but the new weapon only sounds like it unti
 | `civ_chat_f_clinic_sq` | 0.81.0 | nothing (silent, the words show on screen) | ✅ recorded |
 | `civ_chat_f_clinic_bs` | 0.81.0 | nothing (silent, the words show on screen) | ✅ recorded |
 | `civ_chat_f_clinic_so` | 0.81.0 | nothing (silent, the words show on screen) | ✅ recorded |
+| `civ_chat_f_flour_ru` | 0.129.0 | nothing (silent, the words show on screen) | needs a recording |
 | `civ_chat_f_flour_prs` | 0.127.0 | nothing (silent, the words show on screen) | needs a recording |
 | `civ_chat_f_flour_ps` | 0.127.0 | nothing (silent, the words show on screen) | needs a recording |
 | `civ_chat_f_flour_pl` | 0.127.0 | nothing (silent, the words show on screen) | needs a recording |
@@ -508,6 +523,7 @@ is still what plays for the old use, but the new weapon only sounds like it unti
 | `civ_chat_f_flour_sq` | 0.81.0 | nothing (silent, the words show on screen) | ✅ recorded |
 | `civ_chat_f_flour_bs` | 0.81.0 | nothing (silent, the words show on screen) | ✅ recorded |
 | `civ_chat_f_flour_so` | 0.81.0 | nothing (silent, the words show on screen) | ✅ recorded |
+| `civ_chat_f_baby_ru` | 0.129.0 | nothing (silent, the words show on screen) | needs a recording |
 | `civ_chat_f_baby_prs` | 0.127.0 | nothing (silent, the words show on screen) | needs a recording |
 | `civ_chat_f_baby_ps` | 0.127.0 | nothing (silent, the words show on screen) | needs a recording |
 | `civ_chat_f_baby_pl` | 0.127.0 | nothing (silent, the words show on screen) | needs a recording |
@@ -516,6 +532,7 @@ is still what plays for the old use, but the new weapon only sounds like it unti
 | `civ_chat_f_baby_sq` | 0.81.0 | nothing (silent, the words show on screen) | ✅ recorded |
 | `civ_chat_f_baby_bs` | 0.81.0 | nothing (silent, the words show on screen) | ✅ recorded |
 | `civ_chat_f_baby_so` | 0.81.0 | nothing (silent, the words show on screen) | ✅ recorded |
+| `civ_chat_f_wedding_ru` | 0.129.0 | nothing (silent, the words show on screen) | needs a recording |
 | `civ_chat_f_wedding_prs` | 0.127.0 | nothing (silent, the words show on screen) | needs a recording |
 | `civ_chat_f_wedding_ps` | 0.127.0 | nothing (silent, the words show on screen) | needs a recording |
 | `civ_chat_f_wedding_pl` | 0.127.0 | nothing (silent, the words show on screen) | needs a recording |
@@ -524,6 +541,7 @@ is still what plays for the old use, but the new weapon only sounds like it unti
 | `civ_chat_f_wedding_sq` | 0.81.0 | nothing (silent, the words show on screen) | ✅ recorded |
 | `civ_chat_f_wedding_bs` | 0.81.0 | nothing (silent, the words show on screen) | ✅ recorded |
 | `civ_chat_f_wedding_so` | 0.81.0 | nothing (silent, the words show on screen) | ✅ recorded |
+| `civ_chat_f_water_ru` | 0.129.0 | nothing (silent, the words show on screen) | needs a recording |
 | `civ_chat_f_water_prs` | 0.127.0 | nothing (silent, the words show on screen) | needs a recording |
 | `civ_chat_f_water_ps` | 0.127.0 | nothing (silent, the words show on screen) | needs a recording |
 | `civ_chat_f_water_pl` | 0.127.0 | nothing (silent, the words show on screen) | needs a recording |
@@ -532,6 +550,7 @@ is still what plays for the old use, but the new weapon only sounds like it unti
 | `civ_chat_f_water_sq` | 0.81.0 | nothing (silent, the words show on screen) | ✅ recorded |
 | `civ_chat_f_water_bs` | 0.81.0 | nothing (silent, the words show on screen) | ✅ recorded |
 | `civ_chat_f_water_so` | 0.81.0 | nothing (silent, the words show on screen) | ✅ recorded |
+| `civ_chat_f_cooking_ru` | 0.129.0 | nothing (silent, the words show on screen) | needs a recording |
 | `civ_chat_f_cooking_prs` | 0.127.0 | nothing (silent, the words show on screen) | needs a recording |
 | `civ_chat_f_cooking_ps` | 0.127.0 | nothing (silent, the words show on screen) | needs a recording |
 | `civ_chat_f_cooking_pl` | 0.127.0 | nothing (silent, the words show on screen) | needs a recording |
@@ -540,6 +559,7 @@ is still what plays for the old use, but the new weapon only sounds like it unti
 | `civ_chat_f_cooking_sq` | 0.81.0 | nothing (silent, the words show on screen) | ✅ recorded |
 | `civ_chat_f_cooking_bs` | 0.81.0 | nothing (silent, the words show on screen) | ✅ recorded |
 | `civ_chat_f_cooking_so` | 0.81.0 | nothing (silent, the words show on screen) | ✅ recorded |
+| `civ_chat_f_children_ru` | 0.129.0 | nothing (silent, the words show on screen) | needs a recording |
 | `civ_chat_f_children_prs` | 0.127.0 | nothing (silent, the words show on screen) | needs a recording |
 | `civ_chat_f_children_ps` | 0.127.0 | nothing (silent, the words show on screen) | needs a recording |
 | `civ_chat_f_children_pl` | 0.127.0 | nothing (silent, the words show on screen) | needs a recording |
@@ -548,6 +568,7 @@ is still what plays for the old use, but the new weapon only sounds like it unti
 | `civ_chat_f_children_sq` | 0.81.0 | nothing (silent, the words show on screen) | ✅ recorded |
 | `civ_chat_f_children_bs` | 0.81.0 | nothing (silent, the words show on screen) | ✅ recorded |
 | `civ_chat_f_children_so` | 0.81.0 | nothing (silent, the words show on screen) | ✅ recorded |
+| `civ_chat_m_soldiers_ru` | 0.129.0 | nothing (silent, the words show on screen) | needs a recording |
 | `civ_chat_m_soldiers_prs` | 0.127.0 | nothing (silent, the words show on screen) | needs a recording |
 | `civ_chat_m_soldiers_ps` | 0.127.0 | nothing (silent, the words show on screen) | needs a recording |
 | `civ_chat_m_soldiers_pl` | 0.127.0 | nothing (silent, the words show on screen) | needs a recording |
@@ -556,6 +577,7 @@ is still what plays for the old use, but the new weapon only sounds like it unti
 | `civ_chat_m_soldiers_sq` | 0.81.0 | nothing (silent, the words show on screen) | ✅ recorded |
 | `civ_chat_m_soldiers_bs` | 0.81.0 | nothing (silent, the words show on screen) | ✅ recorded |
 | `civ_chat_m_soldiers_so` | 0.81.0 | nothing (silent, the words show on screen) | ✅ recorded |
+| `civ_chat_m_cousin_ru` | 0.129.0 | nothing (silent, the words show on screen) | needs a recording |
 | `civ_chat_m_cousin_prs` | 0.127.0 | nothing (silent, the words show on screen) | needs a recording |
 | `civ_chat_m_cousin_ps` | 0.127.0 | nothing (silent, the words show on screen) | needs a recording |
 | `civ_chat_m_cousin_pl` | 0.127.0 | nothing (silent, the words show on screen) | needs a recording |
@@ -564,6 +586,7 @@ is still what plays for the old use, but the new weapon only sounds like it unti
 | `civ_chat_m_cousin_sq` | 0.81.0 | nothing (silent, the words show on screen) | ✅ recorded |
 | `civ_chat_m_cousin_bs` | 0.81.0 | nothing (silent, the words show on screen) | ✅ recorded |
 | `civ_chat_m_cousin_so` | 0.81.0 | nothing (silent, the words show on screen) | ✅ recorded |
+| `civ_chat_m_weather_ru` | 0.129.0 | nothing (silent, the words show on screen) | needs a recording |
 | `civ_chat_m_weather_prs` | 0.127.0 | nothing (silent, the words show on screen) | needs a recording |
 | `civ_chat_m_weather_ps` | 0.127.0 | nothing (silent, the words show on screen) | needs a recording |
 | `civ_chat_m_weather_pl` | 0.127.0 | nothing (silent, the words show on screen) | needs a recording |
@@ -572,6 +595,7 @@ is still what plays for the old use, but the new weapon only sounds like it unti
 | `civ_chat_m_weather_sq` | 0.81.0 | nothing (silent, the words show on screen) | ✅ recorded |
 | `civ_chat_m_weather_bs` | 0.81.0 | nothing (silent, the words show on screen) | ✅ recorded |
 | `civ_chat_m_weather_so` | 0.81.0 | nothing (silent, the words show on screen) | ✅ recorded |
+| `civ_chat_m_work_ru` | 0.129.0 | nothing (silent, the words show on screen) | needs a recording |
 | `civ_chat_m_work_prs` | 0.127.0 | nothing (silent, the words show on screen) | needs a recording |
 | `civ_chat_m_work_ps` | 0.127.0 | nothing (silent, the words show on screen) | needs a recording |
 | `civ_chat_m_work_pl` | 0.127.0 | nothing (silent, the words show on screen) | needs a recording |
@@ -580,6 +604,7 @@ is still what plays for the old use, but the new weapon only sounds like it unti
 | `civ_chat_m_work_sq` | 0.81.0 | nothing (silent, the words show on screen) | ✅ recorded |
 | `civ_chat_m_work_bs` | 0.81.0 | nothing (silent, the words show on screen) | ✅ recorded |
 | `civ_chat_m_work_so` | 0.81.0 | nothing (silent, the words show on screen) | ✅ recorded |
+| `civ_chat_m_car_ru` | 0.129.0 | nothing (silent, the words show on screen) | needs a recording |
 | `civ_chat_m_car_prs` | 0.127.0 | nothing (silent, the words show on screen) | needs a recording |
 | `civ_chat_m_car_ps` | 0.127.0 | nothing (silent, the words show on screen) | needs a recording |
 | `civ_chat_m_car_pl` | 0.127.0 | nothing (silent, the words show on screen) | needs a recording |
@@ -588,6 +613,7 @@ is still what plays for the old use, but the new weapon only sounds like it unti
 | `civ_chat_m_car_sq` | 0.81.0 | nothing (silent, the words show on screen) | ✅ recorded |
 | `civ_chat_m_car_bs` | 0.81.0 | nothing (silent, the words show on screen) | ✅ recorded |
 | `civ_chat_m_car_so` | 0.81.0 | nothing (silent, the words show on screen) | ✅ recorded |
+| `civ_chat_m_football_ru` | 0.129.0 | nothing (silent, the words show on screen) | needs a recording |
 | `civ_chat_m_football_prs` | 0.127.0 | nothing (silent, the words show on screen) | needs a recording |
 | `civ_chat_m_football_ps` | 0.127.0 | nothing (silent, the words show on screen) | needs a recording |
 | `civ_chat_m_football_pl` | 0.127.0 | nothing (silent, the words show on screen) | needs a recording |
@@ -596,6 +622,7 @@ is still what plays for the old use, but the new weapon only sounds like it unti
 | `civ_chat_m_football_sq` | 0.81.0 | nothing (silent, the words show on screen) | ✅ recorded |
 | `civ_chat_m_football_bs` | 0.81.0 | nothing (silent, the words show on screen) | ✅ recorded |
 | `civ_chat_m_football_so` | 0.81.0 | nothing (silent, the words show on screen) | ✅ recorded |
+| `civ_chat_m_power_ru` | 0.129.0 | nothing (silent, the words show on screen) | needs a recording |
 | `civ_chat_m_power_prs` | 0.127.0 | nothing (silent, the words show on screen) | needs a recording |
 | `civ_chat_m_power_ps` | 0.127.0 | nothing (silent, the words show on screen) | needs a recording |
 | `civ_chat_m_power_pl` | 0.127.0 | nothing (silent, the words show on screen) | needs a recording |
@@ -604,6 +631,7 @@ is still what plays for the old use, but the new weapon only sounds like it unti
 | `civ_chat_m_power_sq` | 0.81.0 | nothing (silent, the words show on screen) | ✅ recorded |
 | `civ_chat_m_power_bs` | 0.81.0 | nothing (silent, the words show on screen) | ✅ recorded |
 | `civ_chat_m_power_so` | 0.81.0 | nothing (silent, the words show on screen) | ✅ recorded |
+| `civ_chat_m_market_ru` | 0.129.0 | nothing (silent, the words show on screen) | needs a recording |
 | `civ_chat_m_market_prs` | 0.127.0 | nothing (silent, the words show on screen) | needs a recording |
 | `civ_chat_m_market_ps` | 0.127.0 | nothing (silent, the words show on screen) | needs a recording |
 | `civ_chat_m_market_pl` | 0.127.0 | nothing (silent, the words show on screen) | needs a recording |
@@ -612,46 +640,57 @@ is still what plays for the old use, but the new weapon only sounds like it unti
 | `civ_chat_m_market_sq` | 0.81.0 | nothing (silent, the words show on screen) | ✅ recorded |
 | `civ_chat_m_market_bs` | 0.81.0 | nothing (silent, the words show on screen) | ✅ recorded |
 | `civ_chat_m_market_so` | 0.81.0 | nothing (silent, the words show on screen) | ✅ recorded |
+| `civ_elder_ru` | 0.129.0 | nothing (silent, the words show on screen) | needs a recording |
 | `civ_elder_prs` | 0.127.0 | nothing (silent, the words show on screen) | needs a recording |
 | `civ_elder_ps` | 0.127.0 | nothing (silent, the words show on screen) | needs a recording |
 | `civ_elder_pl` | 0.127.0 | nothing (silent, the words show on screen) | needs a recording |
 | `civ_elder_uk` | 0.106.0 | nothing (silent, the words show on screen) | needs a recording |
+| `civ_fire_ru` | 0.129.0 | nothing (silent, the words show on screen) | needs a recording |
 | `civ_fire_prs` | 0.127.0 | nothing (silent, the words show on screen) | needs a recording |
 | `civ_fire_ps` | 0.127.0 | nothing (silent, the words show on screen) | needs a recording |
 | `civ_fire_pl` | 0.127.0 | nothing (silent, the words show on screen) | needs a recording |
 | `civ_fire_uk` | 0.106.0 | nothing (silent, the words show on screen) | needs a recording |
+| `civ_god_ru` | 0.129.0 | nothing (silent, the words show on screen) | needs a recording |
 | `civ_god_prs` | 0.127.0 | nothing (silent, the words show on screen) | needs a recording |
 | `civ_god_ps` | 0.127.0 | nothing (silent, the words show on screen) | needs a recording |
 | `civ_god_pl` | 0.127.0 | nothing (silent, the words show on screen) | needs a recording |
 | `civ_god_uk` | 0.106.0 | nothing (silent, the words show on screen) | needs a recording |
+| `civ_look_ru` | 0.129.0 | nothing (silent, the words show on screen) | needs a recording |
 | `civ_look_prs` | 0.127.0 | nothing (silent, the words show on screen) | needs a recording |
 | `civ_look_ps` | 0.127.0 | nothing (silent, the words show on screen) | needs a recording |
 | `civ_look_pl` | 0.127.0 | nothing (silent, the words show on screen) | needs a recording |
 | `civ_look_uk` | 0.106.0 | nothing (silent, the words show on screen) | needs a recording |
+| `civ_angry_ru` | 0.129.0 | nothing (silent, the words show on screen) | needs a recording |
 | `civ_angry_prs` | 0.127.0 | nothing (silent, the words show on screen) | needs a recording |
 | `civ_angry_ps` | 0.127.0 | nothing (silent, the words show on screen) | needs a recording |
 | `civ_angry_pl` | 0.127.0 | nothing (silent, the words show on screen) | needs a recording |
 | `civ_angry_uk` | 0.106.0 | nothing (silent, the words show on screen) | needs a recording |
+| `civ_child_ru` | 0.129.0 | nothing (silent, the words show on screen) | needs a recording |
 | `civ_child_prs` | 0.127.0 | nothing (silent, the words show on screen) | needs a recording |
 | `civ_child_ps` | 0.127.0 | nothing (silent, the words show on screen) | needs a recording |
 | `civ_child_pl` | 0.127.0 | nothing (silent, the words show on screen) | needs a recording |
 | `civ_child_uk` | 0.106.0 | nothing (silent, the words show on screen) | needs a recording |
+| `civ_help_ru` | 0.129.0 | nothing (silent, the words show on screen) | needs a recording |
 | `civ_help_prs` | 0.127.0 | nothing (silent, the words show on screen) | needs a recording |
 | `civ_help_ps` | 0.127.0 | nothing (silent, the words show on screen) | needs a recording |
 | `civ_help_pl` | 0.127.0 | nothing (silent, the words show on screen) | needs a recording |
 | `civ_help_uk` | 0.106.0 | nothing (silent, the words show on screen) | needs a recording |
+| `civ_run_ru` | 0.129.0 | nothing (silent, the words show on screen) | needs a recording |
 | `civ_run_prs` | 0.127.0 | nothing (silent, the words show on screen) | needs a recording |
 | `civ_run_ps` | 0.127.0 | nothing (silent, the words show on screen) | needs a recording |
 | `civ_run_pl` | 0.127.0 | nothing (silent, the words show on screen) | needs a recording |
 | `civ_run_uk` | 0.106.0 | nothing (silent, the words show on screen) | needs a recording |
+| `civ_kids_ru` | 0.129.0 | nothing (silent, the words show on screen) | needs a recording |
 | `civ_kids_prs` | 0.127.0 | nothing (silent, the words show on screen) | needs a recording |
 | `civ_kids_ps` | 0.127.0 | nothing (silent, the words show on screen) | needs a recording |
 | `civ_kids_pl` | 0.127.0 | nothing (silent, the words show on screen) | needs a recording |
 | `civ_kids_uk` | 0.106.0 | nothing (silent, the words show on screen) | needs a recording |
+| `civ_chatter_f_ru` | 0.129.0 | nothing (silent, the words show on screen) | needs a recording |
 | `civ_chatter_f_prs` | 0.127.0 | nothing (silent, the words show on screen) | needs a recording |
 | `civ_chatter_f_ps` | 0.127.0 | nothing (silent, the words show on screen) | needs a recording |
 | `civ_chatter_f_pl` | 0.127.0 | nothing (silent, the words show on screen) | needs a recording |
 | `civ_chatter_f_uk` | 0.106.0 | nothing (silent, the words show on screen) | needs a recording |
+| `civ_chatter_m_ru` | 0.129.0 | nothing (silent, the words show on screen) | needs a recording |
 | `civ_chatter_m_prs` | 0.127.0 | nothing (silent, the words show on screen) | needs a recording |
 | `civ_chatter_m_ps` | 0.127.0 | nothing (silent, the words show on screen) | needs a recording |
 | `civ_chatter_m_pl` | 0.127.0 | nothing (silent, the words show on screen) | needs a recording |
@@ -1535,6 +1574,7 @@ is still what plays for the old use, but the new weapon only sounds like it unti
 | `civ_chatter_m_pl` | voice | 4 s | placeholder | man chatting casually with a neighbour, relaxed, speaking Polish: "Słyszałeś? Znowu nie ma prądu. A ceny, nawet nie pytaj.", outdoors, a city street |
 | `civ_chatter_m_ps` | voice | 4 s | placeholder | man chatting casually with a neighbour, relaxed, speaking Afghan Pashto: "Ta wawredal? Nan bazaar dera garan de.", outdoors, a city street |
 | `civ_chatter_m_prs` | voice | 4 s | placeholder | man chatting casually with a neighbour, relaxed, speaking Afghan Dari: "Shunidi? Bazaar imroz besyar qimat ast.", outdoors, a city street |
+| `civ_chatter_m_ru` | voice | 4 s | placeholder | man chatting casually with a neighbour, relaxed, speaking Russian (as spoken in eastern Ukraine): "Слышал? Опять свет отключили. А цены, лучше не спрашивай.", outdoors, a city street |
 | `civ_chatter_f_so` | voice | 4 s | ✅ civ_chatter_f_so_01.mp3, civ_chatter_f_so_02.mp3, civ_chatter_f_so_03.mp3 | woman chatting with a neighbour, warm, speaking Somali: "Carruurtu waa fiican yihiin, Ilaah mahadii.", outdoors, a city street |
 | `civ_chatter_f_bs` | voice | 4 s | ✅ civ_chatter_f_bs_01.mp3, civ_chatter_f_bs_02.mp3, civ_chatter_f_bs_03.mp3 | woman chatting with a neighbour, warm, speaking Bosnian: "Djeca su dobro, hvala Bogu. Hajde na kafu.", outdoors, a city street |
 | `civ_chatter_f_sq` | voice | 4 s | ✅ civ_chatter_f_sq_01.mp3, civ_chatter_f_sq_02.mp3, civ_chatter_f_sq_03.mp3 | woman chatting with a neighbour, warm, speaking Albanian: "Fëmijët janë mirë, falë Zotit.", outdoors, a city street |
@@ -1543,6 +1583,7 @@ is still what plays for the old use, but the new weapon only sounds like it unti
 | `civ_chatter_f_pl` | voice | 4 s | placeholder | woman chatting with a neighbour, warm, speaking Polish: "Dzieci zdrowe, dzięki Bogu. Wpadnij na kawę.", outdoors, a city street |
 | `civ_chatter_f_ps` | voice | 4 s | placeholder | woman chatting with a neighbour, warm, speaking Afghan Pashto: "Mashuman kha di, da Khdai shukar.", outdoors, a city street |
 | `civ_chatter_f_prs` | voice | 4 s | placeholder | woman chatting with a neighbour, warm, speaking Afghan Dari: "Bachaha khub hastan, shukr-e Khuda.", outdoors, a city street |
+| `civ_chatter_f_ru` | voice | 4 s | placeholder | woman chatting with a neighbour, warm, speaking Russian (as spoken in eastern Ukraine): "Дети здоровы, слава Богу. Заходи на чай.", outdoors, a city street |
 | `civ_kids_so` | voice | 2.5 s | ✅ civ_kids_so_01.mp3, civ_kids_so_02.mp3, civ_kids_so_03.mp3 | children shouting to each other while they play, excited, laughing, speaking Somali: "Kaalay! Kaalay! Qabo!", outdoors, a city street |
 | `civ_kids_bs` | voice | 2.5 s | ✅ civ_kids_bs_01.mp3, civ_kids_bs_02.mp3, civ_kids_bs_03.mp3 | children shouting to each other while they play, excited, laughing, speaking Bosnian: "Hajde! Uhvati me!", outdoors, a city street |
 | `civ_kids_sq` | voice | 2.5 s | ✅ civ_kids_sq_01.mp3, civ_kids_sq_02.mp3, civ_kids_sq_03.mp3 | children shouting to each other while they play, excited, laughing, speaking Albanian: "Eja! Më kap!", outdoors, a city street |
@@ -1551,6 +1592,7 @@ is still what plays for the old use, but the new weapon only sounds like it unti
 | `civ_kids_pl` | voice | 2.5 s | placeholder | children shouting to each other while they play, excited, laughing, speaking Polish: "Chodź! Złap mnie!", outdoors, a city street |
 | `civ_kids_ps` | voice | 2.5 s | placeholder | children shouting to each other while they play, excited, laughing, speaking Afghan Pashto: "Raza! Raza! Ma wanisa!", outdoors, a city street |
 | `civ_kids_prs` | voice | 2.5 s | placeholder | children shouting to each other while they play, excited, laughing, speaking Afghan Dari: "Biya! Biya! Mara begir!", outdoors, a city street |
+| `civ_kids_ru` | voice | 2.5 s | placeholder | children shouting to each other while they play, excited, laughing, speaking Russian (as spoken in eastern Ukraine): "Давай! Догони меня!", outdoors, a city street |
 | `civ_run_so` | voice | 1.5 s | ✅ civ_run_so_01.mp3, civ_run_so_02.mp3, civ_run_so_03.mp3 | man shouting urgently to everyone to run, panicked, speaking Somali: "Orda! Orda!", outdoors, a city street |
 | `civ_run_bs` | voice | 1.5 s | ✅ civ_run_bs_01.mp3, civ_run_bs_02.mp3, civ_run_bs_03.mp3 | man shouting urgently to everyone to run, panicked, speaking Bosnian: "Bježite! Bježite!", outdoors, a city street |
 | `civ_run_sq` | voice | 1.5 s | ✅ civ_run_sq_01.mp3, civ_run_sq_02.mp3, civ_run_sq_03.mp3 | man shouting urgently to everyone to run, panicked, speaking Albanian: "Ikni! Ikni!", outdoors, a city street |
@@ -1559,6 +1601,7 @@ is still what plays for the old use, but the new weapon only sounds like it unti
 | `civ_run_pl` | voice | 1.5 s | placeholder | man shouting urgently to everyone to run, panicked, speaking Polish: "Uciekajcie! Uciekajcie!", outdoors, a city street |
 | `civ_run_ps` | voice | 1.5 s | placeholder | man shouting urgently to everyone to run, panicked, speaking Afghan Pashto: "Wutashtai! Wutashtai!", outdoors, a city street |
 | `civ_run_prs` | voice | 1.5 s | placeholder | man shouting urgently to everyone to run, panicked, speaking Afghan Dari: "Bodawen! Bodawen!", outdoors, a city street |
+| `civ_run_ru` | voice | 1.5 s | placeholder | man shouting urgently to everyone to run, panicked, speaking Russian (as spoken in eastern Ukraine): "Бегите! Бегите!", outdoors, a city street |
 | `civ_help_so` | voice | 2 s | ✅ civ_help_so_01.mp3, civ_help_so_02.mp3, civ_help_so_03.mp3 | wounded man calling for help, desperate, weak, speaking Somali: "I caawiya! I caawiya!", outdoors, a city street |
 | `civ_help_bs` | voice | 2 s | ✅ civ_help_bs_01.mp3, civ_help_bs_02.mp3, civ_help_bs_03.mp3 | wounded man calling for help, desperate, weak, speaking Bosnian: "Upomoć! Pomozite mi!", outdoors, a city street |
 | `civ_help_sq` | voice | 2 s | ✅ civ_help_sq_01.mp3, civ_help_sq_02.mp3, civ_help_sq_03.mp3 | wounded man calling for help, desperate, weak, speaking Albanian: "Ndihmë! Më ndihmoni!", outdoors, a city street |
@@ -1567,6 +1610,7 @@ is still what plays for the old use, but the new weapon only sounds like it unti
 | `civ_help_pl` | voice | 2 s | placeholder | wounded man calling for help, desperate, weak, speaking Polish: "Pomocy! Pomóżcie mi!", outdoors, a city street |
 | `civ_help_ps` | voice | 2 s | placeholder | wounded man calling for help, desperate, weak, speaking Afghan Pashto: "Mrasta! Mrasta raka!", outdoors, a city street |
 | `civ_help_prs` | voice | 2 s | placeholder | wounded man calling for help, desperate, weak, speaking Afghan Dari: "Komak! Komakam konen!", outdoors, a city street |
+| `civ_help_ru` | voice | 2 s | placeholder | wounded man calling for help, desperate, weak, speaking Russian (as spoken in eastern Ukraine): "Помогите! Помогите мне!", outdoors, a city street |
 | `civ_child_so` | voice | 2 s | ✅ civ_child_so_01.mp3, civ_child_so_02.mp3, civ_child_so_03.mp3 | mother calling her children inside, frightened, urgent, speaking Somali: "Carruurta! Gudaha gala, dhaqso!", outdoors, a city street |
 | `civ_child_bs` | voice | 2 s | ✅ civ_child_bs_01.mp3, civ_child_bs_02.mp3, civ_child_bs_03.mp3 | mother calling her children inside, frightened, urgent, speaking Bosnian: "Djeco! Unutra, brzo!", outdoors, a city street |
 | `civ_child_sq` | voice | 2 s | ✅ civ_child_sq_01.mp3, civ_child_sq_02.mp3, civ_child_sq_03.mp3 | mother calling her children inside, frightened, urgent, speaking Albanian: "Fëmijë! Brenda, shpejt!", outdoors, a city street |
@@ -1575,6 +1619,7 @@ is still what plays for the old use, but the new weapon only sounds like it unti
 | `civ_child_pl` | voice | 2 s | placeholder | mother calling her children inside, frightened, urgent, speaking Polish: "Dzieci! Do domu, szybko!", outdoors, a city street |
 | `civ_child_ps` | voice | 2 s | placeholder | mother calling her children inside, frightened, urgent, speaking Afghan Pashto: "Mashumano! Kor ta nanawzai, zhar!", outdoors, a city street |
 | `civ_child_prs` | voice | 2 s | placeholder | mother calling her children inside, frightened, urgent, speaking Afghan Dari: "Bachaha! Dakhel-e khana, zud!", outdoors, a city street |
+| `civ_child_ru` | voice | 2 s | placeholder | mother calling her children inside, frightened, urgent, speaking Russian (as spoken in eastern Ukraine): "Дети! Домой, быстро!", outdoors, a city street |
 | `civ_angry_so` | voice | 2 s | ✅ civ_angry_so_01.mp3, civ_angry_so_02.mp3, civ_angry_so_03.mp3 | young man yelling angrily at soldiers, hostile, speaking Somali: "Iska taga! Dalkayaga ka baxa!", outdoors, a city street |
 | `civ_angry_bs` | voice | 2 s | ✅ civ_angry_bs_01.mp3, civ_angry_bs_02.mp3, civ_angry_bs_03.mp3 | young man yelling angrily at soldiers, hostile, speaking Bosnian: "Idite odavde! Odlazite!", outdoors, a city street |
 | `civ_angry_sq` | voice | 2 s | ✅ civ_angry_sq_01.mp3, civ_angry_sq_02.mp3, civ_angry_sq_03.mp3 | young man yelling angrily at soldiers, hostile, speaking Albanian: "Ikni nga këtu! Largohuni!", outdoors, a city street |
@@ -1583,6 +1628,7 @@ is still what plays for the old use, but the new weapon only sounds like it unti
 | `civ_angry_pl` | voice | 2 s | placeholder | young man yelling angrily at soldiers, hostile, speaking Polish: "Jedźcie stąd! Tu mieszkają ludzie!", outdoors, a city street |
 | `civ_angry_ps` | voice | 2 s | placeholder | young man yelling angrily at soldiers, hostile, speaking Afghan Pashto: "Lar shai! Zmung la watana wuzai!", outdoors, a city street |
 | `civ_angry_prs` | voice | 2 s | placeholder | young man yelling angrily at soldiers, hostile, speaking Afghan Dari: "Boro! Az watan-e ma berun shawen!", outdoors, a city street |
+| `civ_angry_ru` | voice | 2 s | placeholder | young man yelling angrily at soldiers, hostile, speaking Russian (as spoken in eastern Ukraine): "Уезжайте отсюда! Тут люди живут!", outdoors, a city street |
 | `civ_look_so` | voice | 1.5 s | ✅ civ_look_so_01.mp3, civ_look_so_02.mp3, civ_look_so_03.mp3 | curious teenager pointing something out to a friend, excited, speaking Somali: "Eeg! Taangi!", outdoors, a city street |
 | `civ_look_bs` | voice | 1.5 s | ✅ civ_look_bs_01.mp3, civ_look_bs_02.mp3, civ_look_bs_03.mp3 | curious teenager pointing something out to a friend, excited, speaking Bosnian: "Gledaj, tenk!", outdoors, a city street |
 | `civ_look_sq` | voice | 1.5 s | ✅ civ_look_sq_01.mp3, civ_look_sq_02.mp3, civ_look_sq_03.mp3 | curious teenager pointing something out to a friend, excited, speaking Albanian: "Shiko, tank!", outdoors, a city street |
@@ -1591,6 +1637,7 @@ is still what plays for the old use, but the new weapon only sounds like it unti
 | `civ_look_pl` | voice | 1.5 s | placeholder | curious teenager pointing something out to a friend, excited, speaking Polish: "Patrz, czołg!", outdoors, a city street |
 | `civ_look_ps` | voice | 1.5 s | placeholder | curious teenager pointing something out to a friend, excited, speaking Afghan Pashto: "Wugora! Tank!", outdoors, a city street |
 | `civ_look_prs` | voice | 1.5 s | placeholder | curious teenager pointing something out to a friend, excited, speaking Afghan Dari: "Bebin! Tank!", outdoors, a city street |
+| `civ_look_ru` | voice | 1.5 s | placeholder | curious teenager pointing something out to a friend, excited, speaking Russian (as spoken in eastern Ukraine): "Смотри, танк!", outdoors, a city street |
 | `civ_god_so` | voice | 2 s | ✅ civ_god_so_01.mp3, civ_god_so_02.mp3, civ_god_so_03.mp3 | frightened person praying aloud as explosions go off, speaking Somali: "Ilaahow! Ilaahow naga badbaadi!", outdoors, a city street |
 | `civ_god_bs` | voice | 2 s | ✅ civ_god_bs_01.mp3, civ_god_bs_02.mp3, civ_god_bs_03.mp3 | frightened person praying aloud as explosions go off, speaking Bosnian: "Bože moj! Bože, sačuvaj!", outdoors, a city street |
 | `civ_god_sq` | voice | 2 s | ✅ civ_god_sq_01.mp3, civ_god_sq_02.mp3, civ_god_sq_03.mp3 | frightened person praying aloud as explosions go off, speaking Albanian: "O Zot! O Zot i madh!", outdoors, a city street |
@@ -1599,6 +1646,7 @@ is still what plays for the old use, but the new weapon only sounds like it unti
 | `civ_god_pl` | voice | 2 s | placeholder | frightened person praying aloud as explosions go off, speaking Polish: "Boże! Boże, ratuj!", outdoors, a city street |
 | `civ_god_ps` | voice | 2 s | placeholder | frightened person praying aloud as explosions go off, speaking Afghan Pashto: "Ya Allah! Khdaya, mung wusatey!", outdoors, a city street |
 | `civ_god_prs` | voice | 2 s | placeholder | frightened person praying aloud as explosions go off, speaking Afghan Dari: "Ya Khuda! Khudaya, ma ra nejat bedeh!", outdoors, a city street |
+| `civ_god_ru` | voice | 2 s | placeholder | frightened person praying aloud as explosions go off, speaking Russian (as spoken in eastern Ukraine): "Господи! Господи, спаси!", outdoors, a city street |
 | `civ_fire_so` | voice | 1.8 s | ✅ civ_fire_so_01.mp3, civ_fire_so_02.mp3, civ_fire_so_03.mp3, civ_fire_so_04.mp3, civ_fire_so_05.mp3, civ_fire_so_06.mp3 | man shouting urgently that a house is on fire, calling for water, panicked, speaking Somali: "Dab! Biyo keena!", outdoors, a city street |
 | `civ_fire_bs` | voice | 1.8 s | ✅ civ_fire_bs_01.mp3, civ_fire_bs_02.mp3, civ_fire_bs_03.mp3, civ_fire_bs_04.mp3, civ_fire_bs_05.mp3, civ_fire_bs_06.mp3 | man shouting urgently that a house is on fire, calling for water, panicked, speaking Bosnian: "Požar! Donesite vodu!", outdoors, a city street |
 | `civ_fire_sq` | voice | 1.8 s | ✅ civ_fire_sq_01.mp3, civ_fire_sq_02.mp3, civ_fire_sq_03.mp3, civ_fire_sq_04.mp3, civ_fire_sq_05.mp3, civ_fire_sq_06.mp3 | man shouting urgently that a house is on fire, calling for water, panicked, speaking Albanian: "Zjarr! Sillni ujë!", outdoors, a city street |
@@ -1607,6 +1655,7 @@ is still what plays for the old use, but the new weapon only sounds like it unti
 | `civ_fire_pl` | voice | 1.8 s | placeholder | man shouting urgently that a house is on fire, calling for water, panicked, speaking Polish: "Pali się! Dawajcie wodę!", outdoors, a city street |
 | `civ_fire_ps` | voice | 1.8 s | placeholder | man shouting urgently that a house is on fire, calling for water, panicked, speaking Afghan Pashto: "Or! Obu rawrai!", outdoors, a city street |
 | `civ_fire_prs` | voice | 1.8 s | placeholder | man shouting urgently that a house is on fire, calling for water, panicked, speaking Afghan Dari: "Atesh! Ab biyawren!", outdoors, a city street |
+| `civ_fire_ru` | voice | 1.8 s | placeholder | man shouting urgently that a house is on fire, calling for water, panicked, speaking Russian (as spoken in eastern Ukraine): "Пожар! Несите воду!", outdoors, a city street |
 | `civ_elder_so` | voice | 2.5 s | ✅ civ_elder_so_01.mp3, civ_elder_so_02.mp3, civ_elder_so_03.mp3 | old man muttering wearily to himself as soldiers go by, speaking Somali: "Dagaal mar kale…", outdoors, a city street |
 | `civ_elder_bs` | voice | 2.5 s | ✅ civ_elder_bs_01.mp3, civ_elder_bs_02.mp3, civ_elder_bs_03.mp3 | old man muttering wearily to himself as soldiers go by, speaking Bosnian: "Opet rat… opet.", outdoors, a city street |
 | `civ_elder_sq` | voice | 2.5 s | ✅ civ_elder_sq_01.mp3, civ_elder_sq_02.mp3, civ_elder_sq_03.mp3 | old man muttering wearily to himself as soldiers go by, speaking Albanian: "Përsëri luftë…", outdoors, a city street |
@@ -1615,6 +1664,7 @@ is still what plays for the old use, but the new weapon only sounds like it unti
 | `civ_elder_pl` | voice | 2.5 s | placeholder | old man muttering wearily to himself as soldiers go by, speaking Polish: "Znowu wojna… znowu.", outdoors, a city street |
 | `civ_elder_ps` | voice | 2.5 s | placeholder | old man muttering wearily to himself as soldiers go by, speaking Afghan Pashto: "Bya jang… bya jang.", outdoors, a city street |
 | `civ_elder_prs` | voice | 2.5 s | placeholder | old man muttering wearily to himself as soldiers go by, speaking Afghan Dari: "Baz jang… baz jang.", outdoors, a city street |
+| `civ_elder_ru` | voice | 2.5 s | placeholder | old man muttering wearily to himself as soldiers go by, speaking Russian (as spoken in eastern Ukraine): "Опять война… опять.", outdoors, a city street |
 | `civ_chat_m_market_so` | voice | 3 s | ✅ civ_chat_m_market_so_01.mp3, civ_chat_m_market_so_02.mp3, civ_chat_m_market_so_03.mp3 | man grumbling to a neighbour about prices, casual, speaking Somali: "Suuqa maanta qiimuhu aad buu u sarreeyaa.", outdoors, a city street |
 | `civ_chat_m_market_bs` | voice | 3 s | ✅ civ_chat_m_market_bs_01.mp3, civ_chat_m_market_bs_02.mp3, civ_chat_m_market_bs_03.mp3 | man grumbling to a neighbour about prices, casual, speaking Bosnian: "Na pijaci je danas sve skupo.", outdoors, a city street |
 | `civ_chat_m_market_sq` | voice | 3 s | ✅ civ_chat_m_market_sq_01.mp3, civ_chat_m_market_sq_02.mp3, civ_chat_m_market_sq_03.mp3 | man grumbling to a neighbour about prices, casual, speaking Albanian: "Në treg sot çdo gjë është shtrenjtë.", outdoors, a city street |
@@ -1623,6 +1673,7 @@ is still what plays for the old use, but the new weapon only sounds like it unti
 | `civ_chat_m_market_pl` | voice | 3 s | placeholder | man grumbling to a neighbour about prices, casual, speaking Polish: "Na targu wszystko dzisiaj drogie.", outdoors, a city street |
 | `civ_chat_m_market_ps` | voice | 3 s | placeholder | man grumbling to a neighbour about prices, casual, speaking Afghan Pashto: "Nan pa bazaar ki har shay garan de.", outdoors, a city street |
 | `civ_chat_m_market_prs` | voice | 3 s | placeholder | man grumbling to a neighbour about prices, casual, speaking Afghan Dari: "Imroz dar bazaar hama chiz qimat ast.", outdoors, a city street |
+| `civ_chat_m_market_ru` | voice | 3 s | placeholder | man grumbling to a neighbour about prices, casual, speaking Russian (as spoken in eastern Ukraine): "На рынке сегодня всё дорогое.", outdoors, a city street |
 | `civ_chat_m_power_so` | voice | 3 s | ✅ civ_chat_m_power_so_01.mp3, civ_chat_m_power_so_02.mp3, civ_chat_m_power_so_03.mp3 | man complaining to a neighbour, weary, speaking Somali: "Korontadii mar kale way go’day.", outdoors, a city street |
 | `civ_chat_m_power_bs` | voice | 3 s | ✅ civ_chat_m_power_bs_01.mp3, civ_chat_m_power_bs_02.mp3, civ_chat_m_power_bs_03.mp3 | man complaining to a neighbour, weary, speaking Bosnian: "Opet nema struje. Treći put ove sedmice.", outdoors, a city street |
 | `civ_chat_m_power_sq` | voice | 3 s | ✅ civ_chat_m_power_sq_01.mp3, civ_chat_m_power_sq_02.mp3, civ_chat_m_power_sq_03.mp3 | man complaining to a neighbour, weary, speaking Albanian: "Prapë nuk ka rrymë. Për të tretën herë këtë javë.", outdoors, a city street |
@@ -1631,6 +1682,7 @@ is still what plays for the old use, but the new weapon only sounds like it unti
 | `civ_chat_m_power_pl` | voice | 3 s | placeholder | man complaining to a neighbour, weary, speaking Polish: "Znowu nie ma prądu. Trzeci raz w tym tygodniu.", outdoors, a city street |
 | `civ_chat_m_power_ps` | voice | 3 s | placeholder | man complaining to a neighbour, weary, speaking Afghan Pashto: "Wyala wucha shwey da. Kakhto ta obu nishta.", outdoors, a city street |
 | `civ_chat_m_power_prs` | voice | 3 s | placeholder | man complaining to a neighbour, weary, speaking Afghan Dari: "Jui khoshk shoda. Ab bara-ye zamin nist.", outdoors, a city street |
+| `civ_chat_m_power_ru` | voice | 3 s | placeholder | man complaining to a neighbour, weary, speaking Russian (as spoken in eastern Ukraine): "Опять света нет. Третий раз за неделю.", outdoors, a city street |
 | `civ_chat_m_football_so` | voice | 3 s | ✅ civ_chat_m_football_so_01.mp3, civ_chat_m_football_so_02.mp3, civ_chat_m_football_so_03.mp3 | man talking about yesterday’s match, animated, speaking Somali: "Ciyaarta xalay ma daawatay? Waa nala badiyay.", outdoors, a city street |
 | `civ_chat_m_football_bs` | voice | 3 s | ✅ civ_chat_m_football_bs_01.mp3, civ_chat_m_football_bs_02.mp3, civ_chat_m_football_bs_03.mp3 | man talking about yesterday’s match, animated, speaking Bosnian: "Jesi gledao utakmicu sinoć? Izgubili smo.", outdoors, a city street |
 | `civ_chat_m_football_sq` | voice | 3 s | ✅ civ_chat_m_football_sq_01.mp3, civ_chat_m_football_sq_02.mp3, civ_chat_m_football_sq_03.mp3 | man talking about yesterday’s match, animated, speaking Albanian: "A e pe ndeshjen mbrëmë? Humbëm.", outdoors, a city street |
@@ -1639,6 +1691,7 @@ is still what plays for the old use, but the new weapon only sounds like it unti
 | `civ_chat_m_football_pl` | voice | 3 s | placeholder | man talking about yesterday’s match, animated, speaking Polish: "Oglądałeś wczoraj mecz? Przegraliśmy.", outdoors, a city street |
 | `civ_chat_m_football_ps` | voice | 3 s | placeholder | man talking about yesterday’s match, animated, speaking Afghan Pashto: "Parun de buzkashi wulida? Zmung chapandaz wugatal.", outdoors, a city street |
 | `civ_chat_m_football_prs` | voice | 3 s | placeholder | man talking about yesterday’s match, animated, speaking Afghan Dari: "Diroz buzkashi ra didi? Chapandaz-e ma burd.", outdoors, a city street |
+| `civ_chat_m_football_ru` | voice | 3 s | placeholder | man talking about yesterday’s match, animated, speaking Russian (as spoken in eastern Ukraine): "Смотрел вчера матч? Проиграли.", outdoors, a city street |
 | `civ_chat_m_car_so` | voice | 3 s | ✅ civ_chat_m_car_so_01.mp3, civ_chat_m_car_so_02.mp3, civ_chat_m_car_so_03.mp3 | man telling a friend his troubles, exasperated, speaking Somali: "Gaarigaygu ma shidmayo. Baytariga mar kale.", outdoors, a city street |
 | `civ_chat_m_car_bs` | voice | 3 s | ✅ civ_chat_m_car_bs_01.mp3, civ_chat_m_car_bs_02.mp3, civ_chat_m_car_bs_03.mp3 | man telling a friend his troubles, exasperated, speaking Bosnian: "Auto mi opet neće da upali. Akumulator.", outdoors, a city street |
 | `civ_chat_m_car_sq` | voice | 3 s | ✅ civ_chat_m_car_sq_01.mp3, civ_chat_m_car_sq_02.mp3, civ_chat_m_car_sq_03.mp3 | man telling a friend his troubles, exasperated, speaking Albanian: "Vetura nuk po ndizet prapë. Bateria.", outdoors, a city street |
@@ -1647,6 +1700,7 @@ is still what plays for the old use, but the new weapon only sounds like it unti
 | `civ_chat_m_car_pl` | voice | 3 s | placeholder | man telling a friend his troubles, exasperated, speaking Polish: "Samochód znowu nie chce odpalić. Akumulator.", outdoors, a city street |
 | `civ_chat_m_car_ps` | voice | 3 s | placeholder | man telling a friend his troubles, exasperated, speaking Afghan Pashto: "Zma khar bya naroghe de.", outdoors, a city street |
 | `civ_chat_m_car_prs` | voice | 3 s | placeholder | man telling a friend his troubles, exasperated, speaking Afghan Dari: "Khar-am baz mariz ast.", outdoors, a city street |
+| `civ_chat_m_car_ru` | voice | 3 s | placeholder | man telling a friend his troubles, exasperated, speaking Russian (as spoken in eastern Ukraine): "Машина опять не заводится. Аккумулятор.", outdoors, a city street |
 | `civ_chat_m_work_so` | voice | 3 s | ✅ civ_chat_m_work_so_01.mp3, civ_chat_m_work_so_02.mp3, civ_chat_m_work_so_03.mp3 | man telling a friend there is no work, tired, speaking Somali: "Shaqo ma jirto. Maalin walba waan raadiyaa.", outdoors, a city street |
 | `civ_chat_m_work_bs` | voice | 3 s | ✅ civ_chat_m_work_bs_01.mp3, civ_chat_m_work_bs_02.mp3, civ_chat_m_work_bs_03.mp3 | man telling a friend there is no work, tired, speaking Bosnian: "Nema posla. Svaki dan tražim.", outdoors, a city street |
 | `civ_chat_m_work_sq` | voice | 3 s | ✅ civ_chat_m_work_sq_01.mp3, civ_chat_m_work_sq_02.mp3, civ_chat_m_work_sq_03.mp3 | man telling a friend there is no work, tired, speaking Albanian: "S’ka punë. Çdo ditë kërkoj.", outdoors, a city street |
@@ -1655,6 +1709,7 @@ is still what plays for the old use, but the new weapon only sounds like it unti
 | `civ_chat_m_work_pl` | voice | 3 s | placeholder | man telling a friend there is no work, tired, speaking Polish: "Pracy nie ma. Codziennie szukam.", outdoors, a city street |
 | `civ_chat_m_work_ps` | voice | 3 s | placeholder | man telling a friend there is no work, tired, speaking Afghan Pashto: "Kar nishta. Har wraz pasey garzam.", outdoors, a city street |
 | `civ_chat_m_work_prs` | voice | 3 s | placeholder | man telling a friend there is no work, tired, speaking Afghan Dari: "Kar nist. Har roz mepalam.", outdoors, a city street |
+| `civ_chat_m_work_ru` | voice | 3 s | placeholder | man telling a friend there is no work, tired, speaking Russian (as spoken in eastern Ukraine): "Работы нет. Каждый день ищу.", outdoors, a city street |
 | `civ_chat_m_weather_so` | voice | 3 s | ✅ civ_chat_m_weather_so_01.mp3, civ_chat_m_weather_so_02.mp3, civ_chat_m_weather_so_03.mp3 | man remarking on the weather to a neighbour, casual, speaking Somali: "Kulaylka maanta wuu ka badan yahay shalay.", outdoors, a city street |
 | `civ_chat_m_weather_bs` | voice | 3 s | ✅ civ_chat_m_weather_bs_01.mp3, civ_chat_m_weather_bs_02.mp3, civ_chat_m_weather_bs_03.mp3 | man remarking on the weather to a neighbour, casual, speaking Bosnian: "Hladno je jutros. Zima dolazi.", outdoors, a city street |
 | `civ_chat_m_weather_sq` | voice | 3 s | ✅ civ_chat_m_weather_sq_01.mp3, civ_chat_m_weather_sq_02.mp3, civ_chat_m_weather_sq_03.mp3 | man remarking on the weather to a neighbour, casual, speaking Albanian: "Bën ftohtë sot në mëngjes. Po vjen dimri.", outdoors, a city street |
@@ -1663,6 +1718,7 @@ is still what plays for the old use, but the new weapon only sounds like it unti
 | `civ_chat_m_weather_pl` | voice | 3 s | placeholder | man remarking on the weather to a neighbour, casual, speaking Polish: "Zimno rano. Idzie zima.", outdoors, a city street |
 | `civ_chat_m_weather_ps` | voice | 3 s | placeholder | man remarking on the weather to a neighbour, casual, speaking Afghan Pashto: "Nan dera sara da. Zhamay ragi.", outdoors, a city street |
 | `civ_chat_m_weather_prs` | voice | 3 s | placeholder | man remarking on the weather to a neighbour, casual, speaking Afghan Dari: "Imroz besyar sard ast. Zemestan meyayad.", outdoors, a city street |
+| `civ_chat_m_weather_ru` | voice | 3 s | placeholder | man remarking on the weather to a neighbour, casual, speaking Russian (as spoken in eastern Ukraine): "С утра мороз. Ещё и снег пошёл.", outdoors, a city street |
 | `civ_chat_m_cousin_so` | voice | 3 s | ✅ civ_chat_m_cousin_so_01.mp3, civ_chat_m_cousin_so_02.mp3, civ_chat_m_cousin_so_03.mp3 | man sharing news with a friend, pleased, speaking Somali: "Ina adeerkay ayaa lacag nooga soo diray Maraykanka.", outdoors, a city street |
 | `civ_chat_m_cousin_bs` | voice | 3 s | ✅ civ_chat_m_cousin_bs_01.mp3, civ_chat_m_cousin_bs_02.mp3, civ_chat_m_cousin_bs_03.mp3 | man sharing news with a friend, pleased, speaking Bosnian: "Brat od tetke mi je poslao pare iz Njemačke.", outdoors, a city street |
 | `civ_chat_m_cousin_sq` | voice | 3 s | ✅ civ_chat_m_cousin_sq_01.mp3, civ_chat_m_cousin_sq_02.mp3, civ_chat_m_cousin_sq_03.mp3 | man sharing news with a friend, pleased, speaking Albanian: "Kushëriri më dërgoi pare nga Gjermania.", outdoors, a city street |
@@ -1671,6 +1727,7 @@ is still what plays for the old use, but the new weapon only sounds like it unti
 | `civ_chat_m_cousin_pl` | voice | 3 s | placeholder | man sharing news with a friend, pleased, speaking Polish: "Kuzyn przysłał pieniądze z Anglii.", outdoors, a city street |
 | `civ_chat_m_cousin_ps` | voice | 3 s | placeholder | man sharing news with a friend, pleased, speaking Afghan Pashto: "Zma da tra zuy la Pekhawara paisey raolezhali.", outdoors, a city street |
 | `civ_chat_m_cousin_prs` | voice | 3 s | placeholder | man sharing news with a friend, pleased, speaking Afghan Dari: "Bacha-e kakaim az Peshawar paisa rawan kard.", outdoors, a city street |
+| `civ_chat_m_cousin_ru` | voice | 3 s | placeholder | man sharing news with a friend, pleased, speaking Russian (as spoken in eastern Ukraine): "Двоюродный брат деньги прислал из Польши.", outdoors, a city street |
 | `civ_chat_m_soldiers_so` | voice | 3 s | ✅ civ_chat_m_soldiers_so_01.mp3, civ_chat_m_soldiers_so_02.mp3, civ_chat_m_soldiers_so_03.mp3 | man muttering to a friend about the soldiers, wary, low voice, speaking Somali: "Askartan mar walba halkan way joogaan.", outdoors, a city street |
 | `civ_chat_m_soldiers_bs` | voice | 3 s | ✅ civ_chat_m_soldiers_bs_01.mp3, civ_chat_m_soldiers_bs_02.mp3, civ_chat_m_soldiers_bs_03.mp3 | man muttering to a friend about the soldiers, wary, low voice, speaking Bosnian: "Opet ti vojnici. Svaki dan prolaze.", outdoors, a city street |
 | `civ_chat_m_soldiers_sq` | voice | 3 s | ✅ civ_chat_m_soldiers_sq_01.mp3, civ_chat_m_soldiers_sq_02.mp3, civ_chat_m_soldiers_sq_03.mp3 | man muttering to a friend about the soldiers, wary, low voice, speaking Albanian: "Prapë këta ushtarë. Çdo ditë kalojnë.", outdoors, a city street |
@@ -1679,6 +1736,7 @@ is still what plays for the old use, but the new weapon only sounds like it unti
 | `civ_chat_m_soldiers_pl` | voice | 3 s | placeholder | man muttering to a friend about the soldiers, wary, low voice, speaking Polish: "Coraz więcej wojska. Codziennie tędy jadą.", outdoors, a city street |
 | `civ_chat_m_soldiers_ps` | voice | 3 s | placeholder | man muttering to a friend about the soldiers, wary, low voice, speaking Afghan Pashto: "Shurawiyan bya pa sarak ragli.", outdoors, a city street |
 | `civ_chat_m_soldiers_prs` | voice | 3 s | placeholder | man muttering to a friend about the soldiers, wary, low voice, speaking Afghan Dari: "Shurawiha baz az sarak amadan.", outdoors, a city street |
+| `civ_chat_m_soldiers_ru` | voice | 3 s | placeholder | man muttering to a friend about the soldiers, wary, low voice, speaking Russian (as spoken in eastern Ukraine): "Опять эти солдаты. Каждый день тут ездят.", outdoors, a city street |
 | `civ_chat_f_children_so` | voice | 3 s | ✅ civ_chat_f_children_so_01.mp3, civ_chat_f_children_so_02.mp3, civ_chat_f_children_so_03.mp3 | woman chatting with a neighbour about her children, warm, speaking Somali: "Carruurtu maanta dugsiga way tageen, Ilaah mahadii.", outdoors, a city street |
 | `civ_chat_f_children_bs` | voice | 3 s | ✅ civ_chat_f_children_bs_01.mp3, civ_chat_f_children_bs_02.mp3, civ_chat_f_children_bs_03.mp3 | woman chatting with a neighbour about her children, warm, speaking Bosnian: "Djeca su danas otišla u školu, hvala Bogu.", outdoors, a city street |
 | `civ_chat_f_children_sq` | voice | 3 s | ✅ civ_chat_f_children_sq_01.mp3, civ_chat_f_children_sq_02.mp3, civ_chat_f_children_sq_03.mp3 | woman chatting with a neighbour about her children, warm, speaking Albanian: "Fëmijët shkuan sot në shkollë, falë Zotit.", outdoors, a city street |
@@ -1687,6 +1745,7 @@ is still what plays for the old use, but the new weapon only sounds like it unti
 | `civ_chat_f_children_pl` | voice | 3 s | placeholder | woman chatting with a neighbour about her children, warm, speaking Polish: "Dzieci poszły dziś do szkoły, dzięki Bogu.", outdoors, a city street |
 | `civ_chat_f_children_ps` | voice | 3 s | placeholder | woman chatting with a neighbour about her children, warm, speaking Afghan Pashto: "Mashuman nan madrasey ta tlali, da Khdai shukar.", outdoors, a city street |
 | `civ_chat_f_children_prs` | voice | 3 s | placeholder | woman chatting with a neighbour about her children, warm, speaking Afghan Dari: "Bachaha imroz ba maktab raftan, shukr-e Khuda.", outdoors, a city street |
+| `civ_chat_f_children_ru` | voice | 3 s | placeholder | woman chatting with a neighbour about her children, warm, speaking Russian (as spoken in eastern Ukraine): "Дети сегодня пошли в школу, слава Богу.", outdoors, a city street |
 | `civ_chat_f_cooking_so` | voice | 3 s | ✅ civ_chat_f_cooking_so_01.mp3, civ_chat_f_cooking_so_02.mp3, civ_chat_f_cooking_so_03.mp3 | woman telling a neighbour what she is cooking tonight, cheerful, speaking Somali: "Caawa waxaan karinayaa bariis iyo hilib.", outdoors, a city street |
 | `civ_chat_f_cooking_bs` | voice | 3 s | ✅ civ_chat_f_cooking_bs_01.mp3, civ_chat_f_cooking_bs_02.mp3, civ_chat_f_cooking_bs_03.mp3 | woman telling a neighbour what she is cooking tonight, cheerful, speaking Bosnian: "Večeras pravim pitu.", outdoors, a city street |
 | `civ_chat_f_cooking_sq` | voice | 3 s | ✅ civ_chat_f_cooking_sq_01.mp3, civ_chat_f_cooking_sq_02.mp3, civ_chat_f_cooking_sq_03.mp3 | woman telling a neighbour what she is cooking tonight, cheerful, speaking Albanian: "Sonte po gatuaj flija.", outdoors, a city street |
@@ -1695,6 +1754,7 @@ is still what plays for the old use, but the new weapon only sounds like it unti
 | `civ_chat_f_cooking_pl` | voice | 3 s | placeholder | woman telling a neighbour what she is cooking tonight, cheerful, speaking Polish: "Dziś wieczorem robię pierogi.", outdoors, a city street |
 | `civ_chat_f_cooking_ps` | voice | 3 s | placeholder | woman telling a neighbour what she is cooking tonight, cheerful, speaking Afghan Pashto: "Nan shpa qabuli palaw pakhawom.", outdoors, a city street |
 | `civ_chat_f_cooking_prs` | voice | 3 s | placeholder | woman telling a neighbour what she is cooking tonight, cheerful, speaking Afghan Dari: "Imshab qabuli palaw mepazam.", outdoors, a city street |
+| `civ_chat_f_cooking_ru` | voice | 3 s | placeholder | woman telling a neighbour what she is cooking tonight, cheerful, speaking Russian (as spoken in eastern Ukraine): "Сегодня вечером варю борщ.", outdoors, a city street |
 | `civ_chat_f_water_so` | voice | 3 s | ✅ civ_chat_f_water_so_01.mp3, civ_chat_f_water_so_02.mp3, civ_chat_f_water_so_03.mp3 | woman complaining to a neighbour, fed up, speaking Somali: "Biyihii weli ma iman. Saddex maalmood.", outdoors, a city street |
 | `civ_chat_f_water_bs` | voice | 3 s | ✅ civ_chat_f_water_bs_01.mp3, civ_chat_f_water_bs_02.mp3, civ_chat_f_water_bs_03.mp3 | woman complaining to a neighbour, fed up, speaking Bosnian: "Vode nema od jutros.", outdoors, a city street |
 | `civ_chat_f_water_sq` | voice | 3 s | ✅ civ_chat_f_water_sq_01.mp3, civ_chat_f_water_sq_02.mp3, civ_chat_f_water_sq_03.mp3 | woman complaining to a neighbour, fed up, speaking Albanian: "S’ka ujë që nga mëngjesi.", outdoors, a city street |
@@ -1703,6 +1763,7 @@ is still what plays for the old use, but the new weapon only sounds like it unti
 | `civ_chat_f_water_pl` | voice | 3 s | placeholder | woman complaining to a neighbour, fed up, speaking Polish: "Od rana nie ma wody.", outdoors, a city street |
 | `civ_chat_f_water_ps` | voice | 3 s | placeholder | woman complaining to a neighbour, fed up, speaking Afghan Pashto: "La sahara obu na di raghali.", outdoors, a city street |
 | `civ_chat_f_water_prs` | voice | 3 s | placeholder | woman complaining to a neighbour, fed up, speaking Afghan Dari: "Az sobh ab nayamada.", outdoors, a city street |
+| `civ_chat_f_water_ru` | voice | 3 s | placeholder | woman complaining to a neighbour, fed up, speaking Russian (as spoken in eastern Ukraine): "С самого утра нет воды.", outdoors, a city street |
 | `civ_chat_f_wedding_so` | voice | 3 s | ✅ civ_chat_f_wedding_so_01.mp3, civ_chat_f_wedding_so_02.mp3, civ_chat_f_wedding_so_03.mp3 | woman excitedly telling a friend about a wedding, speaking Somali: "Arooska Faadumo waa toddobaadka dambe!", outdoors, a city street |
 | `civ_chat_f_wedding_bs` | voice | 3 s | ✅ civ_chat_f_wedding_bs_01.mp3, civ_chat_f_wedding_bs_02.mp3, civ_chat_f_wedding_bs_03.mp3 | woman excitedly telling a friend about a wedding, speaking Bosnian: "Svadba je iduće subote! Šta ćeš obući?", outdoors, a city street |
 | `civ_chat_f_wedding_sq` | voice | 3 s | ✅ civ_chat_f_wedding_sq_01.mp3, civ_chat_f_wedding_sq_02.mp3, civ_chat_f_wedding_sq_03.mp3 | woman excitedly telling a friend about a wedding, speaking Albanian: "Dasma është të shtunën tjetër! Çka do të veshësh?", outdoors, a city street |
@@ -1711,6 +1772,7 @@ is still what plays for the old use, but the new weapon only sounds like it unti
 | `civ_chat_f_wedding_pl` | voice | 3 s | placeholder | woman excitedly telling a friend about a wedding, speaking Polish: "Wesele w przyszłą sobotę! W co się ubierzesz?", outdoors, a city street |
 | `civ_chat_f_wedding_ps` | voice | 3 s | placeholder | woman excitedly telling a friend about a wedding, speaking Afghan Pashto: "Wadeh ratlunkey juma da! Ta ba sa wagundey?", outdoors, a city street |
 | `civ_chat_f_wedding_prs` | voice | 3 s | placeholder | woman excitedly telling a friend about a wedding, speaking Afghan Dari: "Arusi juma-e ayanda ast! Chi mepushi?", outdoors, a city street |
+| `civ_chat_f_wedding_ru` | voice | 3 s | placeholder | woman excitedly telling a friend about a wedding, speaking Russian (as spoken in eastern Ukraine): "Свадьба в следующую субботу! Что наденешь?", outdoors, a city street |
 | `civ_chat_f_baby_so` | voice | 3 s | ✅ civ_chat_f_baby_so_01.mp3, civ_chat_f_baby_so_02.mp3, civ_chat_f_baby_so_03.mp3 | woman sharing happy news with a neighbour, speaking Somali: "Deriskayaga ayaa gabar dhashay.", outdoors, a city street |
 | `civ_chat_f_baby_bs` | voice | 3 s | ✅ civ_chat_f_baby_bs_01.mp3, civ_chat_f_baby_bs_02.mp3, civ_chat_f_baby_bs_03.mp3 | woman sharing happy news with a neighbour, speaking Bosnian: "Komšinica je rodila curicu.", outdoors, a city street |
 | `civ_chat_f_baby_sq` | voice | 3 s | ✅ civ_chat_f_baby_sq_01.mp3, civ_chat_f_baby_sq_02.mp3, civ_chat_f_baby_sq_03.mp3 | woman sharing happy news with a neighbour, speaking Albanian: "Fqinja lindi një vajzë.", outdoors, a city street |
@@ -1719,6 +1781,7 @@ is still what plays for the old use, but the new weapon only sounds like it unti
 | `civ_chat_f_baby_pl` | voice | 3 s | placeholder | woman sharing happy news with a neighbour, speaking Polish: "Sąsiadom urodziła się córeczka.", outdoors, a city street |
 | `civ_chat_f_baby_ps` | voice | 3 s | placeholder | woman sharing happy news with a neighbour, speaking Afghan Pashto: "Zmung gawandi lur paida shwa.", outdoors, a city street |
 | `civ_chat_f_baby_prs` | voice | 3 s | placeholder | woman sharing happy news with a neighbour, speaking Afghan Dari: "Hamsaya-e ma dokhtar zad.", outdoors, a city street |
+| `civ_chat_f_baby_ru` | voice | 3 s | placeholder | woman sharing happy news with a neighbour, speaking Russian (as spoken in eastern Ukraine): "У соседей девочка родилась.", outdoors, a city street |
 | `civ_chat_f_flour_so` | voice | 3 s | ✅ civ_chat_f_flour_so_01.mp3, civ_chat_f_flour_so_02.mp3, civ_chat_f_flour_so_03.mp3 | woman grumbling about prices, shaking her head, speaking Somali: "Burku aad buu qaali u noqday.", outdoors, a city street |
 | `civ_chat_f_flour_bs` | voice | 3 s | ✅ civ_chat_f_flour_bs_01.mp3, civ_chat_f_flour_bs_02.mp3, civ_chat_f_flour_bs_03.mp3 | woman grumbling about prices, shaking her head, speaking Bosnian: "Brašno je opet poskupjelo.", outdoors, a city street |
 | `civ_chat_f_flour_sq` | voice | 3 s | ✅ civ_chat_f_flour_sq_01.mp3, civ_chat_f_flour_sq_02.mp3, civ_chat_f_flour_sq_03.mp3 | woman grumbling about prices, shaking her head, speaking Albanian: "Mielli u shtrenjtua prapë.", outdoors, a city street |
@@ -1727,6 +1790,7 @@ is still what plays for the old use, but the new weapon only sounds like it unti
 | `civ_chat_f_flour_pl` | voice | 3 s | placeholder | woman grumbling about prices, shaking her head, speaking Polish: "Mąka znowu podrożała.", outdoors, a city street |
 | `civ_chat_f_flour_ps` | voice | 3 s | placeholder | woman grumbling about prices, shaking her head, speaking Afghan Pashto: "Orrah bya garana shwey da.", outdoors, a city street |
 | `civ_chat_f_flour_prs` | voice | 3 s | placeholder | woman grumbling about prices, shaking her head, speaking Afghan Dari: "Ard baz qimat shoda.", outdoors, a city street |
+| `civ_chat_f_flour_ru` | voice | 3 s | placeholder | woman grumbling about prices, shaking her head, speaking Russian (as spoken in eastern Ukraine): "Мука опять подорожала.", outdoors, a city street |
 | `civ_chat_f_clinic_so` | voice | 3 s | ✅ civ_chat_f_clinic_so_01.mp3, civ_chat_f_clinic_so_02.mp3, civ_chat_f_clinic_so_03.mp3 | woman telling a neighbour about her morning, tired, speaking Somali: "Isbitaalka saf dheer baa yiil subaxdii oo dhan.", outdoors, a city street |
 | `civ_chat_f_clinic_bs` | voice | 3 s | ✅ civ_chat_f_clinic_bs_01.mp3, civ_chat_f_clinic_bs_02.mp3, civ_chat_f_clinic_bs_03.mp3 | woman telling a neighbour about her morning, tired, speaking Bosnian: "U ambulanti sam čekala cijelo jutro.", outdoors, a city street |
 | `civ_chat_f_clinic_sq` | voice | 3 s | ✅ civ_chat_f_clinic_sq_01.mp3, civ_chat_f_clinic_sq_02.mp3, civ_chat_f_clinic_sq_03.mp3 | woman telling a neighbour about her morning, tired, speaking Albanian: "Prita në ambulancë gjithë mëngjesin.", outdoors, a city street |
@@ -1735,6 +1799,7 @@ is still what plays for the old use, but the new weapon only sounds like it unti
 | `civ_chat_f_clinic_pl` | voice | 3 s | placeholder | woman telling a neighbour about her morning, tired, speaking Polish: "Cały ranek siedziałam u lekarza.", outdoors, a city street |
 | `civ_chat_f_clinic_ps` | voice | 3 s | placeholder | woman telling a neighbour about her morning, tired, speaking Afghan Pashto: "Tol sahar pa roghtun ki wem.", outdoors, a city street |
 | `civ_chat_f_clinic_prs` | voice | 3 s | placeholder | woman telling a neighbour about her morning, tired, speaking Afghan Dari: "Tamam-e sobh dar shifakhana entezar keshidam.", outdoors, a city street |
+| `civ_chat_f_clinic_ru` | voice | 3 s | placeholder | woman telling a neighbour about her morning, tired, speaking Russian (as spoken in eastern Ukraine): "Всё утро просидела в поликлинике.", outdoors, a city street |
 | `civ_chat_f_sister_so` | voice | 3 s | ✅ civ_chat_f_sister_so_01.mp3, civ_chat_f_sister_so_02.mp3, civ_chat_f_sister_so_03.mp3 | woman telling a neighbour her sister is visiting, glad, speaking Somali: "Walaashay ayaa berri noo imanaysa.", outdoors, a city street |
 | `civ_chat_f_sister_bs` | voice | 3 s | ✅ civ_chat_f_sister_bs_01.mp3, civ_chat_f_sister_bs_02.mp3, civ_chat_f_sister_bs_03.mp3 | woman telling a neighbour her sister is visiting, glad, speaking Bosnian: "Sestra mi dolazi sutra iz Sarajeva.", outdoors, a city street |
 | `civ_chat_f_sister_sq` | voice | 3 s | ✅ civ_chat_f_sister_sq_01.mp3, civ_chat_f_sister_sq_02.mp3, civ_chat_f_sister_sq_03.mp3 | woman telling a neighbour her sister is visiting, glad, speaking Albanian: "Motra më vjen nesër nga Prishtina.", outdoors, a city street |
@@ -1743,6 +1808,7 @@ is still what plays for the old use, but the new weapon only sounds like it unti
 | `civ_chat_f_sister_pl` | voice | 3 s | placeholder | woman telling a neighbour her sister is visiting, glad, speaking Polish: "Siostra przyjeżdża jutro z Lublina.", outdoors, a city street |
 | `civ_chat_f_sister_ps` | voice | 3 s | placeholder | woman telling a neighbour her sister is visiting, glad, speaking Afghan Pashto: "Zma khor saba la Kabula razi.", outdoors, a city street |
 | `civ_chat_f_sister_prs` | voice | 3 s | placeholder | woman telling a neighbour her sister is visiting, glad, speaking Afghan Dari: "Khaharam farda az Kabul meyayad.", outdoors, a city street |
+| `civ_chat_f_sister_ru` | voice | 3 s | placeholder | woman telling a neighbour her sister is visiting, glad, speaking Russian (as spoken in eastern Ukraine): "Сестра завтра приезжает из Харькова.", outdoors, a city street |
 | `civ_chat_e_old_so` | voice | 3 s | ✅ civ_chat_e_old_so_01.mp3, civ_chat_e_old_so_02.mp3, civ_chat_e_old_so_03.mp3 | old man reminiscing to a friend, slow, wistful, speaking Somali: "Waagii hore, noloshu way ka fududayd.", outdoors, a city street |
 | `civ_chat_e_old_bs` | voice | 3 s | ✅ civ_chat_e_old_bs_01.mp3, civ_chat_e_old_bs_02.mp3, civ_chat_e_old_bs_03.mp3 | old man reminiscing to a friend, slow, wistful, speaking Bosnian: "Prije rata je bilo bolje, vjeruj mi.", outdoors, a city street |
 | `civ_chat_e_old_sq` | voice | 3 s | ✅ civ_chat_e_old_sq_01.mp3, civ_chat_e_old_sq_02.mp3, civ_chat_e_old_sq_03.mp3 | old man reminiscing to a friend, slow, wistful, speaking Albanian: "Më parë ishte më mirë, besomë.", outdoors, a city street |
@@ -1751,6 +1817,7 @@ is still what plays for the old use, but the new weapon only sounds like it unti
 | `civ_chat_e_old_pl` | voice | 3 s | placeholder | old man reminiscing to a friend, slow, wistful, speaking Polish: "Kiedyś było lepiej, wierz mi.", outdoors, a city street |
 | `civ_chat_e_old_ps` | voice | 3 s | placeholder | old man reminiscing to a friend, slow, wistful, speaking Afghan Pashto: "Pakhwa zhwand asan wu, ma bawar wuka.", outdoors, a city street |
 | `civ_chat_e_old_prs` | voice | 3 s | placeholder | old man reminiscing to a friend, slow, wistful, speaking Afghan Dari: "Pesh az jang zendagi behtar bud, bawar kon.", outdoors, a city street |
+| `civ_chat_e_old_ru` | voice | 3 s | placeholder | old man reminiscing to a friend, slow, wistful, speaking Russian (as spoken in eastern Ukraine): "До войны было лучше, поверь мне.", outdoors, a city street |
 | `civ_chat_e_back_so` | voice | 3 s | ✅ civ_chat_e_back_so_01.mp3, civ_chat_e_back_so_02.mp3, civ_chat_e_back_so_03.mp3 | old man complaining about his aches, slow, speaking Somali: "Dhabarkaygu wuu i xanuunayaa maalintii oo dhan.", outdoors, a city street |
 | `civ_chat_e_back_bs` | voice | 3 s | ✅ civ_chat_e_back_bs_01.mp3, civ_chat_e_back_bs_02.mp3, civ_chat_e_back_bs_03.mp3 | old man complaining about his aches, slow, speaking Bosnian: "Leđa me bole od jutros.", outdoors, a city street |
 | `civ_chat_e_back_sq` | voice | 3 s | ✅ civ_chat_e_back_sq_01.mp3, civ_chat_e_back_sq_02.mp3, civ_chat_e_back_sq_03.mp3 | old man complaining about his aches, slow, speaking Albanian: "Më dhemb shpina që nga mëngjesi.", outdoors, a city street |
@@ -1759,6 +1826,7 @@ is still what plays for the old use, but the new weapon only sounds like it unti
 | `civ_chat_e_back_pl` | voice | 3 s | placeholder | old man complaining about his aches, slow, speaking Polish: "Krzyż mnie boli od rana.", outdoors, a city street |
 | `civ_chat_e_back_ps` | voice | 3 s | placeholder | old man complaining about his aches, slow, speaking Afghan Pashto: "La sahara mi mla khuzhizhi.", outdoors, a city street |
 | `civ_chat_e_back_prs` | voice | 3 s | placeholder | old man complaining about his aches, slow, speaking Afghan Dari: "Az sobh kamaram dard mekuna.", outdoors, a city street |
+| `civ_chat_e_back_ru` | voice | 3 s | placeholder | old man complaining about his aches, slow, speaking Russian (as spoken in eastern Ukraine): "Спина болит с самого утра.", outdoors, a city street |
 | `civ_chat_e_young_so` | voice | 3 s | ✅ civ_chat_e_young_so_01.mp3, civ_chat_e_young_so_02.mp3, civ_chat_e_young_so_03.mp3 | old man grumbling about young people, shaking his head, speaking Somali: "Dhallinyarada maanta ma dhegeystaan.", outdoors, a city street |
 | `civ_chat_e_young_bs` | voice | 3 s | ✅ civ_chat_e_young_bs_01.mp3, civ_chat_e_young_bs_02.mp3, civ_chat_e_young_bs_03.mp3 | old man grumbling about young people, shaking his head, speaking Bosnian: "Ova današnja omladina nikog ne sluša.", outdoors, a city street |
 | `civ_chat_e_young_sq` | voice | 3 s | ✅ civ_chat_e_young_sq_01.mp3, civ_chat_e_young_sq_02.mp3, civ_chat_e_young_sq_03.mp3 | old man grumbling about young people, shaking his head, speaking Albanian: "Të rinjtë e sotëm nuk dëgjojnë askënd.", outdoors, a city street |
@@ -1767,6 +1835,7 @@ is still what plays for the old use, but the new weapon only sounds like it unti
 | `civ_chat_e_young_pl` | voice | 3 s | placeholder | old man grumbling about young people, shaking his head, speaking Polish: "Ta dzisiejsza młodzież nikogo nie słucha.", outdoors, a city street |
 | `civ_chat_e_young_ps` | voice | 3 s | placeholder | old man grumbling about young people, shaking his head, speaking Afghan Pashto: "Nan saba zwanan da hechaa khabara na awri.", outdoors, a city street |
 | `civ_chat_e_young_prs` | voice | 3 s | placeholder | old man grumbling about young people, shaking his head, speaking Afghan Dari: "Jawanha-e imroz ba gap-e hichkas gosh nemetan.", outdoors, a city street |
+| `civ_chat_e_young_ru` | voice | 3 s | placeholder | old man grumbling about young people, shaking his head, speaking Russian (as spoken in eastern Ukraine): "Молодёжь сейчас никого не слушает.", outdoors, a city street |
 | `civ_chat_e_prayer_so` | voice | 3 s | ✅ civ_chat_e_prayer_so_01.mp3, civ_chat_e_prayer_so_02.mp3, civ_chat_e_prayer_so_03.mp3 | old man telling his friends it is time to pray, calm, speaking Somali: "Waa waqtigii salaadda. Aan tagno.", outdoors, a city street |
 | `civ_chat_e_prayer_bs` | voice | 3 s | ✅ civ_chat_e_prayer_bs_01.mp3, civ_chat_e_prayer_bs_02.mp3, civ_chat_e_prayer_bs_03.mp3 | old man telling his friends it is time to pray, calm, speaking Bosnian: "Ezan je. Idem u džamiju.", outdoors, a city street |
 | `civ_chat_e_prayer_sq` | voice | 3 s | ✅ civ_chat_e_prayer_sq_01.mp3, civ_chat_e_prayer_sq_02.mp3, civ_chat_e_prayer_sq_03.mp3 | old man telling his friends it is time to pray, calm, speaking Albanian: "Po thërret ezani. Po shkoj në xhami.", outdoors, a city street |
@@ -1775,6 +1844,7 @@ is still what plays for the old use, but the new weapon only sounds like it unti
 | `civ_chat_e_prayer_pl` | voice | 3 s | placeholder | old man telling his friends it is time to pray, calm, speaking Polish: "Dzwonią na mszę. Idę do kościoła.", outdoors, a city street |
 | `civ_chat_e_prayer_ps` | voice | 3 s | placeholder | old man telling his friends it is time to pray, calm, speaking Afghan Pashto: "Azan shu. Raza chi jumat ta lar shu.", outdoors, a city street |
 | `civ_chat_e_prayer_prs` | voice | 3 s | placeholder | old man telling his friends it is time to pray, calm, speaking Afghan Dari: "Azan shod. Biya ki ba masjid berim.", outdoors, a city street |
+| `civ_chat_e_prayer_ru` | voice | 3 s | placeholder | old man telling his friends it is time to pray, calm, speaking Russian (as spoken in eastern Ukraine): "Звонят к службе. Пойду в церковь.", outdoors, a city street |
 | `civ_reply_a_m_so` | voice | 1.2 s | ✅ civ_reply_a_m_so_01.mp3, civ_reply_a_m_so_02.mp3, civ_reply_a_m_so_03.mp3 | man answering a neighbour in conversation, surprised, “really?”, speaking Somali: "Run miyaa?", outdoors, a city street |
 | `civ_reply_a_m_bs` | voice | 1.2 s | ✅ civ_reply_a_m_bs_01.mp3, civ_reply_a_m_bs_02.mp3, civ_reply_a_m_bs_03.mp3 | man answering a neighbour in conversation, surprised, “really?”, speaking Bosnian: "Stvarno?", outdoors, a city street |
 | `civ_reply_a_m_sq` | voice | 1.2 s | ✅ civ_reply_a_m_sq_01.mp3, civ_reply_a_m_sq_02.mp3, civ_reply_a_m_sq_03.mp3 | man answering a neighbour in conversation, surprised, “really?”, speaking Albanian: "Vërtet?", outdoors, a city street |
@@ -1783,6 +1853,7 @@ is still what plays for the old use, but the new weapon only sounds like it unti
 | `civ_reply_a_m_pl` | voice | 1.2 s | placeholder | man answering a neighbour in conversation, surprised, “really?”, speaking Polish: "Naprawdę?", outdoors, a city street |
 | `civ_reply_a_m_ps` | voice | 1.2 s | placeholder | man answering a neighbour in conversation, surprised, “really?”, speaking Afghan Pashto: "Rishtiya?", outdoors, a city street |
 | `civ_reply_a_m_prs` | voice | 1.2 s | placeholder | man answering a neighbour in conversation, surprised, “really?”, speaking Afghan Dari: "Rasti?", outdoors, a city street |
+| `civ_reply_a_m_ru` | voice | 1.2 s | placeholder | man answering a neighbour in conversation, surprised, “really?”, speaking Russian (as spoken in eastern Ukraine): "Правда?", outdoors, a city street |
 | `civ_reply_a_f_so` | voice | 1.2 s | ✅ civ_reply_a_f_so_01.mp3, civ_reply_a_f_so_02.mp3, civ_reply_a_f_so_03.mp3 | woman answering a neighbour in conversation, surprised, “really?”, speaking Somali: "Run miyaa?", outdoors, a city street |
 | `civ_reply_a_f_bs` | voice | 1.2 s | ✅ civ_reply_a_f_bs_01.mp3, civ_reply_a_f_bs_02.mp3, civ_reply_a_f_bs_03.mp3 | woman answering a neighbour in conversation, surprised, “really?”, speaking Bosnian: "Stvarno?", outdoors, a city street |
 | `civ_reply_a_f_sq` | voice | 1.2 s | ✅ civ_reply_a_f_sq_01.mp3, civ_reply_a_f_sq_02.mp3, civ_reply_a_f_sq_03.mp3 | woman answering a neighbour in conversation, surprised, “really?”, speaking Albanian: "Vërtet?", outdoors, a city street |
@@ -1791,6 +1862,7 @@ is still what plays for the old use, but the new weapon only sounds like it unti
 | `civ_reply_a_f_pl` | voice | 1.2 s | placeholder | woman answering a neighbour in conversation, surprised, “really?”, speaking Polish: "Naprawdę?", outdoors, a city street |
 | `civ_reply_a_f_ps` | voice | 1.2 s | placeholder | woman answering a neighbour in conversation, surprised, “really?”, speaking Afghan Pashto: "Rishtiya?", outdoors, a city street |
 | `civ_reply_a_f_prs` | voice | 1.2 s | placeholder | woman answering a neighbour in conversation, surprised, “really?”, speaking Afghan Dari: "Rasti?", outdoors, a city street |
+| `civ_reply_a_f_ru` | voice | 1.2 s | placeholder | woman answering a neighbour in conversation, surprised, “really?”, speaking Russian (as spoken in eastern Ukraine): "Правда?", outdoors, a city street |
 | `civ_reply_b_m_so` | voice | 1.5 s | ✅ civ_reply_b_m_so_01.mp3, civ_reply_b_m_so_02.mp3, civ_reply_b_m_so_03.mp3 | man answering a neighbour in conversation, agreeing, nodding, speaking Somali: "Haa, haa. Run baad sheegtay.", outdoors, a city street |
 | `civ_reply_b_m_bs` | voice | 1.5 s | ✅ civ_reply_b_m_bs_01.mp3, civ_reply_b_m_bs_02.mp3, civ_reply_b_m_bs_03.mp3 | man answering a neighbour in conversation, agreeing, nodding, speaking Bosnian: "Tako je, tako je.", outdoors, a city street |
 | `civ_reply_b_m_sq` | voice | 1.5 s | ✅ civ_reply_b_m_sq_01.mp3, civ_reply_b_m_sq_02.mp3, civ_reply_b_m_sq_03.mp3 | man answering a neighbour in conversation, agreeing, nodding, speaking Albanian: "Ashtu është, ashtu.", outdoors, a city street |
@@ -1799,6 +1871,7 @@ is still what plays for the old use, but the new weapon only sounds like it unti
 | `civ_reply_b_m_pl` | voice | 1.5 s | placeholder | man answering a neighbour in conversation, agreeing, nodding, speaking Polish: "No tak, tak. Prawda.", outdoors, a city street |
 | `civ_reply_b_m_ps` | voice | 1.5 s | placeholder | man answering a neighbour in conversation, agreeing, nodding, speaking Afghan Pashto: "Ho, ho. Rishtiya waye.", outdoors, a city street |
 | `civ_reply_b_m_prs` | voice | 1.5 s | placeholder | man answering a neighbour in conversation, agreeing, nodding, speaking Afghan Dari: "Ha, ha. Rast megi.", outdoors, a city street |
+| `civ_reply_b_m_ru` | voice | 1.5 s | placeholder | man answering a neighbour in conversation, agreeing, nodding, speaking Russian (as spoken in eastern Ukraine): "Да, да. Правду говоришь.", outdoors, a city street |
 | `civ_reply_b_f_so` | voice | 1.5 s | ✅ civ_reply_b_f_so_01.mp3, civ_reply_b_f_so_02.mp3, civ_reply_b_f_so_03.mp3 | woman answering a neighbour in conversation, agreeing, nodding, speaking Somali: "Haa, haa. Run baad sheegtay.", outdoors, a city street |
 | `civ_reply_b_f_bs` | voice | 1.5 s | ✅ civ_reply_b_f_bs_01.mp3, civ_reply_b_f_bs_02.mp3, civ_reply_b_f_bs_03.mp3 | woman answering a neighbour in conversation, agreeing, nodding, speaking Bosnian: "Tako je, tako je.", outdoors, a city street |
 | `civ_reply_b_f_sq` | voice | 1.5 s | ✅ civ_reply_b_f_sq_01.mp3, civ_reply_b_f_sq_02.mp3, civ_reply_b_f_sq_03.mp3 | woman answering a neighbour in conversation, agreeing, nodding, speaking Albanian: "Ashtu është, ashtu.", outdoors, a city street |
@@ -1807,6 +1880,7 @@ is still what plays for the old use, but the new weapon only sounds like it unti
 | `civ_reply_b_f_pl` | voice | 1.5 s | placeholder | woman answering a neighbour in conversation, agreeing, nodding, speaking Polish: "No tak, tak. Prawda.", outdoors, a city street |
 | `civ_reply_b_f_ps` | voice | 1.5 s | placeholder | woman answering a neighbour in conversation, agreeing, nodding, speaking Afghan Pashto: "Ho, ho. Rishtiya waye.", outdoors, a city street |
 | `civ_reply_b_f_prs` | voice | 1.5 s | placeholder | woman answering a neighbour in conversation, agreeing, nodding, speaking Afghan Dari: "Ha, ha. Rast megi.", outdoors, a city street |
+| `civ_reply_b_f_ru` | voice | 1.5 s | placeholder | woman answering a neighbour in conversation, agreeing, nodding, speaking Russian (as spoken in eastern Ukraine): "Да, да. Правду говоришь.", outdoors, a city street |
 | `civ_reply_c_m_so` | voice | 1.2 s | ✅ civ_reply_c_m_so_01.mp3, civ_reply_c_m_so_02.mp3, civ_reply_c_m_so_03.mp3 | man answering a neighbour in conversation, hopeful, a sigh, speaking Somali: "Inshallah.", outdoors, a city street |
 | `civ_reply_c_m_bs` | voice | 1.2 s | ✅ civ_reply_c_m_bs_01.mp3, civ_reply_c_m_bs_02.mp3, civ_reply_c_m_bs_03.mp3 | man answering a neighbour in conversation, hopeful, a sigh, speaking Bosnian: "Ako Bog da.", outdoors, a city street |
 | `civ_reply_c_m_sq` | voice | 1.2 s | ✅ civ_reply_c_m_sq_01.mp3, civ_reply_c_m_sq_02.mp3, civ_reply_c_m_sq_03.mp3 | man answering a neighbour in conversation, hopeful, a sigh, speaking Albanian: "Në dashtë Zoti.", outdoors, a city street |
@@ -1815,6 +1889,7 @@ is still what plays for the old use, but the new weapon only sounds like it unti
 | `civ_reply_c_m_pl` | voice | 1.2 s | placeholder | man answering a neighbour in conversation, hopeful, a sigh, speaking Polish: "Daj Boże.", outdoors, a city street |
 | `civ_reply_c_m_ps` | voice | 1.2 s | placeholder | man answering a neighbour in conversation, hopeful, a sigh, speaking Afghan Pashto: "Inshallah.", outdoors, a city street |
 | `civ_reply_c_m_prs` | voice | 1.2 s | placeholder | man answering a neighbour in conversation, hopeful, a sigh, speaking Afghan Dari: "Inshallah.", outdoors, a city street |
+| `civ_reply_c_m_ru` | voice | 1.2 s | placeholder | man answering a neighbour in conversation, hopeful, a sigh, speaking Russian (as spoken in eastern Ukraine): "Дай Бог.", outdoors, a city street |
 | `civ_reply_c_f_so` | voice | 1.2 s | ✅ civ_reply_c_f_so_01.mp3, civ_reply_c_f_so_02.mp3, civ_reply_c_f_so_03.mp3 | woman answering a neighbour in conversation, hopeful, a sigh, speaking Somali: "Inshallah.", outdoors, a city street |
 | `civ_reply_c_f_bs` | voice | 1.2 s | ✅ civ_reply_c_f_bs_01.mp3, civ_reply_c_f_bs_02.mp3, civ_reply_c_f_bs_03.mp3 | woman answering a neighbour in conversation, hopeful, a sigh, speaking Bosnian: "Ako Bog da.", outdoors, a city street |
 | `civ_reply_c_f_sq` | voice | 1.2 s | ✅ civ_reply_c_f_sq_01.mp3, civ_reply_c_f_sq_02.mp3, civ_reply_c_f_sq_03.mp3 | woman answering a neighbour in conversation, hopeful, a sigh, speaking Albanian: "Në dashtë Zoti.", outdoors, a city street |
@@ -1823,6 +1898,7 @@ is still what plays for the old use, but the new weapon only sounds like it unti
 | `civ_reply_c_f_pl` | voice | 1.2 s | placeholder | woman answering a neighbour in conversation, hopeful, a sigh, speaking Polish: "Daj Boże.", outdoors, a city street |
 | `civ_reply_c_f_ps` | voice | 1.2 s | placeholder | woman answering a neighbour in conversation, hopeful, a sigh, speaking Afghan Pashto: "Inshallah.", outdoors, a city street |
 | `civ_reply_c_f_prs` | voice | 1.2 s | placeholder | woman answering a neighbour in conversation, hopeful, a sigh, speaking Afghan Dari: "Inshallah.", outdoors, a city street |
+| `civ_reply_c_f_ru` | voice | 1.2 s | placeholder | woman answering a neighbour in conversation, hopeful, a sigh, speaking Russian (as spoken in eastern Ukraine): "Дай Бог.", outdoors, a city street |
 | `civ_reply_d_m_so` | voice | 1.2 s | ✅ civ_reply_d_m_so_01.mp3, civ_reply_d_m_so_02.mp3, civ_reply_d_m_so_03.mp3 | man answering a neighbour in conversation, amazed, “no way!”, speaking Somali: "Maya! Ha i sheegin!", outdoors, a city street |
 | `civ_reply_d_m_bs` | voice | 1.2 s | ✅ civ_reply_d_m_bs_01.mp3, civ_reply_d_m_bs_02.mp3, civ_reply_d_m_bs_03.mp3, civ_reply_d_m_bs_04.mp3, civ_reply_d_m_bs_05.mp3 | man answering a neighbour in conversation, amazed, “no way!”, speaking Bosnian: "Ma, nemoj!", outdoors, a city street |
 | `civ_reply_d_m_sq` | voice | 1.2 s | ✅ civ_reply_d_m_sq_01.mp3, civ_reply_d_m_sq_02.mp3, civ_reply_d_m_sq_03.mp3, civ_reply_d_m_sq_04.mp3, civ_reply_d_m_sq_05.mp3 | man answering a neighbour in conversation, amazed, “no way!”, speaking Albanian: "Mos e thuaj!", outdoors, a city street |
@@ -1831,6 +1907,7 @@ is still what plays for the old use, but the new weapon only sounds like it unti
 | `civ_reply_d_m_pl` | voice | 1.2 s | placeholder | man answering a neighbour in conversation, amazed, “no way!”, speaking Polish: "Nie gadaj! Niemożliwe!", outdoors, a city street |
 | `civ_reply_d_m_ps` | voice | 1.2 s | placeholder | man answering a neighbour in conversation, amazed, “no way!”, speaking Afghan Pashto: "Na! Rishtiya?", outdoors, a city street |
 | `civ_reply_d_m_prs` | voice | 1.2 s | placeholder | man answering a neighbour in conversation, amazed, “no way!”, speaking Afghan Dari: "Na baba! Rasti?", outdoors, a city street |
+| `civ_reply_d_m_ru` | voice | 1.2 s | placeholder | man answering a neighbour in conversation, amazed, “no way!”, speaking Russian (as spoken in eastern Ukraine): "Да ну! Не может быть!", outdoors, a city street |
 | `civ_reply_d_f_so` | voice | 1.2 s | ✅ civ_reply_d_f_so_01.mp3, civ_reply_d_f_so_02.mp3, civ_reply_d_f_so_03.mp3, civ_reply_d_f_so_04.mp3, civ_reply_d_f_so_05.mp3 | woman answering a neighbour in conversation, amazed, “no way!”, speaking Somali: "Maya! Ha i sheegin!", outdoors, a city street |
 | `civ_reply_d_f_bs` | voice | 1.2 s | ✅ civ_reply_d_f_bs_01.mp3, civ_reply_d_f_bs_02.mp3, civ_reply_d_f_bs_03.mp3 | woman answering a neighbour in conversation, amazed, “no way!”, speaking Bosnian: "Ma, nemoj!", outdoors, a city street |
 | `civ_reply_d_f_sq` | voice | 1.2 s | ✅ civ_reply_d_f_sq_01.mp3, civ_reply_d_f_sq_02.mp3, civ_reply_d_f_sq_03.mp3 | woman answering a neighbour in conversation, amazed, “no way!”, speaking Albanian: "Mos e thuaj!", outdoors, a city street |
@@ -1839,6 +1916,7 @@ is still what plays for the old use, but the new weapon only sounds like it unti
 | `civ_reply_d_f_pl` | voice | 1.2 s | placeholder | woman answering a neighbour in conversation, amazed, “no way!”, speaking Polish: "Nie gadaj! Niemożliwe!", outdoors, a city street |
 | `civ_reply_d_f_ps` | voice | 1.2 s | placeholder | woman answering a neighbour in conversation, amazed, “no way!”, speaking Afghan Pashto: "Na! Rishtiya?", outdoors, a city street |
 | `civ_reply_d_f_prs` | voice | 1.2 s | placeholder | woman answering a neighbour in conversation, amazed, “no way!”, speaking Afghan Dari: "Na baba! Rasti?", outdoors, a city street |
+| `civ_reply_d_f_ru` | voice | 1.2 s | placeholder | woman answering a neighbour in conversation, amazed, “no way!”, speaking Russian (as spoken in eastern Ukraine): "Да ну! Не может быть!", outdoors, a city street |
 | `vo_bearing_000` | voice | 1.8 s | ✅ vo_bearing_000_01.mp3, vo_bearing_000_02.mp3, vo_bearing_000_03.mp3 | male US Army tank commander over intercom, urgent and clipped: "Bearing zero-zero-zero!" (said straight after the target word, e.g. "Hind!", or "Contact front!": which way the enemy fire came from, in degrees; the same voice as the target words) |
 | `vo_bearing_005` | voice | 1.8 s | ✅ vo_bearing_005_01.mp3, vo_bearing_005_02.mp3, vo_bearing_005_03.mp3 | male US Army tank commander over intercom, urgent and clipped: "Bearing zero-zero-five!" (said straight after the target word, e.g. "Hind!", or "Contact front!": which way the enemy fire came from, in degrees; the same voice as the target words) |
 | `vo_bearing_010` | voice | 1.8 s | ✅ vo_bearing_010_01.mp3, vo_bearing_010_02.mp3, vo_bearing_010_03.mp3 | male US Army tank commander over intercom, urgent and clipped: "Bearing zero-one-zero!" (said straight after the target word, e.g. "Hind!", or "Contact front!": which way the enemy fire came from, in degrees; the same voice as the target words) |

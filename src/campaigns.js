@@ -1455,7 +1455,7 @@ export const CAMPAIGN_MISSIONS = {
   ua_treeline: {
     name: 'THE TREE LINE',
     brief: 'Eastern Ukraine, winter 2024. The village at the edge of the forest is the last before the town, and the few people left in it would not leave. Wave after wave of armour and infantry will come down the valley road out of the north. Hold the tree line; nothing gets into the village.',
-    theatre: 'balkans', weather: 'snow', station: 'commander', recon: 'drone', support: true, lang: 'uk',
+    theatre: 'balkans', weather: 'snow', station: 'commander', recon: 'drone', support: true, lang: 'uk', langMix: { ru: 0.45 }, // (many in the east speak Russian at home)
     setup(g) {
       const v = FLATS[0];
       platoon(g, v.x + 40, v.z + 120, headTo(v.x + 40, v.z + 120, -40, 900), 3);
