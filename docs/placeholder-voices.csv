@@ -1,15 +1,4 @@
 Id,Voice,Quote,Language,Sound,Translation,Seconds
-vo_ua_belt_through,"Ukrainian army officer on military radio, speaking English with a Ukrainian accent, urgent","Through the belt. Strongpoint at the crossroads, ahead!",English,radio filter,,3.0
-vo_ua_crossroads,"Ukrainian army officer on military radio, speaking English with a Ukrainian accent, fierce",Crossroads clear! On to the village!,English,radio filter,,2.4
-vo_ua_counter,"Ukrainian army officer on military radio, speaking English with a Ukrainian accent, urgent","Village is ours. Drone sees armour from the north, counterattack! Hold the village!",English,radio filter,,4.5
-vo_ua_counter_contact,"Ukrainian army officer on military radio, speaking English with a Ukrainian accent, shouting",Armour and a helicopter from the north! Here they come!,English,"radio filter, gunfire behind",,3.5
-vo_ua_tree_contact,"Ukrainian army officer on military radio, speaking English with a Ukrainian accent, tense, wind behind",Movement on the road from the north! Armour and infantry!,English,radio filter,,3.5
-vo_ua_tree_more,"Ukrainian army officer on military radio, speaking English with a Ukrainian accent, shouting over gunfire","Second assault, bigger! Infantry on foot in the trees!",English,radio filter,,3.5
-vo_ua_tree_last,"Ukrainian army officer on military radio, speaking English with a Ukrainian accent, shouting, explosions behind","Everything they have, and two helicopters! Hold the line!",English,radio filter,,3.5
-vo_nato_contact,"male US Army officer on military radio, urgent","Column on the east road, heading for the bridge! Weapons free on anything armed!",English,radio filter,,4.0
-vo_nato_more,"male US Army officer on military radio, shouting","Second echelon, tanks and a gunship! Call the guns in on them!",English,radio filter,,3.5
-vo_nato_last,"male US Army officer on military radio, shouting over explosions","Their main body! The brigade is ten minutes out, hold that bridge!",English,radio filter,,4.0
-vo_nato_relief,"male US Army officer on military radio, relieved, calm",Brigade is up. You held the bridge. Well done.,English,radio filter,,3.0
 vo_resupply_request,"male US Army tank commander on military radio, the tank engine idling behind him, urgent but controlled","Hauler, Sabre Six. Request emergency resupply, class five, main gun, at my position.",English,radio filter,,4.0
 vo_resupply_eta,"US Army CH-47 Chinook pilot on military radio, calm, heavy twin-rotor noise behind him","Roger, Sabre Six. Wheels up with a full load. E.T.A. under a minute. Pop smoke if you need to.",English,radio filter,,4.0
 vo_resupply_final,"US Army CH-47 Chinook pilot on military radio, calm, heavy twin-rotor noise behind him: loud","Hauler Two-Six, short final with your load. Keep your heads down.",English,radio filter,,3.0

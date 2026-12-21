@@ -959,17 +959,17 @@ is still what plays for the old use, but the new weapon only sounds like it unti
 | `train_horn` | 0.40.0 | nothing | ✅ recorded |
 | `part_break` | 0.41.0 | `ricochet` | ✅ recorded |
 | `cookoff_pop` | 0.98.0 | nothing | ✅ recorded |
-| `vo_nato_relief` | 0.106.0 | nothing (silent, the words show on screen) | needs a recording |
-| `vo_nato_last` | 0.106.0 | nothing (silent, the words show on screen) | needs a recording |
-| `vo_nato_more` | 0.106.0 | nothing (silent, the words show on screen) | needs a recording |
-| `vo_nato_contact` | 0.106.0 | nothing (silent, the words show on screen) | needs a recording |
-| `vo_ua_tree_last` | 0.106.0 | nothing (silent, the words show on screen) | needs a recording |
-| `vo_ua_tree_more` | 0.106.0 | nothing (silent, the words show on screen) | needs a recording |
-| `vo_ua_tree_contact` | 0.106.0 | nothing (silent, the words show on screen) | needs a recording |
-| `vo_ua_counter_contact` | 0.106.0 | nothing (silent, the words show on screen) | needs a recording |
-| `vo_ua_counter` | 0.106.0 | nothing (silent, the words show on screen) | needs a recording |
-| `vo_ua_crossroads` | 0.106.0 | nothing (silent, the words show on screen) | needs a recording |
-| `vo_ua_belt_through` | 0.106.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_nato_relief` | 0.106.0 | nothing (silent, the words show on screen) | ✅ recorded |
+| `vo_nato_last` | 0.106.0 | nothing (silent, the words show on screen) | ✅ recorded |
+| `vo_nato_more` | 0.106.0 | nothing (silent, the words show on screen) | ✅ recorded |
+| `vo_nato_contact` | 0.106.0 | nothing (silent, the words show on screen) | ✅ recorded |
+| `vo_ua_tree_last` | 0.106.0 | nothing (silent, the words show on screen) | ✅ recorded |
+| `vo_ua_tree_more` | 0.106.0 | nothing (silent, the words show on screen) | ✅ recorded |
+| `vo_ua_tree_contact` | 0.106.0 | nothing (silent, the words show on screen) | ✅ recorded |
+| `vo_ua_counter_contact` | 0.106.0 | nothing (silent, the words show on screen) | ✅ recorded |
+| `vo_ua_counter` | 0.106.0 | nothing (silent, the words show on screen) | ✅ recorded |
+| `vo_ua_crossroads` | 0.106.0 | nothing (silent, the words show on screen) | ✅ recorded |
+| `vo_ua_belt_through` | 0.106.0 | nothing (silent, the words show on screen) | ✅ recorded |
 | `vo_traverse_blocked` | 0.104.0 | nothing (silent, the words show on screen) | ✅ recorded |
 | `vo_hold_traverse` | 0.104.0 | nothing (silent, the words show on screen) | ✅ recorded |
 | `vo_bustle_hit` | 0.102.0 | nothing (silent, the words show on screen) | ✅ recorded |
@@ -1277,17 +1277,17 @@ is still what plays for the old use, but the new weapon only sounds like it unti
 | `vo_bustle_hit` | voice | 1.5 s | ✅ vo_bustle_hit_01.mp3, vo_bustle_hit_02.mp3, vo_bustle_hit_03.mp3, vo_bustle_hit_04.mp3, vo_bustle_hit_05.mp3 | male tank loader over intercom, sharp: "Bustle hit the wall!" |
 | `vo_hold_traverse` | voice | 2.5 s | ✅ vo_hold_traverse_01.mp3, vo_hold_traverse_02.mp3, vo_hold_traverse_03.mp3, vo_hold_traverse_04.mp3, vo_hold_traverse_05.mp3 | male US Army tank commander over intercom, sharp warning: "Gunner, hold your traverse! You're going to hit it!" |
 | `vo_traverse_blocked` | voice | 1.8 s | ✅ vo_traverse_blocked_01.mp3, vo_traverse_blocked_02.mp3, vo_traverse_blocked_03.mp3, vo_traverse_blocked_04.mp3, vo_traverse_blocked_05.mp3 | male tank gunner over intercom, frustrated: "Traverse blocked!" |
-| `vo_ua_belt_through` | voice | 3 s | placeholder | Ukrainian army officer on military radio, speaking English with a Ukrainian accent, urgent: "Through the belt. Strongpoint at the crossroads, ahead!", radio filter |
-| `vo_ua_crossroads` | voice | 2.5 s | placeholder | Ukrainian army officer on military radio, speaking English with a Ukrainian accent, fierce: "Crossroads clear! On to the village!", radio filter |
-| `vo_ua_counter` | voice | 4.5 s | placeholder | Ukrainian army officer on military radio, speaking English with a Ukrainian accent, urgent: "Village is ours. Drone sees armour from the north, counterattack! Hold the village!", radio filter |
-| `vo_ua_counter_contact` | voice | 3.5 s | placeholder | Ukrainian army officer on military radio, speaking English with a Ukrainian accent, shouting: "Armour and a helicopter from the north! Here they come!", radio filter, gunfire behind |
-| `vo_ua_tree_contact` | voice | 3.5 s | placeholder | Ukrainian army officer on military radio, speaking English with a Ukrainian accent, tense, wind behind: "Movement on the road from the north! Armour and infantry!", radio filter |
-| `vo_ua_tree_more` | voice | 3.5 s | placeholder | Ukrainian army officer on military radio, speaking English with a Ukrainian accent, shouting over gunfire: "Second assault, bigger! Infantry on foot in the trees!", radio filter |
-| `vo_ua_tree_last` | voice | 3.5 s | placeholder | Ukrainian army officer on military radio, speaking English with a Ukrainian accent, shouting, explosions behind: "Everything they have, and two helicopters! Hold the line!", radio filter |
-| `vo_nato_contact` | voice | 4 s | placeholder | male US Army officer on military radio, urgent: "Column on the east road, heading for the bridge! Weapons free on anything armed!", radio filter |
-| `vo_nato_more` | voice | 3.5 s | placeholder | male US Army officer on military radio, shouting: "Second echelon, tanks and a gunship! Call the guns in on them!", radio filter |
-| `vo_nato_last` | voice | 4 s | placeholder | male US Army officer on military radio, shouting over explosions: "Their main body! The brigade is ten minutes out, hold that bridge!", radio filter |
-| `vo_nato_relief` | voice | 3 s | placeholder | male US Army officer on military radio, relieved, calm: "Brigade is up. You held the bridge. Well done.", radio filter |
+| `vo_ua_belt_through` | voice | 3 s | ✅ vo_ua_belt_through_01.mp3, vo_ua_belt_through_02.mp3, vo_ua_belt_through_03.mp3, vo_ua_belt_through_04.mp3, vo_ua_belt_through_05.mp3, vo_ua_belt_through_06.mp3 | Ukrainian army officer on military radio, speaking English with a Ukrainian accent, urgent: "Through the belt. Strongpoint at the crossroads, ahead!", radio filter |
+| `vo_ua_crossroads` | voice | 2.5 s | ✅ vo_ua_crossroads_01.mp3, vo_ua_crossroads_02.mp3, vo_ua_crossroads_03.mp3, vo_ua_crossroads_04.mp3, vo_ua_crossroads_05.mp3 | Ukrainian army officer on military radio, speaking English with a Ukrainian accent, fierce: "Crossroads clear! On to the village!", radio filter |
+| `vo_ua_counter` | voice | 4.5 s | ✅ vo_ua_counter_01.mp3, vo_ua_counter_02.mp3, vo_ua_counter_03.mp3, vo_ua_counter_04.mp3, vo_ua_counter_05.mp3 | Ukrainian army officer on military radio, speaking English with a Ukrainian accent, urgent: "Village is ours. Drone sees armour from the north, counterattack! Hold the village!", radio filter |
+| `vo_ua_counter_contact` | voice | 3.5 s | ✅ vo_ua_counter_contact_01.mp3, vo_ua_counter_contact_02.mp3, vo_ua_counter_contact_03.mp3, vo_ua_counter_contact_04.mp3, vo_ua_counter_contact_05.mp3 | Ukrainian army officer on military radio, speaking English with a Ukrainian accent, shouting: "Armour and a helicopter from the north! Here they come!", radio filter, gunfire behind |
+| `vo_ua_tree_contact` | voice | 3.5 s | ✅ vo_ua_tree_contact_01.mp3, vo_ua_tree_contact_02.mp3, vo_ua_tree_contact_03.mp3, vo_ua_tree_contact_04.mp3, vo_ua_tree_contact_05.mp3 | Ukrainian army officer on military radio, speaking English with a Ukrainian accent, tense, wind behind: "Movement on the road from the north! Armour and infantry!", radio filter |
+| `vo_ua_tree_more` | voice | 3.5 s | ✅ vo_ua_tree_more_01.mp3, vo_ua_tree_more_02.mp3, vo_ua_tree_more_03.mp3, vo_ua_tree_more_04.mp3, vo_ua_tree_more_05.mp3 | Ukrainian army officer on military radio, speaking English with a Ukrainian accent, shouting over gunfire: "Second assault, bigger! Infantry on foot in the trees!", radio filter |
+| `vo_ua_tree_last` | voice | 3.5 s | ✅ vo_ua_tree_last_01.mp3, vo_ua_tree_last_02.mp3, vo_ua_tree_last_03.mp3, vo_ua_tree_last_04.mp3, vo_ua_tree_last_05.mp3 | Ukrainian army officer on military radio, speaking English with a Ukrainian accent, shouting, explosions behind: "Everything they have, and two helicopters! Hold the line!", radio filter |
+| `vo_nato_contact` | voice | 4 s | ✅ vo_nato_contact_01.mp3, vo_nato_contact_02.mp3, vo_nato_contact_03.mp3, vo_nato_contact_04.mp3, vo_nato_contact_05.mp3 | male US Army officer on military radio, urgent: "Column on the east road, heading for the bridge! Weapons free on anything armed!", radio filter |
+| `vo_nato_more` | voice | 3.5 s | ✅ vo_nato_more_01.mp3, vo_nato_more_02.mp3, vo_nato_more_03.mp3, vo_nato_more_04.mp3, vo_nato_more_05.mp3 | male US Army officer on military radio, shouting: "Second echelon, tanks and a gunship! Call the guns in on them!", radio filter |
+| `vo_nato_last` | voice | 4 s | ✅ vo_nato_last_01.mp3, vo_nato_last_02.mp3, vo_nato_last_03.mp3, vo_nato_last_04.mp3, vo_nato_last_05.mp3 | male US Army officer on military radio, shouting over explosions: "Their main body! The brigade is ten minutes out, hold that bridge!", radio filter |
+| `vo_nato_relief` | voice | 3 s | ✅ vo_nato_relief_01.mp3, vo_nato_relief_02.mp3, vo_nato_relief_03.mp3, vo_nato_relief_04.mp3, vo_nato_relief_05.mp3 | male US Army officer on military radio, relieved, calm: "Brigade is up. You held the bridge. Well done.", radio filter |
 | `cookoff_pop` | one-shot | 1.5 s | ✅ cookoff_pop_01.mp3, cookoff_pop_02.mp3, cookoff_pop_03.mp3, cookoff_pop_04.mp3, cookoff_pop_05.mp3 | ammunition cooking off inside a burning tank wreck: a sharp muffled bang, a rattle of smaller cracks and a whoosh of flame, metal ringing, heard from 50 metres |
 | `part_break` | one-shot | 1.2 s | ✅ part_break_01.mp3, part_break_02.mp3, part_break_03.mp3, part_break_04.mp3, part_break_05.mp3 | a piece of armour skirt or stowage box torn off a tank by a hit: a hard metallic clang, a rending tear of thin steel and the clatter of it tumbling over the ground |
 | `train_horn` | one-shot | 4 s | ✅ train_horn_01.mp3, train_horn_02.mp3, train_horn_03.mp3, train_horn_04.mp3, train_horn_05.mp3 | a freight locomotive air horn: two long deep blasts and a short one, a loud two-tone chord, outdoors, echoing across open ground |

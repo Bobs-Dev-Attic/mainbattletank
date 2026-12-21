@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.129.1
+**Real voices for the Ukraine · NATO campaign's radio.**
+- The Ukrainian commander's calls in Through the Belt and The Tree Line are recorded: through the
+  belt, the crossroads, the counterattack, and the waves coming down the valley.
+- So is the American officer at The Border Bridge: the column on the east road, the second
+  echelon, the main body, and the brigade coming up.
+- Five takes or more of each, 56 recordings in all.
+
 ## 0.129.0
 **Russian-speaking villagers in eastern Ukraine.**
 - In The Tree Line, nearly half the villagers now speak Russian, as many do at home in the east;
