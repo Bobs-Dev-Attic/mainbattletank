@@ -560,10 +560,12 @@ export const SOUNDS = [
 // Wordless sounds for anyone, by man / woman / child; and spoken lines in each theatre's language:
 // so Somali (Mogadishu), bs Bosnian (the Balkans), sq Albanian (Kosovo), ar Iraqi Arabic (the
 // desert), uk Ukrainian, pl Polish (the NATO border, where the refugees speak Ukrainian), prs Dari
-// and ps Pashto (Afghanistan; Pashto and Dari in a Latin spelling, as the Arabic is). docs/CIVILIANS.md is the dialogue sheet, with what each line means and when it's heard.
+// and ps Pashto (Afghanistan; written in a Latin spelling, as the Arabic is), ru Russian (some of the
+// villagers in eastern Ukraine: the mission's langMix). docs/CIVILIANS.md is the dialogue sheet,
+// with what each line means and when it's heard.
 /** Languages added after the first: the version their lines came in. */
-const LANG_SINCE = { uk: '0.106.0', pl: '0.127.0', ps: '0.127.0', prs: '0.127.0' };
-export const CIV_LANGS = { so: 'Somali', bs: 'Bosnian', sq: 'Albanian', ar: 'Iraqi Arabic', uk: 'Ukrainian', pl: 'Polish', ps: 'Afghan Pashto', prs: 'Afghan Dari' };
+const LANG_SINCE = { uk: '0.106.0', pl: '0.127.0', ps: '0.127.0', prs: '0.127.0', ru: '0.129.0' };
+export const CIV_LANGS = { so: 'Somali', bs: 'Bosnian', sq: 'Albanian', ar: 'Iraqi Arabic', uk: 'Ukrainian', pl: 'Polish', ps: 'Afghan Pashto', prs: 'Afghan Dari', ru: 'Russian (as spoken in eastern Ukraine)' };
 const NONVERBAL = [
   ['civ_laugh_m', 1.5, 'man laughing heartily at a joke, outdoors in a street, no words'],
   ['civ_laugh_f', 1.5, 'woman laughing warmly, outdoors in a street, no words'],
@@ -586,48 +588,59 @@ export const CIV_LINES = [
     so: 'Suuqa maanta waa mashquul. Qiimuhu wuu kacay.', bs: 'Jesi čuo? Opet nema struje. A cijene, ne pitaj.',
     sq: 'A ke dëgjuar? Prapë s’ka rrymë.', ar: 'Shlonak? Is-suq il-yom ghali kulish.',
     uk: 'Чув? Знову світло вимкнули. А ціни, краще не питай.',
-    pl: 'Słyszałeś? Znowu nie ma prądu. A ceny, nawet nie pytaj.', ps: 'Ta wawredal? Nan bazaar dera garan de.', prs: 'Shunidi? Bazaar imroz besyar qimat ast.' }],
+    pl: 'Słyszałeś? Znowu nie ma prądu. A ceny, nawet nie pytaj.', ps: 'Ta wawredal? Nan bazaar dera garan de.', prs: 'Shunidi? Bazaar imroz besyar qimat ast.',
+    ru: 'Слышал? Опять свет отключили. А цены, лучше не спрашивай.' }],
   ['chatter_f', 'woman chatting with a neighbour, warm', 4, {
     so: 'Carruurtu waa fiican yihiin, Ilaah mahadii.', bs: 'Djeca su dobro, hvala Bogu. Hajde na kafu.',
     sq: 'Fëmijët janë mirë, falë Zotit.', ar: 'Il-wilid zeinin, il-hamdulillah.',
     uk: 'Діти здорові, слава Богу. Заходь на каву.',
-    pl: 'Dzieci zdrowe, dzięki Bogu. Wpadnij na kawę.', ps: 'Mashuman kha di, da Khdai shukar.', prs: 'Bachaha khub hastan, shukr-e Khuda.' }],
+    pl: 'Dzieci zdrowe, dzięki Bogu. Wpadnij na kawę.', ps: 'Mashuman kha di, da Khdai shukar.', prs: 'Bachaha khub hastan, shukr-e Khuda.',
+    ru: 'Дети здоровы, слава Богу. Заходи на чай.' }],
   ['kids', 'children shouting to each other while they play, excited, laughing', 2.5, {
     so: 'Kaalay! Kaalay! Qabo!', bs: 'Hajde! Uhvati me!', sq: 'Eja! Më kap!', ar: 'Ta‘al! Ilzamni!',
     uk: 'Давай! Лови мене!',
-    pl: 'Chodź! Złap mnie!', ps: 'Raza! Raza! Ma wanisa!', prs: 'Biya! Biya! Mara begir!' }],
+    pl: 'Chodź! Złap mnie!', ps: 'Raza! Raza! Ma wanisa!', prs: 'Biya! Biya! Mara begir!',
+    ru: 'Давай! Догони меня!' }],
   ['run', 'man shouting urgently to everyone to run, panicked', 1.5, {
     so: 'Orda! Orda!', bs: 'Bježite! Bježite!', sq: 'Ikni! Ikni!', ar: 'Ihrabu! Yalla, ihrabu!',
     uk: 'Тікайте! Тікайте!',
-    pl: 'Uciekajcie! Uciekajcie!', ps: 'Wutashtai! Wutashtai!', prs: 'Bodawen! Bodawen!' }],
+    pl: 'Uciekajcie! Uciekajcie!', ps: 'Wutashtai! Wutashtai!', prs: 'Bodawen! Bodawen!',
+    ru: 'Бегите! Бегите!' }],
   ['help', 'wounded man calling for help, desperate, weak', 2, {
     so: 'I caawiya! I caawiya!', bs: 'Upomoć! Pomozite mi!', sq: 'Ndihmë! Më ndihmoni!', ar: 'Sa‘iduni! Sa‘iduni!',
     uk: 'Допоможіть! Допоможіть мені!',
-    pl: 'Pomocy! Pomóżcie mi!', ps: 'Mrasta! Mrasta raka!', prs: 'Komak! Komakam konen!' }],
+    pl: 'Pomocy! Pomóżcie mi!', ps: 'Mrasta! Mrasta raka!', prs: 'Komak! Komakam konen!',
+    ru: 'Помогите! Помогите мне!' }],
   ['child', 'mother calling her children inside, frightened, urgent', 2, {
     so: 'Carruurta! Gudaha gala, dhaqso!', bs: 'Djeco! Unutra, brzo!', sq: 'Fëmijë! Brenda, shpejt!', ar: 'Ya wilid! Jawwa, bsur‘a!',
     uk: 'Діти! Додому, швидко!',
-    pl: 'Dzieci! Do domu, szybko!', ps: 'Mashumano! Kor ta nanawzai, zhar!', prs: 'Bachaha! Dakhel-e khana, zud!' }],
+    pl: 'Dzieci! Do domu, szybko!', ps: 'Mashumano! Kor ta nanawzai, zhar!', prs: 'Bachaha! Dakhel-e khana, zud!',
+    ru: 'Дети! Домой, быстро!' }],
   ['angry', 'young man yelling angrily at soldiers, hostile', 2, {
     so: 'Iska taga! Dalkayaga ka baxa!', bs: 'Idite odavde! Odlazite!', sq: 'Ikni nga këtu! Largohuni!', ar: 'Imshu! Itla‘u min hnaa!',
     uk: 'Їдьте звідси! Тут люди живуть!',
-    pl: 'Jedźcie stąd! Tu mieszkają ludzie!', ps: 'Lar shai! Zmung la watana wuzai!', prs: 'Boro! Az watan-e ma berun shawen!' }],
+    pl: 'Jedźcie stąd! Tu mieszkają ludzie!', ps: 'Lar shai! Zmung la watana wuzai!', prs: 'Boro! Az watan-e ma berun shawen!',
+    ru: 'Уезжайте отсюда! Тут люди живут!' }],
   ['look', 'curious teenager pointing something out to a friend, excited', 1.5, {
     so: 'Eeg! Taangi!', bs: 'Gledaj, tenk!', sq: 'Shiko, tank!', ar: 'Shuf! Dabbaba!',
     uk: 'Дивись, танк!',
-    pl: 'Patrz, czołg!', ps: 'Wugora! Tank!', prs: 'Bebin! Tank!' }],
+    pl: 'Patrz, czołg!', ps: 'Wugora! Tank!', prs: 'Bebin! Tank!',
+    ru: 'Смотри, танк!' }],
   ['god', 'frightened person praying aloud as explosions go off', 2, {
     so: 'Ilaahow! Ilaahow naga badbaadi!', bs: 'Bože moj! Bože, sačuvaj!', sq: 'O Zot! O Zot i madh!', ar: 'Ya Allah! Ya Rabb!',
     uk: 'Господи! Господи, збережи!',
-    pl: 'Boże! Boże, ratuj!', ps: 'Ya Allah! Khdaya, mung wusatey!', prs: 'Ya Khuda! Khudaya, ma ra nejat bedeh!' }],
+    pl: 'Boże! Boże, ratuj!', ps: 'Ya Allah! Khdaya, mung wusatey!', prs: 'Ya Khuda! Khudaya, ma ra nejat bedeh!',
+    ru: 'Господи! Господи, спаси!' }],
   ['fire', 'man shouting urgently that a house is on fire, calling for water, panicked', 1.8, {
     so: 'Dab! Biyo keena!', bs: 'Požar! Donesite vodu!', sq: 'Zjarr! Sillni ujë!', ar: 'Hariqa! Jibu mai!',
     uk: 'Пожежа! Несіть воду!',
-    pl: 'Pali się! Dawajcie wodę!', ps: 'Or! Obu rawrai!', prs: 'Atesh! Ab biyawren!' }],
+    pl: 'Pali się! Dawajcie wodę!', ps: 'Or! Obu rawrai!', prs: 'Atesh! Ab biyawren!',
+    ru: 'Пожар! Несите воду!' }],
   ['elder', 'old man muttering wearily to himself as soldiers go by', 2.5, {
     so: 'Dagaal mar kale…', bs: 'Opet rat… opet.', sq: 'Përsëri luftë…', ar: 'Harb marra thanya…',
     uk: 'Знову війна… знову.',
-    pl: 'Znowu wojna… znowu.', ps: 'Bya jang… bya jang.', prs: 'Baz jang… baz jang.' }],
+    pl: 'Znowu wojna… znowu.', ps: 'Bya jang… bya jang.', prs: 'Baz jang… baz jang.',
+    ru: 'Опять война… опять.' }],
 ];
 for (const [id, sec, prompt] of NONVERBAL) SOUNDS.push({ id, sec, civ: true, prompt });
 for (const [what, how, sec, words] of CIV_LINES) {
@@ -650,7 +663,8 @@ const CHAT = [
     uk: ['На ринку сьогодні все дороге.', 'Everything at the market is expensive today.'],
     pl: ['Na targu wszystko dzisiaj drogie.', 'Everything at the market is expensive today.'],
     ps: ['Nan pa bazaar ki har shay garan de.', 'Everything at the market is expensive today.'],
-    prs: ['Imroz dar bazaar hama chiz qimat ast.', 'Everything at the market is expensive today.'] }],
+    prs: ['Imroz dar bazaar hama chiz qimat ast.', 'Everything at the market is expensive today.'],
+    ru: ['На рынке сегодня всё дорогое.', 'Everything at the market is expensive today.'] }],
   ['m_power', 'man complaining to a neighbour, weary', 3, {
     so: ['Korontadii mar kale way go’day.', 'The electricity is off again.'],
     bs: ['Opet nema struje. Treći put ove sedmice.', 'No power again. Third time this week.'],
@@ -659,7 +673,8 @@ const CHAT = [
     uk: ['Знову нема світла. Втретє за тиждень.', 'No power again. Third time this week.'],
     pl: ['Znowu nie ma prądu. Trzeci raz w tym tygodniu.', 'No power again. Third time this week.'],
     ps: ['Wyala wucha shwey da. Kakhto ta obu nishta.', 'The irrigation channel has dried up. There’s no water for the fields.'],
-    prs: ['Jui khoshk shoda. Ab bara-ye zamin nist.', 'The irrigation channel has dried up. There’s no water for the fields.'] }],
+    prs: ['Jui khoshk shoda. Ab bara-ye zamin nist.', 'The irrigation channel has dried up. There’s no water for the fields.'],
+    ru: ['Опять света нет. Третий раз за неделю.', 'No power again. Third time this week.'] }],
   ['m_football', 'man talking about yesterday’s match, animated', 3, {
     so: ['Ciyaarta xalay ma daawatay? Waa nala badiyay.', 'Did you watch the match last night? We lost.'],
     bs: ['Jesi gledao utakmicu sinoć? Izgubili smo.', 'Did you watch the match last night? We lost.'],
@@ -668,7 +683,8 @@ const CHAT = [
     uk: ['Дивився вчора матч? Програли.', 'Did you watch the match last night? We lost.'],
     pl: ['Oglądałeś wczoraj mecz? Przegraliśmy.', 'Did you watch the match last night? We lost.'],
     ps: ['Parun de buzkashi wulida? Zmung chapandaz wugatal.', 'Did you see the buzkashi yesterday? Our rider won.'],
-    prs: ['Diroz buzkashi ra didi? Chapandaz-e ma burd.', 'Did you see the buzkashi yesterday? Our rider won.'] }],
+    prs: ['Diroz buzkashi ra didi? Chapandaz-e ma burd.', 'Did you see the buzkashi yesterday? Our rider won.'],
+    ru: ['Смотрел вчера матч? Проиграли.', 'Did you watch the match yesterday? We lost.'] }],
   ['m_car', 'man telling a friend his troubles, exasperated', 3, {
     so: ['Gaarigaygu ma shidmayo. Baytariga mar kale.', 'My car won’t start. The battery again.'],
     bs: ['Auto mi opet neće da upali. Akumulator.', 'My car won’t start again. The battery.'],
@@ -677,7 +693,8 @@ const CHAT = [
     uk: ['Машина знову не заводиться. Акумулятор.', 'My car won’t start again. The battery.'],
     pl: ['Samochód znowu nie chce odpalić. Akumulator.', 'The car won’t start again. The battery.'],
     ps: ['Zma khar bya naroghe de.', 'My donkey is sick again.'],
-    prs: ['Khar-am baz mariz ast.', 'My donkey is sick again.'] }],
+    prs: ['Khar-am baz mariz ast.', 'My donkey is sick again.'],
+    ru: ['Машина опять не заводится. Аккумулятор.', 'The car won’t start again. The battery.'] }],
   ['m_work', 'man telling a friend there is no work, tired', 3, {
     so: ['Shaqo ma jirto. Maalin walba waan raadiyaa.', 'There’s no work. I look every day.'],
     bs: ['Nema posla. Svaki dan tražim.', 'There’s no work. I look every day.'],
@@ -686,7 +703,8 @@ const CHAT = [
     uk: ['Роботи нема. Щодня шукаю.', 'There’s no work. I look every day.'],
     pl: ['Pracy nie ma. Codziennie szukam.', 'There’s no work. I look every day.'],
     ps: ['Kar nishta. Har wraz pasey garzam.', 'There’s no work. I look every day.'],
-    prs: ['Kar nist. Har roz mepalam.', 'There’s no work. I look every day.'] }],
+    prs: ['Kar nist. Har roz mepalam.', 'There’s no work. I look every day.'],
+    ru: ['Работы нет. Каждый день ищу.', 'There’s no work. I look every day.'] }],
   ['m_weather', 'man remarking on the weather to a neighbour, casual', 3, {
     so: ['Kulaylka maanta wuu ka badan yahay shalay.', 'It’s hotter today than yesterday.'],
     bs: ['Hladno je jutros. Zima dolazi.', 'It’s cold this morning. Winter is coming.'],
@@ -695,7 +713,8 @@ const CHAT = [
     uk: ['Зранку холодно. Зима йде.', 'It’s cold this morning. Winter is coming.'],
     pl: ['Zimno rano. Idzie zima.', 'It’s cold this morning. Winter is coming.'],
     ps: ['Nan dera sara da. Zhamay ragi.', 'It’s very cold today. Winter is coming.'],
-    prs: ['Imroz besyar sard ast. Zemestan meyayad.', 'It’s very cold today. Winter is coming.'] }],
+    prs: ['Imroz besyar sard ast. Zemestan meyayad.', 'It’s very cold today. Winter is coming.'],
+    ru: ['С утра мороз. Ещё и снег пошёл.', 'Frost since this morning. And now it’s snowing too.'] }],
   ['m_cousin', 'man sharing news with a friend, pleased', 3, {
     so: ['Ina adeerkay ayaa lacag nooga soo diray Maraykanka.', 'My cousin sent us money from America.'],
     bs: ['Brat od tetke mi je poslao pare iz Njemačke.', 'My cousin sent me money from Germany.'],
@@ -704,7 +723,8 @@ const CHAT = [
     uk: ['Двоюрідний брат прислав гроші з Польщі.', 'My cousin sent me money from Poland.'],
     pl: ['Kuzyn przysłał pieniądze z Anglii.', 'My cousin sent money from England.'],
     ps: ['Zma da tra zuy la Pekhawara paisey raolezhali.', 'My cousin sent money from Peshawar.'],
-    prs: ['Bacha-e kakaim az Peshawar paisa rawan kard.', 'My cousin sent money from Peshawar.'] }],
+    prs: ['Bacha-e kakaim az Peshawar paisa rawan kard.', 'My cousin sent money from Peshawar.'],
+    ru: ['Двоюродный брат деньги прислал из Польши.', 'My cousin sent money from Poland.'] }],
   ['m_soldiers', 'man muttering to a friend about the soldiers, wary, low voice', 3, {
     so: ['Askartan mar walba halkan way joogaan.', 'These soldiers are always here.'],
     bs: ['Opet ti vojnici. Svaki dan prolaze.', 'Those soldiers again. They come through every day.'],
@@ -713,7 +733,8 @@ const CHAT = [
     uk: ['Знову ці солдати. Щодня тут їздять.', 'Those soldiers again. They come through every day.'],
     pl: ['Coraz więcej wojska. Codziennie tędy jadą.', 'More and more soldiers. They come through every day.'],
     ps: ['Shurawiyan bya pa sarak ragli.', 'The Soviets came up the road again.'],
-    prs: ['Shurawiha baz az sarak amadan.', 'The Soviets came up the road again.'] }],
+    prs: ['Shurawiha baz az sarak amadan.', 'The Soviets came up the road again.'],
+    ru: ['Опять эти солдаты. Каждый день тут ездят.', 'Those soldiers again. They come through every day.'] }],
   ['f_children', 'woman chatting with a neighbour about her children, warm', 3, {
     so: ['Carruurtu maanta dugsiga way tageen, Ilaah mahadii.', 'The children went to school today, thank God.'],
     bs: ['Djeca su danas otišla u školu, hvala Bogu.', 'The children went to school today, thank God.'],
@@ -722,7 +743,8 @@ const CHAT = [
     uk: ['Діти сьогодні пішли до школи, слава Богу.', 'The children went to school today, thank God.'],
     pl: ['Dzieci poszły dziś do szkoły, dzięki Bogu.', 'The children went to school today, thank God.'],
     ps: ['Mashuman nan madrasey ta tlali, da Khdai shukar.', 'The children went to school today, thank God.'],
-    prs: ['Bachaha imroz ba maktab raftan, shukr-e Khuda.', 'The children went to school today, thank God.'] }],
+    prs: ['Bachaha imroz ba maktab raftan, shukr-e Khuda.', 'The children went to school today, thank God.'],
+    ru: ['Дети сегодня пошли в школу, слава Богу.', 'The children went to school today, thank God.'] }],
   ['f_cooking', 'woman telling a neighbour what she is cooking tonight, cheerful', 3, {
     so: ['Caawa waxaan karinayaa bariis iyo hilib.', 'Tonight I’m cooking rice and meat.'],
     bs: ['Večeras pravim pitu.', 'Tonight I’m making pita.'],
@@ -731,7 +753,8 @@ const CHAT = [
     uk: ['Сьогодні ввечері варю борщ.', 'Tonight I’m making borscht.'],
     pl: ['Dziś wieczorem robię pierogi.', 'Tonight I’m making pierogi.'],
     ps: ['Nan shpa qabuli palaw pakhawom.', 'Tonight I’m cooking qabuli palaw.'],
-    prs: ['Imshab qabuli palaw mepazam.', 'Tonight I’m cooking qabuli palaw.'] }],
+    prs: ['Imshab qabuli palaw mepazam.', 'Tonight I’m cooking qabuli palaw.'],
+    ru: ['Сегодня вечером варю борщ.', 'Tonight I’m making borscht.'] }],
   ['f_water', 'woman complaining to a neighbour, fed up', 3, {
     so: ['Biyihii weli ma iman. Saddex maalmood.', 'The water still hasn’t come. Three days.'],
     bs: ['Vode nema od jutros.', 'There’s been no water since this morning.'],
@@ -740,7 +763,8 @@ const CHAT = [
     uk: ['З самого ранку нема води.', 'There’s been no water since this morning.'],
     pl: ['Od rana nie ma wody.', 'There’s been no water since this morning.'],
     ps: ['La sahara obu na di raghali.', 'The water hasn’t come since this morning.'],
-    prs: ['Az sobh ab nayamada.', 'The water hasn’t come since this morning.'] }],
+    prs: ['Az sobh ab nayamada.', 'The water hasn’t come since this morning.'],
+    ru: ['С самого утра нет воды.', 'There’s been no water since this morning.'] }],
   ['f_wedding', 'woman excitedly telling a friend about a wedding', 3, {
     so: ['Arooska Faadumo waa toddobaadka dambe!', 'Fadumo’s wedding is next week!'],
     bs: ['Svadba je iduće subote! Šta ćeš obući?', 'The wedding is next Saturday! What will you wear?'],
@@ -749,7 +773,8 @@ const CHAT = [
     uk: ['Весілля наступної суботи! Що вдягнеш?', 'The wedding is next Saturday! What will you wear?'],
     pl: ['Wesele w przyszłą sobotę! W co się ubierzesz?', 'The wedding is next Saturday! What will you wear?'],
     ps: ['Wadeh ratlunkey juma da! Ta ba sa wagundey?', 'The wedding is next Friday! What will you wear?'],
-    prs: ['Arusi juma-e ayanda ast! Chi mepushi?', 'The wedding is next Friday! What will you wear?'] }],
+    prs: ['Arusi juma-e ayanda ast! Chi mepushi?', 'The wedding is next Friday! What will you wear?'],
+    ru: ['Свадьба в следующую субботу! Что наденешь?', 'The wedding is next Saturday! What will you wear?'] }],
   ['f_baby', 'woman sharing happy news with a neighbour', 3, {
     so: ['Deriskayaga ayaa gabar dhashay.', 'Our neighbour had a baby girl.'],
     bs: ['Komšinica je rodila curicu.', 'The neighbour had a baby girl.'],
@@ -758,7 +783,8 @@ const CHAT = [
     uk: ['У сусідів дівчинка народилася.', 'The neighbours had a baby girl.'],
     pl: ['Sąsiadom urodziła się córeczka.', 'The neighbours had a baby girl.'],
     ps: ['Zmung gawandi lur paida shwa.', 'Our neighbours had a baby girl.'],
-    prs: ['Hamsaya-e ma dokhtar zad.', 'Our neighbour had a baby girl.'] }],
+    prs: ['Hamsaya-e ma dokhtar zad.', 'Our neighbour had a baby girl.'],
+    ru: ['У соседей девочка родилась.', 'The neighbours had a baby girl.'] }],
   ['f_flour', 'woman grumbling about prices, shaking her head', 3, {
     so: ['Burku aad buu qaali u noqday.', 'Flour has got very expensive.'],
     bs: ['Brašno je opet poskupjelo.', 'Flour has gone up again.'],
@@ -767,7 +793,8 @@ const CHAT = [
     uk: ['Борошно знову подорожчало.', 'Flour has gone up again.'],
     pl: ['Mąka znowu podrożała.', 'Flour has gone up again.'],
     ps: ['Orrah bya garana shwey da.', 'Flour has got dear again.'],
-    prs: ['Ard baz qimat shoda.', 'Flour has gone up again.'] }],
+    prs: ['Ard baz qimat shoda.', 'Flour has gone up again.'],
+    ru: ['Мука опять подорожала.', 'Flour has gone up again.'] }],
   ['f_clinic', 'woman telling a neighbour about her morning, tired', 3, {
     so: ['Isbitaalka saf dheer baa yiil subaxdii oo dhan.', 'There was a long queue at the clinic all morning.'],
     bs: ['U ambulanti sam čekala cijelo jutro.', 'I waited at the clinic all morning.'],
@@ -776,7 +803,8 @@ const CHAT = [
     uk: ['Цілий ранок просиділа в поліклініці.', 'I waited at the clinic all morning.'],
     pl: ['Cały ranek siedziałam u lekarza.', 'I sat at the doctor’s all morning.'],
     ps: ['Tol sahar pa roghtun ki wem.', 'I was at the clinic all morning.'],
-    prs: ['Tamam-e sobh dar shifakhana entezar keshidam.', 'I waited at the clinic all morning.'] }],
+    prs: ['Tamam-e sobh dar shifakhana entezar keshidam.', 'I waited at the clinic all morning.'],
+    ru: ['Всё утро просидела в поликлинике.', 'I sat at the clinic all morning.'] }],
   ['f_sister', 'woman telling a neighbour her sister is visiting, glad', 3, {
     so: ['Walaashay ayaa berri noo imanaysa.', 'My sister is coming to see us tomorrow.'],
     bs: ['Sestra mi dolazi sutra iz Sarajeva.', 'My sister is coming tomorrow from Sarajevo.'],
@@ -785,7 +813,8 @@ const CHAT = [
     uk: ['Сестра завтра приїжджає з Києва.', 'My sister is coming tomorrow from Kyiv.'],
     pl: ['Siostra przyjeżdża jutro z Lublina.', 'My sister is coming tomorrow from Lublin.'],
     ps: ['Zma khor saba la Kabula razi.', 'My sister is coming tomorrow from Kabul.'],
-    prs: ['Khaharam farda az Kabul meyayad.', 'My sister is coming tomorrow from Kabul.'] }],
+    prs: ['Khaharam farda az Kabul meyayad.', 'My sister is coming tomorrow from Kabul.'],
+    ru: ['Сестра завтра приезжает из Харькова.', 'My sister is coming tomorrow from Kharkiv.'] }],
   ['e_old', 'old man reminiscing to a friend, slow, wistful', 3, {
     so: ['Waagii hore, noloshu way ka fududayd.', 'In the old days, life was easier.'],
     bs: ['Prije rata je bilo bolje, vjeruj mi.', 'It was better before the war, believe me.'],
@@ -794,7 +823,8 @@ const CHAT = [
     uk: ['До війни було краще, повір мені.', 'It was better before the war, believe me.'],
     pl: ['Kiedyś było lepiej, wierz mi.', 'It used to be better, believe me.'],
     ps: ['Pakhwa zhwand asan wu, ma bawar wuka.', 'Life used to be easier, believe me.'],
-    prs: ['Pesh az jang zendagi behtar bud, bawar kon.', 'Life was better before the war, believe me.'] }],
+    prs: ['Pesh az jang zendagi behtar bud, bawar kon.', 'Life was better before the war, believe me.'],
+    ru: ['До войны было лучше, поверь мне.', 'It was better before the war, believe me.'] }],
   ['e_back', 'old man complaining about his aches, slow', 3, {
     so: ['Dhabarkaygu wuu i xanuunayaa maalintii oo dhan.', 'My back has hurt all day.'],
     bs: ['Leđa me bole od jutros.', 'My back has hurt since this morning.'],
@@ -803,7 +833,8 @@ const CHAT = [
     uk: ['Спина болить з самого ранку.', 'My back has hurt since this morning.'],
     pl: ['Krzyż mnie boli od rana.', 'My back has hurt since this morning.'],
     ps: ['La sahara mi mla khuzhizhi.', 'My back has hurt since this morning.'],
-    prs: ['Az sobh kamaram dard mekuna.', 'My back has hurt since this morning.'] }],
+    prs: ['Az sobh kamaram dard mekuna.', 'My back has hurt since this morning.'],
+    ru: ['Спина болит с самого утра.', 'My back has hurt since this morning.'] }],
   ['e_young', 'old man grumbling about young people, shaking his head', 3, {
     so: ['Dhallinyarada maanta ma dhegeystaan.', 'Young people today don’t listen.'],
     bs: ['Ova današnja omladina nikog ne sluša.', 'Young people today don’t listen to anyone.'],
@@ -812,7 +843,8 @@ const CHAT = [
     uk: ['Молодь сьогодні нікого не слухає.', 'Young people today don’t listen to anyone.'],
     pl: ['Ta dzisiejsza młodzież nikogo nie słucha.', 'Young people today don’t listen to anyone.'],
     ps: ['Nan saba zwanan da hechaa khabara na awri.', 'Young people today don’t listen to anyone.'],
-    prs: ['Jawanha-e imroz ba gap-e hichkas gosh nemetan.', 'Young people today don’t listen to anyone.'] }],
+    prs: ['Jawanha-e imroz ba gap-e hichkas gosh nemetan.', 'Young people today don’t listen to anyone.'],
+    ru: ['Молодёжь сейчас никого не слушает.', 'Young people today don’t listen to anyone.'] }],
   ['e_prayer', 'old man telling his friends it is time to pray, calm', 3, {
     so: ['Waa waqtigii salaadda. Aan tagno.', 'It’s time for prayer. Let’s go.'],
     bs: ['Ezan je. Idem u džamiju.', 'That’s the call to prayer. I’m going to the mosque.'],
@@ -821,7 +853,8 @@ const CHAT = [
     uk: ['Дзвонять до служби. Піду до церкви.', 'The bells are ringing for the service. I’m going to church.'],
     pl: ['Dzwonią na mszę. Idę do kościoła.', 'The bells are ringing for Mass. I’m going to church.'],
     ps: ['Azan shu. Raza chi jumat ta lar shu.', 'That’s the call to prayer. Come, let’s go to the mosque.'],
-    prs: ['Azan shod. Biya ki ba masjid berim.', 'That’s the call to prayer. Come, let’s go to the mosque.'] }],
+    prs: ['Azan shod. Biya ki ba masjid berim.', 'That’s the call to prayer. Come, let’s go to the mosque.'],
+    ru: ['Звонят к службе. Пойду в церковь.', 'The bells are ringing for the service. I’m going to church.'] }],
 ];
 /** The replies a listener gives, in a man's and a woman's voice: [how, [words, meaning] by language]. */
 const REPLIES = [
@@ -830,26 +863,30 @@ const REPLIES = [
     uk: ['Справді?', 'Really?'],
     pl: ['Naprawdę?', 'Really?'],
     ps: ['Rishtiya?', 'Really?'],
-    prs: ['Rasti?', 'Really?'] }],
+    prs: ['Rasti?', 'Really?'],
+    ru: ['Правда?', 'Really?'] }],
   ['agreeing, nodding', 1.5, {
     so: ['Haa, haa. Run baad sheegtay.', 'Yes, yes. That’s true.'], bs: ['Tako je, tako je.', 'That’s right, that’s right.'],
     sq: ['Ashtu është, ashtu.', 'That’s how it is.'], ar: ['Ee, sahh, sahh.', 'Yes, right, right.'],
     uk: ['Так, так. Правду кажеш.', 'Yes, yes. That’s true.'],
     pl: ['No tak, tak. Prawda.', 'Yes, yes. That’s true.'],
     ps: ['Ho, ho. Rishtiya waye.', 'Yes, yes. That’s true.'],
-    prs: ['Ha, ha. Rast megi.', 'Yes, yes. That’s true.'] }],
+    prs: ['Ha, ha. Rast megi.', 'Yes, yes. That’s true.'],
+    ru: ['Да, да. Правду говоришь.', 'Yes, yes. That’s true.'] }],
   ['hopeful, a sigh', 1.2, {
     so: ['Inshallah.', 'God willing.'], bs: ['Ako Bog da.', 'God willing.'], sq: ['Në dashtë Zoti.', 'God willing.'], ar: ['Inshallah.', 'God willing.'],
     uk: ['Дай Боже.', 'God willing.'],
     pl: ['Daj Boże.', 'God willing.'],
     ps: ['Inshallah.', 'God willing.'],
-    prs: ['Inshallah.', 'God willing.'] }],
+    prs: ['Inshallah.', 'God willing.'],
+    ru: ['Дай Бог.', 'God willing.'] }],
   ['amazed, “no way!”', 1.2, {
     so: ['Maya! Ha i sheegin!', 'No! You don’t say!'], bs: ['Ma, nemoj!', 'No way!'], sq: ['Mos e thuaj!', 'You don’t say!'], ar: ['La, walla?', 'No, really?'],
     uk: ['Та ну! Не може бути!', 'No way! It can’t be!'],
     pl: ['Nie gadaj! Niemożliwe!', 'You don’t say! It can’t be!'],
     ps: ['Na! Rishtiya?', 'No! Really?'],
-    prs: ['Na baba! Rasti?', 'No! Really?'] }],
+    prs: ['Na baba! Rasti?', 'No! Really?'],
+    ru: ['Да ну! Не может быть!', 'No way! It can’t be!'] }],
 ];
 /** Chat remark topics by voice, and how many replies there are (for game.civVoice). */
 export const CHAT_TOPICS = { m: [], f: [], e: [] };
