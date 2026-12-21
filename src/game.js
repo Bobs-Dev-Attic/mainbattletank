@@ -2348,6 +2348,27 @@ export class Game {
     return (this.TEMPS[i] = new THREE.MeshLambertMaterial({ emissive: new THREE.Color().setRGB(g * 0.8, g * 0.8, g * 0.8), color: new THREE.Color().setRGB(g * 0.45, g * 0.45, g * 0.45) }));
   }
 
+  /** A hot body's material as the thermal sight sees it at distance d through fog that hides the
+   *  cold ground by `far`: its own heat carries further than the ground's faint contrast (long-wave
+   *  infrared gets through haze, mist and light fog far better than the eye; only thick fog cuts
+   *  it right down), so it isn't fogged with the scene but fades on its own curve: whole to 1.4
+   *  times `far`, to nothing at 3.5 times. Eight levels per material, cached. */
+  heatThrough(mat, d, far, fogCol) {
+    const hot = far * 3.5, k = Math.max(0, Math.min(1, 1 - Math.max(0, d - hot * 0.4) / (hot * 0.6)));
+    const q = Math.round(k * 7);
+    const key = `${mat.uuid}|${mat.color.getHex()}|${q}|${fogCol.getHex()}`, C = (this.HEATFOG ||= new Map());
+    let m = C.get(key);
+    if (m) return m;
+    const f = q / 7;
+    m = mat.clone();
+    m.fog = false;
+    m.color.copy(fogCol).lerp(mat.color, f);
+    if (m.emissive) m.emissive.copy(fogCol).lerp(mat.emissive, f);
+    if (m.emissive && m.color) m.color.multiplyScalar(f); // (a Lambert body: its glow carries it)
+    C.set(key, m);
+    return m;
+  }
+
   /** The scene as a thermal sight sees it, from cam (the sights, and the bomb cam's seeker). */
   drawThermal(cam) {
     // thermal: anything warm glows white (or orange and yellow on the heat map); the cold desert stays dark
@@ -2357,6 +2378,11 @@ export class Game {
     const saved = [], lights = [this.world.hemi.color.getHex(), this.world.sun.color.getHex()];
     this.world.hemi.color.set(hue.light); this.world.sun.color.set(hue.light);
     const swap = (mesh, mat) => { saved.push([mesh, mesh.material]); mesh.material = mat; };
+    // how far the cold ground shows through the fog (below), and the hot things further still
+    const sc0 = this.world.scene.fog, tf = (this.weather && !this.weather.night && this.weather.thermalFar) || 1.8;
+    const tFar = sc0.far * (tf + (Math.max(tf, 6) - tf) * (this.dark || 0)) * (this.climate ? this.climate.thermal : 1);
+    const tFog = (this.THERMAL_FOG ||= new THREE.Color()).set(hue.fog), cp = cam.position;
+    const heat = (mat, x, z) => this.heatThrough(mat, Math.hypot(x - cp.x, z - cp.z), tFar, tFog);
     const dark = []; // (headlight beams and glare are light, not heat: the sight doesn't see them)
     const streets = this.world.streets;
     if (streets && streets.glow.visible) { dark.push(streets.glow); streets.glow.visible = false; } // (nor the street lights' glow)
@@ -2366,15 +2392,16 @@ export class Game {
       // a wreck stays hot while it burns, then cools
       const mat = pal ? this.temp(u.alive ? 0.72 + 0.2 * Math.min(1, Math.abs(u.st.speed) / 12) : 0.72 - 0.42 * Math.min(1, (this.time - (u.deadAt ?? -1e9)) / (u.burnFor ?? 90)))
         : u.alive || this.time - (u.deadAt ?? -1e9) < (u.burnFor ?? 90) ? this.HOT : this.WARM;
-      for (const m of u.model.meshes) swap(m, mat);
-      if (u.model.gear) for (const g of [u.model.gear.wheels, u.model.gear.links, u.model.gear.sprockets]) swap(g, mat);
+      const mh = heat(mat, u.st.x, u.st.z);
+      for (const m of u.model.meshes) swap(m, mh);
+      if (u.model.gear) for (const g of [u.model.gear.wheels, u.model.gear.links, u.model.gear.sprockets]) swap(g, mh);
     }
     // soldiers glow; the dead cool over a minute or so
     for (const s of this.soldiers) {
       if (!s.model.visible || !(s.alive || this.time - s.diedAt < 70)) continue;
-      swap(s.model.userData.body, pal ? this.temp(s.alive ? 0.62 : 0.62 - 0.36 * Math.min(1, (this.time - s.diedAt) / 70)) : s.alive || this.time - s.diedAt < 25 ? this.HOT : this.WARM);
+      swap(s.model.userData.body, heat(pal ? this.temp(s.alive ? 0.62 : 0.62 - 0.36 * Math.min(1, (this.time - s.diedAt) / 70)) : s.alive || this.time - s.diedAt < 25 ? this.HOT : this.WARM, s.x, s.z));
     }
-    for (const d of this.dogs) if (d.model.visible && d.alive) swap(d.mesh, pal ? this.temp(0.58) : this.HOT);
+    for (const d of this.dogs) if (d.model.visible && d.alive) swap(d.mesh, heat(pal ? this.temp(0.58) : this.HOT, d.x, d.z));
     // the cold ground and sky go dark; only the warm things glow. Long-wave infrared passes
     // through smoke, dust and haze, so the sight sees through them: fire, embers and hot
     // fragments still show, the smoke itself doesn't
@@ -2387,8 +2414,7 @@ export class Game {
     W.hemi.intensity *= pal ? 0.48 : 0.28; W.sun.intensity *= pal ? 0.45 : 0.12; W.sky.visible = false;
     sc.background = (this.THERMAL_SKY ||= new THREE.Color()).set(hue.bg); sc.fog.color.set(hue.fog);
     // (at night the sight's picture carries further than the eye's: the fog's dark, not thick)
-    const tf = (this.weather && !this.weather.night && this.weather.thermalFar) || 1.8;
-    sc.fog.near *= 2; sc.fog.far *= (tf + (Math.max(tf, 6) - tf) * (this.dark || 0)) * (this.climate ? this.climate.thermal : 1);
+    sc.fog.near *= 2; sc.fog.far = tFar;
     this.effects.smoke.mesh.visible = false;
     this.mist.show(false); // (heat shows through mist)
     if (hue.palette) (this.heatMap ||= new HeatMapPass(this.renderer)).render(() => this.renderer.render(sc, cam), performance.now() / 1000);

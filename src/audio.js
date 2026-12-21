@@ -602,12 +602,27 @@ function makeSynth() {
 function clang0(t, f1, f2, dec) { return (Math.sin(TAU * f1 * t) * 0.5 + Math.sin(TAU * f2 * t) * 0.3) * Math.exp(-t * dec) + noise() * Math.exp(-t * 60) * 0.5; }
 
 // ---- recordings --------------------------------------------------------------------------------
+const loadQueue = []; // [id, file] still to fetch and decode
+/** Whether a sound has a recording in public/sfx/ (loaded yet or not). */
+export const hasFile = (id) => !!RECS[id];
+/** Load these sounds' first takes next, ahead of the rest (a mission's radio lines, say). */
+export function prefetch(ids) {
+  const want = new Set(ids), front = [], seen = new Set();
+  for (let i = loadQueue.length - 1; i >= 0; i--) {
+    const [id] = loadQueue[i];
+    if (want.has(id) && !recs[id]) { front.push(loadQueue[i]); loadQueue.splice(i, 1); }
+  }
+  // one take of each first, then their others
+  front.reverse();
+  const firsts = front.filter(([id]) => !seen.has(id) && seen.add(id)), rest = front.filter((e) => !firsts.includes(e));
+  loadQueue.unshift(...firsts, ...rest);
+}
 async function loadRecordings() {
   // first one take of every sound (the loops and the main gun before the rest), then the other
   // takes; four at a time. A sound switches from its placeholder as soon as one take is in.
   const first = (id) => (META[id] && META[id].loop ? 0 : id === 'main_gun' ? 1 : 2);
   const ids = Object.keys(RECS).sort((x, y) => first(x) - first(y));
-  const queue = [];
+  const queue = loadQueue;
   for (const id of ids) queue.push([id, RECS[id][0]]);
   for (const id of ids) for (const f of RECS[id].slice(1)) queue.push([id, f]);
   const worker = async () => {
