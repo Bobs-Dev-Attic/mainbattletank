@@ -12,7 +12,7 @@ import { Game } from './game.js';
 import { createControls } from './controls.js';
 import { MISSIONS, MISSION_ORDER } from './missions.js';
 import { settings, saveSettings, records, won } from './storage.js';
-import { initAudio, setVolume, suspendAudio, resumeAudio, recordingCount, mixLoops, mixOthers, setListener } from './audio.js';
+import { initAudio, setVolume, suspendAudio, resumeAudio, recordingCount, mixLoops, mixOthers, mixAmbience, setListener } from './audio.js';
 import { AbramsModel } from './models.js';
 import { SPECS, createVehicle, drive, aimTurret } from './vehicle.js';
 import { groundHeight, FLATS } from './terrain.js';
@@ -314,6 +314,7 @@ function drawShowcase(dt) {
   setListener(cam.position.x, cam.position.y, cam.position.z, false);
   mixLoops({ running: true, rpm: s.rpm * 0.6, speed: s.speed, yawRate: s.yawRate, surf: 'packed', slew: s.turretSlew, inside: false, open: true, events: false });
   mixOthers([], false);
+  mixAmbience({}, false);
 }
 
 // --- Android ---------------------------------------------------------------------------------

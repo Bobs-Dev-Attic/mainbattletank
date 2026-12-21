@@ -4,7 +4,7 @@ Every sound in the game is synthesized as a placeholder until a recording replac
 one, put a file named after its id in `public/sfx/`: `main_gun.mp3` (or `.ogg`, `.wav`, `.flac`,
 `.m4a`). For variety, give several takes as `main_gun_01.mp3`, `main_gun_02.mp3`…: each time the
 sound plays, one is picked at random. Rebuild (or restart `npm run dev`) and the game uses them;
-the menu says how many of the 749 sounds are recordings.
+the menu says how many of the 758 sounds are recordings.
 
 Making them in ComfyUI: the prompts below are starting points for a text-to-audio model (Stable
 Audio Open, for instance). Tips:
@@ -407,6 +407,15 @@ is still what plays for the old use, but the new weapon only sounds like it unti
 | `dust_devil` | 0.38.1 | nothing | ✅ recorded |
 | `barrier_hit` | 0.38.1 | `crush` | ✅ recorded |
 | `repair_work` | 0.38.1 | nothing | ✅ recorded |
+| `raptor_stoop` | 0.118.0 | nothing | needs a recording |
+| `kite_call` | 0.118.0 | nothing | needs a recording |
+| `falcon_cry` | 0.118.0 | nothing | needs a recording |
+| `eagle_cry` | 0.118.0 | nothing | needs a recording |
+| `buzzard_mew` | 0.118.0 | nothing | needs a recording |
+| `insect_flyby` | 0.118.0 | nothing | needs a recording |
+| `meadow_insects` | 0.118.0 | nothing | needs a recording |
+| `cicadas` | 0.118.0 | nothing | needs a recording |
+| `crickets` | 0.118.0 | nothing | needs a recording |
 | `bird_alarm` | 0.117.0 | nothing | needs a recording |
 | `boar_squeal` | 0.117.0 | nothing | needs a recording |
 | `stock_bell` | 0.117.0 | nothing | needs a recording |
@@ -900,6 +909,15 @@ is still what plays for the old use, but the new weapon only sounds like it unti
 | `stock_bell` | one-shot | 1.2 s | placeholder | a single goat bell clanking as the animal moves, a dull hollow metal clank, hillside, outdoors, close |
 | `boar_squeal` | one-shot | 1 s | placeholder | a wild boar squealing in pain, a shrill piercing scream, forest, close |
 | `bird_alarm` | one-shot | 1.5 s | placeholder | a flock of small birds chattering in alarm as they burst from the trees, sharp rapid chirps, forest, outdoors |
+| `crickets` | loop | 8 s | placeholder | crickets chirping on a warm still night, many of them near and far in the grass, steady rhythmic trills, quiet countryside, outdoors, seamless loop |
+| `cicadas` | loop | 8 s | placeholder | cicadas buzzing loudly in the midday heat, a dense pulsing electric drone from the trees and scrub, hot dry hillside, outdoors, seamless loop |
+| `meadow_insects` | loop | 8 s | placeholder | a summer meadow by day, grasshoppers ticking and rasping, bees and flies humming softly, light breeze in the grass, outdoors, seamless loop |
+| `insect_flyby` | one-shot | 1.5 s | placeholder | a large bee or beetle droning close past the ear and away, a buzzing doppler pass, outdoors, quiet background |
+| `buzzard_mew` | one-shot | 2 s | placeholder | a common buzzard calling high overhead, a long plaintive mewing pee-yow, open hills, outdoors, some distance away |
+| `eagle_cry` | one-shot | 2 s | placeholder | a golden eagle calling high over a mountain valley, a few thin yelping kya cries, echoing slightly, outdoors, far away |
+| `falcon_cry` | one-shot | 1.5 s | placeholder | a falcon calling in flight over the desert, a rapid harsh kek-kek-kek, outdoors, some distance away |
+| `kite_call` | one-shot | 2 s | placeholder | a black kite calling over a city, a high whinnying trill, outdoors, some distance away, faint city noise |
+| `raptor_stoop` | one-shot | 1.5 s | placeholder | a bird of prey diving past at speed, a rising rushing whoosh of air through folded wings, close, outdoors |
 | `repair_work` | one-shot | 2 s | ✅ repair_work_01.mp3, repair_work_02.mp3, repair_work_03.mp3, repair_work_04.mp3, repair_work_05.mp3 | two soldiers repairing a tank in the field: a hammer ringing on steel, a wrench ratcheting, a short burst of cutting torch hiss, grunts of effort, outdoors |
 | `barrier_hit` | one-shot | 1.5 s | ✅ barrier_hit_01.mp3, barrier_hit_02.mp3, barrier_hit_03.mp3, barrier_hit_04.mp3, barrier_hit_05.mp3 | a heavy tank running into a concrete anti-tank barrier: a deep dull concrete thud, steel hull groan, a scrape and a shower of gravel, close |
 | `dust_devil` | one-shot | 8 s | ✅ dust_devil_01.mp3, dust_devil_02.mp3, dust_devil_03.mp3, dust_devil_04.mp3, dust_devil_05.mp3 | a dust devil passing in a desert: a rising and falling hollow whirl of wind with hissing sand and the rattle of small debris, outdoors, no voices |
