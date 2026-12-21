@@ -1,7 +1,8 @@
-// The opening fly-over: before the fighting starts, the camera takes off high over the platoon
-// and flies like a bird over what lies ahead: the objectives, the enemy already in place, and
-// the ground the enemy is expected to come across. Coming home it circles our tank, spiralling
-// slowly down, and lands into the commander's sight. The battle waits until it's done, and a tap
+// The opening fly-over: before the fighting starts, one unbroken shot like a bird flying home. It
+// starts over the objective, flies back over whatever else lies ahead (the enemy already on the
+// move, the ground they're expected to come across), swings round our tank, coming down, and
+// lands in the commander's sight. It's a single smooth curve, flown at a speed that gathers and
+// eases off without a jolt, the eye moving with it. The battle waits until it's done, and a tap
 // skips it (straight to the commander's sight).
 import * as THREE from 'three';
 import { groundHeight } from './terrain.js';
@@ -54,45 +55,54 @@ export function pickStops(start, pois, max = 4) {
   return out;
 }
 
-/** How long each leg of the flight takes, from their lengths (m): a long leg longer, but not in
- *  proportion (the bird flies faster over the long ones), the whole between 8 and 20 seconds. */
-export function legTimes(lengths) {
-  const t = lengths.map((l) => 1.6 + Math.sqrt(l) * 0.11);
-  const sum = t.reduce((a, b) => a + b, 0), k = sum > 20 ? 20 / sum : sum < 8 ? 8 / sum : 1;
-  return t.map((x) => x * k);
+/** The order of the flight home: from the most important stop (the objective; the furthest of
+ *  equals), then the rest from the furthest to the nearest, so it only ever closes on the tank at
+ *  `home` ({x, z}). */
+export function flightOrder(home, stops) {
+  if (!stops.length) return [];
+  const d = (p) => Math.hypot(p.x - home.x, p.z - home.z);
+  const first = stops.reduce((a, b) => ((b.prio ?? 0) > (a.prio ?? 0) || ((b.prio ?? 0) === (a.prio ?? 0) && d(b) > d(a)) ? b : a));
+  return [first, ...stops.filter((p) => p !== first && d(p) < d(first)).sort((a, b) => d(b) - d(a))];
 }
 
-/** Seconds into the flight to the curve's parameter (0..1, each leg an equal part of it): each
- *  leg eases off as it nears its stop, so the bird slows over each thing it's showing without
- *  quite stopping. */
-export function legParam(w, times) {
-  let i = 0, left = Math.max(0, w);
-  while (i < times.length - 1 && left >= times[i]) { left -= times[i]; i++; }
-  const f = Math.min(1, left / times[i]);
-  const e = f * f * (3 - 2 * f);
-  return (i + 0.55 * e + 0.45 * f) / times.length;
+const ARC_R = [190, 38], ARC_H = [70, 13]; // coming home: round the tank, from wide and high to close and low
+
+/** The way round our tank at (x, z), heading `heading`, from the bearing `from` (the side the
+ *  bird comes in on) to behind it, the shorter way round, closing in and coming down:
+ *  [{ x, z, h (m above the ground) }], a point every 40° or so. */
+export function homeArc(x, z, heading, from) {
+  const back = heading + Math.PI;
+  const sweep = Math.atan2(Math.sin(back - from), Math.cos(back - from));
+  const n = Math.max(2, Math.ceil(Math.abs(sweep) / 0.7) + 1), out = [];
+  for (let i = 0; i < n; i++) {
+    const f = i / (n - 1), e = f * f * (3 - 2 * f), a = from + sweep * f;
+    out.push({ x: x + Math.sin(a) * (ARC_R[0] + (ARC_R[1] - ARC_R[0]) * e), z: z + Math.cos(a) * (ARC_R[0] + (ARC_R[1] - ARC_R[0]) * e), h: ARC_H[0] + (ARC_H[1] - ARC_H[0]) * e });
+  }
+  return out;
 }
 
-const ORBIT_R = [60, 16], ORBIT_H = [40, 6]; // the circle round our tank: from wide and high to close and low
-export const LAND_T = 4.5; // s, from the end of the circle down into the commander's sight
-
-/** The way round our tank: from `a0` (the bearing the bird comes in on) to behind the tank
- *  (heading + π), always turning the same way, half a turn at least and the rest a full lap or so.
- *  Returns { a0, sweep (rad), T (s) }. */
-export function orbitPlan(a0, heading) {
-  const TAU = Math.PI * 2;
-  let d = (((heading + Math.PI - a0) % TAU) + TAU) % TAU;
-  if (d < Math.PI / 2) d += TAU;
-  return { a0, sweep: d, T: 5 + d * 1.2 }; // (a slow circle: 7 to 14 s)
+/** How far along the flight (0..1) at a fraction of its time (0..1): gathering speed over the
+ *  first `a` of it, steady, and easing to a gentle stop over the last `d`, with no jolt anywhere
+ *  (the speed itself rises and falls smoothly). A table of n steps, read with easeAt. */
+export function easeTable(a = 0.15, d = 0.3, n = 400) {
+  const sm = (u) => (u <= 0 ? 0 : u >= 1 ? 1 : u * u * (3 - 2 * u));
+  const v = (f) => Math.min(sm(f / a), sm((1 - f) / d));
+  const out = new Float32Array(n + 1);
+  for (let i = 1; i <= n; i++) out[i] = out[i - 1] + (v((i - 0.5) / n) / n);
+  const L = out[n];
+  for (let i = 0; i <= n; i++) out[i] /= L;
+  return out;
+}
+export function easeAt(tab, f) {
+  const n = tab.length - 1, x = Math.max(0, Math.min(1, f)) * n, i = Math.min(n - 1, Math.floor(x));
+  return tab[i] + (tab[i + 1] - tab[i]) * (x - i);
 }
 
-/** Where the bird is on the circle at fraction f (0..1) of it, round a tank at (x, y, z):
- *  closing in and coming down as it goes, slow at the start and the end. */
-export function orbitPoint(o, f, x, y, z, out) {
-  const e = f * f * (3 - 2 * f), a = o.a0 + o.sweep * (0.15 * f + 0.85 * e);
-  const r = ORBIT_R[0] + (ORBIT_R[1] - ORBIT_R[0]) * e, h = ORBIT_H[0] + (ORBIT_H[1] - ORBIT_H[0]) * e;
-  return out.set(x + Math.sin(a) * r, y + h, z + Math.cos(a) * r);
-}
+/** Smoothstep from e0 to e1 (either way round). */
+export const step = (x, e0, e1) => { const u = Math.max(0, Math.min(1, (x - e0) / (e1 - e0))); return u * u * (3 - 2 * u); };
+
+/** How long the flight takes (s) for its length (m). */
+export const flightTime = (len) => Math.max(14, Math.min(30, 9 + len / 110));
 
 /** Everything worth showing, from the mission as it stands: its objectives and marks, the enemy
  *  in place, and where its attack waves come from. */
@@ -122,43 +132,63 @@ export function pointsOfInterest(g) {
 }
 
 export class Flyover {
-  constructor(g) { this.g = g; this.on = null; this.v = new THREE.Vector3(); this.v2 = new THREE.Vector3(); this.v3 = new THREE.Vector3(); }
+  constructor(g) { this.g = g; this.on = null; this.v = new THREE.Vector3(); this.v2 = new THREE.Vector3(); this.v3 = new THREE.Vector3(); this.v4 = new THREE.Vector3(); }
 
-  /** At the mission's start: fly, unless there is nothing to show. */
+  /** At the mission's start: one unbroken flight, from over the objective back over whatever else
+   *  is worth seeing, round our tank and down into the commander's sight. */
   begin() {
     const g = this.g, P = g.player.st;
     let stops = pickStops({ x: P.x, z: P.z }, pointsOfInterest(g));
     // nothing to show beyond where we start: the ground ahead
-    if (!stops.length) stops = [500, 1000].map((d) => ({ x: P.x + Math.sin(P.heading) * d, z: P.z + Math.cos(P.heading) * d, label: 'THE GROUND AHEAD', prio: 1 }));
-    if (!stops.length) { this.on = null; return false; }
-    const h = P.heading, fx = Math.sin(h), fz = Math.cos(h);
-    const gy = (x, z) => groundHeight(x, z);
-    // the flight: up high behind the platoon, over each stop (a little short of it, looking on to
-    // it), and down to just behind and above our turret
-    const pos = [new THREE.Vector3(P.x - fx * 110, gy(P.x, P.z) + 150, P.z - fz * 110)];
-    const look = [new THREE.Vector3(P.x + fx * 200, gy(P.x, P.z), P.z + fz * 200)];
-    let prev = { x: P.x, z: P.z };
-    for (const s of stops) {
-      const dx = s.x - prev.x, dz = s.z - prev.z, dl = Math.hypot(dx, dz) || 1;
-      const ux = dx / dl, uz = dz / dl;
-      // (well short of it and not too high, looking on at it, the ground beyond in view)
-      pos.push(new THREE.Vector3(s.x - ux * 120, Math.max(gy(s.x - ux * 120, s.z - uz * 120), gy(s.x, s.z)) + 48, s.z - uz * 120));
-      look.push(new THREE.Vector3(s.x, gy(s.x, s.z) + 2, s.z));
-      prev = s;
+    if (!stops.length) stops = [1000, 500].map((d) => ({ x: P.x + Math.sin(P.heading) * d, z: P.z + Math.cos(P.heading) * d, label: 'THE GROUND AHEAD', prio: 1 }));
+    stops = flightOrder({ x: P.x, z: P.z }, stops);
+    const gy = (x, z) => groundHeight(x, z), fx = Math.sin(P.heading), fz = Math.cos(P.heading);
+    const ty = P.y ?? gy(P.x, P.z);
+    const pts = [];
+    // the opening: just beyond the objective, looking across it toward home
+    const o = stops[0], od = Math.hypot(o.x - P.x, o.z - P.z) || 1, ox = (o.x - P.x) / od, oz = (o.z - P.z) / od;
+    pts.push(new THREE.Vector3(o.x + ox * 110, gy(o.x, o.z) + 75, o.z + oz * 110));
+    // over each stop on the way home (one close by the tank is seen from the circle round it: a
+    // point of the flight there would kink it)
+    for (const s of stops) if (s === o || Math.hypot(s.x - P.x, s.z - P.z) > ARC_R[0] + 90) pts.push(new THREE.Vector3(s.x, Math.max(gy(s.x, s.z), gy(s.x - ox * 60, s.z - oz * 60)) + 55, s.z));
+    // round our tank to behind it, coming down
+    const last = pts[pts.length - 1];
+    for (const a of homeArc(P.x, P.z, P.heading, Math.atan2(last.x - P.x, last.z - P.z))) pts.push(new THREE.Vector3(a.x, Math.max(gy(a.x, a.z), ty) + a.h, a.z));
+    // in over the commander's hatch and into his sight
+    const ce = g.player.model.crowsEye; ce.updateWorldMatrix(true, false);
+    const eye = ce.getWorldPosition(new THREE.Vector3());
+    pts.push(new THREE.Vector3(eye.x - fx * 12, eye.y + 6, eye.z - fz * 12));
+    pts.push(new THREE.Vector3(eye.x - fx * 4, eye.y + 1.6, eye.z - fz * 4));
+    pts.push(eye.clone());
+    const curve = new THREE.CatmullRomCurve3(pts, false, 'centripetal');
+    curve.arcLengthDivisions = 3000;
+    const L = curve.getLength();
+    // the clearance over the ground and the buildings, worked out once along the whole flight and
+    // smoothed, so the bird rises over a ridge or a roof in good time rather than jumping
+    const N = 400, lift = new Float32Array(N + 1), q = new THREE.Vector3();
+    for (let i = 0; i <= N; i++) {
+      const p = curve.getPointAt(i / N, q), toEnd = L * (1 - i / N);
+      if (toEnd < 30) continue; // (the last of it is down on to the turret)
+      const margin = Math.max(3, Math.min(28, Math.hypot(p.x - P.x, p.z - P.z) / 5));
+      const y0 = p.y;
+      p.y = Math.max(p.y, gy(p.x, p.z) + margin);
+      liftClear(g.world, p);
+      lift[i] = p.y - y0;
     }
-    // home: on to the circle round our tank, on the side the bird comes in from
-    const ty = (P.y ?? gy(P.x, P.z)), a0 = Math.atan2(prev.x - P.x, prev.z - P.z);
-    const orbit = orbitPlan(stops.length && Math.hypot(prev.x - P.x, prev.z - P.z) > 1 ? a0 : h + Math.PI, h);
-    pos.push(orbitPoint(orbit, 0, P.x, ty, P.z, new THREE.Vector3()));
-    look.push(new THREE.Vector3(P.x, ty + 2, P.z));
-    const lengths = [];
-    for (let i = 1; i < pos.length; i++) lengths.push(pos[i].distanceTo(pos[i - 1]));
-    const times = legTimes(lengths);
-    const Tf = times.reduce((a, b) => a + b, 0);
+    const W = 10, wide = new Float32Array(N + 1), soft = new Float32Array(N + 1);
+    for (let i = 0; i <= N; i++) { let m = 0; for (let j = Math.max(0, i - W); j <= Math.min(N, i + W); j++) m = Math.max(m, lift[j]); wide[i] = m; }
+    for (let i = 0; i <= N; i++) { let sum = 0, n = 0; for (let j = Math.max(0, i - W); j <= Math.min(N, i + W); j++) { sum += wide[j]; n++; } soft[i] = sum / n; }
+    // where along the flight each stop is passed
+    const marks = stops.map((s) => {
+      let best = 0, bd = Infinity;
+      for (let i = 0; i <= 200; i++) { const p = curve.getPointAt(i / 200, q), d = Math.hypot(p.x - s.x, p.z - s.z); if (d < bd) { bd = d; best = i / 200; } }
+      return { stop: s, at: best * L };
+    });
+    const T = flightTime(L);
     this.on = {
-      w: 0, Tf, T: Tf + orbit.T + LAND_T, times, stops, orbit, near: 0.25,
-      pos: new THREE.CatmullRomCurve3(pos, false, 'centripetal'), look, aim: look[0].clone(),
-      legs: pos.length - 1, label: '', title: (g.mission.name || '').toUpperCase(),
+      w: 0, T, L, curve, lift: soft, marks, ease: easeTable(0.22, 0.4), eye, fwd: new THREE.Vector3(fx, 0, fz),
+      start: new THREE.Vector3(o.x, gy(o.x, o.z) + 2, o.z), tank: new THREE.Vector3(P.x, ty + 2, P.z),
+      near: 0.25, bank: 0, label: '', stop: null, title: (g.mission.name || '').toUpperCase(),
       brief: (g.mission.brief || '').split('.')[0].toUpperCase(),
     };
     return true;
@@ -180,78 +210,46 @@ export class Flyover {
     g.camSnap = true;
   }
 
-  /** The camera, each frame: returns the field of view. */
-  camera(dt) {
-    const k = this.on, g = this.g, cam = g.camera;
-    k.w += dt;
-    if (k.w >= k.Tf) return this.home(dt);
-    const t = legParam(k.w, k.times);
-    const p = k.pos.getPoint(t, this.v);
-    // the eye turns early in each leg to what it's flying to, and holds on it
-    const x = t * k.legs, i = Math.min(k.legs - 1, Math.floor(x)), f = Math.min(1, (x - i) / 0.4);
-    const l = this.v2.lerpVectors(k.look[i], k.look[i + 1], f * f * (3 - 2 * f));
-    k.aim.lerp(l, Math.min(1, dt * 4));
-    // over the ground and anything on it
-    p.y = Math.max(p.y, groundHeight(p.x, p.z) + 30);
-    liftClear(g.world, p);
-    cam.position.copy(p);
-    cam.up.set(0, 1, 0);
-    cam.lookAt(k.aim);
-    // what's in view: the stop being flown to (the briefing over the first leg)
-    // (just past a stop, still that stop's name while the eye turns to the next)
-    const leg = x - i < 0.12 && i > 0 ? i - 1 : i;
-    k.label = leg === 0 && t * k.legs < 0.45 ? k.brief : leg < k.stops.length ? k.stops[leg].label : 'YOUR PLATOON';
-    k.stop = leg < k.stops.length ? k.stops[leg] : null;
-    // a bird's lean into its turns: the camera banks with the way the flight is curving
-    const ahead = k.pos.getPoint(Math.min(1, t + 0.01), this.v3), dir = Math.atan2(ahead.x - p.x, ahead.z - p.z);
-    const turn = k.dir === undefined ? 0 : Math.atan2(Math.sin(dir - k.dir), Math.cos(dir - k.dir)) / Math.max(dt, 1e-3);
-    k.dir = dir;
-    k.bank = (k.bank || 0) + (Math.max(-0.35, Math.min(0.35, -turn * 0.25)) - (k.bank || 0)) * Math.min(1, dt * 2);
-    cam.rotateZ(k.bank);
-    return 58;
+  /** Where the camera is at s m along the flight (the clearance added). */
+  at(s, out) {
+    const k = this.on, u = Math.max(0, Math.min(1, s / k.L));
+    k.curve.getPointAt(u, out);
+    const x = u * (k.lift.length - 1), i = Math.min(k.lift.length - 2, Math.floor(x));
+    out.y += k.lift[i] + (k.lift[i + 1] - k.lift[i]) * (x - i);
+    return out;
   }
 
-  /** Coming home: round our tank, closing in and coming down, then down on to the turret and
-   *  into the commander's sight. */
-  home(dt) {
-    const k = this.on, g = this.g, cam = g.camera, P = g.player, st = P.st;
-    const tank = this.v2.set(st.x, st.y + 2, st.z);
-    const fo = (k.w - k.Tf) / k.orbit.T;
-    k.label = 'YOUR PLATOON'; k.stop = null;
-    let fov = 58, lean = 0.1;
-    if (fo < 1) {
-      const p = orbitPoint(k.orbit, fo, st.x, st.y, st.z, this.v);
-      p.y = Math.max(p.y, groundHeight(p.x, p.z) + 3);
-      liftClear(g.world, p);
-      cam.position.copy(p);
-      k.aim.lerp(tank, Math.min(1, dt * 3));
-      k.near = 0.25;
-    } else {
-      // down on to the turret: from where the circle ends, in over the commander's hatch and into
-      // his sight, the eye coming round from the tank to the way it's pointing
-      const fl = Math.min(1, (k.w - k.Tf - k.orbit.T) / LAND_T);
-      const e = fl * fl * fl * (fl * (fl * 6 - 15) + 10);
-      const a = k.landFrom ||= orbitPoint(k.orbit, 1, st.x, st.y, st.z, new THREE.Vector3());
-      const eye = P.model.crowsEye.getWorldPosition(this.v3);
-      const fx = Math.sin(st.heading), fz = Math.cos(st.heading);
-      const cx = eye.x - fx * 5, cy = eye.y + 3.5, cz = eye.z - fz * 5; // (over the hatch, behind the sight)
-      const u = 1 - e;
-      cam.position.set(u * u * a.x + 2 * u * e * cx + e * e * eye.x, u * u * a.y + 2 * u * e * cy + e * e * eye.y, u * u * a.z + 2 * u * e * cz + e * e * eye.z);
-      if (fl < 0.6) liftClear(g.world, cam.position);
-      const ahead = this.v.set(eye.x + fx * 200, eye.y, eye.z + fz * 200);
-      const lk = Math.min(1, Math.max(0, (fl - 0.15) / 0.75));
-      k.aim.lerpVectors(tank, ahead, lk * lk * (3 - 2 * lk));
-      fov = 58 + (32 - 58) * Math.max(0, (fl - 0.5) / 0.5);
-      lean *= 1 - e;
-      // (the turret roof and the sight's own housing out of the picture as the eye gets there)
-      k.near = fl > 0.9 ? 0.25 + (7 - 0.25) * (fl - 0.9) / 0.1 : 0.25;
-      if (fl >= 1) { this.end(); return 32; }
-    }
+  /** The camera, each frame: returns the field of view. Everything here follows from how far along
+   *  the flight it is, so it can't jump or jitter whatever the frame rate. */
+  camera(dt) {
+    const k = this.on, g = this.g, cam = g.camera;
+    k.w += Math.min(dt, 0.1); // (a stall in loading doesn't lurch it on)
+    const f = Math.min(1, k.w / k.T), s = easeAt(k.ease, f) * k.L, R = k.L - s;
+    const p = this.at(s, this.v);
+    // the eye: at the start on the objective; then on the way ahead; turning to our tank as it
+    // comes home; and at the last, through the sight the way the tank is pointing
+    const lead = Math.max(25, Math.min(160, R * 0.6));
+    const look = s + lead <= k.L ? this.at(s + lead, this.v2) : this.v2.copy(k.eye).addScaledVector(k.fwd, s + lead - k.L);
+    look.lerp(k.start, 1 - step(s, 0, Math.min(260, k.L * 0.3)));
+    look.lerp(k.tank, step(R, 520, 160) * (1 - step(R, 40, 12)));
+    look.lerp(this.v3.copy(k.eye).addScaledVector(k.fwd, 200), step(R, 30, 2));
+    cam.position.copy(p);
     cam.up.set(0, 1, 0);
-    cam.lookAt(k.aim);
-    // (leaning in to the circle, as a bird does, and level again coming down)
-    k.bank += (lean - k.bank) * Math.min(1, dt * 1.5);
+    cam.lookAt(look);
+    // a bird's lean into its turns: from how the flight curves here, level again coming down
+    const a = this.at(Math.max(0, s - 25), this.v3), b = this.at(Math.min(k.L, s + 25), this.v4);
+    const h1 = Math.atan2(p.x - a.x, p.z - a.z), h2 = Math.atan2(b.x - p.x, b.z - p.z);
+    const turn = Math.atan2(Math.sin(h2 - h1), Math.cos(h2 - h1));
+    const want = Math.max(-0.3, Math.min(0.3, -turn * 0.9)) * (1 - step(R, 70, 20));
+    k.bank += (want - k.bank) * Math.min(1, dt * 2.5);
     cam.rotateZ(k.bank);
-    return fov;
+    // what's in view: the briefing to begin with, then each stop as it's coming up, then home
+    const next = k.marks.find((m) => m.at > s - 30);
+    k.stop = next ? next.stop : null;
+    k.label = k.w < 3.5 ? k.brief : next ? next.stop.label : 'YOUR PLATOON';
+    // (the turret roof and the sight's own housing out of the picture as the eye gets there)
+    k.near = R < 1.5 ? 0.25 + (7 - 0.25) * (1 - R / 1.5) : 0.25;
+    if (f >= 1) { this.end(); return 32; }
+    return 58 - 26 * step(R, 14, 0);
   }
 }

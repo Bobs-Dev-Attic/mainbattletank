@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { clusters, groupLabel, pickStops, legTimes, legParam, HIDDEN } from '../src/flyover.js';
+import { clusters, groupLabel, pickStops, HIDDEN, flightOrder, homeArc, easeTable, easeAt, flightTime } from '../src/flyover.js';
 
 describe('opening fly-over', () => {
   it('groups the enemy and names what each group is', () => {
@@ -22,55 +22,48 @@ describe('opening fly-over', () => {
     expect(pickStops(start, [{ x: 0, z: 300, prio: 1 }, { x: 0, z: 600, prio: 1 }, { x: 0, z: 900, prio: 1 }], 2).length).toBe(2);
   });
 
-  it('takes between 8 and 20 seconds, longer legs longer', () => {
-    const t = legTimes([200, 1600, 300]);
-    const sum = t.reduce((a, b) => a + b, 0);
-    expect(sum).toBeGreaterThanOrEqual(8 - 1e-9); expect(sum).toBeLessThanOrEqual(20 + 1e-9);
-    expect(t[1]).toBeGreaterThan(t[0]);
-    expect(legTimes(new Array(12).fill(1500)).reduce((a, b) => a + b, 0)).toBeCloseTo(20, 6);
-  });
-
-  it('runs the curve from start to end, slowing at each stop', () => {
-    const times = [2, 3, 2];
-    expect(legParam(0, times)).toBe(0);
-    expect(legParam(7, times)).toBeCloseTo(1, 6);
-    expect(legParam(2, times)).toBeCloseTo(1 / 3, 6);
-    // slower just before a stop than in the middle of a leg
-    const mid = legParam(1.05, times) - legParam(0.95, times), end = legParam(1.98, times) - legParam(1.88, times);
-    expect(end).toBeLessThan(mid);
-    // and always onward
-    let last = -1;
-    for (let w = 0; w <= 7; w += 0.05) { const t = legParam(w, times); expect(t).toBeGreaterThanOrEqual(last); last = t; }
-  });
-
   it('keeps enemy positions out of the flight', () => {
     for (const l of ['THE DUG-IN LINE', 'TRENCH LINE · MLRS', 'TANK LAAGER · APACHE', 'COMMAND POST']) expect(HIDDEN.test(l)).toBe(true);
     for (const l of ['OBJECTIVE NORTH', 'ENEMY ASSEMBLY', 'THE BRIDGE']) expect(HIDDEN.test(l)).toBe(false);
   });
 });
 
-describe('coming home round the tank', () => {
-  it('ends the circle behind the tank, at least half a turn on', async () => {
-    const { orbitPlan } = await import('../src/flyover.js');
-    for (const a0 of [0, 1, 2.5, -2, 4]) for (const h of [0, 0.7, -1.3, 3]) {
-      const o = orbitPlan(a0, h);
-      expect(o.sweep).toBeGreaterThanOrEqual(Math.PI / 2);
-      expect(o.sweep).toBeLessThan(Math.PI * 2.5 + 1e-9);
-      const end = a0 + o.sweep, want = h + Math.PI;
-      expect(Math.abs(Math.atan2(Math.sin(end - want), Math.cos(end - want)))).toBeLessThan(1e-9);
+describe('one smooth flight home', () => {
+  const home = { x: 0, z: 0 };
+  it('starts over the objective and only ever closes on the tank', () => {
+    const o = flightOrder(home, [{ x: 0, z: 400, label: 'A', prio: 2 }, { x: 0, z: 1200, label: 'OBJ', prio: 4 }, { x: 300, z: 800, label: 'B', prio: 2 }]);
+    expect(o[0].label).toBe('OBJ');
+    const d = o.map((p) => Math.hypot(p.x, p.z));
+    for (let i = 1; i < d.length; i++) expect(d[i]).toBeLessThan(d[i - 1]);
+    expect(flightOrder(home, [])).toEqual([]);
+  });
+  it('swings round the tank the shorter way, ending behind it, closing in and coming down', () => {
+    for (const h of [0, 1.2, -2.5]) for (const from of [h, h + 1, h - 2, h + Math.PI - 0.2]) {
+      const arc = homeArc(10, -5, h, from), end = arc[arc.length - 1];
+      const b = Math.atan2(end.x - 10, end.z + 5), want = h + Math.PI;
+      expect(Math.abs(Math.atan2(Math.sin(b - want), Math.cos(b - want)))).toBeLessThan(1e-9);
+      for (let i = 1; i < arc.length; i++) {
+        expect(Math.hypot(arc[i].x - 10, arc[i].z + 5)).toBeLessThanOrEqual(Math.hypot(arc[i - 1].x - 10, arc[i - 1].z + 5) + 1e-9);
+        expect(arc[i].h).toBeLessThanOrEqual(arc[i - 1].h);
+        // no step round the circle wider than about 40 degrees
+        const a1 = Math.atan2(arc[i - 1].x - 10, arc[i - 1].z + 5), a2 = Math.atan2(arc[i].x - 10, arc[i].z + 5);
+        expect(Math.abs(Math.atan2(Math.sin(a2 - a1), Math.cos(a2 - a1)))).toBeLessThan(0.75);
+      }
     }
   });
-  it('closes in and comes down as it goes', async () => {
-    const THREE = await import('three');
-    const { orbitPlan, orbitPoint } = await import('../src/flyover.js');
-    const o = orbitPlan(0.3, 1), v = new THREE.Vector3();
-    let lastR = Infinity, lastY = Infinity;
-    for (let f = 0; f <= 1.0001; f += 0.1) {
-      orbitPoint(o, f, 10, 5, -20, v);
-      const r = Math.hypot(v.x - 10, v.z + 20);
-      expect(r).toBeLessThanOrEqual(lastR + 1e-9); expect(v.y).toBeLessThanOrEqual(lastY + 1e-9);
-      lastR = r; lastY = v.y;
-    }
-    expect(lastR).toBeCloseTo(16); expect(lastY).toBeCloseTo(11);
+  it('gathers speed and eases off with no jolt: always onward, slow at both ends', () => {
+    const t = easeTable(0.14, 0.32);
+    expect(easeAt(t, 0)).toBe(0); expect(easeAt(t, 1)).toBeCloseTo(1, 6);
+    let last = -1, top = 0;
+    const v = [];
+    for (let f = 0; f <= 1.0001; f += 0.005) { const s = easeAt(t, f); expect(s).toBeGreaterThanOrEqual(last); if (last >= 0) v.push(s - last); last = s; }
+    for (const x of v) top = Math.max(top, x);
+    expect(v[0]).toBeLessThan(top * 0.1); expect(v[v.length - 1]).toBeLessThan(top * 0.1);
+    // the speed changes gradually from step to step (no sudden surge or stall)
+    for (let i = 1; i < v.length; i++) expect(Math.abs(v[i] - v[i - 1])).toBeLessThan(top * 0.08);
+  });
+  it('takes longer for a longer flight, within bounds', () => {
+    expect(flightTime(3000)).toBeGreaterThan(flightTime(800));
+    expect(flightTime(10)).toBe(14); expect(flightTime(1e6)).toBe(30);
   });
 });
