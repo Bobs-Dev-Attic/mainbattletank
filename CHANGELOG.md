@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.118.1
+**A smoother opening flyover.** The bird's-eye shot before each mission is now one continuous
+flight, as if the camera flies from the objective back to your tank:
+- It opens just beyond the objective, looking across it toward home, then flies back over
+  everything else worth seeing on the way.
+- It swings round your tank, coming down, and settles behind the commander's hatch and into his
+  sight.
+- It's a single curve flown at a speed that builds and eases off gently, so there are no stops,
+  surges or sudden turns between sights. The view turns with the flight, and the camera banks
+  gently into its turns.
+- It rises over hills and rooftops in good time instead of popping up, and a slow frame no longer
+  makes it lurch.
+
 ## 0.118.0
 **Birds of prey and insects.**
 - **Birds of prey** soar over open country by day: a pair of buzzards over the Balkan hills,
