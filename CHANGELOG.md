@@ -1,5 +1,25 @@
 # Changelog
 
+## 0.123.0
+**Resupply by air.**
+- New **RESUP** button (commander, or the U key): call HAULER 2-6, a CH-47 Chinook, for a load
+  of main gun rounds. It flies in low from behind your lines, slows to a hover over open ground
+  behind the tank, lowers a pallet of ammunition crates on four strops in a storm of rotor wash,
+  lets it go and heads home.
+- Then your crew do the work. The loader and the gunner climb down, run to the pallet, crack the
+  crates open and carry the rounds back three or four at a time, handing them up into the turret
+  bustle one by one until the racks are full. The machine guns are topped up last.
+- While they're out nobody can load the main gun, so pick a quiet moment. Drive off and they
+  drop everything and climb back aboard with whatever they've stowed.
+- The loader warns you when main gun rounds run low. HAULER needs a couple of minutes to turn
+  round between deliveries, and the button shows how long.
+- New radio and crew lines for all of it (shown on screen until they're recorded), and new
+  stand-in sounds for the Chinook, the cargo hook, the crates and the rounds going into the rack.
+- The **minimap** now sits to the right of the joystick instead of above it (a little smaller on
+  narrow screens, lifted clear of the driver buttons).
+- The **SMOKE**, **SCREEN** and **FLARE** buttons no longer overlap the other commander buttons:
+  they each have their own place now, and SMOKE slims down on short screens to fit under THERMAL.
+
 ## 0.122.1
 **Real recordings for 58 more sounds, five takes each.**
 - Wildlife: crickets, cicadas, meadow insects and bugs buzzing past, frogs and the plop of one

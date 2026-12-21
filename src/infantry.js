@@ -249,6 +249,8 @@ export function poseFor(state, o, out) {
       set(LOW_READY);
   }
   if (o.unarmed) unarmed(state, out, ph, t);
+  // rounds carried in both arms, across the chest (a crewman bringing up a resupply)
+  if (o.carry && !LYING_STATES.has(state)) { out[K.uaLX] = -0.75; out[K.uaRX] = -0.75; out[K.uaLZ] = 0.22; out[K.uaRZ] = -0.22; out[K.faLX] = -1.25; out[K.faRX] = -1.25; out[K.spX] = Math.max(out[K.spX], -0.08) - 0.05; }
   if (o.elder && !LYING_STATES.has(state)) { out[K.spX] += 0.28; out[K.hdX] -= 0.22; out[K.thLX] -= 0.05; out[K.thRX] -= 0.05; out[K.shLX] += 0.12; out[K.shRX] += 0.12; } // an old stoop
   return out;
 }
@@ -1714,7 +1716,7 @@ export class Soldier {
   // ---- the figure ---------------------------------------------------------------------------------
 
   animate(dt) {
-    const o = { ph: this.ph, t: this.t, throwP: this.throwP, aim: this.aimPitch, rpg: this.rpg, seed: this.seed, lie: this.lie, dead: !this.alive, wave: this.calling > 0, unarmed: this.civ || this.surrendered, elder: this.persona && this.persona.age === 'elder' };
+    const o = { ph: this.ph, t: this.t, throwP: this.throwP, aim: this.aimPitch, rpg: this.rpg, seed: this.seed, lie: this.lie, dead: !this.alive, wave: this.calling > 0, unarmed: this.civ || this.surrendered, carry: !!this.carry, elder: this.persona && this.persona.age === 'elder' };
     poseFor(this.state, o, this.goal);
     this.blend = Math.min(1, this.blend + dt / this.blendDur);
     const w = this.curve ? this.blend * this.blend : smooth(this.blend);

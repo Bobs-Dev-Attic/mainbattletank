@@ -47,6 +47,7 @@ import { Fauna } from './fauna.js';
 import { Raptors } from './raptors.js';
 import { Frogs, Snakes, Critters } from './herps.js';
 import { NightWings } from './nightwings.js';
+import { Resupply } from './resupply.js';
 import { insectBed, insectQuiet, bugWeather, INSECTS } from './wildsound.js';
 import { knockOff, tidy } from './breakage.js';
 import { WEATHER } from './theatres.js';
@@ -127,6 +128,7 @@ export class Game {
     this.thrown = new Thrown(this);
     this.bailouts = new Bailouts(this);
     this.casevac = new Casevac(this);
+    this.resupply = new Resupply(this);
     this.scav = new Scavengers(this);
     this.phys = world.phys = physicsReady() ? new Physics(world.scene, settings().quality) : null;
     if (this.phys) this.phys.host = this;
@@ -233,7 +235,7 @@ export class Game {
     this.town.clear();
     this.fauna.clear();
     this.raptors.clear();
-    this.snakes.clear(); this.frogs.reset(); this.critters.clear(); this.nightwings.clear();
+    this.snakes.clear(); this.frogs.reset(); this.critters.clear(); this.nightwings.clear(); this.resupply?.clear();
     this.depots = [];
     this.recon.clear();
     this.ice.clear();
@@ -576,7 +578,7 @@ export class Game {
     }
     this.fauna.reset();
     this.raptors.reset();
-    this.snakes.reset(); this.frogs.reset(); this.critters.reset(); this.nightwings.reset();
+    this.snakes.reset(); this.frogs.reset(); this.critters.reset(); this.nightwings.reset(); this.resupply.reset();
     this.traffic.reset(Math.ceil((this.mission.traffic ?? this.world.T.traffic ?? 0) * 1.6));
     if (!this.player) throw new Error('mission made no player');
     this.strays();
@@ -828,6 +830,7 @@ export class Game {
     this.thrown.update(dt);
     this.bailouts.update(dt);
     this.casevac.update(dt);
+    this.resupply.update(dt);
     this.scav.update(dt);
     this.lay(dt);
     if (this.phys) this.phys.update(dt, this.units);
@@ -859,7 +862,7 @@ export class Game {
     this.updateTossed(dt);
     this.bigbreak.update(dt);
     // the loader
-    if (c.loadT > 0 && P.alive) {
+    if (c.loadT > 0 && P.alive && !this.resupply.crewOut) { // (no loading with the loader out fetching rounds)
       c.loadT -= dt;
       if (c.loadT <= 0) {
         c.loaded = c.next; c.stock[c.next]--; c.loadT = 0;
@@ -951,6 +954,7 @@ export class Game {
       case 'flare': this.flares.call(); break;
       case 'smoke': this.smoke.call(); break;
       case 'air': this.support.pick(); play('ui_click', { vol: 0.4 }); break;
+      case 'resupply': this.resupply.call(); break;
       case 'drv:fwd': this.driverStep(1); break;
       case 'drv:stop': c.drv = 'stop'; this.voice('vo_driver_stop'); break;
       case 'drv:back': this.driverStep(-1); break;

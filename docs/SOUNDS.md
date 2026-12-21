@@ -4,7 +4,7 @@ Every sound in the game is synthesized as a placeholder until a recording replac
 one, put a file named after its id in `public/sfx/`: `main_gun.mp3` (or `.ogg`, `.wav`, `.flac`,
 `.m4a`). For variety, give several takes as `main_gun_01.mp3`, `main_gun_02.mp3`…: each time the
 sound plays, one is picked at random. Rebuild (or restart `npm run dev`) and the game uses them;
-the menu says how many of the 773 sounds are recordings.
+the menu says how many of the 792 sounds are recordings.
 
 Making them in ComfyUI: the prompts below are starting points for a text-to-audio model (Stable
 Audio Open, for instance). Tips:
@@ -407,6 +407,25 @@ is still what plays for the old use, but the new weapon only sounds like it unti
 | `dust_devil` | 0.38.1 | nothing | ✅ recorded |
 | `barrier_hit` | 0.38.1 | `crush` | ✅ recorded |
 | `repair_work` | 0.38.1 | nothing | ✅ recorded |
+| `vo_resupply_part` | 0.123.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_resupply_done` | 0.123.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_resupply_abort` | 0.123.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_resupply_stow` | 0.123.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_resupply_go` | 0.123.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_resupply_full` | 0.123.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_resupply_low` | 0.123.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_resupply_nodz` | 0.123.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_resupply_wait` | 0.123.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_resupply_release` | 0.123.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_resupply_final` | 0.123.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_resupply_eta` | 0.123.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_resupply_request` | 0.123.0 | nothing (silent, the words show on screen) | needs a recording |
+| `hatch_close` | 0.123.0 | nothing | needs a recording |
+| `shell_stow` | 0.123.0 | nothing | needs a recording |
+| `ammo_crate` | 0.123.0 | nothing | needs a recording |
+| `sling_release` | 0.123.0 | nothing | needs a recording |
+| `winch` | 0.123.0 | nothing | needs a recording |
+| `chinook_rotor` | 0.123.0 | nothing | needs a recording |
 | `owl_screech` | 0.121.0 | nothing | needs a recording |
 | `eagle_owl_hoot` | 0.121.0 | nothing | needs a recording |
 | `owl_hoot` | 0.121.0 | nothing | needs a recording |
@@ -948,6 +967,25 @@ is still what plays for the old use, but the new weapon only sounds like it unti
 | `owl_hoot` | one-shot | 3 s | placeholder | a tawny owl hooting from woods at night, a long wavering hoo-hoo-hooooo, about 100 metres away, quiet night, outdoors |
 | `eagle_owl_hoot` | one-shot | 2.5 s | placeholder | an eagle owl calling from rocky hills at night, a deep booming two-note ooh-hu, about 150 metres away, quiet night, outdoors |
 | `owl_screech` | one-shot | 2 s | placeholder | a barn owl screeching at night, a long harsh hissing shriek, about 80 metres away, quiet warm night, outdoors |
+| `chinook_rotor` | one-shot | 4 s | placeholder | a CH-47 Chinook twin-rotor helicopter flying low nearby: a deep heavy double thudding of two big rotors beating slightly out of step, a turbine whine, rotor wash, outdoors, seamless loop |
+| `winch` | one-shot | 3 s | placeholder | a helicopter cargo hook and sling taking up the weight of a load: a creak of straps tightening, a metallic clunk and strain, heard under heavy rotor noise, outdoors |
+| `sling_release` | one-shot | 1.5 s | placeholder | a helicopter cargo hook releasing a sling load: a sharp metallic clack of the hook opening and the slap of heavy straps falling onto wooden crates, outdoors |
+| `ammo_crate` | one-shot | 1.5 s | placeholder | a soldier cracking open a wooden ammunition crate: the snap of a metal band being cut, latches flipped, a heavy hinged lid thrown back, close, outdoors |
+| `shell_stow` | one-shot | 1.2 s | placeholder | a 120mm tank round in its fibre tube handed up and slid into a steel ammunition rack in a tank turret: a hollow scrape and a solid metallic clunk as it seats, close, outdoors |
+| `hatch_close` | one-shot | 1 s | placeholder | a heavy steel tank hatch pulled shut from inside: a hinge creak and a solid ringing clang, the latch thrown, outdoors, close |
+| `vo_resupply_request` | voice | 4 s | placeholder | male US Army tank commander on military radio, the tank engine idling behind him, urgent but controlled: "Hauler, Sabre Six. Request emergency resupply, class five, main gun, at my position.", radio filter |
+| `vo_resupply_eta` | voice | 4 s | placeholder | US Army CH-47 Chinook pilot on military radio, calm, heavy twin-rotor noise behind him: "Roger, Sabre Six. Wheels up with a full load. E.T.A. under a minute. Pop smoke if you need to.", radio filter |
+| `vo_resupply_final` | voice | 3 s | placeholder | US Army CH-47 Chinook pilot on military radio, calm, heavy twin-rotor noise behind him: loud: "Hauler Two-Six, short final with your load. Keep your heads down.", radio filter |
+| `vo_resupply_release` | voice | 4 s | placeholder | US Army CH-47 Chinook pilot on military radio, calm, heavy twin-rotor noise behind him: "Load is on the deck. Releasing. Hauler is R.T.B. Good hunting, Sabre.", radio filter |
+| `vo_resupply_wait` | voice | 3 s | placeholder | US Army CH-47 Chinook pilot on military radio, calm, heavy twin-rotor noise behind him: "Negative, Sabre. Hauler is turning around for another lift. Wait one.", radio filter |
+| `vo_resupply_nodz` | voice | 3.5 s | placeholder | US Army CH-47 Chinook pilot on military radio, calm, heavy twin-rotor noise behind him: "Sabre, no safe drop zone at your position. Move to open ground.", radio filter |
+| `vo_resupply_low` | voice | 3.5 s | placeholder | male US Army tank loader over the intercom, a little worried: "Main gun rounds running low, sir. Call Hauler for a resupply." |
+| `vo_resupply_full` | voice | 2 s | placeholder | male US Army tank loader over the intercom, matter-of-fact: "We're fully stowed, sir. No need." |
+| `vo_resupply_go` | voice | 2.5 s | placeholder | male US Army tank commander over the intercom, brisk: "Loader, gunner, go get it. Make it quick." |
+| `vo_resupply_stow` | voice | 3 s | placeholder | male US Army tank loader outdoors beside the tank, a helicopter fading away behind, a little out of breath: "Going in the ready rack. Keep 'em coming!" |
+| `vo_resupply_abort` | voice | 2 s | placeholder | male US Army tank loader outdoors, shouting, alarmed, the tank engine revving: "Tank's moving! Mounting up!" |
+| `vo_resupply_done` | voice | 4 s | placeholder | male US Army tank commander over the intercom, satisfied: "Resupply complete. All rounds stowed, machine guns topped up. Crew up, let's go." |
+| `vo_resupply_part` | voice | 2.5 s | placeholder | male US Army tank commander over the intercom, terse: "That's all we could get. It'll have to do." |
 | `repair_work` | one-shot | 2 s | ✅ repair_work_01.mp3, repair_work_02.mp3, repair_work_03.mp3, repair_work_04.mp3, repair_work_05.mp3 | two soldiers repairing a tank in the field: a hammer ringing on steel, a wrench ratcheting, a short burst of cutting torch hiss, grunts of effort, outdoors |
 | `barrier_hit` | one-shot | 1.5 s | ✅ barrier_hit_01.mp3, barrier_hit_02.mp3, barrier_hit_03.mp3, barrier_hit_04.mp3, barrier_hit_05.mp3 | a heavy tank running into a concrete anti-tank barrier: a deep dull concrete thud, steel hull groan, a scrape and a shower of gravel, close |
 | `dust_devil` | one-shot | 8 s | ✅ dust_devil_01.mp3, dust_devil_02.mp3, dust_devil_03.mp3, dust_devil_04.mp3, dust_devil_05.mp3 | a dust devil passing in a desert: a rising and falling hollow whirl of wind with hissing sand and the rattle of small debris, outdoors, no voices |
