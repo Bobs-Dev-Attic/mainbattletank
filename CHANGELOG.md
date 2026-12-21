@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.119.0
+**Frogs and snakes.**
+- **Frogs** croak along the Balkan river, its lakes and streams: a full chorus on warm nights, a
+  few by day, and more when it rains. Get nearer the water and you hear them louder. Drive down to
+  the bank and they fall silent, with a plop or two as they jump in, then slowly start up again.
+  Gunfire hushes them too. None in the cold or the snow.
+- **Snakes** lie basking in the open ground in warm weather: an adder in the Balkan grass, a cobra
+  in the Afghan hills, a saw-scaled viper in the desert, a puff adder in the scrub round Mogadishu.
+  Come close and they hiss a warning (the cobra rears with its hood spread; the viper rasps its
+  coils), then slither off into cover. A tank that runs one over crushes it. They stay in out of
+  the rain and the cold, and come out at night only when it's hot.
+
 ## 0.118.1
 **A smoother opening flyover.** The bird's-eye shot before each mission is now one continuous
 flight, as if the camera flies from the objective back to your tank:
