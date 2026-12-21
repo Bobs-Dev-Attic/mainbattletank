@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.129.2
+**Real recordings for the horses and camels.**
+- Horses: the neigh, the soft nicker, the snort and blow, the jingle of harness, the scream of a
+  frightened horse, and a dying one.
+- Camels: the grumble, chewing the cud, the snort, the bellow when alarmed, and the drum of a
+  running camel.
+- Five takes of each, 55 recordings in all.
+
 ## 0.129.1
 **Real voices for the Ukraine · NATO campaign's radio.**
 - The Ukrainian commander's calls in Through the Belt and The Tree Line are recorded: through the

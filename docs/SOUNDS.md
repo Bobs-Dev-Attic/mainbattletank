@@ -842,17 +842,17 @@ is still what plays for the old use, but the new weapon only sounds like it unti
 | `crow_squabble` | 0.124.0 | nothing | ✅ recorded |
 | `crow_flock` | 0.124.0 | nothing | ✅ recorded |
 | `crow_alarm` | 0.124.0 | nothing | ✅ recorded |
-| `camel_run` | 0.125.0 | nothing | needs a recording |
-| `camel_bellow` | 0.125.0 | nothing | needs a recording |
-| `camel_snort` | 0.125.0 | nothing | needs a recording |
-| `camel_chew` | 0.125.0 | nothing | needs a recording |
-| `camel_grumble` | 0.125.0 | nothing | needs a recording |
-| `horse_dying` | 0.125.0 | nothing | needs a recording |
-| `horse_scream` | 0.125.0 | nothing | needs a recording |
-| `horse_harness` | 0.125.0 | nothing | needs a recording |
-| `horse_blow` | 0.125.0 | nothing | needs a recording |
-| `horse_nicker` | 0.125.0 | nothing | needs a recording |
-| `horse_neigh` | 0.125.0 | nothing | needs a recording |
+| `camel_run` | 0.125.0 | nothing | ✅ recorded |
+| `camel_bellow` | 0.125.0 | nothing | ✅ recorded |
+| `camel_snort` | 0.125.0 | nothing | ✅ recorded |
+| `camel_chew` | 0.125.0 | nothing | ✅ recorded |
+| `camel_grumble` | 0.125.0 | nothing | ✅ recorded |
+| `horse_dying` | 0.125.0 | nothing | ✅ recorded |
+| `horse_scream` | 0.125.0 | nothing | ✅ recorded |
+| `horse_harness` | 0.125.0 | nothing | ✅ recorded |
+| `horse_blow` | 0.125.0 | nothing | ✅ recorded |
+| `horse_nicker` | 0.125.0 | nothing | ✅ recorded |
+| `horse_neigh` | 0.125.0 | nothing | ✅ recorded |
 | `owl_screech` | 0.121.0 | nothing | ✅ recorded |
 | `eagle_owl_hoot` | 0.121.0 | nothing | ✅ recorded |
 | `owl_hoot` | 0.121.0 | nothing | ✅ recorded |
@@ -1394,17 +1394,17 @@ is still what plays for the old use, but the new weapon only sounds like it unti
 | `owl_hoot` | one-shot | 3 s | ✅ owl_hoot_01.mp3, owl_hoot_02.mp3, owl_hoot_03.mp3, owl_hoot_04.mp3, owl_hoot_05.mp3 | a tawny owl hooting from woods at night, a long wavering hoo-hoo-hooooo, about 100 metres away, quiet night, outdoors |
 | `eagle_owl_hoot` | one-shot | 2.5 s | ✅ eagle_owl_hoot_01.mp3, eagle_owl_hoot_02.mp3, eagle_owl_hoot_03.mp3, eagle_owl_hoot_04.mp3, eagle_owl_hoot_05.mp3 | an eagle owl calling from rocky hills at night, a deep booming two-note ooh-hu, about 150 metres away, quiet night, outdoors |
 | `owl_screech` | one-shot | 2 s | ✅ owl_screech_01.mp3, owl_screech_02.mp3, owl_screech_03.mp3, owl_screech_04.mp3, owl_screech_05.mp3 | a barn owl screeching at night, a long harsh hissing shriek, about 80 metres away, quiet warm night, outdoors |
-| `horse_neigh` | one-shot | 2 s | placeholder | a horse neighing, a loud ringing whinny that rises and falls and carries across open fields, outdoors, about 30 metres away |
-| `horse_nicker` | one-shot | 1.2 s | placeholder | a horse giving a soft low nicker, a quiet fluttering rumble in its throat, very close, outdoors, calm |
-| `horse_blow` | one-shot | 1.2 s | placeholder | a horse blowing out through its lips, a long loose fluttering snort, relaxed, close, outdoors |
-| `horse_harness` | one-shot | 1.5 s | placeholder | a cart horse shaking its head in harness: a jingle of buckles and chains, the creak of leather straps, a hoof stamping on a dirt road, close, outdoors |
-| `horse_scream` | one-shot | 2 s | placeholder | a frightened horse screaming, a shrill panicked whinny, hooves scrabbling and a harness jangling as it rears and plunges, outdoors |
-| `horse_dying` | one-shot | 2.5 s | placeholder | a wounded horse crying out in pain, a harsh high squeal breaking into a groan, a heavy fall and a harness clattering, outdoors, not gory |
-| `camel_grumble` | one-shot | 2 s | placeholder | a camel grumbling and gurgling to itself while it grazes, a low bubbling rumble and a few grunts, close, desert, outdoors |
-| `camel_chew` | one-shot | 2.5 s | placeholder | a camel chewing its cud, slow steady wet grinding and soft lip smacks, very close, quiet, desert |
-| `camel_snort` | one-shot | 1 s | placeholder | a camel lifting its head and snorting in alarm, a sharp blast of air through its nostrils and a short grunt, close, desert, outdoors |
-| `camel_bellow` | one-shot | 2.5 s | placeholder | an alarmed camel bellowing as it lurches up and runs off, a loud deep roaring groan with a gurgle, outdoors, desert, about 20 metres away |
-| `camel_run` | one-shot | 3 s | placeholder | a few camels running away across soft sand: muffled heavy padded footfalls in a loping rhythm, sand thrown up, no hooves, no voices, outdoors |
+| `horse_neigh` | one-shot | 2 s | ✅ horse_neigh_01.mp3, horse_neigh_02.mp3, horse_neigh_03.mp3, horse_neigh_04.mp3, horse_neigh_05.mp3 | a horse neighing, a loud ringing whinny that rises and falls and carries across open fields, outdoors, about 30 metres away |
+| `horse_nicker` | one-shot | 1.2 s | ✅ horse_nicker_01.mp3, horse_nicker_02.mp3, horse_nicker_03.mp3, horse_nicker_04.mp3, horse_nicker_05.mp3 | a horse giving a soft low nicker, a quiet fluttering rumble in its throat, very close, outdoors, calm |
+| `horse_blow` | one-shot | 1.2 s | ✅ horse_blow_01.mp3, horse_blow_02.mp3, horse_blow_03.mp3, horse_blow_04.mp3, horse_blow_05.mp3 | a horse blowing out through its lips, a long loose fluttering snort, relaxed, close, outdoors |
+| `horse_harness` | one-shot | 1.5 s | ✅ horse_harness_01.mp3, horse_harness_02.mp3, horse_harness_03.mp3, horse_harness_04.mp3, horse_harness_05.mp3 | a cart horse shaking its head in harness: a jingle of buckles and chains, the creak of leather straps, a hoof stamping on a dirt road, close, outdoors |
+| `horse_scream` | one-shot | 2 s | ✅ horse_scream_01.mp3, horse_scream_02.mp3, horse_scream_03.mp3, horse_scream_04.mp3, horse_scream_05.mp3 | a frightened horse screaming, a shrill panicked whinny, hooves scrabbling and a harness jangling as it rears and plunges, outdoors |
+| `horse_dying` | one-shot | 2.5 s | ✅ horse_dying_01.mp3, horse_dying_02.mp3, horse_dying_03.mp3, horse_dying_04.mp3, horse_dying_05.mp3 | a wounded horse crying out in pain, a harsh high squeal breaking into a groan, a heavy fall and a harness clattering, outdoors, not gory |
+| `camel_grumble` | one-shot | 2 s | ✅ camel_grumble_01.mp3, camel_grumble_02.mp3, camel_grumble_03.mp3, camel_grumble_04.mp3, camel_grumble_05.mp3 | a camel grumbling and gurgling to itself while it grazes, a low bubbling rumble and a few grunts, close, desert, outdoors |
+| `camel_chew` | one-shot | 2.5 s | ✅ camel_chew_01.mp3, camel_chew_02.mp3, camel_chew_03.mp3, camel_chew_04.mp3, camel_chew_05.mp3 | a camel chewing its cud, slow steady wet grinding and soft lip smacks, very close, quiet, desert |
+| `camel_snort` | one-shot | 1 s | ✅ camel_snort_01.mp3, camel_snort_02.mp3, camel_snort_03.mp3, camel_snort_04.mp3, camel_snort_05.mp3 | a camel lifting its head and snorting in alarm, a sharp blast of air through its nostrils and a short grunt, close, desert, outdoors |
+| `camel_bellow` | one-shot | 2.5 s | ✅ camel_bellow_01.mp3, camel_bellow_02.mp3, camel_bellow_03.mp3, camel_bellow_04.mp3, camel_bellow_05.mp3 | an alarmed camel bellowing as it lurches up and runs off, a loud deep roaring groan with a gurgle, outdoors, desert, about 20 metres away |
+| `camel_run` | one-shot | 3 s | ✅ camel_run_01.mp3, camel_run_02.mp3, camel_run_03.mp3, camel_run_04.mp3, camel_run_05.mp3 | a few camels running away across soft sand: muffled heavy padded footfalls in a loping rhythm, sand thrown up, no hooves, no voices, outdoors |
 | `crow_alarm` | one-shot | 1.5 s | ✅ crow_alarm_01.mp3, crow_alarm_02.mp3, crow_alarm_03.mp3, crow_alarm_04.mp3, crow_alarm_05.mp3 | several carrion crows bursting up off the ground in alarm, a rapid volley of harsh cawing and a clatter of wingbeats, close, outdoors |
 | `crow_flock` | one-shot | 4 s | ✅ crow_flock_01.mp3, crow_flock_02.mp3, crow_flock_03.mp3, crow_flock_04.mp3, crow_flock_05.mp3 | a small flock of crows wheeling overhead, cawing back and forth to each other, harsh calls fading in and out, some distance away, outdoors, countryside |
 | `crow_squabble` | one-shot | 1.5 s | ✅ crow_squabble_01.mp3, crow_squabble_02.mp3, crow_squabble_03.mp3, crow_squabble_04.mp3, crow_squabble_05.mp3 | two crows squabbling on the ground, rattling croaks and a harsh caw, a quick flurry of wings and a hop, close, outdoors |
