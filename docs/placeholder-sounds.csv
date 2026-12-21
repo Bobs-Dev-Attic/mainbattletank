@@ -52,3 +52,8 @@ frog_plop,one-shot,0.5,"a frog jumping into a pond, a small plop and splash, clo
 snake_hiss,one-shot,1.4,"a snake hissing a warning, a long sharp breathy hiss, close, outdoors, quiet background"
 viper_rasp,one-shot,1.5,"a saw-scaled viper rubbing its coils together in warning, a dry sizzling rasp like frying fat, desert sand, close, outdoors"
 snake_slither,one-shot,1.4,"a snake slithering away fast through dry grass and sand, a soft rustling hiss of scales, close, outdoors"
+lizard_scurry,one-shot,0.8,"a lizard skittering away fast over dry sand, stones and dead leaves, quick tiny scratching patter, close, outdoors"
+lizard_hiss,one-shot,1.2,"a large desert spiny-tailed lizard hissing and lashing its tail against the sand in warning, a breathy hiss and a dry thwack, close, outdoors"
+gecko_chirp,one-shot,1.2,"a house gecko chirping on a wall at night, a quick series of sharp clicking chik-chik-chik calls, quiet warm night, outdoors"
+scorpion_hiss,one-shot,0.8,"a scorpion stridulating in warning, a faint dry rasping hiss, very close, quiet desert night"
+scorpion_scuttle,one-shot,1,"a scorpion scuttling over sand and small stones, faint rapid clicking of tiny legs, very close, quiet background"

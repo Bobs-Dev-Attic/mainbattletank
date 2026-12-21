@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.120.0
+**Lizards and scorpions.**
+- **Lizards** bask on the warm ground by day: a green lizard in the Balkans, a rock agama in the
+  Afghan hills, a big spiny-tailed lizard in the desert, and a red-headed agama round Mogadishu.
+  The agamas bob their heads in push-ups. Step close or drive near and they skitter off in quick
+  spurts. The desert lizard hisses and lashes its tail first if you corner it.
+- **Geckos** chirp from the walls of the towns and villages on warm nights.
+- **Scorpions** come out on the sand and stones after dark (a few by day) in the desert,
+  Afghanistan and Somalia. Come too close on foot and one raises its sting, spreads its claws
+  and rasps, then scuttles away.
+- They're small, so you mostly hear them close by, out of the hatch or on foot. A tank that runs
+  over one crushes it. None in the cold or the rain.
+
 ## 0.119.0
 **Frogs and snakes.**
 - **Frogs** croak along the Balkan river, its lakes and streams: a full chorus on warm nights, a

@@ -150,6 +150,11 @@ function makeSynth() {
   synth.viper_rasp = render(1.5, (t) => noise() * 0.35 * (0.4 + 0.6 * Math.max(0, Math.sin(TAU * 14 * t))) * Math.min(1, t * 8, (1.5 - t) * 4));
   a = 0;
   synth.snake_slither = render(1.4, (t) => { a = a * 0.7 + noise() * 0.3; return a * 0.3 * (0.6 + 0.4 * Math.sin(TAU * 3 * t)) * Math.sin(Math.PI * t / 1.4); });
+  synth.lizard_scurry = render(0.8, (t) => { let v = 0; for (let k = 0; k < 12; k++) { const u = t - k * 0.05 - (k % 3) * 0.012; if (u > 0) v += noise() * 0.35 * Math.exp(-u * 160); } return v * (t < 0.65 ? 1 : (0.8 - t) / 0.15); });
+  synth.lizard_hiss = render(1.2, (t) => noise() * 0.35 * Math.min(1, t * 12) * Math.max(0, 1 - t / 0.9) + (t > 0.5 ? noise() * 0.5 * Math.exp(-(t - 0.5) * 60) : 0));
+  synth.gecko_chirp = render(1.2, (t) => { let v = 0; for (let k = 0; k < 6; k++) { const u = t - k * 0.13; if (u > 0 && u < 0.03) v += Math.sin(TAU * 3200 * u) * 0.3 * Math.sin(Math.PI * u / 0.03); } return v; });
+  synth.scorpion_hiss = render(0.8, (t) => noise() * 0.25 * (0.5 + 0.5 * Math.sign(Math.sin(TAU * 40 * t))) * Math.sin(Math.PI * t / 0.8));
+  synth.scorpion_scuttle = render(1, (t) => { let v = 0; for (let k = 0; k < 20; k++) { const u = t - k * 0.045; if (u > 0) v += noise() * 0.2 * Math.exp(-u * 300); } return v; });
   synth.turret_traverse = render(L, (t) => Math.sin(TAU * cyc(410) * t) * 0.18 + Math.sin(TAU * cyc(820) * t) * 0.08 + Math.sin(TAU * cyc(1230) * t) * 0.04 + noise() * 0.05);
   a = 0;
   synth.interior_hum = render(L, (t) => { a = a * 0.97 + noise() * 0.03; return Math.sin(TAU * 120 * t) * 0.12 + Math.sin(TAU * 240 * t) * 0.05 + a * 1.4; });
