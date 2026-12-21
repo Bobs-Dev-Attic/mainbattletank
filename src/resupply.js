@@ -170,7 +170,7 @@ export class Resupply {
       play('hatch_open', { at: { x: st.x, y: st.y + 2.4, z: st.z }, ref: 6, vol: 0.6 });
       this.men.push({ s, side, task: 'toPallet', t: i * 1.2, carry: 0, kind: null, shell: null });
     });
-    this.cracked = false;
+    this.cracked = false; this.taken = 0; this.tossed = 0; this.doorUp = false; this.latchT = 0;
   }
 
   /** Where a man stands to hand rounds up into the bustle: at the back of the tank, his side. */
@@ -215,7 +215,12 @@ export class Resupply {
     // the tank's driven off: drop it all and mount up
     const moved = Math.hypot(st.x - this.job.at.x, st.z - this.job.at.z) > RESUPPLY.leave;
     this.lidOpen += ((this.lidWant > 0 ? 1 : 0) - this.lidOpen) * Math.min(1, dt * 4);
+    const doorAt = { x: st.x - Math.sin(st.heading + (st.turretYaw || 0)) * 2.4, y: st.y + 2.4, z: st.z - Math.cos(st.heading + (st.turretYaw || 0)) * 2.4 };
+    if (this.lidWant > 0 && !this.doorUp) { this.doorUp = true; play('bustle_open', { at: doorAt, ref: 6, vol: 0.7 }); }
     this.lidWant = Math.max(0, this.lidWant - dt);
+    if (this.lidWant <= 0 && this.doorUp) { this.doorUp = false; play('bustle_shut', { at: doorAt, ref: 6, vol: 0.7 }); }
+    // the rack latch a moment after each round slides home
+    if (this.latchT > 0 && (this.latchT -= dt) <= 0) play('rack_latch', { at: doorAt, ref: 5, vol: 0.6, rate: 0.95 + rnd() * 0.1 });
     if (this.lid) this.lid.rotation.x = -this.lidOpen * 1.4;
     let left = 0;
     for (const m of this.men) {
@@ -238,6 +243,7 @@ export class Resupply {
           this.go(s, p);
           if (d(p) < 1.3) {
             m.task = 'pick'; m.t = 1.4;
+            if (this.cracked) play('crate_latch', { at: { x: s.x, y: s.y + 0.5, z: s.z }, ref: 6, vol: 0.6, rate: 0.9 + rnd() * 0.2 });
             s.heading = Math.atan2(this.job.dz.x - s.x, this.job.dz.z - s.z);
             if (!this.cracked) { this.cracked = true; play('ammo_crate', { at: { x: this.job.dz.x, y: groundHeight(this.job.dz.x, this.job.dz.z) + 0.5, z: this.job.dz.z }, ref: 10, vol: 0.8 }); if (this.load) this.load.open(); }
           }
@@ -248,13 +254,22 @@ export class Resupply {
           if (!kind || need <= 0) { m.task = 'mount'; break; }
           m.kind = kind; m.carry = Math.min(need, RESUPPLY.perTrip[0] + Math.floor(rnd() * (RESUPPLY.perTrip[1] - RESUPPLY.perTrip[0] + 1)));
           this.holdShell(m);
+          const at = { x: s.x, y: s.y + 0.8, z: s.z };
+          play('shell_tube', { at, ref: 6, vol: 0.6, rate: 0.9 + rnd() * 0.2 });
+          play('loader_grunt', { at, ref: 5, vol: 0.5, rate: (m.side > 0 ? 0.92 : 1.05) + rnd() * 0.08 });
+          // every crate's worth gone, the empty one goes on the pile
+          this.taken = (this.taken || 0) + m.carry;
+          if (Math.floor(this.taken / 6) > (this.tossed || 0)) { this.tossed = Math.floor(this.taken / 6); play('crate_toss', { at: { x: this.job.dz.x, y: groundHeight(this.job.dz.x, this.job.dz.z) + 0.4, z: this.job.dz.z }, ref: 8, vol: 0.6, rate: 0.9 + rnd() * 0.2 }); }
           m.task = 'carry';
           break;
         }
         case 'carry': {
           const p = this.rearSpot(m);
           this.go(s, p);
-          if (d(p) < 1.1) { m.task = 'hand'; m.t = 0.3; m.handN = 0; s.heading = Math.atan2(st.x - s.x, st.z - s.z); }
+          if (d(p) < 1.1) {
+            m.task = 'hand'; m.t = 0.3; m.handN = 0; s.heading = Math.atan2(st.x - s.x, st.z - s.z);
+            play('hull_climb', { at: { x: s.x, y: s.y + 1, z: s.z }, ref: 6, vol: 0.5, rate: 1.1 + rnd() * 0.1 }); // a boot up on the track guard
+          }
           break;
         }
         case 'hand': { // up into the bustle, one round at a time
@@ -264,6 +279,7 @@ export class Resupply {
             this.toss(m);
             c.stock[k]++; m.carry--; this.job.stowed++;
             play('shell_stow', { at: { x: st.x, y: st.y + 2.6, z: st.z }, ref: 6, vol: 0.7, rate: 0.92 + rnd() * 0.16 });
+            this.latchT = 0.45;
             m.t = 0.9;
             if (m.carry <= 0) this.dropShell(m, false);
             if (this.job.stowed === 4) g.intercom(`LOADER: ${k === 'sabot' ? 'SABOT' : k === 'heat' ? 'HEAT' : 'H.E.'} GOING IN THE READY RACK. KEEP 'EM COMING.`, 'vo_resupply_stow');
@@ -280,6 +296,7 @@ export class Resupply {
           // (and if he can't reach his hatch for long, the tank's waited for him and he's clambered on)
           if (d(p) < 1.4 || moved && d(p) < 4 || m.mountT > 25) {
             m.aboard = true; s.boarded = true; s.alive = false; s.model.visible = false;
+            play('hull_climb', { at: { x: s.x, y: s.y + 1, z: s.z }, ref: 6, vol: 0.6, rate: 0.95 + rnd() * 0.1 });
             const i = g.soldiers.indexOf(s); if (i >= 0) g.soldiers.splice(i, 1);
             play('hatch_close', { at: { x: st.x, y: st.y + 2.4, z: st.z }, ref: 6, vol: 0.6 });
           }
@@ -425,7 +442,7 @@ class Chinook {
         p.y = gl + H + this.sling - (H - 0.9) * smooth(k); // (till the pallet sits on the ground)
         this.dust(dt, 0.6 + k * 0.4);
         this.sway(dt);
-        if (k >= 1) { this.state = 'release'; this.t = 0; }
+        if (k >= 1) { this.state = 'release'; this.t = 0; const dz = this.dz; play('pallet_thud', { at: { x: dz.x, y: gl + 0.5, z: dz.z }, ref: 20, vol: 0.9 }); }
         break;
       }
       case 'release': // the hook opens; the strops fall slack

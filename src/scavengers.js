@@ -64,8 +64,12 @@ class Bird {
       this.mode = 'up'; this.modeT = 0; this.fear = 25 + rnd() * 20;
       const dx = this.x - (fx ?? this.x + rnd() - 0.5), dz = this.z - (fz ?? this.z + rnd() - 0.5);
       this.heading = Math.atan2(dx, dz) + (rnd() - 0.5);
-      if (rnd() < 0.6) play('wings_flap', { at: { x: this.x, y: this.y, z: this.z }, ref: this.kind === 'crow' ? 8 : 12, vol: 0.7, rate: this.kind === 'crow' ? 1.4 : 0.9 + rnd() * 0.2 });
-      if (this.kind === 'crow' && rnd() < 0.5) play('crow_caw', { at: { x: this.x, y: this.y, z: this.z }, ref: 25, vol: 0.6, rate: 0.9 + rnd() * 0.3 });
+      const at = { x: this.x, y: this.y, z: this.z };
+      if (this.kind === 'crow') {
+        if (rnd() < 0.6) play('wings_flap', { at, ref: 8, vol: 0.7, rate: 1.4 });
+        // one alarm for the lot of them, not one per bird
+        if (Scavengers.alarmT <= 0) { Scavengers.alarmT = 2.5; play('crow_alarm', { at, ref: 25, vol: 0.75, rate: 0.9 + rnd() * 0.2 }); } else if (rnd() < 0.3) play('crow_caw', { at, ref: 25, vol: 0.5, rate: 0.9 + rnd() * 0.3 });
+      } else if (rnd() < 0.8) play('vulture_takeoff', { at, ref: 14, vol: 0.8, rate: 0.9 + rnd() * 0.2 });
     } else this.fear = Math.max(this.fear, 15 + rnd() * 15);
   }
 
@@ -94,7 +98,10 @@ class Bird {
         const s = this.spot, gy = groundHeight(s.x, s.z) + this.lift, d = Math.hypot(s.x - this.x, s.z - this.z);
         want = { x: s.x, y: d > 12 ? gy + Math.min(this.y - gy, d * 0.6) : gy, z: s.z };
         sp = Math.max(2.2, Math.min(K.speed, d * 0.9));
-        if (d < 0.5 && this.y - gy < 0.4) { this.mode = 'feed'; this.modeT = 0; this.y = gy; this.hopT = 1 + rnd() * 3; }
+        if (d < 0.5 && this.y - gy < 0.4) {
+          this.mode = 'feed'; this.modeT = 0; this.y = gy; this.hopT = 1 + rnd() * 3;
+          play(this.kind === 'crow' ? 'wings_flap' : 'vulture_land', { at: { x: this.x, y: this.y, z: this.z }, ref: this.kind === 'crow' ? 6 : 12, vol: 0.6, rate: this.kind === 'crow' ? 1.5 : 0.9 + rnd() * 0.2 });
+        }
         if (this.fear > 0 || !sc.quiet(b, 22)) { this.mode = 'circle'; this.modeT = 0; this.landAfter = 10 + rnd() * 20; }
         break;
       }
@@ -110,7 +117,15 @@ class Bird {
           // a hop and a squabble with the neighbour
           this.hopT = 1.5 + rnd() * 4; this.wingsOut = 1;
           const a = rnd() * TAU; this.x = b.x + (this.x - b.x) * 0.7 + Math.cos(a) * 0.4; this.z = b.z + (this.z - b.z) * 0.7 + Math.sin(a) * 0.4;
-          if (rnd() < 0.35) play(K.call, { at: { x: this.x, y: this.y, z: this.z }, ref: 14, vol: 0.5, rate: 0.85 + rnd() * 0.3 });
+          const at = { x: this.x, y: this.y, z: this.z }, crowd = sc.landed(b) > 1;
+          if (crowd && rnd() < 0.3) play(this.kind === 'crow' ? 'crow_squabble' : 'vulture_squabble', { at, ref: 14, vol: 0.6, rate: 0.9 + rnd() * 0.2 });
+          else if (rnd() < 0.35) play(K.call, { at, ref: 14, vol: 0.5, rate: 0.85 + rnd() * 0.3 });
+          else if (this.kind === 'vulture' && rnd() < 0.4) play('vulture_grunt', { at, ref: 10, vol: 0.5, rate: 0.85 + rnd() * 0.3 });
+        }
+        // the small sounds of feeding, heard only up close
+        if ((this.peckT = (this.peckT ?? rnd() * 4) - dt) <= 0) {
+          this.peckT = 2.5 + rnd() * 4;
+          play(this.kind === 'crow' ? 'crow_peck' : 'vulture_grunt', { at: { x: this.x, y: this.y, z: this.z }, ref: 4, vol: 0.35, rate: 0.9 + rnd() * 0.2 });
         }
         if (!b.ok || this.modeT > 60 + rnd() * 60) { this.scare(); this.fear = 0; this.mode = b.ok ? 'up' : 'leave'; }
         if (!sc.quiet(b, 14)) this.scare(sc.threat && sc.threat.x, sc.threat && sc.threat.z);
@@ -142,6 +157,10 @@ class Bird {
       this.flap = beat ? this.flap + dt * (this.kind === 'crow' ? 16 : 9) : this.flap;
       const ground = groundHeight(this.x, this.z) + this.lift;
       if (this.y < ground) this.y = ground;
+      if (this.kind === 'vulture' && !beat && Scavengers.whooshT <= 0) {
+        const cp = this.game.camera.position;
+        if (Math.hypot(cp.x - this.x, cp.y - this.y, cp.z - this.z) < 16) { Scavengers.whooshT = 6; play('vulture_whoosh', { at: { x: this.x, y: this.y, z: this.z }, ref: 8, vol: 0.6, rate: 0.9 + rnd() * 0.2 }); }
+      }
       this.wingsUp = beat ? Math.sin(this.flap) * 0.9 : Math.sin(this.t * 0.8) * 0.06 + (this.kind === 'vulture' ? 0.12 : 0.04); // a vulture's shallow V
     }
     this.pose(flying);
@@ -178,7 +197,7 @@ export class Scavengers {
     geo.setAttribute('position', new THREE.BufferAttribute(this.flyPos, 3));
     this.flies = new THREE.Points(geo, new THREE.PointsMaterial({ color: '#111111', size: 0.035, sizeAttenuation: true }));
     this.flies.frustumCulled = false;
-    this.buzzT = 0; this.scene = null; this.bodies = new Map();
+    this.buzzT = 0; this.scene = null; this.bodies = new Map(); this.flockT = 5;
   }
 
   /** The dead that draw them: bodies lying a while and still to be seen. */
@@ -212,6 +231,13 @@ export class Scavengers {
 
   update(dt) {
     const g = this.game;
+    Scavengers.alarmT -= dt; Scavengers.whooshT -= dt;
+    // crows wheeling over the dead call to each other now and then; vultures circle in silence
+    if ((this.flockT -= dt) <= 0) {
+      this.flockT = 8 + rnd() * 12;
+      const up = this.birds.filter((o) => o.kind === 'crow' && (o.mode === 'circle' || o.mode === 'come'));
+      if (up.length >= 2) { const o = up[Math.floor(rnd() * up.length)]; play('crow_flock', { at: { x: o.x, y: o.y, z: o.z }, ref: 40, vol: 0.6, rate: 0.92 + rnd() * 0.16 }); }
+    }
     if (this.scene !== g.world.scene) { if (this.scene) this.scene.remove(this.flies); this.scene = g.world.scene; this.scene.add(this.flies); }
     this.checkT -= dt;
     if (this.checkT <= 0) {
@@ -260,3 +286,7 @@ export class Scavengers {
 
   clear() { for (const o of this.birds) o.remove(); this.birds = []; this.flies.geometry.setDrawRange(0, 0); }
 }
+
+/** Shared cooldowns, so a flock taking off is one alarm and a pass overhead one whoosh. */
+Scavengers.alarmT = 0;
+Scavengers.whooshT = 0;

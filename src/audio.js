@@ -166,6 +166,26 @@ function makeSynth() {
   synth.ammo_crate = render(1.5, (t) => (t < 0.05 ? Math.sin(TAU * 2200 * t) * 0.4 : 0) + (t > 0.4 && t < 0.9 ? noise() * 0.12 : 0) + (t > 0.9 ? noise() * 0.5 * Math.exp(-(t - 0.9) * 25) : 0));
   synth.shell_stow = render(1.2, (t) => noise() * 0.15 * (t < 0.5 ? t * 2 : 0) + (t > 0.5 ? Math.sin(TAU * 310 * t) * 0.45 * Math.exp(-(t - 0.5) * 14) + noise() * 0.3 * Math.exp(-(t - 0.5) * 40) : 0));
   synth.hatch_close = render(1, (t) => noise() * 0.06 * (t < 0.3 ? 1 : 0) + (t > 0.3 ? Math.sin(TAU * 420 * t) * 0.5 * Math.exp(-(t - 0.3) * 9) + noise() * 0.4 * Math.exp(-(t - 0.3) * 50) : 0));
+  // 0.124.0: crows and vultures; loading the resupply
+  synth.crow_alarm = render(1.5, (t) => { let v = 0; for (let k = 0; k < 5; k++) { const u = t - k * 0.19 - (k % 2) * 0.05; if (u > 0 && u < 0.2) v += (Math.sign(Math.sin(TAU * (700 - u * 600 + k * 40) * u)) * 0.18 + noise() * 0.1) * Math.sin(Math.PI * u / 0.2); } return v + noise() * 0.2 * Math.exp(-t * 5); });
+  synth.crow_flock = render(4, (t) => { let v = 0; for (let k = 0; k < 8; k++) { const u = t - k * 0.47 - Math.sin(k * 3.1) * 0.15; if (u > 0 && u < 0.28) v += (Math.sign(Math.sin(TAU * (560 - u * 400 + (k % 3) * 60) * u)) * 0.12 + noise() * 0.06) * Math.sin(Math.PI * u / 0.28) * (0.5 + 0.5 * Math.sin(k)); } return v; });
+  synth.crow_squabble = render(1.5, (t) => (t < 0.6 ? Math.sign(Math.sin(TAU * (380 + Math.sin(t * 60) * 80) * t)) * 0.12 * Math.sin(Math.PI * t / 0.6) : 0) + (t > 0.7 ? noise() * 0.35 * Math.max(0, Math.sin(t * 50)) * Math.exp(-(t - 0.7) * 4) : 0));
+  synth.crow_peck = render(1, (t) => { let v = 0; for (let k = 0; k < 4; k++) { const u = t - k * 0.2; if (u > 0) v += noise() * 0.4 * Math.exp(-u * 120); } return v + noise() * 0.04 * Math.sin(Math.PI * t); });
+  synth.vulture_takeoff = render(2, (t) => { let v = 0; for (let k = 0; k < 4; k++) { const u = t - k * 0.42; if (u > 0) v += noise() * 0.6 * Math.exp(-u * 9) * Math.min(1, u * 60); } return v; });
+  synth.vulture_land = render(1.5, (t) => noise() * 0.4 * Math.sin(Math.PI * Math.min(1, t / 0.8)) * (t < 0.8 ? 1 : 0) + (t > 0.8 ? Math.sin(TAU * 70 * t) * 0.5 * Math.exp(-(t - 0.8) * 18) + noise() * 0.2 * Math.exp(-(t - 0.8) * 10) : 0));
+  synth.vulture_grunt = render(1.2, (t) => Math.sign(Math.sin(TAU * (95 + Math.sin(t * 30) * 15) * t)) * 0.16 * Math.sin(Math.PI * Math.min(1, t / 0.7)) * (t < 0.7 ? 1 : 0) + noise() * 0.12 * Math.exp(-t * 3));
+  a = 0;
+  synth.vulture_whoosh = render(2, (t) => { a = a * 0.9 + noise() * 0.1; return a * 2.2 * Math.sin(Math.PI * t / 2) ** 2; });
+  synth.vulture_squabble = render(2.5, (t) => noise() * 0.4 * Math.max(0, Math.sin(t * 7)) * Math.exp(-t * 0.6) + Math.sin(TAU * (520 + Math.sin(t * 25) * 120) * t) * 0.1 * Math.max(0, Math.sin(t * 5 + 2)) + (t > 1 ? noise() * 0.3 * Math.max(0, Math.sin(t * 45)) * Math.exp(-(t - 1) * 2) : 0));
+  synth.crate_latch = render(1, (t) => Math.sin(TAU * 2600 * t) * 0.35 * Math.exp(-t * 60) + (t > 0.25 ? Math.sin(TAU * 2400 * t) * 0.35 * Math.exp(-(t - 0.25) * 60) : 0) + (t > 0.5 ? Math.sin(TAU * (180 + t * 60) * t) * 0.08 * Math.exp(-(t - 0.5) * 5) : 0));
+  synth.shell_tube = render(1.2, (t) => (t < 0.06 ? noise() * 0.5 : 0) + (t > 0.2 ? noise() * 0.14 * Math.sin(Math.PI * (t - 0.2)) + Math.sin(TAU * 240 * t) * 0.04 * Math.sin(Math.PI * (t - 0.2)) : 0));
+  synth.loader_grunt = render(0.8, (t) => (Math.sin(TAU * 130 * t) * 0.2 + noise() * 0.12) * Math.sin(Math.PI * Math.min(1, t / 0.35)) * (t < 0.35 ? 1 : 0));
+  synth.hull_climb = render(1.5, (t) => { let v = 0; for (let k = 0; k < 4; k++) { const u = t - k * 0.3; if (u > 0) v += (Math.sin(TAU * 180 * u) * 0.35 + noise() * 0.2) * Math.exp(-u * 30); } return v; });
+  synth.bustle_open = render(1.2, (t) => Math.sin(TAU * (300 + t * 200) * t) * 0.06 * (t < 0.7 ? 1 : 0) + noise() * 0.1 * (t < 0.7 ? t : 0) + (t > 0.75 ? Math.sin(TAU * 260 * t) * 0.4 * Math.exp(-(t - 0.75) * 20) : 0));
+  synth.bustle_shut = render(1, (t) => Math.sin(TAU * 230 * t) * 0.5 * Math.exp(-t * 12) + noise() * 0.4 * Math.exp(-t * 40) + (t > 0.3 ? Math.sin(TAU * 1900 * t) * 0.25 * Math.exp(-(t - 0.3) * 70) : 0) + (t > 0.4 ? Math.sin(TAU * 1800 * t) * 0.25 * Math.exp(-(t - 0.4) * 70) : 0));
+  synth.rack_latch = render(0.5, (t) => Math.sin(TAU * 3200 * t) * 0.4 * Math.exp(-t * 90) + noise() * 0.2 * Math.exp(-t * 150));
+  synth.crate_toss = render(1.5, (t) => { let v = 0; for (const [k, a2] of [[0, 0.5], [0.22, 0.3], [0.38, 0.15]]) { const u = t - k; if (u > 0) v += (Math.sin(TAU * 220 * u) * a2 + noise() * a2 * 0.6) * Math.exp(-u * 22); } return v; });
+  synth.pallet_thud = render(1.5, (t) => Math.sin(TAU * 55 * t) * 0.6 * Math.exp(-t * 7) + noise() * 0.3 * Math.exp(-t * 12) + (t > 0.2 ? Math.sin(TAU * (160 + Math.sin(t * 20) * 20) * t) * 0.06 * Math.exp(-(t - 0.2) * 4) : 0));
   synth.turret_traverse = render(L, (t) => Math.sin(TAU * cyc(410) * t) * 0.18 + Math.sin(TAU * cyc(820) * t) * 0.08 + Math.sin(TAU * cyc(1230) * t) * 0.04 + noise() * 0.05);
   a = 0;
   synth.interior_hum = render(L, (t) => { a = a * 0.97 + noise() * 0.03; return Math.sin(TAU * 120 * t) * 0.12 + Math.sin(TAU * 240 * t) * 0.05 + a * 1.4; });
