@@ -57,3 +57,8 @@ lizard_hiss,one-shot,1.2,"a large desert spiny-tailed lizard hissing and lashing
 gecko_chirp,one-shot,1.2,"a house gecko chirping on a wall at night, a quick series of sharp clicking chik-chik-chik calls, quiet warm night, outdoors"
 scorpion_hiss,one-shot,0.8,"a scorpion stridulating in warning, a faint dry rasping hiss, very close, quiet desert night"
 scorpion_scuttle,one-shot,1,"a scorpion scuttling over sand and small stones, faint rapid clicking of tiny legs, very close, quiet background"
+bat_flutter,one-shot,0.8,"a bat swerving close past the ear at night, a soft quick papery flutter of leathery wings, very close, quiet night, outdoors"
+bat_squeak,one-shot,0.6,"a bat squeaking as it hunts insects at night, a few thin high-pitched chirps, close, quiet night, outdoors"
+owl_hoot,one-shot,3,"a tawny owl hooting from woods at night, a long wavering hoo-hoo-hooooo, about 100 metres away, quiet night, outdoors"
+eagle_owl_hoot,one-shot,2.5,"an eagle owl calling from rocky hills at night, a deep booming two-note ooh-hu, about 150 metres away, quiet night, outdoors"
+owl_screech,one-shot,2,"a barn owl screeching at night, a long harsh hissing shriek, about 80 metres away, quiet warm night, outdoors"

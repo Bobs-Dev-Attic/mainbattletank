@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.121.0
+**Bats and owls.**
+- **Bats** come out on warm, dry, still nights in every country. They flit and jink round the
+  tank hunting insects, and now and then one swerves close past you with a soft flutter of wings
+  and a thin squeak. They stay in when it's cold, wet, snowing or blowing a gale, and go at dawn.
+- **Owls** call from the dark at night: a tawny owl hooting over the Balkan woods, an eagle owl
+  booming from the rocks of Afghanistan and the desert, and a barn owl shrieking over Mogadishu.
+  Gunfire close by silences them for about a minute.
+
 ## 0.120.0
 **Lizards and scorpions.**
 - **Lizards** bask on the warm ground by day: a green lizard in the Balkans, a rock agama in the
