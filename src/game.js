@@ -45,7 +45,7 @@ import { Traffic } from './traffic.js';
 import { Depot } from './allies.js';
 import { Fauna } from './fauna.js';
 import { Raptors } from './raptors.js';
-import { Frogs, Snakes } from './herps.js';
+import { Frogs, Snakes, Critters } from './herps.js';
 import { insectBed, insectQuiet, bugWeather, INSECTS } from './wildsound.js';
 import { knockOff, tidy } from './breakage.js';
 import { WEATHER } from './theatres.js';
@@ -121,7 +121,7 @@ export class Game {
     this.bridgefx?.setWorld(world);
     this.fauna = new Fauna(this);
     this.raptors = new Raptors(this);
-    this.frogs = new Frogs(this); this.snakes = new Snakes(this);
+    this.frogs = new Frogs(this); this.snakes = new Snakes(this); this.critters = new Critters(this);
     this.thrown = new Thrown(this);
     this.bailouts = new Bailouts(this);
     this.casevac = new Casevac(this);
@@ -185,7 +185,7 @@ export class Game {
     this.bridgefx?.setWorld(world);
     this.fauna = new Fauna(this);
     this.raptors = new Raptors(this);
-    this.frogs = new Frogs(this); this.snakes = new Snakes(this);
+    this.frogs = new Frogs(this); this.snakes = new Snakes(this); this.critters = new Critters(this);
     this.phys = world.phys ||= physicsReady() ? new Physics(world.scene, settings().quality) : null;
     if (this.phys) this.phys.host = this;
   }
@@ -230,7 +230,7 @@ export class Game {
     this.town.clear();
     this.fauna.clear();
     this.raptors.clear();
-    this.snakes.clear(); this.frogs.reset();
+    this.snakes.clear(); this.frogs.reset(); this.critters.clear();
     this.depots = [];
     this.recon.clear();
     this.ice.clear();
@@ -573,7 +573,7 @@ export class Game {
     }
     this.fauna.reset();
     this.raptors.reset();
-    this.snakes.reset(); this.frogs.reset();
+    this.snakes.reset(); this.frogs.reset(); this.critters.reset();
     this.traffic.reset(Math.ceil((this.mission.traffic ?? this.world.T.traffic ?? 0) * 1.6));
     if (!this.player) throw new Error('mission made no player');
     this.strays();
@@ -1567,6 +1567,7 @@ export class Game {
     };
     const bed = insectBed(o);
     bed.frogs = this.frogs.update(dt, o); // (wildsound.js, herps.js)
+    this.critters.update(dt, o);
     mixAmbience(bed, inside);
     if (inside || !bugWeather(o) || o.quiet < 1) return;
     if ((this.bugT = (this.bugT ?? 10) - dt) > 0) return;

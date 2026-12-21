@@ -125,3 +125,58 @@ export function snakeAlarm(d, moving, foot) {
   if (moving) return d < 9 ? 'warn' : d < 28 ? 'flee' : null;
   return d < 12 ? 'flee' : null;
 }
+
+// ---- lizards and scorpions ---------------------------------------------------------------------
+// Lizards basking on the warm ground by day (a green lizard in the Balkans, a rock agama in the
+// Afghan hills, a spiny-tailed lizard in the desert that hisses and lashes its tail when it's
+// cornered, a red-headed agama doing its push-ups round Mogadishu) that skitter off at a step or
+// an engine; geckos chirping from the walls of the towns on warm nights; and scorpions out on the
+// sand and the stones after dark (a few by day), that raise their sting, rasp, and scuttle off.
+
+/** The lizard of each country: its kind, size (1: a hand long), colours (body, head), whether it
+ *  bobs its head (an agama's push-ups) and its warning when cornered (or none: it just runs). */
+export const LIZARD = {
+  hills: { kind: 'greenlizard', size: 1.3, body: '#4a8a3a', head: '#3a6a2a', bobs: false, warn: null },
+  highlands: { kind: 'rockagama', size: 1.2, body: '#7a6a58', head: '#9a8a70', bobs: true, warn: null },
+  desert: { kind: 'spinytail', size: 2.4, body: '#c8a860', head: '#8a6a40', bobs: false, warn: 'lizard_hiss' },
+  coast: { kind: 'agama', size: 1.2, body: '#3a4a7a', head: '#d0602a', bobs: true, warn: null },
+};
+
+/** The scorpion of each country (none in the Balkan hills): its colour and size (1: a finger). */
+export const SCORPION = {
+  highlands: { kind: 'scorpion', size: 1.1, body: '#3a3020' },
+  desert: { kind: 'deathstalker', size: 1, body: '#c8b070' },
+  coast: { kind: 'scorpion', size: 1.2, body: '#5a4830' },
+};
+
+/** How many lizards are out: by day in the warm, none in the rain or the snow. */
+export function lizardCount(o) {
+  const T = o.temp ?? 15;
+  if (!LIZARD[o.terrain] || o.night || T < 12 || (o.rain || 0) > 0.2 || o.snow) return 0;
+  return T >= 24 ? 8 : 5;
+}
+
+/** How many scorpions are out: mostly at night, in the warm, never in the rain. */
+export function scorpionCount(o) {
+  const T = o.temp ?? 15;
+  if (!SCORPION[o.terrain] || T < 16 || (o.rain || 0) > 0.2 || o.snow) return 0;
+  return o.night ? 6 : 2;
+}
+
+/** What a lizard or a scorpion does about something d m away (moving: a vehicle on the move;
+ *  foot: someone on foot; warns: it has a warning): 'warn', 'flee' or null. */
+export function critterAlarm(kind, d, moving, foot, warns) {
+  if (kind === 'scorpion') {
+    if (foot) return d < 1.5 ? 'warn' : d < 4 ? 'flee' : null;
+    return d < (moving ? 12 : 4) ? 'flee' : null;
+  }
+  if (foot) return warns && d < 2 ? 'warn' : d < 6 ? 'flee' : null;
+  return d < (moving ? 22 : 8) ? 'flee' : null;
+}
+
+/** Seconds until a gecko next chirps from a wall near the ear, or null when there are none (not
+ *  night, too cool, or no geckos in that country). */
+export function geckoGap(o, rnd = Math.random) {
+  if (!o.night || (o.temp ?? 15) < 18 || (o.rain || 0) > 0.3 || !SCORPION[o.terrain]) return null;
+  return 4 + rnd() * 10;
+}
