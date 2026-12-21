@@ -1,5 +1,5 @@
-// Start-up, menus, options, the showcase behind the menu (an Abrams driving circles at the
-// assembly area), Android life-cycle (pause, back button, keeping the screen on) and the
+// Start-up, menus, options, the showcase behind the menu (scenes of an Abrams at work:
+// showcase.js), Android life-cycle (pause, back button, keeping the screen on) and the
 // automatic updater.
 import * as THREE from 'three';
 import { Capacitor, registerPlugin } from '@capacitor/core';
@@ -12,10 +12,8 @@ import { Game } from './game.js';
 import { createControls } from './controls.js';
 import { MISSIONS, MISSION_ORDER } from './missions.js';
 import { settings, saveSettings, records, won } from './storage.js';
-import { initAudio, setVolume, suspendAudio, resumeAudio, recordingCount, mixLoops, mixOthers, mixAmbience, setListener } from './audio.js';
-import { AbramsModel } from './models.js';
-import { SPECS, createVehicle, drive, aimTurret } from './vehicle.js';
-import { groundHeight, FLATS } from './terrain.js';
+import { initAudio, setVolume, suspendAudio, resumeAudio, recordingCount } from './audio.js';
+import { Showcase } from './showcase.js';
 import { SEASONS } from './seasons.js';
 import { currentBuild, latestRelease, downloadOnly, downloadAndInstall, installDownloaded, canSelfUpdate, updatesOffered, appVersion, installedSigner } from './updater.js';
 
@@ -180,7 +178,7 @@ async function startMission(k) {
   initAudio();
   lastMission = k;
   game.setWorld(await worldFor(MISSIONS[k].theatre || 'desert'));
-  showcase.model.root.visible = false;
+  showcase.hide();
   show(null);
   mode = 'battle';
   game.start(k);
@@ -279,43 +277,10 @@ for (const [id, key, from] of OPT) {
 $('o-vol').addEventListener('input', () => setVolume(Number($('o-vol').value)));
 $('options-back').addEventListener('click', () => show(optionsFrom));
 
-// --- the showcase behind the menu: an Abrams driving a slow figure of eight -----------------
-const showcase = { t: 0, model: new AbramsModel(), st: null };
-world.scene.add(showcase.model.root);
-function resetShowcase() {
-  const b = FLATS[1];
-  showcase.st = createVehicle(SPECS.abrams, b.x + 30, b.z + 10, 0.6, groundHeight);
-  showcase.model.root.visible = true;
-  showcase.t = 0;
-}
-function drawShowcase(dt) {
-  const s = showcase.st;
-  showcase.t += dt;
-  const steer = Math.sin(showcase.t * 0.18) * 0.55;
-  drive(s, { throttle: 0.28, steer }, dt, groundHeight);
-  s.aimYaw = s.heading + Math.sin(showcase.t * 0.25) * 0.9; s.aimPitch = 0.03;
-  s.crowsYaw = Math.sin(showcase.t * 0.4) * 0.7; s.loaderYaw = 0.4;
-  aimTurret(s, dt);
-  showcase.model.pose(s);
-  showcase.model.animate(s, true);
-  if (Math.random() < Math.abs(s.speed) * dt * 3) {
-    const back = showcase.model.root.localToWorld(new THREE.Vector3((Math.random() - 0.5) * 3, 0.2, -3.8));
-    game.effects.dust(back.x, back.y, back.z, 0, 0, 0.8);
-  }
-  const a = showcase.t * 0.09 + 2.4;
-  const cam = game.camera;
-  cam.fov = 42;
-  cam.position.set(s.x + Math.cos(a) * 17, s.y + 3.2 + Math.sin(showcase.t * 0.2) * 1.2, s.z + Math.sin(a) * 17);
-  cam.up.set(0, 1, 0);
-  cam.lookAt(s.x - 3, s.y + 1.2, s.z);
-  cam.updateProjectionMatrix();
-  game.effects.update(dt, game.camera.position);
-  world.update(cam, s);
-  setListener(cam.position.x, cam.position.y, cam.position.z, false);
-  mixLoops({ running: true, rpm: s.rpm * 0.6, speed: s.speed, yawRate: s.yawRate, surf: 'packed', slew: s.turretSlew, inside: false, open: true, events: false });
-  mixOthers([], false);
-  mixAmbience({}, false);
-}
+// --- the showcase behind the menu: scenes of an Abrams at work (showcase.js) ---------------
+const showcase = new Showcase(game, worlds);
+const resetShowcase = () => showcase.reset();
+const drawShowcase = (dt) => showcase.update(dt);
 
 // --- Android ---------------------------------------------------------------------------------
 if (native) {
@@ -470,7 +435,7 @@ buildMenu();
 resetShowcase();
 show('menu');
 $('loading').remove();
-window.__mbt = { game, get world() { return game.world; }, startMission, toMenu, worlds };
+window.__mbt = { game, get world() { return game.world; }, startMission, toMenu, worlds, showcase };
 
 let last = performance.now();
 function frame(now) {
