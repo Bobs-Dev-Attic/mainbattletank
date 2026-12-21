@@ -65,7 +65,11 @@ Killing civilians costs 150 points each (and too many end a mission), so they ar
 ## The spoken lines, in each place's language
 
 Somali in Mogadishu (`_so`), Bosnian in the Balkans (`_bs`), Albanian in Kosovo (*The Village on
-the Hill*: `_sq`), Iraqi Arabic in the desert town (`_ar`). The words below are a starting point:
+the Hill*: `_sq`), Iraqi Arabic in the desert town (`_ar`), Ukrainian in Ukraine (`_uk`), Polish in the village at the
+NATO border (`_pl`; the refugees crossing the bridge speak Ukrainian), Dari in Afghanistan (`_prs`)
+and Pashto in the Pashtun valleys (*The Supply Road*, *Operation Magistral*: `_ps`). The newer
+languages are in docs/placeholder-voices.csv, with what each line means; Pashto and Dari are
+written in a Latin spelling, as the Arabic is. The words below are a starting point:
 if you can, have a native speaker check them, or ask the voice model for the idea in that
 language rather than the exact words.
 

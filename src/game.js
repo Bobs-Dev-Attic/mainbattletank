@@ -43,6 +43,7 @@ import { Trains } from './railway.js';
 import { batterBarrier } from './barriers.js';
 import { HorseVoices } from './horses.js';
 import { RadioNet } from './radionet.js';
+import { Egress } from './egress.js';
 import { Traffic } from './traffic.js';
 import { Depot } from './allies.js';
 import { Fauna } from './fauna.js';
@@ -122,6 +123,7 @@ export class Game {
     this.devils = world.devils = new Devils(world, settings().quality);
     this.trains = world.trains = new Trains(this, world.railPaths || [], world.scene);
     this.traffic = new Traffic(this); this.traffic.setWorld(world); this.horses = new HorseVoices(this); this.net ||= new RadioNet(this);
+    this.egress ||= new Egress(this);
     this.bridgefx?.setWorld(world);
     this.fauna = new Fauna(this);
     this.raptors = new Raptors(this);
@@ -188,6 +190,7 @@ export class Game {
     this.trains = world.trains ||= new Trains(this, world.railPaths || [], world.scene);
     this.trains.game = this;
     this.traffic = new Traffic(this); this.traffic.setWorld(world); this.horses = new HorseVoices(this); this.net ||= new RadioNet(this);
+    this.egress ||= new Egress(this);
     this.bridgefx?.setWorld(world);
     this.fauna = new Fauna(this);
     this.raptors = new Raptors(this);
@@ -353,18 +356,17 @@ export class Game {
     if (b.folk <= 0) return;
     const n = Math.min(b.folk, 1 + Math.floor(Math.random() * 2));
     b.folk -= n;
-    for (let i = 0; i < n; i++) {
-      // out of the door on the side facing the tank (or the nearest way out)
-      const a = Math.atan2(pl.z - b.z, pl.x - b.x) + (Math.random() - 0.5) * 1.6, r = Math.max(b.hw, b.hd) + 1.6;
-      let x = b.x + Math.cos(a) * r, z = b.z + Math.sin(a) * r;
-      if (this.blocked(x, z, 0.5, { noUnits: true })) { x = b.x - Math.cos(a) * r; z = b.z - Math.sin(a) * r; }
-      if (this.blocked(x, z, 0.5, { noUnits: true })) continue;
-      const s = this.addCivilian(x, z, { outfit: this.folkOutfit() });
+    const then = (s) => {
+      // out, and they let the tank have it, or run
       s.threat = { x: pl.x, z: pl.z };
-      s.heading = Math.atan2(pl.x - x, pl.z - z);
-      this.civVoice(s, 'angry', true);
       const angry = s.persona.temper === 'angry' || s.persona.temper === 'curious' && Math.random() < 0.4;
       if (!(angry && s.startPelt(1, 'flee'))) { s.fleeFrom(); s.fleeLeft = 30 + Math.random() * 25; }
+    };
+    for (let i = 0; i < n; i++) {
+      // out of the door, running, or out of a window on the far side (egress.js)
+      const s = this.egress.leave(b, { x: pl.x, z: pl.z }, then);
+      if (!s) { b.folk++; continue; }
+      this.civVoice(s, Math.random() < 0.5 ? 'angry' : 'run', true);
     }
   }
 
@@ -467,7 +469,7 @@ export class Game {
     this.civAt ||= {};
     if (!force && this.time - (this.civAt[what] ?? -99) < gap) return;
     const who = pe.age === 'child' ? 'kid' : pe.sex;
-    const lang = this.mission.lang || this.world.T.lang || 'so';
+    const lang = s.lang || this.mission.lang || this.world.T.lang || 'so'; // (s.lang: a refugee among the locals)
     let id = { laugh: `civ_laugh_${who}`, cry: `civ_cry_${who}`, scream: `civ_scream_${who}`, pain: `civ_pain_${pe.sex}`, wail: 'civ_wail_f', gasp: 'civ_gasp', cough: 'civ_cough' }[what];
     if (!id) {
       id = what === 'chatter' ? (pe.age === 'child' ? `civ_kids_${lang}` : this.chatLine(s, pe, lang)) : `civ_${what}_${lang}`;
@@ -573,6 +575,7 @@ export class Game {
     this.sappers.reset();
     this.redMorale.reset();
     this.avlbs.reset();
+    this.egress.reset();
     this.net.reset(this.mission.callsign); // the platoon's call sign, before its tanks are named
     this.mission.setup(this);
     if (this.depots.length) {
@@ -817,6 +820,7 @@ export class Game {
     this.traffic.update(dt);
     this.horses.update(dt);
     this.net.update(dt);
+    this.egress.update(dt);
     this.town.update(dt);
     this.bridgefx.update(dt);
     this.sappers.update(dt);

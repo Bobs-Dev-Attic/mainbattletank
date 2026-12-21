@@ -101,7 +101,7 @@ const cell = (v) => (/[",\n]/.test(v) ? `"${v.replace(/"/g, '""')}"` : v);
 function voiceRow(s) {
   const m = /^(.*?):\s*"([^"]*)"\s*,?\s*(.*)$/.exec(s.prompt);
   if (!m) return null;
-  const lang = s.civ ? LANG_OF[s.id.slice(-2)] || 'English' : 'English';
+  const lang = s.civ ? LANG_OF[s.id.split('_').pop()] || 'English' : 'English';
   const o = old[s.id];
   const voice = o ? o.Voice : m[1].replace(/, speaking [A-Za-z ]+$/, '');
   const quote = o ? o.Quote : m[2];

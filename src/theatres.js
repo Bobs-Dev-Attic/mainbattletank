@@ -81,7 +81,7 @@ THEATRES.afghanistan = {
   ground: { a: '#a08a68', b: '#94805f', low: '#9a8f6c', rock: '#7d7566', road: '#8e7c5e', crest: '#b19b76' },
   sky: { top: '#6c93c0', horizon: '#d2cbbb' }, fog: { color: '#c4bba8', near: 260, far: 2200 },
   hemi: ['#e6ecf2', '#7a6a4c', 1.25], sun: ['#fff0d6', 2.6],
-  flora: 'desert', palms: false, town: 'mudbrick', base: true, mountains: true, lang: 'ar',
+  flora: 'desert', palms: false, town: 'mudbrick', base: true, mountains: true, lang: 'prs', // Dari (the Pashto-speaking valleys: missions' lang)
   poles: [0], // a single pole line up the valley road; no tarmac, no street lights
   roads: [
     [[0, -1100], [0, -700], [20, -380], [-10, -100], [0, 150], [30, 420], [0, 700], [-20, 1000], [0, 1300]],
