@@ -4,7 +4,7 @@ Every sound in the game is synthesized as a placeholder until a recording replac
 one, put a file named after its id in `public/sfx/`: `main_gun.mp3` (or `.ogg`, `.wav`, `.flac`,
 `.m4a`). For variety, give several takes as `main_gun_01.mp3`, `main_gun_02.mp3`…: each time the
 sound plays, one is picked at random. Rebuild (or restart `npm run dev`) and the game uses them;
-the menu says how many of the 792 sounds are recordings.
+the menu says how many of the 810 sounds are recordings.
 
 Making them in ComfyUI: the prompts below are starting points for a text-to-audio model (Stable
 Audio Open, for instance). Tips:
@@ -426,6 +426,24 @@ is still what plays for the old use, but the new weapon only sounds like it unti
 | `sling_release` | 0.123.0 | nothing | needs a recording |
 | `winch` | 0.123.0 | nothing | needs a recording |
 | `chinook_rotor` | 0.123.0 | nothing | needs a recording |
+| `pallet_thud` | 0.124.0 | nothing | needs a recording |
+| `crate_toss` | 0.124.0 | nothing | needs a recording |
+| `rack_latch` | 0.124.0 | nothing | needs a recording |
+| `bustle_shut` | 0.124.0 | nothing | needs a recording |
+| `bustle_open` | 0.124.0 | nothing | needs a recording |
+| `hull_climb` | 0.124.0 | nothing | needs a recording |
+| `loader_grunt` | 0.124.0 | nothing | needs a recording |
+| `shell_tube` | 0.124.0 | nothing | needs a recording |
+| `crate_latch` | 0.124.0 | nothing | needs a recording |
+| `vulture_squabble` | 0.124.0 | nothing | needs a recording |
+| `vulture_whoosh` | 0.124.0 | nothing | needs a recording |
+| `vulture_grunt` | 0.124.0 | nothing | needs a recording |
+| `vulture_land` | 0.124.0 | nothing | needs a recording |
+| `vulture_takeoff` | 0.124.0 | nothing | needs a recording |
+| `crow_peck` | 0.124.0 | nothing | needs a recording |
+| `crow_squabble` | 0.124.0 | nothing | needs a recording |
+| `crow_flock` | 0.124.0 | nothing | needs a recording |
+| `crow_alarm` | 0.124.0 | nothing | needs a recording |
 | `owl_screech` | 0.121.0 | nothing | needs a recording |
 | `eagle_owl_hoot` | 0.121.0 | nothing | needs a recording |
 | `owl_hoot` | 0.121.0 | nothing | needs a recording |
@@ -967,6 +985,24 @@ is still what plays for the old use, but the new weapon only sounds like it unti
 | `owl_hoot` | one-shot | 3 s | placeholder | a tawny owl hooting from woods at night, a long wavering hoo-hoo-hooooo, about 100 metres away, quiet night, outdoors |
 | `eagle_owl_hoot` | one-shot | 2.5 s | placeholder | an eagle owl calling from rocky hills at night, a deep booming two-note ooh-hu, about 150 metres away, quiet night, outdoors |
 | `owl_screech` | one-shot | 2 s | placeholder | a barn owl screeching at night, a long harsh hissing shriek, about 80 metres away, quiet warm night, outdoors |
+| `crow_alarm` | one-shot | 1.5 s | placeholder | several carrion crows bursting up off the ground in alarm, a rapid volley of harsh cawing and a clatter of wingbeats, close, outdoors |
+| `crow_flock` | one-shot | 4 s | placeholder | a small flock of crows wheeling overhead, cawing back and forth to each other, harsh calls fading in and out, some distance away, outdoors, countryside |
+| `crow_squabble` | one-shot | 1.5 s | placeholder | two crows squabbling on the ground, rattling croaks and a harsh caw, a quick flurry of wings and a hop, close, outdoors |
+| `crow_peck` | one-shot | 1 s | placeholder | a crow pecking and tugging at something on the ground, dry little taps and pulls, a rustle of feathers, very close, quiet, outdoors |
+| `vulture_takeoff` | one-shot | 2 s | placeholder | a large vulture labouring up off the ground: a few slow, heavy, deep wingbeats like a beaten rug, a scrape of feet, close, outdoors, dry and windy |
+| `vulture_land` | one-shot | 1.5 s | placeholder | a large vulture landing: a broad whoosh as its wings flare and spill air, then a heavy thump and shuffle of feet on dry ground, close, outdoors |
+| `vulture_grunt` | one-shot | 1.2 s | placeholder | a vulture feeding, a low guttural grunt and a wet rasping croak, close, outdoors, desert |
+| `vulture_whoosh` | one-shot | 2 s | placeholder | a big vulture gliding low past overhead on fixed wings, a soft rising and falling rush of air through long flight feathers, no calls, outdoors |
+| `vulture_squabble` | one-shot | 2.5 s | placeholder | two vultures fighting over a place at a carcass: loud hisses, harsh grunting squeals, a beating of big wings and scuffling feet, close, outdoors |
+| `crate_latch` | one-shot | 1 s | placeholder | a soldier flipping open the metal latches on a wooden ammunition crate and lifting the inner lid: two springy steel clacks and a wooden creak, close, outdoors |
+| `shell_tube` | one-shot | 1.2 s | placeholder | a 120mm tank round pulled out of its fibreboard packing tube: a cap twisted off with a pop, a long hollow sliding scrape, close, outdoors |
+| `loader_grunt` | one-shot | 0.8 s | placeholder | a soldier grunting with effort as he hefts a heavy armful of tank rounds, a short breathy grunt, no words, close, outdoors |
+| `hull_climb` | one-shot | 1.5 s | placeholder | a soldier in boots scrambling up onto the hull of a tank: hollow steel footsteps, a hand slapping a grab handle, gear rattling, close, outdoors |
+| `bustle_open` | one-shot | 1.2 s | placeholder | the armoured ammunition door on a tank turret bustle swinging up: a heavy steel hinge creak and the hiss of a gas strut, a clunk as it locks open, close, outdoors |
+| `bustle_shut` | one-shot | 1 s | placeholder | the armoured ammunition door on a tank turret bustle pulled down shut: a heavy steel slam and two latches snapping home, close, outdoors |
+| `rack_latch` | one-shot | 0.5 s | placeholder | the spring retaining latch on a tank ammunition rack snapping shut over a round, a crisp metallic click, close |
+| `crate_toss` | one-shot | 1.5 s | placeholder | an empty wooden ammunition crate tossed onto a pile of others: a hollow wooden clatter and a bounce, close, outdoors, dirt ground |
+| `pallet_thud` | one-shot | 1.5 s | placeholder | a pallet of heavy wooden ammunition crates set down hard on dry ground from a helicopter sling: a deep wooden thud, crates creaking and shifting, dust, outdoors |
 | `chinook_rotor` | one-shot | 4 s | placeholder | a CH-47 Chinook twin-rotor helicopter flying low nearby: a deep heavy double thudding of two big rotors beating slightly out of step, a turbine whine, rotor wash, outdoors, seamless loop |
 | `winch` | one-shot | 3 s | placeholder | a helicopter cargo hook and sling taking up the weight of a load: a creak of straps tightening, a metallic clunk and strain, heard under heavy rotor noise, outdoors |
 | `sling_release` | one-shot | 1.5 s | placeholder | a helicopter cargo hook releasing a sling load: a sharp metallic clack of the hook opening and the slap of heavy straps falling onto wooden crates, outdoors |

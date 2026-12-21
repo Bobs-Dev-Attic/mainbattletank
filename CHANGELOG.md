@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.124.0
+**Crows and vultures you can hear, and the sound of loading the resupply.**
+- Crows over the dead in the hills now caw back and forth while they circle, burst up in a
+  volley of alarm calls when something scares them, squabble with each other on the ground, and
+  you can hear them pecking if you're close.
+- Vultures in the desert circle in silence as real ones do, but land with a whoosh and a thump,
+  grunt and hiss as they feed, fight noisily over a place at the body, labour up with heavy
+  wingbeats when scared, and rush softly past if one glides low over you.
+- Resupply: the pallet lands with a thud of crates; the crew flip the crate latches, pull each
+  round out of its packing tube with a grunt, toss the empties on a pile, clamber up the hull,
+  and the turret's ammunition door swings open, each round clicks into the rack, and the door
+  slams shut behind the last one.
+- All of these are stand-in sounds for now, listed in the sound sheet for recording.
+
 ## 0.123.0
 **Resupply by air.**
 - New **RESUP** button (commander, or the U key): call HAULER 2-6, a CH-47 Chinook, for a load
