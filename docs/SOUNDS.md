@@ -4,7 +4,7 @@ Every sound in the game is synthesized as a placeholder until a recording replac
 one, put a file named after its id in `public/sfx/`: `main_gun.mp3` (or `.ogg`, `.wav`, `.flac`,
 `.m4a`). For variety, give several takes as `main_gun_01.mp3`, `main_gun_02.mp3`…: each time the
 sound plays, one is picked at random. Rebuild (or restart `npm run dev`) and the game uses them;
-the menu says how many of the 768 sounds are recordings.
+the menu says how many of the 773 sounds are recordings.
 
 Making them in ComfyUI: the prompts below are starting points for a text-to-audio model (Stable
 Audio Open, for instance). Tips:
@@ -407,6 +407,11 @@ is still what plays for the old use, but the new weapon only sounds like it unti
 | `dust_devil` | 0.38.1 | nothing | ✅ recorded |
 | `barrier_hit` | 0.38.1 | `crush` | ✅ recorded |
 | `repair_work` | 0.38.1 | nothing | ✅ recorded |
+| `owl_screech` | 0.121.0 | nothing | needs a recording |
+| `eagle_owl_hoot` | 0.121.0 | nothing | needs a recording |
+| `owl_hoot` | 0.121.0 | nothing | needs a recording |
+| `bat_squeak` | 0.121.0 | nothing | needs a recording |
+| `bat_flutter` | 0.121.0 | nothing | needs a recording |
 | `scorpion_scuttle` | 0.120.0 | nothing | needs a recording |
 | `scorpion_hiss` | 0.120.0 | nothing | needs a recording |
 | `gecko_chirp` | 0.120.0 | nothing | needs a recording |
@@ -938,6 +943,11 @@ is still what plays for the old use, but the new weapon only sounds like it unti
 | `gecko_chirp` | one-shot | 1.2 s | placeholder | a house gecko chirping on a wall at night, a quick series of sharp clicking chik-chik-chik calls, quiet warm night, outdoors |
 | `scorpion_hiss` | one-shot | 0.8 s | placeholder | a scorpion stridulating in warning, a faint dry rasping hiss, very close, quiet desert night |
 | `scorpion_scuttle` | one-shot | 1 s | placeholder | a scorpion scuttling over sand and small stones, faint rapid clicking of tiny legs, very close, quiet background |
+| `bat_flutter` | one-shot | 0.8 s | placeholder | a bat swerving close past the ear at night, a soft quick papery flutter of leathery wings, very close, quiet night, outdoors |
+| `bat_squeak` | one-shot | 0.6 s | placeholder | a bat squeaking as it hunts insects at night, a few thin high-pitched chirps, close, quiet night, outdoors |
+| `owl_hoot` | one-shot | 3 s | placeholder | a tawny owl hooting from woods at night, a long wavering hoo-hoo-hooooo, about 100 metres away, quiet night, outdoors |
+| `eagle_owl_hoot` | one-shot | 2.5 s | placeholder | an eagle owl calling from rocky hills at night, a deep booming two-note ooh-hu, about 150 metres away, quiet night, outdoors |
+| `owl_screech` | one-shot | 2 s | placeholder | a barn owl screeching at night, a long harsh hissing shriek, about 80 metres away, quiet warm night, outdoors |
 | `repair_work` | one-shot | 2 s | ✅ repair_work_01.mp3, repair_work_02.mp3, repair_work_03.mp3, repair_work_04.mp3, repair_work_05.mp3 | two soldiers repairing a tank in the field: a hammer ringing on steel, a wrench ratcheting, a short burst of cutting torch hiss, grunts of effort, outdoors |
 | `barrier_hit` | one-shot | 1.5 s | ✅ barrier_hit_01.mp3, barrier_hit_02.mp3, barrier_hit_03.mp3, barrier_hit_04.mp3, barrier_hit_05.mp3 | a heavy tank running into a concrete anti-tank barrier: a deep dull concrete thud, steel hull groan, a scrape and a shower of gravel, close |
 | `dust_devil` | one-shot | 8 s | ✅ dust_devil_01.mp3, dust_devil_02.mp3, dust_devil_03.mp3, dust_devil_04.mp3, dust_devil_05.mp3 | a dust devil passing in a desert: a rising and falling hollow whirl of wind with hissing sand and the rattle of small debris, outdoors, no voices |

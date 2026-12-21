@@ -155,6 +155,11 @@ function makeSynth() {
   synth.gecko_chirp = render(1.2, (t) => { let v = 0; for (let k = 0; k < 6; k++) { const u = t - k * 0.13; if (u > 0 && u < 0.03) v += Math.sin(TAU * 3200 * u) * 0.3 * Math.sin(Math.PI * u / 0.03); } return v; });
   synth.scorpion_hiss = render(0.8, (t) => noise() * 0.25 * (0.5 + 0.5 * Math.sign(Math.sin(TAU * 40 * t))) * Math.sin(Math.PI * t / 0.8));
   synth.scorpion_scuttle = render(1, (t) => { let v = 0; for (let k = 0; k < 20; k++) { const u = t - k * 0.045; if (u > 0) v += noise() * 0.2 * Math.exp(-u * 300); } return v; });
+  synth.bat_flutter = render(0.8, (t) => noise() * 0.3 * (0.5 + 0.5 * Math.sin(TAU * 22 * t)) * Math.sin(Math.PI * t / 0.8) ** 2);
+  synth.bat_squeak = render(0.6, (t) => { let v = 0; for (let k = 0; k < 3; k++) { const u = t - k * 0.12; if (u > 0 && u < 0.05) v += Math.sin(TAU * (7000 - u * 40000) * u) * 0.18 * Math.sin(Math.PI * u / 0.05); } return v; });
+  synth.owl_hoot = render(3, (t) => { const n = (u, d) => (u > 0 && u < d ? Math.sin(Math.PI * u / d) : 0); const e = n(t, 0.45) + n(t - 0.9, 0.15) * 0.6 + n(t - 1.2, 1.4) * (1 + 0.3 * Math.sin(t * 40)); return Math.sin(TAU * (420 - (t > 1.2 ? (t - 1.2) * 30 : 0)) * t) * 0.3 * e; });
+  synth.eagle_owl_hoot = render(2.5, (t) => { const n = (u, d) => (u > 0 && u < d ? Math.sin(Math.PI * u / d) : 0); return Math.sin(TAU * 180 * t) * 0.4 * (n(t, 0.35) + n(t - 0.55, 0.6) * 0.8); });
+  synth.owl_screech = render(2, (t) => (noise() * 0.5 + Math.sin(TAU * 2600 * t) * 0.15) * 0.4 * Math.sin(Math.PI * Math.min(1, t / 1.6)) * (t < 1.6 ? 1 : 0));
   synth.turret_traverse = render(L, (t) => Math.sin(TAU * cyc(410) * t) * 0.18 + Math.sin(TAU * cyc(820) * t) * 0.08 + Math.sin(TAU * cyc(1230) * t) * 0.04 + noise() * 0.05);
   a = 0;
   synth.interior_hum = render(L, (t) => { a = a * 0.97 + noise() * 0.03; return Math.sin(TAU * 120 * t) * 0.12 + Math.sin(TAU * 240 * t) * 0.05 + a * 1.4; });

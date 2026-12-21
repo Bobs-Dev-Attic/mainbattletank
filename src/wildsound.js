@@ -180,3 +180,48 @@ export function geckoGap(o, rnd = Math.random) {
   if (!o.night || (o.temp ?? 15) < 18 || (o.rain || 0) > 0.3 || !SCORPION[o.terrain]) return null;
   return 4 + rnd() * 10;
 }
+
+// ---- bats and owls -----------------------------------------------------------------------------
+// Bats out hunting the insects on warm, still nights, flitting and jinking round the tank (a soft
+// flutter as one swerves past the ear, a thin squeak now and then); and an owl or two calling
+// from the dark: a tawny owl's hoots over the Balkan woods, an eagle owl's deep booms from the
+// rocks of the Afghan hills and the desert, a barn owl's shriek over Mogadishu. Gunfire close by
+// and the owls fall silent a while.
+
+/** The owl of each country: its kind and its call. */
+export const OWL = {
+  hills: { kind: 'tawny', call: 'owl_hoot', n: 2 },
+  highlands: { kind: 'eagleowl', call: 'eagle_owl_hoot', n: 1 },
+  desert: { kind: 'eagleowl', call: 'eagle_owl_hoot', n: 1 },
+  coast: { kind: 'barnowl', call: 'owl_screech', n: 1 },
+};
+
+export const NIGHTWINGS = {
+  owlRange: 400, // m: owls further from the ear than this aren't heard
+  owlPerch: [60, 250], // m from the tank
+  owlHush: 60, // s an owl keeps quiet after gunfire close by
+  owlScare: 300, // m: gunfire this close hushes an owl
+  batRing: [15, 40], // m round the ear the bats hunt
+  batHeight: [3, 15], // m above the ground
+  flutter: 3, // m: a bat this close to the ear is heard going past
+};
+
+/** How many owls call: at night, but not in a gale or heavy rain. */
+export function owlCount(o) {
+  const K = OWL[o.terrain];
+  if (!K || !o.night || o.gale || (o.rain || 0) > 0.5) return 0;
+  return K.n;
+}
+
+/** Seconds until an owl calls again. */
+export function owlGap(rnd = Math.random) { return 8 + rnd() * 17; }
+
+/** Whether an owl is still silent, `since` s after gunfire near it. */
+export function owlHushed(since) { return since < NIGHTWINGS.owlHush; }
+
+/** How many bats are out: on mild, dry, still nights, more in the heat. */
+export function batCount(o) {
+  const T = o.temp ?? 15;
+  if (!o.night || T < 10 || (o.rain || 0) > 0.1 || o.snow || o.gale) return 0;
+  return T >= 20 ? 14 : 8;
+}
