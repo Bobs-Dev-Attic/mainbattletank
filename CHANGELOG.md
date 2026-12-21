@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.118.0
+**Birds of prey and insects.**
+- **Birds of prey** soar over open country by day: a pair of buzzards over the Balkan hills,
+  golden eagles high over the Afghan mountains, a falcon over the desert, and a black kite over
+  Mogadishu. Each circles high and calls now and then. Every so often one folds its wings and
+  stoops at something on the ground with a rush of air, then beats its way back up. Gunfire or a
+  blast nearby sends it climbing away, calling in alarm. There are none at night or in rain, snow
+  or a storm, and they leave at dusk.
+- **Insects**: crickets on warm nights, cicadas in the heat, and grasshoppers and bees humming
+  over the fields by day. Now and then a bug drones past when you're out of the hatch. They fall
+  silent in the cold, the snow, the rain or a gale. Gunfire close by hushes them, and they only
+  slowly start up again. From inside the tank you can barely hear them.
+
 ## 0.117.0
 **Animal sounds.** The dogs and the other animals have more to say:
 - **Dogs** growl over their food at anyone who comes close, whine when they're frightened, and

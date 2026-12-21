@@ -17,8 +17,9 @@ const KINDS = {
   crow: { span: 0.95, body: '#1d1d22', wing: '#18181c', tip: '#0c0c0e', head: '#1d1d22', ruff: '#26262c', speed: 8, alt: [14, 30], arrive: 8, call: 'crow_caw' },
 };
 
-function makeBird(k) {
-  const K = KINDS[k], s = K.span / 2.1, root = new THREE.Group();
+/** A bird of the kind named (KINDS), or one of the given look ({ span, body, wing, tip, head, ruff }). */
+export function makeBird(k) {
+  const K = typeof k === 'string' ? KINDS[k] : k, s = K.span / 2.1, root = new THREE.Group();
   const mat = (c) => new THREE.MeshLambertMaterial({ color: c, flatShading: true });
   const box = (w, h, d, c, x, y, z, parent = root) => { const m = new THREE.Mesh(new THREE.BoxGeometry(w * s, h * s, d * s), mat(c)); m.position.set(x * s, y * s, z * s); m.castShadow = true; parent.add(m); return m; };
   box(0.32, 0.26, 0.75, K.body, 0, 0, 0); // body

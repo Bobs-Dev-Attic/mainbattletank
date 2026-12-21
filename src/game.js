@@ -44,6 +44,8 @@ import { batterBarrier } from './barriers.js';
 import { Traffic } from './traffic.js';
 import { Depot } from './allies.js';
 import { Fauna } from './fauna.js';
+import { Raptors } from './raptors.js';
+import { insectBed, insectQuiet, bugWeather, INSECTS } from './wildsound.js';
 import { knockOff, tidy } from './breakage.js';
 import { WEATHER } from './theatres.js';
 import { HOUR, latOf, decOf, sunAt, sunTimes, skyDir, lightAt, startHour, lightOf, dayWeather } from './daylight.js';
@@ -73,7 +75,7 @@ import { hitBuilding, inFootprint, propBlocks, collapse, clearAlong, liftClear, 
 import { gunWorld, SPECS } from './vehicle.js';
 import { AIR } from './ballistics.js';
 import { bearingId, targetId, TARGET_WORDS, CHAT_TOPICS, REPLY_COUNT } from './sounds.js';
-import { play, mixLoops, mixOthers, setListener, freshLoops, hasRecording, voiceRemaining, setDuck } from './audio.js';
+import { play, mixLoops, mixAmbience, mixOthers, setListener, freshLoops, hasRecording, voiceRemaining, setDuck } from './audio.js';
 import { settings, recordScore, markWon } from './storage.js';
 import { makeWave, stepWaves, WAVE } from './shockwave.js';
 
@@ -117,6 +119,7 @@ export class Game {
     this.traffic = new Traffic(this); this.traffic.setWorld(world);
     this.bridgefx?.setWorld(world);
     this.fauna = new Fauna(this);
+    this.raptors = new Raptors(this);
     this.thrown = new Thrown(this);
     this.bailouts = new Bailouts(this);
     this.casevac = new Casevac(this);
@@ -179,6 +182,7 @@ export class Game {
     this.traffic = new Traffic(this); this.traffic.setWorld(world);
     this.bridgefx?.setWorld(world);
     this.fauna = new Fauna(this);
+    this.raptors = new Raptors(this);
     this.phys = world.phys ||= physicsReady() ? new Physics(world.scene, settings().quality) : null;
     if (this.phys) this.phys.host = this;
   }
@@ -222,6 +226,7 @@ export class Game {
     this.traffic.clear();
     this.town.clear();
     this.fauna.clear();
+    this.raptors.clear();
     this.depots = [];
     this.recon.clear();
     this.ice.clear();
@@ -563,6 +568,7 @@ export class Game {
       this.mission = { ...this.mission, marks: (q) => [...(m0 ? m0(q) : []), ...q.depots.map((d) => d.mark())] };
     }
     this.fauna.reset();
+    this.raptors.reset();
     this.traffic.reset(Math.ceil((this.mission.traffic ?? this.world.T.traffic ?? 0) * 1.6));
     if (!this.player) throw new Error('mission made no player');
     this.strays();
@@ -802,6 +808,7 @@ export class Game {
     this.avlbs.update(dt);
     for (const d of this.depots) d.update(dt);
     this.fauna.update(dt);
+    this.raptors.update(dt);
     for (const u of this.units) { u.update(dt); if (u.flag) waveFlag(u, this.time); }
     for (const h of this.hinds) h.update(dt);
     for (const s of this.soldiers) s.update(dt);
@@ -911,6 +918,7 @@ export class Game {
     setListener(this.camera.position.x, this.camera.position.y, this.camera.position.z, inside);
     mixLoops({ running: P.alive && !(st.stall > 0), dmg: 1 - P.hp / P.maxHp, strain: P.strain || 0, rpm: st.rpm, speed: st.speed, yawRate: st.yawRate, accel: st.accel, surf: P.surf, mobility: st.mobility, alive: P.alive, dt, slew: st.turretSlew, inside, open: c.station === 'loader' || c.view === 'outside', rain: this.precip.level, snowy: this.weather && this.weather.snow ? 1 : 0 });
     mixOthers(otherEngines([...this.units, ...aircraft(this)], P, this.camera.position), inside);
+    this.insects(dt, inside);
     this.hud.update(dt, inp);
     this.render();
   }
@@ -1537,12 +1545,36 @@ export class Game {
     }
   }
 
+  /** Gunfire or a blast at P: close enough to the tank and the insects fall silent a while. */
+  hush(P) {
+    const S = this.player && this.player.st;
+    if (S && Math.abs(P.x - S.x) < INSECTS.hushRange && Math.abs(P.z - S.z) < INSECTS.hushRange) this.hushAt = this.time;
+  }
+
+  /** The insects (wildsound.js): their loops, by the country, the hour, the heat and the weather,
+   *  and now and then a bug droning past the open hatch. */
+  insects(dt, inside) {
+    const W = this.weather || {}, o = {
+      terrain: this.world.T && this.world.T.terrain, night: this.night, temp: this.climate ? this.climate.temp : 15,
+      rain: this.precip ? this.precip.level : 0, snow: !!(W.snow || W.precip === 'snow'), gale: W.gale, dust: W.dust,
+      quiet: insectQuiet(this.time - (this.hushAt ?? -1e9)),
+    };
+    mixAmbience(insectBed(o), inside);
+    if (inside || !bugWeather(o) || o.quiet < 1) return;
+    if ((this.bugT = (this.bugT ?? 10) - dt) > 0) return;
+    this.bugT = INSECTS.flyby[0] + Math.random() * (INSECTS.flyby[1] - INSECTS.flyby[0]);
+    const c = this.camera.position, a = Math.random() * Math.PI * 2;
+    play('insect_flyby', { at: { x: c.x + Math.cos(a) * 1.5, y: c.y, z: c.z + Math.sin(a) * 1.5 }, ref: 2, vol: 0.45, rate: 0.85 + Math.random() * 0.3 });
+  }
+
   /** Guns firing (a round leaving the muzzle at pos): civilians who hear it close by flinch, and
    *  enough of it frightens them (a main gun far more than a rifle). */
   gunfire(pos, ammo) {
     const big = ammo.size >= 85, R = big ? 140 : ammo.size >= 12 ? 70 : 45, amt = big ? 2.2 : ammo.size >= 12 ? 0.12 : 0.07;
     this.scav.scare(pos, R);
     this.fauna.scare(pos, R);
+    this.raptors.scare(pos, R);
+    this.hush(pos);
     this.town.noise(pos);
     // dogs (and the wild things) bolt from shooting nearby, the more the louder
     const da = big ? 2.5 : ammo.size >= 12 ? 0.9 : 0.5;
@@ -1622,6 +1654,8 @@ export class Game {
     if (rad >= 8) this.blastAt(P, rad);
     this.scav.scare(P, rad * 3 + 12);
     this.fauna.scare(P, rad * 3 + 12);
+    this.raptors.scare(P, rad * 3 + 12);
+    this.hush(P);
     for (const d of this.dogs) if (d.alive && Math.abs(d.x - P.x) < rad * 2 && Math.abs(d.z - P.z) < rad * 2) d.scare(amt, from && from.x, from && from.z);
     for (const s of this.soldiers) {
       if (!s.alive || s.side === side) continue;
