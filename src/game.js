@@ -41,6 +41,7 @@ import { HeatPass } from './heat.js';
 import { Devils } from './devils.js';
 import { Trains } from './railway.js';
 import { batterBarrier } from './barriers.js';
+import { HorseVoices } from './horses.js';
 import { Traffic } from './traffic.js';
 import { Depot } from './allies.js';
 import { Fauna } from './fauna.js';
@@ -119,7 +120,7 @@ export class Game {
     this.leafFall = new LeafFall();
     this.devils = world.devils = new Devils(world, settings().quality);
     this.trains = world.trains = new Trains(this, world.railPaths || [], world.scene);
-    this.traffic = new Traffic(this); this.traffic.setWorld(world);
+    this.traffic = new Traffic(this); this.traffic.setWorld(world); this.horses = new HorseVoices(this);
     this.bridgefx?.setWorld(world);
     this.fauna = new Fauna(this);
     this.raptors = new Raptors(this);
@@ -185,7 +186,7 @@ export class Game {
     this.devils = world.devils ||= new Devils(world, settings().quality);
     this.trains = world.trains ||= new Trains(this, world.railPaths || [], world.scene);
     this.trains.game = this;
-    this.traffic = new Traffic(this); this.traffic.setWorld(world);
+    this.traffic = new Traffic(this); this.traffic.setWorld(world); this.horses = new HorseVoices(this);
     this.bridgefx?.setWorld(world);
     this.fauna = new Fauna(this);
     this.raptors = new Raptors(this);
@@ -579,6 +580,7 @@ export class Game {
     this.fauna.reset();
     this.raptors.reset();
     this.snakes.reset(); this.frogs.reset(); this.critters.reset(); this.nightwings.reset(); this.resupply.reset();
+    this.horses.reset();
     this.traffic.reset(Math.ceil((this.mission.traffic ?? this.world.T.traffic ?? 0) * 1.6));
     if (!this.player) throw new Error('mission made no player');
     this.strays();
@@ -811,6 +813,7 @@ export class Game {
     if (P.alive && !this.after) this.crewStations(dt, inp);
     else if (P.alive) { P.aiDrives = true; P.aiGuns = true; P.holdFire = false; } // the crew carries on without us
     this.traffic.update(dt);
+    this.horses.update(dt);
     this.town.update(dt);
     this.bridgefx.update(dt);
     this.sappers.update(dt);
@@ -1589,6 +1592,7 @@ export class Game {
   gunfire(pos, ammo) {
     const big = ammo.size >= 85, R = big ? 140 : ammo.size >= 12 ? 70 : 45, amt = big ? 2.2 : ammo.size >= 12 ? 0.12 : 0.07;
     this.scav.scare(pos, R);
+    this.horses.scare(pos, R);
     this.fauna.scare(pos, R);
     this.raptors.scare(pos, R);
     this.nightwings.scare(pos);
@@ -1671,6 +1675,7 @@ export class Game {
   suppress(P, rad, amt, side, from) {
     if (rad >= 8) this.blastAt(P, rad);
     this.scav.scare(P, rad * 3 + 12);
+    this.horses.scare(P, rad * 3 + 12);
     this.fauna.scare(P, rad * 3 + 12);
     this.raptors.scare(P, rad * 3 + 12);
     this.nightwings.scare(P);

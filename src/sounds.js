@@ -384,6 +384,18 @@ export const SOUNDS = [
   { id: 'owl_hoot', sec: 3, since: '0.121.0', prompt: 'a tawny owl hooting from woods at night, a long wavering hoo-hoo-hooooo, about 100 metres away, quiet night, outdoors' },
   { id: 'eagle_owl_hoot', sec: 2.5, since: '0.121.0', prompt: 'an eagle owl calling from rocky hills at night, a deep booming two-note ooh-hu, about 150 metres away, quiet night, outdoors' },
   { id: 'owl_screech', sec: 2, since: '0.121.0', prompt: 'a barn owl screeching at night, a long harsh hissing shriek, about 80 metres away, quiet warm night, outdoors' },
+  // ---- 0.125.0: horses and camels ----
+  { id: 'horse_neigh', sec: 2, since: '0.125.0', prompt: 'a horse neighing, a loud ringing whinny that rises and falls and carries across open fields, outdoors, about 30 metres away' },
+  { id: 'horse_nicker', sec: 1.2, since: '0.125.0', prompt: 'a horse giving a soft low nicker, a quiet fluttering rumble in its throat, very close, outdoors, calm' },
+  { id: 'horse_blow', sec: 1.2, since: '0.125.0', prompt: 'a horse blowing out through its lips, a long loose fluttering snort, relaxed, close, outdoors' },
+  { id: 'horse_harness', sec: 1.5, since: '0.125.0', prompt: 'a cart horse shaking its head in harness: a jingle of buckles and chains, the creak of leather straps, a hoof stamping on a dirt road, close, outdoors' },
+  { id: 'horse_scream', sec: 2, since: '0.125.0', prompt: 'a frightened horse screaming, a shrill panicked whinny, hooves scrabbling and a harness jangling as it rears and plunges, outdoors' },
+  { id: 'horse_dying', sec: 2.5, since: '0.125.0', prompt: 'a wounded horse crying out in pain, a harsh high squeal breaking into a groan, a heavy fall and a harness clattering, outdoors, not gory' },
+  { id: 'camel_grumble', sec: 2, since: '0.125.0', prompt: 'a camel grumbling and gurgling to itself while it grazes, a low bubbling rumble and a few grunts, close, desert, outdoors' },
+  { id: 'camel_chew', sec: 2.5, since: '0.125.0', prompt: 'a camel chewing its cud, slow steady wet grinding and soft lip smacks, very close, quiet, desert' },
+  { id: 'camel_snort', sec: 1, since: '0.125.0', prompt: 'a camel lifting its head and snorting in alarm, a sharp blast of air through its nostrils and a short grunt, close, desert, outdoors' },
+  { id: 'camel_bellow', sec: 2.5, since: '0.125.0', prompt: 'an alarmed camel bellowing as it lurches up and runs off, a loud deep roaring groan with a gurgle, outdoors, desert, about 20 metres away' },
+  { id: 'camel_run', sec: 3, since: '0.125.0', prompt: 'a few camels running away across soft sand: muffled heavy padded footfalls in a loping rhythm, sand thrown up, no hooves, no voices, outdoors' },
   // ---- 0.124.0: crows and vultures at the dead; the crew loading the resupply ----
   { id: 'crow_alarm', sec: 1.5, since: '0.124.0', prompt: 'several carrion crows bursting up off the ground in alarm, a rapid volley of harsh cawing and a clatter of wingbeats, close, outdoors' },
   { id: 'crow_flock', sec: 4, since: '0.124.0', prompt: 'a small flock of crows wheeling overhead, cawing back and forth to each other, harsh calls fading in and out, some distance away, outdoors, countryside' },

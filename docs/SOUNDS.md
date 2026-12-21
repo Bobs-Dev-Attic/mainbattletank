@@ -4,7 +4,7 @@ Every sound in the game is synthesized as a placeholder until a recording replac
 one, put a file named after its id in `public/sfx/`: `main_gun.mp3` (or `.ogg`, `.wav`, `.flac`,
 `.m4a`). For variety, give several takes as `main_gun_01.mp3`, `main_gun_02.mp3`…: each time the
 sound plays, one is picked at random. Rebuild (or restart `npm run dev`) and the game uses them;
-the menu says how many of the 810 sounds are recordings.
+the menu says how many of the 821 sounds are recordings.
 
 Making them in ComfyUI: the prompts below are starting points for a text-to-audio model (Stable
 Audio Open, for instance). Tips:
@@ -444,6 +444,17 @@ is still what plays for the old use, but the new weapon only sounds like it unti
 | `crow_squabble` | 0.124.0 | nothing | needs a recording |
 | `crow_flock` | 0.124.0 | nothing | needs a recording |
 | `crow_alarm` | 0.124.0 | nothing | needs a recording |
+| `camel_run` | 0.125.0 | nothing | needs a recording |
+| `camel_bellow` | 0.125.0 | nothing | needs a recording |
+| `camel_snort` | 0.125.0 | nothing | needs a recording |
+| `camel_chew` | 0.125.0 | nothing | needs a recording |
+| `camel_grumble` | 0.125.0 | nothing | needs a recording |
+| `horse_dying` | 0.125.0 | nothing | needs a recording |
+| `horse_scream` | 0.125.0 | nothing | needs a recording |
+| `horse_harness` | 0.125.0 | nothing | needs a recording |
+| `horse_blow` | 0.125.0 | nothing | needs a recording |
+| `horse_nicker` | 0.125.0 | nothing | needs a recording |
+| `horse_neigh` | 0.125.0 | nothing | needs a recording |
 | `owl_screech` | 0.121.0 | nothing | needs a recording |
 | `eagle_owl_hoot` | 0.121.0 | nothing | needs a recording |
 | `owl_hoot` | 0.121.0 | nothing | needs a recording |
@@ -985,6 +996,17 @@ is still what plays for the old use, but the new weapon only sounds like it unti
 | `owl_hoot` | one-shot | 3 s | placeholder | a tawny owl hooting from woods at night, a long wavering hoo-hoo-hooooo, about 100 metres away, quiet night, outdoors |
 | `eagle_owl_hoot` | one-shot | 2.5 s | placeholder | an eagle owl calling from rocky hills at night, a deep booming two-note ooh-hu, about 150 metres away, quiet night, outdoors |
 | `owl_screech` | one-shot | 2 s | placeholder | a barn owl screeching at night, a long harsh hissing shriek, about 80 metres away, quiet warm night, outdoors |
+| `horse_neigh` | one-shot | 2 s | placeholder | a horse neighing, a loud ringing whinny that rises and falls and carries across open fields, outdoors, about 30 metres away |
+| `horse_nicker` | one-shot | 1.2 s | placeholder | a horse giving a soft low nicker, a quiet fluttering rumble in its throat, very close, outdoors, calm |
+| `horse_blow` | one-shot | 1.2 s | placeholder | a horse blowing out through its lips, a long loose fluttering snort, relaxed, close, outdoors |
+| `horse_harness` | one-shot | 1.5 s | placeholder | a cart horse shaking its head in harness: a jingle of buckles and chains, the creak of leather straps, a hoof stamping on a dirt road, close, outdoors |
+| `horse_scream` | one-shot | 2 s | placeholder | a frightened horse screaming, a shrill panicked whinny, hooves scrabbling and a harness jangling as it rears and plunges, outdoors |
+| `horse_dying` | one-shot | 2.5 s | placeholder | a wounded horse crying out in pain, a harsh high squeal breaking into a groan, a heavy fall and a harness clattering, outdoors, not gory |
+| `camel_grumble` | one-shot | 2 s | placeholder | a camel grumbling and gurgling to itself while it grazes, a low bubbling rumble and a few grunts, close, desert, outdoors |
+| `camel_chew` | one-shot | 2.5 s | placeholder | a camel chewing its cud, slow steady wet grinding and soft lip smacks, very close, quiet, desert |
+| `camel_snort` | one-shot | 1 s | placeholder | a camel lifting its head and snorting in alarm, a sharp blast of air through its nostrils and a short grunt, close, desert, outdoors |
+| `camel_bellow` | one-shot | 2.5 s | placeholder | an alarmed camel bellowing as it lurches up and runs off, a loud deep roaring groan with a gurgle, outdoors, desert, about 20 metres away |
+| `camel_run` | one-shot | 3 s | placeholder | a few camels running away across soft sand: muffled heavy padded footfalls in a loping rhythm, sand thrown up, no hooves, no voices, outdoors |
 | `crow_alarm` | one-shot | 1.5 s | placeholder | several carrion crows bursting up off the ground in alarm, a rapid volley of harsh cawing and a clatter of wingbeats, close, outdoors |
 | `crow_flock` | one-shot | 4 s | placeholder | a small flock of crows wheeling overhead, cawing back and forth to each other, harsh calls fading in and out, some distance away, outdoors, countryside |
 | `crow_squabble` | one-shot | 1.5 s | placeholder | two crows squabbling on the ground, rattling croaks and a harsh caw, a quick flurry of wings and a hop, close, outdoors |

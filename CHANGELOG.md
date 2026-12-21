@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.125.0
+**Horses and camels have voices.**
+- The horses pulling carts and wagons through the villages whinny across the fields now and then.
+  Stand close to one and you'll hear it nicker, blow through its lips and shake its harness.
+- Gunfire, a shell landing nearby or a tank grinding past close sends them into a panic: a shrill
+  scream and a jangle of harness. A horse whose cart is shot up gives a last cry.
+- Camels grumble and gurgle as they graze, and close to you can hear one chewing its cud. A camel
+  that spots an engine snorts; when the herd takes fright it bellows, and they run off on soft
+  padded feet instead of hooves. Some camels now wear a low-pitched bell.
+- All of these are stand-in sounds for now, listed in the sound sheet for recording.
+
 ## 0.124.0
 **Crows and vultures you can hear, and the sound of loading the resupply.**
 - Crows over the dead in the hills now caw back and forth while they circle, burst up in a
