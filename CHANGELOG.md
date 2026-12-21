@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.125.1
+**Real recordings for 29 more sounds, five takes each.**
+- Resupply: the Chinook's rotors, the cargo hook taking the weight and letting go, the pallet
+  landing, crates cracked open and their latches flipped, rounds pulled from their tubes with a
+  grunt, empties tossed on the pile, boots on the hull, the bustle door opening and slamming, each
+  round sliding into the rack and its latch clicking, and the hatch closing behind the crew.
+- Crows: the flock calling overhead, the alarm as they burst up, squabbling and pecking.
+- Vultures: landing, grunting, fighting at a carcass, heavy take-offs, and the whoosh of one
+  gliding low past.
+- Night: bats fluttering and squeaking, the tawny owl's hoot, the eagle owl's call and the barn
+  owl's screech.
+
 ## 0.125.0
 **Horses and camels have voices.**
 - The horses pulling carts and wagons through the villages whinny across the fields now and then.
