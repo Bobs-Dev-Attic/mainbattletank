@@ -144,6 +144,12 @@ function makeSynth() {
   synth.kite_call = render(2, (t) => (t < 1.5 ? Math.sin(TAU * (3000 - t * 700 + Math.sin(t * 70) * 250) * t) * 0.22 * Math.sin(Math.PI * t / 1.5) : 0));
   a = 0;
   synth.raptor_stoop = render(1.5, (t) => { a = a * 0.8 + noise() * 0.2; return a * 1.6 * Math.sin(Math.PI * t / 1.5) ** 2; });
+  synth.frogs = render(L, (t) => { let v = 0; for (const [r, o, f, g] of [[1.5, 0, 300, 0.2], [2, 0.31, 420, 0.14], [1, 0.62, 250, 0.16], [2.5, 0.17, 520, 0.08]]) { const ph = (t * cyc(r) + o) % 1; if (ph < 0.12) v += Math.sign(Math.sin(TAU * cyc(f) * t)) * g * Math.sin(Math.PI * ph / 0.12) * (Math.sin(TAU * cyc(40) * t) > -0.3 ? 1 : 0.3); } return v * 0.7; });
+  synth.frog_plop = render(0.5, (t) => Math.sin(TAU * (900 - t * 1800) * t) * 0.4 * Math.exp(-t * 18) + noise() * 0.15 * Math.exp(-t * 30));
+  synth.snake_hiss = render(1.4, (t) => noise() * 0.4 * Math.min(1, t * 10) * Math.min(1, (1.4 - t) * 3));
+  synth.viper_rasp = render(1.5, (t) => noise() * 0.35 * (0.4 + 0.6 * Math.max(0, Math.sin(TAU * 14 * t))) * Math.min(1, t * 8, (1.5 - t) * 4));
+  a = 0;
+  synth.snake_slither = render(1.4, (t) => { a = a * 0.7 + noise() * 0.3; return a * 0.3 * (0.6 + 0.4 * Math.sin(TAU * 3 * t)) * Math.sin(Math.PI * t / 1.4); });
   synth.turret_traverse = render(L, (t) => Math.sin(TAU * cyc(410) * t) * 0.18 + Math.sin(TAU * cyc(820) * t) * 0.08 + Math.sin(TAU * cyc(1230) * t) * 0.04 + noise() * 0.05);
   a = 0;
   synth.interior_hum = render(L, (t) => { a = a * 0.97 + noise() * 0.03; return Math.sin(TAU * 120 * t) * 0.12 + Math.sin(TAU * 240 * t) * 0.05 + a * 1.4; });
@@ -656,7 +662,7 @@ export const hasRecording = (id) => !!recs[id];
 // ---- loops -------------------------------------------------------------------------------------
 const engineState = {}, trackState = {};
 const TRACK_LOOPS = ['tracks', 'tracks_crawl', 'tracks_fast', 'tracks_hard', 'tracks_soft', 'tracks_pivot', 'track_loose'];
-const INSECT_LOOPS = ['crickets', 'cicadas', 'meadow_insects'];
+const INSECT_LOOPS = ['crickets', 'cicadas', 'meadow_insects', 'frogs'];
 const LOOP_IDS = ['turbine_idle', 'turbine_drive', 'turbine_rough', 'turbine_wrecked', 'turbine_strain', ...TRACK_LOOPS, 'turret_traverse', 'interior_hum', 'wind', 'rain', ...INSECT_LOOPS];
 function startLoop(id) {
   const gain = ctx.createGain(); gain.gain.value = 0;
@@ -723,12 +729,13 @@ export function mixLoops(m) {
   }
 }
 
-/** The insects (wildsound.js insectBed): { crickets, cicadas, meadow } gains; {} to silence them.
+/** The insects (wildsound.js insectBed) and the frogs: { crickets, cicadas, meadow, frogs } gains;
+ *  {} to silence them.
  *  Through the hull, faint and dull. */
 export function mixAmbience(bed, inside) {
   if (!ctx) return;
   const t = ctx.currentTime, k = inside ? 0.25 : 1;
-  for (const [id, key] of [['crickets', 'crickets'], ['cicadas', 'cicadas'], ['meadow_insects', 'meadow']]) {
+  for (const [id, key] of [['crickets', 'crickets'], ['cicadas', 'cicadas'], ['meadow_insects', 'meadow'], ['frogs', 'frogs']]) {
     const L = loops[id];
     L.gain.gain.setTargetAtTime((bed[key] || 0) * k, t, 0.6);
     L.filt.frequency.setTargetAtTime(inside ? 1500 : 16000, t, 0.1);

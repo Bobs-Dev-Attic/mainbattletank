@@ -74,3 +74,54 @@ export function raptorCount(o) {
 export function callGap(alarmed, rnd = Math.random) {
   return alarmed ? 2 + rnd() * 3 : 14 + rnd() * 26;
 }
+
+// ---- frogs and snakes --------------------------------------------------------------------------
+// Frogs along the Balkan river, its lakes and streams: a croaking chorus on warm nights (and a
+// little by day), louder in the rain, that falls silent when something comes crashing down to the
+// water, and a plop or two as they jump in. Snakes basking in the open in the warm: an adder in the
+// Balkan grass, a cobra in the Afghan hills, a saw-scaled viper in the desert, a puff adder in the
+// scrub round Mogadishu, that hiss (or the viper rasps its scales) at whatever comes close, and
+// slither off into cover.
+
+export const FROGS = {
+  cold: 10, // °C: too cold below this
+  near: 25, // m from the water: the chorus at full strength within this
+  far: 160, // m: and nothing beyond this
+  hushNear: 30, // m: a vehicle moving this close to the water silences them
+  plop: 22, // m: frogs jump in when a vehicle or someone on foot comes within this of the water
+};
+
+/** The frogs' chorus 0..1. o: { dist (m from the ear to the water), night, temp (°C), rain 0..1,
+ *  snow, quiet 0..1 (insectQuiet), hush 0..1 (1: something has just come down to the water) }. */
+export function frogChorus(o) {
+  const T = o.temp ?? 15;
+  if (T < FROGS.cold || o.snow || !Number.isFinite(o.dist)) return 0;
+  const near = 1 - Math.max(0, Math.min(1, (o.dist - FROGS.near) / (FROGS.far - FROGS.near)));
+  const warm = Math.min(1, (T - FROGS.cold) / 8);
+  // they call at night, a few by day; the rain sets them all off
+  const k = (o.night ? 1 : 0.2) * (1 + Math.min(1, o.rain || 0) * 0.6);
+  return Math.min(0.6, 0.4 * near * warm * k) * (o.quiet ?? 1) * (1 - (o.hush || 0));
+}
+
+/** The snake of each country: its kind, warning sound, length (m) and colours. */
+export const SNAKE = {
+  hills: { kind: 'adder', warn: 'snake_hiss', len: 0.65, body: '#6e6a60', mark: '#2a2722', rears: false },
+  highlands: { kind: 'cobra', warn: 'snake_hiss', len: 1.6, body: '#4a3a2a', mark: '#2a2018', rears: true },
+  desert: { kind: 'viper', warn: 'viper_rasp', len: 0.6, body: '#c2a878', mark: '#7a6040', rears: false },
+  coast: { kind: 'puffadder', warn: 'snake_hiss', len: 1, body: '#8a7350', mark: '#3a2c1c', rears: false },
+};
+
+/** How many snakes are out: only in the warm (and by day, or a hot night), none in the rain. */
+export function snakeCount(o) {
+  const T = o.temp ?? 15;
+  if (!SNAKE[o.terrain] || T < 15 || (o.rain || 0) > 0.2 || o.snow || (o.night && T < 24)) return 0;
+  return T >= 25 ? 6 : 4;
+}
+
+/** What a snake does about something d m away (moving: a vehicle on the move; foot: a man on
+ *  foot): 'warn' (hiss, rear, hold its ground a moment), 'flee', or null. */
+export function snakeAlarm(d, moving, foot) {
+  if (foot) return d < 2.5 ? 'warn' : d < 6 ? 'flee' : null;
+  if (moving) return d < 9 ? 'warn' : d < 28 ? 'flee' : null;
+  return d < 12 ? 'flee' : null;
+}

@@ -4,7 +4,7 @@ Every sound in the game is synthesized as a placeholder until a recording replac
 one, put a file named after its id in `public/sfx/`: `main_gun.mp3` (or `.ogg`, `.wav`, `.flac`,
 `.m4a`). For variety, give several takes as `main_gun_01.mp3`, `main_gun_02.mp3`…: each time the
 sound plays, one is picked at random. Rebuild (or restart `npm run dev`) and the game uses them;
-the menu says how many of the 758 sounds are recordings.
+the menu says how many of the 763 sounds are recordings.
 
 Making them in ComfyUI: the prompts below are starting points for a text-to-audio model (Stable
 Audio Open, for instance). Tips:
@@ -407,6 +407,11 @@ is still what plays for the old use, but the new weapon only sounds like it unti
 | `dust_devil` | 0.38.1 | nothing | ✅ recorded |
 | `barrier_hit` | 0.38.1 | `crush` | ✅ recorded |
 | `repair_work` | 0.38.1 | nothing | ✅ recorded |
+| `snake_slither` | 0.119.0 | nothing | needs a recording |
+| `viper_rasp` | 0.119.0 | nothing | needs a recording |
+| `snake_hiss` | 0.119.0 | nothing | needs a recording |
+| `frog_plop` | 0.119.0 | nothing | needs a recording |
+| `frogs` | 0.119.0 | nothing | needs a recording |
 | `raptor_stoop` | 0.118.0 | nothing | needs a recording |
 | `kite_call` | 0.118.0 | nothing | needs a recording |
 | `falcon_cry` | 0.118.0 | nothing | needs a recording |
@@ -918,6 +923,11 @@ is still what plays for the old use, but the new weapon only sounds like it unti
 | `falcon_cry` | one-shot | 1.5 s | placeholder | a falcon calling in flight over the desert, a rapid harsh kek-kek-kek, outdoors, some distance away |
 | `kite_call` | one-shot | 2 s | placeholder | a black kite calling over a city, a high whinnying trill, outdoors, some distance away, faint city noise |
 | `raptor_stoop` | one-shot | 1.5 s | placeholder | a bird of prey diving past at speed, a rising rushing whoosh of air through folded wings, close, outdoors |
+| `frogs` | loop | 8 s | placeholder | a chorus of frogs croaking by a river and ponds on a warm night, many frogs near and far, ribbits and deep croaks, quiet night, outdoors, seamless loop |
+| `frog_plop` | one-shot | 0.5 s | placeholder | a frog jumping into a pond, a small plop and splash, close, outdoors |
+| `snake_hiss` | one-shot | 1.4 s | placeholder | a snake hissing a warning, a long sharp breathy hiss, close, outdoors, quiet background |
+| `viper_rasp` | one-shot | 1.5 s | placeholder | a saw-scaled viper rubbing its coils together in warning, a dry sizzling rasp like frying fat, desert sand, close, outdoors |
+| `snake_slither` | one-shot | 1.4 s | placeholder | a snake slithering away fast through dry grass and sand, a soft rustling hiss of scales, close, outdoors |
 | `repair_work` | one-shot | 2 s | ✅ repair_work_01.mp3, repair_work_02.mp3, repair_work_03.mp3, repair_work_04.mp3, repair_work_05.mp3 | two soldiers repairing a tank in the field: a hammer ringing on steel, a wrench ratcheting, a short burst of cutting torch hiss, grunts of effort, outdoors |
 | `barrier_hit` | one-shot | 1.5 s | ✅ barrier_hit_01.mp3, barrier_hit_02.mp3, barrier_hit_03.mp3, barrier_hit_04.mp3, barrier_hit_05.mp3 | a heavy tank running into a concrete anti-tank barrier: a deep dull concrete thud, steel hull groan, a scrape and a shower of gravel, close |
 | `dust_devil` | one-shot | 8 s | ✅ dust_devil_01.mp3, dust_devil_02.mp3, dust_devil_03.mp3, dust_devil_04.mp3, dust_devil_05.mp3 | a dust devil passing in a desert: a rising and falling hollow whirl of wind with hissing sand and the rattle of small debris, outdoors, no voices |
