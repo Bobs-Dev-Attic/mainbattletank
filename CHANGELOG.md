@@ -1,5 +1,20 @@
 # Changelog
 
+## 0.122.1
+**Real recordings for 58 more sounds, five takes each.**
+- Wildlife: crickets, cicadas, meadow insects and bugs buzzing past, frogs and the plop of one
+  jumping in, the buzzard's mew, the eagle's and falcon's cries, the kite's call and a raptor's
+  stoop, birds' alarm calls, snakes hissing and slithering, the viper's rasp, lizards hissing and
+  scurrying, geckos, scorpions, a boar's squeal, and dogs growling, whining, howling and running
+  in a pack.
+- Footsteps on sand, dirt, gravel, mud, snow, water, hard ground and floors, a crawl through
+  the brush and the rattle of kit.
+- Tracks: heavy and light, crawling, fast, pivoting, skidding, slack and loose, on soft and
+  hard ground.
+- Horses, hooves and herds, cart creaks, livestock bells, bicycle chains and freewheels.
+- The A-10 (cruising and at full power), the F-117, the recon drone and the spotter plane.
+- Bats and owls still use stand-in sounds until they're recorded.
+
 ## 0.122.0
 **A new scene behind the menu every 15 to 20 seconds.**
 - The menu backdrop now plays a run of short scenes of the Abrams at work, fading from one to

@@ -412,64 +412,64 @@ is still what plays for the old use, but the new weapon only sounds like it unti
 | `owl_hoot` | 0.121.0 | nothing | needs a recording |
 | `bat_squeak` | 0.121.0 | nothing | needs a recording |
 | `bat_flutter` | 0.121.0 | nothing | needs a recording |
-| `scorpion_scuttle` | 0.120.0 | nothing | needs a recording |
-| `scorpion_hiss` | 0.120.0 | nothing | needs a recording |
-| `gecko_chirp` | 0.120.0 | nothing | needs a recording |
-| `lizard_hiss` | 0.120.0 | nothing | needs a recording |
-| `lizard_scurry` | 0.120.0 | nothing | needs a recording |
-| `snake_slither` | 0.119.0 | nothing | needs a recording |
-| `viper_rasp` | 0.119.0 | nothing | needs a recording |
-| `snake_hiss` | 0.119.0 | nothing | needs a recording |
-| `frog_plop` | 0.119.0 | nothing | needs a recording |
-| `frogs` | 0.119.0 | nothing | needs a recording |
-| `raptor_stoop` | 0.118.0 | nothing | needs a recording |
-| `kite_call` | 0.118.0 | nothing | needs a recording |
-| `falcon_cry` | 0.118.0 | nothing | needs a recording |
-| `eagle_cry` | 0.118.0 | nothing | needs a recording |
-| `buzzard_mew` | 0.118.0 | nothing | needs a recording |
-| `insect_flyby` | 0.118.0 | nothing | needs a recording |
-| `meadow_insects` | 0.118.0 | nothing | needs a recording |
-| `cicadas` | 0.118.0 | nothing | needs a recording |
-| `crickets` | 0.118.0 | nothing | needs a recording |
-| `bird_alarm` | 0.117.0 | nothing | needs a recording |
-| `boar_squeal` | 0.117.0 | nothing | needs a recording |
-| `stock_bell` | 0.117.0 | nothing | needs a recording |
-| `herd_hooves` | 0.117.0 | nothing | needs a recording |
-| `dog_pack` | 0.117.0 | nothing | needs a recording |
-| `dog_howl` | 0.117.0 | nothing | needs a recording |
-| `dog_whine` | 0.117.0 | nothing | needs a recording |
-| `dog_growl` | 0.117.0 | nothing | needs a recording |
-| `kit_rattle` | 0.116.0 | nothing | needs a recording |
-| `crawl_rustle` | 0.116.0 | nothing | needs a recording |
-| `step_floor` | 0.116.0 | nothing | needs a recording |
-| `step_water` | 0.116.0 | nothing | needs a recording |
-| `step_snow` | 0.116.0 | nothing | needs a recording |
-| `step_mud` | 0.116.0 | nothing | needs a recording |
-| `step_gravel` | 0.116.0 | nothing | needs a recording |
-| `step_sand` | 0.116.0 | nothing | needs a recording |
-| `step_dirt` | 0.116.0 | nothing | needs a recording |
-| `step_hard` | 0.116.0 | nothing | needs a recording |
-| `bike_freewheel` | 0.115.1 | nothing | needs a recording |
-| `bike_chain` | 0.115.1 | nothing | needs a recording |
-| `spotter_plane` | 0.115.0 | nothing | needs a recording |
-| `drone_buzz` | 0.115.0 | nothing | needs a recording |
-| `cart_creak` | 0.115.0 | nothing | needs a recording |
-| `horse_snort` | 0.115.0 | nothing | needs a recording |
-| `horse_idle` | 0.115.0 | nothing | needs a recording |
-| `hooves` | 0.115.0 | nothing | needs a recording |
-| `light_tracks` | 0.114.0 | nothing | needs a recording |
-| `heavy_tracks` | 0.114.0 | nothing | needs a recording |
-| `track_skid` | 0.114.0 | nothing | needs a recording |
-| `track_slack` | 0.114.0 | nothing | needs a recording |
-| `track_loose` | 0.114.0 | nothing | needs a recording |
-| `tracks_pivot` | 0.114.0 | nothing | needs a recording |
-| `tracks_soft` | 0.114.0 | nothing | needs a recording |
-| `tracks_hard` | 0.114.0 | nothing | needs a recording |
-| `tracks_fast` | 0.114.0 | nothing | needs a recording |
-| `tracks_crawl` | 0.114.0 | nothing | needs a recording |
-| `f117_engine` | 0.111.0 | nothing | needs a recording |
-| `a10_engine_power` | 0.111.0 | nothing | needs a recording |
-| `a10_engine` | 0.111.0 | nothing | needs a recording |
+| `scorpion_scuttle` | 0.120.0 | nothing | ✅ recorded |
+| `scorpion_hiss` | 0.120.0 | nothing | ✅ recorded |
+| `gecko_chirp` | 0.120.0 | nothing | ✅ recorded |
+| `lizard_hiss` | 0.120.0 | nothing | ✅ recorded |
+| `lizard_scurry` | 0.120.0 | nothing | ✅ recorded |
+| `snake_slither` | 0.119.0 | nothing | ✅ recorded |
+| `viper_rasp` | 0.119.0 | nothing | ✅ recorded |
+| `snake_hiss` | 0.119.0 | nothing | ✅ recorded |
+| `frog_plop` | 0.119.0 | nothing | ✅ recorded |
+| `frogs` | 0.119.0 | nothing | ✅ recorded |
+| `raptor_stoop` | 0.118.0 | nothing | ✅ recorded |
+| `kite_call` | 0.118.0 | nothing | ✅ recorded |
+| `falcon_cry` | 0.118.0 | nothing | ✅ recorded |
+| `eagle_cry` | 0.118.0 | nothing | ✅ recorded |
+| `buzzard_mew` | 0.118.0 | nothing | ✅ recorded |
+| `insect_flyby` | 0.118.0 | nothing | ✅ recorded |
+| `meadow_insects` | 0.118.0 | nothing | ✅ recorded |
+| `cicadas` | 0.118.0 | nothing | ✅ recorded |
+| `crickets` | 0.118.0 | nothing | ✅ recorded |
+| `bird_alarm` | 0.117.0 | nothing | ✅ recorded |
+| `boar_squeal` | 0.117.0 | nothing | ✅ recorded |
+| `stock_bell` | 0.117.0 | nothing | ✅ recorded |
+| `herd_hooves` | 0.117.0 | nothing | ✅ recorded |
+| `dog_pack` | 0.117.0 | nothing | ✅ recorded |
+| `dog_howl` | 0.117.0 | nothing | ✅ recorded |
+| `dog_whine` | 0.117.0 | nothing | ✅ recorded |
+| `dog_growl` | 0.117.0 | nothing | ✅ recorded |
+| `kit_rattle` | 0.116.0 | nothing | ✅ recorded |
+| `crawl_rustle` | 0.116.0 | nothing | ✅ recorded |
+| `step_floor` | 0.116.0 | nothing | ✅ recorded |
+| `step_water` | 0.116.0 | nothing | ✅ recorded |
+| `step_snow` | 0.116.0 | nothing | ✅ recorded |
+| `step_mud` | 0.116.0 | nothing | ✅ recorded |
+| `step_gravel` | 0.116.0 | nothing | ✅ recorded |
+| `step_sand` | 0.116.0 | nothing | ✅ recorded |
+| `step_dirt` | 0.116.0 | nothing | ✅ recorded |
+| `step_hard` | 0.116.0 | nothing | ✅ recorded |
+| `bike_freewheel` | 0.115.1 | nothing | ✅ recorded |
+| `bike_chain` | 0.115.1 | nothing | ✅ recorded |
+| `spotter_plane` | 0.115.0 | nothing | ✅ recorded |
+| `drone_buzz` | 0.115.0 | nothing | ✅ recorded |
+| `cart_creak` | 0.115.0 | nothing | ✅ recorded |
+| `horse_snort` | 0.115.0 | nothing | ✅ recorded |
+| `horse_idle` | 0.115.0 | nothing | ✅ recorded |
+| `hooves` | 0.115.0 | nothing | ✅ recorded |
+| `light_tracks` | 0.114.0 | nothing | ✅ recorded |
+| `heavy_tracks` | 0.114.0 | nothing | ✅ recorded |
+| `track_skid` | 0.114.0 | nothing | ✅ recorded |
+| `track_slack` | 0.114.0 | nothing | ✅ recorded |
+| `track_loose` | 0.114.0 | nothing | ✅ recorded |
+| `tracks_pivot` | 0.114.0 | nothing | ✅ recorded |
+| `tracks_soft` | 0.114.0 | nothing | ✅ recorded |
+| `tracks_hard` | 0.114.0 | nothing | ✅ recorded |
+| `tracks_fast` | 0.114.0 | nothing | ✅ recorded |
+| `tracks_crawl` | 0.114.0 | nothing | ✅ recorded |
+| `f117_engine` | 0.111.0 | nothing | ✅ recorded |
+| `a10_engine_power` | 0.111.0 | nothing | ✅ recorded |
+| `a10_engine` | 0.111.0 | nothing | ✅ recorded |
 | `blackhawk_spool_down` | 0.110.0 | nothing | ✅ recorded |
 | `blackhawk_spool_up` | 0.110.0 | nothing | ✅ recorded |
 | `blackhawk_turbine_load` | 0.110.0 | nothing | ✅ recorded |
@@ -885,64 +885,64 @@ is still what plays for the old use, but the new weapon only sounds like it unti
 | `blackhawk_turbine_load` | loop | 8 s | ✅ blackhawk_turbine_load_01.mp3, blackhawk_turbine_load_02.mp3, blackhawk_turbine_load_03.mp3, blackhawk_turbine_load_04.mp3, blackhawk_turbine_load_05.mp3 | a UH-60 Black Hawk helicopter flying about 150 metres away: its twin turbines at flight power, a steady high whine and exhaust roar, heard from the ground, outdoors, no doppler, seamless loop |
 | `blackhawk_spool_up` | one-shot | 5 s | ✅ blackhawk_spool_up_01.mp3, blackhawk_spool_up_02.mp3, blackhawk_spool_up_03.mp3, blackhawk_spool_up_04.mp3, blackhawk_spool_up_05.mp3 | a UH-60 Black Hawk helicopter about 40 metres away pulling pitch to lift off: the turbines spooling up to full power with a rising whine, the rotor beat quickening and deepening, a gust of rotor wash, heard from outside, outdoors |
 | `blackhawk_spool_down` | one-shot | 5 s | ✅ blackhawk_spool_down_01.mp3, blackhawk_spool_down_02.mp3, blackhawk_spool_down_03.mp3, blackhawk_spool_down_04.mp3, blackhawk_spool_down_05.mp3 | a UH-60 Black Hawk helicopter about 40 metres away settling onto a landing zone: the turbines easing back from flight power to ground idle with a falling whine, the rotor beat slowing and softening, heard from outside, outdoors |
-| `a10_engine` | loop | 8 s | placeholder | an A-10 Warthog jet flying about 400 metres away at cruise power: the distinctive hollow whistling whine of its twin turbofan engines over a broad roar, heard from the ground, outdoors, no doppler, steady, seamless loop |
-| `a10_engine_power` | loop | 8 s | placeholder | an A-10 Warthog jet climbing away at full power about 400 metres away: its twin turbofans howling, a loud rising whistle and a heavy roar, heard from the ground, outdoors, no doppler, steady, seamless loop |
-| `f117_engine` | loop | 8 s | placeholder | a jet bomber flying high overhead about a kilometre up: a dull, deep, distant rumbling roar with almost no whine, muffled by the distance, heard from the ground, outdoors, no doppler, steady, seamless loop |
-| `tracks_crawl` | loop | 8 s | placeholder | heavy steel tank tracks creeping forward at walking pace: slow separate clanks of track links over the drive sprocket, creaking road wheels and squeaking idlers, slack track rattling, no engine, close, outdoors, seamless loop |
-| `tracks_fast` | loop | 8 s | placeholder | heavy steel tank tracks at full speed, about 65 km/h: a fast continuous metallic roar and whir of track links, a high squeal, rumbling road wheels and suspension thumping, no engine, close, outdoors, seamless loop |
-| `tracks_hard` | loop | 8 s | placeholder | heavy steel tank tracks running over asphalt and concrete: a sharp ringing clatter and slap of steel links and rubber pads on hard pavement, grit crunching, no engine, close, outdoors, seamless loop |
-| `tracks_soft` | loop | 8 s | placeholder | heavy tank tracks churning through deep sand, mud and snow: a muffled soft crunching and squelching, sand hissing off the track, clods thrown and pattering, dull track clanks, no engine, close, outdoors, seamless loop |
-| `tracks_pivot` | loop | 6 s | placeholder | a 60 tonne tank pivot-turning on the spot: steel tracks scrubbing sideways over the ground with a loud grinding squeal and groan, links straining, dirt and gravel scraping, no engine, close, outdoors, seamless loop |
-| `track_loose` | loop | 6 s | placeholder | a damaged tank track, loose and broken, dragging and slapping as the tank limps along: heavy irregular steel slaps, links clanging against the hull and fenders, a scraping drag, no engine, close, outdoors, seamless loop |
-| `track_slack` | one-shot | 1.5 s | placeholder | a heavy tank moving off from a standstill: the slack in its steel tracks running out with one heavy clunk and a rattling clank of links pulling taut, close, outdoors |
-| `track_skid` | one-shot | 2.5 s | placeholder | a heavy tank braking hard from speed: steel tracks locking and sliding over the ground with a harsh grinding screech, gravel and dirt scraping and spraying, the hull lurching to a stop with a clunk, close, outdoors |
-| `heavy_tracks` | loop | 8 s | placeholder | another heavy tank driving past about 40 metres away: only its steel tracks, a rhythmic deep clanking and squealing of track links and rumbling road wheels, heard from outside, no engine, outdoors, no doppler, seamless loop |
-| `light_tracks` | loop | 8 s | placeholder | a light tracked armoured personnel carrier driving past about 40 metres away: only its tracks, a quicker, lighter, tinny rattle and clatter of thin track links, heard from outside, no engine, outdoors, no doppler, seamless loop |
-| `hooves` | loop | 8 s | placeholder | a horse pulling a cart along a dirt road at a steady walk about 15 metres away: rhythmic clip-clop of hooves on packed earth and stones, harness jingling and leather creaking, outdoors, no doppler, seamless loop |
-| `horse_idle` | loop | 10 s | placeholder | a cart horse standing in harness about 10 metres away: quiet breathing, an occasional soft snort, a hoof stamping and scraping, harness chains jingling, a tail swish, outdoors, seamless loop |
-| `horse_snort` | one-shot | 1.5 s | placeholder | a horse snorting and blowing out through its nose as it starts to pull a cart, a harness jingle, outdoors, about 10 metres away |
-| `cart_creak` | loop | 8 s | placeholder | an old wooden farm cart rolling along a rough dirt road: wooden wheels creaking and groaning, a dry axle squeaking, boards rattling, iron tyres crunching on stones, no horse, close, outdoors, seamless loop |
-| `drone_buzz` | loop | 8 s | placeholder | a large military quadcopter drone hovering and circling about 100 metres overhead: a steady high-pitched electric buzz and whine of four propellers, slowly wavering, heard from the ground, outdoors, no doppler, seamless loop |
-| `spotter_plane` | loop | 8 s | placeholder | a small single-engine propeller spotter plane circling high overhead, about 300 metres up: a distant droning buzz of a piston engine and propeller, slowly wavering as it banks, heard from the ground, outdoors, no doppler, seamless loop |
-| `bike_chain` | loop | 6 s | placeholder | an old steel bicycle being pedalled along a dirt street about 5 metres away: the chain whirring and clicking over the sprockets, the pedal stroke creaking rhythmically, tyres crunching softly on grit, outdoors, no doppler, seamless loop |
-| `bike_freewheel` | loop | 4 s | placeholder | a bicycle coasting without pedalling about 5 metres away: the rear freewheel hub ticking fast and evenly, a light tyre hiss, outdoors, no doppler, seamless loop |
-| `step_hard` | one-shot | 0.5 s | placeholder | a single footstep of a man in boots on an asphalt road or concrete: a crisp hard heel slap and a scuff of grit, one step only, close, outdoors |
-| `step_dirt` | one-shot | 0.5 s | placeholder | a single footstep on dry packed earth and dusty dirt: a dull soft thud and a scuff of dust and small stones, one step only, close, outdoors |
-| `step_sand` | one-shot | 0.5 s | placeholder | a single footstep in dry loose desert sand: a soft muffled crunch and a slide of sand, one step only, close, outdoors |
-| `step_gravel` | one-shot | 0.5 s | placeholder | a single footstep on loose gravel and rocky ground: a sharp crunch and the stones shifting and clicking, one step only, close, outdoors |
-| `step_mud` | one-shot | 0.7 s | placeholder | a single footstep in thick wet mud: a squelch as the foot sinks and a wet sucking pull as it comes out, one step only, close, outdoors |
-| `step_snow` | one-shot | 0.6 s | placeholder | a single footstep in fresh cold snow: a crisp squeaky compressing crunch, one step only, close, outdoors |
-| `step_water` | one-shot | 0.7 s | placeholder | a single footstep splashing through ankle-deep water in a stream: a splash and the water swirling, one step only, close, outdoors |
-| `step_floor` | one-shot | 0.5 s | placeholder | a single footstep of a man in boots on a concrete floor or wooden boards inside a building or on a flat roof: a hollow knock with a little grit, one step only, close |
-| `crawl_rustle` | one-shot | 0.8 s | placeholder | a soldier crawling on his belly over dirt: the rustle and scrape of his uniform and kit dragging over the ground, a rifle sling clinking, close, outdoors |
-| `kit_rattle` | one-shot | 0.6 s | placeholder | a running soldier's combat kit rattling for one stride: magazines in their pouches, a canteen and webbing buckles jingling and knocking, close, outdoors |
-| `dog_growl` | one-shot | 1.5 s | placeholder | a dog growling low and menacing over its food, a deep rumbling snarl, close, outdoors |
-| `dog_whine` | one-shot | 1.2 s | placeholder | a frightened dog whining and whimpering, high thin cries, close, outdoors |
-| `dog_howl` | one-shot | 3 s | placeholder | a stray dog howling at night, a long mournful rising and falling howl, distant, quiet night, outdoors |
-| `dog_pack` | one-shot | 2.5 s | placeholder | a pack of several stray dogs all barking at once, frantic overlapping barks, a city street, outdoors |
-| `herd_hooves` | one-shot | 2.5 s | placeholder | a herd of animals galloping away over dry ground, many hooves drumming, passing by, outdoors |
-| `stock_bell` | one-shot | 1.2 s | placeholder | a single goat bell clanking as the animal moves, a dull hollow metal clank, hillside, outdoors, close |
-| `boar_squeal` | one-shot | 1 s | placeholder | a wild boar squealing in pain, a shrill piercing scream, forest, close |
-| `bird_alarm` | one-shot | 1.5 s | placeholder | a flock of small birds chattering in alarm as they burst from the trees, sharp rapid chirps, forest, outdoors |
-| `crickets` | loop | 8 s | placeholder | crickets chirping on a warm still night, many of them near and far in the grass, steady rhythmic trills, quiet countryside, outdoors, seamless loop |
-| `cicadas` | loop | 8 s | placeholder | cicadas buzzing loudly in the midday heat, a dense pulsing electric drone from the trees and scrub, hot dry hillside, outdoors, seamless loop |
-| `meadow_insects` | loop | 8 s | placeholder | a summer meadow by day, grasshoppers ticking and rasping, bees and flies humming softly, light breeze in the grass, outdoors, seamless loop |
-| `insect_flyby` | one-shot | 1.5 s | placeholder | a large bee or beetle droning close past the ear and away, a buzzing doppler pass, outdoors, quiet background |
-| `buzzard_mew` | one-shot | 2 s | placeholder | a common buzzard calling high overhead, a long plaintive mewing pee-yow, open hills, outdoors, some distance away |
-| `eagle_cry` | one-shot | 2 s | placeholder | a golden eagle calling high over a mountain valley, a few thin yelping kya cries, echoing slightly, outdoors, far away |
-| `falcon_cry` | one-shot | 1.5 s | placeholder | a falcon calling in flight over the desert, a rapid harsh kek-kek-kek, outdoors, some distance away |
-| `kite_call` | one-shot | 2 s | placeholder | a black kite calling over a city, a high whinnying trill, outdoors, some distance away, faint city noise |
-| `raptor_stoop` | one-shot | 1.5 s | placeholder | a bird of prey diving past at speed, a rising rushing whoosh of air through folded wings, close, outdoors |
-| `frogs` | loop | 8 s | placeholder | a chorus of frogs croaking by a river and ponds on a warm night, many frogs near and far, ribbits and deep croaks, quiet night, outdoors, seamless loop |
-| `frog_plop` | one-shot | 0.5 s | placeholder | a frog jumping into a pond, a small plop and splash, close, outdoors |
-| `snake_hiss` | one-shot | 1.4 s | placeholder | a snake hissing a warning, a long sharp breathy hiss, close, outdoors, quiet background |
-| `viper_rasp` | one-shot | 1.5 s | placeholder | a saw-scaled viper rubbing its coils together in warning, a dry sizzling rasp like frying fat, desert sand, close, outdoors |
-| `snake_slither` | one-shot | 1.4 s | placeholder | a snake slithering away fast through dry grass and sand, a soft rustling hiss of scales, close, outdoors |
-| `lizard_scurry` | one-shot | 0.8 s | placeholder | a lizard skittering away fast over dry sand, stones and dead leaves, quick tiny scratching patter, close, outdoors |
-| `lizard_hiss` | one-shot | 1.2 s | placeholder | a large desert spiny-tailed lizard hissing and lashing its tail against the sand in warning, a breathy hiss and a dry thwack, close, outdoors |
-| `gecko_chirp` | one-shot | 1.2 s | placeholder | a house gecko chirping on a wall at night, a quick series of sharp clicking chik-chik-chik calls, quiet warm night, outdoors |
-| `scorpion_hiss` | one-shot | 0.8 s | placeholder | a scorpion stridulating in warning, a faint dry rasping hiss, very close, quiet desert night |
-| `scorpion_scuttle` | one-shot | 1 s | placeholder | a scorpion scuttling over sand and small stones, faint rapid clicking of tiny legs, very close, quiet background |
+| `a10_engine` | loop | 8 s | ✅ a10_engine_01.mp3, a10_engine_02.mp3, a10_engine_03.mp3, a10_engine_04.mp3, a10_engine_05.mp3 | an A-10 Warthog jet flying about 400 metres away at cruise power: the distinctive hollow whistling whine of its twin turbofan engines over a broad roar, heard from the ground, outdoors, no doppler, steady, seamless loop |
+| `a10_engine_power` | loop | 8 s | ✅ a10_engine_power_01.mp3, a10_engine_power_02.mp3, a10_engine_power_03.mp3, a10_engine_power_04.mp3, a10_engine_power_05.mp3 | an A-10 Warthog jet climbing away at full power about 400 metres away: its twin turbofans howling, a loud rising whistle and a heavy roar, heard from the ground, outdoors, no doppler, steady, seamless loop |
+| `f117_engine` | loop | 8 s | ✅ f117_engine_01.mp3, f117_engine_02.mp3, f117_engine_03.mp3, f117_engine_04.mp3, f117_engine_05.mp3 | a jet bomber flying high overhead about a kilometre up: a dull, deep, distant rumbling roar with almost no whine, muffled by the distance, heard from the ground, outdoors, no doppler, steady, seamless loop |
+| `tracks_crawl` | loop | 8 s | ✅ tracks_crawl_01.mp3, tracks_crawl_02.mp3, tracks_crawl_03.mp3, tracks_crawl_04.mp3, tracks_crawl_05.mp3 | heavy steel tank tracks creeping forward at walking pace: slow separate clanks of track links over the drive sprocket, creaking road wheels and squeaking idlers, slack track rattling, no engine, close, outdoors, seamless loop |
+| `tracks_fast` | loop | 8 s | ✅ tracks_fast_01.mp3, tracks_fast_02.mp3, tracks_fast_03.mp3, tracks_fast_04.mp3, tracks_fast_05.mp3 | heavy steel tank tracks at full speed, about 65 km/h: a fast continuous metallic roar and whir of track links, a high squeal, rumbling road wheels and suspension thumping, no engine, close, outdoors, seamless loop |
+| `tracks_hard` | loop | 8 s | ✅ tracks_hard_01.mp3, tracks_hard_02.mp3, tracks_hard_03.mp3, tracks_hard_04.mp3, tracks_hard_05.mp3 | heavy steel tank tracks running over asphalt and concrete: a sharp ringing clatter and slap of steel links and rubber pads on hard pavement, grit crunching, no engine, close, outdoors, seamless loop |
+| `tracks_soft` | loop | 8 s | ✅ tracks_soft_01.mp3, tracks_soft_02.mp3, tracks_soft_03.mp3, tracks_soft_04.mp3, tracks_soft_05.mp3 | heavy tank tracks churning through deep sand, mud and snow: a muffled soft crunching and squelching, sand hissing off the track, clods thrown and pattering, dull track clanks, no engine, close, outdoors, seamless loop |
+| `tracks_pivot` | loop | 6 s | ✅ tracks_pivot_01.mp3, tracks_pivot_02.mp3, tracks_pivot_03.mp3, tracks_pivot_04.mp3, tracks_pivot_05.mp3 | a 60 tonne tank pivot-turning on the spot: steel tracks scrubbing sideways over the ground with a loud grinding squeal and groan, links straining, dirt and gravel scraping, no engine, close, outdoors, seamless loop |
+| `track_loose` | loop | 6 s | ✅ track_loose_01.mp3, track_loose_02.mp3, track_loose_03.mp3, track_loose_04.mp3, track_loose_05.mp3 | a damaged tank track, loose and broken, dragging and slapping as the tank limps along: heavy irregular steel slaps, links clanging against the hull and fenders, a scraping drag, no engine, close, outdoors, seamless loop |
+| `track_slack` | one-shot | 1.5 s | ✅ track_slack_01.mp3, track_slack_02.mp3, track_slack_03.mp3, track_slack_04.mp3, track_slack_05.mp3 | a heavy tank moving off from a standstill: the slack in its steel tracks running out with one heavy clunk and a rattling clank of links pulling taut, close, outdoors |
+| `track_skid` | one-shot | 2.5 s | ✅ track_skid_01.mp3, track_skid_02.mp3, track_skid_03.mp3, track_skid_04.mp3, track_skid_05.mp3 | a heavy tank braking hard from speed: steel tracks locking and sliding over the ground with a harsh grinding screech, gravel and dirt scraping and spraying, the hull lurching to a stop with a clunk, close, outdoors |
+| `heavy_tracks` | loop | 8 s | ✅ heavy_tracks_01.mp3, heavy_tracks_02.mp3, heavy_tracks_03.mp3, heavy_tracks_04.mp3, heavy_tracks_05.mp3 | another heavy tank driving past about 40 metres away: only its steel tracks, a rhythmic deep clanking and squealing of track links and rumbling road wheels, heard from outside, no engine, outdoors, no doppler, seamless loop |
+| `light_tracks` | loop | 8 s | ✅ light_tracks_01.mp3, light_tracks_02.mp3, light_tracks_03.mp3, light_tracks_04.mp3, light_tracks_05.mp3 | a light tracked armoured personnel carrier driving past about 40 metres away: only its tracks, a quicker, lighter, tinny rattle and clatter of thin track links, heard from outside, no engine, outdoors, no doppler, seamless loop |
+| `hooves` | loop | 8 s | ✅ hooves_01.mp3, hooves_02.mp3, hooves_03.mp3, hooves_04.mp3, hooves_05.mp3 | a horse pulling a cart along a dirt road at a steady walk about 15 metres away: rhythmic clip-clop of hooves on packed earth and stones, harness jingling and leather creaking, outdoors, no doppler, seamless loop |
+| `horse_idle` | loop | 10 s | ✅ horse_idle_01.mp3, horse_idle_02.mp3, horse_idle_03.mp3, horse_idle_04.mp3, horse_idle_05.mp3 | a cart horse standing in harness about 10 metres away: quiet breathing, an occasional soft snort, a hoof stamping and scraping, harness chains jingling, a tail swish, outdoors, seamless loop |
+| `horse_snort` | one-shot | 1.5 s | ✅ horse_snort_01.mp3, horse_snort_02.mp3, horse_snort_03.mp3, horse_snort_04.mp3, horse_snort_05.mp3 | a horse snorting and blowing out through its nose as it starts to pull a cart, a harness jingle, outdoors, about 10 metres away |
+| `cart_creak` | loop | 8 s | ✅ cart_creak_01.mp3, cart_creak_02.mp3, cart_creak_03.mp3, cart_creak_04.mp3, cart_creak_05.mp3 | an old wooden farm cart rolling along a rough dirt road: wooden wheels creaking and groaning, a dry axle squeaking, boards rattling, iron tyres crunching on stones, no horse, close, outdoors, seamless loop |
+| `drone_buzz` | loop | 8 s | ✅ drone_buzz_01.mp3, drone_buzz_02.mp3, drone_buzz_03.mp3, drone_buzz_04.mp3, drone_buzz_05.mp3 | a large military quadcopter drone hovering and circling about 100 metres overhead: a steady high-pitched electric buzz and whine of four propellers, slowly wavering, heard from the ground, outdoors, no doppler, seamless loop |
+| `spotter_plane` | loop | 8 s | ✅ spotter_plane_01.mp3, spotter_plane_02.mp3, spotter_plane_03.mp3, spotter_plane_04.mp3, spotter_plane_05.mp3 | a small single-engine propeller spotter plane circling high overhead, about 300 metres up: a distant droning buzz of a piston engine and propeller, slowly wavering as it banks, heard from the ground, outdoors, no doppler, seamless loop |
+| `bike_chain` | loop | 6 s | ✅ bike_chain_01.mp3, bike_chain_02.mp3, bike_chain_03.mp3, bike_chain_04.mp3, bike_chain_05.mp3 | an old steel bicycle being pedalled along a dirt street about 5 metres away: the chain whirring and clicking over the sprockets, the pedal stroke creaking rhythmically, tyres crunching softly on grit, outdoors, no doppler, seamless loop |
+| `bike_freewheel` | loop | 4 s | ✅ bike_freewheel_01.mp3, bike_freewheel_02.mp3, bike_freewheel_03.mp3, bike_freewheel_04.mp3, bike_freewheel_05.mp3 | a bicycle coasting without pedalling about 5 metres away: the rear freewheel hub ticking fast and evenly, a light tyre hiss, outdoors, no doppler, seamless loop |
+| `step_hard` | one-shot | 0.5 s | ✅ step_hard_01.mp3, step_hard_02.mp3, step_hard_03.mp3, step_hard_04.mp3, step_hard_05.mp3 | a single footstep of a man in boots on an asphalt road or concrete: a crisp hard heel slap and a scuff of grit, one step only, close, outdoors |
+| `step_dirt` | one-shot | 0.5 s | ✅ step_dirt_01.mp3, step_dirt_02.mp3, step_dirt_03.mp3, step_dirt_04.mp3, step_dirt_05.mp3 | a single footstep on dry packed earth and dusty dirt: a dull soft thud and a scuff of dust and small stones, one step only, close, outdoors |
+| `step_sand` | one-shot | 0.5 s | ✅ step_sand_01.mp3, step_sand_02.mp3, step_sand_03.mp3, step_sand_04.mp3, step_sand_05.mp3 | a single footstep in dry loose desert sand: a soft muffled crunch and a slide of sand, one step only, close, outdoors |
+| `step_gravel` | one-shot | 0.5 s | ✅ step_gravel_01.mp3, step_gravel_02.mp3, step_gravel_03.mp3, step_gravel_04.mp3, step_gravel_05.mp3 | a single footstep on loose gravel and rocky ground: a sharp crunch and the stones shifting and clicking, one step only, close, outdoors |
+| `step_mud` | one-shot | 0.7 s | ✅ step_mud_01.mp3, step_mud_02.mp3, step_mud_03.mp3, step_mud_04.mp3, step_mud_05.mp3 | a single footstep in thick wet mud: a squelch as the foot sinks and a wet sucking pull as it comes out, one step only, close, outdoors |
+| `step_snow` | one-shot | 0.6 s | ✅ step_snow_01.mp3, step_snow_02.mp3, step_snow_03.mp3, step_snow_04.mp3, step_snow_05.mp3 | a single footstep in fresh cold snow: a crisp squeaky compressing crunch, one step only, close, outdoors |
+| `step_water` | one-shot | 0.7 s | ✅ step_water_01.mp3, step_water_02.mp3, step_water_03.mp3, step_water_04.mp3, step_water_05.mp3 | a single footstep splashing through ankle-deep water in a stream: a splash and the water swirling, one step only, close, outdoors |
+| `step_floor` | one-shot | 0.5 s | ✅ step_floor_01.mp3, step_floor_02.mp3, step_floor_03.mp3, step_floor_04.mp3, step_floor_05.mp3 | a single footstep of a man in boots on a concrete floor or wooden boards inside a building or on a flat roof: a hollow knock with a little grit, one step only, close |
+| `crawl_rustle` | one-shot | 0.8 s | ✅ crawl_rustle_01.mp3, crawl_rustle_02.mp3, crawl_rustle_03.mp3, crawl_rustle_04.mp3, crawl_rustle_05.mp3 | a soldier crawling on his belly over dirt: the rustle and scrape of his uniform and kit dragging over the ground, a rifle sling clinking, close, outdoors |
+| `kit_rattle` | one-shot | 0.6 s | ✅ kit_rattle_01.mp3, kit_rattle_02.mp3, kit_rattle_03.mp3, kit_rattle_04.mp3, kit_rattle_05.mp3 | a running soldier's combat kit rattling for one stride: magazines in their pouches, a canteen and webbing buckles jingling and knocking, close, outdoors |
+| `dog_growl` | one-shot | 1.5 s | ✅ dog_growl_01.mp3, dog_growl_02.mp3, dog_growl_03.mp3, dog_growl_04.mp3, dog_growl_05.mp3 | a dog growling low and menacing over its food, a deep rumbling snarl, close, outdoors |
+| `dog_whine` | one-shot | 1.2 s | ✅ dog_whine_01.mp3, dog_whine_02.mp3, dog_whine_03.mp3, dog_whine_04.mp3, dog_whine_05.mp3 | a frightened dog whining and whimpering, high thin cries, close, outdoors |
+| `dog_howl` | one-shot | 3 s | ✅ dog_howl_01.mp3, dog_howl_02.mp3, dog_howl_03.mp3, dog_howl_04.mp3, dog_howl_05.mp3 | a stray dog howling at night, a long mournful rising and falling howl, distant, quiet night, outdoors |
+| `dog_pack` | one-shot | 2.5 s | ✅ dog_pack_01.mp3, dog_pack_02.mp3, dog_pack_03.mp3, dog_pack_04.mp3, dog_pack_05.mp3 | a pack of several stray dogs all barking at once, frantic overlapping barks, a city street, outdoors |
+| `herd_hooves` | one-shot | 2.5 s | ✅ herd_hooves_01.mp3, herd_hooves_02.mp3, herd_hooves_03.mp3, herd_hooves_04.mp3, herd_hooves_05.mp3 | a herd of animals galloping away over dry ground, many hooves drumming, passing by, outdoors |
+| `stock_bell` | one-shot | 1.2 s | ✅ stock_bell_01.mp3, stock_bell_02.mp3, stock_bell_03.mp3, stock_bell_04.mp3, stock_bell_05.mp3 | a single goat bell clanking as the animal moves, a dull hollow metal clank, hillside, outdoors, close |
+| `boar_squeal` | one-shot | 1 s | ✅ boar_squeal_01.mp3, boar_squeal_02.mp3, boar_squeal_03.mp3, boar_squeal_04.mp3, boar_squeal_05.mp3 | a wild boar squealing in pain, a shrill piercing scream, forest, close |
+| `bird_alarm` | one-shot | 1.5 s | ✅ bird_alarm_01.mp3, bird_alarm_02.mp3, bird_alarm_03.mp3, bird_alarm_04.mp3, bird_alarm_05.mp3 | a flock of small birds chattering in alarm as they burst from the trees, sharp rapid chirps, forest, outdoors |
+| `crickets` | loop | 8 s | ✅ crickets_01.mp3, crickets_02.mp3, crickets_03.mp3, crickets_04.mp3, crickets_05.mp3 | crickets chirping on a warm still night, many of them near and far in the grass, steady rhythmic trills, quiet countryside, outdoors, seamless loop |
+| `cicadas` | loop | 8 s | ✅ cicadas_01.mp3, cicadas_02.mp3, cicadas_03.mp3, cicadas_04.mp3, cicadas_05.mp3 | cicadas buzzing loudly in the midday heat, a dense pulsing electric drone from the trees and scrub, hot dry hillside, outdoors, seamless loop |
+| `meadow_insects` | loop | 8 s | ✅ meadow_insects_01.mp3, meadow_insects_02.mp3, meadow_insects_03.mp3, meadow_insects_04.mp3, meadow_insects_05.mp3 | a summer meadow by day, grasshoppers ticking and rasping, bees and flies humming softly, light breeze in the grass, outdoors, seamless loop |
+| `insect_flyby` | one-shot | 1.5 s | ✅ insect_flyby_01.mp3, insect_flyby_02.mp3, insect_flyby_03.mp3, insect_flyby_04.mp3, insect_flyby_05.mp3 | a large bee or beetle droning close past the ear and away, a buzzing doppler pass, outdoors, quiet background |
+| `buzzard_mew` | one-shot | 2 s | ✅ buzzard_mew_01.mp3, buzzard_mew_02.mp3, buzzard_mew_03.mp3, buzzard_mew_04.mp3, buzzard_mew_05.mp3 | a common buzzard calling high overhead, a long plaintive mewing pee-yow, open hills, outdoors, some distance away |
+| `eagle_cry` | one-shot | 2 s | ✅ eagle_cry_01.mp3, eagle_cry_02.mp3, eagle_cry_03.mp3, eagle_cry_04.mp3, eagle_cry_05.mp3 | a golden eagle calling high over a mountain valley, a few thin yelping kya cries, echoing slightly, outdoors, far away |
+| `falcon_cry` | one-shot | 1.5 s | ✅ falcon_cry_01.mp3, falcon_cry_02.mp3, falcon_cry_03.mp3, falcon_cry_04.mp3, falcon_cry_05.mp3 | a falcon calling in flight over the desert, a rapid harsh kek-kek-kek, outdoors, some distance away |
+| `kite_call` | one-shot | 2 s | ✅ kite_call_01.mp3, kite_call_02.mp3, kite_call_03.mp3, kite_call_04.mp3, kite_call_05.mp3 | a black kite calling over a city, a high whinnying trill, outdoors, some distance away, faint city noise |
+| `raptor_stoop` | one-shot | 1.5 s | ✅ raptor_stoop_01.mp3, raptor_stoop_02.mp3, raptor_stoop_03.mp3, raptor_stoop_04.mp3, raptor_stoop_05.mp3 | a bird of prey diving past at speed, a rising rushing whoosh of air through folded wings, close, outdoors |
+| `frogs` | loop | 8 s | ✅ frogs_01.mp3, frogs_02.mp3, frogs_03.mp3, frogs_04.mp3, frogs_05.mp3 | a chorus of frogs croaking by a river and ponds on a warm night, many frogs near and far, ribbits and deep croaks, quiet night, outdoors, seamless loop |
+| `frog_plop` | one-shot | 0.5 s | ✅ frog_plop_01.mp3, frog_plop_02.mp3, frog_plop_03.mp3, frog_plop_04.mp3, frog_plop_05.mp3 | a frog jumping into a pond, a small plop and splash, close, outdoors |
+| `snake_hiss` | one-shot | 1.4 s | ✅ snake_hiss_01.mp3, snake_hiss_02.mp3, snake_hiss_03.mp3, snake_hiss_04.mp3, snake_hiss_05.mp3 | a snake hissing a warning, a long sharp breathy hiss, close, outdoors, quiet background |
+| `viper_rasp` | one-shot | 1.5 s | ✅ viper_rasp_01.mp3, viper_rasp_02.mp3, viper_rasp_03.mp3, viper_rasp_04.mp3, viper_rasp_05.mp3 | a saw-scaled viper rubbing its coils together in warning, a dry sizzling rasp like frying fat, desert sand, close, outdoors |
+| `snake_slither` | one-shot | 1.4 s | ✅ snake_slither_01.mp3, snake_slither_02.mp3, snake_slither_03.mp3, snake_slither_04.mp3, snake_slither_05.mp3 | a snake slithering away fast through dry grass and sand, a soft rustling hiss of scales, close, outdoors |
+| `lizard_scurry` | one-shot | 0.8 s | ✅ lizard_scurry_01.mp3, lizard_scurry_02.mp3, lizard_scurry_03.mp3, lizard_scurry_04.mp3, lizard_scurry_05.mp3 | a lizard skittering away fast over dry sand, stones and dead leaves, quick tiny scratching patter, close, outdoors |
+| `lizard_hiss` | one-shot | 1.2 s | ✅ lizard_hiss_01.mp3, lizard_hiss_02.mp3, lizard_hiss_03.mp3, lizard_hiss_04.mp3, lizard_hiss_05.mp3 | a large desert spiny-tailed lizard hissing and lashing its tail against the sand in warning, a breathy hiss and a dry thwack, close, outdoors |
+| `gecko_chirp` | one-shot | 1.2 s | ✅ gecko_chirp_01.mp3, gecko_chirp_02.mp3, gecko_chirp_03.mp3, gecko_chirp_04.mp3, gecko_chirp_05.mp3 | a house gecko chirping on a wall at night, a quick series of sharp clicking chik-chik-chik calls, quiet warm night, outdoors |
+| `scorpion_hiss` | one-shot | 0.8 s | ✅ scorpion_hiss_01.mp3, scorpion_hiss_02.mp3, scorpion_hiss_03.mp3, scorpion_hiss_04.mp3, scorpion_hiss_05.mp3 | a scorpion stridulating in warning, a faint dry rasping hiss, very close, quiet desert night |
+| `scorpion_scuttle` | one-shot | 1 s | ✅ scorpion_scuttle_01.mp3, scorpion_scuttle_02.mp3, scorpion_scuttle_03.mp3, scorpion_scuttle_04.mp3, scorpion_scuttle_05.mp3 | a scorpion scuttling over sand and small stones, faint rapid clicking of tiny legs, very close, quiet background |
 | `bat_flutter` | one-shot | 0.8 s | placeholder | a bat swerving close past the ear at night, a soft quick papery flutter of leathery wings, very close, quiet night, outdoors |
 | `bat_squeak` | one-shot | 0.6 s | placeholder | a bat squeaking as it hunts insects at night, a few thin high-pitched chirps, close, quiet night, outdoors |
 | `owl_hoot` | one-shot | 3 s | placeholder | a tawny owl hooting from woods at night, a long wavering hoo-hoo-hooooo, about 100 metres away, quiet night, outdoors |
