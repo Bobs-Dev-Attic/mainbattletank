@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.128.0
+**Your platoon talks, and the thermal sight sees through fog.**
+- The platoon net is recorded: all 16 call signs and every report, order and acknowledgement, in
+  four voices, five takes or more of each (1,230 recordings). Each mission's radio lines load
+  first, so the platoon is on the air from the start.
+- The thermal sight now sees hot targets through fog, mist and haze. Tanks, vehicles, people
+  and animals show well past where the cold ground fades out, dimmer the further away they are;
+  only thick fog cuts them down. In fog, a tank a kilometre off was invisible in the sight
+  before; now it shows.
+
 ## 0.127.0
 **People leave a house that's shot at through its doors and windows, and new languages.**
 - When a house is shot at or catches fire, the people inside come running out of its door, from

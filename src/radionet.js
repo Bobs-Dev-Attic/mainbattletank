@@ -4,8 +4,8 @@
 // it's old news. A transmission offers its recordings in order of preference: the new lines in
 // the speaker's own voice, then the older ones (the first SABRE set), and failing those the words
 // on the screen with the squelch.
-import { play, hasRecording, voiceRemaining } from './audio.js';
-import { SIGN, parseName, unitName, voiceOf, csId, netId, lineId, pickSign, direction, WING_LINES, ORDER_LINES, ORDER_ACK, TYPE_WORDS, DIRS } from './callsigns.js';
+import { play, hasRecording, hasFile, prefetch, voiceRemaining } from './audio.js';
+import { SIGN, parseName, unitName, voiceOf, csId, netId, lineId, pickSign, direction, WING_LINES, ORDER_LINES, ORDER_ACK, TYPE_WORDS, DIRS, WINGS, VOICES } from './callsigns.js';
 
 const rnd = Math.random;
 // the first recordings, for the SABRE call sign: the call signs and the wingmen's lines
@@ -30,7 +30,14 @@ export class RadioNet {
   /** A new mission: a call sign for the platoon (the mission's own, if it has one). */
   reset(signId) {
     this.q = []; this.gap = 0;
-    this.sign = (signId && SIGN[signId]) || pickSign(rnd, hasRecording);
+    this.sign = (signId && SIGN[signId]) || pickSign(rnd, hasFile);
+    // its recordings first in the queue to load: the call signs, then the lines
+    const id = this.sign.id, ids = [netId(id), ...WINGS.map((n) => csId(id, n))];
+    for (const v of Object.keys(VOICES)) {
+      for (const k of Object.keys(v === 'p' ? {} : WING_LINES)) ids.push(lineId(v, k));
+      if (v === 'p') for (const k of Object.keys(ORDER_LINES)) ids.push(lineId('p', `order_${k}`));
+    }
+    prefetch(ids);
   }
 
   /** The name of the platoon's tank number n: "WARHORSE 3". */
