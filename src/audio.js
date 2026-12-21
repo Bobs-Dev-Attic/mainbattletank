@@ -160,6 +160,12 @@ function makeSynth() {
   synth.owl_hoot = render(3, (t) => { const n = (u, d) => (u > 0 && u < d ? Math.sin(Math.PI * u / d) : 0); const e = n(t, 0.45) + n(t - 0.9, 0.15) * 0.6 + n(t - 1.2, 1.4) * (1 + 0.3 * Math.sin(t * 40)); return Math.sin(TAU * (420 - (t > 1.2 ? (t - 1.2) * 30 : 0)) * t) * 0.3 * e; });
   synth.eagle_owl_hoot = render(2.5, (t) => { const n = (u, d) => (u > 0 && u < d ? Math.sin(Math.PI * u / d) : 0); return Math.sin(TAU * 180 * t) * 0.4 * (n(t, 0.35) + n(t - 0.55, 0.6) * 0.8); });
   synth.owl_screech = render(2, (t) => (noise() * 0.5 + Math.sin(TAU * 2600 * t) * 0.15) * 0.4 * Math.sin(Math.PI * Math.min(1, t / 1.6)) * (t < 1.6 ? 1 : 0));
+  synth.chinook_rotor = render(4, (t) => { a = a * 0.9 + noise() * 0.1; const p1 = (t * 3.6) % 1, p2 = (t * 3.6 + 0.43) % 1; return a * 2.6 * (Math.exp(-p1 * 6) + Math.exp(-p2 * 6) * 0.8) + Math.sin(TAU * 520 * t) * 0.02 + a * 0.4; });
+  synth.winch = render(3, (t) => { b = b * 0.95 + noise() * 0.05; return Math.sin(TAU * (90 + t * 30) * t) * 0.12 * Math.min(1, t * 3) * (1 - t / 3) + (t > 1.2 && t < 1.3 ? noise() * 0.5 : 0) + b * 0.3; });
+  synth.sling_release = render(1.5, (t) => Math.sin(TAU * 1400 * t) * 0.4 * Math.exp(-t * 40) + (t > 0.25 ? noise() * 0.35 * Math.exp(-(t - 0.25) * 10) : 0));
+  synth.ammo_crate = render(1.5, (t) => (t < 0.05 ? Math.sin(TAU * 2200 * t) * 0.4 : 0) + (t > 0.4 && t < 0.9 ? noise() * 0.12 : 0) + (t > 0.9 ? noise() * 0.5 * Math.exp(-(t - 0.9) * 25) : 0));
+  synth.shell_stow = render(1.2, (t) => noise() * 0.15 * (t < 0.5 ? t * 2 : 0) + (t > 0.5 ? Math.sin(TAU * 310 * t) * 0.45 * Math.exp(-(t - 0.5) * 14) + noise() * 0.3 * Math.exp(-(t - 0.5) * 40) : 0));
+  synth.hatch_close = render(1, (t) => noise() * 0.06 * (t < 0.3 ? 1 : 0) + (t > 0.3 ? Math.sin(TAU * 420 * t) * 0.5 * Math.exp(-(t - 0.3) * 9) + noise() * 0.4 * Math.exp(-(t - 0.3) * 50) : 0));
   synth.turret_traverse = render(L, (t) => Math.sin(TAU * cyc(410) * t) * 0.18 + Math.sin(TAU * cyc(820) * t) * 0.08 + Math.sin(TAU * cyc(1230) * t) * 0.04 + noise() * 0.05);
   a = 0;
   synth.interior_hum = render(L, (t) => { a = a * 0.97 + noise() * 0.03; return Math.sin(TAU * 120 * t) * 0.12 + Math.sin(TAU * 240 * t) * 0.05 + a * 1.4; });
