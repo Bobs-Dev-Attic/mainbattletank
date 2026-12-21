@@ -103,8 +103,17 @@ jobs:
 
       # ffmpeg makes the smaller copies of the recordings that go into the app
       # (scripts/compress-sfx.mjs).
+      # (the runner's package mirror sometimes hangs: each try is cut off after four minutes and
+      # tried again, rather than holding the build until the job times out)
       - name: Install ffmpeg
-        run: command -v ffmpeg || (sudo apt-get update && sudo apt-get install -y --no-install-recommends ffmpeg)
+        timeout-minutes: 15
+        run: |
+          command -v ffmpeg && exit 0
+          for i in 1 2 3; do
+            sudo timeout 240 apt-get -o Acquire::Retries=3 update && sudo timeout 240 apt-get -o Acquire::Retries=3 install -y --no-install-recommends ffmpeg && exit 0
+            echo "ffmpeg install attempt $i failed or hung; trying again"; sleep 15
+          done
+          exit 1
 
       - name: Build web bundle and sync into Android project
         run: |
