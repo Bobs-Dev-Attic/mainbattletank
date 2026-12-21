@@ -8,6 +8,7 @@ import { freeGPU } from './gpu.js';
 import { CIV_PAINT } from './civmodels.js';
 import { Market } from './market.js';
 import { play } from './audio.js';
+import { wallPoint } from './egress.js';
 
 const QUIET = 40; // seconds of quiet before people come back out
 const PARKED = { desert: ['pickup', 'pickup', 'motorcycle'], highlands: ['pickup', 'motorcycle', 'horsecart'], coast: ['pickup', 'motorcycle', 'bicycle'], hills: ['pickup', 'bicycle', 'horsecart'] };
@@ -179,6 +180,11 @@ export class TownLife {
     if (b.door !== null && b.door !== undefined) return b.door;
     const g = this.game, c = Math.cos(b.rot || 0), s = Math.sin(b.rot || 0);
     b.door = false;
+    // the door it has (city.js, world.js plans), if the way out of it is clear
+    if (b.plan && b.plan.door) {
+      const p = wallPoint(b, '+z', b.plan.door.a, 1.3);
+      if (!g.blocked(p.x, p.z, 0.5, { noUnits: true })) { b.door = { x: p.x, z: p.z, out: Math.atan2(p.ox, p.oz) }; return b.door; }
+    }
     for (const [lx, lz] of [[0, b.hd + 1.3], [b.hw + 1.3, 0], [0, -b.hd - 1.3], [-b.hw - 1.3, 0]].sort(() => Math.random() - 0.5)) {
       const x = b.x + lx * c + lz * s, z = b.z - lx * s + lz * c;
       if (!g.blocked(x, z, 0.5, { noUnits: true })) { b.door = { x, z, out: Math.atan2(x - b.x, z - b.z) }; break; }
@@ -279,7 +285,8 @@ export class TownLife {
     const g = this.game, d = this.door(b);
     if (!d || b.folk <= 0) return null;
     b.folk--;
-    const s = g.addCivilian(d.x, d.z, { outfit: g.folkOutfit() });
+    // from just inside the doorway (people walk out of a house they're in: infantry.js move)
+    const s = g.addCivilian(d.x - Math.sin(d.out) * 2, d.z - Math.cos(d.out) * 2, { outfit: g.folkOutfit() });
     s.heading = d.out;
     s.home = { x: d.x + Math.sin(d.out) * 4, z: d.z + Math.cos(d.out) * 4 };
     s.dest = { x: s.home.x, z: s.home.z }; s.gait = 'walk';

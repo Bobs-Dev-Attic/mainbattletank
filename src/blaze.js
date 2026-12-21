@@ -230,21 +230,22 @@ export class Blaze {
     if (F.out || !(b.folk > 0) || g.mission && g.mission.noStrays) return;
     if ((F.outT -= dt) > 0) return;
     F.outT = 1.5 + Math.random() * 3;
-    // out of a door, any side that's clear
-    for (let tries = 0; tries < 6; tries++) {
+    // out of the door, or a window if it comes to that (egress.js), some of them alight
+    const alight = Math.random() < 0.12 + F.k * 0.45;
+    const flee = (s) => { s.threat = { x: b.x, z: b.z }; s.fleeFrom(); s.fleeLeft = 15 + Math.random() * 20; };
+    let s = g.egress ? g.egress.leave(b, { x: b.x, z: b.z }, alight ? null : flee, { burning: true }) : null;
+    // (no egress, or no way out of it: out of the side that's clear)
+    for (let tries = 0; !s && tries < 6; tries++) {
       const p = edgePoint(b, 1.2);
       if (g.blocked(p.x, p.z, 0.4, { noUnits: true })) continue;
-      b.folk--;
-      const s = g.addCivilian(p.x, p.z, { outfit: g.folkOutfit ? g.folkOutfit() : 'civ' });
+      s = g.addCivilian(p.x, p.z, { outfit: g.folkOutfit ? g.folkOutfit() : 'civ' });
       s.heading = Math.atan2(p.x - b.x, p.z - b.z);
-      s.threat = { x: b.x, z: b.z };
-      if (Math.random() < 0.12 + F.k * 0.45) this.setAlight(s);
-      else {
-        g.civVoice(s, Math.random() < 0.5 ? 'fire' : 'scream', true);
-        s.fleeFrom(); s.fleeLeft = 15 + Math.random() * 20;
-      }
-      return;
+      if (!alight) flee(s);
     }
+    if (!s) return;
+    b.folk--;
+    if (alight) this.setAlight(s);
+    else g.civVoice(s, Math.random() < 0.5 ? 'fire' : 'scream', true);
   }
 
   /** A person on fire: running blind, screaming, until they drop and roll (burnt, hurt) or die. */

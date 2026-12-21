@@ -871,7 +871,7 @@ export const CAMPAIGN_MISSIONS = {
   af_convoy: {
     name: 'THE SUPPLY ROAD',
     brief: 'A Soviet supply convoy is coming down the valley road through the pass: six trucks, tanks and BMPs as escort, a pair of Hinds overhead. Ambush it as it comes through. Destroy every truck before any gets away south.',
-    theatre: 'afghanistan', station: 'commander', recon: 'drone', support: true,
+    lang: 'ps', theatre: 'afghanistan', station: 'commander', recon: 'drone', support: true,
     setup(g) {
       platoon(g, -150, 230, 0, 3);
       g.squad.mode = 'hold';
@@ -903,7 +903,7 @@ export const CAMPAIGN_MISSIONS = {
   af_firebase: {
     name: 'OPERATION MAGISTRAL',
     brief: 'The Soviets hold the village at the centre of the valley as a firebase: dug-in tanks, BMPs, technicals and infantry on the roofs, and the Hinds are parked there. Drive up the valley, break the firebase and shoot down the gunships when they lift. Spare the villagers.',
-    theatre: 'afghanistan', weather: 'snow', station: 'gunner', recon: 'drone', support: true,
+    lang: 'ps', theatre: 'afghanistan', weather: 'snow', station: 'gunner', recon: 'drone', support: true,
     setup(g) {
       platoon(g, 0, -760, 0, 6);
       g.addDepot(-60, -820, 0);
@@ -1486,7 +1486,7 @@ export const CAMPAIGN_MISSIONS = {
   nato_border: {
     name: 'THE BORDER BRIDGE',
     brief: 'NATO\'s eastern flank, a what-if. The war has spilled over the border, and a column is coming for the river bridge. Refugees are still crossing it, westward. Your US platoon and an allied infantry section hold the west bank until the brigade comes up: let the refugees over, and let nothing with a gun across. The guns (ARTY) and the Apaches are yours.',
-    theatre: 'balkans', weather: 'rain', station: 'gunner', recon: 'drone', support: { arty: 'paladin', air: ['apache', 'a10'] }, lang: 'uk',
+    theatre: 'balkans', weather: 'rain', station: 'gunner', recon: 'drone', support: { arty: 'paladin', air: ['apache', 'a10'] }, lang: 'pl', // Polish villagers; the refugees speak Ukrainian
     setup(g) {
       const b = (g.bridge = bridges()[0]);
       platoon(g, b.x - 80, b.z0 - 10, Math.PI / 2, 4);
@@ -1502,7 +1502,7 @@ export const CAMPAIGN_MISSIONS = {
       for (let i = 0; i < 14; i++) {
         const p = along((50 + rnd() * 140) * east), side = (rnd() - 0.5) * 12;
         const c = g.addCivilian(p.x - b.dz * side, p.z + b.dx * side, { outfit: 'civB' });
-        c.leg = 0; g.refugees.push(c);
+        c.leg = 0; c.lang = 'uk'; g.refugees.push(c);
       }
       g.refT = 0;
     },

@@ -1660,7 +1660,9 @@ export class Soldier {
   land() {
     const a = this.air, g = this.game;
     this.air = null;
-    if (a.kind === 'jump') {
+    // a hurdle, or a scramble out of a low window, lands on its feet; a jump from upstairs (egress.js)
+    // goes down in a heap, and may hurt (fallDamage)
+    if (a.kind === 'jump' && (a.y0 ?? this.y) - this.floorAt(a.cx, a.cz) < 2.2) {
       this.x = a.cx; this.z = a.cz; this.y = this.floorAt(this.x, this.z);
       this.pose[K.pitch] = 0; this.pose[K.roll] = 0;
       this.setState(this.gait, 0.15);

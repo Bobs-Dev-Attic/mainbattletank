@@ -1,5 +1,20 @@
 # Changelog
 
+## 0.127.0
+**People leave a house that's shot at through its doors and windows, and new languages.**
+- When a house is shot at or catches fire, the people inside come running out of its door, from
+  inside the house, instead of appearing beside it. If the door faces the guns, is blocked, or the
+  house is burning or falling in, some climb out of a back window instead. From upstairs they
+  jump, land in a heap, and may hurt a leg.
+- People coming home and going out also use the house's real door.
+- The village at the NATO border now speaks Polish, and the refugees crossing the bridge speak
+  Ukrainian.
+- Afghanistan's villagers now speak Dari, and Pashto in the Pashtun valleys (The Supply Road,
+  Operation Magistral), instead of Iraqi Arabic. Their chat is about the buzkashi, a sick donkey,
+  money from a cousin in Peshawar and the Shurawi on the road.
+- 117 new lines to record are in docs/placeholder-voices.csv. Until they're recorded, people
+  shout, scream and cry without words.
+
 ## 0.126.0
 **Your platoon has call signs, and a new radio net to use them.**
 - Each mission gives the platoon one of 16 call signs: Sabre, Warhorse, Bulldog, Comanche,
