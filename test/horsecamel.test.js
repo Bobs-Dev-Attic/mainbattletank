@@ -1,0 +1,43 @@
+import { describe, it, expect } from 'vitest';
+import { horseCall, stockCall, alertCall, gallop, bellFor, HORSE } from '../src/animalsound.js';
+import { SOUNDS } from '../src/sounds.js';
+
+const seq = (...v) => { let i = 0; return () => v[i++ % v.length]; };
+
+describe('horses', () => {
+  it('only a whinny carries from far off', () => {
+    expect(horseCall({ near: 60 }, seq(0.1))).toBe('horse_neigh');
+    expect(horseCall({ near: 60 }, seq(0.9))).toBe(null);
+  });
+  it('a standing horse close to nickers, blows or shakes its harness', () => {
+    const got = new Set([0.1, 0.4, 0.7, 0.9].map((r) => horseCall({ near: 10, moving: false }, seq(r))));
+    expect([...got].sort()).toEqual(['horse_blow', 'horse_harness', 'horse_neigh', 'horse_nicker']);
+  });
+  it('a moving horse doesn\'t nicker', () => {
+    for (const r of [0.1, 0.4, 0.7, 0.9]) expect(horseCall({ near: 10, moving: true }, seq(r))).not.toBe('horse_nicker');
+  });
+  it('the timings are sane', () => {
+    expect(HORSE.callGap[0]).toBeLessThan(HORSE.callGap[1]);
+    expect(HORSE.tankNear).toBeLessThan(HORSE.spook);
+  });
+});
+
+describe('camels', () => {
+  it('chew only when you are close', () => {
+    expect(stockCall('camel', 'camel_groan', 5, seq(0.1))).toBe('camel_chew');
+    expect(stockCall('camel', 'camel_groan', 40, seq(0.1))).toBe('camel_grumble');
+    expect(stockCall('camel', 'camel_groan', 40, seq(0.9))).toBe('camel_groan');
+  });
+  it('the others keep their one call', () => { expect(stockCall('goat', 'goat_bleat', 5, seq(0.1))).toBe('goat_bleat'); });
+  it('snort when they look up; run on soft feet; some wear a low bell', () => {
+    expect(alertCall('camel')).toBe('camel_snort');
+    expect(alertCall('cow')).toBe(null);
+    expect(gallop('camel').id).toBe('camel_run');
+    expect(gallop('cow').id).toBe('herd_hooves');
+    expect(bellFor('camel', 0.1).rate).toBeLessThan(bellFor('cow', 0.1).rate);
+  });
+  it('every id used is a sound', () => {
+    const ids = new Set(SOUNDS.map((s) => s.id));
+    for (const id of ['horse_neigh', 'horse_nicker', 'horse_blow', 'horse_harness', 'horse_scream', 'horse_dying', 'camel_grumble', 'camel_chew', 'camel_snort', 'camel_bellow', 'camel_run']) expect(ids.has(id)).toBe(true);
+  });
+});

@@ -19,11 +19,11 @@ const GALLOP = {
   goat: { rate: 1.25, vol: 0.45 },
   sheep: { rate: 1.1, vol: 0.5 },
   cow: { rate: 0.75, vol: 0.75 },
-  camel: { rate: 0.8, vol: 0.7 },
+  camel: { rate: 0.8, vol: 0.7, id: 'camel_run' }, // soft padded feet, not hooves
 };
 
 // the bells: who wears them (the share of the herd) and their pitch
-const BELL = { goat: { share: 0.4, rate: 1.3 }, sheep: { share: 0.35, rate: 1.1 }, cow: { share: 0.5, rate: 0.72 } };
+const BELL = { goat: { share: 0.4, rate: 1.3 }, sheep: { share: 0.35, rate: 1.1 }, cow: { share: 0.5, rate: 0.72 }, camel: { share: 0.3, rate: 0.58 } };
 
 /** A dog's call when it's barking anyway (a timer, a fright): o: { mode, fear, night, near (m to the
  *  nearest person or vehicle) }. A dog over its food growls at someone close; a frightened one that
@@ -51,7 +51,7 @@ export function packBark(pack, t) {
 /** A herd's hooves as it bolts: { id, rate, vol }, or null for a kind that has none. */
 export function gallop(kind) {
   const G = GALLOP[kind];
-  return G ? { id: 'herd_hooves', rate: G.rate, vol: G.vol } : null;
+  return G ? { id: G.id || 'herd_hooves', rate: G.rate, vol: G.vol } : null;
 }
 
 /** Whether a beast of this kind wears a bell (decided once, with roll 0..1), and its pitch. */
@@ -72,4 +72,36 @@ export function bellGap(speed, rnd = Math.random) {
 /** The cry of a beast hit and killed: a boar squeals; the others give their own cry. */
 export function deathCry(kind, cry) {
   return kind === 'boar' ? 'boar_squeal' : cry;
+}
+
+/** A grazing beast's own call, now and then (near: m from the ear). A camel has more to say than the
+ *  rest: a grumble and gurgle, its long groan, and, close enough to hear, the steady chewing of its
+ *  cud. The others give their one call. */
+export function stockCall(kind, cry, near, rnd = Math.random) {
+  if (kind !== 'camel') return cry;
+  if (near < 14 && rnd() < 0.45) return 'camel_chew';
+  return rnd() < 0.55 ? 'camel_grumble' : cry;
+}
+
+/** The sound a beast makes when it first lifts its head to stare at an engine: a camel snorts, the
+ *  others are silent. */
+export function alertCall(kind) { return kind === 'camel' ? 'camel_snort' : null; }
+
+/** The horses of the carts and wagons (horses.js). */
+export const HORSE = {
+  callGap: [14, 40], // s between one horse's calls
+  firstCall: 20, // s: the first comes within this of a cart appearing
+  hear: 90, // m: calls further from the ear aren't played
+  spook: 70, // m: a shot or blast within this frightens it (or the alarm's own radius, if less)
+  spookGap: 6, // s: and it won't scream again for this long
+  tankNear: 18, // m: a tank moving past this close frightens it
+};
+
+/** A horse's call: o: { moving, near (m from the ear), pair (a wagon's two) }. A whinny that
+ *  carries is the likeliest from far off; close to, a standing horse nickers or shakes its harness. */
+export function horseCall(o, rnd = Math.random) {
+  const r = rnd();
+  if (o.near > 35) return r < (o.pair ? 0.5 : 0.4) ? 'horse_neigh' : null;
+  if (o.moving) return r < 0.3 ? 'horse_neigh' : r < 0.7 ? 'horse_harness' : 'horse_blow';
+  return r < 0.25 ? 'horse_neigh' : r < 0.55 ? 'horse_nicker' : r < 0.8 ? 'horse_harness' : 'horse_blow';
 }

@@ -30,11 +30,11 @@ describe('animal voices', () => {
     expect(gallop('cow').vol).toBeGreaterThan(gallop('goat').vol);
     expect(gallop('dog')).toBe(null);
   });
-  it('some goats, sheep and cows wear bells; deer and camels none', () => {
+  it('some goats, sheep, cows and camels wear bells; deer none', () => {
     expect(bellFor('goat', 0.1)).toBeTruthy();
     expect(bellFor('goat', 0.99)).toBe(null);
     expect(bellFor('deer', 0)).toBe(null);
-    expect(bellFor('camel', 0)).toBe(null);
+    expect(bellFor('camel', 0.99)).toBe(null);
     expect(bellFor('cow', 0).rate).toBeLessThan(bellFor('goat', 0).rate);
   });
   it('bells clank faster the faster the beast goes', () => {

@@ -166,6 +166,18 @@ function makeSynth() {
   synth.ammo_crate = render(1.5, (t) => (t < 0.05 ? Math.sin(TAU * 2200 * t) * 0.4 : 0) + (t > 0.4 && t < 0.9 ? noise() * 0.12 : 0) + (t > 0.9 ? noise() * 0.5 * Math.exp(-(t - 0.9) * 25) : 0));
   synth.shell_stow = render(1.2, (t) => noise() * 0.15 * (t < 0.5 ? t * 2 : 0) + (t > 0.5 ? Math.sin(TAU * 310 * t) * 0.45 * Math.exp(-(t - 0.5) * 14) + noise() * 0.3 * Math.exp(-(t - 0.5) * 40) : 0));
   synth.hatch_close = render(1, (t) => noise() * 0.06 * (t < 0.3 ? 1 : 0) + (t > 0.3 ? Math.sin(TAU * 420 * t) * 0.5 * Math.exp(-(t - 0.3) * 9) + noise() * 0.4 * Math.exp(-(t - 0.3) * 50) : 0));
+  // 0.125.0: horses and camels
+  synth.horse_neigh = render(2, (t) => { const f = 520 + Math.sin(t * 4.5) * 160 - t * 120 + Math.sin(t * 70) * 40 * Math.min(1, t); return (Math.sin(TAU * f * t) * 0.22 + Math.sin(TAU * 2 * f * t) * 0.08 + noise() * 0.04) * Math.sin(Math.PI * Math.min(1, t / 1.7)) * (t < 1.7 ? 1 : 0); });
+  synth.horse_nicker = render(1.2, (t) => Math.sin(TAU * 110 * t) * 0.25 * Math.max(0, Math.sin(TAU * 14 * t)) * Math.sin(Math.PI * Math.min(1, t / 0.9)) * (t < 0.9 ? 1 : 0));
+  synth.horse_blow = render(1.2, (t) => noise() * 0.3 * (0.5 + 0.5 * Math.sign(Math.sin(TAU * 28 * t))) * Math.sin(Math.PI * Math.min(1, t / 1)) * (t < 1 ? 1 : 0));
+  synth.horse_harness = render(1.5, (t) => { let v = 0; for (let k = 0; k < 6; k++) { const u = t - k * 0.09 - (k > 2 ? 0.25 : 0); if (u > 0) v += Math.sin(TAU * (2800 + k * 310) * u) * 0.12 * Math.exp(-u * 30); } return v + (t > 1 && t < 1.06 ? noise() * 0.4 : 0); });
+  synth.horse_scream = render(2, (t) => { const f = 900 + Math.sin(t * 9) * 250 - t * 200; return (Math.sin(TAU * f * t) * 0.2 + noise() * 0.12) * Math.sin(Math.PI * Math.min(1, t / 1.4)) * (t < 1.4 ? 1 : 0) + (t > 1.2 ? noise() * 0.2 * Math.max(0, Math.sin(t * 40)) * Math.exp(-(t - 1.2) * 4) : 0); });
+  synth.horse_dying = render(2.5, (t) => (t < 1.3 ? (Math.sin(TAU * (800 - t * 450) * t) * 0.2 + noise() * 0.1) * Math.sin(Math.PI * t / 1.3) : 0) + (t > 1.5 ? Math.sin(TAU * 60 * t) * 0.5 * Math.exp(-(t - 1.5) * 8) + noise() * 0.3 * Math.exp(-(t - 1.5) * 6) : 0));
+  synth.camel_grumble = render(2, (t) => (Math.sign(Math.sin(TAU * (75 + Math.sin(t * 6) * 15) * t)) * 0.12 + noise() * 0.06) * (0.5 + 0.5 * Math.sin(TAU * 7 * t)) * Math.sin(Math.PI * t / 2));
+  synth.camel_chew = render(2.5, (t) => { const ph = (t * 1.6) % 1; return noise() * 0.18 * Math.exp(-ph * 10) + noise() * 0.05 * Math.exp(-((ph - 0.5) ** 2) * 80); });
+  synth.camel_snort = render(1, (t) => noise() * 0.6 * Math.exp(-t * 9) + (t > 0.3 && t < 0.6 ? Math.sin(TAU * 90 * t) * 0.15 : 0));
+  synth.camel_bellow = render(2.5, (t) => (Math.sign(Math.sin(TAU * (130 + Math.sin(t * 3) * 40) * t)) * 0.18 + noise() * 0.1 * Math.max(0, Math.sin(t * 30))) * Math.sin(Math.PI * Math.min(1, t / 2.2)) * (t < 2.2 ? 1 : 0));
+  synth.camel_run = render(3, (t) => { let v = 0; for (let k = 0; k < 10; k++) { const u = t - k * 0.3 - (k % 2) * 0.08; if (u > 0) v += (Math.sin(TAU * 55 * u) * 0.35 + noise() * 0.12) * Math.exp(-u * 22); } return v; });
   // 0.124.0: crows and vultures; loading the resupply
   synth.crow_alarm = render(1.5, (t) => { let v = 0; for (let k = 0; k < 5; k++) { const u = t - k * 0.19 - (k % 2) * 0.05; if (u > 0 && u < 0.2) v += (Math.sign(Math.sin(TAU * (700 - u * 600 + k * 40) * u)) * 0.18 + noise() * 0.1) * Math.sin(Math.PI * u / 0.2); } return v + noise() * 0.2 * Math.exp(-t * 5); });
   synth.crow_flock = render(4, (t) => { let v = 0; for (let k = 0; k < 8; k++) { const u = t - k * 0.47 - Math.sin(k * 3.1) * 0.15; if (u > 0 && u < 0.28) v += (Math.sign(Math.sin(TAU * (560 - u * 400 + (k % 3) * 60) * u)) * 0.12 + noise() * 0.06) * Math.sin(Math.PI * u / 0.28) * (0.5 + 0.5 * Math.sin(k)); } return v; });
