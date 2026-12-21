@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.122.0
+**A new scene behind the menu every 15 to 20 seconds.**
+- The menu backdrop now plays a run of short scenes of the Abrams at work, fading from one to
+  the next: a patrol at noon, a column of three rolling out at dawn, a gunnery shoot, overwatch
+  on high ground at dusk, a night prowl lit up by its own main gun, a charge through a dust
+  storm, and a high crane shot over the morning mist.
+- Each scene has its own camera, hour and weather, and the tank is in a different spot each time.
+- Once you've fought in another country, it joins the run too: rain over the Balkan hills, snow
+  in the Afghan mountains.
+
 ## 0.121.0
 **Bats and owls.**
 - **Bats** come out on warm, dry, still nights in every country. They flit and jink round the
