@@ -42,7 +42,7 @@ export function scatter(g, x, z, r, rad = 4, ok = standable) {
  *  mission calls for). The wedge starts somewhere a little different each time. */
 export function platoon(g, x, z, h, count = 4) {
   const slots = [[0, 0], [-40, -35], [40, -35], [0, -70], [-80, -70], [80, -70]];
-  const names = ['SABRE 1', 'SABRE 2', 'SABRE 3', 'SABRE 4', 'SABRE 5', 'SABRE 6'];
+  const names = [1, 2, 3, 4, 5, 6].map((n) => (g.net ? g.net.name(n) : `SABRE ${n}`));
   const at = (x0, z0, h0) => slots.slice(0, count).map(([r, f]) => [x0 + Math.sin(h0) * f - Math.cos(h0) * r, z0 + Math.cos(h0) * f + Math.sin(h0) * r]);
   // a shift and a turn of the whole wedge, kept only if no tank that had room to stand loses it
   const base = at(x, z, h), room = base.map(([px, pz]) => standable(g, px, pz, 4));

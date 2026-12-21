@@ -105,10 +105,10 @@ export class Resupply {
     this.job = { dz, from: { x: dz.x + dx * r + dz2 * 300, z: dz.z + dz2 * r - dx * 300 }, home: { x: dz.x + dx * 3000, z: dz.z + dz2 * 3000 }, at: { x: st.x, z: st.z }, eta, stowed: 0 };
     this.state = 'flying';
     this.suggested = true;
-    g.radioCall('SABRE 6: HAULER, SABRE 6. REQUEST EMERGENCY RESUPPLY, CLASS FIVE, MAIN GUN, AT MY POSITION.', 'vo_resupply_request');
+    g.radioCall(`${g.player.name}: HAULER, THIS IS ${g.player.name}. REQUEST EMERGENCY RESUPPLY, CLASS FIVE, MAIN GUN, AT MY POSITION.`, 'vo_resupply_request');
     if (g.support && g.support.line) {
-      g.support.line(`HAULER 2-6: ROGER, SABRE 6. WHEELS UP WITH A FULL LOAD. E.T.A. ${Math.round(eta)} SECONDS. POP SMOKE IF YOU NEED TO.`, 'vo_resupply_eta', 3);
-    } else setTimeout(() => g.running && g.radioCall(`HAULER 2-6: ROGER, SABRE 6. WHEELS UP. E.T.A. ${Math.round(eta)} SECONDS.`, 'vo_resupply_eta'), 3000);
+      g.support.line(`HAULER 2-6: ROGER, ${g.player.name}. WHEELS UP WITH A FULL LOAD. E.T.A. ${Math.round(eta)} SECONDS. POP SMOKE IF YOU NEED TO.`, 'vo_resupply_eta', 3);
+    } else setTimeout(() => g.running && g.radioCall(`HAULER 2-6: ROGER, ${g.player.name}. WHEELS UP. E.T.A. ${Math.round(eta)} SECONDS.`, 'vo_resupply_eta'), 3000);
     this.heli = new Chinook(g, this.job.from, dz);
   }
 
@@ -147,7 +147,7 @@ export class Resupply {
   /** The Chinook is over the zone with the load on the ground: it lets go, the crew climb down. */
   released() {
     const g = this.game;
-    g.radioCall('HAULER 2-6: LOAD\'S ON THE DECK. RELEASING. HAULER IS R.T.B. GOOD HUNTING, SABRE.', 'vo_resupply_release');
+    g.radioCall('HAULER 2-6: LOAD\'S ON THE DECK. RELEASING. HAULER IS R.T.B. GOOD HUNTING.', 'vo_resupply_release');
     this.state = 'crew';
     setTimeout(() => this.game.running && this.game.intercom('COMMANDER: LOADER, GUNNER, GO GET IT. MAKE IT QUICK.', 'vo_resupply_go'), 2500);
     this.startCrew();

@@ -42,6 +42,7 @@ import { Devils } from './devils.js';
 import { Trains } from './railway.js';
 import { batterBarrier } from './barriers.js';
 import { HorseVoices } from './horses.js';
+import { RadioNet } from './radionet.js';
 import { Traffic } from './traffic.js';
 import { Depot } from './allies.js';
 import { Fauna } from './fauna.js';
@@ -56,7 +57,7 @@ import { HOUR, latOf, decOf, sunAt, sunTimes, skyDir, lightAt, startHour, lightO
 import { addLights, hasLights } from './vehiclelights.js';
 import { Fronts } from './weatherfront.js';
 import { Physics, physicsReady } from './physics.js';
-import { Squad } from './squad.js';
+import { Squad, wingType } from './squad.js';
 import { Recon } from './recon.js';
 import { Ice, iceThickness } from './ice.js';
 import { RepairCrew } from './crewfx.js';
@@ -120,7 +121,7 @@ export class Game {
     this.leafFall = new LeafFall();
     this.devils = world.devils = new Devils(world, settings().quality);
     this.trains = world.trains = new Trains(this, world.railPaths || [], world.scene);
-    this.traffic = new Traffic(this); this.traffic.setWorld(world); this.horses = new HorseVoices(this);
+    this.traffic = new Traffic(this); this.traffic.setWorld(world); this.horses = new HorseVoices(this); this.net ||= new RadioNet(this);
     this.bridgefx?.setWorld(world);
     this.fauna = new Fauna(this);
     this.raptors = new Raptors(this);
@@ -186,7 +187,7 @@ export class Game {
     this.devils = world.devils ||= new Devils(world, settings().quality);
     this.trains = world.trains ||= new Trains(this, world.railPaths || [], world.scene);
     this.trains.game = this;
-    this.traffic = new Traffic(this); this.traffic.setWorld(world); this.horses = new HorseVoices(this);
+    this.traffic = new Traffic(this); this.traffic.setWorld(world); this.horses = new HorseVoices(this); this.net ||= new RadioNet(this);
     this.bridgefx?.setWorld(world);
     this.fauna = new Fauna(this);
     this.raptors = new Raptors(this);
@@ -572,6 +573,7 @@ export class Game {
     this.sappers.reset();
     this.redMorale.reset();
     this.avlbs.reset();
+    this.net.reset(this.mission.callsign); // the platoon's call sign, before its tanks are named
     this.mission.setup(this);
     if (this.depots.length) {
       const m0 = this.mission.marks;
@@ -814,6 +816,7 @@ export class Game {
     else if (P.alive) { P.aiDrives = true; P.aiGuns = true; P.holdFire = false; } // the crew carries on without us
     this.traffic.update(dt);
     this.horses.update(dt);
+    this.net.update(dt);
     this.town.update(dt);
     this.bridgefx.update(dt);
     this.sappers.update(dt);
@@ -1358,6 +1361,8 @@ export class Game {
     if (u.side === 'blue' && u !== this.player) dmg *= 0.7;
     u.hp -= dmg;
     if (by) u.lastHitBy = by;
+    // a wingman hit but still going says so
+    if (u.side === 'blue' && u !== this.player && u.kind === 'abrams' && u.hp > 0 && dmg > 2 && this.time - (u.hitSaid ?? -99) > 40) { u.hitSaid = this.time; this.net.wing(u, 'damaged', { drop: true }); }
     if (by === this.player) this.hits++;
     if (u === this.player && dmg > 2) {
       const c = this.crew;
@@ -1462,7 +1467,7 @@ export class Game {
     if (this.crew.designated === u) this.crew.designated = null;
     if (u === this.player) { this.report("WE'RE GOING OVER! HOLD ON!", 'vo_rollover'); return; }
     if (u.side === 'civ' && this.traffic) { this.traffic.crashOut(u, null, true); return; }
-    if (u.side === 'blue') this.radioCall(`${u.name} HAS ROLLED OVER AND IS OUT OF ACTION!`, 'vo_wing_hit');
+    if (u.side === 'blue') this.net.wing(u, 'rolled', { old: 'vo_wing_hit', ttl: 12 });
   }
 
   destroy(u, by, info = {}) {
@@ -1513,8 +1518,12 @@ export class Game {
       this.score += VALUE[u.kind];
       if (by && by.side === 'blue') this.moraleHit(u.kind === 'enemyTank' || u.kind === 'hind' ? 0.04 : 0.015);
       if (by === this.player) { this.score += 50; if (this.crew.designated === u) this.crew.designated = null; if (this.player.ai.forced === u) this.player.ai.forced = null; this.voice('vo_target'); }
-      else if (by && by.side === 'blue' && !by.support) this.radioCall(`${by.name}: TARGET DESTROYED`, 'vo_wing_kill');
-    } else if (u.side === 'blue') this.radioCall(`${u.name} IS HIT AND OUT OF ACTION!`, 'vo_wing_hit');
+      else if (by && by.side === 'blue' && !by.support && by.kind === 'abrams' && u.kind !== 'hind') this.net.kill(by, wingType(u));
+      else if (by && by.side === 'blue' && !by.support && u.kind !== 'hind') this.radioCall(`${by.name}: TARGET DESTROYED`, 'vo_wing_kill');
+    } else if (u.side === 'blue') {
+      if (u.kind === 'abrams') this.net.lost(u, kind === 'catastrophic');
+      else this.radioCall(`${u.name} IS HIT AND OUT OF ACTION!`, 'vo_wing_hit');
+    }
     if (u.side === 'blue' && u.kind === 'abrams') { this.moraleHit(u === this.player ? -0.15 : -0.12); this.redMorale.gain(0.08); }
   }
 

@@ -5,8 +5,6 @@
 // WEAPONS FREE or HOLD FIRE. The map shows the ground, the town and roads, the platoon, and the
 // enemy wherever the platoon has seen him.
 import { WORLD, GRID, vertexHeight, groundHeight } from './terrain.js';
-import { hasRecording, voiceRemaining, play } from './audio.js';
-import { callsignId, WING_WORDS } from './sounds.js';
 
 // slots: (right, forward) metres from the leader, in the leader's heading
 const FORMATIONS = {
@@ -100,11 +98,11 @@ export class Squad {
 
   command(c) {
     const g = this.game;
-    if (c === 'formation') { this.formation = ORDER[(ORDER.indexOf(this.formation) + 1) % ORDER.length]; this.call(`PLATOON, ${FORMATIONS[this.formation].name}.`, `vo_plt_${this.formation}`); }
-    else if (c === 'follow') { this.mode = 'follow'; this.wp = null; this.route = []; if (g.crew.drv === 'squad') g.crew.drv = 'stop'; this.call('PLATOON, FOLLOW ME.', 'vo_plt_follow'); this.ack(); }
-    else if (c === 'hold') { this.mode = 'hold'; this.wp = null; this.route = []; if (g.crew.drv === 'squad') g.crew.drv = 'stop'; this.call('PLATOON, HALT. HOLD HERE.', 'vo_plt_hold'); this.ack(); }
-    else if (c === 'weapons') { this.weaponsFree = !this.weaponsFree; this.call(this.weaponsFree ? 'PLATOON, WEAPONS FREE.' : 'PLATOON, HOLD FIRE.', this.weaponsFree ? 'vo_plt_weapons_free' : 'vo_plt_hold_fire'); this.ack(); }
-    else if (c === 'speed') { this.speed = this.speed > 0.8 ? 0.45 : this.speed > 0.5 ? 1 : 0.7; this.call(`PLATOON, ${this.speed > 0.8 ? 'FULL SPEED' : this.speed > 0.5 ? 'NORMAL SPEED' : 'SLOW'}.`, this.speed > 0.8 ? 'vo_plt_speed' : null); }
+    if (c === 'formation') { this.formation = ORDER[(ORDER.indexOf(this.formation) + 1) % ORDER.length]; this.order(this.formation, `PLATOON, ${FORMATIONS[this.formation].name}.`); }
+    else if (c === 'follow') { this.mode = 'follow'; this.wp = null; this.route = []; if (g.crew.drv === 'squad') g.crew.drv = 'stop'; this.order('follow', 'PLATOON, FOLLOW ME.'); }
+    else if (c === 'hold') { this.mode = 'hold'; this.wp = null; this.route = []; if (g.crew.drv === 'squad') g.crew.drv = 'stop'; this.order('hold', 'PLATOON, HALT. HOLD HERE.'); }
+    else if (c === 'weapons') { this.weaponsFree = !this.weaponsFree; this.order(this.weaponsFree ? 'free' : 'tight', this.weaponsFree ? 'PLATOON, WEAPONS FREE.' : 'PLATOON, HOLD FIRE.'); }
+    else if (c === 'speed') { this.speed = this.speed > 0.8 ? 0.45 : this.speed > 0.5 ? 1 : 0.7; this.order(this.speed > 0.8 ? 'fast' : this.speed > 0.5 ? 'normal' : 'slow', `PLATOON, ${this.speed > 0.8 ? 'FULL SPEED' : this.speed > 0.5 ? 'NORMAL SPEED' : 'SLOW'}.`); }
     else if (c === 'lead') g.cycleLead();
     else if (c === 'repair') g.orderRepair();
     else if (c === 'self') {
@@ -152,8 +150,7 @@ export class Squad {
     this.route = [];
     for (const w of pts.slice(0, 8)) this.route.push({ x: w.x, z: w.z });
     this.routeSet();
-    this.call(`PLATOON, MOVE TO THE OBJECTIVE, ${this.route.length} LEGS.`, 'vo_plt_move');
-    this.ack();
+    this.order('objective', `PLATOON, MOVE TO THE OBJECTIVE, ${this.route.length} LEGS.`);
   }
 
   /** Headings along the route, and the platoon moving to its first waypoint. */
@@ -168,10 +165,10 @@ export class Squad {
   }
 
   /** An order over the radio: spoken if recorded, else the squelch. */
-  call(text, id) { this.game.say(text, hasRecording(id) ? id : 'radio'); }
 
   /** A wingman answers once the order has been said. */
-  ack() { setTimeout(() => this.game.running && this.game.voice(Math.random() < 0.5 ? 'vo_roger' : 'vo_moving'), Math.max(0.9, voiceRemaining() + 0.3) * 1000); }
+  /** An order to the platoon on the net, and the wingmen answering it (radionet.js). */
+  order(key, text) { this.game.net.order(key, text); }
 
   buttons() {
     const set = (k, t) => { const el = document.querySelector(`[data-sq="${k}"]`); if (el && el.dataset.t !== t) { el.dataset.t = t; el.innerHTML = t; } };
@@ -202,7 +199,7 @@ export class Squad {
     const st = e.st || e;
     const brg = Math.round(((Math.atan2(-(st.x - P.st.x), st.z - P.st.z) * 180 / Math.PI) + 360) % 360) % 360;
     const rng = Math.round(Math.hypot(st.x - P.st.x, st.z - P.st.z) / 10) * 10;
-    if (!this.radio(u, e, 'spot', `, BEARING ${String(brg).padStart(3, '0')}, RANGE ${rng}, ELEVATION ${Math.round(st.y ?? 0)}.`)) return;
+    if (!g.net.contact(u, e, wingType(e), `. BEARING ${String(brg).padStart(3, '0')}, RANGE ${rng}.`)) return;
     this.called.add(e); this.calledAt = g.time;
     // troops come in groups: the ones round him have been called with him
     if (!e.st) for (const s of g.soldiers || []) if (s.alive && s.side === e.side && Math.hypot(s.x - e.x, s.z - e.z) < 40) this.called.add(s);
@@ -215,19 +212,7 @@ export class Squad {
     if (u === g.player || !e || !e.alive) return;
     u.ai.engaged = e; u.ai.engagedAt = g.time;
     if (u.ai.calledEng === e || g.time - this.engAt < 6) return;
-    if (this.radio(u, e, 'eng', '!')) { u.ai.calledEng = e; this.engAt = g.time; }
-  }
-
-  /** A wingman on the platoon radio: his callsign, then the call, one straight after the other,
-   *  if they're recorded; else the squelch, with the words on the screen. False when the crew is
-   *  talking and a recorded call has to wait. what: 'spot' or 'eng'. */
-  radio(u, e, what, tail) {
-    const g = this.game, type = wingType(e), line = `vo_wing_${what}_${type}`, cs = callsignId(u.name);
-    const text = `${u.name}: ${what === 'spot' ? 'CONTACT' : 'ENGAGING'}, ${WING_WORDS[type][0]}${tail}`;
-    if (!hasRecording(line)) { g.say(text, 'radio'); return true; }
-    if (voiceRemaining() > 0.3) return false;
-    if (cs && hasRecording(cs)) { g.say(text, cs); play(line, { vol: 0.9, chain: true }); } else g.say(text, line);
-    return true;
+    if (g.net.engaging(u, wingType(e))) { u.ai.calledEng = e; this.engAt = g.time; }
   }
 
   /** Where the wingmen's guns are pointed: each one's target, for a few seconds after he fires on
@@ -288,8 +273,13 @@ export class Squad {
       const foe = this.contact();
       const tanksMoving = wing.filter((u) => u.alive && u.kind === 'abrams');
       const bounding = !!foe && tanksMoving.length >= 2;
-      if (bounding && !this.bounding) { this.boundAt = now; this.boundSet = 0; g.radioCall('BOUNDING OVERWATCH.', 'vo_bounding'); }
-      if (bounding && now - this.boundAt > 12) { this.boundSet ^= 1; this.boundAt = now; }
+      if (bounding && !this.bounding) { this.boundAt = now; this.boundSet = 0; g.net.order('bound', 'PLATOON, BOUNDING OVERWATCH.'); }
+      if (bounding && now - this.boundAt > 12) {
+        this.boundSet ^= 1; this.boundAt = now;
+        // one of those halting to cover calls it when he's in position
+        const cover = tanksMoving.filter((u, j) => u !== L && (j + this.boundSet) % 2 === 0);
+        if (cover.length) { const u = cover[Math.floor(Math.random() * cover.length)]; setTimeout(() => g.running && u.alive && g.net.wing(u, 'set', { drop: true }), 3500); }
+      }
       this.bounding = bounding;
       this.members.forEach((u, i) => {
         if (u === L && g.crew.drv !== 'squad') return;
@@ -543,7 +533,7 @@ export class Squad {
       const first = !this.route.length;
       this.route.push({ x: p.x, z: p.z });
       this.routeSet();
-      if (first) { this.call(`PLATOON, MOVE TO GRID ${gridRef(p.x, p.z)}.`, 'vo_plt_move'); this.ack(); }
+      if (first) this.order('move', `PLATOON, MOVE TO GRID ${gridRef(p.x, p.z)}.`);
       else g.say(`WAYPOINT ${this.route.length} ADDED, GRID ${gridRef(p.x, p.z)}.`, 'radio');
     }
     this.buttons();

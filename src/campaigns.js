@@ -1291,6 +1291,7 @@ export const CAMPAIGN_MISSIONS = {
     cue: (g) => { const s = g.patrol.find((p) => p.alive); return s && { x: s.x, y: groundHeight(s.x, s.z) + 3, z: s.z, label: 'THE PATROL' }; },
   },
   sp_dustoff: {
+    callsign: 'sabre', // the brief names SABRE 4
     name: 'DUSTOFF',
     brief: 'Iraq, 1991. SABRE 4 ran onto a mine out in the open desert and is burning. Its crew got out, three of them badly hurt, and the enemy has seen the smoke. A medevac helicopter is on its way. Get to them, hold the ground round the wreck till it comes, then keep the landing zone clear while it sets down, its medics bring the wounded aboard, and it lifts off. At least two of the wounded must be flown out.',
     theatre: 'desert', traffic: 0, station: 'gunner', recon: 'plane', support: true, casevac: false, // (its own medevac)

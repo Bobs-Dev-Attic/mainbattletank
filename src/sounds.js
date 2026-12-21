@@ -8,6 +8,8 @@
 // radio: a voice heard over the radio; the game plays it through a radio's narrow band, with
 // hiss and squelch, so a clean recording sounds right too.
 
+import { radioSounds, VOICES } from './callsigns.js';
+
 export const SOUNDS = [
   // ---- the Abrams ----
   { id: 'engine_start', sec: 6, prompt: 'M1 Abrams AGT1500 gas turbine engine starting up, rising jet turbine whine spooling up, starter motor, then settling to idle, outdoors, close' },
@@ -422,12 +424,12 @@ export const SOUNDS = [
   { id: 'ammo_crate', sec: 1.5, since: '0.123.0', prompt: 'a soldier cracking open a wooden ammunition crate: the snap of a metal band being cut, latches flipped, a heavy hinged lid thrown back, close, outdoors' },
   { id: 'shell_stow', sec: 1.2, since: '0.123.0', prompt: 'a 120mm tank round in its fibre tube handed up and slid into a steel ammunition rack in a tank turret: a hollow scrape and a solid metallic clunk as it seats, close, outdoors' },
   { id: 'hatch_close', sec: 1, since: '0.123.0', prompt: 'a heavy steel tank hatch pulled shut from inside: a hinge creak and a solid ringing clang, the latch thrown, outdoors, close' },
-  { id: 'vo_resupply_request', sec: 4, voice: true, radio: true, since: '0.123.0', prompt: 'male US Army tank commander on military radio, the tank engine idling behind him, urgent but controlled: "Hauler, Sabre Six. Request emergency resupply, class five, main gun, at my position.", radio filter' },
-  { id: 'vo_resupply_eta', sec: 4, voice: true, radio: true, since: '0.123.0', prompt: 'US Army CH-47 Chinook pilot on military radio, calm, heavy twin-rotor noise behind him: "Roger, Sabre Six. Wheels up with a full load. E.T.A. under a minute. Pop smoke if you need to.", radio filter' },
+  { id: 'vo_resupply_request', sec: 4, voice: true, radio: true, since: '0.123.0', prompt: 'male US Army tank commander on military radio, the tank engine idling behind him, urgent but controlled: "Hauler, Hauler. Request emergency resupply, class five, main gun, at my position, over.", radio filter' },
+  { id: 'vo_resupply_eta', sec: 4, voice: true, radio: true, since: '0.123.0', prompt: 'US Army CH-47 Chinook pilot on military radio, calm, heavy twin-rotor noise behind him: "Roger. Wheels up with a full load. E.T.A. under a minute. Pop smoke if you need to.", radio filter' },
   { id: 'vo_resupply_final', sec: 3, voice: true, radio: true, since: '0.123.0', prompt: 'US Army CH-47 Chinook pilot on military radio, calm, heavy twin-rotor noise behind him: loud: "Hauler Two-Six, short final with your load. Keep your heads down.", radio filter' },
-  { id: 'vo_resupply_release', sec: 4, voice: true, radio: true, since: '0.123.0', prompt: 'US Army CH-47 Chinook pilot on military radio, calm, heavy twin-rotor noise behind him: "Load is on the deck. Releasing. Hauler is R.T.B. Good hunting, Sabre.", radio filter' },
-  { id: 'vo_resupply_wait', sec: 3, voice: true, radio: true, since: '0.123.0', prompt: 'US Army CH-47 Chinook pilot on military radio, calm, heavy twin-rotor noise behind him: "Negative, Sabre. Hauler is turning around for another lift. Wait one.", radio filter' },
-  { id: 'vo_resupply_nodz', sec: 3.5, voice: true, radio: true, since: '0.123.0', prompt: 'US Army CH-47 Chinook pilot on military radio, calm, heavy twin-rotor noise behind him: "Sabre, no safe drop zone at your position. Move to open ground.", radio filter' },
+  { id: 'vo_resupply_release', sec: 4, voice: true, radio: true, since: '0.123.0', prompt: 'US Army CH-47 Chinook pilot on military radio, calm, heavy twin-rotor noise behind him: "Load is on the deck. Releasing. Hauler is R.T.B. Good hunting.", radio filter' },
+  { id: 'vo_resupply_wait', sec: 3, voice: true, radio: true, since: '0.123.0', prompt: 'US Army CH-47 Chinook pilot on military radio, calm, heavy twin-rotor noise behind him: "Negative. Hauler is turning around for another lift. Wait one.", radio filter' },
+  { id: 'vo_resupply_nodz', sec: 3.5, voice: true, radio: true, since: '0.123.0', prompt: 'US Army CH-47 Chinook pilot on military radio, calm, heavy twin-rotor noise behind him: "No safe drop zone at your position. Move to open ground.", radio filter' },
   { id: 'vo_resupply_low', sec: 3.5, voice: true, since: '0.123.0', prompt: 'male US Army tank loader over the intercom, a little worried: "Main gun rounds running low, sir. Call Hauler for a resupply."' },
   { id: 'vo_resupply_full', sec: 2, voice: true, since: '0.123.0', prompt: 'male US Army tank loader over the intercom, matter-of-fact: "We\'re fully stowed, sir. No need."' },
   { id: 'vo_resupply_go', sec: 2.5, voice: true, since: '0.123.0', prompt: 'male US Army tank commander over the intercom, brisk: "Loader, gunner, go get it. Make it quick."' },
@@ -828,6 +830,14 @@ export const WING_WORDS = {
 for (const [type, [, spot, eng]] of Object.entries(WING_WORDS)) {
   SOUNDS.push({ id: `vo_wing_spot_${type}`, sec: 1.4, voice: true, radio: true, since: '0.92.0', prompt: `male US Army tank commander on military radio, alert and clipped: "${spot}" (a wingman reporting an enemy he has just seen; it follows his callsign, so no breath before), radio filter` });
   SOUNDS.push({ id: `vo_wing_eng_${type}`, sec: 1.4, voice: true, radio: true, since: '0.92.0', prompt: `male US Army tank commander on military radio, firm, his gun about to fire: "${eng}" (a wingman opening fire on it; it follows his callsign, so no breath before), radio filter` });
+}
+
+// ---- 0.126.0: the platoon's call signs and the new platoon net (callsigns.js, radionet.js). The
+// call signs ("Warhorse Three,"), the player's net call ("Warhorse, Warhorse One,") and every line
+// in each speaker's voice; the game strings them together. Listed for recording in
+// docs/platoon-radio.csv, by speaker ----
+for (const [id, v, said, how, sec] of radioSounds()) {
+  SOUNDS.push({ id, sec: +sec.toFixed(1), voice: true, radio: true, since: '0.126.0', net: v, prompt: `${VOICES[v]}, on the platoon radio, ${how}: "${said}", radio filter` });
 }
 
 // ---- 0.80.0: the commander calling out what's in the way, while the player drives from the

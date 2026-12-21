@@ -440,7 +440,7 @@ export class Unit {
       R = ai.route = p && p.pts.length ? { pts: p.pts, gx: goal.x, gz: goal.z, until: g.time + (p.found ? 14 : 4) } : null;
       if (p && p.forced && this !== g.player && g.time - (ai.forcedSaid ?? -99) > 45) {
         ai.forcedSaid = g.time;
-        g.radioCall(`${this.name || 'WINGMAN'}: NO WAY ROUND. WE'RE GOING THROUGH THE BUILDINGS.`, 'vo_wing_through');
+        g.net.wing(this, 'through');
       }
     }
     if (!R) return plain;
@@ -496,7 +496,7 @@ export class Unit {
       if (!this.blockedAt(this.st.x + Math.sin(back) * 60, this.st.z + Math.cos(back) * 60, this.spec.width * 0.6)) {
         ai.pos = { x: this.st.x + Math.sin(back) * 60, z: this.st.z + Math.cos(back) * 60, for: t, until: g.time + 10 };
       }
-      g.radioCall('SMOKE, SMOKE. WINGMAN IS BREAKING CONTACT.', 'vo_wing_smoke');
+      g.net.wing(this, 'smoke');
       return true;
     }
     // on the way to a firing position
@@ -584,7 +584,7 @@ export class Unit {
     const p = flankPosition(this, t, Math.sign(lat(this)) || 1);
     if (!p) return false;
     ai.pos = { ...p, for: t, until: g.time + 60 }; ai.halt = 0; ai.shots = 0;
-    g.radioCall(`${this.name || 'WINGMAN'}, MOVING TO FLANK. COVER ME.`, 'vo_wing_flank');
+    g.net.wing(this, 'flank');
     return true;
   }
 

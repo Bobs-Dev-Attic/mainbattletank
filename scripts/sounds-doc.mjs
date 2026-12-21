@@ -110,7 +110,7 @@ function voiceRow(s) {
 }
 const lines = [];
 for (const s of SOUNDS) {
-  if (!s.voice || have[s.id]) continue;
+  if (!s.voice || have[s.id] || s.net) continue; // (the platoon net has its own sheet)
   const row = voiceRow(s);
   if (row) lines.push(row.map(cell).join(','));
 }
@@ -151,3 +151,16 @@ const calls = SOUNDS.filter((s) => (s.id.startsWith('vo_tgt_') || s.id.startsWit
   .map((s) => { const r = voiceRow(s); return [r[0], r[2], r[1], r[6]].map(cell).join(','); });
 sheet(BEARINGS, 'Id,Quote,Voice,Seconds', calls);
 console.log(`docs/bearing-callouts.csv: ${calls.length} target words and bearings to record`);
+
+// ---- docs/platoon-radio.csv ----
+// The platoon net (0.126.0): every call sign and every line still to record, by speaker. Each tank
+// has its own voice: keep one speaker for every row of his voice. The game plays a call sign and a
+// line straight after each other as one transmission ("Warhorse Three," + "contact, tank," +
+// "left front!"), so trim the silence, and no breath between. With all of them done, the sheet goes.
+const NET = new URL('../docs/platoon-radio.csv', import.meta.url);
+const WHO = { p: 'P: One, the platoon leader (you)', a: 'A: Two and Five', b: 'B: Three and Six', c: 'C: Four, the platoon sergeant' };
+const net = SOUNDS.filter((s) => s.net && !have[s.id])
+  .sort((x, y) => x.net.localeCompare(y.net) || (x.id.startsWith('vo_r') ? 1 : 0) - (y.id.startsWith('vo_r') ? 1 : 0))
+  .map((s) => { const r = voiceRow(s); const how = /, on the platoon radio, (.*)$/.exec(r[1]); return [s.id, WHO[s.net], r[1].replace(/, on the platoon radio, .*$/, ''), r[2], r[6], how ? how[1] : ''].map(cell).join(','); });
+sheet(NET, 'Id,Speaker,Voice,Quote,Seconds,Notes', net);
+console.log(`docs/platoon-radio.csv: ${net.length} call signs and platoon lines to record`);
