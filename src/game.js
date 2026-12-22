@@ -292,7 +292,8 @@ export class Game {
   }
 
   /** Deer and wild boar in the Balkan hills: herds at the edges of the woods, away from the
-   *  villages, the roads and the tank. And livestock where there are villages: goats and sheep in
+   *  villages, the roads and the tank. And livestock where there are villages (a donkey or two at every
+   *  one): goats and sheep in
    *  the highlands, camels and goats in the desert, goats on the coast, grazing in the open
    *  ground within a few hundred metres of the houses. */
   wildlife() {
@@ -300,7 +301,7 @@ export class Game {
     if (!T) return;
     const P = this.player.st;
     const wild = T.terrain === 'hills' ? [['deer', 6, [3, 7]], ['boar', 3, [3, 6]]] : [];
-    const stock = this.mission.noStrays ? [] : { highlands: [['goat', 3, [5, 10]], ['sheep', 3, [6, 12]]], desert: [['camel', 2, [2, 4]], ['goat', 2, [4, 8]]], coast: [['goat', 2, [3, 6]], ['cow', 2, [3, 6]]], hills: [['sheep', 2, [6, 12]], ['cow', 2, [4, 8]]] }[T.terrain] || [];
+    const stock = this.mission.noStrays ? [] : { highlands: [['goat', 3, [5, 10]], ['sheep', 3, [6, 12]], ['donkey', 2, [1, 3]]], desert: [['camel', 2, [2, 4]], ['goat', 2, [4, 8]], ['donkey', 1, [1, 3]]], coast: [['goat', 2, [3, 6]], ['cow', 2, [3, 6]], ['donkey', 2, [1, 3]]], hills: [['sheep', 2, [6, 12]], ['cow', 2, [4, 8]], ['donkey', 1, [1, 2]]] }[T.terrain] || [];
     const B = this.world.buildings.filter((b) => !b.wall && b.hw * b.hd > 9);
     for (const [kind, herds, size] of [...wild, ...stock]) {
       const farm = stock.some((e) => e[0] === kind);

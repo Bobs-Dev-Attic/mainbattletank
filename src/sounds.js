@@ -408,6 +408,18 @@ export const SOUNDS = [
   { id: 'sheep_stamp', sec: 0.8, since: '0.130.0', prompt: 'a ewe stamping a front hoof on hard ground in warning and giving a short snort, close, outdoors' },
   { id: 'sheep_alarm', sec: 2, since: '0.130.0', prompt: 'a flock of sheep panicking and running: frightened bleating and a rush of many small hooves, outdoors' },
   { id: 'sheep_dying', sec: 1.8, since: '0.130.0', prompt: 'a wounded sheep crying out, a weak choked bleat fading away, a body falling on grass, outdoors, not gory' },
+  // ---- 0.131.0: cattle and donkeys ----
+  { id: 'cow_calf', sec: 1.2, since: '0.131.0', prompt: 'a young calf bawling for its mother, a high hoarse maa, close, a field, outdoors' },
+  { id: 'cow_low', sec: 1.5, since: '0.131.0', prompt: 'a cow giving a soft short low moo with its mouth closed, a contented rumbling mm-mm, very close, grazing, outdoors' },
+  { id: 'cow_chew', sec: 2.5, since: '0.131.0', prompt: 'a cow tearing grass and chewing, the rip of grass stems and slow wet grinding, a breath through the nose, very close, quiet, outdoors' },
+  { id: 'cow_snort', sec: 1, since: '0.131.0', prompt: 'a cow lifting its head in alarm, a loud blowing snort and a hoof scuffing the ground, close, outdoors' },
+  { id: 'cow_bellow', sec: 2.5, since: '0.131.0', prompt: 'frightened cattle bellowing as the herd breaks into a run, loud panicked moos and heavy hooves thudding, outdoors' },
+  { id: 'cow_dying', sec: 2.5, since: '0.131.0', prompt: 'a wounded cow bellowing in pain, a long hoarse cry sinking to a groan, a heavy body falling, outdoors, not gory' },
+  { id: 'donkey_bray', sec: 3, since: '0.131.0', prompt: 'a donkey braying, a loud rasping hee-haw repeated several times, wheezing in and out, a village, outdoors, about 30 metres away' },
+  { id: 'donkey_grunt', sec: 1.2, since: '0.131.0', prompt: 'a donkey grazing, a soft grunt and a fluttering snort, a tail swishing, very close, quiet, outdoors' },
+  { id: 'donkey_snort', sec: 1, since: '0.131.0', prompt: 'a donkey raising its head and blowing a sharp snort of alarm, ears up, a hoof stamping, close, outdoors' },
+  { id: 'donkey_alarm', sec: 2, since: '0.131.0', prompt: 'a frightened donkey braying harshly as it trots away, a broken panicked hee-haw and quick hooves on hard ground, outdoors' },
+  { id: 'donkey_dying', sec: 2, since: '0.131.0', prompt: 'a wounded donkey crying out, a choked rasping bray that breaks off into a groan, a body falling, outdoors, not gory' },
   // ---- 0.124.0: crows and vultures at the dead; the crew loading the resupply ----
   { id: 'crow_alarm', sec: 1.5, since: '0.124.0', prompt: 'several carrion crows bursting up off the ground in alarm, a rapid volley of harsh cawing and a clatter of wingbeats, close, outdoors' },
   { id: 'crow_flock', sec: 4, since: '0.124.0', prompt: 'a small flock of crows wheeling overhead, cawing back and forth to each other, harsh calls fading in and out, some distance away, outdoors, countryside' },

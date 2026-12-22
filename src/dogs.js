@@ -203,7 +203,9 @@ const KIND = {
   boar: { sp: { bolt: 7, go: 2.2, roam: 0.9 }, warn: [60, 35], flee: [40, 22], foot: 22, run: 70, cry: 'boar_grunt', size: [0.85, 0.3], graze: 0.55 },
   goat: { sp: { bolt: 7.5, go: 2, roam: 0.9 }, warn: [80, 40], flee: [45, 20], foot: 12, run: 45, cry: 'goat_bleat', alarm: 'goat_scream', size: [0.85, 0.3], graze: 0.9, stock: true, call: 5 },
   sheep: { sp: { bolt: 6, go: 1.8, roam: 0.8 }, warn: [70, 35], flee: [40, 18], foot: 10, run: 40, cry: 'sheep_bleat', alarm: 'sheep_alarm', size: [0.9, 0.25], graze: 0.8, stock: true, call: 7 },
-  cow: { sp: { bolt: 5.5, go: 1.6, roam: 0.7 }, warn: [60, 30], flee: [32, 14], foot: 8, run: 35, cry: 'cow_moo', size: [0.95, 0.15], graze: 0.7, stock: true, call: 8 },
+  cow: { sp: { bolt: 5.5, go: 1.6, roam: 0.7 }, warn: [60, 30], flee: [32, 14], foot: 8, run: 35, cry: 'cow_moo', alarm: 'cow_bellow', size: [0.95, 0.15], graze: 0.7, stock: true, call: 8 },
+  // a donkey is not much given to bolting: it trots off a short way and turns to look
+  donkey: { sp: { bolt: 6, go: 1.6, roam: 0.6 }, warn: [55, 28], flee: [30, 12], foot: 7, run: 25, cry: 'donkey_bray', alarm: 'donkey_alarm', size: [0.9, 0.15], graze: 0.75, stock: true, call: 14 },
   camel: { sp: { bolt: 8, go: 1.9, roam: 0.9 }, warn: [90, 45], flee: [50, 22], foot: 14, run: 60, cry: 'camel_groan', alarm: 'camel_bellow', size: [0.95, 0.15], graze: 0.5, stock: true, call: 9 },
 };
 export const LIVESTOCK = Object.keys(KIND).filter((k) => KIND[k].stock);
@@ -276,7 +278,7 @@ export class Beast extends Dog {
       this.gruntT = (this.K.call || 6) + rnd() * 18;
       const cp = this.game.camera.position;
       const near = Math.hypot(cp.x - this.x, cp.z - this.z), id = stockCall(this.kind, this.cry, near);
-      if (near < 60) play(id, { at: { x: this.x, y: this.y + 1, z: this.z }, ref: id === 'camel_chew' ? 4 : id === 'sheep_flock' ? 25 : 10, vol: 0.4, rate: 0.85 + rnd() * 0.3 });
+      if (near < 60) play(id, { at: { x: this.x, y: this.y + 1, z: this.z }, ref: id === 'camel_chew' || id === 'cow_chew' || id === 'donkey_grunt' ? 4 : id === 'sheep_flock' || id === 'donkey_bray' ? 25 : 10, vol: 0.4, rate: 0.85 + rnd() * 0.3 });
     }
   }
 

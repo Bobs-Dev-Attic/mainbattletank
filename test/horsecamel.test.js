@@ -35,12 +35,22 @@ describe('camels', () => {
     expect(stockCall('sheep', 'sheep_bleat', 10, seq(0.1))).toBe('sheep_lamb');
     expect(stockCall('sheep', 'sheep_bleat', 10, seq(0.3))).toBe('sheep_bleat');
   });
-  it('the others keep their one call', () => { expect(stockCall('cow', 'cow_moo', 5, seq(0.1))).toBe('cow_moo'); });
+  it('cattle low and chew and a calf bawls; a donkey grunts close to and brays', () => {
+    expect(stockCall('cow', 'cow_moo', 5, seq(0.1))).toBe('cow_chew');
+    expect(stockCall('cow', 'cow_moo', 40, seq(0.1))).toBe('cow_calf');
+    expect(stockCall('cow', 'cow_moo', 40, seq(0.4))).toBe('cow_low');
+    expect(stockCall('cow', 'cow_moo', 40, seq(0.9))).toBe('cow_moo');
+    expect(stockCall('donkey', 'donkey_bray', 5, seq(0.1))).toBe('donkey_grunt');
+    expect(stockCall('donkey', 'donkey_bray', 40, seq(0.1))).toBe('donkey_bray');
+  });
+  it('the others keep their one call', () => { expect(stockCall('deer', 'deer_alarm', 5, seq(0.1))).toBe('deer_alarm'); });
   it('snort when they look up; run on soft feet; some wear a low bell', () => {
     expect(alertCall('camel')).toBe('camel_snort');
     expect(alertCall('goat')).toBe('goat_snort');
     expect(alertCall('sheep')).toBe('sheep_stamp');
-    expect(alertCall('cow')).toBe(null);
+    expect(alertCall('cow')).toBe('cow_snort');
+    expect(alertCall('donkey')).toBe('donkey_snort');
+    expect(alertCall('deer')).toBe(null);
     expect(gallop('camel').id).toBe('camel_run');
     expect(gallop('cow').id).toBe('herd_hooves');
     expect(bellFor('camel', 0.1).rate).toBeLessThan(bellFor('cow', 0.1).rate);

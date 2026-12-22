@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.131.0
+**Donkeys, and cattle with more to say.**
+- Donkeys now graze round every village: a couple in each in Afghanistan and Somalia, fewer in the
+  desert and the Balkans. They're grey, brown or nearly black, with long ears and a pale muzzle.
+  A donkey doesn't bolt far: it trots off a short way and turns to look.
+- Donkeys bray (you hear it from a long way off), grunt and snort as they graze, snort when a tank
+  comes into view, bray in panic as they run, and cry out if hit.
+- Cows low softly to themselves, chew loudly when you're close, and a calf bawls now and then.
+  They snort at an approaching tank, bellow as the herd breaks into a run, and cry out if hit.
+- Eleven new sounds, with stand-ins until real recordings are added; they're listed in
+  docs/placeholder-sounds.csv.
+
 ## 0.130.0
 **Goats and sheep have more to say.**
 - A kid or a lamb cries for its mother now and then, and from further off a flock of sheep

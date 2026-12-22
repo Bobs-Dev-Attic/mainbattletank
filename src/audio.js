@@ -189,6 +189,20 @@ function makeSynth() {
   synth.sheep_stamp = render(0.8, (t) => (Math.sin(TAU * 70 * t) * 0.4 + noise() * 0.3) * Math.exp(-t * 30) + (t > 0.25 ? noise() * 0.3 * Math.exp(-(t - 0.25) * 16) : 0));
   synth.sheep_alarm = render(2, (t) => { let v = 0; for (let k = 0; k < 4; k++) v += bleatTone(t - k * 0.42, 0.45, 380 + k * 40, true, 60) * 0.6; for (let k = 0; k < 16; k++) { const u = t - k * 0.12; if (u > 0) v += noise() * 0.18 * Math.exp(-u * 40); } return v; });
   synth.sheep_dying = render(1.8, (t) => bleatTone(t, 1, 330 - t * 100, false, 30) * 0.8 + (t > 1.2 && t < 1.4 ? noise() * 0.25 * Math.exp(-(t - 1.2) * 20) : 0));
+  // cattle and donkeys: a moo is a low buzzy tone that rises and sinks; a bray saws between a wheeze in and a honk out
+  const mooTone = (u, len, f, amp = 0.25) => (u > 0 && u < len ? (Math.sign(Math.sin(TAU * (f + Math.sin(Math.PI * u / len) * f * 0.25) * u)) * amp + noise() * 0.05) * Math.sin(Math.PI * u / len) : 0);
+  const brayTone = (u, cyc, hi) => { if (u < 0 || u > cyc * 0.9) return 0; const ph = (u % 0.45) / 0.45, inhale = ph < 0.4; return inhale ? noise() * 0.18 * Math.sin(Math.PI * ph / 0.4) : Math.sign(Math.sin(TAU * hi * (1 - (ph - 0.4) * 0.5) * u)) * 0.24 * Math.sin(Math.PI * (ph - 0.4) / 0.6); };
+  synth.cow_calf = render(1.2, (t) => mooTone(t, 0.9, 260, 0.22));
+  synth.cow_low = render(1.5, (t) => (t < 1.1 ? Math.sin(TAU * (95 + Math.sin(t * 3) * 10) * t) * 0.3 * Math.sin(Math.PI * t / 1.1) : 0));
+  synth.cow_chew = render(2.5, (t) => { const ph = (t * 1.3) % 1; return noise() * 0.16 * Math.exp(-ph * 9) + (t < 0.15 ? noise() * 0.3 : 0); });
+  synth.cow_snort = render(1, (t) => noise() * 0.65 * Math.exp(-t * 8) + (t > 0.5 ? noise() * 0.15 * Math.exp(-(t - 0.5) * 20) : 0));
+  synth.cow_bellow = render(2.5, (t) => mooTone(t, 1.3, 160, 0.3) + mooTone(t - 0.8, 1.2, 140, 0.22) + noise() * 0.12 * Math.max(0, Math.sin(t * 25)));
+  synth.cow_dying = render(2.5, (t) => mooTone(t, 1.8, 150 - t * 30, 0.3) + (t > 2 && t < 2.3 ? noise() * 0.35 * Math.exp(-(t - 2) * 15) : 0));
+  synth.donkey_bray = render(3, (t) => brayTone(t, 2.8, 420));
+  synth.donkey_grunt = render(1.2, (t) => (t < 0.3 ? Math.sign(Math.sin(TAU * 90 * t)) * 0.2 * Math.sin(Math.PI * t / 0.3) : 0) + (t > 0.5 && t < 0.9 ? noise() * 0.2 * Math.sin(Math.PI * (t - 0.5) / 0.4) * (0.5 + 0.5 * Math.sin(t * 160)) : 0));
+  synth.donkey_snort = render(1, (t) => noise() * 0.6 * Math.exp(-t * 10) + (t > 0.55 && t < 0.65 ? Math.sin(TAU * 70 * t) * 0.4 : 0));
+  synth.donkey_alarm = render(2, (t) => brayTone(t, 1.3, 520) * 1.2 + (() => { let v = 0; for (let k = 0; k < 10; k++) { const u = t - k * 0.18; if (u > 0) v += noise() * 0.15 * Math.exp(-u * 40); } return v; })());
+  synth.donkey_dying = render(2, (t) => brayTone(t, 1, 380) + (t > 1 && t < 1.8 ? Math.sign(Math.sin(TAU * 110 * t)) * 0.15 * Math.sin(Math.PI * (t - 1) / 0.8) : 0));
   // 0.124.0: crows and vultures; loading the resupply
   synth.crow_alarm = render(1.5, (t) => { let v = 0; for (let k = 0; k < 5; k++) { const u = t - k * 0.19 - (k % 2) * 0.05; if (u > 0 && u < 0.2) v += (Math.sign(Math.sin(TAU * (700 - u * 600 + k * 40) * u)) * 0.18 + noise() * 0.1) * Math.sin(Math.PI * u / 0.2); } return v + noise() * 0.2 * Math.exp(-t * 5); });
   synth.crow_flock = render(4, (t) => { let v = 0; for (let k = 0; k < 8; k++) { const u = t - k * 0.47 - Math.sin(k * 3.1) * 0.15; if (u > 0 && u < 0.28) v += (Math.sign(Math.sin(TAU * (560 - u * 400 + (k % 3) * 60) * u)) * 0.12 + noise() * 0.06) * Math.sin(Math.PI * u / 0.28) * (0.5 + 0.5 * Math.sin(k)); } return v; });
