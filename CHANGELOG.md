@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.132.1
+**Real voices for the helicopter resupply.**
+- The radio calls of a resupply drop are recorded: your commander asking for ammunition, the
+  Chinook pilot's ETA and final approach, the call to stay clear and the release, a wave-off when
+  there's no safe place to drop, and the crew calling the load stowed.
+- Five takes of each of the 13 calls, 65 recordings in all.
+
 ## 0.132.0
 **Chickens, and dogs with more to say.**
 - Chickens now peck about the yards of every village, a rooster with each flock. They scatter
