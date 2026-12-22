@@ -43,6 +43,11 @@ describe('camels', () => {
     expect(stockCall('donkey', 'donkey_bray', 5, seq(0.1))).toBe('donkey_grunt');
     expect(stockCall('donkey', 'donkey_bray', 40, seq(0.1))).toBe('donkey_bray');
   });
+  it('hens cluck and sing over an egg; only a rooster crows', () => {
+    expect(stockCall('chicken', 'chicken_cluck', 10, seq(0.1), true)).toBe('rooster_crow');
+    expect(stockCall('chicken', 'chicken_cluck', 10, seq(0.1))).toBe('chicken_bawk');
+    expect(stockCall('chicken', 'chicken_cluck', 10, seq(0.5))).toBe('chicken_cluck');
+  });
   it('the others keep their one call', () => { expect(stockCall('deer', 'deer_alarm', 5, seq(0.1))).toBe('deer_alarm'); });
   it('snort when they look up; run on soft feet; some wear a low bell', () => {
     expect(alertCall('camel')).toBe('camel_snort');
@@ -50,6 +55,7 @@ describe('camels', () => {
     expect(alertCall('sheep')).toBe('sheep_stamp');
     expect(alertCall('cow')).toBe('cow_snort');
     expect(alertCall('donkey')).toBe('donkey_snort');
+    expect(alertCall('chicken')).toBe('chicken_alert');
     expect(alertCall('deer')).toBe(null);
     expect(gallop('camel').id).toBe('camel_run');
     expect(gallop('cow').id).toBe('herd_hooves');

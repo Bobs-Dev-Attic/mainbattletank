@@ -293,7 +293,7 @@ export class Game {
 
   /** Deer and wild boar in the Balkan hills: herds at the edges of the woods, away from the
    *  villages, the roads and the tank. And livestock where there are villages (a donkey or two at every
-   *  one): goats and sheep in
+   *  one, and chickens in the yards): goats and sheep in
    *  the highlands, camels and goats in the desert, goats on the coast, grazing in the open
    *  ground within a few hundred metres of the houses. */
   wildlife() {
@@ -301,7 +301,7 @@ export class Game {
     if (!T) return;
     const P = this.player.st;
     const wild = T.terrain === 'hills' ? [['deer', 6, [3, 7]], ['boar', 3, [3, 6]]] : [];
-    const stock = this.mission.noStrays ? [] : { highlands: [['goat', 3, [5, 10]], ['sheep', 3, [6, 12]], ['donkey', 2, [1, 3]]], desert: [['camel', 2, [2, 4]], ['goat', 2, [4, 8]], ['donkey', 1, [1, 3]]], coast: [['goat', 2, [3, 6]], ['cow', 2, [3, 6]], ['donkey', 2, [1, 3]]], hills: [['sheep', 2, [6, 12]], ['cow', 2, [4, 8]], ['donkey', 1, [1, 2]]] }[T.terrain] || [];
+    const stock = this.mission.noStrays ? [] : { highlands: [['chicken', 4, [5, 9]], ['goat', 3, [5, 10]], ['sheep', 3, [6, 12]], ['donkey', 2, [1, 3]]], desert: [['chicken', 2, [4, 8]], ['camel', 2, [2, 4]], ['goat', 2, [4, 8]], ['donkey', 1, [1, 3]]], coast: [['chicken', 4, [5, 9]], ['goat', 2, [3, 6]], ['cow', 2, [3, 6]], ['donkey', 2, [1, 3]]], hills: [['chicken', 4, [5, 9]], ['sheep', 2, [6, 12]], ['cow', 2, [4, 8]], ['donkey', 1, [1, 2]]] }[T.terrain] || [];
     const B = this.world.buildings.filter((b) => !b.wall && b.hw * b.hd > 9);
     for (const [kind, herds, size] of [...wild, ...stock]) {
       const farm = stock.some((e) => e[0] === kind);
@@ -310,19 +310,19 @@ export class Game {
         let x = (Math.random() - 0.5) * 2400, z = (Math.random() - 0.5) * 2400;
         if (farm) {
           if (!B.length) break;
-          const b = B[Math.floor(Math.random() * B.length)], a = Math.random() * Math.PI * 2, r = 50 + Math.random() * 150;
+          const b = B[Math.floor(Math.random() * B.length)], a = Math.random() * Math.PI * 2, r = kind === 'chicken' ? 10 + Math.random() * 18 : 50 + Math.random() * 150; // chickens in the yards
           x = b.x + Math.cos(a) * r; z = b.z + Math.sin(a) * r;
         }
-        if (Math.hypot(x - P.x, z - P.z) < (farm ? 90 : 220) || groundHeight(x, z) < (farm ? 0.5 : 6) || this.blocked(x, z, 1, { noUnits: true })) continue;
+        if (Math.hypot(x - P.x, z - P.z) < (farm ? (kind === 'chicken' ? 40 : 90) : 220) || groundHeight(x, z) < (farm ? 0.5 : 6) || this.blocked(x, z, 1, { noUnits: true })) continue;
         if (!farm && this.world.buildings.some((b) => Math.abs(b.x - x) < 150 && Math.abs(b.z - z) < 150)) continue;
-        if (farm && this.world.buildings.some((b) => Math.abs(b.x - x) < 14 && Math.abs(b.z - z) < 14)) continue;
+        if (farm && this.world.buildings.some((b) => Math.abs(b.x - x) < (kind === 'chicken' ? b.hw + 3 : 14) && Math.abs(b.z - z) < (kind === 'chicken' ? b.hd + 3 : 14))) continue;
         const herd = { x, z }, n = size[0] + Math.floor(Math.random() * (size[1] - size[0] + 1));
         for (let i = 0; i < n; i++) {
-          const dx = x + (Math.random() - 0.5) * 14, dz = z + (Math.random() - 0.5) * 14;
+          const sp = kind === 'chicken' ? 7 : 14, dx = x + (Math.random() - 0.5) * sp, dz = z + (Math.random() - 0.5) * sp;
           if (!this.blocked(dx, dz, 0.5, { noUnits: true })) this.dogs.push(new Beast(this, dx, dz, herd, kind));
         }
         // a herdsman stays with each flock or herd, moving as it moves
-        if (farm) { const s = this.addCivilian(x + 4, z + 3, { outfit: { desert: 'civA', highlands: 'civA', coast: 'civ', hills: 'civB' }[T.terrain] || 'civ' }); s.shepherd = herd; }
+        if (farm && kind !== 'chicken') { const s = this.addCivilian(x + 4, z + 3, { outfit: { desert: 'civA', highlands: 'civA', coast: 'civ', hills: 'civB' }[T.terrain] || 'civ' }); s.shepherd = herd; }
         made++;
       }
     }

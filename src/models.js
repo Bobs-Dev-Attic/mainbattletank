@@ -886,6 +886,19 @@ const BEAST = {
     ],
     leg: { w: 0.05, h: 0.4 },
   },
+  // a hen (or, with buck, a rooster: a big comb and a dark sickle tail) on two legs
+  chicken: {
+    bones: { body: [0, 0.28, 0], head: [0, 0.4, 0.1], tail: [0, 0.34, -0.12], fl: [0.04, 0.18, 0], fr: [-0.04, 0.18, 0], bl: [0.04, 0.18, 0], br: [-0.04, 0.18, 0] },
+    cols: [['#eeeae0', '#d6d0c2', '#f4f0e6'], ['#8a4a24', '#5a2e16', '#a8642e'], ['#2a2826', '#1a1a1a', '#3a3632']],
+    parts: (a, b, c, rooster) => [
+      [box(0.16, 0.16, 0.24, { y: 0.28 }), a, 'body'], [box(0.14, 0.12, 0.1, { y: 0.27, z: 0.11 }), c, 'body'], // body, breast
+      [box(0.03, 0.1, 0.18, { x: 0.09, y: 0.29 }), b, 'body'], [box(0.03, 0.1, 0.18, { x: -0.09, y: 0.29 }), b, 'body'], // wings
+      [box(0.08, 0.1, 0.09, { y: 0.44, z: 0.13 }), a, 'head'], [box(0.03, 0.025, 0.05, { y: 0.43, z: 0.19 }), '#e0b040', 'head'], // head, beak
+      [box(0.02, rooster ? 0.08 : 0.04, rooster ? 0.1 : 0.06, { y: rooster ? 0.52 : 0.5, z: 0.13 }), '#c8282a', 'head'], [box(0.02, rooster ? 0.06 : 0.03, 0.02, { y: 0.38, z: 0.17 }), '#c8282a', 'head'], // comb, wattle
+      rooster ? [box(0.04, 0.24, 0.12, { y: 0.42, z: -0.17, rx: -0.5 }), '#1e3a2a', 'tail'] : [box(0.04, 0.13, 0.08, { y: 0.38, z: -0.14, rx: -0.4 }), b, 'tail'],
+    ],
+    leg: { w: 0.02, h: 0.18 }, legs: 2, legCol: '#d8a838',
+  },
   donkey: {
     bones: { body: [0, 0.95, 0], head: [0, 1.15, 0.58], tail: [0, 1.05, -0.58], fl: [0.12, 0.75, 0.42], fr: [-0.12, 0.75, 0.42], bl: [0.12, 0.75, -0.42], br: [-0.12, 0.75, -0.42] },
     cols: [['#8a8178', '#4a443e', '#d8d2c6'], ['#7a6450', '#3e3228', '#d0c4b0'], ['#5a524a', '#2e2a26', '#c8c0b4']],
@@ -931,11 +944,11 @@ function beastGeom(kind, v, buck) {
   const S = BEAST[kind], [a, b, c] = S.cols[v % S.cols.length];
   const parts = S.parts(a, b, c, buck);
   // two-piece legs: the thigh, then the lower leg and hoof from the knee (or hock) down
-  for (const l of ['fl', 'fr', 'bl', 'br']) {
-    const [x, y, z] = S.bones[l], w = S.leg.w, h = S.leg.h, col = l[0] === 'f' ? a : b;
+  for (const l of S.legs === 2 ? ['fl', 'fr'] : ['fl', 'fr', 'bl', 'br']) {
+    const [x, y, z] = S.bones[l], w = S.leg.w, h = S.leg.h, col = S.legCol || (l[0] === 'f' ? a : b);
     parts.push([box(w * 1.25, h / 2, w * 1.3, { x, y: y - h / 4, z }), col, l]);
-    parts.push([box(w * 0.8, h / 2 - 0.05, w * 0.85, { x, y: y - h * 0.75 + 0.03, z }), col, l + '2']);
-    parts.push([box(w * 0.95, 0.06, w * 1.05, { x, y: y - h + 0.03, z: z + 0.01 }), '#2a221c', l + '2']); // the hoof
+    parts.push([box(w * 0.8, Math.max(0.02, h / 2 - 0.05), w * 0.85, { x, y: y - h * 0.75 + 0.03, z }), col, l + '2']);
+    parts.push(S.legCol ? [box(0.05, 0.015, 0.07, { x, y: 0.008, z: z + 0.015 }), col, l + '2'] : [box(w * 0.95, 0.06, w * 1.05, { x, y: y - h + 0.03, z: z + 0.01 }), '#2a221c', l + '2']); // the hoof, or a bird's foot
   }
   const p = new Parts();
   for (const [g, col, bn] of parts) {

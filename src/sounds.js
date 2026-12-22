@@ -420,6 +420,17 @@ export const SOUNDS = [
   { id: 'donkey_snort', sec: 1, since: '0.131.0', prompt: 'a donkey raising its head and blowing a sharp snort of alarm, ears up, a hoof stamping, close, outdoors' },
   { id: 'donkey_alarm', sec: 2, since: '0.131.0', prompt: 'a frightened donkey braying harshly as it trots away, a broken panicked hee-haw and quick hooves on hard ground, outdoors' },
   { id: 'donkey_dying', sec: 2, since: '0.131.0', prompt: 'a wounded donkey crying out, a choked rasping bray that breaks off into a groan, a body falling, outdoors, not gory' },
+  // ---- 0.132.0: dogs and chickens ----
+  { id: 'dog_gnaw', sec: 2.5, since: '0.132.0', prompt: 'a dog tearing at and gnawing a carcass, wet chewing, a bone cracking, low contented grunts, very close, outdoors, not gory' },
+  { id: 'dog_snarl', sec: 2, since: '0.132.0', prompt: 'two stray dogs snarling and snapping at each other over food, vicious growls, a sharp yelp, a brief scuffle, close, outdoors' },
+  { id: 'dog_chase', sec: 2.5, since: '0.132.0', prompt: 'a stray dog chasing a vehicle, frenzied rapid barking and yapping while running, paws on dirt, outdoors, moving past close' },
+  { id: 'dog_dying', sec: 1.5, since: '0.132.0', prompt: 'a wounded dog crying out, a sharp yelp breaking into a long fading whimper, outdoors, not gory' },
+  { id: 'chicken_cluck', sec: 1.5, since: '0.132.0', prompt: 'a few hens clucking contentedly as they peck about a dirt yard, soft bok-bok-bok, close, a village, outdoors' },
+  { id: 'chicken_bawk', sec: 2, since: '0.132.0', prompt: 'a hen giving its loud egg song, buk-buk-buk-bukAAWK, repeated, a village yard, outdoors, about 10 metres away' },
+  { id: 'rooster_crow', sec: 3, since: '0.132.0', prompt: 'a rooster crowing, a loud cock-a-doodle-doo, a village, outdoors, about 30 metres away, a little echo off walls' },
+  { id: 'chicken_alert', sec: 1.2, since: '0.132.0', prompt: 'hens giving a low worried warning call, a rapid tuk-tuk-tuk-tuk rising to a high note, close, outdoors' },
+  { id: 'chicken_squawk', sec: 2, since: '0.132.0', prompt: 'chickens scattering in panic, loud squawking and cackling, wings flapping hard, feathers flying, close, outdoors' },
+  { id: 'chicken_dying', sec: 1, since: '0.132.0', prompt: 'a chicken hit, one strangled squawk cut short and a flutter of wings, outdoors, not gory' },
   // ---- 0.124.0: crows and vultures at the dead; the crew loading the resupply ----
   { id: 'crow_alarm', sec: 1.5, since: '0.124.0', prompt: 'several carrion crows bursting up off the ground in alarm, a rapid volley of harsh cawing and a clatter of wingbeats, close, outdoors' },
   { id: 'crow_flock', sec: 4, since: '0.124.0', prompt: 'a small flock of crows wheeling overhead, cawing back and forth to each other, harsh calls fading in and out, some distance away, outdoors, countryside' },
