@@ -19,11 +19,12 @@ const GALLOP = {
   goat: { rate: 1.25, vol: 0.45 },
   sheep: { rate: 1.1, vol: 0.5 },
   cow: { rate: 0.75, vol: 0.75 },
+  donkey: { rate: 0.95, vol: 0.6 },
   camel: { rate: 0.8, vol: 0.7, id: 'camel_run' }, // soft padded feet, not hooves
 };
 
 // the bells: who wears them (the share of the herd) and their pitch
-const BELL = { goat: { share: 0.4, rate: 1.3 }, sheep: { share: 0.35, rate: 1.1 }, cow: { share: 0.5, rate: 0.72 }, camel: { share: 0.3, rate: 0.58 } };
+const BELL = { goat: { share: 0.4, rate: 1.3 }, sheep: { share: 0.35, rate: 1.1 }, cow: { share: 0.5, rate: 0.72 }, camel: { share: 0.3, rate: 0.58 }, donkey: { share: 0.2, rate: 0.9 } };
 
 /** A dog's call when it's barking anyway (a timer, a fright): o: { mode, fear, night, near (m to the
  *  nearest person or vehicle) }. A dog over its food growls at someone close; a frightened one that
@@ -69,9 +70,9 @@ export function bellGap(speed, rnd = Math.random) {
   return 4 + rnd() * 8;
 }
 
-/** The cry of a beast hit and killed: a boar squeals, a goat or sheep cries out; the others give
+/** The cry of a beast hit and killed: a boar squeals, the livestock cry out; the others give
  *  their own cry. */
-const DYING = { boar: 'boar_squeal', goat: 'goat_dying', sheep: 'sheep_dying' };
+const DYING = { boar: 'boar_squeal', goat: 'goat_dying', sheep: 'sheep_dying', cow: 'cow_dying', donkey: 'donkey_dying' };
 export function deathCry(kind, cry) {
   return DYING[kind] || cry;
 }
@@ -79,8 +80,11 @@ export function deathCry(kind, cry) {
 /** A grazing beast's own call, now and then (near: m from the ear). A camel grumbles and gurgles,
  *  gives its long groan, and, close enough to hear, chews its cud. Among the goats a kid cries for its
  *  mother now and then; among the sheep a lamb does, and from further off it is the whole flock
- *  baaing at once. The others give their one call. */
+ *  baaing at once. Cattle low softly to themselves, chew loudly close to, and a calf bawls now and
+ *  then; a donkey grunts and snorts as it grazes, and brays. The others give their one call. */
 export function stockCall(kind, cry, near, rnd = Math.random) {
+  if (kind === 'cow') { const r = rnd(); return near < 14 && r < 0.3 ? 'cow_chew' : r < 0.2 ? 'cow_calf' : r < 0.5 ? 'cow_low' : cry; }
+  if (kind === 'donkey') return near < 14 && rnd() < 0.4 ? 'donkey_grunt' : cry;
   if (kind === 'goat') return rnd() < 0.25 ? 'goat_kid' : cry;
   if (kind === 'sheep') { const r = rnd(); return near > 35 && r < 0.4 ? 'sheep_flock' : r < 0.2 ? 'sheep_lamb' : cry; }
   if (kind !== 'camel') return cry;
@@ -88,9 +92,9 @@ export function stockCall(kind, cry, near, rnd = Math.random) {
   return rnd() < 0.55 ? 'camel_grumble' : cry;
 }
 
-/** The sound a beast makes when it first lifts its head to stare at an engine: a camel or goat snorts,
- *  a ewe stamps a foot; the others are silent. */
-const ALERT = { camel: 'camel_snort', goat: 'goat_snort', sheep: 'sheep_stamp' };
+/** The sound a beast makes when it first lifts its head to stare at an engine: a camel, goat, cow or
+ *  donkey snorts, a ewe stamps a foot; the others are silent. */
+const ALERT = { camel: 'camel_snort', goat: 'goat_snort', sheep: 'sheep_stamp', cow: 'cow_snort', donkey: 'donkey_snort' };
 export function alertCall(kind) { return ALERT[kind] || null; }
 
 /** The horses of the carts and wagons (horses.js). */

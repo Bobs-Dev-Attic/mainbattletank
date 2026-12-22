@@ -4,7 +4,7 @@ Every sound in the game is synthesized as a placeholder until a recording replac
 one, put a file named after its id in `public/sfx/`: `main_gun.mp3` (or `.ogg`, `.wav`, `.flac`,
 `.m4a`). For variety, give several takes as `main_gun_01.mp3`, `main_gun_02.mp3`…: each time the
 sound plays, one is picked at random. Rebuild (or restart `npm run dev`) and the game uses them;
-the menu says how many of the 1228 sounds are recordings.
+the menu says how many of the 1239 sounds are recordings.
 
 Making them in ComfyUI: the prompts below are starting points for a text-to-audio model (Stable
 Audio Open, for instance). Tips:
@@ -842,6 +842,17 @@ is still what plays for the old use, but the new weapon only sounds like it unti
 | `crow_squabble` | 0.124.0 | nothing | ✅ recorded |
 | `crow_flock` | 0.124.0 | nothing | ✅ recorded |
 | `crow_alarm` | 0.124.0 | nothing | ✅ recorded |
+| `donkey_dying` | 0.131.0 | nothing | needs a recording |
+| `donkey_alarm` | 0.131.0 | nothing | needs a recording |
+| `donkey_snort` | 0.131.0 | nothing | needs a recording |
+| `donkey_grunt` | 0.131.0 | nothing | needs a recording |
+| `donkey_bray` | 0.131.0 | nothing | needs a recording |
+| `cow_dying` | 0.131.0 | nothing | needs a recording |
+| `cow_bellow` | 0.131.0 | nothing | needs a recording |
+| `cow_snort` | 0.131.0 | nothing | needs a recording |
+| `cow_chew` | 0.131.0 | nothing | needs a recording |
+| `cow_low` | 0.131.0 | nothing | needs a recording |
+| `cow_calf` | 0.131.0 | nothing | needs a recording |
 | `sheep_dying` | 0.130.0 | nothing | needs a recording |
 | `sheep_alarm` | 0.130.0 | nothing | needs a recording |
 | `sheep_stamp` | 0.130.0 | nothing | needs a recording |
@@ -1423,6 +1434,17 @@ is still what plays for the old use, but the new weapon only sounds like it unti
 | `sheep_stamp` | one-shot | 0.8 s | placeholder | a ewe stamping a front hoof on hard ground in warning and giving a short snort, close, outdoors |
 | `sheep_alarm` | one-shot | 2 s | placeholder | a flock of sheep panicking and running: frightened bleating and a rush of many small hooves, outdoors |
 | `sheep_dying` | one-shot | 1.8 s | placeholder | a wounded sheep crying out, a weak choked bleat fading away, a body falling on grass, outdoors, not gory |
+| `cow_calf` | one-shot | 1.2 s | placeholder | a young calf bawling for its mother, a high hoarse maa, close, a field, outdoors |
+| `cow_low` | one-shot | 1.5 s | placeholder | a cow giving a soft short low moo with its mouth closed, a contented rumbling mm-mm, very close, grazing, outdoors |
+| `cow_chew` | one-shot | 2.5 s | placeholder | a cow tearing grass and chewing, the rip of grass stems and slow wet grinding, a breath through the nose, very close, quiet, outdoors |
+| `cow_snort` | one-shot | 1 s | placeholder | a cow lifting its head in alarm, a loud blowing snort and a hoof scuffing the ground, close, outdoors |
+| `cow_bellow` | one-shot | 2.5 s | placeholder | frightened cattle bellowing as the herd breaks into a run, loud panicked moos and heavy hooves thudding, outdoors |
+| `cow_dying` | one-shot | 2.5 s | placeholder | a wounded cow bellowing in pain, a long hoarse cry sinking to a groan, a heavy body falling, outdoors, not gory |
+| `donkey_bray` | one-shot | 3 s | placeholder | a donkey braying, a loud rasping hee-haw repeated several times, wheezing in and out, a village, outdoors, about 30 metres away |
+| `donkey_grunt` | one-shot | 1.2 s | placeholder | a donkey grazing, a soft grunt and a fluttering snort, a tail swishing, very close, quiet, outdoors |
+| `donkey_snort` | one-shot | 1 s | placeholder | a donkey raising its head and blowing a sharp snort of alarm, ears up, a hoof stamping, close, outdoors |
+| `donkey_alarm` | one-shot | 2 s | placeholder | a frightened donkey braying harshly as it trots away, a broken panicked hee-haw and quick hooves on hard ground, outdoors |
+| `donkey_dying` | one-shot | 2 s | placeholder | a wounded donkey crying out, a choked rasping bray that breaks off into a groan, a body falling, outdoors, not gory |
 | `crow_alarm` | one-shot | 1.5 s | ✅ crow_alarm_01.mp3, crow_alarm_02.mp3, crow_alarm_03.mp3, crow_alarm_04.mp3, crow_alarm_05.mp3 | several carrion crows bursting up off the ground in alarm, a rapid volley of harsh cawing and a clatter of wingbeats, close, outdoors |
 | `crow_flock` | one-shot | 4 s | ✅ crow_flock_01.mp3, crow_flock_02.mp3, crow_flock_03.mp3, crow_flock_04.mp3, crow_flock_05.mp3 | a small flock of crows wheeling overhead, cawing back and forth to each other, harsh calls fading in and out, some distance away, outdoors, countryside |
 | `crow_squabble` | one-shot | 1.5 s | ✅ crow_squabble_01.mp3, crow_squabble_02.mp3, crow_squabble_03.mp3, crow_squabble_04.mp3, crow_squabble_05.mp3 | two crows squabbling on the ground, rattling croaks and a harsh caw, a quick flurry of wings and a hop, close, outdoors |

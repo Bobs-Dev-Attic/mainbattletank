@@ -46,6 +46,8 @@ describe('animal voices', () => {
     expect(deathCry('boar', 'boar_grunt')).toBe('boar_squeal');
     expect(deathCry('goat', 'goat_bleat')).toBe('goat_dying');
     expect(deathCry('sheep', 'sheep_bleat')).toBe('sheep_dying');
+    expect(deathCry('cow', 'cow_moo')).toBe('cow_dying');
+    expect(deathCry('donkey', 'donkey_bray')).toBe('donkey_dying');
     expect(deathCry('deer', 'deer_bark')).toBe('deer_bark');
     expect(deathCry(undefined, 'dog_yelp')).toBe('dog_yelp');
   });
