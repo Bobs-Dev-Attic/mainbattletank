@@ -805,19 +805,19 @@ is still what plays for the old use, but the new weapon only sounds like it unti
 | `dust_devil` | 0.38.1 | nothing | ✅ recorded |
 | `barrier_hit` | 0.38.1 | `crush` | ✅ recorded |
 | `repair_work` | 0.38.1 | nothing | ✅ recorded |
-| `vo_resupply_part` | 0.123.0 | nothing (silent, the words show on screen) | needs a recording |
-| `vo_resupply_done` | 0.123.0 | nothing (silent, the words show on screen) | needs a recording |
-| `vo_resupply_abort` | 0.123.0 | nothing (silent, the words show on screen) | needs a recording |
-| `vo_resupply_stow` | 0.123.0 | nothing (silent, the words show on screen) | needs a recording |
-| `vo_resupply_go` | 0.123.0 | nothing (silent, the words show on screen) | needs a recording |
-| `vo_resupply_full` | 0.123.0 | nothing (silent, the words show on screen) | needs a recording |
-| `vo_resupply_low` | 0.123.0 | nothing (silent, the words show on screen) | needs a recording |
-| `vo_resupply_nodz` | 0.123.0 | nothing (silent, the words show on screen) | needs a recording |
-| `vo_resupply_wait` | 0.123.0 | nothing (silent, the words show on screen) | needs a recording |
-| `vo_resupply_release` | 0.123.0 | nothing (silent, the words show on screen) | needs a recording |
-| `vo_resupply_final` | 0.123.0 | nothing (silent, the words show on screen) | needs a recording |
-| `vo_resupply_eta` | 0.123.0 | nothing (silent, the words show on screen) | needs a recording |
-| `vo_resupply_request` | 0.123.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_resupply_part` | 0.123.0 | nothing (silent, the words show on screen) | ✅ recorded |
+| `vo_resupply_done` | 0.123.0 | nothing (silent, the words show on screen) | ✅ recorded |
+| `vo_resupply_abort` | 0.123.0 | nothing (silent, the words show on screen) | ✅ recorded |
+| `vo_resupply_stow` | 0.123.0 | nothing (silent, the words show on screen) | ✅ recorded |
+| `vo_resupply_go` | 0.123.0 | nothing (silent, the words show on screen) | ✅ recorded |
+| `vo_resupply_full` | 0.123.0 | nothing (silent, the words show on screen) | ✅ recorded |
+| `vo_resupply_low` | 0.123.0 | nothing (silent, the words show on screen) | ✅ recorded |
+| `vo_resupply_nodz` | 0.123.0 | nothing (silent, the words show on screen) | ✅ recorded |
+| `vo_resupply_wait` | 0.123.0 | nothing (silent, the words show on screen) | ✅ recorded |
+| `vo_resupply_release` | 0.123.0 | nothing (silent, the words show on screen) | ✅ recorded |
+| `vo_resupply_final` | 0.123.0 | nothing (silent, the words show on screen) | ✅ recorded |
+| `vo_resupply_eta` | 0.123.0 | nothing (silent, the words show on screen) | ✅ recorded |
+| `vo_resupply_request` | 0.123.0 | nothing (silent, the words show on screen) | ✅ recorded |
 | `hatch_close` | 0.123.0 | nothing | ✅ recorded |
 | `shell_stow` | 0.123.0 | nothing | ✅ recorded |
 | `ammo_crate` | 0.123.0 | nothing | ✅ recorded |
@@ -1489,19 +1489,19 @@ is still what plays for the old use, but the new weapon only sounds like it unti
 | `ammo_crate` | one-shot | 1.5 s | ✅ ammo_crate_01.mp3, ammo_crate_02.mp3, ammo_crate_03.mp3, ammo_crate_04.mp3, ammo_crate_05.mp3 | a soldier cracking open a wooden ammunition crate: the snap of a metal band being cut, latches flipped, a heavy hinged lid thrown back, close, outdoors |
 | `shell_stow` | one-shot | 1.2 s | ✅ shell_stow_01.mp3, shell_stow_02.mp3, shell_stow_03.mp3, shell_stow_04.mp3, shell_stow_05.mp3 | a 120mm tank round in its fibre tube handed up and slid into a steel ammunition rack in a tank turret: a hollow scrape and a solid metallic clunk as it seats, close, outdoors |
 | `hatch_close` | one-shot | 1 s | ✅ hatch_close_01.mp3, hatch_close_02.mp3, hatch_close_03.mp3, hatch_close_04.mp3, hatch_close_05.mp3 | a heavy steel tank hatch pulled shut from inside: a hinge creak and a solid ringing clang, the latch thrown, outdoors, close |
-| `vo_resupply_request` | voice | 4 s | placeholder | male US Army tank commander on military radio, the tank engine idling behind him, urgent but controlled: "Hauler, Hauler. Request emergency resupply, class five, main gun, at my position, over.", radio filter |
-| `vo_resupply_eta` | voice | 4 s | placeholder | US Army CH-47 Chinook pilot on military radio, calm, heavy twin-rotor noise behind him: "Roger. Wheels up with a full load. E.T.A. under a minute. Pop smoke if you need to.", radio filter |
-| `vo_resupply_final` | voice | 3 s | placeholder | US Army CH-47 Chinook pilot on military radio, calm, heavy twin-rotor noise behind him: loud: "Hauler Two-Six, short final with your load. Keep your heads down.", radio filter |
-| `vo_resupply_release` | voice | 4 s | placeholder | US Army CH-47 Chinook pilot on military radio, calm, heavy twin-rotor noise behind him: "Load is on the deck. Releasing. Hauler is R.T.B. Good hunting.", radio filter |
-| `vo_resupply_wait` | voice | 3 s | placeholder | US Army CH-47 Chinook pilot on military radio, calm, heavy twin-rotor noise behind him: "Negative. Hauler is turning around for another lift. Wait one.", radio filter |
-| `vo_resupply_nodz` | voice | 3.5 s | placeholder | US Army CH-47 Chinook pilot on military radio, calm, heavy twin-rotor noise behind him: "No safe drop zone at your position. Move to open ground.", radio filter |
-| `vo_resupply_low` | voice | 3.5 s | placeholder | male US Army tank loader over the intercom, a little worried: "Main gun rounds running low, sir. Call Hauler for a resupply." |
-| `vo_resupply_full` | voice | 2 s | placeholder | male US Army tank loader over the intercom, matter-of-fact: "We're fully stowed, sir. No need." |
-| `vo_resupply_go` | voice | 2.5 s | placeholder | male US Army tank commander over the intercom, brisk: "Loader, gunner, go get it. Make it quick." |
-| `vo_resupply_stow` | voice | 3 s | placeholder | male US Army tank loader outdoors beside the tank, a helicopter fading away behind, a little out of breath: "Going in the ready rack. Keep 'em coming!" |
-| `vo_resupply_abort` | voice | 2 s | placeholder | male US Army tank loader outdoors, shouting, alarmed, the tank engine revving: "Tank's moving! Mounting up!" |
-| `vo_resupply_done` | voice | 4 s | placeholder | male US Army tank commander over the intercom, satisfied: "Resupply complete. All rounds stowed, machine guns topped up. Crew up, let's go." |
-| `vo_resupply_part` | voice | 2.5 s | placeholder | male US Army tank commander over the intercom, terse: "That's all we could get. It'll have to do." |
+| `vo_resupply_request` | voice | 4 s | ✅ vo_resupply_request_01.mp3, vo_resupply_request_02.mp3, vo_resupply_request_03.mp3, vo_resupply_request_04.mp3, vo_resupply_request_05.mp3 | male US Army tank commander on military radio, the tank engine idling behind him, urgent but controlled: "Hauler, Hauler. Request emergency resupply, class five, main gun, at my position, over.", radio filter |
+| `vo_resupply_eta` | voice | 4 s | ✅ vo_resupply_eta_01.mp3, vo_resupply_eta_02.mp3, vo_resupply_eta_03.mp3, vo_resupply_eta_04.mp3, vo_resupply_eta_05.mp3 | US Army CH-47 Chinook pilot on military radio, calm, heavy twin-rotor noise behind him: "Roger. Wheels up with a full load. E.T.A. under a minute. Pop smoke if you need to.", radio filter |
+| `vo_resupply_final` | voice | 3 s | ✅ vo_resupply_final_01.mp3, vo_resupply_final_02.mp3, vo_resupply_final_03.mp3, vo_resupply_final_04.mp3, vo_resupply_final_05.mp3 | US Army CH-47 Chinook pilot on military radio, calm, heavy twin-rotor noise behind him: loud: "Hauler Two-Six, short final with your load. Keep your heads down.", radio filter |
+| `vo_resupply_release` | voice | 4 s | ✅ vo_resupply_release_01.mp3, vo_resupply_release_02.mp3, vo_resupply_release_03.mp3, vo_resupply_release_04.mp3, vo_resupply_release_05.mp3 | US Army CH-47 Chinook pilot on military radio, calm, heavy twin-rotor noise behind him: "Load is on the deck. Releasing. Hauler is R.T.B. Good hunting.", radio filter |
+| `vo_resupply_wait` | voice | 3 s | ✅ vo_resupply_wait_01.mp3, vo_resupply_wait_02.mp3, vo_resupply_wait_03.mp3, vo_resupply_wait_04.mp3, vo_resupply_wait_05.mp3 | US Army CH-47 Chinook pilot on military radio, calm, heavy twin-rotor noise behind him: "Negative. Hauler is turning around for another lift. Wait one.", radio filter |
+| `vo_resupply_nodz` | voice | 3.5 s | ✅ vo_resupply_nodz_01.mp3, vo_resupply_nodz_02.mp3, vo_resupply_nodz_03.mp3, vo_resupply_nodz_04.mp3, vo_resupply_nodz_05.mp3 | US Army CH-47 Chinook pilot on military radio, calm, heavy twin-rotor noise behind him: "No safe drop zone at your position. Move to open ground.", radio filter |
+| `vo_resupply_low` | voice | 3.5 s | ✅ vo_resupply_low_01.mp3, vo_resupply_low_02.mp3, vo_resupply_low_03.mp3, vo_resupply_low_04.mp3, vo_resupply_low_05.mp3 | male US Army tank loader over the intercom, a little worried: "Main gun rounds running low, sir. Call Hauler for a resupply." |
+| `vo_resupply_full` | voice | 2 s | ✅ vo_resupply_full_01.mp3, vo_resupply_full_02.mp3, vo_resupply_full_03.mp3, vo_resupply_full_04.mp3, vo_resupply_full_05.mp3 | male US Army tank loader over the intercom, matter-of-fact: "We're fully stowed, sir. No need." |
+| `vo_resupply_go` | voice | 2.5 s | ✅ vo_resupply_go_01.mp3, vo_resupply_go_02.mp3, vo_resupply_go_03.mp3, vo_resupply_go_04.mp3, vo_resupply_go_05.mp3 | male US Army tank commander over the intercom, brisk: "Loader, gunner, go get it. Make it quick." |
+| `vo_resupply_stow` | voice | 3 s | ✅ vo_resupply_stow_01.mp3, vo_resupply_stow_02.mp3, vo_resupply_stow_03.mp3, vo_resupply_stow_04.mp3, vo_resupply_stow_05.mp3 | male US Army tank loader outdoors beside the tank, a helicopter fading away behind, a little out of breath: "Going in the ready rack. Keep 'em coming!" |
+| `vo_resupply_abort` | voice | 2 s | ✅ vo_resupply_abort_01.mp3, vo_resupply_abort_02.mp3, vo_resupply_abort_03.mp3, vo_resupply_abort_04.mp3, vo_resupply_abort_05.mp3 | male US Army tank loader outdoors, shouting, alarmed, the tank engine revving: "Tank's moving! Mounting up!" |
+| `vo_resupply_done` | voice | 4 s | ✅ vo_resupply_done_01.mp3, vo_resupply_done_02.mp3, vo_resupply_done_03.mp3, vo_resupply_done_04.mp3, vo_resupply_done_05.mp3 | male US Army tank commander over the intercom, satisfied: "Resupply complete. All rounds stowed, machine guns topped up. Crew up, let's go." |
+| `vo_resupply_part` | voice | 2.5 s | ✅ vo_resupply_part_01.mp3, vo_resupply_part_02.mp3, vo_resupply_part_03.mp3, vo_resupply_part_04.mp3, vo_resupply_part_05.mp3 | male US Army tank commander over the intercom, terse: "That's all we could get. It'll have to do." |
 | `repair_work` | one-shot | 2 s | ✅ repair_work_01.mp3, repair_work_02.mp3, repair_work_03.mp3, repair_work_04.mp3, repair_work_05.mp3 | two soldiers repairing a tank in the field: a hammer ringing on steel, a wrench ratcheting, a short burst of cutting torch hiss, grunts of effort, outdoors |
 | `barrier_hit` | one-shot | 1.5 s | ✅ barrier_hit_01.mp3, barrier_hit_02.mp3, barrier_hit_03.mp3, barrier_hit_04.mp3, barrier_hit_05.mp3 | a heavy tank running into a concrete anti-tank barrier: a deep dull concrete thud, steel hull groan, a scrape and a shower of gravel, close |
 | `dust_devil` | one-shot | 8 s | ✅ dust_devil_01.mp3, dust_devil_02.mp3, dust_devil_03.mp3, dust_devil_04.mp3, dust_devil_05.mp3 | a dust devil passing in a desert: a rising and falling hollow whirl of wind with hissing sand and the rattle of small debris, outdoors, no voices |
