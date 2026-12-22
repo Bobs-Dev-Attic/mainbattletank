@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.130.0
+**Goats and sheep have more to say.**
+- A kid or a lamb cries for its mother now and then, and from further off a flock of sheep
+  baas all at once.
+- When a tank comes into view a goat snorts its alarm, and a ewe stamps her foot and stares.
+- When the herd bolts, the goats scream and the sheep run bleating in a rush of small hooves.
+- A goat or sheep that is hit cries out as it falls.
+- Nine new sounds, with stand-ins until real recordings are added; they're listed in
+  docs/placeholder-sounds.csv.
+
 ## 0.129.2
 **Real recordings for the horses and camels.**
 - Horses: the neigh, the soft nicker, the snort and blow, the jingle of harness, the scream of a

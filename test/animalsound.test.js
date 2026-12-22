@@ -44,7 +44,9 @@ describe('animal voices', () => {
   });
   it('a boar squeals when killed; the others give their own cry', () => {
     expect(deathCry('boar', 'boar_grunt')).toBe('boar_squeal');
-    expect(deathCry('goat', 'goat_bleat')).toBe('goat_bleat');
+    expect(deathCry('goat', 'goat_bleat')).toBe('goat_dying');
+    expect(deathCry('sheep', 'sheep_bleat')).toBe('sheep_dying');
+    expect(deathCry('deer', 'deer_bark')).toBe('deer_bark');
     expect(deathCry(undefined, 'dog_yelp')).toBe('dog_yelp');
   });
   it('every sound they make is in the list', () => {

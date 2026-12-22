@@ -69,23 +69,29 @@ export function bellGap(speed, rnd = Math.random) {
   return 4 + rnd() * 8;
 }
 
-/** The cry of a beast hit and killed: a boar squeals; the others give their own cry. */
+/** The cry of a beast hit and killed: a boar squeals, a goat or sheep cries out; the others give
+ *  their own cry. */
+const DYING = { boar: 'boar_squeal', goat: 'goat_dying', sheep: 'sheep_dying' };
 export function deathCry(kind, cry) {
-  return kind === 'boar' ? 'boar_squeal' : cry;
+  return DYING[kind] || cry;
 }
 
-/** A grazing beast's own call, now and then (near: m from the ear). A camel has more to say than the
- *  rest: a grumble and gurgle, its long groan, and, close enough to hear, the steady chewing of its
- *  cud. The others give their one call. */
+/** A grazing beast's own call, now and then (near: m from the ear). A camel grumbles and gurgles,
+ *  gives its long groan, and, close enough to hear, chews its cud. Among the goats a kid cries for its
+ *  mother now and then; among the sheep a lamb does, and from further off it is the whole flock
+ *  baaing at once. The others give their one call. */
 export function stockCall(kind, cry, near, rnd = Math.random) {
+  if (kind === 'goat') return rnd() < 0.25 ? 'goat_kid' : cry;
+  if (kind === 'sheep') { const r = rnd(); return near > 35 && r < 0.4 ? 'sheep_flock' : r < 0.2 ? 'sheep_lamb' : cry; }
   if (kind !== 'camel') return cry;
   if (near < 14 && rnd() < 0.45) return 'camel_chew';
   return rnd() < 0.55 ? 'camel_grumble' : cry;
 }
 
-/** The sound a beast makes when it first lifts its head to stare at an engine: a camel snorts, the
- *  others are silent. */
-export function alertCall(kind) { return kind === 'camel' ? 'camel_snort' : null; }
+/** The sound a beast makes when it first lifts its head to stare at an engine: a camel or goat snorts,
+ *  a ewe stamps a foot; the others are silent. */
+const ALERT = { camel: 'camel_snort', goat: 'goat_snort', sheep: 'sheep_stamp' };
+export function alertCall(kind) { return ALERT[kind] || null; }
 
 /** The horses of the carts and wagons (horses.js). */
 export const HORSE = {
