@@ -203,6 +203,19 @@ function makeSynth() {
   synth.donkey_snort = render(1, (t) => noise() * 0.6 * Math.exp(-t * 10) + (t > 0.55 && t < 0.65 ? Math.sin(TAU * 70 * t) * 0.4 : 0));
   synth.donkey_alarm = render(2, (t) => brayTone(t, 1.3, 520) * 1.2 + (() => { let v = 0; for (let k = 0; k < 10; k++) { const u = t - k * 0.18; if (u > 0) v += noise() * 0.15 * Math.exp(-u * 40); } return v; })());
   synth.donkey_dying = render(2, (t) => brayTone(t, 1, 380) + (t > 1 && t < 1.8 ? Math.sign(Math.sin(TAU * 110 * t)) * 0.15 * Math.sin(Math.PI * (t - 1) / 0.8) : 0));
+  // dogs: a bark is a short burst of buzz and noise; chickens: a cluck is a tiny pitched click
+  const barkTone = (u, f, a = 0.3) => (u > 0 && u < 0.14 ? (Math.sign(Math.sin(TAU * f * u)) * a * 0.6 + noise() * a * 0.5) * Math.sin(Math.PI * u / 0.14) : 0);
+  const cluck = (u, f, a = 0.25) => (u > 0 && u < 0.08 ? Math.sin(TAU * f * u) * a * Math.exp(-u * 40) + noise() * a * 0.3 * Math.exp(-u * 80) : 0);
+  synth.dog_gnaw = render(2.5, (t) => { const ph = (t * 2.2) % 1; return noise() * 0.18 * Math.exp(-ph * 12) * (0.6 + 0.4 * Math.sin(t * 7)) + (Math.abs(t - 1.3) < 0.02 ? noise() * 0.5 : 0); });
+  synth.dog_snarl = render(2, (t) => (t < 1.6 ? (Math.sign(Math.sin(TAU * (110 + Math.sin(t * 40) * 30) * t)) * 0.2 + noise() * 0.15) * (0.4 + 0.6 * Math.abs(Math.sin(t * 9))) : 0) + barkTone(t - 0.9, 900, 0.35));
+  synth.dog_chase = render(2.5, (t) => { let v = 0; for (let k = 0; k < 11; k++) v += barkTone(t - k * 0.21 - (k % 2) * 0.04, 480 + (k % 3) * 60, 0.3); return v; });
+  synth.dog_dying = render(1.5, (t) => barkTone(t, 1100, 0.4) + (t > 0.2 && t < 1.4 ? Math.sin(TAU * (700 - t * 250) * t) * 0.15 * Math.sin(Math.PI * (t - 0.2) / 1.2) : 0));
+  synth.chicken_cluck = render(1.5, (t) => { let v = 0; for (let k = 0; k < 6; k++) v += cluck(t - k * 0.22 - (k % 2) * 0.05, 520 + (k % 3) * 70); return v; });
+  synth.chicken_bawk = render(2, (t) => { let v = 0; for (let k = 0; k < 4; k++) v += cluck(t - k * 0.2, 600); const u = t - 0.85; return v + (u > 0 && u < 0.45 ? Math.sign(Math.sin(TAU * (800 + u * 400) * u)) * 0.18 * Math.sin(Math.PI * u / 0.45) : 0); });
+  synth.rooster_crow = render(3, (t) => { const seg = (u, len, f0, f1) => (u > 0 && u < len ? Math.sign(Math.sin(TAU * (f0 + (f1 - f0) * u / len) * u)) * 0.2 * Math.sin(Math.PI * u / len) : 0); return seg(t, 0.25, 500, 700) + seg(t - 0.28, 0.2, 650, 650) + seg(t - 0.5, 0.25, 700, 750) + seg(t - 0.78, 1.1, 800, 500); });
+  synth.chicken_alert = render(1.2, (t) => { let v = 0; for (let k = 0; k < 6; k++) v += cluck(t - k * 0.12, 380, 0.3); const u = t - 0.8; return v + (u > 0 && u < 0.3 ? Math.sin(TAU * 1100 * u) * 0.15 * Math.sin(Math.PI * u / 0.3) : 0); });
+  synth.chicken_squawk = render(2, (t) => { let v = noise() * 0.2 * Math.max(0, Math.sin(t * 45)) * Math.exp(-t * 0.8); for (let k = 0; k < 5; k++) { const u = t - k * 0.33; if (u > 0 && u < 0.25) v += Math.sign(Math.sin(TAU * (900 + Math.sin(u * 80) * 200) * u)) * 0.18 * Math.sin(Math.PI * u / 0.25); } return v; });
+  synth.chicken_dying = render(1, (t) => (t < 0.2 ? Math.sign(Math.sin(TAU * 950 * t)) * 0.25 * Math.sin(Math.PI * t / 0.2) : 0) + (t > 0.2 ? noise() * 0.2 * Math.max(0, Math.sin(t * 50)) * Math.exp(-(t - 0.2) * 5) : 0));
   // 0.124.0: crows and vultures; loading the resupply
   synth.crow_alarm = render(1.5, (t) => { let v = 0; for (let k = 0; k < 5; k++) { const u = t - k * 0.19 - (k % 2) * 0.05; if (u > 0 && u < 0.2) v += (Math.sign(Math.sin(TAU * (700 - u * 600 + k * 40) * u)) * 0.18 + noise() * 0.1) * Math.sin(Math.PI * u / 0.2); } return v + noise() * 0.2 * Math.exp(-t * 5); });
   synth.crow_flock = render(4, (t) => { let v = 0; for (let k = 0; k < 8; k++) { const u = t - k * 0.47 - Math.sin(k * 3.1) * 0.15; if (u > 0 && u < 0.28) v += (Math.sign(Math.sin(TAU * (560 - u * 400 + (k % 3) * 60) * u)) * 0.12 + noise() * 0.06) * Math.sin(Math.PI * u / 0.28) * (0.5 + 0.5 * Math.sin(k)); } return v; });

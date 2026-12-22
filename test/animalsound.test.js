@@ -7,7 +7,10 @@ const ids = new Set(SOUNDS.map((s) => s.id));
 describe('animal voices', () => {
   it('a feeding dog growls at someone close, not at someone far', () => {
     expect(dogCall({ mode: 'feed', near: 4 })).toBe('dog_growl');
-    expect(dogCall({ mode: 'feed', near: ANIMAL.growl + 5 }, () => 0.9)).toBe('dog_bark');
+    expect(dogCall({ mode: 'feed', near: ANIMAL.growl + 5 }, () => 0.9)).toBe('dog_gnaw');
+    expect(dogCall({ mode: 'feed', near: ANIMAL.growl + 5, rival: true })).toBe('dog_snarl');
+    expect(dogCall({ mode: 'roam', engine: true }, () => 0.1)).toBe('dog_chase');
+    expect(dogCall({ mode: 'bolt', engine: true }, () => 0.1)).toBe('dog_bark');
   });
   it('a frightened dog that is not running whines; one running barks', () => {
     expect(dogCall({ mode: 'roam', fear: 2 })).toBe('dog_whine');
@@ -47,6 +50,8 @@ describe('animal voices', () => {
     expect(deathCry('goat', 'goat_bleat')).toBe('goat_dying');
     expect(deathCry('sheep', 'sheep_bleat')).toBe('sheep_dying');
     expect(deathCry('cow', 'cow_moo')).toBe('cow_dying');
+    expect(deathCry('dog', 'dog_yelp')).toBe('dog_dying');
+    expect(deathCry('chicken', 'chicken_cluck')).toBe('chicken_dying');
     expect(deathCry('donkey', 'donkey_bray')).toBe('donkey_dying');
     expect(deathCry('deer', 'deer_bark')).toBe('deer_bark');
     expect(deathCry(undefined, 'dog_yelp')).toBe('dog_yelp');

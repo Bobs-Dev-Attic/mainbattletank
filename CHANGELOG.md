@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.132.0
+**Chickens, and dogs with more to say.**
+- Chickens now peck about the yards of every village, a rooster with each flock. They scatter
+  squawking and flapping when anything comes near, give a worried tuk-tuk-tuk when they spot the
+  tank, and settle again soon after. Hens cluck, now and then one sings over an egg, and the
+  roosters crow (you hear them from well off). At night they roost and keep quiet.
+- Dogs gnaw at a body when they're left alone with it, and snarl and snap when two share one.
+  A dog that isn't frightened chases a passing vehicle, barking madly. A dog that is hit cries out
+  and whimpers.
+- When a herd or flock spots the tank, one of them gives the warning instead of every one.
+- Ten new sounds, with stand-ins until real recordings are added; they're listed in
+  docs/placeholder-sounds.csv.
+
 ## 0.131.0
 **Donkeys, and cattle with more to say.**
 - Donkeys now graze round every village: a couple in each in Afghanistan and Somalia, fewer in the
