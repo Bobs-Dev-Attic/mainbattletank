@@ -4,7 +4,7 @@ Every sound in the game is synthesized as a placeholder until a recording replac
 one, put a file named after its id in `public/sfx/`: `main_gun.mp3` (or `.ogg`, `.wav`, `.flac`,
 `.m4a`). For variety, give several takes as `main_gun_01.mp3`, `main_gun_02.mp3`…: each time the
 sound plays, one is picked at random. Rebuild (or restart `npm run dev`) and the game uses them;
-the menu says how many of the 1219 sounds are recordings.
+the menu says how many of the 1228 sounds are recordings.
 
 Making them in ComfyUI: the prompts below are starting points for a text-to-audio model (Stable
 Audio Open, for instance). Tips:
@@ -842,6 +842,15 @@ is still what plays for the old use, but the new weapon only sounds like it unti
 | `crow_squabble` | 0.124.0 | nothing | ✅ recorded |
 | `crow_flock` | 0.124.0 | nothing | ✅ recorded |
 | `crow_alarm` | 0.124.0 | nothing | ✅ recorded |
+| `sheep_dying` | 0.130.0 | nothing | needs a recording |
+| `sheep_alarm` | 0.130.0 | nothing | needs a recording |
+| `sheep_stamp` | 0.130.0 | nothing | needs a recording |
+| `sheep_flock` | 0.130.0 | nothing | needs a recording |
+| `sheep_lamb` | 0.130.0 | nothing | needs a recording |
+| `goat_dying` | 0.130.0 | nothing | needs a recording |
+| `goat_scream` | 0.130.0 | nothing | needs a recording |
+| `goat_snort` | 0.130.0 | nothing | needs a recording |
+| `goat_kid` | 0.130.0 | nothing | needs a recording |
 | `camel_run` | 0.125.0 | nothing | ✅ recorded |
 | `camel_bellow` | 0.125.0 | nothing | ✅ recorded |
 | `camel_snort` | 0.125.0 | nothing | ✅ recorded |
@@ -1405,6 +1414,15 @@ is still what plays for the old use, but the new weapon only sounds like it unti
 | `camel_snort` | one-shot | 1 s | ✅ camel_snort_01.mp3, camel_snort_02.mp3, camel_snort_03.mp3, camel_snort_04.mp3, camel_snort_05.mp3 | a camel lifting its head and snorting in alarm, a sharp blast of air through its nostrils and a short grunt, close, desert, outdoors |
 | `camel_bellow` | one-shot | 2.5 s | ✅ camel_bellow_01.mp3, camel_bellow_02.mp3, camel_bellow_03.mp3, camel_bellow_04.mp3, camel_bellow_05.mp3 | an alarmed camel bellowing as it lurches up and runs off, a loud deep roaring groan with a gurgle, outdoors, desert, about 20 metres away |
 | `camel_run` | one-shot | 3 s | ✅ camel_run_01.mp3, camel_run_02.mp3, camel_run_03.mp3, camel_run_04.mp3, camel_run_05.mp3 | a few camels running away across soft sand: muffled heavy padded footfalls in a loping rhythm, sand thrown up, no hooves, no voices, outdoors |
+| `goat_kid` | one-shot | 1 s | placeholder | a young goat kid bleating for its mother, a high thin wavering maa-aa, close, hillside, outdoors |
+| `goat_snort` | one-shot | 0.8 s | placeholder | a goat lifting its head and giving a sharp alarm snort, a short explosive sneeze through the nose, close, hillside, outdoors |
+| `goat_scream` | one-shot | 1.5 s | placeholder | a frightened goat screaming as the herd bolts, a loud harsh human-like yell, hooves clattering on stones, outdoors |
+| `goat_dying` | one-shot | 1.8 s | placeholder | a wounded goat crying out, a harsh broken bleat fading to a groan, a body falling on stony ground, outdoors, not gory |
+| `sheep_lamb` | one-shot | 1 s | placeholder | a lamb bleating for its mother, a high soft trembling baa, close, open hillside, outdoors |
+| `sheep_flock` | one-shot | 3 s | placeholder | a flock of sheep grazing on a hillside, many overlapping baas near and far, deep ewes and high lambs, a bell or two, outdoors, about 40 metres away |
+| `sheep_stamp` | one-shot | 0.8 s | placeholder | a ewe stamping a front hoof on hard ground in warning and giving a short snort, close, outdoors |
+| `sheep_alarm` | one-shot | 2 s | placeholder | a flock of sheep panicking and running: frightened bleating and a rush of many small hooves, outdoors |
+| `sheep_dying` | one-shot | 1.8 s | placeholder | a wounded sheep crying out, a weak choked bleat fading away, a body falling on grass, outdoors, not gory |
 | `crow_alarm` | one-shot | 1.5 s | ✅ crow_alarm_01.mp3, crow_alarm_02.mp3, crow_alarm_03.mp3, crow_alarm_04.mp3, crow_alarm_05.mp3 | several carrion crows bursting up off the ground in alarm, a rapid volley of harsh cawing and a clatter of wingbeats, close, outdoors |
 | `crow_flock` | one-shot | 4 s | ✅ crow_flock_01.mp3, crow_flock_02.mp3, crow_flock_03.mp3, crow_flock_04.mp3, crow_flock_05.mp3 | a small flock of crows wheeling overhead, cawing back and forth to each other, harsh calls fading in and out, some distance away, outdoors, countryside |
 | `crow_squabble` | one-shot | 1.5 s | ✅ crow_squabble_01.mp3, crow_squabble_02.mp3, crow_squabble_03.mp3, crow_squabble_04.mp3, crow_squabble_05.mp3 | two crows squabbling on the ground, rattling croaks and a harsh caw, a quick flurry of wings and a hop, close, outdoors |

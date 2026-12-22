@@ -398,6 +398,16 @@ export const SOUNDS = [
   { id: 'camel_snort', sec: 1, since: '0.125.0', prompt: 'a camel lifting its head and snorting in alarm, a sharp blast of air through its nostrils and a short grunt, close, desert, outdoors' },
   { id: 'camel_bellow', sec: 2.5, since: '0.125.0', prompt: 'an alarmed camel bellowing as it lurches up and runs off, a loud deep roaring groan with a gurgle, outdoors, desert, about 20 metres away' },
   { id: 'camel_run', sec: 3, since: '0.125.0', prompt: 'a few camels running away across soft sand: muffled heavy padded footfalls in a loping rhythm, sand thrown up, no hooves, no voices, outdoors' },
+  // ---- 0.130.0: goats and sheep ----
+  { id: 'goat_kid', sec: 1, since: '0.130.0', prompt: 'a young goat kid bleating for its mother, a high thin wavering maa-aa, close, hillside, outdoors' },
+  { id: 'goat_snort', sec: 0.8, since: '0.130.0', prompt: 'a goat lifting its head and giving a sharp alarm snort, a short explosive sneeze through the nose, close, hillside, outdoors' },
+  { id: 'goat_scream', sec: 1.5, since: '0.130.0', prompt: 'a frightened goat screaming as the herd bolts, a loud harsh human-like yell, hooves clattering on stones, outdoors' },
+  { id: 'goat_dying', sec: 1.8, since: '0.130.0', prompt: 'a wounded goat crying out, a harsh broken bleat fading to a groan, a body falling on stony ground, outdoors, not gory' },
+  { id: 'sheep_lamb', sec: 1, since: '0.130.0', prompt: 'a lamb bleating for its mother, a high soft trembling baa, close, open hillside, outdoors' },
+  { id: 'sheep_flock', sec: 3, since: '0.130.0', prompt: 'a flock of sheep grazing on a hillside, many overlapping baas near and far, deep ewes and high lambs, a bell or two, outdoors, about 40 metres away' },
+  { id: 'sheep_stamp', sec: 0.8, since: '0.130.0', prompt: 'a ewe stamping a front hoof on hard ground in warning and giving a short snort, close, outdoors' },
+  { id: 'sheep_alarm', sec: 2, since: '0.130.0', prompt: 'a flock of sheep panicking and running: frightened bleating and a rush of many small hooves, outdoors' },
+  { id: 'sheep_dying', sec: 1.8, since: '0.130.0', prompt: 'a wounded sheep crying out, a weak choked bleat fading away, a body falling on grass, outdoors, not gory' },
   // ---- 0.124.0: crows and vultures at the dead; the crew loading the resupply ----
   { id: 'crow_alarm', sec: 1.5, since: '0.124.0', prompt: 'several carrion crows bursting up off the ground in alarm, a rapid volley of harsh cawing and a clatter of wingbeats, close, outdoors' },
   { id: 'crow_flock', sec: 4, since: '0.124.0', prompt: 'a small flock of crows wheeling overhead, cawing back and forth to each other, harsh calls fading in and out, some distance away, outdoors, countryside' },

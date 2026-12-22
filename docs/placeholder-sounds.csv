@@ -1,0 +1,10 @@
+Id,Kind,Seconds,Prompt
+goat_kid,one-shot,1,"a young goat kid bleating for its mother, a high thin wavering maa-aa, close, hillside, outdoors"
+goat_snort,one-shot,0.8,"a goat lifting its head and giving a sharp alarm snort, a short explosive sneeze through the nose, close, hillside, outdoors"
+goat_scream,one-shot,1.5,"a frightened goat screaming as the herd bolts, a loud harsh human-like yell, hooves clattering on stones, outdoors"
+goat_dying,one-shot,1.8,"a wounded goat crying out, a harsh broken bleat fading to a groan, a body falling on stony ground, outdoors, not gory"
+sheep_lamb,one-shot,1,"a lamb bleating for its mother, a high soft trembling baa, close, open hillside, outdoors"
+sheep_flock,one-shot,3,"a flock of sheep grazing on a hillside, many overlapping baas near and far, deep ewes and high lambs, a bell or two, outdoors, about 40 metres away"
+sheep_stamp,one-shot,0.8,"a ewe stamping a front hoof on hard ground in warning and giving a short snort, close, outdoors"
+sheep_alarm,one-shot,2,"a flock of sheep panicking and running: frightened bleating and a rush of many small hooves, outdoors"
+sheep_dying,one-shot,1.8,"a wounded sheep crying out, a weak choked bleat fading away, a body falling on grass, outdoors, not gory"

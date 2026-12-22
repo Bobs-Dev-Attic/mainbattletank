@@ -178,6 +178,17 @@ function makeSynth() {
   synth.camel_snort = render(1, (t) => noise() * 0.6 * Math.exp(-t * 9) + (t > 0.3 && t < 0.6 ? Math.sin(TAU * 90 * t) * 0.15 : 0));
   synth.camel_bellow = render(2.5, (t) => (Math.sign(Math.sin(TAU * (130 + Math.sin(t * 3) * 40) * t)) * 0.18 + noise() * 0.1 * Math.max(0, Math.sin(t * 30))) * Math.sin(Math.PI * Math.min(1, t / 2.2)) * (t < 2.2 ? 1 : 0));
   synth.camel_run = render(3, (t) => { let v = 0; for (let k = 0; k < 10; k++) { const u = t - k * 0.3 - (k % 2) * 0.08; if (u > 0) v += (Math.sin(TAU * 55 * u) * 0.35 + noise() * 0.12) * Math.exp(-u * 22); } return v; });
+  // goats and sheep: the bleat (a buzzy wavering tone) pitched up for the young, roughened for fright
+  const bleatTone = (u, len, f, buzz, wob) => (u > 0 && u < len ? ((buzz ? Math.sign(Math.sin(TAU * (f + Math.sin(u * wob) * f * 0.1) * u)) * 0.2 : Math.sin(TAU * (f + Math.sin(u * wob) * f * 0.1) * u) * 0.3) + noise() * 0.05) * Math.sin(Math.PI * u / len) : 0);
+  synth.goat_kid = render(1, (t) => bleatTone(t, 0.45, 700, true, 60) + bleatTone(t - 0.5, 0.35, 650, true, 60) * 0.7);
+  synth.goat_snort = render(0.8, (t) => noise() * 0.7 * Math.exp(-t * 14));
+  synth.goat_scream = render(1.5, (t) => bleatTone(t, 1.1, 520, true, 30) * 1.4 + noise() * 0.12 * Math.max(0, Math.sin(t * 50)) * Math.exp(-t * 2));
+  synth.goat_dying = render(1.8, (t) => bleatTone(t, 0.9, 460 - t * 150, true, 45) + (t > 1.2 && t < 1.4 ? noise() * 0.3 * Math.exp(-(t - 1.2) * 20) : 0));
+  synth.sheep_lamb = render(1, (t) => bleatTone(t, 0.5, 560, false, 45) + bleatTone(t - 0.55, 0.4, 520, false, 45) * 0.7);
+  synth.sheep_flock = render(3, (t) => { let v = 0; for (let k = 0; k < 7; k++) v += bleatTone(t - k * 0.38 - (k % 3) * 0.11, 0.5, 280 + ((k * 97) % 260), false, 35) * (0.35 + (k % 2) * 0.3); return v; });
+  synth.sheep_stamp = render(0.8, (t) => (Math.sin(TAU * 70 * t) * 0.4 + noise() * 0.3) * Math.exp(-t * 30) + (t > 0.25 ? noise() * 0.3 * Math.exp(-(t - 0.25) * 16) : 0));
+  synth.sheep_alarm = render(2, (t) => { let v = 0; for (let k = 0; k < 4; k++) v += bleatTone(t - k * 0.42, 0.45, 380 + k * 40, true, 60) * 0.6; for (let k = 0; k < 16; k++) { const u = t - k * 0.12; if (u > 0) v += noise() * 0.18 * Math.exp(-u * 40); } return v; });
+  synth.sheep_dying = render(1.8, (t) => bleatTone(t, 1, 330 - t * 100, false, 30) * 0.8 + (t > 1.2 && t < 1.4 ? noise() * 0.25 * Math.exp(-(t - 1.2) * 20) : 0));
   // 0.124.0: crows and vultures; loading the resupply
   synth.crow_alarm = render(1.5, (t) => { let v = 0; for (let k = 0; k < 5; k++) { const u = t - k * 0.19 - (k % 2) * 0.05; if (u > 0 && u < 0.2) v += (Math.sign(Math.sin(TAU * (700 - u * 600 + k * 40) * u)) * 0.18 + noise() * 0.1) * Math.sin(Math.PI * u / 0.2); } return v + noise() * 0.2 * Math.exp(-t * 5); });
   synth.crow_flock = render(4, (t) => { let v = 0; for (let k = 0; k < 8; k++) { const u = t - k * 0.47 - Math.sin(k * 3.1) * 0.15; if (u > 0 && u < 0.28) v += (Math.sign(Math.sin(TAU * (560 - u * 400 + (k % 3) * 60) * u)) * 0.12 + noise() * 0.06) * Math.sin(Math.PI * u / 0.28) * (0.5 + 0.5 * Math.sin(k)); } return v; });
