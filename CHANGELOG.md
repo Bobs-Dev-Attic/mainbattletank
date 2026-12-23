@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.135.0
+**The driver keeps you out of trouble.** When you're on the gun (or anywhere but the driver's
+seat) and the tank is moving on your orders, the driver now watches the way ahead himself.
+- If the tank is heading into something that would damage it, he steers round it. That includes
+  a house, a wall, a tank barrier, a boulder, a wreck or another vehicle, people, a minefield,
+  deep water or a sudden drop.
+- He checks both sides for a clear line, trying the way you're already turning first. He leaves
+  room for the gun and the turret bustle, and keeps looking while he goes round so he doesn't
+  run into something else. Then he gives the steering back to you.
+- If there's no way round and it's close, he stops the tank: "Can't get round it. Stopping."
+- He doesn't steer away from fords, bridges or rail lines. Those are still yours to judge, and
+  the commander still calls them out.
+- Two new driver lines: "Going round it." and "Can't get round it. Stopping."
+
 ## 0.134.0
 **Birdsong.** The everyday birds of each country are heard round the tank by day.
 - A dawn chorus at first light, swelling as the sun comes up and fading through the first hour.

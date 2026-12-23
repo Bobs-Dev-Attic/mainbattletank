@@ -36,7 +36,7 @@ import { TownLife } from './townlife.js';
 import { BridgeFX } from './bridgefx.js';
 import { stepThermal, hueOf } from './thermal.js';
 import { HeatMapPass } from './heatmap.js';
-import { DriveCalls } from './drivecalls.js';
+import { DriveCalls, DriverAvoid } from './drivecalls.js';
 import { HeatPass } from './heat.js';
 import { Devils } from './devils.js';
 import { Trains } from './railway.js';
@@ -147,6 +147,7 @@ export class Game {
     this.smoke = new Smoke(this);
     this.mines = new Mines(this);
     this.driveCalls = new DriveCalls(this);
+    this.driverAvoid = new DriverAvoid(this, this.driveCalls);
     this.holes = new ShellHoles(this);
     this.wildfire = new Wildfire(this);
     this.blaze = new Blaze(this);
@@ -224,6 +225,7 @@ export class Game {
     this.smoke.clouds = [];
     this.mines.clear();
     this.driveCalls.reset();
+    this.driverAvoid.reset();
     this.holes.clear();
     this.wildfire.clear();
     this.blaze.clear();
@@ -1045,6 +1047,10 @@ export class Game {
       P.input.steer = c.drvTurn;
       P.input.throttle = c.drv === 'fwd' ? c.drvSpeed : c.drv === 'back' ? -c.drvSpeed : 0;
       P.input.brake = c.drv === 'stop' && !c.drvTurn;
+      // the driver keeps her off what would hurt her: steers round it, or stops (drivecalls.js)
+      const own = this.driverAvoid.update(dt);
+      if (own !== null) P.input.steer = own;
+      if (c.drv === 'stop') { P.input.throttle = 0; P.input.brake = !c.drvTurn; }
     }
     // --- gunner ---
     const zoomG = ZOOMS.gunner[c.zoom.gunner];
