@@ -51,6 +51,7 @@ import { Raptors } from './raptors.js';
 import { Frogs, Snakes, Critters } from './herps.js';
 import { NightWings } from './nightwings.js';
 import { Resupply } from './resupply.js';
+import { Songbirds } from './songbirds.js';
 import { insectBed, insectQuiet, bugWeather, INSECTS } from './wildsound.js';
 import { knockOff, tidy } from './breakage.js';
 import { WEATHER } from './theatres.js';
@@ -128,7 +129,7 @@ export class Game {
     this.fauna = new Fauna(this);
     this.raptors = new Raptors(this);
     this.frogs = new Frogs(this); this.snakes = new Snakes(this); this.critters = new Critters(this);
-    this.nightwings?.clear(); this.nightwings = new NightWings(this);
+    this.nightwings?.clear(); this.nightwings = new NightWings(this); this.songbirds = new Songbirds(this);
     this.thrown = new Thrown(this);
     this.bailouts = new Bailouts(this);
     this.casevac = new Casevac(this);
@@ -195,7 +196,7 @@ export class Game {
     this.fauna = new Fauna(this);
     this.raptors = new Raptors(this);
     this.frogs = new Frogs(this); this.snakes = new Snakes(this); this.critters = new Critters(this);
-    this.nightwings?.clear(); this.nightwings = new NightWings(this);
+    this.nightwings?.clear(); this.nightwings = new NightWings(this); this.songbirds = new Songbirds(this);
     this.phys = world.phys ||= physicsReady() ? new Physics(world.scene, settings().quality) : null;
     if (this.phys) this.phys.host = this;
   }
@@ -619,7 +620,7 @@ export class Game {
     }
     this.fauna.reset();
     this.raptors.reset();
-    this.snakes.reset(); this.frogs.reset(); this.critters.reset(); this.nightwings.reset(); this.resupply.reset();
+    this.snakes.reset(); this.frogs.reset(); this.critters.reset(); this.nightwings.reset(); this.songbirds.reset(); this.resupply.reset();
     this.horses.reset();
     this.traffic.reset(Math.ceil((this.mission.traffic ?? this.world.T.traffic ?? 0) * 1.6));
     if (!this.player) throw new Error('mission made no player');
@@ -1624,11 +1625,14 @@ export class Game {
       terrain: this.world.T && this.world.T.terrain, night: this.night, temp: this.climate ? this.climate.temp : 15,
       rain: this.precip ? this.precip.level : 0, snow: !!(W.snow || W.precip === 'snow'), gale: W.gale, dust: W.dust,
       quiet: insectQuiet(this.time - (this.hushAt ?? -1e9)),
+      hour: this.clock && this.clock.hour, rise: this.clock && sunTimes(this.clock.lat, this.clock.dec).rise,
+      snowing: !!(W.precip === 'snow' && this.precip && this.precip.level > 0.1),
     };
     const bed = insectBed(o);
     bed.frogs = this.frogs.update(dt, o); // (wildsound.js, herps.js)
     this.critters.update(dt, o);
     this.nightwings.update(dt, o, inside); // bats and owls (nightwings.js)
+    bed.dawn = this.songbirds.update(dt, o); // the everyday birds (songbirds.js)
     mixAmbience(bed, inside);
     if (inside || !bugWeather(o) || o.quiet < 1) return;
     if ((this.bugT = (this.bugT ?? 10) - dt) > 0) return;
@@ -1646,6 +1650,7 @@ export class Game {
     this.fauna.scare(pos, R);
     this.raptors.scare(pos, R);
     this.nightwings.scare(pos);
+    this.songbirds.scare(pos);
     this.hush(pos);
     this.town.noise(pos);
     // dogs (and the wild things) bolt from shooting nearby, the more the louder
@@ -1729,6 +1734,7 @@ export class Game {
     this.fauna.scare(P, rad * 3 + 12);
     this.raptors.scare(P, rad * 3 + 12);
     this.nightwings.scare(P);
+    this.songbirds.scare(P);
     this.hush(P);
     for (const d of this.dogs) if (d.alive && Math.abs(d.x - P.x) < rad * 2 && Math.abs(d.z - P.z) < rad * 2) d.scare(amt, from && from.x, from && from.z);
     for (const s of this.soldiers) {

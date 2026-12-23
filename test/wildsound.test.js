@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { insectBed, insectQuiet, bugWeather, raptorCount, callGap, RAPTOR, INSECTS } from '../src/wildsound.js';
+import { insectBed, insectQuiet, bugWeather, raptorCount, callGap, RAPTOR, INSECTS, dawnChorus, birdGap, pickBird, BIRDS } from '../src/wildsound.js';
 import { SOUNDS } from '../src/sounds.js';
 
 const ids = new Set(SOUNDS.map((s) => s.id));
@@ -59,5 +59,30 @@ describe('birds of prey', () => {
   });
   it('every insect sound is in the list', () => {
     for (const id of ['crickets', 'cicadas', 'meadow_insects', 'insect_flyby', 'raptor_stoop']) expect(ids.has(id), id).toBe(true);
+  });
+});
+
+describe('the everyday birds', () => {
+  it('sing a dawn chorus at first light, not at noon or in the rain', () => {
+    expect(dawnChorus({ hour: 6.2, rise: 6, quiet: 1 })).toBeGreaterThan(0.3);
+    expect(dawnChorus({ hour: 12, rise: 6, quiet: 1 })).toBe(0);
+    expect(dawnChorus({ hour: 6.2, rise: 6, rain: 0.8 })).toBe(0);
+    expect(dawnChorus({ hour: 6.2, rise: 6, quiet: 0 })).toBe(0);
+  });
+  it('call by day only, and fall silent after gunfire', () => {
+    expect(birdGap({ terrain: 'hills' })).toBeGreaterThan(0);
+    expect(birdGap({ terrain: 'hills', night: true })).toBe(null);
+    expect(birdGap({ terrain: 'hills', quiet: 0.5 })).toBe(null);
+    expect(birdGap({ terrain: 'hills', gale: 2 })).toBe(null);
+  });
+  it('are the country\'s own birds, by where the ear is', () => {
+    const seen = (o) => new Set(Array.from({ length: 400 }, (_, i) => pickBird(o, () => (i + 0.5) / 400)));
+    expect(seen({ terrain: 'coast', sea: true })).toContain('gull_cry');
+    expect(seen({ terrain: 'coast' })).not.toContain('gull_cry');
+    expect(seen({ terrain: 'hills', town: true })).toContain('sparrow_chatter');
+    expect(seen({ terrain: 'hills', town: true })).not.toContain('woodpecker_drum');
+    expect(seen({ terrain: 'hills', season: 'winter' })).not.toContain('cuckoo_call');
+    expect(seen({ terrain: 'highlands' })).toContain('partridge_call');
+    for (const list of Object.values(BIRDS)) for (const [id] of list) expect(SOUNDS.some((s) => s.id === id)).toBe(true);
   });
 });

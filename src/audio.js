@@ -134,6 +134,7 @@ function makeSynth() {
   synth.boar_squeal = render(1, (t) => (t < 0.8 ? (Math.sign(Math.sin(TAU * (1500 - t * 600 + Math.sin(t * 50) * 80) * t)) * 0.2 + noise() * 0.1) * Math.sin(Math.PI * t / 0.8) : 0));
   synth.bird_alarm = render(1.5, (t) => { let v = 0; for (let k = 0; k < 14; k++) { const u = t - k * 0.09 - (k % 2) * 0.03; if (u > 0 && u < 0.05) v += Math.sin(TAU * (3400 + (k % 4) * 350 - u * 8000) * u) * 0.25 * Math.sin(Math.PI * u / 0.05); } return v + noise() * 0.06 * Math.exp(-t * 3); });
   synth.crickets = render(L, (t) => { let v = 0; for (const [f, r, o, g] of [[4400, 3, 0, 0.18], [4700, 2.5, 0.13, 0.1], [4150, 3.5, 0.29, 0.06]]) { const ph = (t * cyc(r) + o) % 1; if (ph < 0.18) v += Math.sin(TAU * cyc(f) * t) * g * (Math.sin(TAU * cyc(60) * t) > 0 ? 1 : 0.2); } return v; });
+  synth.dawn_chorus = render(L, (t) => { let v = 0; for (const [f, r, o, g] of [[2400, 1, 0, 0.12], [3300, 1.5, 0.37, 0.1], [1800, 0.75, 0.6, 0.12], [4100, 2, 0.2, 0.06], [2900, 1.25, 0.81, 0.08]]) { const ph = (t * cyc(r) + o) % 1; if (ph < 0.25) v += Math.sin(TAU * cyc(f) * t + Math.sin(TAU * cyc(23) * t) * 4) * g * Math.sin(Math.PI * ph / 0.25); } return v; });
   synth.cicadas = render(L, (t) => (Math.sin(TAU * cyc(4800) * t) * 0.12 + noise() * 0.1) * (0.5 + 0.5 * Math.sin(TAU * cyc(190) * t)) * (0.75 + 0.25 * Math.sin(TAU * cyc(1.5) * t)));
   b = 0;
   synth.meadow_insects = render(L, (t) => { b = b * 0.98 + noise() * 0.02; const tick = ((t * cyc(7)) % 1) < 0.03 ? noise() * 0.12 : 0; return Math.sin(TAU * cyc(230) * t + Math.sin(TAU * cyc(3) * t) * 2) * 0.05 + b * 0.5 + tick; });
@@ -142,6 +143,19 @@ function makeSynth() {
   synth.eagle_cry = render(2, (t) => { let v = 0; for (let k = 0; k < 4; k++) { const u = t - k * 0.32; if (u > 0 && u < 0.18) v += Math.sin(TAU * (2300 + u * 2500) * u) * 0.25 * Math.sin(Math.PI * u / 0.18); } return v; });
   synth.falcon_cry = render(1.5, (t) => { let v = 0; for (let k = 0; k < 6; k++) { const u = t - k * 0.16; if (u > 0 && u < 0.09) v += (Math.sign(Math.sin(TAU * 2100 * u)) * 0.15 + noise() * 0.08) * Math.sin(Math.PI * u / 0.09); } return v; });
   synth.kite_call = render(2, (t) => (t < 1.5 ? Math.sin(TAU * (3000 - t * 700 + Math.sin(t * 70) * 250) * t) * 0.22 * Math.sin(Math.PI * t / 1.5) : 0));
+  // the everyday birds (songbirds.js): a note u s into it, f0 sliding to f1 over d s
+  const note = (u, f0, f1, d, g) => (u > 0 && u < d ? Math.sin(TAU * (f0 + (f1 - f0) * u / d / 2) * u) * g * Math.sin(Math.PI * u / d) : 0);
+  synth.blackbird_song = render(2.5, (t) => { let v = 0; for (const [o, f, e, d] of [[0.1, 1700, 2100, 0.18], [0.32, 2200, 1900, 0.14], [0.5, 1500, 1600, 0.25], [0.8, 2400, 2800, 0.1], [0.95, 2600, 3400, 0.08]]) v += note(t - o, f + Math.sin(t * 40) * 40, e, d, 0.25); return v; });
+  synth.cuckoo_call = render(1.5, (t) => note(t - 0.1, 680, 670, 0.22, 0.35) + note(t - 0.42, 560, 540, 0.36, 0.35));
+  synth.woodpecker_drum = render(1.5, (t) => { const k = Math.floor(t * 18), u = t - k / 18; return k < 18 ? (Math.sin(TAU * 900 * u) * 0.5 + noise() * 0.3) * Math.exp(-u * 160) * (1 - k / 22) : 0; });
+  synth.lark_song = render(3, (t) => (t < 2.8 ? Math.sin(TAU * (3600 + Math.sin(t * 47) * 500 + Math.sin(t * 13) * 300) * t) * 0.18 * (0.5 + 0.5 * Math.sign(Math.sin(t * 60))) * Math.min(1, t * 5, (2.8 - t) * 5) : 0));
+  synth.partridge_call = render(2, (t) => { let v = 0; for (let k = 0; k < 6; k++) { const u = t - k * 0.26; if (u > 0 && u < 0.12) v += Math.sign(Math.sin(TAU * (1100 - u * 1800) * u)) * 0.14 * Math.sin(Math.PI * u / 0.12); } return v; });
+  synth.dove_coo = render(2.5, (t) => note(t - 0.1, 470, 460, 0.3, 0.3) + note(t - 0.55, 520, 480, 0.55, 0.32) + note(t - 1.25, 450, 430, 0.35, 0.28));
+  synth.pigeon_coo = render(2, (t) => (t < 1.6 ? Math.sin(TAU * (330 + Math.sin(t * 9) * 25) * t) * 0.3 * (0.6 + 0.4 * Math.sin(t * 38)) * Math.sin(Math.PI * t / 1.6) : 0));
+  synth.sparrow_chatter = render(2, (t) => { let v = 0; for (let k = 0; k < 16; k++) { const o = k * 0.12 + (k % 3) * 0.02; v += note(t - o, 3200 + (k * 397) % 900, 3600 + (k * 211) % 700, 0.05, 0.18); } return v; });
+  synth.bulbul_song = render(2, (t) => { let v = 0; for (const [o, f, e] of [[0.1, 1900, 2300], [0.25, 2300, 2000], [0.4, 2100, 2600], [0.62, 1800, 2100]]) v += note(t - o, f, e, 0.13, 0.26); return v; });
+  synth.gull_cry = render(2, (t) => { let v = 0; for (let k = 0; k < 3; k++) { const u = t - 0.1 - k * 0.45; if (u > 0 && u < 0.32) v += (Math.sin(TAU * (1700 - u * 1800) * u) + 0.4 * Math.sin(2 * TAU * (1700 - u * 1800) * u)) * 0.2 * Math.sin(Math.PI * u / 0.32); } return v; });
+  synth.pigeon_flush = render(2, (t) => { const k = Math.floor(t * 14), u = t - k / 14; return noise() * 0.45 * Math.exp(-u * 40) * Math.exp(-t * 1.6) + noise() * 0.05 * Math.exp(-t * 2); });
   a = 0;
   synth.raptor_stoop = render(1.5, (t) => { a = a * 0.8 + noise() * 0.2; return a * 1.6 * Math.sin(Math.PI * t / 1.5) ** 2; });
   synth.frogs = render(L, (t) => { let v = 0; for (const [r, o, f, g] of [[1.5, 0, 300, 0.2], [2, 0.31, 420, 0.14], [1, 0.62, 250, 0.16], [2.5, 0.17, 520, 0.08]]) { const ph = (t * cyc(r) + o) % 1; if (ph < 0.12) v += Math.sign(Math.sin(TAU * cyc(f) * t)) * g * Math.sin(Math.PI * ph / 0.12) * (Math.sin(TAU * cyc(40) * t) > -0.3 ? 1 : 0.3); } return v * 0.7; });
@@ -775,7 +789,7 @@ export const hasRecording = (id) => !!recs[id];
 // ---- loops -------------------------------------------------------------------------------------
 const engineState = {}, trackState = {};
 const TRACK_LOOPS = ['tracks', 'tracks_crawl', 'tracks_fast', 'tracks_hard', 'tracks_soft', 'tracks_pivot', 'track_loose'];
-const INSECT_LOOPS = ['crickets', 'cicadas', 'meadow_insects', 'frogs'];
+const INSECT_LOOPS = ['crickets', 'cicadas', 'meadow_insects', 'frogs', 'dawn_chorus'];
 const LOOP_IDS = ['turbine_idle', 'turbine_drive', 'turbine_rough', 'turbine_wrecked', 'turbine_strain', ...TRACK_LOOPS, 'turret_traverse', 'interior_hum', 'wind', 'rain', ...INSECT_LOOPS];
 function startLoop(id) {
   const gain = ctx.createGain(); gain.gain.value = 0;
@@ -848,7 +862,7 @@ export function mixLoops(m) {
 export function mixAmbience(bed, inside) {
   if (!ctx) return;
   const t = ctx.currentTime, k = inside ? 0.25 : 1;
-  for (const [id, key] of [['crickets', 'crickets'], ['cicadas', 'cicadas'], ['meadow_insects', 'meadow'], ['frogs', 'frogs']]) {
+  for (const [id, key] of [['crickets', 'crickets'], ['cicadas', 'cicadas'], ['meadow_insects', 'meadow'], ['frogs', 'frogs'], ['dawn_chorus', 'dawn']]) {
     const L = loops[id];
     L.gain.gain.setTargetAtTime((bed[key] || 0) * k, t, 0.6);
     L.filt.frequency.setTargetAtTime(inside ? 1500 : 16000, t, 0.1);

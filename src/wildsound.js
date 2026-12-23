@@ -225,3 +225,57 @@ export function batCount(o) {
   if (!o.night || T < 10 || (o.rain || 0) > 0.1 || o.snow || o.gale) return 0;
   return T >= 20 ? 14 : 8;
 }
+
+// ---- the everyday birds ------------------------------------------------------------------------
+// The small birds of each country, heard round the tank by day: a dawn chorus at first light; a
+// blackbird, a cuckoo and a woodpecker in the Balkan woods; larks singing high over open ground;
+// chukar partridges calling from the Afghan rocks; doves cooing, pigeons and sparrows round the
+// houses; bulbuls in the gardens of Mogadishu and gulls along its shore. Gunfire close by and they
+// fall silent (as the insects do), and come back slowly; none at night, in the rain or a gale.
+
+/** Each country's birds: [sound, weight, where] (where: 'town' near the houses, 'open' away from
+ *  them, 'sea' by the shore, 'spring' only in spring and summer, or any). */
+export const BIRDS = {
+  hills: [['blackbird_song', 3], ['cuckoo_call', 2, 'spring'], ['woodpecker_drum', 2, 'open'], ['lark_song', 2, 'open'], ['sparrow_chatter', 2, 'town'], ['pigeon_coo', 1, 'town']],
+  highlands: [['partridge_call', 3, 'open'], ['lark_song', 2, 'open'], ['dove_coo', 2], ['bulbul_song', 1, 'town'], ['sparrow_chatter', 2, 'town'], ['pigeon_coo', 1, 'town']],
+  desert: [['lark_song', 3, 'open'], ['dove_coo', 3], ['sparrow_chatter', 2, 'town'], ['pigeon_coo', 1, 'town']],
+  coast: [['dove_coo', 3], ['bulbul_song', 3], ['gull_cry', 3, 'sea'], ['sparrow_chatter', 2, 'town'], ['pigeon_coo', 2, 'town']],
+};
+
+export const SONGBIRDS = {
+  range: [25, 90], // m from the ear a bird calls
+  dawn: [-0.6, 1.4], // h either side of sunrise the dawn chorus sings (strongest just after it)
+  pigeons: 60, // m: gunfire this near the houses (by day) puts the pigeons up
+  pigeonGap: 25, // s between flocks of pigeons going up
+};
+
+/** Whether the birds sing: by day, not in the rain, the falling snow, a gale or a sand storm. */
+const singing = (o) => !o.night && (o.rain || 0) < 0.4 && !o.snowing && (o.gale ?? 1) < 1.6 && (o.dust || 0) < 0.3;
+
+/** The dawn chorus 0..1. o: { hour, rise (sunrise, h), night, rain, snowing, gale, dust, quiet
+ *  (insectQuiet), temp }: it swells at first light and fades through the first hour of the day;
+ *  a thin one in the cold. */
+export function dawnChorus(o) {
+  if (!Number.isFinite(o.hour) || !Number.isFinite(o.rise)) return 0;
+  const d = o.hour - o.rise, [a, b] = SONGBIRDS.dawn;
+  if (d < a || d > b || (o.rain || 0) >= 0.4 || o.snowing || (o.gale ?? 1) >= 1.6 || (o.dust || 0) >= 0.3) return 0;
+  const shape = d < 0.2 ? (d - a) / (0.2 - a) : 1 - (d - 0.2) / (b - 0.2);
+  const cold = (o.temp ?? 15) < 0 ? 0.4 : 1;
+  return Math.max(0, Math.min(1, shape)) * 0.4 * cold * (o.quiet ?? 1);
+}
+
+/** Seconds until the next bird calls near the ear, or null when none do. */
+export function birdGap(o, rnd = Math.random) {
+  if (!BIRDS[o.terrain] || !singing(o) || (o.quiet ?? 1) < 1) return null;
+  const busy = o.season === 'winter' ? 2 : 1; // fewer in the winter
+  return (6 + rnd() * 14) * busy;
+}
+
+/** Which bird calls: one of the country's, by where the ear is (o.town: near the houses, o.sea:
+ *  by the shore) and the season. Null if none fits. */
+export function pickBird(o, rnd = Math.random) {
+  const list = (BIRDS[o.terrain] || []).filter(([, , w]) => !w || (w === 'town' ? o.town : w === 'open' ? !o.town : w === 'sea' ? o.sea : o.season !== 'autumn' && o.season !== 'winter'));
+  let n = list.reduce((s, b) => s + b[1], 0) * rnd();
+  for (const b of list) if ((n -= b[1]) < 0) return b[0];
+  return null;
+}
