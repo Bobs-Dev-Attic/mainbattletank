@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.134.0
+**Birdsong.** The everyday birds of each country are heard round the tank by day.
+- A dawn chorus at first light, swelling as the sun comes up and fading through the first hour.
+- In the Balkans: a blackbird singing, a cuckoo calling across the valley in spring and summer,
+  a woodpecker drumming in the woods, and larks high over the open fields.
+- In Afghanistan: chukar partridges calling from the rocks, larks, doves and bulbuls.
+- In the desert: larks over the sand and doves cooing round the houses.
+- Round Mogadishu: doves and bulbuls in the gardens, and gulls crying along the shore.
+- In every town and village: sparrows chattering and pigeons cooing on the roofs. A gun or a blast
+  near the houses sends the pigeons clattering up off the roofs.
+- The birds go quiet after gunfire close by and only slowly start again. There are none at night,
+  in the rain or a gale, and fewer in winter.
+- Twelve new sounds, with placeholders until recordings are added.
+
 ## 0.133.1
 **Headlight beams the right way round.**
 - At night the beams of the trucks' and cars' headlights were back to front: wide at the lamp and

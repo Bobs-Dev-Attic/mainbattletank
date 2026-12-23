@@ -4,7 +4,7 @@ Every sound in the game is synthesized as a placeholder until a recording replac
 one, put a file named after its id in `public/sfx/`: `main_gun.mp3` (or `.ogg`, `.wav`, `.flac`,
 `.m4a`). For variety, give several takes as `main_gun_01.mp3`, `main_gun_02.mp3`…: each time the
 sound plays, one is picked at random. Rebuild (or restart `npm run dev`) and the game uses them;
-the menu says how many of the 1258 sounds are recordings.
+the menu says how many of the 1270 sounds are recordings.
 
 Making them in ComfyUI: the prompts below are starting points for a text-to-audio model (Stable
 Audio Open, for instance). Tips:
@@ -842,6 +842,18 @@ is still what plays for the old use, but the new weapon only sounds like it unti
 | `crow_squabble` | 0.124.0 | nothing | ✅ recorded |
 | `crow_flock` | 0.124.0 | nothing | ✅ recorded |
 | `crow_alarm` | 0.124.0 | nothing | ✅ recorded |
+| `pigeon_flush` | 0.134.0 | nothing | needs a recording |
+| `gull_cry` | 0.134.0 | nothing | needs a recording |
+| `bulbul_song` | 0.134.0 | nothing | needs a recording |
+| `sparrow_chatter` | 0.134.0 | nothing | needs a recording |
+| `pigeon_coo` | 0.134.0 | nothing | needs a recording |
+| `dove_coo` | 0.134.0 | nothing | needs a recording |
+| `partridge_call` | 0.134.0 | nothing | needs a recording |
+| `lark_song` | 0.134.0 | nothing | needs a recording |
+| `woodpecker_drum` | 0.134.0 | nothing | needs a recording |
+| `cuckoo_call` | 0.134.0 | nothing | needs a recording |
+| `blackbird_song` | 0.134.0 | nothing | needs a recording |
+| `dawn_chorus` | 0.134.0 | nothing | needs a recording |
 | `crowd_grief` | 0.133.0 | nothing | needs a recording |
 | `crowd_jeer` | 0.133.0 | nothing | needs a recording |
 | `crowd_chant` | 0.133.0 | nothing | needs a recording |
@@ -1483,6 +1495,18 @@ is still what plays for the old use, but the new weapon only sounds like it unti
 | `crowd_chant` | one-shot | 4 s | placeholder | a large angry crowd chanting a short slogan in unison, rhythmic, with clapping and fists, words indistinct (no recognisable language), a street, outdoors, about 20 metres away |
 | `crowd_jeer` | one-shot | 2.5 s | placeholder | a crowd jeering and whooping after a stone hits a tank, mocking cheers, shrill whistles, laughter, outdoors, close |
 | `crowd_grief` | one-shot | 4 s | placeholder | a crowd of villagers finding one of their own killed, women wailing and keening, men shouting in grief and fury, outdoors, about 20 metres away, no clear words |
+| `dawn_chorus` | loop | 8 s | placeholder | the dawn chorus at first light, many small songbirds singing at once from the trees and bushes near and far, bright trills and warbles, no traffic, outdoors, seamless loop |
+| `blackbird_song` | one-shot | 2.5 s | placeholder | a blackbird singing a rich, slow, fluting phrase from a treetop in a wood, about 30 metres away, outdoors, quiet |
+| `cuckoo_call` | one-shot | 1.5 s | placeholder | a cuckoo calling cu-coo once, soft and hollow, from woods across a valley, about 80 metres away, outdoors |
+| `woodpecker_drum` | one-shot | 1.5 s | placeholder | a woodpecker drumming on a dead branch, one fast hollow rattle of knocks, in a wood, about 40 metres away, outdoors |
+| `lark_song` | one-shot | 3 s | placeholder | a skylark singing high over open grassland, a long fast bubbling warble from up in the sky, outdoors, open country, quiet |
+| `partridge_call` | one-shot | 2 s | placeholder | a chukar partridge calling from rocky hillside, a run of loud chuck chuck chukar notes, echoing a little, outdoors, about 50 metres away |
+| `dove_coo` | one-shot | 2.5 s | placeholder | a dove cooing softly from a tree near some houses, a gentle three-note coo-COO-coo, warm still day, outdoors, about 20 metres away |
+| `pigeon_coo` | one-shot | 2 s | placeholder | a feral pigeon cooing on a rooftop, a low throaty burbling coo, a village, outdoors, close |
+| `sparrow_chatter` | one-shot | 2 s | placeholder | a gang of house sparrows chirping and chattering in a bush by a house, busy cheeps, a village, outdoors, close |
+| `bulbul_song` | one-shot | 2 s | placeholder | a common bulbul singing from a garden tree, a short cheerful liquid bubbling phrase, warm day, outdoors, about 20 metres away |
+| `gull_cry` | one-shot | 2 s | placeholder | seagulls crying over a beach, a few loud yelping kyow calls, a little surf behind, outdoors, about 40 metres away |
+| `pigeon_flush` | one-shot | 2 s | placeholder | a flock of pigeons bursting up off a roof in alarm, a loud clatter of many wings, then flapping away, a village, outdoors, about 30 metres away |
 | `crow_alarm` | one-shot | 1.5 s | ✅ crow_alarm_01.mp3, crow_alarm_02.mp3, crow_alarm_03.mp3, crow_alarm_04.mp3, crow_alarm_05.mp3 | several carrion crows bursting up off the ground in alarm, a rapid volley of harsh cawing and a clatter of wingbeats, close, outdoors |
 | `crow_flock` | one-shot | 4 s | ✅ crow_flock_01.mp3, crow_flock_02.mp3, crow_flock_03.mp3, crow_flock_04.mp3, crow_flock_05.mp3 | a small flock of crows wheeling overhead, cawing back and forth to each other, harsh calls fading in and out, some distance away, outdoors, countryside |
 | `crow_squabble` | one-shot | 1.5 s | ✅ crow_squabble_01.mp3, crow_squabble_02.mp3, crow_squabble_03.mp3, crow_squabble_04.mp3, crow_squabble_05.mp3 | two crows squabbling on the ground, rattling croaks and a harsh caw, a quick flurry of wings and a hop, close, outdoors |
