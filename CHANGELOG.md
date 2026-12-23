@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.135.1
+**The driver minds the telephone poles, and says why he stops.**
+- When you're on the gun, the driver now steers round telephone poles too. Snapping one brings
+  its live wires down. The commander calls them out: "Telephone pole ahead! Mind the wires!"
+- When there's no way round, the driver stops the tank and tells you what's in the way. For
+  example: "Poles and wires all round, I can't get past. Stopping.", "Mines ahead, I'm not
+  driving into that. Stopping." or "People in the way, I'm not running them down. Stopping."
+  Each kind of obstacle has its own line. Give him a new order to move off again.
+
 ## 0.135.0
 **The driver keeps you out of trouble.** When you're on the gun (or anywhere but the driver's
 seat) and the tank is moving on your orders, the driver now watches the way ahead himself.

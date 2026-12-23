@@ -1,5 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { pickDetour, steerToward, AVOID } from '../src/drivecalls.js';
+import { BLOCKED_LINES, SOUNDS } from '../src/sounds.js';
 
 describe("the driver's own eyes", () => {
   it('takes the nearest clear line, on the side asked first', () => {
@@ -16,7 +17,13 @@ describe("the driver's own eyes", () => {
     expect(Math.abs(steerToward(0.1, 1))).toBeLessThan(0.5);
   });
   it('minds what would hurt the tank, not a ford or a bridge', () => {
-    for (const k of ['building', 'wall', 'barrier', 'rock', 'deep', 'drop', 'mines', 'people']) expect(AVOID.kinds.has(k)).toBe(true);
+    for (const k of ['building', 'wall', 'barrier', 'rock', 'pole', 'deep', 'drop', 'mines', 'people']) expect(AVOID.kinds.has(k)).toBe(true);
     for (const k of ['ford', 'bridge', 'rails']) expect(AVOID.kinds.has(k)).toBe(false);
+  });
+  it('has a stopping line for everything he steers round', () => {
+    for (const k of AVOID.kinds) {
+      expect(BLOCKED_LINES[k]).toBeTruthy();
+      expect(SOUNDS.some((s) => s.id === `vo_drv_stop_${k}`)).toBe(true);
+    }
   });
 });

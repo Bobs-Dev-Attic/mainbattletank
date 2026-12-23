@@ -132,7 +132,6 @@ export const SOUNDS = [
   { id: 'vo_driver_stop', sec: 1, voice: true, prompt: 'male tank commander over intercom: "Driver, stop."' },
   { id: 'vo_driver_back', sec: 1.2, voice: true, prompt: 'male tank commander over intercom: "Driver, back up."' },
   { id: 'vo_driver_around', sec: 1.5, voice: true, since: '0.135.0', prompt: 'male US Army tank driver over intercom, calm and quick, engine noise behind: "Going round it."' },
-  { id: 'vo_driver_blocked', sec: 2.5, voice: true, since: '0.135.0', prompt: 'male US Army tank driver over intercom, firm: "Can\'t get round it. Stopping."' },
   { id: 'vo_roger', sec: 1.2, voice: true, prompt: 'male soldier on military radio: "Roger, wilco.", radio static filter' },
   { id: 'vo_moving', sec: 1.2, voice: true, prompt: 'male soldier on military radio: "Moving now.", radio filter' },
   // ---- the platoon on the radio: the player's orders, and the wingmen ----
@@ -1025,6 +1024,7 @@ export const HAZARD_LINES = {
   wall: ['Wall ahead! Go round it!', 'sharp warning'],
   barrier: ['Tank barrier ahead! Find the gap!', 'urgent'],
   rock: ['Boulder ahead, watch it!', 'quick warning'],
+  pole: ['Telephone pole ahead! Mind the wires!', 'quick warning'],
   deep: ["Deep water ahead! We can't ford that!", 'urgent, alarmed'],
   ford: ['Water ahead, take it slow.', 'calm, steady'],
   ice: ['Ice ahead! It may not hold us!', 'worried, urgent'],
@@ -1038,7 +1038,26 @@ export const HAZARD_LINES = {
   people: ['Civilians ahead! Watch the people!', 'urgent, alarmed'],
 };
 for (const [kind, [words, how]] of Object.entries(HAZARD_LINES)) {
-  SOUNDS.push({ id: `vo_hz_${kind}`, sec: 2, voice: true, since: '0.80.0', prompt: `male US Army tank commander over intercom, ${how}, warning the driver of an obstacle: "${words}"` });
+  SOUNDS.push({ id: `vo_hz_${kind}`, sec: 2, voice: true, since: kind === 'pole' ? '0.135.1' : '0.80.0', prompt: `male US Army tank commander over intercom, ${how}, warning the driver of an obstacle: "${words}"` });
+}
+
+/** The driver's words when he can't find a way round and stops the tank (drivecalls.js), by what's
+ *  in the way: [words, how they're said]. */
+export const BLOCKED_LINES = {
+  building: ["Building's in the way and there's no way round. Stopping.", 'firm'],
+  wall: ["Wall all the way across, I can't get round it. Stopping.", 'firm'],
+  barrier: ["Barriers right across, no gap. Stopping.", 'firm, frustrated'],
+  rock: ["Boulders everywhere, no way through. Stopping.", 'firm'],
+  pole: ["Poles and wires all round, I can't get past. Stopping.", 'firm'],
+  deep: ["Water's too deep and there's no way round. Stopping.", 'firm, careful'],
+  drop: ["There's a drop ahead, no way down. Stopping.", 'urgent'],
+  mines: ["Mines ahead, I'm not driving into that. Stopping.", 'urgent, alarmed'],
+  vehicle: ["Vehicles blocking the way. Stopping.", 'firm'],
+  wreck: ["Wreck's blocking us, can't get past. Stopping.", 'firm'],
+  people: ["People in the way, I'm not running them down. Stopping.", 'urgent, firm'],
+};
+for (const [kind, [words, how]] of Object.entries(BLOCKED_LINES)) {
+  SOUNDS.push({ id: `vo_drv_stop_${kind}`, sec: 3, voice: true, since: '0.135.1', prompt: `male US Army tank driver over intercom, ${how}, stopping the tank because there is no way round an obstacle: "${words}"` });
 }
 
 export const SOUND_IDS = new Set(SOUNDS.map((s) => s.id));

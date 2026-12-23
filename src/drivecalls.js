@@ -1,14 +1,14 @@
 // The commander's eyes on the road. With the player in the gunner's seat, looking down the gun
 // sight while the tank is on the move, the commander watches the ground ahead and calls out
-// what's in the way: a house, a wall, a barrier belt, a boulder, deep water, ice, a steep bank or
-// a drop, rails, a bridge, a vehicle or a wreck, people. He looks along where the tank is
-// heading (its turn included) as far as it will go in about five seconds, calls the nearest
-// thing, and doesn't call the same thing twice in a row. Close enough that the tank had better
+// what's in the way: a house, a wall, a barrier belt, a boulder, a telephone pole, deep water,
+// ice, a steep bank or a drop, rails, a bridge, a vehicle or a wreck, people. He looks along
+// where the tank is heading (its turn included) as far as it will go in about five seconds, calls
+// the nearest thing, and doesn't call the same thing twice in a row. Close enough that the tank had better
 // stop, the call is urgent.
 import { groundHeight, gridHeight, waterLevel, bridgeAt, laidAt, iceAt, terrainId } from './terrain.js';
 import { hitBuilding } from './world.js';
 import { hasRecording } from './audio.js';
-import { HAZARD_LINES } from './sounds.js';
+import { HAZARD_LINES, BLOCKED_LINES } from './sounds.js';
 
 /** Each hazard: the words shown, and the commander's line for it (sounds.js HAZARD_LINES). */
 export const HAZARDS = Object.fromEntries(Object.entries(HAZARD_LINES).map(([k, [words]]) => [k, { text: words.toUpperCase(), id: `vo_hz_${k}` }]));
@@ -74,6 +74,8 @@ export class DriveCalls {
         if (b) { const r = at(b.barrier ? 'barrier' : b.wall ? 'wall' : 'building', w.buildings.indexOf(b)); if (r) return r; }
         if (g.mines && g.mines.fields && g.mines.fields.length && g.mines.blocked(x, z, half)) { const r = at('mines', cell); if (r) return r; }
         for (const p of w.propsNear ? w.propsNear(x, z, half + 3) : []) {
+          // a telephone pole still standing (snapped, it brings the live wires down)
+          if (p.kind === 'pole' && p.state === 'ok' && Math.hypot(p.x - x, p.z - z) < 0.35 + half) { const r = at('pole', `${Math.round(p.x)},${Math.round(p.z)}`); if (r) return r; }
           if (p.kind !== 'rock' || !p.solid || p.state === 'flat' || p.solid.r < 0.5) continue;
           if (Math.hypot(p.solid.x - x, p.solid.z - z) < p.solid.r + half) { const r = at('rock', `${Math.round(p.solid.x)},${Math.round(p.solid.z)}`); if (r) return r; }
         }
@@ -108,10 +110,11 @@ export class DriveCalls {
 // ---- the driver's own eyes ---------------------------------------------------------------------
 // With the player at the gun (or anywhere but the driver's seat), the driver isn't blind: he keeps
 // the tank off what would hurt it. When the way the tank is going runs into a house, a wall, a
-// barrier, a boulder, a wreck or another vehicle, people, a mined lane, deep water or a drop, he
-// looks either side for a clear line (the side you're already turning to first, then the nearer
-// angle) and steers round it, then hands the steering back. If there's no way round and it's
-// close, he stops the tank and says so.
+// barrier, a boulder, a telephone pole, a wreck or another vehicle, people, a mined lane, deep
+// water or a drop, he looks either side for a clear line (the side you're already turning to
+// first, then the nearer angle) and steers round it, then hands the steering back. If there's no
+// way round and it's close, he stops the tank and says what's in the way (sounds.js
+// BLOCKED_LINES); your next order moves her on.
 
 export const AVOID = {
   every: 0.2, // s between looks
@@ -121,7 +124,7 @@ export const AVOID = {
   half: 2.8, // m: the half width he keeps clear (the hull, and room for the gun and the bustle)
   sayGap: 10, // s between his saying he's going round
   // the things that would hurt the tank (or that it would hurt)
-  kinds: new Set(['building', 'wall', 'barrier', 'rock', 'deep', 'drop', 'mines', 'vehicle', 'wreck', 'people']),
+  kinds: new Set(['building', 'wall', 'barrier', 'rock', 'pole', 'deep', 'drop', 'mines', 'vehicle', 'wreck', 'people']),
 };
 
 /** The first clear detour: tries each angle on the preferred side (1 or -1) and then the other,
@@ -169,7 +172,7 @@ export class DriverAvoid {
     const prefer = this.side || (g.crew.drvTurn ? -Math.sign(g.crew.drvTurn) : Math.random() < 0.5 ? 1 : -1);
     const a = pickDetour((off) => !this.calls.scan(st, { ...ahead, off }), prefer);
     if (a === null) {
-      if (hit.d < stopDistance(v) + 4) this.stop();
+      if (hit.d < stopDistance(v) + 4) this.stop(hit.kind);
       return null;
     }
     this.side = Math.sign(a); this.until = g.time + AVOID.hold;
@@ -177,9 +180,10 @@ export class DriverAvoid {
     return steerToward(a, dir);
   }
 
-  stop() {
-    const g = this.game;
+  /** No way round: he stops the tank and says what's in the way. Your next order moves her on. */
+  stop(kind) {
+    const g = this.game, L = BLOCKED_LINES[kind];
     g.crew.drv = 'stop';
-    g.intercom("DRIVER: CAN'T GET ROUND IT. STOPPING.", 'vo_driver_blocked');
+    g.intercom(`DRIVER: ${(L ? L[0] : "Can't get round it. Stopping.").toUpperCase()}`, `vo_drv_stop_${kind}`);
   }
 }
