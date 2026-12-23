@@ -1,6 +1,5 @@
 Id,Voice,Quote,Language,Sound,Translation,Seconds
 vo_driver_around,"male US Army tank driver over intercom, calm and quick, engine noise behind",Going round it.,English,tank intercom,,1.3
-vo_driver_blocked,"male US Army tank driver over intercom, firm",Can't get round it. Stopping.,English,tank intercom,,2.1
 civ_chatter_m_uk,"man chatting casually with a neighbour, relaxed","Чув? Знову світло вимкнули. А ціни, краще не питай.",Ukrainian,"outdoors, a city street",,4.0
 civ_chatter_m_pl,"man chatting casually with a neighbour, relaxed","Słyszałeś? Znowu nie ma prądu. A ceny, nawet nie pytaj.",Polish,"outdoors, a city street",,4.0
 civ_chatter_m_ps,"man chatting casually with a neighbour, relaxed",Ta wawredal? Nan bazaar dera garan de.,Afghan Pashto,"outdoors, a city street",,3.1
@@ -196,3 +195,15 @@ civ_reply_d_f_pl,"woman answering a neighbour in conversation, amazed, “no way
 civ_reply_d_f_ps,"woman answering a neighbour in conversation, amazed, “no way!”",Na! Rishtiya?,Afghan Pashto,"outdoors, a city street",No! Really?,1.2
 civ_reply_d_f_prs,"woman answering a neighbour in conversation, amazed, “no way!”",Na baba! Rasti?,Afghan Dari,"outdoors, a city street",No! Really?,1.2
 civ_reply_d_f_ru,"woman answering a neighbour in conversation, amazed, “no way!”, speaking Russian (as spoken in eastern Ukraine)",Да ну! Не может быть!,Russian (as spoken in eastern Ukraine),"outdoors, a city street",No way! It can’t be!,1.2
+vo_hz_pole,"male US Army tank commander over intercom, quick warning, warning the driver of an obstacle",Telephone pole ahead! Mind the wires!,English,tank intercom,,2.0
+vo_drv_stop_building,"male US Army tank driver over intercom, firm, stopping the tank because there is no way round an obstacle",Building's in the way and there's no way round. Stopping.,English,tank intercom,,3.0
+vo_drv_stop_wall,"male US Army tank driver over intercom, firm, stopping the tank because there is no way round an obstacle","Wall all the way across, I can't get round it. Stopping.",English,tank intercom,,3.0
+vo_drv_stop_barrier,"male US Army tank driver over intercom, firm, frustrated, stopping the tank because there is no way round an obstacle","Barriers right across, no gap. Stopping.",English,tank intercom,,2.6
+vo_drv_stop_rock,"male US Army tank driver over intercom, firm, stopping the tank because there is no way round an obstacle","Boulders everywhere, no way through. Stopping.",English,tank intercom,,2.6
+vo_drv_stop_pole,"male US Army tank driver over intercom, firm, stopping the tank because there is no way round an obstacle","Poles and wires all round, I can't get past. Stopping.",English,tank intercom,,3.0
+vo_drv_stop_deep,"male US Army tank driver over intercom, firm, careful, stopping the tank because there is no way round an obstacle",Water's too deep and there's no way round. Stopping.,English,tank intercom,,3.0
+vo_drv_stop_drop,"male US Army tank driver over intercom, urgent, stopping the tank because there is no way round an obstacle","There's a drop ahead, no way down. Stopping.",English,tank intercom,,3.0
+vo_drv_stop_mines,"male US Army tank driver over intercom, urgent, alarmed, stopping the tank because there is no way round an obstacle","Mines ahead, I'm not driving into that. Stopping.",English,tank intercom,,3.0
+vo_drv_stop_vehicle,"male US Army tank driver over intercom, firm, stopping the tank because there is no way round an obstacle",Vehicles blocking the way. Stopping.,English,tank intercom,,2.1
+vo_drv_stop_wreck,"male US Army tank driver over intercom, firm, stopping the tank because there is no way round an obstacle","Wreck's blocking us, can't get past. Stopping.",English,tank intercom,,2.9
+vo_drv_stop_people,"male US Army tank driver over intercom, urgent, firm, stopping the tank because there is no way round an obstacle","People in the way, I'm not running them down. Stopping.",English,tank intercom,,3.0
