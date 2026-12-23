@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.133.1
+**Headlight beams the right way round.**
+- At night the beams of the trucks' and cars' headlights were back to front: wide at the lamp and
+  narrowing to a point down the road. They now start at the lamp and widen as they reach ahead.
+
 ## 0.133.0
 **Cats, and crowds that sound like crowds.**
 - Street cats now prowl round the houses of every town and village (more in Somalia's streets):
