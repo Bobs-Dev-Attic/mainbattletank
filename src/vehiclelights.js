@@ -15,7 +15,7 @@ function glow() {
 let beamGeom = null;
 function beam() {
   // a hollow cone, apex at the lamp, opening forward (+z)
-  return beamGeom ||= new THREE.ConeGeometry(2.6, 16, 14, 1, true).rotateX(Math.PI / 2).translate(0, 0, 8);
+  return beamGeom ||= new THREE.ConeGeometry(2.6, 16, 14, 1, true).rotateX(-Math.PI / 2).translate(0, 0, 8); // (the cone's point turned to the lamp)
 }
 
 /** Which vehicles carry lights: the road traffic of the civilians (a tank never does). */
