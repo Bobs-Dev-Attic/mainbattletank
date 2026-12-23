@@ -1,4 +1,6 @@
 Id,Voice,Quote,Language,Sound,Translation,Seconds
+vo_driver_around,"male US Army tank driver over intercom, calm and quick, engine noise behind",Going round it.,English,tank intercom,,1.3
+vo_driver_blocked,"male US Army tank driver over intercom, firm",Can't get round it. Stopping.,English,tank intercom,,2.1
 civ_chatter_m_uk,"man chatting casually with a neighbour, relaxed","Чув? Знову світло вимкнули. А ціни, краще не питай.",Ukrainian,"outdoors, a city street",,4.0
 civ_chatter_m_pl,"man chatting casually with a neighbour, relaxed","Słyszałeś? Znowu nie ma prądu. A ceny, nawet nie pytaj.",Polish,"outdoors, a city street",,4.0
 civ_chatter_m_ps,"man chatting casually with a neighbour, relaxed",Ta wawredal? Nan bazaar dera garan de.,Afghan Pashto,"outdoors, a city street",,3.1

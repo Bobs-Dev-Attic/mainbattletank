@@ -131,6 +131,8 @@ export const SOUNDS = [
   { id: 'vo_driver_move', sec: 1.2, voice: true, prompt: 'male tank commander over intercom: "Driver, move out."' },
   { id: 'vo_driver_stop', sec: 1, voice: true, prompt: 'male tank commander over intercom: "Driver, stop."' },
   { id: 'vo_driver_back', sec: 1.2, voice: true, prompt: 'male tank commander over intercom: "Driver, back up."' },
+  { id: 'vo_driver_around', sec: 1.5, voice: true, since: '0.135.0', prompt: 'male US Army tank driver over intercom, calm and quick, engine noise behind: "Going round it."' },
+  { id: 'vo_driver_blocked', sec: 2.5, voice: true, since: '0.135.0', prompt: 'male US Army tank driver over intercom, firm: "Can\'t get round it. Stopping."' },
   { id: 'vo_roger', sec: 1.2, voice: true, prompt: 'male soldier on military radio: "Roger, wilco.", radio static filter' },
   { id: 'vo_moving', sec: 1.2, voice: true, prompt: 'male soldier on military radio: "Moving now.", radio filter' },
   // ---- the platoon on the radio: the player's orders, and the wingmen ----

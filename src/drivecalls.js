@@ -52,51 +52,134 @@ export class DriveCalls {
     else g.say(`COMMANDER: ${H.text}`, hasRecording(H.id) ? H.id : null);
   }
 
-  /** The nearest hazard along the way the tank is going: { kind, key, d } or null. */
-  scan(st) {
-    const g = this.game, w = g.world, dir = Math.sign(st.speed), v = Math.abs(st.speed);
-    const look = Math.max(CALLS.near, Math.min(CALLS.far, v * CALLS.ahead));
-    let h = st.heading, x = st.x, z = st.z, prevG = groundHeight(x, z);
-    const turn = (st.yawRate || 0) / Math.max(v, 1); // radians per metre
+  /** The nearest hazard along the way the tank is going: { kind, key, d } or null. o (optional):
+   *  { off: a heading this far from the hull's (radians), turn: radians per metre in place of
+   *  the hull's turn, look: m to look, only: a Set of the kinds to look for, half: the half width
+   *  to keep clear (m) }. */
+  scan(st, o = {}) {
+    const g = this.game, w = g.world, dir = Math.sign(st.speed) || 1, v = Math.abs(st.speed);
+    const half = o.half ?? CALLS.half;
+    const look = o.look ?? Math.max(CALLS.near, Math.min(CALLS.far, v * CALLS.ahead));
+    let h = st.heading + (o.off || 0), x = st.x, z = st.z, prevG = groundHeight(x, z);
+    const turn = o.turn ?? (st.yawRate || 0) / Math.max(v, 1); // radians per metre
     const others = g.units.filter((u) => u !== g.player && Math.hypot(u.st.x - st.x, u.st.z - st.z) < look + 12);
     const people = g.soldiers.filter((s) => s.civ && s.alive && Math.hypot(s.x - st.x, s.z - st.z) < look + 6);
     for (let d = CALLS.step; d <= look; d += CALLS.step) {
       h += turn * CALLS.step * dir;
       x += Math.sin(h) * CALLS.step * dir; z += Math.cos(h) * CALLS.step * dir;
-      const at = (kind, key) => ({ kind, key: `${kind}:${key}`, d });
+      const at = (kind, key) => (!o.only || o.only.has(kind) ? { kind, key: `${kind}:${key}`, d } : null);
       const cell = `${Math.round(x / 30)},${Math.round(z / 30)}`;
       if (d >= 6) {
-        const b = hitBuilding(w.buildings, x, z, CALLS.half);
-        if (b) return at(b.barrier ? 'barrier' : b.wall ? 'wall' : 'building', w.buildings.indexOf(b));
-        if (g.mines && g.mines.fields && g.mines.fields.length && g.mines.blocked(x, z, CALLS.half)) return at('mines', cell);
-        for (const p of w.propsNear ? w.propsNear(x, z, CALLS.half + 3) : []) {
+        const b = hitBuilding(w.buildings, x, z, half);
+        if (b) { const r = at(b.barrier ? 'barrier' : b.wall ? 'wall' : 'building', w.buildings.indexOf(b)); if (r) return r; }
+        if (g.mines && g.mines.fields && g.mines.fields.length && g.mines.blocked(x, z, half)) { const r = at('mines', cell); if (r) return r; }
+        for (const p of w.propsNear ? w.propsNear(x, z, half + 3) : []) {
           if (p.kind !== 'rock' || !p.solid || p.state === 'flat' || p.solid.r < 0.5) continue;
-          if (Math.hypot(p.solid.x - x, p.solid.z - z) < p.solid.r + CALLS.half) return at('rock', `${Math.round(p.solid.x)},${Math.round(p.solid.z)}`);
+          if (Math.hypot(p.solid.x - x, p.solid.z - z) < p.solid.r + half) { const r = at('rock', `${Math.round(p.solid.x)},${Math.round(p.solid.z)}`); if (r) return r; }
         }
       }
       for (const u of others) {
-        if (Math.hypot(u.st.x - x, u.st.z - z) > CALLS.half + 2.2) continue;
-        if (!u.alive) return at('wreck', g.units.indexOf(u));
-        if (u.side === 'civ' || u.side === g.player.side) return at('vehicle', g.units.indexOf(u));
+        if (Math.hypot(u.st.x - x, u.st.z - z) > half + 2.2) continue;
+        if (!u.alive) { const r = at('wreck', g.units.indexOf(u)); if (r) return r; }
+        if (u.side === 'civ' || u.side === g.player.side) { const r = at('vehicle', g.units.indexOf(u)); if (r) return r; }
       }
-      for (const s of people) if (Math.hypot(s.x - x, s.z - z) < CALLS.half + 1.2) return at('people', cell);
+      for (const s of people) if (Math.hypot(s.x - x, s.z - z) < half + 1.2) { const r = at('people', cell); if (r) return r; }
       // the water: a bridge, the ice, a ford or too deep
       const B = terrainId() === 'hills' && bridgeAt(x, z); // (the river's bridges are in the hills)
-      if (B) return at('bridge', `${Math.round(x / 200)},${Math.round(z / 200)}`);
+      if (B) { const r = at('bridge', `${Math.round(x / 200)},${Math.round(z / 200)}`); if (r) return r; }
       const lvl = waterLevel(x, z);
       if (lvl !== null && laidAt(x, z) === null) {
-        if (iceAt(x, z) !== null) return at('ice', cell);
+        if (iceAt(x, z) !== null) { const r = at('ice', cell); if (r) return r; }
         const depth = lvl - gridHeight(x, z);
-        if (depth > 1.0) return at('deep', cell);
-        if (depth > 0.3) return at('ford', cell);
+        if (depth > 1.0) { const r = at('deep', cell); if (r) return r; }
+        if (depth > 0.3) { const r = at('ford', cell); if (r) return r; }
       }
       // the lie of the ground: a bank too steep, or a drop
       const gy = groundHeight(x, z), rise = (gy - prevG) / CALLS.step;
-      if (rise > 0.5) return at('steep', cell);
-      if (rise < -0.6) return at('drop', cell);
+      if (rise > 0.5) { const r = at('steep', cell); if (r) return r; }
+      if (rise < -0.6) { const r = at('drop', cell); if (r) return r; }
       prevG = gy;
-      if (v > 5 && g.trains && g.trains.railNear(x, z, 2)) return at('rails', cell);
+      if (v > 5 && g.trains && g.trains.railNear(x, z, 2)) { const r = at('rails', cell); if (r) return r; }
     }
     return null;
+  }
+}
+
+// ---- the driver's own eyes ---------------------------------------------------------------------
+// With the player at the gun (or anywhere but the driver's seat), the driver isn't blind: he keeps
+// the tank off what would hurt it. When the way the tank is going runs into a house, a wall, a
+// barrier, a boulder, a wreck or another vehicle, people, a mined lane, deep water or a drop, he
+// looks either side for a clear line (the side you're already turning to first, then the nearer
+// angle) and steers round it, then hands the steering back. If there's no way round and it's
+// close, he stops the tank and says so.
+
+export const AVOID = {
+  every: 0.2, // s between looks
+  hold: 1.5, // s he keeps to the side he chose once the way is clear (so he doesn't dither)
+  angles: [0.2, 0.35, 0.5, 0.7, 0.95, 1.25], // radians off the hull's heading he tries, each side
+  margin: 8, // m past the obstacle a detour has to be clear for
+  half: 2.8, // m: the half width he keeps clear (the hull, and room for the gun and the bustle)
+  sayGap: 10, // s between his saying he's going round
+  // the things that would hurt the tank (or that it would hurt)
+  kinds: new Set(['building', 'wall', 'barrier', 'rock', 'deep', 'drop', 'mines', 'vehicle', 'wreck', 'people']),
+};
+
+/** The first clear detour: tries each angle on the preferred side (1 or -1) and then the other,
+ *  nearest first. clear(a) says if heading a off the hull's is clear. Returns the angle or null. */
+export function pickDetour(clear, prefer = 1) {
+  for (const a of AVOID.angles) for (const s of [prefer, -prefer]) if (clear(a * s)) return a * s;
+  return null;
+}
+
+/** The steering (vehicle.js: -1..1, right +) that turns the hull toward a heading a radians off
+ *  its own (left +), going forward (dir 1) or back (-1). */
+export const steerToward = (a, dir) => -Math.sign(a) * Math.min(1, Math.abs(a) / 0.35) * (dir < 0 ? -1 : 1);
+
+export class DriverAvoid {
+  constructor(game, calls) { this.game = game; this.calls = calls; this.reset(); }
+  reset() { this.t = 0; this.cur = null; this.side = 0; this.until = -1e9; this.saidAt = -1e9; }
+
+  /** Whether the driver is driving on the player's orders (not his own seat, not the platoon's). */
+  active() {
+    const g = this.game, P = g.player, c = g.crew;
+    return P && P.alive && !g.ended && c.station !== 'driver' && c.drv !== 'squad' && !P.aiDrives && (c.drv === 'fwd' || c.drv === 'back');
+  }
+
+  /** The steering he puts on, or null to leave it as ordered. May stop the tank. He looks again
+   *  every moment, even while going round, so a detour doesn't run him into something else. */
+  update(dt) {
+    const g = this.game;
+    if (!this.active()) { this.cur = null; this.side = 0; return null; }
+    if ((this.t -= dt) > 0) return this.cur;
+    this.t = AVOID.every;
+    this.cur = this.look();
+    if (this.cur === null && g.time > this.until) this.side = 0; // (round it: forget which side)
+    return this.cur;
+  }
+
+  look() {
+    const g = this.game, st = g.player.st, v = Math.abs(st.speed), dir = Math.sign(st.speed) || (g.crew.drv === 'back' ? -1 : 1);
+    if (v < CALLS.minSpeed) return null;
+    const look = Math.max(CALLS.near, Math.min(45, v * 4));
+    const hit = this.calls.scan(st, { only: AVOID.kinds, look, half: AVOID.half });
+    if (!hit) return null;
+    const ahead = { only: AVOID.kinds, turn: 0, look: Math.min(look, hit.d) + AVOID.margin, half: AVOID.half };
+    if (!this.calls.scan(st, ahead)) return 0; // (only the turn takes it there: he holds her straight)
+    // the side he's already going round on, else the side you're turning to, else either
+    const prefer = this.side || (g.crew.drvTurn ? -Math.sign(g.crew.drvTurn) : Math.random() < 0.5 ? 1 : -1);
+    const a = pickDetour((off) => !this.calls.scan(st, { ...ahead, off }), prefer);
+    if (a === null) {
+      if (hit.d < stopDistance(v) + 4) this.stop();
+      return null;
+    }
+    this.side = Math.sign(a); this.until = g.time + AVOID.hold;
+    if (g.time - this.saidAt > AVOID.sayGap) { this.saidAt = g.time; g.intercom('DRIVER: GOING ROUND IT.', 'vo_driver_around'); }
+    return steerToward(a, dir);
+  }
+
+  stop() {
+    const g = this.game;
+    g.crew.drv = 'stop';
+    g.intercom("DRIVER: CAN'T GET ROUND IT. STOPPING.", 'vo_driver_blocked');
   }
 }

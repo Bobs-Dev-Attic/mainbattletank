@@ -4,7 +4,7 @@ Every sound in the game is synthesized as a placeholder until a recording replac
 one, put a file named after its id in `public/sfx/`: `main_gun.mp3` (or `.ogg`, `.wav`, `.flac`,
 `.m4a`). For variety, give several takes as `main_gun_01.mp3`, `main_gun_02.mp3`…: each time the
 sound plays, one is picked at random. Rebuild (or restart `npm run dev`) and the game uses them;
-the menu says how many of the 1270 sounds are recordings.
+the menu says how many of the 1272 sounds are recordings.
 
 Making them in ComfyUI: the prompts below are starting points for a text-to-audio model (Stable
 Audio Open, for instance). Tips:
@@ -1089,6 +1089,8 @@ is still what plays for the old use, but the new weapon only sounds like it unti
 | `atgm_launch` | 0.24.0 | `rpg_launch` | ✅ recorded |
 | `mlrs_launch` | 0.24.0 | `rpg_launch` | ✅ recorded |
 | `vo_wing_through` | 0.82.2 | nothing (silent, the words show on screen) | ✅ recorded |
+| `vo_driver_blocked` | 0.135.0 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_driver_around` | 0.135.0 | nothing (silent, the words show on screen) | needs a recording |
 | `cow_moo` | 0.55.0 | nothing | ✅ recorded |
 | `smoke_launch` | 0.61.0 | nothing | ✅ recorded |
 | `flare_pop` | 0.50.0 | nothing | ✅ recorded |
@@ -1215,6 +1217,8 @@ is still what plays for the old use, but the new weapon only sounds like it unti
 | `vo_driver_move` | voice | 1.2 s | ✅ vo_driver_move_01.mp3, vo_driver_move_02.mp3, vo_driver_move_03.mp3, vo_driver_move_04.mp3, vo_driver_move_05.mp3, vo_driver_move_06.mp3, vo_driver_move_07.mp3, vo_driver_move_08.mp3, vo_driver_move_09.mp3 | male tank commander over intercom: "Driver, move out." |
 | `vo_driver_stop` | voice | 1 s | ✅ vo_driver_stop_01.mp3, vo_driver_stop_02.mp3, vo_driver_stop_03.mp3, vo_driver_stop_04.mp3, vo_driver_stop_05.mp3, vo_driver_stop_06.mp3, vo_driver_stop_07.mp3, vo_driver_stop_08.mp3, vo_driver_stop_09.mp3 | male tank commander over intercom: "Driver, stop." |
 | `vo_driver_back` | voice | 1.2 s | ✅ vo_driver_back_01.mp3, vo_driver_back_02.mp3, vo_driver_back_03.mp3, vo_driver_back_04.mp3 | male tank commander over intercom: "Driver, back up." |
+| `vo_driver_around` | voice | 1.5 s | placeholder | male US Army tank driver over intercom, calm and quick, engine noise behind: "Going round it." |
+| `vo_driver_blocked` | voice | 2.5 s | placeholder | male US Army tank driver over intercom, firm: "Can't get round it. Stopping." |
 | `vo_roger` | voice | 1.2 s | ✅ vo_roger_01.mp3, vo_roger_02.mp3, vo_roger_03.mp3, vo_roger_04.mp3 | male soldier on military radio: "Roger, wilco.", radio static filter |
 | `vo_moving` | voice | 1.2 s | ✅ vo_moving_01.mp3, vo_moving_02.mp3, vo_moving_03.mp3, vo_moving_04.mp3 | male soldier on military radio: "Moving now.", radio filter |
 | `vo_plt_wedge` | voice | 1.5 s | ✅ vo_plt_wedge_01.mp3, vo_plt_wedge_02.mp3 | male tank platoon leader on military radio: "Platoon, wedge." |
