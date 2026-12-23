@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.135.2
+**The driver watches out for everything.** When you're on the gun, the driver now also keeps
+clear of:
+- **Street lights.** The commander calls them: "Street light ahead, mind it!"
+- **Burnt-out cars** left in the streets, as well as wrecked vehicles.
+- **Animals:** dogs, cats, goats, sheep, cows, donkeys, chickens, deer.
+- **Our own troops, and prisoners** who've given up.
+- **Trees and tyre stacks.** He steers round these if he can. A tank shrugs off a tree, so if
+  there's no way round he just drives on through rather than stopping in the middle of a wood.
+- **Trains.** If a train is coming down the line where you're about to cross, he doesn't try to
+  beat it. He holds short of the line: "Train coming through. Holding short of the line."
+- Each of these has its own stop line when there's no way round, for example: "Animals all over,
+  I can't get round them. Stopping." or "Our own guys in the way. Stopping."
+
 ## 0.135.1
 **The driver minds the telephone poles, and says why he stops.**
 - When you're on the gun, the driver now steers round telephone poles too. Snapping one brings
