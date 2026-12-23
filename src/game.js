@@ -293,7 +293,7 @@ export class Game {
 
   /** Deer and wild boar in the Balkan hills: herds at the edges of the woods, away from the
    *  villages, the roads and the tank. And livestock where there are villages (a donkey or two at every
-   *  one, and chickens in the yards): goats and sheep in
+   *  one, chickens in the yards and cats round the houses): goats and sheep in
    *  the highlands, camels and goats in the desert, goats on the coast, grazing in the open
    *  ground within a few hundred metres of the houses. */
   wildlife() {
@@ -301,7 +301,7 @@ export class Game {
     if (!T) return;
     const P = this.player.st;
     const wild = T.terrain === 'hills' ? [['deer', 6, [3, 7]], ['boar', 3, [3, 6]]] : [];
-    const stock = this.mission.noStrays ? [] : { highlands: [['chicken', 4, [5, 9]], ['goat', 3, [5, 10]], ['sheep', 3, [6, 12]], ['donkey', 2, [1, 3]]], desert: [['chicken', 2, [4, 8]], ['camel', 2, [2, 4]], ['goat', 2, [4, 8]], ['donkey', 1, [1, 3]]], coast: [['chicken', 4, [5, 9]], ['goat', 2, [3, 6]], ['cow', 2, [3, 6]], ['donkey', 2, [1, 3]]], hills: [['chicken', 4, [5, 9]], ['sheep', 2, [6, 12]], ['cow', 2, [4, 8]], ['donkey', 1, [1, 2]]] }[T.terrain] || [];
+    const stock = this.mission.noStrays ? [] : { highlands: [['cat', 4, [1, 2]], ['chicken', 4, [5, 9]], ['goat', 3, [5, 10]], ['sheep', 3, [6, 12]], ['donkey', 2, [1, 3]]], desert: [['cat', 3, [1, 2]], ['chicken', 2, [4, 8]], ['camel', 2, [2, 4]], ['goat', 2, [4, 8]], ['donkey', 1, [1, 3]]], coast: [['cat', 6, [1, 2]], ['chicken', 4, [5, 9]], ['goat', 2, [3, 6]], ['cow', 2, [3, 6]], ['donkey', 2, [1, 3]]], hills: [['cat', 5, [1, 2]], ['chicken', 4, [5, 9]], ['sheep', 2, [6, 12]], ['cow', 2, [4, 8]], ['donkey', 1, [1, 2]]] }[T.terrain] || [];
     const B = this.world.buildings.filter((b) => !b.wall && b.hw * b.hd > 9);
     for (const [kind, herds, size] of [...wild, ...stock]) {
       const farm = stock.some((e) => e[0] === kind);
@@ -310,19 +310,19 @@ export class Game {
         let x = (Math.random() - 0.5) * 2400, z = (Math.random() - 0.5) * 2400;
         if (farm) {
           if (!B.length) break;
-          const b = B[Math.floor(Math.random() * B.length)], a = Math.random() * Math.PI * 2, r = kind === 'chicken' ? 10 + Math.random() * 18 : 50 + Math.random() * 150; // chickens in the yards
+          const b = B[Math.floor(Math.random() * B.length)], a = Math.random() * Math.PI * 2, r = kind === 'chicken' ? 10 + Math.random() * 18 : kind === 'cat' ? 4 + Math.random() * 16 : 50 + Math.random() * 150; // chickens in the yards, cats by the walls
           x = b.x + Math.cos(a) * r; z = b.z + Math.sin(a) * r;
         }
-        if (Math.hypot(x - P.x, z - P.z) < (farm ? (kind === 'chicken' ? 40 : 90) : 220) || groundHeight(x, z) < (farm ? 0.5 : 6) || this.blocked(x, z, 1, { noUnits: true })) continue;
+        if (Math.hypot(x - P.x, z - P.z) < (farm ? (kind === 'chicken' || kind === 'cat' ? 40 : 90) : 220) || groundHeight(x, z) < (farm ? 0.5 : 6) || this.blocked(x, z, 1, { noUnits: true })) continue;
         if (!farm && this.world.buildings.some((b) => Math.abs(b.x - x) < 150 && Math.abs(b.z - z) < 150)) continue;
-        if (farm && this.world.buildings.some((b) => Math.abs(b.x - x) < (kind === 'chicken' ? b.hw + 3 : 14) && Math.abs(b.z - z) < (kind === 'chicken' ? b.hd + 3 : 14))) continue;
+        if (farm && this.world.buildings.some((b) => Math.abs(b.x - x) < (kind === 'chicken' || kind === 'cat' ? b.hw + 2 : 14) && Math.abs(b.z - z) < (kind === 'chicken' || kind === 'cat' ? b.hd + 2 : 14))) continue;
         const herd = { x, z }, n = size[0] + Math.floor(Math.random() * (size[1] - size[0] + 1));
         for (let i = 0; i < n; i++) {
-          const sp = kind === 'chicken' ? 7 : 14, dx = x + (Math.random() - 0.5) * sp, dz = z + (Math.random() - 0.5) * sp;
+          const sp = kind === 'chicken' ? 7 : kind === 'cat' ? 4 : 14, dx = x + (Math.random() - 0.5) * sp, dz = z + (Math.random() - 0.5) * sp;
           if (!this.blocked(dx, dz, 0.5, { noUnits: true })) this.dogs.push(new Beast(this, dx, dz, herd, kind));
         }
         // a herdsman stays with each flock or herd, moving as it moves
-        if (farm && kind !== 'chicken') { const s = this.addCivilian(x + 4, z + 3, { outfit: { desert: 'civA', highlands: 'civA', coast: 'civ', hills: 'civB' }[T.terrain] || 'civ' }); s.shepherd = herd; }
+        if (farm && kind !== 'chicken' && kind !== 'cat') { const s = this.addCivilian(x + 4, z + 3, { outfit: { desert: 'civA', highlands: 'civA', coast: 'civ', hills: 'civB' }[T.terrain] || 'civ' }); s.shepherd = herd; }
         made++;
       }
     }
@@ -509,11 +509,38 @@ export class Game {
     return id;
   }
 
-  /** A mob shouting round the tank. */
+  /** A mob shouting round the tank; a big one (eight or more) takes up a chant now and then. */
   crowdNoise(s) {
     if (this.time - (this.crowdAt ?? -9) < 3.5) return;
     this.crowdAt = this.time;
-    play('crowd_shouting', { at: { x: s.x, y: s.y + 1, z: s.z }, ref: 25, vol: 0.8 });
+    const n = this.soldiers.reduce((k, o) => k + (o.civ && o.alive && o.mode === 'mob' && Math.abs(o.x - s.x) < 50 && Math.abs(o.z - s.z) < 50 ? 1 : 0), 0);
+    const id = n >= 8 && Math.random() < 0.4 ? 'crowd_chant' : 'crowd_shouting';
+    play(id, { at: { x: s.x, y: s.y + 1, z: s.z }, ref: 25, vol: 0.8 });
+  }
+
+  /** A mob gathering on the tank: a roar goes up (not every time one more joins it). */
+  crowdRoar(s) {
+    if (this.time - (this.roarAt ?? -99) < 25) return;
+    this.roarAt = this.time; this.crowdAt = this.time;
+    play('crowd_roar', { at: { x: s.x, y: s.y + 1, z: s.z }, ref: 30, vol: 0.85 });
+  }
+
+  /** A stone or a bottle hits the tank in front of a mob: they whoop and jeer. */
+  crowdJeer(P) {
+    if (this.time - (this.jeerAt ?? -99) < 6) return;
+    const s = this.soldiers.find((o) => o.civ && o.alive && o.mode === 'mob' && Math.abs(o.x - P.x) < 40 && Math.abs(o.z - P.z) < 40);
+    if (!s) return;
+    this.jeerAt = this.time; this.crowdAt = this.time;
+    play('crowd_jeer', { at: { x: s.x, y: s.y + 1, z: s.z }, ref: 25, vol: 0.8 });
+  }
+
+  /** A civilian killed with others about: a moment later the wailing and the shouting. */
+  grieve(s) {
+    if (this.time - (this.griefAt ?? -99) < 20) return;
+    const n = this.soldiers.reduce((k, o) => k + (o !== s && o.civ && o.alive && Math.abs(o.x - s.x) < 40 && Math.abs(o.z - s.z) < 40 ? 1 : 0), 0);
+    if (n < 3) return;
+    this.griefAt = this.time;
+    this.griefDue = { t: this.time + 1.5 + Math.random(), x: s.x, y: s.y + 1, z: s.z };
   }
 
   start(key) {
@@ -828,6 +855,7 @@ export class Game {
     this.traffic.update(dt);
     this.horses.update(dt);
     this.net.update(dt);
+    if (this.griefDue && this.time >= this.griefDue.t) { play('crowd_grief', { at: this.griefDue, ref: 30, vol: 0.85 }); this.griefDue = null; }
     this.egress.update(dt);
     this.town.update(dt);
     this.bridgefx.update(dt);
@@ -1549,6 +1577,7 @@ export class Game {
     this.witness(s, by);
     for (const d of this.dogs) if (d.alive && Math.abs(d.x - s.x) < 30 && Math.abs(d.z - s.z) < 30) d.scare(1.5, s.x, s.z); // a death nearby scatters the dogs
     if (s.civ) {
+      this.grieve(s);
       // the rules of engagement: our own fire killing civilians costs dear
       if (by && by.side === 'blue') {
         this.kills.civilian = (this.kills.civilian || 0) + 1;

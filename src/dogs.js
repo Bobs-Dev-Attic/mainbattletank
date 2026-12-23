@@ -209,6 +209,8 @@ const KIND = {
   cow: { sp: { bolt: 5.5, go: 1.6, roam: 0.7 }, warn: [60, 30], flee: [32, 14], foot: 8, run: 35, cry: 'cow_moo', alarm: 'cow_bellow', size: [0.95, 0.15], graze: 0.7, stock: true, call: 8 },
   // a donkey is not much given to bolting: it trots off a short way and turns to look
   donkey: { sp: { bolt: 6, go: 1.6, roam: 0.6 }, warn: [55, 28], flee: [30, 12], foot: 7, run: 25, cry: 'donkey_bray', alarm: 'donkey_alarm', size: [0.9, 0.15], graze: 0.75, stock: true, call: 14 },
+  // cats prowl round the houses, keep out of everyone's way, and are off at the sight of a dog
+  cat: { sp: { bolt: 7, go: 1.3, roam: 0.5 }, warn: [40, 20], flee: [22, 10], foot: 6, run: 25, cry: 'cat_meow', alarm: 'cat_hiss', size: [0.85, 0.3], graze: 0.3, call: 14, dogs: 10 },
   // chickens peck about the yards, scatter squawking at anything that comes near, and soon settle
   chicken: { sp: { bolt: 4, go: 1, roam: 0.4 }, warn: [35, 18], flee: [20, 9], foot: 3.5, run: 14, cry: 'chicken_cluck', alarm: 'chicken_squawk', size: [0.9, 0.25], graze: 1.1, stock: true, call: 4 },
   camel: { sp: { bolt: 8, go: 1.9, roam: 0.9 }, warn: [90, 45], flee: [50, 22], foot: 14, run: 60, cry: 'camel_groan', alarm: 'camel_bellow', size: [0.95, 0.15], graze: 0.5, stock: true, call: 9 },
@@ -284,9 +286,9 @@ export class Beast extends Dog {
     if ((this.kind === 'boar' || this.K.call) && this.gruntT <= 0) {
       this.gruntT = (this.K.call || 6) + rnd() * 18;
       const cp = this.game.camera.position;
-      const near = Math.hypot(cp.x - this.x, cp.z - this.z), id = stockCall(this.kind, this.cry, near, rnd, this.buck);
+      const near = Math.hypot(cp.x - this.x, cp.z - this.z), id = stockCall(this.kind, this.cry, near, rnd, this.buck, this.game.night);
       const quiet = this.kind === 'chicken' && this.game.night; // roosting
-      if (near < (id === 'rooster_crow' ? 120 : 60) && !quiet) play(id, { at: { x: this.x, y: this.y + 1, z: this.z }, ref: id === 'camel_chew' || id === 'cow_chew' || id === 'donkey_grunt' ? 4 : id === 'rooster_crow' ? 35 : id === 'sheep_flock' || id === 'donkey_bray' ? 25 : 10, vol: 0.4, rate: 0.85 + rnd() * 0.3 });
+      if (near < (id === 'rooster_crow' ? 120 : 60) && !quiet) play(id, { at: { x: this.x, y: this.y + 1, z: this.z }, ref: id === 'camel_chew' || id === 'cow_chew' || id === 'donkey_grunt' || id === 'cat_mew' ? 4 : id === 'cat_yowl' ? 25 : id === 'rooster_crow' ? 35 : id === 'sheep_flock' || id === 'donkey_bray' ? 25 : 10, vol: 0.4, rate: 0.85 + rnd() * 0.3 });
     }
   }
 
@@ -317,6 +319,11 @@ export class Beast extends Dog {
         }
         return;
       }
+    }
+    // a cat and a dog
+    if (K.dogs) for (const d of g.dogs) {
+      if (d.kind || !d.alive || Math.abs(d.x - this.x) > K.dogs || Math.abs(d.z - this.z) > K.dogs) continue;
+      if (Math.hypot(d.x - this.x, d.z - this.z) < K.dogs) { this.bolt(d.x, d.z); return; }
     }
     // people on foot
     for (const s of g.soldiers) {

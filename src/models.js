@@ -886,6 +886,19 @@ const BEAST = {
     ],
     leg: { w: 0.05, h: 0.4 },
   },
+  // a street cat: tabby, ginger or black, the tail carried up
+  cat: {
+    bones: { body: [0, 0.2, 0], head: [0, 0.27, 0.19], tail: [0, 0.26, -0.17], fl: [0.045, 0.16, 0.12], fr: [-0.045, 0.16, 0.12], bl: [0.045, 0.16, -0.12], br: [-0.045, 0.16, -0.12] },
+    cols: [['#8a7a62', '#5a4a3a', '#c8b89a'], ['#c8803a', '#9a5a22', '#ecd2a6'], ['#262422', '#161514', '#3a3633']],
+    parts: (a, b, c) => [
+      [box(0.14, 0.13, 0.32, { y: 0.22 }), a, 'body'], [box(0.11, 0.04, 0.24, { y: 0.16 }), c, 'body'],
+      [box(0.03, 0.02, 0.24, { y: 0.29, z: -0.02 }), b, 'body'], // the darker back
+      [box(0.14, 0.13, 0.12, { y: 0.31, z: 0.22 }), a, 'head'], [box(0.07, 0.05, 0.04, { y: 0.28, z: 0.29 }), c, 'head'], // a round head, muzzle
+      [box(0.04, 0.06, 0.025, { x: 0.045, y: 0.395, z: 0.21 }), a, 'head'], [box(0.04, 0.06, 0.025, { x: -0.045, y: 0.395, z: 0.21 }), a, 'head'], // ears
+      [box(0.025, 0.025, 0.34, { y: 0.4, z: -0.27, rx: -1.1 }), b, 'tail'], // the tail carried high
+    ],
+    leg: { w: 0.03, h: 0.16 }, paws: true,
+  },
   // a hen (or, with buck, a rooster: a big comb and a dark sickle tail) on two legs
   chicken: {
     bones: { body: [0, 0.28, 0], head: [0, 0.4, 0.1], tail: [0, 0.34, -0.12], fl: [0.04, 0.18, 0], fr: [-0.04, 0.18, 0], bl: [0.04, 0.18, 0], br: [-0.04, 0.18, 0] },
@@ -948,7 +961,7 @@ function beastGeom(kind, v, buck) {
     const [x, y, z] = S.bones[l], w = S.leg.w, h = S.leg.h, col = S.legCol || (l[0] === 'f' ? a : b);
     parts.push([box(w * 1.25, h / 2, w * 1.3, { x, y: y - h / 4, z }), col, l]);
     parts.push([box(w * 0.8, Math.max(0.02, h / 2 - 0.05), w * 0.85, { x, y: y - h * 0.75 + 0.03, z }), col, l + '2']);
-    parts.push(S.legCol ? [box(0.05, 0.015, 0.07, { x, y: 0.008, z: z + 0.015 }), col, l + '2'] : [box(w * 0.95, 0.06, w * 1.05, { x, y: y - h + 0.03, z: z + 0.01 }), '#2a221c', l + '2']); // the hoof, or a bird's foot
+    parts.push(S.legCol || S.paws ? [box(S.paws ? w * 1.3 : 0.05, S.paws ? 0.025 : 0.015, S.paws ? w * 1.8 : 0.07, { x, y: S.paws ? 0.012 : 0.008, z: z + 0.015 }), S.paws ? c : col, l + '2'] : [box(w * 0.95, 0.06, w * 1.05, { x, y: y - h + 0.03, z: z + 0.01 }), '#2a221c', l + '2']); // the hoof, or a bird's foot
   }
   const p = new Parts();
   for (const [g, col, bn] of parts) {

@@ -96,6 +96,7 @@ export class Thrown {
   strike(i, u) {
     const o = this.list[i], P = o.m.position, st = u.st;
     if (o.kind !== 'grenade') this.game.hitByThrown?.(u, o.kind);
+    if (o.kind !== 'grenade') this.game.crowdJeer?.(P);
     if (o.kind === 'bottle') { this.smash(i, true); return; }
     play('rock_clank', { at: P, ref: 14, vol: 0.9, rate: 0.85 + Math.random() * 0.35 });
     // bounce back off the side or the roof it hit
