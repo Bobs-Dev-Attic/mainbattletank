@@ -4,7 +4,7 @@ Every sound in the game is synthesized as a placeholder until a recording replac
 one, put a file named after its id in `public/sfx/`: `main_gun.mp3` (or `.ogg`, `.wav`, `.flac`,
 `.m4a`). For variety, give several takes as `main_gun_01.mp3`, `main_gun_02.mp3`…: each time the
 sound plays, one is picked at random. Rebuild (or restart `npm run dev`) and the game uses them;
-the menu says how many of the 1249 sounds are recordings.
+the menu says how many of the 1258 sounds are recordings.
 
 Making them in ComfyUI: the prompts below are starting points for a text-to-audio model (Stable
 Audio Open, for instance). Tips:
@@ -842,6 +842,15 @@ is still what plays for the old use, but the new weapon only sounds like it unti
 | `crow_squabble` | 0.124.0 | nothing | ✅ recorded |
 | `crow_flock` | 0.124.0 | nothing | ✅ recorded |
 | `crow_alarm` | 0.124.0 | nothing | ✅ recorded |
+| `crowd_grief` | 0.133.0 | nothing | needs a recording |
+| `crowd_jeer` | 0.133.0 | nothing | needs a recording |
+| `crowd_chant` | 0.133.0 | nothing | needs a recording |
+| `crowd_roar` | 0.133.0 | nothing | needs a recording |
+| `cat_dying` | 0.133.0 | nothing | needs a recording |
+| `cat_hiss` | 0.133.0 | nothing | needs a recording |
+| `cat_yowl` | 0.133.0 | nothing | needs a recording |
+| `cat_mew` | 0.133.0 | nothing | needs a recording |
+| `cat_meow` | 0.133.0 | nothing | needs a recording |
 | `chicken_dying` | 0.132.0 | nothing | needs a recording |
 | `chicken_squawk` | 0.132.0 | nothing | needs a recording |
 | `chicken_alert` | 0.132.0 | nothing | needs a recording |
@@ -1465,6 +1474,15 @@ is still what plays for the old use, but the new weapon only sounds like it unti
 | `chicken_alert` | one-shot | 1.2 s | placeholder | hens giving a low worried warning call, a rapid tuk-tuk-tuk-tuk rising to a high note, close, outdoors |
 | `chicken_squawk` | one-shot | 2 s | placeholder | chickens scattering in panic, loud squawking and cackling, wings flapping hard, feathers flying, close, outdoors |
 | `chicken_dying` | one-shot | 1 s | placeholder | a chicken hit, one strangled squawk cut short and a flutter of wings, outdoors, not gory |
+| `cat_meow` | one-shot | 1.2 s | placeholder | a street cat meowing, a plaintive drawn-out miaow, once or twice, a quiet village lane, outdoors, close |
+| `cat_mew` | one-shot | 1 s | placeholder | a kitten mewing, thin high little mews, very close, outdoors |
+| `cat_yowl` | one-shot | 3 s | placeholder | two tomcats yowling at each other at night, a long eerie wailing caterwaul rising and falling, then a burst of spitting, a village at night, outdoors, about 20 metres away |
+| `cat_hiss` | one-shot | 1 s | placeholder | a frightened cat hissing and spitting, a sharp hiss and a low growl, then scrabbling claws as it bolts, close, outdoors |
+| `cat_dying` | one-shot | 1.2 s | placeholder | a cat hit, a short shrill screech cut off, outdoors, not gory |
+| `crowd_roar` | one-shot | 3 s | placeholder | an angry crowd surging forward, a rising roar of many voices, men shouting, whistles, running feet, a city street, outdoors |
+| `crowd_chant` | one-shot | 4 s | placeholder | a large angry crowd chanting a short slogan in unison, rhythmic, with clapping and fists, words indistinct (no recognisable language), a street, outdoors, about 20 metres away |
+| `crowd_jeer` | one-shot | 2.5 s | placeholder | a crowd jeering and whooping after a stone hits a tank, mocking cheers, shrill whistles, laughter, outdoors, close |
+| `crowd_grief` | one-shot | 4 s | placeholder | a crowd of villagers finding one of their own killed, women wailing and keening, men shouting in grief and fury, outdoors, about 20 metres away, no clear words |
 | `crow_alarm` | one-shot | 1.5 s | ✅ crow_alarm_01.mp3, crow_alarm_02.mp3, crow_alarm_03.mp3, crow_alarm_04.mp3, crow_alarm_05.mp3 | several carrion crows bursting up off the ground in alarm, a rapid volley of harsh cawing and a clatter of wingbeats, close, outdoors |
 | `crow_flock` | one-shot | 4 s | ✅ crow_flock_01.mp3, crow_flock_02.mp3, crow_flock_03.mp3, crow_flock_04.mp3, crow_flock_05.mp3 | a small flock of crows wheeling overhead, cawing back and forth to each other, harsh calls fading in and out, some distance away, outdoors, countryside |
 | `crow_squabble` | one-shot | 1.5 s | ✅ crow_squabble_01.mp3, crow_squabble_02.mp3, crow_squabble_03.mp3, crow_squabble_04.mp3, crow_squabble_05.mp3 | two crows squabbling on the ground, rattling croaks and a harsh caw, a quick flurry of wings and a hop, close, outdoors |

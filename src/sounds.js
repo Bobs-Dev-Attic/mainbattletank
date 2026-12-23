@@ -431,6 +431,16 @@ export const SOUNDS = [
   { id: 'chicken_alert', sec: 1.2, since: '0.132.0', prompt: 'hens giving a low worried warning call, a rapid tuk-tuk-tuk-tuk rising to a high note, close, outdoors' },
   { id: 'chicken_squawk', sec: 2, since: '0.132.0', prompt: 'chickens scattering in panic, loud squawking and cackling, wings flapping hard, feathers flying, close, outdoors' },
   { id: 'chicken_dying', sec: 1, since: '0.132.0', prompt: 'a chicken hit, one strangled squawk cut short and a flutter of wings, outdoors, not gory' },
+  // ---- 0.133.0: cats and crowds ----
+  { id: 'cat_meow', sec: 1.2, since: '0.133.0', prompt: 'a street cat meowing, a plaintive drawn-out miaow, once or twice, a quiet village lane, outdoors, close' },
+  { id: 'cat_mew', sec: 1, since: '0.133.0', prompt: 'a kitten mewing, thin high little mews, very close, outdoors' },
+  { id: 'cat_yowl', sec: 3, since: '0.133.0', prompt: 'two tomcats yowling at each other at night, a long eerie wailing caterwaul rising and falling, then a burst of spitting, a village at night, outdoors, about 20 metres away' },
+  { id: 'cat_hiss', sec: 1, since: '0.133.0', prompt: 'a frightened cat hissing and spitting, a sharp hiss and a low growl, then scrabbling claws as it bolts, close, outdoors' },
+  { id: 'cat_dying', sec: 1.2, since: '0.133.0', prompt: 'a cat hit, a short shrill screech cut off, outdoors, not gory' },
+  { id: 'crowd_roar', sec: 3, since: '0.133.0', prompt: 'an angry crowd surging forward, a rising roar of many voices, men shouting, whistles, running feet, a city street, outdoors' },
+  { id: 'crowd_chant', sec: 4, since: '0.133.0', prompt: 'a large angry crowd chanting a short slogan in unison, rhythmic, with clapping and fists, words indistinct (no recognisable language), a street, outdoors, about 20 metres away' },
+  { id: 'crowd_jeer', sec: 2.5, since: '0.133.0', prompt: 'a crowd jeering and whooping after a stone hits a tank, mocking cheers, shrill whistles, laughter, outdoors, close' },
+  { id: 'crowd_grief', sec: 4, since: '0.133.0', prompt: 'a crowd of villagers finding one of their own killed, women wailing and keening, men shouting in grief and fury, outdoors, about 20 metres away, no clear words' },
   // ---- 0.124.0: crows and vultures at the dead; the crew loading the resupply ----
   { id: 'crow_alarm', sec: 1.5, since: '0.124.0', prompt: 'several carrion crows bursting up off the ground in alarm, a rapid volley of harsh cawing and a clatter of wingbeats, close, outdoors' },
   { id: 'crow_flock', sec: 4, since: '0.124.0', prompt: 'a small flock of crows wheeling overhead, cawing back and forth to each other, harsh calls fading in and out, some distance away, outdoors, countryside' },

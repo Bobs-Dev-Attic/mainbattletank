@@ -48,6 +48,11 @@ describe('camels', () => {
     expect(stockCall('chicken', 'chicken_cluck', 10, seq(0.1))).toBe('chicken_bawk');
     expect(stockCall('chicken', 'chicken_cluck', 10, seq(0.5))).toBe('chicken_cluck');
   });
+  it('a cat miaows, a kitten mews close to, and toms yowl at night', () => {
+    expect(stockCall('cat', 'cat_meow', 40, seq(0.3))).toBe('cat_meow');
+    expect(stockCall('cat', 'cat_meow', 5, seq(0.3))).toBe('cat_mew');
+    expect(stockCall('cat', 'cat_meow', 40, seq(0.3), false, true)).toBe('cat_yowl');
+  });
   it('the others keep their one call', () => { expect(stockCall('deer', 'deer_alarm', 5, seq(0.1))).toBe('deer_alarm'); });
   it('snort when they look up; run on soft feet; some wear a low bell', () => {
     expect(alertCall('camel')).toBe('camel_snort');

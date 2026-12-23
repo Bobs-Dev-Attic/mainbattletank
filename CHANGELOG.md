@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.133.0
+**Cats, and crowds that sound like crowds.**
+- Street cats now prowl round the houses of every town and village (more in Somalia's streets):
+  tabby, ginger or black, tails held high. They slip away from the tank, and a cat that meets a
+  dog hisses and spits and is gone.
+- Cats miaow now and then, a kitten mews close to, and at night the toms yowl at each other.
+- Crowds: a roar goes up as a mob gathers round the tank. A big mob takes up a chant. When a
+  stone or a bottle bangs off the armour, they whoop and jeer.
+- If a civilian is killed in front of others, a moment later comes the wailing and the
+  shouting.
+- Nine new sounds, with stand-ins until real recordings are added; they're listed in
+  docs/placeholder-sounds.csv.
+
 ## 0.132.1
 **Real voices for the helicopter resupply.**
 - The radio calls of a resupply drop are recorded: your commander asking for ammunition, the

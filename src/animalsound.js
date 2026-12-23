@@ -78,7 +78,7 @@ export function bellGap(speed, rnd = Math.random) {
 
 /** The cry of a beast hit and killed: a boar squeals, the livestock cry out; the others give
  *  their own cry. */
-const DYING = { dog: 'dog_dying', chicken: 'chicken_dying', boar: 'boar_squeal', goat: 'goat_dying', sheep: 'sheep_dying', cow: 'cow_dying', donkey: 'donkey_dying' };
+const DYING = { dog: 'dog_dying', chicken: 'chicken_dying', cat: 'cat_dying', boar: 'boar_squeal', goat: 'goat_dying', sheep: 'sheep_dying', cow: 'cow_dying', donkey: 'donkey_dying' };
 export function deathCry(kind, cry) {
   return DYING[kind] || cry;
 }
@@ -88,8 +88,10 @@ export function deathCry(kind, cry) {
  *  mother now and then; among the sheep a lamb does, and from further off it is the whole flock
  *  baaing at once. Cattle low softly to themselves, chew loudly close to, and a calf bawls now and
  *  then; a donkey grunts and snorts as it grazes, and brays. Hens cluck, and now and then one sings
- *  over an egg; a rooster (male) crows. The others give their one call. */
-export function stockCall(kind, cry, near, rnd = Math.random, male = false) {
+ *  over an egg; a rooster (male) crows. A cat miaows, a kitten mews close to, and at night the toms
+ *  yowl at each other. The others give their one call. */
+export function stockCall(kind, cry, near, rnd = Math.random, male = false, night = false) {
+  if (kind === 'cat') { const r = rnd(); return night && r < 0.5 ? 'cat_yowl' : near < 15 && r < 0.65 ? 'cat_mew' : cry; }
   if (kind === 'chicken') { const r = rnd(); return male && r < 0.35 ? 'rooster_crow' : r < 0.12 ? 'chicken_bawk' : cry; }
   if (kind === 'cow') { const r = rnd(); return near < 14 && r < 0.3 ? 'cow_chew' : r < 0.2 ? 'cow_calf' : r < 0.5 ? 'cow_low' : cry; }
   if (kind === 'donkey') return near < 14 && rnd() < 0.4 ? 'donkey_grunt' : cry;

@@ -541,7 +541,7 @@ export class Soldier {
     switch (this.mode) {
       case 'idle':
         this.stance = 'stand';
-        if (this.mob && P && dP < 140) { this.setMode('mob'); this.ringA = rnd() * TAU; this.ringR = 13 + rnd() * 9; break; }
+        if (this.mob && P && dP < 140) { this.setMode('mob'); this.ringA = rnd() * TAU; this.ringR = 13 + rnd() * 9; g.crowdRoar(this); break; }
         if (pe.temper === 'curious' && P && dP < 160 && this.quiet > 6) { this.setMode('watch'); break; }
         if (this.prankish && P && dP > 9 && dP < 45 && rnd() < dt * 0.02 && this.startPelt(1 + Math.floor(rnd() * 2), 'flee')) break;
         if (pe.temper === 'playful' && rnd() < dt * 0.3) { this.setMode('play'); break; }

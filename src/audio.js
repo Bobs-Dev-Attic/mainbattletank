@@ -216,6 +216,18 @@ function makeSynth() {
   synth.chicken_alert = render(1.2, (t) => { let v = 0; for (let k = 0; k < 6; k++) v += cluck(t - k * 0.12, 380, 0.3); const u = t - 0.8; return v + (u > 0 && u < 0.3 ? Math.sin(TAU * 1100 * u) * 0.15 * Math.sin(Math.PI * u / 0.3) : 0); });
   synth.chicken_squawk = render(2, (t) => { let v = noise() * 0.2 * Math.max(0, Math.sin(t * 45)) * Math.exp(-t * 0.8); for (let k = 0; k < 5; k++) { const u = t - k * 0.33; if (u > 0 && u < 0.25) v += Math.sign(Math.sin(TAU * (900 + Math.sin(u * 80) * 200) * u)) * 0.18 * Math.sin(Math.PI * u / 0.25); } return v; });
   synth.chicken_dying = render(1, (t) => (t < 0.2 ? Math.sign(Math.sin(TAU * 950 * t)) * 0.25 * Math.sin(Math.PI * t / 0.2) : 0) + (t > 0.2 ? noise() * 0.2 * Math.max(0, Math.sin(t * 50)) * Math.exp(-(t - 0.2) * 5) : 0));
+  // cats: a miaow is a gliding nasal tone; crowds: many detuned voices with noise
+  const miaow = (u, len, f0, f1, a = 0.22) => (u > 0 && u < len ? (Math.sin(TAU * (f0 + (f1 - f0) * Math.sin(Math.PI * u / len)) * u) * a + Math.sign(Math.sin(TAU * f0 * 2 * u)) * a * 0.15) * Math.sin(Math.PI * u / len) : 0);
+  const voices = (t, n, f, a, wob = 1) => { let v = 0; for (let k = 0; k < n; k++) { const fk = f * (0.8 + (k * 0.137) % 0.5); v += Math.sign(Math.sin(TAU * (fk + Math.sin(t * (2 + k) * wob) * fk * 0.08) * t + k)) * (0.5 + 0.5 * Math.sin(t * (3 + k * 0.7) + k)); } return (v / n) * a + noise() * a * 0.4; };
+  synth.cat_meow = render(1.2, (t) => miaow(t, 0.7, 550, 800));
+  synth.cat_mew = render(1, (t) => miaow(t, 0.25, 900, 1200, 0.15) + miaow(t - 0.4, 0.22, 950, 1250, 0.13));
+  synth.cat_yowl = render(3, (t) => miaow(t, 2.2, 400 + Math.sin(t * 2) * 120, 700, 0.2) + (t > 2.3 ? noise() * 0.35 * Math.exp(-(t - 2.3) * 6) : 0));
+  synth.cat_hiss = render(1, (t) => noise() * 0.4 * (t < 0.5 ? Math.sin(Math.PI * t / 0.5) : 0) + (t > 0.55 ? noise() * 0.12 * Math.max(0, Math.sin(t * 60)) * Math.exp(-(t - 0.55) * 5) : 0));
+  synth.cat_dying = render(1.2, (t) => miaow(t, 0.45, 900, 1400, 0.28));
+  synth.crowd_roar = render(3, (t) => voices(t, 9, 180, 0.25) * Math.min(1, t / 1.2) * (t > 2.5 ? (3 - t) * 2 : 1));
+  synth.crowd_chant = render(4, (t) => { const beat = (t * 2.2) % 2, on = beat < 1.3 && (beat % 0.45) < 0.32; return voices(t, 8, 200, 0.22, 0.3) * (on ? 1 : 0.15) + (beat > 1.4 && beat < 1.47 ? noise() * 0.4 : 0); });
+  synth.crowd_jeer = render(2.5, (t) => voices(t, 7, 260, 0.2, 2) * Math.exp(-t * 0.6) + (t > 0.3 && t < 1.2 ? Math.sin(TAU * (2200 + t * 600) * t) * 0.1 : 0));
+  synth.crowd_grief = render(4, (t) => voices(t, 5, 420, 0.16, 0.5) * (0.6 + 0.4 * Math.sin(t * 1.5)) + voices(t + 7, 4, 150, 0.12));
   // 0.124.0: crows and vultures; loading the resupply
   synth.crow_alarm = render(1.5, (t) => { let v = 0; for (let k = 0; k < 5; k++) { const u = t - k * 0.19 - (k % 2) * 0.05; if (u > 0 && u < 0.2) v += (Math.sign(Math.sin(TAU * (700 - u * 600 + k * 40) * u)) * 0.18 + noise() * 0.1) * Math.sin(Math.PI * u / 0.2); } return v + noise() * 0.2 * Math.exp(-t * 5); });
   synth.crow_flock = render(4, (t) => { let v = 0; for (let k = 0; k < 8; k++) { const u = t - k * 0.47 - Math.sin(k * 3.1) * 0.15; if (u > 0 && u < 0.28) v += (Math.sign(Math.sin(TAU * (560 - u * 400 + (k % 3) * 60) * u)) * 0.12 + noise() * 0.06) * Math.sin(Math.PI * u / 0.28) * (0.5 + 0.5 * Math.sin(k)); } return v; });
