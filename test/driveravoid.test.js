@@ -17,11 +17,12 @@ describe("the driver's own eyes", () => {
     expect(Math.abs(steerToward(0.1, 1))).toBeLessThan(0.5);
   });
   it('minds what would hurt the tank, not a ford or a bridge', () => {
-    for (const k of ['building', 'wall', 'barrier', 'rock', 'pole', 'deep', 'drop', 'mines', 'people']) expect(AVOID.kinds.has(k)).toBe(true);
+    for (const k of ['building', 'wall', 'barrier', 'rock', 'pole', 'lamp', 'tree', 'troops', 'animal', 'train', 'deep', 'drop', 'mines', 'people']) expect(AVOID.kinds.has(k)).toBe(true);
     for (const k of ['ford', 'bridge', 'rails']) expect(AVOID.kinds.has(k)).toBe(false);
   });
   it('has a stopping line for everything he steers round', () => {
     for (const k of AVOID.kinds) {
+      if (AVOID.soft.has(k)) continue; // (he drives on through those)
       expect(BLOCKED_LINES[k]).toBeTruthy();
       expect(SOUNDS.some((s) => s.id === `vo_drv_stop_${k}`)).toBe(true);
     }

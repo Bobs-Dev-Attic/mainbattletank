@@ -1025,6 +1025,7 @@ export const HAZARD_LINES = {
   barrier: ['Tank barrier ahead! Find the gap!', 'urgent'],
   rock: ['Boulder ahead, watch it!', 'quick warning'],
   pole: ['Telephone pole ahead! Mind the wires!', 'quick warning'],
+  lamp: ['Street light ahead, mind it!', 'quick warning'],
   deep: ["Deep water ahead! We can't ford that!", 'urgent, alarmed'],
   ford: ['Water ahead, take it slow.', 'calm, steady'],
   ice: ['Ice ahead! It may not hold us!', 'worried, urgent'],
@@ -1036,9 +1037,12 @@ export const HAZARD_LINES = {
   vehicle: ['Vehicle ahead, watch it!', 'quick warning'],
   wreck: ['Wreck ahead, go round!', 'firm'],
   people: ['Civilians ahead! Watch the people!', 'urgent, alarmed'],
+  troops: ['Our troops ahead! Watch them!', 'urgent'],
+  animal: ['Animals ahead, watch them!', 'quick warning'],
+  train: ['Train coming! Hold short of the line!', 'shouting, alarmed'],
 };
 for (const [kind, [words, how]] of Object.entries(HAZARD_LINES)) {
-  SOUNDS.push({ id: `vo_hz_${kind}`, sec: 2, voice: true, since: kind === 'pole' ? '0.135.1' : '0.80.0', prompt: `male US Army tank commander over intercom, ${how}, warning the driver of an obstacle: "${words}"` });
+  SOUNDS.push({ id: `vo_hz_${kind}`, sec: 2, voice: true, since: kind === 'pole' ? '0.135.1' : ['lamp', 'troops', 'animal', 'train'].includes(kind) ? '0.135.2' : '0.80.0', prompt: `male US Army tank commander over intercom, ${how}, warning the driver of an obstacle: "${words}"` });
 }
 
 /** The driver's words when he can't find a way round and stops the tank (drivecalls.js), by what's
@@ -1055,9 +1059,13 @@ export const BLOCKED_LINES = {
   vehicle: ["Vehicles blocking the way. Stopping.", 'firm'],
   wreck: ["Wreck's blocking us, can't get past. Stopping.", 'firm'],
   people: ["People in the way, I'm not running them down. Stopping.", 'urgent, firm'],
+  lamp: ["Street lights all along, no way past. Stopping.", 'firm'],
+  troops: ["Our own guys in the way. Stopping.", 'firm'],
+  animal: ["Animals all over, I can't get round them. Stopping.", 'firm, patient'],
+  train: ["Train coming through. Holding short of the line.", 'firm, alert'],
 };
 for (const [kind, [words, how]] of Object.entries(BLOCKED_LINES)) {
-  SOUNDS.push({ id: `vo_drv_stop_${kind}`, sec: 3, voice: true, since: '0.135.1', prompt: `male US Army tank driver over intercom, ${how}, stopping the tank because there is no way round an obstacle: "${words}"` });
+  SOUNDS.push({ id: `vo_drv_stop_${kind}`, sec: 3, voice: true, since: ['lamp', 'troops', 'animal', 'train'].includes(kind) ? '0.135.2' : '0.135.1', prompt: `male US Army tank driver over intercom, ${how}, stopping the tank because there is no way round an obstacle: "${words}"` });
 }
 
 export const SOUND_IDS = new Set(SOUNDS.map((s) => s.id));
