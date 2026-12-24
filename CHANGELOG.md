@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.141.2
+**Narration tidied.** Six re-recorded briefing lines now use only their new takes; the older
+ones are gone.
+
 ## 0.141.1
 **Cleaner narration.** Re-recorded briefing lines replace takes that were cut off or rushed:
 "The Hinds are out." (Afghanistan) has three new takes, and six more lines have new takes in
