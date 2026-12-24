@@ -17,12 +17,16 @@
 import * as THREE from 'three';
 import { groundHeight } from './terrain.js';
 import { liftClear } from './world.js';
+import { setBones, NPOSE } from './infantry.js';
 
 const STEP = 1 / 20, KEEP = 20;
 export const REPLAY = 5, SLOW_FROM = 0.8, SLOW = 0.3, FLYBY = 5;
 export const REWIND = 3; // how fast the rewind runs back (times real time)
-const MAX_ENEMY_CAMS = 5, MAX_FRIEND_CAMS = 4;
+const MAX_ENEMY_CAMS = 5, MAX_FRIEND_CAMS = 4, MAX_FOOT_CAMS = 3;
 const NEAR_TRACK = 3000; // vehicles further than this from our tank aren't written down (m)
+// people on foot: those within this of our tank, the armed ones first, then the nearest
+const SOLDIER_RANGE = 1500, MAX_SOLDIERS = 120;
+const SS = 8 + NPOSE; // a soldier's record: position, rotation, shown, eye height, then the pose
 
 /** How long the replay of `span` seconds takes to watch: real time until the last SLOW_FROM
  *  seconds, which play at SLOW. */
@@ -64,12 +68,12 @@ export class KillCam {
     this.frames = [];
     this.acc = 0;
     this.on = null;
-    this.saved = [];
+    this.saved = []; this.savedS = [];
     this.hidden = [];
     this.v = new THREE.Vector3(); this.v2 = new THREE.Vector3();
   }
 
-  clear() { this.frames.length = 0; this.acc = 0; this.on = null; this.saved.length = 0; this.hidden.length = 0; }
+  clear() { this.frames.length = 0; this.acc = 0; this.on = null; this.saved.length = 0; this.savedS.length = 0; this.hidden.length = 0; }
 
   /** Everything that moves on the models we'd want to put back: [model, ...]. */
   models() {
@@ -104,8 +108,43 @@ export class KillCam {
       rounds.push({ p: { x: r.p.x, y: r.p.y, z: r.p.z }, v: { x: r.v.x, y: r.v.y, z: r.v.z }, age: r.age, big: r.big, tracer: true, tracerCol: r.tracerCol || ROCKET });
     }
     const eye = g.recon && g.recon.obj ? g.recon.obj.position : null;
-    this.frames.push({ t: g.time, us, poses: Float32Array.from(poses), rounds, eye: eye ? [eye.x, eye.y, eye.z] : null });
+    const { ss, sp } = this.recordSoldiers(px, pz);
+    this.frames.push({ t: g.time, us, poses: Float32Array.from(poses), rounds, eye: eye ? [eye.x, eye.y, eye.z] : null, ss, sp });
     while (this.frames.length && g.time - this.frames[0].t > KEEP) this.frames.shift();
+  }
+
+  /** The people on foot near our tank, and where each was and how they stood: { ss, sp }. */
+  recordSoldiers(px, pz) {
+    const near = [];
+    for (const s of this.g.soldiers || []) {
+      const m = s.model;
+      if (!m || !m.parent || !s.bones || !s.pose) continue;
+      const d = Math.hypot(m.position.x - px, m.position.z - pz);
+      if (d <= SOLDIER_RANGE) near.push([s, d + (s.civ ? SOLDIER_RANGE : 0)]);
+    }
+    near.sort((a, b) => a[1] - b[1]);
+    const ss = near.slice(0, MAX_SOLDIERS).map((n) => n[0]);
+    const sp = new Float32Array(ss.length * SS);
+    ss.forEach((s, i) => {
+      const m = s.model, o = i * SS;
+      sp[o] = m.position.x; sp[o + 1] = m.position.y; sp[o + 2] = m.position.z;
+      sp[o + 3] = m.rotation.x; sp[o + 4] = m.rotation.y; sp[o + 5] = m.rotation.z;
+      sp[o + 6] = m.visible ? 1 : 0; sp[o + 7] = (s.ey ?? m.position.y + 1.55) - m.position.y;
+      sp.set(s.pose, o + 8);
+    });
+    return { ss, sp };
+  }
+
+  /** A soldier's recorded state at time t: [x, y, z, rx, ry, rz, shown, eye height, ...pose], or null. */
+  soldierAt(s, t) {
+    const { a, b, k } = this.at(t);
+    const ia = a.ss ? a.ss.indexOf(s) : -1;
+    if (ia < 0) return null;
+    const ib = b.ss ? b.ss.indexOf(s) : -1;
+    const A = a.sp, B = ib < 0 ? a.sp : b.sp, oa = ia * SS, ob = (ib < 0 ? ia : ib) * SS;
+    const out = new Array(SS);
+    for (let j = 0; j < SS; j++) out[j] = j >= 3 && j < 6 ? lerpAngle(A[oa + j], B[ob + j], k) : j === 6 ? A[oa + j] : A[oa + j] + (B[ob + j] - A[oa + j]) * k;
+    return out;
   }
 
   /** Our tank has just been knocked out by `by` (a unit, or a soldier's {side}), the killing
@@ -114,16 +153,18 @@ export class KillCam {
     const g = this.g, P = g.player;
     if (this.on || this.frames.length < 12) return false;
     const end = g.time;
-    const killer = by && by.model && by.model.root && this.frames.some((f) => f.us.includes(by)) ? by : null;
+    const onRecord = (u) => (f) => f.us.includes(u) || (f.ss && f.ss.includes(u));
+    const killer = by && ((by.model && by.model.root) || by.bones) && this.frames.some(onRecord(by)) ? by : null;
     // from the first moment the killer is on the record, at most REPLAY seconds back
-    const first = killer ? this.frames.find((f) => f.us.includes(killer)) : this.frames[0];
+    const first = killer ? this.frames.find(onRecord(killer)) : this.frames[0];
     const t0 = Math.max(first.t, end - REPLAY);
     if (end - t0 < 1) return false;
     let src = null;
     if (!killer && from) src = { x: from.x, y: groundHeight(from.x, from.z) + 1.7, z: from.z };
     const wx = P.st.x, wz = P.st.z;
     // the pass starts on the killer's side and runs across in front of it
-    const ox = killer ? killer.model.root.position.x : src ? src.x : wx + 50, oz = killer ? killer.model.root.position.z : src ? src.z : wz;
+    const kp = killer ? killer.model.root ? killer.model.root.position : killer.model.position : null;
+    const ox = kp ? kp.x : src ? src.x : wx + 50, oz = kp ? kp.z : src ? src.z : wz;
     const a = Math.atan2(wx - ox, wz - oz) + Math.PI / 2;
     this.on = { phase: 'replay', w: 0, t0, end, span: end - t0, killer, src, victim: P, wx, wz, a, look: null, then: null,
       label: killerLabel(by, killer, src, Math.hypot(wx - ox, wz - oz)),
@@ -137,11 +178,17 @@ export class KillCam {
     for (const f of this.frames) for (const u of f.us) seen.add(u);
     const near = (u) => Math.hypot(u.model.root.position.x - P.st.x, u.model.root.position.z - P.st.z);
     const cams = [];
-    if (killer) cams.push({ kind: 'unit', unit: killer, label: `${killer.side === 'red' ? 'ENEMY' : 'FRIENDLY'}: ${nameOf(killer)}` });
+    if (killer) cams.push({ kind: killer.bones ? 'soldier' : 'unit', unit: killer, label: `${killer.side === 'red' ? 'ENEMY' : 'FRIENDLY'}: ${nameOf(killer)}` });
     else if (src) cams.push({ kind: 'src', label: 'ANTI-TANK TEAM' });
     else cams.push({ kind: 'witness', label: 'WITNESS' });
+    // the enemy's men on foot with a weapon that can hurt a tank first, then the nearest
+    const foot = new Set();
+    for (const f of this.frames) for (const x of f.ss || []) if (x !== killer && x.side === 'red' && !x.civ) foot.add(x);
+    const at = (x) => Math.hypot(x.model.position.x - P.st.x, x.model.position.z - P.st.z);
+    const men = [...foot].sort((a, b) => (b.rpg ? 1 : 0) - (a.rpg ? 1 : 0) || at(a) - at(b)).slice(0, MAX_FOOT_CAMS);
     const red = [...seen].filter((u) => u !== killer && u.side === 'red' && near(u) <= NEAR_TRACK).sort((a, b) => near(a) - near(b)).slice(0, MAX_ENEMY_CAMS);
     for (const u of red) cams.push({ kind: 'unit', unit: u, label: `ENEMY: ${nameOf(u)}` });
+    for (const x of men) cams.push({ kind: 'soldier', unit: x, label: `ENEMY: ${nameOf(x)}` });
     const blue = [...seen].filter((u) => u !== P && u !== killer && u.side === 'blue' && (u.kind === 'abrams' || u.kind === 'ifv' || u.kind === 'humvee'))
       .sort((a, b) => (b.kind === 'abrams') - (a.kind === 'abrams') || near(a) - near(b)).slice(0, MAX_FRIEND_CAMS);
     for (const u of blue) cams.push({ kind: 'unit', unit: u, label: `PLATOON: ${nameOf(u)}` });
@@ -285,6 +332,16 @@ export class KillCam {
       // a vehicle not yet knocked out then wears its paint again
       if (m.wrecked && u.deadAt !== undefined && t < u.deadAt) for (const mesh of m.meshes) if (mesh.userData.live) { mesh.userData.burnt = mesh.material; mesh.material = mesh.userData.live; }
     }
+    // the people on foot: where they were and how they stood
+    if (a.ss) {
+      for (const s of a.ss) {
+        const p = this.soldierAt(s, t), m = s.model;
+        if (!p || !m) continue;
+        this.savedS.push([s, m.position.x, m.position.y, m.position.z, m.rotation.x, m.rotation.y, m.rotation.z, m.visible]);
+        m.position.set(p[0], p[1], p[2]); m.rotation.set(p[3], p[4], p[5]); m.visible = p[6] > 0.5;
+        setBones(p.slice(8), s.bones);
+      }
+    }
     const fx = g.effects;
     for (const o of [fx.smoke, fx.fire, fx.debris, fx.bricks, fx.embers].map((p) => p && p.mesh).concat((fx.flashes || []).map((f) => f.g), (g.tossed || []).map((s) => s.obj))) {
       if (o && o.visible) { o.visible = false; this.hidden.push(o); }
@@ -307,6 +364,11 @@ export class KillCam {
       for (const mesh of m.meshes || []) if (mesh.userData.burnt) { mesh.material = mesh.userData.burnt; mesh.userData.burnt = null; }
     }
     this.saved.length = 0;
+    for (const [s, x, y, z, rx, ry, rz, vis] of this.savedS) {
+      s.model.position.set(x, y, z); s.model.rotation.set(rx, ry, rz); s.model.visible = vis;
+      setBones(s.pose, s.bones);
+    }
+    this.savedS.length = 0;
     for (const o of this.hidden) o.visible = true;
     this.hidden.length = 0;
   }
@@ -329,6 +391,15 @@ export class KillCam {
     if (c.kind === 'unit') {
       const p = this.poseOf(c.unit, t);
       if (p) sight(c.unit, p, c.unit === k.killer ? 1 : 1.8);
+    } else if (c.kind === 'soldier') {
+      // through his eyes (an RPG's sight, a rifle's)
+      const p = this.soldierAt(c.unit, t);
+      if (p) {
+        eye = this.v.set(p[0], p[1] + p[7], p[2]);
+        const d = Math.hypot(tx - p[0], tz - p[2]);
+        near = Math.min(3, d * 0.3);
+        fov = Math.min(50, sightFov(d) * (c.unit === k.killer ? 1.4 : 2));
+      }
     } else if (c.kind === 'src' && k.src) {
       eye = this.v.set(k.src.x, k.src.y, k.src.z);
       fov = sightFov(Math.hypot(tx - k.src.x, tz - k.src.z));
@@ -346,7 +417,7 @@ export class KillCam {
     }
     if (!eye) {
       // the orbit (and a camera with nothing on the record now): round our tank, slowly
-      if (c.kind === 'orbit' || c.kind === 'unit') k.orbit += dt * 0.25;
+      if (c.kind === 'orbit' || c.kind === 'unit' || c.kind === 'soldier') k.orbit += dt * 0.25;
       const R = c.kind === 'witness' ? 35 : 28;
       eye = this.v.set(tx + Math.cos(k.orbit) * R, 0, tz - Math.sin(k.orbit) * R);
       eye.y = Math.max(groundHeight(eye.x, eye.z) + 3, ty + (c.kind === 'witness' ? 3.5 : 8));
@@ -388,6 +459,7 @@ const ROCKET = new THREE.Color('#ffb060');
 
 /** A vehicle's name for the camera list: its call sign if it has one, its type if not. */
 export function nameOf(u) {
+  if (u.bones) return u.rpg ? 'RPG GUNNER' : u.mg ? 'MACHINE GUNNER' : u.civ ? 'CIVILIAN' : 'RIFLEMAN';
   return String(u.name || (u.spec && u.spec.name) || u.kind || 'VEHICLE').toUpperCase();
 }
 
@@ -398,6 +470,6 @@ export function fitFov(w, d) {
 
 /** The words under the replay: who did it and from how far. */
 export function killerLabel(by, killer, src, d) {
-  const who = killer ? (killer.spec && killer.spec.name) || killer.name || 'ENEMY' : src ? 'ANTI-TANK TEAM' : by ? 'ENEMY FIRE' : 'UNKNOWN';
+  const who = killer ? killer.bones ? nameOf(killer) : (killer.spec && killer.spec.name) || killer.name || 'ENEMY' : src ? 'ANTI-TANK TEAM' : by ? 'ENEMY FIRE' : 'UNKNOWN';
   return `KILLED BY ${String(who).toUpperCase()}${killer || src ? ` · ${Math.round(d)} M` : ''}`;
 }

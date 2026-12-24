@@ -1744,14 +1744,8 @@ export class Soldier {
   }
 
   apply() {
-    const P = this.pose, B = this.bones, m = this.model;
-    B.spine.rotation.set(P[K.spX], P[K.spY], P[K.spZ]);
-    B.head.rotation.set(P[K.hdX], P[K.hdY], 0);
-    B.gun.rotation.set(P[K.gunX], P[K.gunY], P[K.gunZ]);
-    B.uaL.rotation.set(P[K.uaLX], 0, P[K.uaLZ]); B.faL.rotation.x = P[K.faLX];
-    B.uaR.rotation.set(P[K.uaRX], 0, P[K.uaRZ]); B.faR.rotation.x = P[K.faRX];
-    B.thL.rotation.set(P[K.thLX], 0, P[K.thLZ]); B.shL.rotation.x = P[K.shLX];
-    B.thR.rotation.set(P[K.thRX], 0, P[K.thRZ]); B.shR.rotation.x = P[K.shRX];
+    const P = this.pose, m = this.model;
+    setBones(P, this.bones);
     let rx, ry, rz;
     if (this.air) {
       // the centre flies; the feet follow it round
@@ -1888,10 +1882,9 @@ export function segSeg(a, b, c, d) {
   return { d: Math.hypot(px, py, pz), s, t };
 }
 
-/** Set a bare figure (models.js makeSoldier's bones) to a pose from poseFor, and place it: x, y, z
- *  on the ground, facing `heading` (for the crew at their repairs, crewfx.js). */
-export function applyPose(P, bones, root, x, y, z, heading, size = 1) {
-  const B = bones;
+/** Set a figure's limbs (models.js makeSoldier's bones) to a pose: an array of POSE_KEYS values
+ *  (from poseFor, or the kill cam's record of one). */
+export function setBones(P, B) {
   B.spine.rotation.set(P[K.spX], P[K.spY], P[K.spZ]);
   B.head.rotation.set(P[K.hdX], P[K.hdY], 0);
   B.gun.rotation.set(P[K.gunX], P[K.gunY], P[K.gunZ]);
@@ -1899,6 +1892,12 @@ export function applyPose(P, bones, root, x, y, z, heading, size = 1) {
   B.uaR.rotation.set(P[K.uaRX], 0, P[K.uaRZ]); B.faR.rotation.x = P[K.faRX];
   B.thL.rotation.set(P[K.thLX], 0, P[K.thLZ]); B.shL.rotation.x = P[K.shLX];
   B.thR.rotation.set(P[K.thRX], 0, P[K.thRZ]); B.shR.rotation.x = P[K.shRX];
+}
+
+/** Set a bare figure (models.js makeSoldier's bones) to a pose from poseFor, and place it: x, y, z
+ *  on the ground, facing `heading` (for the crew at their repairs, crewfx.js). */
+export function applyPose(P, bones, root, x, y, z, heading, size = 1) {
+  setBones(P, bones);
   root.position.set(x, y + P[K.lift] * size, z);
   root.rotation.set(P[K.pitch], heading, P[K.roll]);
   root.scale.setScalar(size);
