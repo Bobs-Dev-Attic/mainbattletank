@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.140.0
+**The fly-over briefs you.** The opening fly-over now tells you what the mission is about
+while it shows you the ground:
+- It opens on a title card with the mission's name, and where and when it is set
+  ("MOGADISHU, 3 OCTOBER 1993").
+- The briefing is then told along the bottom a sentence at a time, typed out as the camera
+  flies over the places it talks about.
+- An ORDERS box in the corner lists what you've been told to do for the whole flight.
+- Each place the camera flies to is named on its marker.
+- The flight is long enough to read the briefing in (up to about 45 s), and a tap still skips it.
+
 ## 0.139.0
 **Soldiers in the replay.** The kill cam now records the people on foot as well as the
 vehicles:

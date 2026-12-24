@@ -16,6 +16,25 @@ import { groundHeight } from './terrain.js';
 
 const $ = (id) => document.getElementById(id);
 
+/** Breaks text into lines no wider than w on canvas context x, at most n of them (the last cut
+ *  short with an ellipsis if it doesn't all fit). */
+export function wrapText(x, text, w, n = 99) {
+  const words = (text || '').split(/\s+/).filter(Boolean), out = [];
+  let ln = '';
+  for (const wd of words) {
+    const t = ln ? ln + ' ' + wd : wd;
+    if (ln && x.measureText(t).width > w) { out.push(ln); ln = wd; } else ln = t;
+  }
+  if (ln) out.push(ln);
+  if (out.length > n) {
+    const rest = out.slice(n - 1).join(' ');
+    let last = rest;
+    while (last.length > 4 && x.measureText(last + '…').width > w) last = last.slice(0, -1);
+    out.length = n - 1; out.push(last === rest ? last : last.trimEnd() + '…');
+  }
+  return out;
+}
+
 export class Hud {
   constructor(game) {
     this.game = game;
@@ -231,19 +250,67 @@ export class Hud {
   /** The gunner's primary sight. */
   /** Over the opening fly-over: the mission's name above, what's below us under it. */
   flyCard(x, W, H, f) {
-    const bar = Math.round(H * 0.09);
-    x.fillStyle = '#000'; x.fillRect(0, 0, W, bar); x.fillRect(0, H - bar, W, bar);
+    const bar = Math.round(H * 0.09), low = Math.round(H * 0.15);
+    x.fillStyle = '#000'; x.fillRect(0, 0, W, bar); x.fillRect(0, H - low, W, low);
     x.textAlign = 'center'; x.textBaseline = 'middle';
-    x.fillStyle = '#e8c070'; x.font = `bold ${Math.round(bar * 0.36)}px monospace`;
-    x.fillText(f.title, W / 2, bar / 2);
-    x.fillStyle = '#e8e2d0'; x.font = `${Math.round(bar * 0.28)}px monospace`;
-    let t = f.label;
-    while (t.length > 8 && x.measureText(t).width > W - 260) t = t.slice(0, -2);
-    x.fillText(t === f.label ? t : t + '…', W / 2, H - bar / 2);
+    // the title; then, once the card is gone, it stays up top
+    const cardA = f.card ? Math.min(1, (3.6 - f.w) / 0.6) : 0;
+    if (cardA < 1) {
+      x.globalAlpha = 1 - cardA;
+      x.fillStyle = '#e8c070'; x.font = `bold ${Math.round(bar * 0.36)}px monospace`;
+      x.fillText(f.title, W / 2, bar / 2);
+      x.globalAlpha = 1;
+    }
     x.textAlign = 'right'; x.fillStyle = '#8a8478'; x.font = `${Math.round(bar * 0.24)}px monospace`;
-    x.fillText('TAP TO SKIP', W - 16, H - bar / 2);
-    // a marker on what we're flying to
-    if (f.stop) { x.save(); this.cue(x, W, H, { x: f.stop.x, y: groundHeight(f.stop.x, f.stop.z) + 4, z: f.stop.z, label: '' }); x.restore(); }
+    x.fillText('TAP TO SKIP', W - 16, bar / 2);
+    // the opening card: the mission's name, and where and when
+    if (cardA > 0) {
+      x.save(); x.globalAlpha = cardA; x.textAlign = 'center';
+      x.fillStyle = '#0008'; x.fillRect(0, H * 0.36, W, H * 0.24);
+      x.fillStyle = '#e8c070'; x.font = `bold ${Math.round(H * 0.07)}px monospace`;
+      x.fillText(f.title, W / 2, H * 0.45);
+      if (f.when) { x.fillStyle = '#e8e2d0'; x.font = `${Math.round(H * 0.034)}px monospace`; x.fillText(f.when, W / 2, H * 0.53); }
+      x.restore();
+    }
+    // the briefing, a sentence at a time, typed in along the bottom
+    if (f.caption) {
+      const fs = Math.max(12, Math.round(low * 0.2));
+      x.font = `${fs}px monospace`; x.textAlign = 'center'; x.fillStyle = '#e8e2d0';
+      const lines = wrapText(x, f.full, W - 120, 3);
+      let left = f.caption.length;
+      const y0 = H - low / 2 - ((lines.length - 1) * fs * 1.3) / 2;
+      lines.forEach((ln, i) => {
+        if (left <= 0) return;
+        const shown = ln.slice(0, left);
+        left -= ln.length + 1;
+        // (typed from the left of the centred line, so the line doesn't shift as it fills)
+        x.textAlign = 'left';
+        x.fillText(shown, W / 2 - x.measureText(ln).width / 2, y0 + i * fs * 1.3);
+      });
+    }
+    // the orders, in the corner for the whole flight
+    if (f.showOrders && f.orders && f.orders.length) {
+      const fs = Math.max(10, Math.round(H * 0.022)), bw = Math.min(W * 0.32, 360), pad = 10;
+      x.font = `${fs}px monospace`;
+      const items = f.orders.map((o) => wrapText(x, o.toUpperCase(), bw - pad * 2 - fs, 3));
+      const n = items.reduce((a, l) => a + l.length, 0);
+      const bh = pad * 2 + fs * 1.5 + n * fs * 1.3 + (items.length - 1) * fs * 0.4;
+      x.fillStyle = '#000a'; x.fillRect(12, bar + 12, bw, bh);
+      x.fillStyle = '#e8c070'; x.fillRect(12, bar + 12, 3, bh);
+      x.textAlign = 'left'; x.textBaseline = 'top';
+      x.font = `bold ${fs}px monospace`; x.fillText('ORDERS', 12 + pad, bar + 12 + pad);
+      x.font = `${fs}px monospace`;
+      let y = bar + 12 + pad + fs * 1.5;
+      for (const lines of items) {
+        x.fillStyle = '#e8c070'; x.fillText('▸', 12 + pad, y);
+        x.fillStyle = '#e8e2d0';
+        for (const ln of lines) { x.fillText(ln, 12 + pad + fs, y); y += fs * 1.3; }
+        y += fs * 0.4;
+      }
+      x.textBaseline = 'middle';
+    }
+    // a marker on what we're flying to, named
+    if (f.stop && !f.card) { x.save(); this.cue(x, W, H, { x: f.stop.x, y: groundHeight(f.stop.x, f.stop.z) + 4, z: f.stop.z, label: f.label }); x.restore(); }
   }
 
   /** Over the kill cam: black bars top and bottom, what it is, who did it, and how to skip it. */
