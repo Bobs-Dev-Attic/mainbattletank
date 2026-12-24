@@ -223,3 +223,37 @@ export class DriverAvoid {
     g.intercom(`DRIVER: ${(L ? L[0] : "Can't get round it. Stopping.").toUpperCase()}`, `vo_drv_stop_${kind}`);
   }
 }
+
+// ---- the platoon's drivers ---------------------------------------------------------------------
+// The other tanks of the platoon (and our other vehicles) keep off the same things: units.js asks
+// what's at a point along the way it's feeling ahead. The houses, barriers, boulders and the
+// ground it already minds itself (blockedAt); these are the rest, which its route planner doesn't
+// know about.
+
+/** What would be hit at (x, z) within r: a kind from AVOID.kinds, or null. Built once a look
+ *  (hazardsNear) for the ground round (cx, cz) out to R. */
+export function hazardsNear(g, cx, cz, R, self) {
+  const w = g.world, near = (x, z) => Math.hypot(x - cx, z - cz) < R;
+  const side = self ? self.side : 'blue';
+  const people = g.soldiers.filter((s) => s.alive && near(s.x, s.z) && (s.civ || s.side === side || s.surrendered));
+  const beasts = (g.dogs || []).filter((a) => a.alive && near(a.x, a.z));
+  const cars = [], heads = [];
+  for (const T of (g.trains && g.trains.list) || []) if (T.state === 'run' && T.pos) { cars.push(...T.pos); heads.push(T.pos[0]); }
+  return (x, z, r) => {
+    for (const p of w.propsNear ? w.propsNear(x, z, r + 3) : []) {
+      if (p.state !== 'ok') continue;
+      if (p.kind === 'pole' && Math.hypot(p.x - x, p.z - z) < 0.35 + r) return 'pole';
+      const k = p.kind === 'lamp' ? 'lamp' : p.kind === 'palm' ? 'tree' : p.kind === 'wreck' ? 'wreck' : p.kind === 'tyres' ? 'tyres' : null;
+      if (k && propBlocksAt(p, x, z, r)) return k;
+    }
+    for (const s of people) if (Math.hypot(s.x - x, s.z - z) < r + 1.2) return s.civ ? 'people' : 'troops';
+    for (const a of beasts) if (Math.hypot(a.x - x, a.z - z) < r + 1.5) return 'animal';
+    for (const c of cars) if (Math.hypot(c.x - x, c.z - z) < c.r + r) return 'train';
+    if (heads.length && g.trains.railNear(x, z, r + 1) && heads.some((h) => Math.hypot(h.x - x, h.z - z) < CALLS.train)) return 'train';
+    return null;
+  };
+}
+
+/** The kinds a vehicle waits for rather than pushing past when there's no way round (people and
+ *  animals move off; a train goes by). */
+export const WAIT_FOR = new Set(['people', 'troops', 'animal', 'train']);

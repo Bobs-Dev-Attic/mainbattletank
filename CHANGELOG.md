@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.136.0
+**The platoon's tanks drive with care too.** The other tanks of your platoon, and our other
+vehicles, now keep clear of the same things your own driver does:
+- Telephone poles and street lights, trees, burnt-out cars, tyre stacks, people, our own troops
+  and prisoners, animals, and trains.
+- They do this even when following a planned route, which only knows about houses, walls and
+  barriers.
+- Each one swings round what's in the way and gets back on its way.
+- If people, animals or a train block the way with no way round, it stops and waits for them to
+  move or go by. With anything else in the way and no way round, it pushes on past, as before.
+
 ## 0.135.2
 **The driver watches out for everything.** When you're on the gun, the driver now also keeps
 clear of:
