@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.136.2
+**The driver and commander have their voices.** 100 new recordings:
+- All 15 of the driver's "no way round, stopping" lines.
+- The commander's warnings for telephone poles, street lights, our troops, animals and trains.
+  Five takes each.
+
 ## 0.136.1
 **Civilians speak up in Ukraine and Afghanistan.** 561 new voice recordings for the villagers:
 - Their small talk and replies, and angry shouts, in Ukrainian, Russian, Polish, Pashto and
