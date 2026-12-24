@@ -131,6 +131,65 @@ export function pointsOfInterest(g) {
   return pois;
 }
 
+// The briefing told over the flight: the mission's brief, split into what's going on (read out a
+// sentence at a time along the bottom, typed in as it goes) and the orders in it (listed in a box
+// in the corner for the whole flight), with where and when it is up front over the title.
+const ORDER_VERBS = new Set(['Hold', 'Drive', 'Use', 'Clear', 'Destroy', 'Call', 'Keep', "Don't", 'Take', 'Stay', 'Break', 'Mind',
+  'Escort', 'Shoot', 'Ambush', 'Spare', 'Lead', 'Fight', 'Get', 'Start', 'Qualify', 'Lase', 'Learn', 'Meet', 'Do', 'Kill', 'Defend',
+  'Protect', 'Watch', 'Push', 'Reach', 'Find', 'Stop', 'Cover', 'Guard', 'Save', 'Rescue', 'Advance', 'Attack', 'Cross']);
+const OPENER = 3.6, READ_RATE = 15, TYPE_RATE = 45; // s; characters a second read, and typed in
+
+/** Splits a brief into its sentences (not at "2,000 lb" or "Mi-24"). */
+export function sentences(text) {
+  return (text || '').trim().split(/(?<=[.!?])\s+(?=[A-Z0-9"'])/).map((t) => t.trim()).filter(Boolean);
+}
+
+const isOrder = (t) => ORDER_VERBS.has(t.split(/[\s,:]/)[0]);
+
+/** A brief, read for the fly-over: { when ("Mogadishu, 3 October 1993"), story (the sentences to
+ *  read out, in order), orders (what we're told to do, in short) }. */
+export function briefParts(brief) {
+  const all = sentences(brief);
+  let when = '';
+  // a short opening of place and date, nothing to do in it: the dateline
+  const f = all[0] || '', words = f.split(/\s+/).length;
+  if (all.length > 1 && f.length <= 42 && words <= 7 && !isOrder(f) && (/\d/.test(f) || words <= 2 || (f.includes(',') && !/^(The|A|An|No) /.test(f)))) when = all.shift().replace(/[.]$/, '');
+  const orders = [];
+  for (const t of all) {
+    if (isOrder(t)) orders.push(t);
+    else {
+      // "The A-10 is your answer: lase a target and call in AIR"
+      const i = t.indexOf(': ');
+      const rest = i > 0 ? t.slice(i + 2) : '';
+      if (rest && isOrder(rest[0].toUpperCase() + rest.slice(1))) orders.push(rest[0].toUpperCase() + rest.slice(1));
+    }
+  }
+  // (none put as an order: the last word of the brief is what it comes to)
+  if (!orders.length && all.length) orders.push(all[all.length - 1]);
+  return { when, story: all, orders: orders.slice(0, 4) };
+}
+
+/** How long it takes to read the story (s). */
+export const readTime = (story) => story.reduce((a, t) => a + Math.max(2.4, t.length / READ_RATE), 0);
+
+/** The captions along the flight of T s: [{ t0, t1, text }], one sentence after another from the
+ *  end of the opening card, each given time for its length, finished a little before landing. */
+export function captions(story, T) {
+  const room = Math.max(1, T - OPENER - 1.2), need = readTime(story), k = room / Math.max(need, 1e-6);
+  const out = [];
+  let t = OPENER;
+  for (const text of story) { const d = Math.max(2.4, text.length / READ_RATE) * k; out.push({ t0: t, t1: t + d, text }); t += d; }
+  return out;
+}
+
+/** What's on the screen w s into a flight: { card (the opening title card is up), caption (so much
+ *  of the sentence as has been typed in), full (all of it), orders (the box is up) }. */
+export function briefAt(caps, w) {
+  const c = caps.find((q) => w >= q.t0 && w < q.t1) || (w >= OPENER && caps.length && w >= caps[caps.length - 1].t1 ? caps[caps.length - 1] : null);
+  const n = c ? Math.min(c.text.length, Math.floor((w - c.t0) * TYPE_RATE)) : 0;
+  return { card: w < OPENER, caption: c ? c.text.slice(0, n) : '', full: c ? c.text : '', orders: w >= OPENER - 0.6 };
+}
+
 export class Flyover {
   constructor(g) { this.g = g; this.on = null; this.v = new THREE.Vector3(); this.v2 = new THREE.Vector3(); this.v3 = new THREE.Vector3(); this.v4 = new THREE.Vector3(); }
 
@@ -184,12 +243,15 @@ export class Flyover {
       for (let i = 0; i <= 200; i++) { const p = curve.getPointAt(i / 200, q), d = Math.hypot(p.x - s.x, p.z - s.z); if (d < bd) { bd = d; best = i / 200; } }
       return { stop: s, at: best * L };
     });
-    const T = flightTime(L);
+    // long enough to read the briefing by (a tap still skips it)
+    const parts = briefParts(g.mission.brief || '');
+    const T = Math.min(48, Math.max(flightTime(L), OPENER + readTime(parts.story) + 1.5));
     this.on = {
       w: 0, T, L, curve, lift: soft, marks, ease: easeTable(0.22, 0.4), eye, fwd: new THREE.Vector3(fx, 0, fz),
       start: new THREE.Vector3(o.x, gy(o.x, o.z) + 2, o.z), tank: new THREE.Vector3(P.x, ty + 2, P.z),
       near: 0.25, bank: 0, label: '', stop: null, title: (g.mission.name || '').toUpperCase(),
-      brief: (g.mission.brief || '').split('.')[0].toUpperCase(),
+      when: parts.when.toUpperCase(), orders: parts.orders, caps: captions(parts.story, T),
+      card: true, caption: '', full: '', showOrders: false,
     };
     return true;
   }
@@ -243,10 +305,12 @@ export class Flyover {
     const want = Math.max(-0.3, Math.min(0.3, -turn * 0.9)) * (1 - step(R, 70, 20));
     k.bank += (want - k.bank) * Math.min(1, dt * 2.5);
     cam.rotateZ(k.bank);
-    // what's in view: the briefing to begin with, then each stop as it's coming up, then home
+    // what's in view: each stop as it's coming up, then home; and the briefing told over it all
     const next = k.marks.find((m) => m.at > s - 30);
     k.stop = next ? next.stop : null;
-    k.label = k.w < 3.5 ? k.brief : next ? next.stop.label : 'YOUR PLATOON';
+    k.label = next ? next.stop.label : 'YOUR PLATOON';
+    const said = briefAt(k.caps, k.w);
+    k.card = said.card; k.caption = said.caption; k.full = said.full; k.showOrders = said.orders;
     // (the turret roof and the sight's own housing out of the picture as the eye gets there)
     k.near = R < 1.5 ? 0.25 + (7 - 0.25) * (1 - R / 1.5) : 0.25;
     if (f >= 1) { this.end(); return 32; }
