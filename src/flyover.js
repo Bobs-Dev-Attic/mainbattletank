@@ -7,7 +7,7 @@
 import * as THREE from 'three';
 import { groundHeight } from './terrain.js';
 import { liftClear } from './world.js';
-import { play, hasRecording, recordingLength, hushVoice } from './audio.js';
+import { play, hasRecording, hasFile, recordingLength, hushVoice } from './audio.js';
 import { narrationIds } from './narration.js';
 
 const FAR = 2200; // nothing further from the start than this is flown to
@@ -254,14 +254,15 @@ export class Flyover {
     // the narration, where it's been recorded: each sentence up for as long as it's said
     const ids = narrationIds(g.missionKey || '');
     const voiced = ids.story.length === parts.story.length;
-    const lens = voiced ? ids.story.map((id) => (hasRecording(id) ? recordingLength(id) : 0)) : [];
+    // (one still loading: as long as its words take to say, about)
+    const lens = voiced ? ids.story.map((id, i) => (hasRecording(id) ? recordingLength(id) : hasFile(id) ? 0.6 + parts.story[i].split(/\s+/).length * 0.42 : 0)) : [];
     const T = Math.min(60, Math.max(flightTime(L), OPENER + readTime(parts.story, lens) + 1.5));
     this.on = {
       w: 0, T, L, curve, lift: soft, marks, ease: easeTable(0.22, 0.4), eye, fwd: new THREE.Vector3(fx, 0, fz),
       start: new THREE.Vector3(o.x, gy(o.x, o.z) + 2, o.z), tank: new THREE.Vector3(P.x, ty + 2, P.z),
       near: 0.25, bank: 0, label: '', stop: null, title: (g.mission.name || '').toUpperCase(),
       when: parts.when.toUpperCase(), orders: parts.orders, caps: captions(parts.story, T, lens),
-      voice: voiced ? ids : null, said: -1,
+      voice: voiced ? ids : null, said: -1, owed: null, owedAt: 0,
       card: true, caption: '', full: '', showOrders: false,
     };
     return true;
@@ -324,13 +325,13 @@ export class Flyover {
     // the narrator: the place and date over the title card, then each sentence as it comes up
     if (k.voice) {
       // (step 0 the dateline, at half a second; step i the i-th sentence, as its caption comes up)
-      const due = (j) => (j === 0 ? k.w >= 0.5 : k.w >= k.caps[j - 1].t0);
-      let id = null;
-      while (k.said < k.caps.length && due(k.said + 1)) {
-        k.said++;
-        id = k.said === 0 ? (k.when ? k.voice.when : null) : k.voice.story[k.said - 1];
-      }
-      if (id && hasRecording(id)) play(id); // (only the latest, if the flight jumped on)
+      const at = (j) => (j === 0 ? 0.5 : k.caps[j - 1].t0);
+      const idOf = (j) => (j === 0 ? (k.when ? k.voice.when : null) : k.voice.story[j - 1]);
+      while (k.said < k.caps.length && k.w >= at(k.said + 1)) { k.said++; k.owed = idOf(k.said); k.owedAt = at(k.said); }
+      // said as soon as it's loaded, if that's within a second and a half (only the latest, if the
+      // flight jumped on)
+      if (k.owed && hasRecording(k.owed)) { play(k.owed); k.owed = null; }
+      else if (k.owed && (!hasFile(k.owed) || k.w > k.owedAt + 1.5)) k.owed = null;
     }
     k.card = said.card; k.caption = said.caption; k.full = said.full; k.showOrders = said.orders;
     // (the turret roof and the sight's own housing out of the picture as the eye gets there)

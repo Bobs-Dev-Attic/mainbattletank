@@ -82,7 +82,8 @@ import { hitBuilding, inFootprint, propBlocks, collapse, clearAlong, liftClear, 
 import { gunWorld, SPECS } from './vehicle.js';
 import { AIR } from './ballistics.js';
 import { bearingId, targetId, TARGET_WORDS, CHAT_TOPICS, REPLY_COUNT } from './sounds.js';
-import { play, mixLoops, mixAmbience, mixOthers, setListener, freshLoops, hasRecording, voiceRemaining, setDuck } from './audio.js';
+import { play, mixLoops, mixAmbience, mixOthers, setListener, freshLoops, hasRecording, voiceRemaining, setDuck, prefetch } from './audio.js';
+import { narrationIds } from './narration.js';
 import { settings, recordScore, markWon } from './storage.js';
 import { makeWave, stepWaves, WAVE } from './shockwave.js';
 
@@ -615,6 +616,8 @@ export class Game {
     this.avlbs.reset();
     this.egress.reset();
     this.net.reset(this.mission.callsign); // the platoon's call sign, before its tanks are named
+    // the fly-over's narration loads first of all (it's the first thing heard)
+    { const n = narrationIds(key); prefetch([n.when, ...n.story]); }
     this.mission.setup(this);
     if (this.depots.length) {
       const m0 = this.mission.marks;

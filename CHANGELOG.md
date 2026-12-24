@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.141.0
+**The fly-over is narrated.** Every mission's opening fly-over is now told by a narrator: the
+place and date over the title card, then the briefing a sentence at a time as the camera flies
+over the ground (156 lines, three takes each). The narration loads first when a mission starts,
+so it's ready before the fly-over begins. Every voice in the game now has a recording.
+
 ## 0.140.3
 **Every civilian voice is recorded.** The last eight lines, the quick replies in street
 chit-chat, are now spoken (three takes each) by men in Pashto, Dari and Russian and by women
