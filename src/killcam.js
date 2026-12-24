@@ -2,16 +2,26 @@
 // it (through their sight, the shot coming in, the last moment slowed), then the camera makes a
 // low pass round the burning wreck before the platoon's next tank takes over or the debrief comes up.
 //
-// While the tank lives, every vehicle's pose (its model's position and rotation, turret and gun)
-// and the rounds in flight are written down twenty times a second, six seconds kept. The battle
-// goes on during the replay: the models are only set back in time for the frame being drawn
-// and put back straight after, and the smoke and fire of the present are hidden.
+// The replay has controls (hud.js draws them): play and pause, rewind, back to the start, slow
+// motion, and the camera. The cameras are the killer's sight, the other enemy vehicles', our
+// platoon's other tanks', the drone (or the helicopter or the spotter plane, whatever the mission
+// has overhead; a view from high above if nothing), a chase camera on our tank, and a slow orbit.
+// Touching any of them takes the replay over: the last twenty seconds can be watched over and
+// over, and the battle waits until DONE.
+//
+// While the tank lives, every vehicle's pose (its model's position and rotation, turret and gun),
+// the rounds in flight and where the eye overhead is are written down twenty times a second,
+// twenty seconds kept. The battle goes on during the automatic replay: the models are only set
+// back in time for the frame being drawn and put back straight after, and the smoke and fire of
+// the present are hidden.
 import * as THREE from 'three';
 import { groundHeight } from './terrain.js';
 import { liftClear } from './world.js';
 
-const STEP = 1 / 20, KEEP = 6;
+const STEP = 1 / 20, KEEP = 20;
 export const REPLAY = 5, SLOW_FROM = 0.8, SLOW = 0.3, FLYBY = 5;
+export const REWIND = 3; // how fast the rewind runs back (times real time)
+const MAX_ENEMY_CAMS = 5, MAX_FRIEND_CAMS = 4;
 const NEAR_TRACK = 1700; // vehicles further than this from our tank aren't written down
 
 /** How long the replay of `span` seconds takes to watch: real time until the last SLOW_FROM
@@ -92,7 +102,8 @@ export class KillCam {
       if (!r.tracer && r.ammo.size < 20) continue;
       rounds.push({ p: { x: r.p.x, y: r.p.y, z: r.p.z }, v: { x: r.v.x, y: r.v.y, z: r.v.z }, age: r.age, big: r.big, tracer: true, tracerCol: r.tracerCol || ROCKET });
     }
-    this.frames.push({ t: g.time, us, poses: Float32Array.from(poses), rounds });
+    const eye = g.recon && g.recon.obj ? g.recon.obj.position : null;
+    this.frames.push({ t: g.time, us, poses: Float32Array.from(poses), rounds, eye: eye ? [eye.x, eye.y, eye.z] : null });
     while (this.frames.length && g.time - this.frames[0].t > KEEP) this.frames.shift();
   }
 
@@ -114,14 +125,91 @@ export class KillCam {
     const ox = killer ? killer.model.root.position.x : src ? src.x : wx + 50, oz = killer ? killer.model.root.position.z : src ? src.z : wz;
     const a = Math.atan2(wx - ox, wz - oz) + Math.PI / 2;
     this.on = { phase: 'replay', w: 0, t0, end, span: end - t0, killer, src, victim: P, wx, wz, a, look: null, then: null,
-      label: killerLabel(by, killer, src, Math.hypot(wx - ox, wz - oz)) };
+      label: killerLabel(by, killer, src, Math.hypot(wx - ox, wz - oz)),
+      first: this.frames[0].t, cams: this.cameras(killer, src, P), cam: 0, manual: false, playing: true, rate: 1, orbit: a };
     return true;
   }
 
-  /** Tapped: on to the pass, or done with it. */
-  skip() {
+  /** The cameras the replay can be watched from: [{ kind, unit?, label }], the killer's first. */
+  cameras(killer, src, P) {
+    const g = this.g, seen = new Set();
+    for (const f of this.frames) for (const u of f.us) seen.add(u);
+    const near = (u) => Math.hypot(u.model.root.position.x - P.st.x, u.model.root.position.z - P.st.z);
+    const cams = [];
+    if (killer) cams.push({ kind: 'unit', unit: killer, label: `${killer.side === 'red' ? 'ENEMY' : 'FRIENDLY'}: ${nameOf(killer)}` });
+    else if (src) cams.push({ kind: 'src', label: 'ANTI-TANK TEAM' });
+    else cams.push({ kind: 'witness', label: 'WITNESS' });
+    const red = [...seen].filter((u) => u !== killer && u.side === 'red' && near(u) < 2500).sort((a, b) => near(a) - near(b)).slice(0, MAX_ENEMY_CAMS);
+    for (const u of red) cams.push({ kind: 'unit', unit: u, label: `ENEMY: ${nameOf(u)}` });
+    const blue = [...seen].filter((u) => u !== P && u !== killer && u.side === 'blue' && (u.kind === 'abrams' || u.kind === 'ifv' || u.kind === 'humvee'))
+      .sort((a, b) => (b.kind === 'abrams') - (a.kind === 'abrams') || near(a) - near(b)).slice(0, MAX_FRIEND_CAMS);
+    for (const u of blue) cams.push({ kind: 'unit', unit: u, label: `PLATOON: ${nameOf(u)}` });
+    const over = this.frames.some((f) => f.eye);
+    const RK = { drone: 'DRONE', helo: 'HELICOPTER', plane: 'SPOTTER PLANE' };
+    cams.push({ kind: 'eye', label: over ? RK[g.recon && g.recon.kind] || 'DRONE' : 'OVERHEAD' });
+    cams.push({ kind: 'chase', label: `OUR TANK: ${nameOf(P)}` });
+    cams.push({ kind: 'orbit', label: 'ORBIT' });
+    return cams;
+  }
+
+  /** The controls (hud.js): the first touch takes the replay over from the automatic one. */
+  takeOver() {
+    const k = this.on;
+    if (!k || k.manual) return;
+    const was = k.phase === 'replay';
+    k.t = was ? this.now() : k.t0; // (from the pass round the wreck: back to the start of it)
+    k.manual = true; k.phase = 'replay'; k.playing = was; k.rate = 1; k.hit = true;
+  }
+
+  /** Play, or pause; from the end it plays from the start again. */
+  togglePlay() {
+    this.takeOver();
     const k = this.on;
     if (!k) return;
+    if (k.playing && k.rate > 0) { k.playing = false; return; }
+    if (k.t >= k.end - 0.02) k.t = k.first;
+    k.playing = true; k.rate = k.slow ? SLOW : 1;
+  }
+
+  /** Run it backwards (again to stop it). */
+  rewind() {
+    this.takeOver();
+    const k = this.on;
+    if (!k) return;
+    if (k.playing && k.rate < 0) { k.playing = false; return; }
+    k.playing = true; k.rate = -REWIND;
+  }
+
+  /** Back to the first moment on the record, playing. */
+  restart() {
+    this.takeOver();
+    const k = this.on;
+    if (!k) return;
+    k.t = k.first; k.playing = true; k.rate = k.slow ? SLOW : 1; k.hit = false;
+  }
+
+  /** Slow motion on or off. */
+  toggleSlow() {
+    this.takeOver();
+    const k = this.on;
+    if (!k) return;
+    k.slow = !k.slow;
+    if (k.rate > 0) k.rate = k.slow ? SLOW : 1;
+  }
+
+  /** The next camera (dir +1) or the one before (-1). */
+  nextCam(dir = 1) {
+    this.takeOver();
+    const k = this.on;
+    if (!k) return;
+    k.cam = (k.cam + dir + k.cams.length) % k.cams.length;
+    k.look = null;
+  }
+
+  /** Tapped: on to the pass, or done with it. (Not once the controls have it: DONE ends it.) */
+  skip() {
+    const k = this.on;
+    if (!k || k.manual) return;
     if (k.phase === 'replay') { k.phase = 'flyby'; k.w = 0; k.hit = true; } else this.stop();
   }
 
@@ -138,6 +226,15 @@ export class KillCam {
     const k = this.on;
     if (!k) return;
     k.w += dt;
+    if (k.manual) {
+      if (!k.playing) return;
+      const was = k.t;
+      k.t = Math.max(k.first, Math.min(k.end, k.t + dt * k.rate));
+      // the hit, heard again each time the replay runs into it
+      if (k.rate > 0 && was < k.end - 0.05 && k.t >= k.end - 0.05) { k.hitW = k.w; if (this.onHit) this.onHit(); }
+      if (k.t <= k.first || k.t >= k.end) k.playing = false;
+      return;
+    }
     // the moment of the hit, slowed: its sound (game.js)
     if (k.phase === 'replay' && !k.hit && k.w >= replayLength(k.span) - 0.05) { k.hit = true; if (this.onHit) this.onHit(); }
     if (k.phase === 'replay' && k.w >= replayLength(k.span) + 0.5) { k.phase = 'flyby'; k.w = 0; }
@@ -167,7 +264,7 @@ export class KillCam {
   }
 
   /** The replay's time now. */
-  now() { const k = this.on; return k.t0 + replayAt(k.w, k.span); }
+  now() { const k = this.on; return k.manual ? k.t : k.t0 + replayAt(k.w, k.span); }
 
   /** Before drawing a replay frame: everything back where it was then; the present's smoke,
    *  fire and flying pieces hidden; the rounds of then drawn. */
@@ -213,37 +310,67 @@ export class KillCam {
     this.hidden.length = 0;
   }
 
+  /** The camera during the replay, from the one picked: returns { fov, near }. */
+  replayCamera(dt) {
+    const k = this.on, cam = this.g.camera, t = this.now(), c = k.cams[k.cam];
+    const vp = this.poseOf(k.victim, t);
+    const tx = vp ? vp[0] : k.wx, tz = vp ? vp[2] : k.wz, ty = (vp ? vp[1] : groundHeight(tx, tz)) + 1.6;
+    const want = this.v2.set(tx, ty, tz);
+    let eye = null, near = 0.3, fov = 45;
+    const sight = (u, p, wide) => {
+      // through its sight: high on the turret, looking at our tank (the aim a little behind, as a
+      // gunner's hands would be)
+      eye = this.v.set(p[0], p[1] + (u.air ? -0.5 : (u.spec && u.spec.height ? u.spec.height + 0.3 : 2.6)), p[2]);
+      const d = Math.hypot(tx - p[0], tz - p[2]);
+      near = u.air ? 6 : Math.min(6, d * 0.3);
+      fov = Math.min(50, sightFov(d) * wide);
+    };
+    if (c.kind === 'unit') {
+      const p = this.poseOf(c.unit, t);
+      if (p) sight(c.unit, p, c.unit === k.killer ? 1 : 1.8);
+    } else if (c.kind === 'src' && k.src) {
+      eye = this.v.set(k.src.x, k.src.y, k.src.z);
+      fov = sightFov(Math.hypot(tx - k.src.x, tz - k.src.z));
+    } else if (c.kind === 'eye') {
+      // the drone's camera, from where it was then; or from high above, off to one side
+      const e = this.eyeAt(t);
+      eye = e ? this.v.set(e[0], e[1], e[2]) : this.v.set(tx - Math.sin(k.a) * 90, ty + 140, tz - Math.cos(k.a) * 90);
+      fov = fitFov(70, eye.distanceTo(want)); near = 2;
+    } else if (c.kind === 'chase') {
+      // behind our tank and above it, looking past it
+      const h = vp ? vp[4] : 0;
+      eye = this.v.set(tx - Math.sin(h) * 16, ty + 6, tz - Math.cos(h) * 16);
+      want.set(tx + Math.sin(h) * 30, ty, tz + Math.cos(h) * 30);
+      fov = 55;
+    }
+    if (!eye) {
+      // the orbit (and a camera with nothing on the record now): round our tank, slowly
+      if (c.kind === 'orbit' || c.kind === 'unit') k.orbit += dt * 0.25;
+      const R = c.kind === 'witness' ? 35 : 28;
+      eye = this.v.set(tx + Math.cos(k.orbit) * R, 0, tz - Math.sin(k.orbit) * R);
+      eye.y = Math.max(groundHeight(eye.x, eye.z) + 3, ty + (c.kind === 'witness' ? 3.5 : 8));
+      fov = 50;
+    }
+    liftClear(this.g.world, eye);
+    cam.position.copy(eye);
+    if (!k.look) k.look = want.clone(); else k.look.lerp(want, Math.min(1, dt * 6));
+    cam.lookAt(k.look);
+    const slow = !k.manual && k.w > replayLength(k.span) - SLOW_FROM / SLOW ? 0.8 : 1;
+    return { fov: fov * slow, near };
+  }
+
+  /** Where the eye overhead was at time t, or null. */
+  eyeAt(t) {
+    const { a, b, k } = this.at(t);
+    if (!a.eye) return null;
+    const B = b.eye || a.eye;
+    return [0, 1, 2].map((i) => a.eye[i] + (B[i] - a.eye[i]) * k);
+  }
+
   /** Place the camera: returns { fov, near }. */
   camera(dt) {
     const k = this.on, g = this.g, cam = g.camera;
-    if (k.phase === 'replay') {
-      const t = this.now();
-      const vp = this.poseOf(k.victim, t);
-      const tx = vp ? vp[0] : k.wx, tz = vp ? vp[2] : k.wz, ty = (vp ? vp[1] : groundHeight(tx, tz)) + 1.6;
-      let eye, near = 0.3;
-      if (k.killer) {
-        const p = this.poseOf(k.killer, t);
-        if (p) {
-          // through the killer's sight: high on the turret, looking at us
-          eye = this.v.set(p[0], p[1] + (k.killer.air ? -0.5 : 2.6), p[2]);
-          near = k.killer.air ? 6 : Math.min(6, Math.hypot(tx - p[0], tz - p[2]) * 0.3);
-        }
-      }
-      if (!eye && k.src) eye = this.v.set(k.src.x, k.src.y, k.src.z);
-      if (!eye) {
-        // nobody to see it from (a mine, a shell): a witness off to the side
-        eye = this.v.set(k.wx + Math.cos(k.a) * 35, 0, k.wz - Math.sin(k.a) * 35);
-        eye.y = groundHeight(eye.x, eye.z) + 5;
-      }
-      cam.position.copy(eye);
-      // the aim follows the target a little behind, as a gunner's hands would
-      const want = this.v2.set(tx, ty, tz);
-      if (!k.look) k.look = want.clone(); else k.look.lerp(want, Math.min(1, dt * 6));
-      cam.lookAt(k.look);
-      const d = cam.position.distanceTo(k.look);
-      const slow = k.w > replayLength(k.span) - SLOW_FROM / SLOW ? 0.8 : 1;
-      return { fov: (eye === this.v && (k.killer || k.src) ? sightFov(d) : 45) * slow, near };
-    }
+    if (k.phase === 'replay') return this.replayCamera(dt);
     // the pass: low over the ground, past the wreck and away
     const s = Math.min(1, k.w / FLYBY);
     const q = flybyPoint(k.wx, k.wz, k.a, s);
@@ -257,6 +384,16 @@ export class KillCam {
 }
 
 const ROCKET = new THREE.Color('#ffb060');
+
+/** A vehicle's name for the camera list: its call sign if it has one, its type if not. */
+export function nameOf(u) {
+  return String(u.name || (u.spec && u.spec.name) || u.kind || 'VEHICLE').toUpperCase();
+}
+
+/** The field of view (degrees) that fits `w` metres across at `d` metres. */
+export function fitFov(w, d) {
+  return Math.max(4, Math.min(60, (2 * Math.atan(w / 2 / Math.max(1, d)) * 180) / Math.PI));
+}
 
 /** The words under the replay: who did it and from how far. */
 export function killerLabel(by, killer, src, d) {

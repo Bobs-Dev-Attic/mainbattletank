@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.138.0
+**Replay your last moments from any angle.** When your tank is knocked out, the kill cam's
+replay now has controls along the bottom:
+- **|◀** back to the start, **◀◀** rewind, **▶ / ❚❚** play and pause, and **½×** slow motion.
+- **◀ camera ▶** to switch between views:
+  - the tank that killed you, and other enemy vehicles nearby, through their sights;
+  - your platoon's other tanks;
+  - the drone (or the helicopter or spotter plane, if the mission has one; a high view if not);
+  - a chase camera behind your own tank;
+  - a slow orbit round it.
+- The replay now covers the last 20 seconds, not 5.
+- The replay starts on its own as before. Touch any control and it's yours: the battle waits
+  while you watch, and **DONE** goes on to the next tank or the debrief.
+
 ## 0.137.0
 **Enemy tanks fight like tankers.** They move a lot more, and use the tactics real tank crews are
 taught:
