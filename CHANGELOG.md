@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.141.1
+**Cleaner narration.** Re-recorded briefing lines replace takes that were cut off or rushed:
+"The Hinds are out." (Afghanistan) has three new takes, and six more lines have new takes in
+place of a short one each.
+
 ## 0.141.0
 **The fly-over is narrated.** Every mission's opening fly-over is now told by a narrator: the
 place and date over the title card, then the briefing a sentence at a time as the camera flies
