@@ -17,6 +17,9 @@ import { traction, markLife } from './ground.js';
 import { play } from './audio.js';
 import { moraleSlack } from './climate.js';
 import { knownThreats, pickPosition, fireShare, flankPosition } from './tactics.js';
+import { angledHeading, needsTurn, boundingPhase, weaveOffset, weavePoint, defilade } from './redtactics.js';
+
+let unitSerial = 0; // (each unit's number: which half of its group it bounds with, which way it angles)
 
 const wrap = (a) => Math.atan2(Math.sin(a), Math.cos(a));
 const clamp = (v, a, b) => (v < a ? a : v > b ? b : v);
@@ -501,6 +504,17 @@ export class Unit {
     this.input.brake = false;
   }
 
+  /** Back up to (x, z) with the front kept toward where it came from (the front armour to the
+   *  enemy). Reversing, a tank steers as a car does. The distance left. */
+  reverseTo(x, z, speed = 0.5) {
+    const st = this.st, d = Math.hypot(x - st.x, z - st.z);
+    const err = wrap(Math.atan2(st.x - x, st.z - z) - st.heading);
+    this.input.throttle = Math.abs(err) < 0.6 ? -speed : -speed * 0.35;
+    this.input.steer = Math.abs(err) > 0.05 ? clamp((st.speed < -0.3 ? err : -err) * 2, -1, 1) : 0;
+    this.input.brake = false;
+    return d;
+  }
+
   /** The wingman's fighting tactics (tactics.js). True while they have the wheel. */
   tactics(dt) {
     const g = this.game, ai = this.ai;
@@ -570,16 +584,21 @@ export class Unit {
     return false;
   }
 
-  /** Enemy armour on the move with others close by: are half of them already halted to shoot? */
-  keepRolling() {
-    if (!this.route || this.routeI >= this.route.length || (this.kind !== 'enemyTank' && this.kind !== 'ifv')) return false;
-    let n = 1, halted = 0;
+  /** Bounding overwatch (redtactics.js): enemy armour in contact, with others of its kind close
+   *  by, moves by halves. 'move' while its half bounds forward, 'watch' while it halts to cover
+   *  the other; null alone, out of contact or off its route. */
+  bounding() {
+    if (!this.route || this.routeI >= this.route.length || (this.kind !== 'enemyTank' && this.kind !== 'ifv')) return null;
+    const group = [];
     for (const u of this.game.units) {
-      if (u === this || !u.alive || u.side !== this.side || (u.kind !== 'enemyTank' && u.kind !== 'ifv')) continue;
-      if (Math.hypot(u.st.x - this.st.x, u.st.z - this.st.z) > 250) continue;
-      n++; if (u.ai.halt > 0) halted++;
+      if (!u.alive || u.side !== this.side || (u.kind !== 'enemyTank' && u.kind !== 'ifv') || u.retreat || u.surrendered) continue;
+      if (u !== this && Math.hypot(u.st.x - this.st.x, u.st.z - this.st.z) > 250) continue;
+      u.ai.uid ??= unitSerial++;
+      group.push(u);
     }
-    return n >= 2 && halted >= Math.ceil(n / 2);
+    if (group.length < 2 || !group.some((u) => u.ai.target && u.ai.target.alive && !u.holdFire)) return null;
+    group.sort((a, b) => a.ai.uid - b.ai.uid);
+    return boundingPhase(group.indexOf(this) % 2, this.game.time);
   }
 
   /** Fire and manoeuvre: with three or more tanks in the platoon and an enemy vehicle holding its
@@ -618,6 +637,7 @@ export class Unit {
       this.input.throttle = -0.5; this.input.steer = this.ai.backSteer; this.input.brake = false;
       return;
     }
+    if (this.retreat || this.surrendered) this.ai.pop = null;
     // given up (enemymorale.js): stopped where they are
     if (this.surrendered) { this.input.throttle = 0; this.input.steer = 0; this.input.brake = true; return; }
     // broken off: back the way they came at speed (the gun still on us), no stopping to shoot
@@ -659,9 +679,28 @@ export class Unit {
       if (!this.ai.pos.for.alive || this.game.time > this.ai.pos.until) this.ai.pos = null;
       else { if (this.steerTo(this.ai.pos.x, this.ai.pos.z, 0.6, 4) < 5) this.ai.pos = null; return; }
     }
+    // pop-up firing (redtactics.js): back down into the fold behind, wait out the reload hidden,
+    // come up again to shoot (the target is out of sight down there, so this goes first)
+    if (this.kind === 'enemyTank' && this.ai.pop) {
+      const ai = this.ai, P = ai.pop;
+      if (!P.for.alive || this.game.time > P.until) ai.pop = null;
+      else if (P.phase === 'back') {
+        if (this.reverseTo(P.hide.x, P.hide.z) < 3 || this.game.time > P.backBy) { P.phase = 'wait'; P.waitT = Math.max(0, this.reload) + 1 + Math.random() * 2.5; }
+        return;
+      } else if (P.phase === 'wait') {
+        P.waitT -= dt;
+        this.input.throttle = 0; this.input.steer = 0; this.input.brake = true;
+        if (P.waitT <= 0) P.phase = 'up';
+        return;
+      } else {
+        if (this.steerTo(P.fire.x, P.fire.z, 0.45, 3) < 3.5) { ai.pop = null; ai.halt = 3 + Math.random() * 2; ai.shots = 0; }
+        return;
+      }
+    }
     if (this.kind === 'enemyTank' && engaging && t.st) {
       const ai = this.ai;
-      ai.tacT = (ai.tacT || 0) - dt;
+      ai.tacT = (ai.tacT || 0) - dt; ai.popCool = (ai.popCool || 0) - dt;
+      ai.uid ??= unitSerial++;
       // a badly hurt tank screens itself with one salvo of smoke and backs away behind it
       if (!ai.pos && this.hp < this.maxHp * 0.5 && !this.smoked && this.game.smoke) {
         this.smoked = true;
@@ -679,10 +718,23 @@ export class Unit {
           return;
         }
       }
-      // with company, a tank may swing wide to take the target from the flank, once
-      if (!this.flanked && (ai.shots || 0) >= 1 && ai.tacT <= 0 && this.game.units.filter((u) => u.side === 'red' && u.alive && u.kind === 'enemyTank').length >= 2 && Math.random() < 0.35) {
+      // after a shot, with a fold in the ground just behind: back down into it, and pop up again
+      if ((ai.shots || 0) >= 1 && ai.popCool <= 0 && Math.abs(this.st.speed) < 1.5) {
+        ai.popCool = 7;
+        const th = { unit: t, x: t.st.x, y: t.st.y + t.spec.height * 0.6, z: t.st.z };
+        const hide = Math.random() < 0.75 ? defilade(this, th) : null;
+        if (hide) {
+          ai.pop = { hide, fire: { x: this.st.x, z: this.st.z }, for: t, phase: 'back', backBy: this.game.time + 12, until: this.game.time + 30 };
+          ai.shots = 0; ai.halt = 0;
+          return;
+        }
+      }
+      // with company, a tank may swing wide to take the target from the flank, once; with three
+      // or more, the flankers go round both sides (a pincer)
+      const tanks = this.game.units.filter((u) => u.side === 'red' && u.alive && u.kind === 'enemyTank').length;
+      if (!this.flanked && (ai.shots || 0) >= 1 && ai.tacT <= 0 && tanks >= 2 && Math.random() < (tanks >= 3 ? 0.5 : 0.35)) {
         this.flanked = true; ai.tacT = 10;
-        const dx = this.st.x - t.st.x, dz = this.st.z - t.st.z, d = Math.hypot(dx, dz), a0 = Math.atan2(dx, dz) + (Math.random() < 0.5 ? 1 : -1) * 1.15, rr = Math.min(d, 380) * 0.9;
+        const dx = this.st.x - t.st.x, dz = this.st.z - t.st.z, d = Math.hypot(dx, dz), a0 = Math.atan2(dx, dz) + (ai.uid % 2 ? 1 : -1) * 1.15, rr = Math.min(d, 380) * 0.9;
         const fx = t.st.x + Math.sin(a0) * rr, fz = t.st.z + Math.cos(a0) * rr;
         if (d > 90 && !this.blockedAt(fx, fz, this.spec.width * 0.6) && !this.blockedAt((fx + this.st.x) / 2, (fz + this.st.z) / 2, this.spec.width * 0.6)) {
           ai.pos = { x: fx, z: fz, for: t, until: this.game.time + 20 }; ai.shots = 0; ai.halt = 0;
@@ -698,20 +750,35 @@ export class Unit {
       }
     } else this.ai.pos = null;
     // the enemy: drive the route; tanks and fighting vehicles halt to shoot
-    // fire and movement: a group of armour on the attack never stops all at once. With half of it
-    // halted to shoot, the rest keep rolling and fire on the move (rougher, but the attack goes on)
-    if (engaging && (this.kind !== 'truck' || this.variant === 'spg9') && this.ai.fireDelay < 1.5 && !this.ai.halt && !this.keepRolling()) {
+    // bounding overwatch: a group of armour in contact never stops all at once. One half bounds
+    // forward, firing on the move, while the other halts and covers it; then they swap
+    const bound = this.bounding();
+    if (bound === 'watch' && !this.ai.halt) this.ai.halt = 1;
+    else if (engaging && bound !== 'move' && (this.kind !== 'truck' || this.variant === 'spg9') && this.ai.fireDelay < 1.5 && !this.ai.halt) {
       this.ai.halt = 3 + Math.random() * 3;
     }
     if (this.ai.halt > 0) {
       this.ai.halt -= dt;
+      // halted to shoot, a tank angles its hull to the target: a round meets the front at a slant
+      if (this.kind === 'enemyTank' && engaging && t.st) {
+        this.ai.uid ??= unitSerial++;
+        const want = angledHeading(Math.atan2(t.st.x - this.st.x, t.st.z - this.st.z), this.ai.uid % 2 ? 1 : -1);
+        if (needsTurn(this.st.heading, want)) { this.face(want); return; }
+      }
       this.input.throttle = 0; this.input.steer = 0; this.input.brake = true;
       return;
     }
     if (this.route && this.routeI < this.route.length) {
-      const w = this.route[this.routeI];
-      const d = this.steerTo(w.x, w.z, w.speed ?? 0.55, 10);
-      if (d < 14) this.routeI++;
+      const w = this.route[this.routeI], st = this.st;
+      // on the move in a fight (or just hit), armour weaves: the gunner's lead is never right
+      let gx = w.x, gz = w.z;
+      if ((this.kind === 'enemyTank' || this.kind === 'ifv') && (engaging || this.game.time - (this.hitT ?? -99) < 8)) {
+        this.ai.uid ??= unitSerial++;
+        const q = weavePoint(st.x, st.z, w.x, w.z, weaveOffset(this.game.time, this.ai.uid * 1.7));
+        gx = q.x; gz = q.z;
+      }
+      this.steerTo(gx, gz, w.speed ?? 0.55, 10);
+      if (Math.hypot(w.x - st.x, w.z - st.z) < 14) this.routeI++;
     } else { this.input.throttle = 0; this.input.steer = 0; this.input.brake = true; }
   }
 
