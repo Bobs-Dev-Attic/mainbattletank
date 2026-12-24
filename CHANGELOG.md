@@ -1,5 +1,23 @@
 # Changelog
 
+## 0.137.0
+**Enemy tanks fight like tankers.** They move a lot more, and use the tactics real tank crews are
+taught:
+- **Bounding overwatch:** a group of enemy armour in contact moves in two halves. One half
+  rolls forward, firing on the move, while the other halts and covers it. Then they swap.
+- **Pop-up firing:** after a shot, a tank with a dip in the ground behind it backs down into
+  it, front still toward you. It reloads out of sight and comes up again to fire, so your
+  return round finds nothing there.
+- **Angled armour:** halted to shoot, a tank turns its hull off the line to you, so your round
+  meets its front armour at a slant.
+- **Weaving:** on the move under fire, or just after being hit, enemy armour zig-zags to throw
+  off your lead.
+- **Pincers:** with three or more tanks, the flankers swing round both sides of you, not just
+  one.
+
+They still shoot and scoot, swing wide for your flank, and pop smoke to back away when badly
+hurt, as before.
+
 ## 0.136.4
 **For the sound makers:** the sheet of voice lines still to record
 (`docs/placeholder-voices.csv`) now has a Prompt column with the whole prompt for each line,

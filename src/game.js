@@ -1408,6 +1408,7 @@ export class Game {
     if (u.side === 'blue' && u !== this.player) dmg *= 0.7;
     u.hp -= dmg;
     if (by) u.lastHitBy = by;
+    if (dmg > 2) u.hitT = this.time;
     // a wingman hit but still going says so
     if (u.side === 'blue' && u !== this.player && u.kind === 'abrams' && u.hp > 0 && dmg > 2 && this.time - (u.hitSaid ?? -99) > 40) { u.hitSaid = this.time; this.net.wing(u, 'damaged', { drop: true }); }
     if (by === this.player) this.hits++;
