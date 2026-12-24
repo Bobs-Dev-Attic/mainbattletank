@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.138.1
+**The replay sees further.** The kill cam now records every vehicle within 3 km of your tank
+(it was about 1.7 km). A long-range kill can be replayed from the shooter's sight, and enemies
+further out have cameras of their own.
+
 ## 0.138.0
 **Replay your last moments from any angle.** When your tank is knocked out, the kill cam's
 replay now has controls along the bottom:
