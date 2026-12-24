@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.141.3
+**Narration, the best takes.** Three briefing lines now use only their cleanest takes:
+"A flare shows the street", the mine-belt line in Southern Ukraine, and the Bosnia convoy's
+"Two of our armed Humvees go with it". Takes that were cut off or mumbled are gone.
+
 ## 0.141.2
 **Narration tidied.** Six re-recorded briefing lines now use only their new takes; the older
 ones are gone.
