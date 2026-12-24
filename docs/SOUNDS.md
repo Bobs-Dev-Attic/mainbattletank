@@ -564,18 +564,18 @@ is still what plays for the old use, but the new weapon only sounds like it unti
 | `vo_bearing_010` | 0.75.1 | nothing (silent, the words show on screen) | ✅ recorded |
 | `vo_bearing_005` | 0.75.1 | nothing (silent, the words show on screen) | ✅ recorded |
 | `vo_bearing_000` | 0.75.1 | nothing (silent, the words show on screen) | ✅ recorded |
-| `civ_reply_d_f_ru` | 0.129.0 | nothing (silent, the words show on screen) | needs a recording |
-| `civ_reply_d_f_prs` | 0.127.0 | nothing (silent, the words show on screen) | needs a recording |
-| `civ_reply_d_f_ps` | 0.127.0 | nothing (silent, the words show on screen) | needs a recording |
-| `civ_reply_d_f_pl` | 0.127.0 | nothing (silent, the words show on screen) | needs a recording |
-| `civ_reply_d_f_uk` | 0.106.0 | nothing (silent, the words show on screen) | needs a recording |
+| `civ_reply_d_f_ru` | 0.129.0 | nothing (silent, the words show on screen) | ✅ recorded |
+| `civ_reply_d_f_prs` | 0.127.0 | nothing (silent, the words show on screen) | ✅ recorded |
+| `civ_reply_d_f_ps` | 0.127.0 | nothing (silent, the words show on screen) | ✅ recorded |
+| `civ_reply_d_f_pl` | 0.127.0 | nothing (silent, the words show on screen) | ✅ recorded |
+| `civ_reply_d_f_uk` | 0.106.0 | nothing (silent, the words show on screen) | ✅ recorded |
 | `civ_reply_d_f_ar` | 0.81.0 | nothing (silent, the words show on screen) | ✅ recorded |
 | `civ_reply_d_f_sq` | 0.81.0 | nothing (silent, the words show on screen) | ✅ recorded |
 | `civ_reply_d_f_bs` | 0.81.0 | nothing (silent, the words show on screen) | ✅ recorded |
 | `civ_reply_d_f_so` | 0.81.0 | nothing (silent, the words show on screen) | ✅ recorded |
-| `civ_reply_d_m_ru` | 0.129.0 | nothing (silent, the words show on screen) | needs a recording |
-| `civ_reply_d_m_prs` | 0.127.0 | nothing (silent, the words show on screen) | needs a recording |
-| `civ_reply_d_m_ps` | 0.127.0 | nothing (silent, the words show on screen) | needs a recording |
+| `civ_reply_d_m_ru` | 0.129.0 | nothing (silent, the words show on screen) | ✅ recorded |
+| `civ_reply_d_m_prs` | 0.127.0 | nothing (silent, the words show on screen) | ✅ recorded |
+| `civ_reply_d_m_ps` | 0.127.0 | nothing (silent, the words show on screen) | ✅ recorded |
 | `civ_reply_d_m_pl` | 0.127.0 | nothing (silent, the words show on screen) | ✅ recorded |
 | `civ_reply_d_m_uk` | 0.106.0 | nothing (silent, the words show on screen) | ✅ recorded |
 | `civ_reply_d_m_ar` | 0.81.0 | nothing (silent, the words show on screen) | ✅ recorded |
@@ -2185,18 +2185,18 @@ is still what plays for the old use, but the new weapon only sounds like it unti
 | `civ_reply_d_m_ar` | voice | 1.2 s | ✅ civ_reply_d_m_ar_01.mp3, civ_reply_d_m_ar_02.mp3, civ_reply_d_m_ar_03.mp3, civ_reply_d_m_ar_04.mp3, civ_reply_d_m_ar_05.mp3 | man answering a neighbour in conversation, amazed, “no way!”, speaking Iraqi Arabic: "La, walla?", outdoors, a city street |
 | `civ_reply_d_m_uk` | voice | 1.2 s | ✅ civ_reply_d_m_uk_01.mp3, civ_reply_d_m_uk_02.mp3, civ_reply_d_m_uk_03.mp3 | man answering a neighbour in conversation, amazed, “no way!”, speaking Ukrainian: "Та ну! Не може бути!", outdoors, a city street |
 | `civ_reply_d_m_pl` | voice | 1.2 s | ✅ civ_reply_d_m_pl_01.mp3, civ_reply_d_m_pl_02.mp3, civ_reply_d_m_pl_03.mp3 | man answering a neighbour in conversation, amazed, “no way!”, speaking Polish: "Nie gadaj! Niemożliwe!", outdoors, a city street |
-| `civ_reply_d_m_ps` | voice | 1.2 s | placeholder | man answering a neighbour in conversation, amazed, “no way!”, speaking Afghan Pashto: "Na! Rishtiya?", outdoors, a city street |
-| `civ_reply_d_m_prs` | voice | 1.2 s | placeholder | man answering a neighbour in conversation, amazed, “no way!”, speaking Afghan Dari: "Na baba! Rasti?", outdoors, a city street |
-| `civ_reply_d_m_ru` | voice | 1.2 s | placeholder | man answering a neighbour in conversation, amazed, “no way!”, speaking Russian (as spoken in eastern Ukraine): "Да ну! Не может быть!", outdoors, a city street |
+| `civ_reply_d_m_ps` | voice | 1.2 s | ✅ civ_reply_d_m_ps_01.mp3, civ_reply_d_m_ps_02.mp3, civ_reply_d_m_ps_03.mp3 | man answering a neighbour in conversation, amazed, “no way!”, speaking Afghan Pashto: "Na! Rishtiya?", outdoors, a city street |
+| `civ_reply_d_m_prs` | voice | 1.2 s | ✅ civ_reply_d_m_prs_01.mp3, civ_reply_d_m_prs_02.mp3, civ_reply_d_m_prs_03.mp3 | man answering a neighbour in conversation, amazed, “no way!”, speaking Afghan Dari: "Na baba! Rasti?", outdoors, a city street |
+| `civ_reply_d_m_ru` | voice | 1.2 s | ✅ civ_reply_d_m_ru_01.mp3, civ_reply_d_m_ru_02.mp3, civ_reply_d_m_ru_03.mp3 | man answering a neighbour in conversation, amazed, “no way!”, speaking Russian (as spoken in eastern Ukraine): "Да ну! Не может быть!", outdoors, a city street |
 | `civ_reply_d_f_so` | voice | 1.2 s | ✅ civ_reply_d_f_so_01.mp3, civ_reply_d_f_so_02.mp3, civ_reply_d_f_so_03.mp3, civ_reply_d_f_so_04.mp3, civ_reply_d_f_so_05.mp3 | woman answering a neighbour in conversation, amazed, “no way!”, speaking Somali: "Maya! Ha i sheegin!", outdoors, a city street |
 | `civ_reply_d_f_bs` | voice | 1.2 s | ✅ civ_reply_d_f_bs_01.mp3, civ_reply_d_f_bs_02.mp3, civ_reply_d_f_bs_03.mp3 | woman answering a neighbour in conversation, amazed, “no way!”, speaking Bosnian: "Ma, nemoj!", outdoors, a city street |
 | `civ_reply_d_f_sq` | voice | 1.2 s | ✅ civ_reply_d_f_sq_01.mp3, civ_reply_d_f_sq_02.mp3, civ_reply_d_f_sq_03.mp3 | woman answering a neighbour in conversation, amazed, “no way!”, speaking Albanian: "Mos e thuaj!", outdoors, a city street |
 | `civ_reply_d_f_ar` | voice | 1.2 s | ✅ civ_reply_d_f_ar_01.mp3, civ_reply_d_f_ar_02.mp3, civ_reply_d_f_ar_03.mp3 | woman answering a neighbour in conversation, amazed, “no way!”, speaking Iraqi Arabic: "La, walla?", outdoors, a city street |
-| `civ_reply_d_f_uk` | voice | 1.2 s | placeholder | woman answering a neighbour in conversation, amazed, “no way!”, speaking Ukrainian: "Та ну! Не може бути!", outdoors, a city street |
-| `civ_reply_d_f_pl` | voice | 1.2 s | placeholder | woman answering a neighbour in conversation, amazed, “no way!”, speaking Polish: "Nie gadaj! Niemożliwe!", outdoors, a city street |
-| `civ_reply_d_f_ps` | voice | 1.2 s | placeholder | woman answering a neighbour in conversation, amazed, “no way!”, speaking Afghan Pashto: "Na! Rishtiya?", outdoors, a city street |
-| `civ_reply_d_f_prs` | voice | 1.2 s | placeholder | woman answering a neighbour in conversation, amazed, “no way!”, speaking Afghan Dari: "Na baba! Rasti?", outdoors, a city street |
-| `civ_reply_d_f_ru` | voice | 1.2 s | placeholder | woman answering a neighbour in conversation, amazed, “no way!”, speaking Russian (as spoken in eastern Ukraine): "Да ну! Не может быть!", outdoors, a city street |
+| `civ_reply_d_f_uk` | voice | 1.2 s | ✅ civ_reply_d_f_uk_01.mp3, civ_reply_d_f_uk_02.mp3, civ_reply_d_f_uk_03.mp3 | woman answering a neighbour in conversation, amazed, “no way!”, speaking Ukrainian: "Та ну! Не може бути!", outdoors, a city street |
+| `civ_reply_d_f_pl` | voice | 1.2 s | ✅ civ_reply_d_f_pl_01.mp3, civ_reply_d_f_pl_02.mp3, civ_reply_d_f_pl_03.mp3 | woman answering a neighbour in conversation, amazed, “no way!”, speaking Polish: "Nie gadaj! Niemożliwe!", outdoors, a city street |
+| `civ_reply_d_f_ps` | voice | 1.2 s | ✅ civ_reply_d_f_ps_01.mp3, civ_reply_d_f_ps_02.mp3, civ_reply_d_f_ps_03.mp3 | woman answering a neighbour in conversation, amazed, “no way!”, speaking Afghan Pashto: "Na! Rishtiya?", outdoors, a city street |
+| `civ_reply_d_f_prs` | voice | 1.2 s | ✅ civ_reply_d_f_prs_01.mp3, civ_reply_d_f_prs_02.mp3, civ_reply_d_f_prs_03.mp3 | woman answering a neighbour in conversation, amazed, “no way!”, speaking Afghan Dari: "Na baba! Rasti?", outdoors, a city street |
+| `civ_reply_d_f_ru` | voice | 1.2 s | ✅ civ_reply_d_f_ru_01.mp3, civ_reply_d_f_ru_02.mp3, civ_reply_d_f_ru_03.mp3 | woman answering a neighbour in conversation, amazed, “no way!”, speaking Russian (as spoken in eastern Ukraine): "Да ну! Не может быть!", outdoors, a city street |
 | `vo_bearing_000` | voice | 1.8 s | ✅ vo_bearing_000_01.mp3, vo_bearing_000_02.mp3, vo_bearing_000_03.mp3 | male US Army tank commander over intercom, urgent and clipped: "Bearing zero-zero-zero!" (said straight after the target word, e.g. "Hind!", or "Contact front!": which way the enemy fire came from, in degrees; the same voice as the target words) |
 | `vo_bearing_005` | voice | 1.8 s | ✅ vo_bearing_005_01.mp3, vo_bearing_005_02.mp3, vo_bearing_005_03.mp3 | male US Army tank commander over intercom, urgent and clipped: "Bearing zero-zero-five!" (said straight after the target word, e.g. "Hind!", or "Contact front!": which way the enemy fire came from, in degrees; the same voice as the target words) |
 | `vo_bearing_010` | voice | 1.8 s | ✅ vo_bearing_010_01.mp3, vo_bearing_010_02.mp3, vo_bearing_010_03.mp3 | male US Army tank commander over intercom, urgent and clipped: "Bearing zero-one-zero!" (said straight after the target word, e.g. "Hind!", or "Contact front!": which way the enemy fire came from, in degrees; the same voice as the target words) |

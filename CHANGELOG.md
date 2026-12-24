@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.140.3
+**Every civilian voice is recorded.** The last eight lines, the quick replies in street
+chit-chat, are now spoken (three takes each) by men in Pashto, Dari and Russian and by women
+in Ukrainian, Polish, Pashto, Dari and Russian. Only the fly-over narration is still waiting
+for its recordings.
+
 ## 0.140.2
 **The driver speaks up.** When he steers round something in your way, the driver now says
 "Going round it" over the intercom in his own voice (five takes), instead of only showing it as
