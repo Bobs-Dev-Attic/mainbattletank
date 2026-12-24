@@ -34,24 +34,24 @@ is still what plays for the old use, but the new weapon only sounds like it unti
 
 | id | since | stood in for | status |
 | --- | --- | --- | --- |
-| `vo_drv_stop_train` | 0.135.2 | nothing (silent, the words show on screen) | needs a recording |
-| `vo_drv_stop_animal` | 0.135.2 | nothing (silent, the words show on screen) | needs a recording |
-| `vo_drv_stop_troops` | 0.135.2 | nothing (silent, the words show on screen) | needs a recording |
-| `vo_drv_stop_lamp` | 0.135.2 | nothing (silent, the words show on screen) | needs a recording |
-| `vo_drv_stop_people` | 0.135.1 | nothing (silent, the words show on screen) | needs a recording |
-| `vo_drv_stop_wreck` | 0.135.1 | nothing (silent, the words show on screen) | needs a recording |
-| `vo_drv_stop_vehicle` | 0.135.1 | nothing (silent, the words show on screen) | needs a recording |
-| `vo_drv_stop_mines` | 0.135.1 | nothing (silent, the words show on screen) | needs a recording |
-| `vo_drv_stop_drop` | 0.135.1 | nothing (silent, the words show on screen) | needs a recording |
-| `vo_drv_stop_deep` | 0.135.1 | nothing (silent, the words show on screen) | needs a recording |
-| `vo_drv_stop_pole` | 0.135.1 | nothing (silent, the words show on screen) | needs a recording |
-| `vo_drv_stop_rock` | 0.135.1 | nothing (silent, the words show on screen) | needs a recording |
-| `vo_drv_stop_barrier` | 0.135.1 | nothing (silent, the words show on screen) | needs a recording |
-| `vo_drv_stop_wall` | 0.135.1 | nothing (silent, the words show on screen) | needs a recording |
-| `vo_drv_stop_building` | 0.135.1 | nothing (silent, the words show on screen) | needs a recording |
-| `vo_hz_train` | 0.135.2 | nothing (silent, the words show on screen) | needs a recording |
-| `vo_hz_animal` | 0.135.2 | nothing (silent, the words show on screen) | needs a recording |
-| `vo_hz_troops` | 0.135.2 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_drv_stop_train` | 0.135.2 | nothing (silent, the words show on screen) | ✅ recorded |
+| `vo_drv_stop_animal` | 0.135.2 | nothing (silent, the words show on screen) | ✅ recorded |
+| `vo_drv_stop_troops` | 0.135.2 | nothing (silent, the words show on screen) | ✅ recorded |
+| `vo_drv_stop_lamp` | 0.135.2 | nothing (silent, the words show on screen) | ✅ recorded |
+| `vo_drv_stop_people` | 0.135.1 | nothing (silent, the words show on screen) | ✅ recorded |
+| `vo_drv_stop_wreck` | 0.135.1 | nothing (silent, the words show on screen) | ✅ recorded |
+| `vo_drv_stop_vehicle` | 0.135.1 | nothing (silent, the words show on screen) | ✅ recorded |
+| `vo_drv_stop_mines` | 0.135.1 | nothing (silent, the words show on screen) | ✅ recorded |
+| `vo_drv_stop_drop` | 0.135.1 | nothing (silent, the words show on screen) | ✅ recorded |
+| `vo_drv_stop_deep` | 0.135.1 | nothing (silent, the words show on screen) | ✅ recorded |
+| `vo_drv_stop_pole` | 0.135.1 | nothing (silent, the words show on screen) | ✅ recorded |
+| `vo_drv_stop_rock` | 0.135.1 | nothing (silent, the words show on screen) | ✅ recorded |
+| `vo_drv_stop_barrier` | 0.135.1 | nothing (silent, the words show on screen) | ✅ recorded |
+| `vo_drv_stop_wall` | 0.135.1 | nothing (silent, the words show on screen) | ✅ recorded |
+| `vo_drv_stop_building` | 0.135.1 | nothing (silent, the words show on screen) | ✅ recorded |
+| `vo_hz_train` | 0.135.2 | nothing (silent, the words show on screen) | ✅ recorded |
+| `vo_hz_animal` | 0.135.2 | nothing (silent, the words show on screen) | ✅ recorded |
+| `vo_hz_troops` | 0.135.2 | nothing (silent, the words show on screen) | ✅ recorded |
 | `vo_hz_people` | 0.80.0 | nothing (silent, the words show on screen) | ✅ recorded |
 | `vo_hz_wreck` | 0.80.0 | nothing (silent, the words show on screen) | ✅ recorded |
 | `vo_hz_vehicle` | 0.80.0 | nothing (silent, the words show on screen) | ✅ recorded |
@@ -63,8 +63,8 @@ is still what plays for the old use, but the new weapon only sounds like it unti
 | `vo_hz_ice` | 0.80.0 | nothing (silent, the words show on screen) | ✅ recorded |
 | `vo_hz_ford` | 0.80.0 | nothing (silent, the words show on screen) | ✅ recorded |
 | `vo_hz_deep` | 0.80.0 | nothing (silent, the words show on screen) | ✅ recorded |
-| `vo_hz_lamp` | 0.135.2 | nothing (silent, the words show on screen) | needs a recording |
-| `vo_hz_pole` | 0.135.1 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_hz_lamp` | 0.135.2 | nothing (silent, the words show on screen) | ✅ recorded |
+| `vo_hz_pole` | 0.135.1 | nothing (silent, the words show on screen) | ✅ recorded |
 | `vo_hz_rock` | 0.80.0 | nothing (silent, the words show on screen) | ✅ recorded |
 | `vo_hz_barrier` | 0.80.0 | nothing (silent, the words show on screen) | ✅ recorded |
 | `vo_hz_wall` | 0.80.0 | nothing (silent, the words show on screen) | ✅ recorded |
@@ -2384,8 +2384,8 @@ is still what plays for the old use, but the new weapon only sounds like it unti
 | `vo_hz_wall` | voice | 2 s | ✅ vo_hz_wall_01.mp3, vo_hz_wall_02.mp3, vo_hz_wall_03.mp3, vo_hz_wall_04.mp3, vo_hz_wall_05.mp3 | male US Army tank commander over intercom, sharp warning, warning the driver of an obstacle: "Wall ahead! Go round it!" |
 | `vo_hz_barrier` | voice | 2 s | ✅ vo_hz_barrier_01.mp3, vo_hz_barrier_02.mp3, vo_hz_barrier_03.mp3, vo_hz_barrier_04.mp3, vo_hz_barrier_05.mp3 | male US Army tank commander over intercom, urgent, warning the driver of an obstacle: "Tank barrier ahead! Find the gap!" |
 | `vo_hz_rock` | voice | 2 s | ✅ vo_hz_rock_01.mp3, vo_hz_rock_02.mp3, vo_hz_rock_03.mp3, vo_hz_rock_04.mp3, vo_hz_rock_05.mp3 | male US Army tank commander over intercom, quick warning, warning the driver of an obstacle: "Boulder ahead, watch it!" |
-| `vo_hz_pole` | voice | 2 s | placeholder | male US Army tank commander over intercom, quick warning, warning the driver of an obstacle: "Telephone pole ahead! Mind the wires!" |
-| `vo_hz_lamp` | voice | 2 s | placeholder | male US Army tank commander over intercom, quick warning, warning the driver of an obstacle: "Street light ahead, mind it!" |
+| `vo_hz_pole` | voice | 2 s | ✅ vo_hz_pole_01.mp3, vo_hz_pole_02.mp3, vo_hz_pole_03.mp3, vo_hz_pole_04.mp3, vo_hz_pole_05.mp3 | male US Army tank commander over intercom, quick warning, warning the driver of an obstacle: "Telephone pole ahead! Mind the wires!" |
+| `vo_hz_lamp` | voice | 2 s | ✅ vo_hz_lamp_01.mp3, vo_hz_lamp_02.mp3, vo_hz_lamp_03.mp3, vo_hz_lamp_04.mp3, vo_hz_lamp_05.mp3 | male US Army tank commander over intercom, quick warning, warning the driver of an obstacle: "Street light ahead, mind it!" |
 | `vo_hz_deep` | voice | 2 s | ✅ vo_hz_deep_01.mp3, vo_hz_deep_02.mp3, vo_hz_deep_03.mp3, vo_hz_deep_04.mp3, vo_hz_deep_05.mp3 | male US Army tank commander over intercom, urgent, alarmed, warning the driver of an obstacle: "Deep water ahead! We can't ford that!" |
 | `vo_hz_ford` | voice | 2 s | ✅ vo_hz_ford_01.mp3, vo_hz_ford_02.mp3, vo_hz_ford_03.mp3, vo_hz_ford_04.mp3, vo_hz_ford_05.mp3 | male US Army tank commander over intercom, calm, steady, warning the driver of an obstacle: "Water ahead, take it slow." |
 | `vo_hz_ice` | voice | 2 s | ✅ vo_hz_ice_01.mp3, vo_hz_ice_02.mp3, vo_hz_ice_03.mp3, vo_hz_ice_04.mp3, vo_hz_ice_05.mp3 | male US Army tank commander over intercom, worried, urgent, warning the driver of an obstacle: "Ice ahead! It may not hold us!" |
@@ -2397,21 +2397,21 @@ is still what plays for the old use, but the new weapon only sounds like it unti
 | `vo_hz_vehicle` | voice | 2 s | ✅ vo_hz_vehicle_01.mp3, vo_hz_vehicle_02.mp3, vo_hz_vehicle_03.mp3, vo_hz_vehicle_04.mp3, vo_hz_vehicle_05.mp3 | male US Army tank commander over intercom, quick warning, warning the driver of an obstacle: "Vehicle ahead, watch it!" |
 | `vo_hz_wreck` | voice | 2 s | ✅ vo_hz_wreck_01.mp3, vo_hz_wreck_02.mp3, vo_hz_wreck_03.mp3, vo_hz_wreck_04.mp3, vo_hz_wreck_05.mp3 | male US Army tank commander over intercom, firm, warning the driver of an obstacle: "Wreck ahead, go round!" |
 | `vo_hz_people` | voice | 2 s | ✅ vo_hz_people_01.mp3, vo_hz_people_02.mp3, vo_hz_people_03.mp3, vo_hz_people_04.mp3, vo_hz_people_05.mp3 | male US Army tank commander over intercom, urgent, alarmed, warning the driver of an obstacle: "Civilians ahead! Watch the people!" |
-| `vo_hz_troops` | voice | 2 s | placeholder | male US Army tank commander over intercom, urgent, warning the driver of an obstacle: "Our troops ahead! Watch them!" |
-| `vo_hz_animal` | voice | 2 s | placeholder | male US Army tank commander over intercom, quick warning, warning the driver of an obstacle: "Animals ahead, watch them!" |
-| `vo_hz_train` | voice | 2 s | placeholder | male US Army tank commander over intercom, shouting, alarmed, warning the driver of an obstacle: "Train coming! Hold short of the line!" |
-| `vo_drv_stop_building` | voice | 3 s | placeholder | male US Army tank driver over intercom, firm, stopping the tank because there is no way round an obstacle: "Building's in the way and there's no way round. Stopping." |
-| `vo_drv_stop_wall` | voice | 3 s | placeholder | male US Army tank driver over intercom, firm, stopping the tank because there is no way round an obstacle: "Wall all the way across, I can't get round it. Stopping." |
-| `vo_drv_stop_barrier` | voice | 3 s | placeholder | male US Army tank driver over intercom, firm, frustrated, stopping the tank because there is no way round an obstacle: "Barriers right across, no gap. Stopping." |
-| `vo_drv_stop_rock` | voice | 3 s | placeholder | male US Army tank driver over intercom, firm, stopping the tank because there is no way round an obstacle: "Boulders everywhere, no way through. Stopping." |
-| `vo_drv_stop_pole` | voice | 3 s | placeholder | male US Army tank driver over intercom, firm, stopping the tank because there is no way round an obstacle: "Poles and wires all round, I can't get past. Stopping." |
-| `vo_drv_stop_deep` | voice | 3 s | placeholder | male US Army tank driver over intercom, firm, careful, stopping the tank because there is no way round an obstacle: "Water's too deep and there's no way round. Stopping." |
-| `vo_drv_stop_drop` | voice | 3 s | placeholder | male US Army tank driver over intercom, urgent, stopping the tank because there is no way round an obstacle: "There's a drop ahead, no way down. Stopping." |
-| `vo_drv_stop_mines` | voice | 3 s | placeholder | male US Army tank driver over intercom, urgent, alarmed, stopping the tank because there is no way round an obstacle: "Mines ahead, I'm not driving into that. Stopping." |
-| `vo_drv_stop_vehicle` | voice | 3 s | placeholder | male US Army tank driver over intercom, firm, stopping the tank because there is no way round an obstacle: "Vehicles blocking the way. Stopping." |
-| `vo_drv_stop_wreck` | voice | 3 s | placeholder | male US Army tank driver over intercom, firm, stopping the tank because there is no way round an obstacle: "Wreck's blocking us, can't get past. Stopping." |
-| `vo_drv_stop_people` | voice | 3 s | placeholder | male US Army tank driver over intercom, urgent, firm, stopping the tank because there is no way round an obstacle: "People in the way, I'm not running them down. Stopping." |
-| `vo_drv_stop_lamp` | voice | 3 s | placeholder | male US Army tank driver over intercom, firm, stopping the tank because there is no way round an obstacle: "Street lights all along, no way past. Stopping." |
-| `vo_drv_stop_troops` | voice | 3 s | placeholder | male US Army tank driver over intercom, firm, stopping the tank because there is no way round an obstacle: "Our own guys in the way. Stopping." |
-| `vo_drv_stop_animal` | voice | 3 s | placeholder | male US Army tank driver over intercom, firm, patient, stopping the tank because there is no way round an obstacle: "Animals all over, I can't get round them. Stopping." |
-| `vo_drv_stop_train` | voice | 3 s | placeholder | male US Army tank driver over intercom, firm, alert, stopping the tank because there is no way round an obstacle: "Train coming through. Holding short of the line." |
+| `vo_hz_troops` | voice | 2 s | ✅ vo_hz_troops_01.mp3, vo_hz_troops_02.mp3, vo_hz_troops_03.mp3, vo_hz_troops_04.mp3, vo_hz_troops_05.mp3 | male US Army tank commander over intercom, urgent, warning the driver of an obstacle: "Our troops ahead! Watch them!" |
+| `vo_hz_animal` | voice | 2 s | ✅ vo_hz_animal_01.mp3, vo_hz_animal_02.mp3, vo_hz_animal_03.mp3, vo_hz_animal_04.mp3, vo_hz_animal_05.mp3 | male US Army tank commander over intercom, quick warning, warning the driver of an obstacle: "Animals ahead, watch them!" |
+| `vo_hz_train` | voice | 2 s | ✅ vo_hz_train_01.mp3, vo_hz_train_02.mp3, vo_hz_train_03.mp3, vo_hz_train_04.mp3, vo_hz_train_05.mp3 | male US Army tank commander over intercom, shouting, alarmed, warning the driver of an obstacle: "Train coming! Hold short of the line!" |
+| `vo_drv_stop_building` | voice | 3 s | ✅ vo_drv_stop_building_01.mp3, vo_drv_stop_building_02.mp3, vo_drv_stop_building_03.mp3, vo_drv_stop_building_04.mp3, vo_drv_stop_building_05.mp3 | male US Army tank driver over intercom, firm, stopping the tank because there is no way round an obstacle: "Building's in the way and there's no way round. Stopping." |
+| `vo_drv_stop_wall` | voice | 3 s | ✅ vo_drv_stop_wall_01.mp3, vo_drv_stop_wall_02.mp3, vo_drv_stop_wall_03.mp3, vo_drv_stop_wall_04.mp3, vo_drv_stop_wall_05.mp3 | male US Army tank driver over intercom, firm, stopping the tank because there is no way round an obstacle: "Wall all the way across, I can't get round it. Stopping." |
+| `vo_drv_stop_barrier` | voice | 3 s | ✅ vo_drv_stop_barrier_01.mp3, vo_drv_stop_barrier_02.mp3, vo_drv_stop_barrier_03.mp3, vo_drv_stop_barrier_04.mp3, vo_drv_stop_barrier_05.mp3 | male US Army tank driver over intercom, firm, frustrated, stopping the tank because there is no way round an obstacle: "Barriers right across, no gap. Stopping." |
+| `vo_drv_stop_rock` | voice | 3 s | ✅ vo_drv_stop_rock_01.mp3, vo_drv_stop_rock_02.mp3, vo_drv_stop_rock_03.mp3, vo_drv_stop_rock_04.mp3, vo_drv_stop_rock_05.mp3 | male US Army tank driver over intercom, firm, stopping the tank because there is no way round an obstacle: "Boulders everywhere, no way through. Stopping." |
+| `vo_drv_stop_pole` | voice | 3 s | ✅ vo_drv_stop_pole_01.mp3, vo_drv_stop_pole_02.mp3, vo_drv_stop_pole_03.mp3, vo_drv_stop_pole_04.mp3, vo_drv_stop_pole_05.mp3 | male US Army tank driver over intercom, firm, stopping the tank because there is no way round an obstacle: "Poles and wires all round, I can't get past. Stopping." |
+| `vo_drv_stop_deep` | voice | 3 s | ✅ vo_drv_stop_deep_01.mp3, vo_drv_stop_deep_02.mp3, vo_drv_stop_deep_03.mp3, vo_drv_stop_deep_04.mp3, vo_drv_stop_deep_05.mp3 | male US Army tank driver over intercom, firm, careful, stopping the tank because there is no way round an obstacle: "Water's too deep and there's no way round. Stopping." |
+| `vo_drv_stop_drop` | voice | 3 s | ✅ vo_drv_stop_drop_01.mp3, vo_drv_stop_drop_02.mp3, vo_drv_stop_drop_03.mp3, vo_drv_stop_drop_04.mp3, vo_drv_stop_drop_05.mp3 | male US Army tank driver over intercom, urgent, stopping the tank because there is no way round an obstacle: "There's a drop ahead, no way down. Stopping." |
+| `vo_drv_stop_mines` | voice | 3 s | ✅ vo_drv_stop_mines_01.mp3, vo_drv_stop_mines_02.mp3, vo_drv_stop_mines_03.mp3, vo_drv_stop_mines_04.mp3, vo_drv_stop_mines_05.mp3 | male US Army tank driver over intercom, urgent, alarmed, stopping the tank because there is no way round an obstacle: "Mines ahead, I'm not driving into that. Stopping." |
+| `vo_drv_stop_vehicle` | voice | 3 s | ✅ vo_drv_stop_vehicle_01.mp3, vo_drv_stop_vehicle_02.mp3, vo_drv_stop_vehicle_03.mp3, vo_drv_stop_vehicle_04.mp3, vo_drv_stop_vehicle_05.mp3 | male US Army tank driver over intercom, firm, stopping the tank because there is no way round an obstacle: "Vehicles blocking the way. Stopping." |
+| `vo_drv_stop_wreck` | voice | 3 s | ✅ vo_drv_stop_wreck_01.mp3, vo_drv_stop_wreck_02.mp3, vo_drv_stop_wreck_03.mp3, vo_drv_stop_wreck_04.mp3, vo_drv_stop_wreck_05.mp3 | male US Army tank driver over intercom, firm, stopping the tank because there is no way round an obstacle: "Wreck's blocking us, can't get past. Stopping." |
+| `vo_drv_stop_people` | voice | 3 s | ✅ vo_drv_stop_people_01.mp3, vo_drv_stop_people_02.mp3, vo_drv_stop_people_03.mp3, vo_drv_stop_people_04.mp3, vo_drv_stop_people_05.mp3 | male US Army tank driver over intercom, urgent, firm, stopping the tank because there is no way round an obstacle: "People in the way, I'm not running them down. Stopping." |
+| `vo_drv_stop_lamp` | voice | 3 s | ✅ vo_drv_stop_lamp_01.mp3, vo_drv_stop_lamp_02.mp3, vo_drv_stop_lamp_03.mp3, vo_drv_stop_lamp_04.mp3, vo_drv_stop_lamp_05.mp3 | male US Army tank driver over intercom, firm, stopping the tank because there is no way round an obstacle: "Street lights all along, no way past. Stopping." |
+| `vo_drv_stop_troops` | voice | 3 s | ✅ vo_drv_stop_troops_01.mp3, vo_drv_stop_troops_02.mp3, vo_drv_stop_troops_03.mp3, vo_drv_stop_troops_04.mp3, vo_drv_stop_troops_05.mp3 | male US Army tank driver over intercom, firm, stopping the tank because there is no way round an obstacle: "Our own guys in the way. Stopping." |
+| `vo_drv_stop_animal` | voice | 3 s | ✅ vo_drv_stop_animal_01.mp3, vo_drv_stop_animal_02.mp3, vo_drv_stop_animal_03.mp3, vo_drv_stop_animal_04.mp3, vo_drv_stop_animal_05.mp3 | male US Army tank driver over intercom, firm, patient, stopping the tank because there is no way round an obstacle: "Animals all over, I can't get round them. Stopping." |
+| `vo_drv_stop_train` | voice | 3 s | ✅ vo_drv_stop_train_01.mp3, vo_drv_stop_train_02.mp3, vo_drv_stop_train_03.mp3, vo_drv_stop_train_04.mp3, vo_drv_stop_train_05.mp3 | male US Army tank driver over intercom, firm, alert, stopping the tank because there is no way round an obstacle: "Train coming through. Holding short of the line." |
