@@ -1,6 +1,6 @@
 {
   "name": "abrams-mbt",
-  "version": "0.140.0",
+  "version": "0.140.1",
   "description": "Low-poly modern main battle tank (M1 Abrams) simulator for Android (Capacitor) and the web.",
   "scripts": {
     "dev": "vite --host",
@@ -12,6 +12,7 @@
     "android:open": "cap open android",
     "android:apk": "vite build && cap sync android && cd android && ./gradlew assembleSideloadDebug",
     "sounds:doc": "node scripts/sounds-doc.mjs",
+    "narration": "UPDATE_NARRATION=1 vitest run test/narration.test.js",
     "icons": "node scripts/make-icons.cjs"
   },
   "repository": {

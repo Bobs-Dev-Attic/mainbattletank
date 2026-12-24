@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.140.1
+**A voice for the fly-over.** Each mission's briefing is now set up to be spoken by a narrator
+during the opening fly-over: the place and date over the title card, then each sentence as its
+caption comes up. Each caption stays up for as long as its line takes to say. Until the lines
+are recorded, the briefing is shown as text, as before. (For recording: 156 narration lines,
+with prompts, are in docs/placeholder-voices.csv as vo_brief_….)
+
 ## 0.140.0
 **The fly-over briefs you.** The opening fly-over now tells you what the mission is about
 while it shows you the ground:

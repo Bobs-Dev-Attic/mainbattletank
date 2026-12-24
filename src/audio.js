@@ -785,6 +785,8 @@ export function freshLoops() {
   for (const id of LOOP_IDS) if (recs[id] && recs[id].length > 1) restartLoop(id);
 }
 export const hasRecording = (id) => !!recs[id];
+/** How long a recording runs (s): its longest take; 0 with none (or not decoded yet). */
+export const recordingLength = (id) => (recs[id] ? Math.max(...recs[id].map((b) => b.duration)) : 0);
 
 // ---- loops -------------------------------------------------------------------------------------
 const engineState = {}, trackState = {};
@@ -1008,6 +1010,11 @@ export function play(id, o = {}) {
   }
 }
 let voiceSrc = null, voiceEnd = 0, voiceWords = 0;
+/** Cuts off the voice line that's being said (a skipped fly-over's narration). */
+export function hushVoice() {
+  if (voiceSrc && ctx) { try { voiceSrc.stop(ctx.currentTime + 0.05); } catch { /* already over */ } }
+  voiceSrc = null; voiceEnd = 0; voiceWords = 0;
+}
 
 // ---- the radio: a line marked radio (sounds.js) is played as if over a military set: the voice
 // squeezed into a narrow band and driven a little hard, a hiss under it, and the squelch breaking

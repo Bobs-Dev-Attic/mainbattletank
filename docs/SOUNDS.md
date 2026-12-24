@@ -4,7 +4,7 @@ Every sound in the game is synthesized as a placeholder until a recording replac
 one, put a file named after its id in `public/sfx/`: `main_gun.mp3` (or `.ogg`, `.wav`, `.flac`,
 `.m4a`). For variety, give several takes as `main_gun_01.mp3`, `main_gun_02.mp3`…: each time the
 sound plays, one is picked at random. Rebuild (or restart `npm run dev`) and the game uses them;
-the menu says how many of the 1291 sounds are recordings.
+the menu says how many of the 1447 sounds are recordings.
 
 Making them in ComfyUI: the prompts below are starting points for a text-to-audio model (Stable
 Audio Open, for instance). Tips:
@@ -34,6 +34,162 @@ is still what plays for the old use, but the new weapon only sounds like it unti
 
 | id | since | stood in for | status |
 | --- | --- | --- | --- |
+| `vo_brief_nato_border_s4` | 0.140.1 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_brief_nato_border_s3` | 0.140.1 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_brief_nato_border_s2` | 0.140.1 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_brief_nato_border_s1` | 0.140.1 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_brief_nato_border_when` | 0.140.1 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_brief_ua_treeline_s3` | 0.140.1 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_brief_ua_treeline_s2` | 0.140.1 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_brief_ua_treeline_s1` | 0.140.1 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_brief_ua_treeline_when` | 0.140.1 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_brief_ua_belt_s3` | 0.140.1 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_brief_ua_belt_s2` | 0.140.1 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_brief_ua_belt_s1` | 0.140.1 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_brief_ua_belt_when` | 0.140.1 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_brief_sp_dustoff_s5` | 0.140.1 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_brief_sp_dustoff_s4` | 0.140.1 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_brief_sp_dustoff_s3` | 0.140.1 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_brief_sp_dustoff_s2` | 0.140.1 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_brief_sp_dustoff_s1` | 0.140.1 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_brief_sp_dustoff_when` | 0.140.1 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_brief_sp_patrol_s4` | 0.140.1 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_brief_sp_patrol_s3` | 0.140.1 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_brief_sp_patrol_s2` | 0.140.1 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_brief_sp_patrol_s1` | 0.140.1 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_brief_sp_patrol_when` | 0.140.1 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_brief_sp_refinery_s4` | 0.140.1 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_brief_sp_refinery_s3` | 0.140.1 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_brief_sp_refinery_s2` | 0.140.1 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_brief_sp_refinery_s1` | 0.140.1 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_brief_sp_refinery_when` | 0.140.1 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_brief_sp_rescue_s4` | 0.140.1 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_brief_sp_rescue_s3` | 0.140.1 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_brief_sp_rescue_s2` | 0.140.1 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_brief_sp_rescue_s1` | 0.140.1 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_brief_sp_rescue_when` | 0.140.1 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_brief_sp_convoy_s5` | 0.140.1 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_brief_sp_convoy_s4` | 0.140.1 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_brief_sp_convoy_s3` | 0.140.1 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_brief_sp_convoy_s2` | 0.140.1 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_brief_sp_convoy_s1` | 0.140.1 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_brief_sp_convoy_when` | 0.140.1 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_brief_no_blackout_s3` | 0.140.1 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_brief_no_blackout_s2` | 0.140.1 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_brief_no_blackout_s1` | 0.140.1 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_brief_no_blackout_when` | 0.140.1 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_brief_no_raid_s3` | 0.140.1 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_brief_no_raid_s2` | 0.140.1 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_brief_no_raid_s1` | 0.140.1 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_brief_no_raid_when` | 0.140.1 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_brief_no_patrol_s3` | 0.140.1 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_brief_no_patrol_s2` | 0.140.1 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_brief_no_patrol_s1` | 0.140.1 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_brief_no_patrol_when` | 0.140.1 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_brief_af_firebase_s3` | 0.140.1 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_brief_af_firebase_s2` | 0.140.1 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_brief_af_firebase_s1` | 0.140.1 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_brief_af_convoy_s3` | 0.140.1 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_brief_af_convoy_s2` | 0.140.1 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_brief_af_convoy_s1` | 0.140.1 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_brief_af_pass_s4` | 0.140.1 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_brief_af_pass_s3` | 0.140.1 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_brief_af_pass_s2` | 0.140.1 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_brief_af_pass_s1` | 0.140.1 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_brief_af_hind_s4` | 0.140.1 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_brief_af_hind_s3` | 0.140.1 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_brief_af_hind_s2` | 0.140.1 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_brief_af_hind_s1` | 0.140.1 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_brief_af_valley_s2` | 0.140.1 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_brief_af_valley_s1` | 0.140.1 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_brief_af_valley_when` | 0.140.1 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_brief_yu_pass_s3` | 0.140.1 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_brief_yu_pass_s2` | 0.140.1 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_brief_yu_pass_s1` | 0.140.1 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_brief_yu_bridge2_s3` | 0.140.1 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_brief_yu_bridge2_s2` | 0.140.1 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_brief_yu_bridge2_s1` | 0.140.1 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_brief_yu_crossing_s3` | 0.140.1 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_brief_yu_crossing_s2` | 0.140.1 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_brief_yu_crossing_s1` | 0.140.1 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_brief_yu_crossing_when` | 0.140.1 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_brief_yu_demolition_s5` | 0.140.1 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_brief_yu_demolition_s4` | 0.140.1 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_brief_yu_demolition_s3` | 0.140.1 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_brief_yu_demolition_s2` | 0.140.1 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_brief_yu_demolition_s1` | 0.140.1 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_brief_yu_demolition_when` | 0.140.1 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_brief_yu_bridge_s3` | 0.140.1 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_brief_yu_bridge_s2` | 0.140.1 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_brief_yu_bridge_s1` | 0.140.1 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_brief_yu_bridge_when` | 0.140.1 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_brief_ca_longbow_s3` | 0.140.1 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_brief_ca_longbow_s2` | 0.140.1 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_brief_ca_longbow_s1` | 0.140.1 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_brief_ca_ghost_s4` | 0.140.1 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_brief_ca_ghost_s3` | 0.140.1 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_brief_ca_ghost_s2` | 0.140.1 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_brief_ca_ghost_s1` | 0.140.1 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_brief_ca_ghost_when` | 0.140.1 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_brief_ca_hawg_s4` | 0.140.1 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_brief_ca_hawg_s3` | 0.140.1 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_brief_ca_hawg_s2` | 0.140.1 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_brief_ca_hawg_s1` | 0.140.1 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_brief_ca_thunder_s4` | 0.140.1 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_brief_ca_thunder_s3` | 0.140.1 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_brief_ca_thunder_s2` | 0.140.1 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_brief_ca_thunder_s1` | 0.140.1 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_brief_ca_steel_s3` | 0.140.1 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_brief_ca_steel_s2` | 0.140.1 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_brief_ca_steel_s1` | 0.140.1 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_brief_yu_village_s2` | 0.140.1 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_brief_yu_village_s1` | 0.140.1 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_brief_yu_village_when` | 0.140.1 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_brief_yu_convoy_s4` | 0.140.1 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_brief_yu_convoy_s3` | 0.140.1 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_brief_yu_convoy_s2` | 0.140.1 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_brief_yu_convoy_s1` | 0.140.1 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_brief_yu_convoy_when` | 0.140.1 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_brief_yu_checkpoint_s3` | 0.140.1 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_brief_yu_checkpoint_s2` | 0.140.1 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_brief_yu_checkpoint_s1` | 0.140.1 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_brief_yu_checkpoint_when` | 0.140.1 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_brief_so_mile_s2` | 0.140.1 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_brief_so_mile_s1` | 0.140.1 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_brief_so_mile_when` | 0.140.1 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_brief_so_crash_s2` | 0.140.1 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_brief_so_crash_s1` | 0.140.1 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_brief_so_market_s2` | 0.140.1 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_brief_so_market_s1` | 0.140.1 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_brief_so_market_when` | 0.140.1 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_brief_ds_oilfield_s2` | 0.140.1 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_brief_ds_oilfield_s1` | 0.140.1 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_brief_ds_oilfield_when` | 0.140.1 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_brief_ds_storm_s2` | 0.140.1 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_brief_ds_storm_s1` | 0.140.1 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_brief_ds_storm_when` | 0.140.1 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_brief_ds_breach_s2` | 0.140.1 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_brief_ds_breach_s1` | 0.140.1 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_brief_ds_breach_when` | 0.140.1 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_brief_free_s2` | 0.140.1 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_brief_free_s1` | 0.140.1 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_brief_defend_s2` | 0.140.1 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_brief_defend_s1` | 0.140.1 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_brief_town_s3` | 0.140.1 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_brief_town_s2` | 0.140.1 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_brief_town_s1` | 0.140.1 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_brief_battle_s2` | 0.140.1 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_brief_battle_s1` | 0.140.1 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_brief_fires_s4` | 0.140.1 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_brief_fires_s3` | 0.140.1 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_brief_fires_s2` | 0.140.1 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_brief_fires_s1` | 0.140.1 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_brief_range_s3` | 0.140.1 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_brief_range_s2` | 0.140.1 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_brief_range_s1` | 0.140.1 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_brief_practice_s3` | 0.140.1 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_brief_practice_s2` | 0.140.1 | nothing (silent, the words show on screen) | needs a recording |
+| `vo_brief_practice_s1` | 0.140.1 | nothing (silent, the words show on screen) | needs a recording |
 | `vo_drv_stop_train` | 0.135.2 | nothing (silent, the words show on screen) | ✅ recorded |
 | `vo_drv_stop_animal` | 0.135.2 | nothing (silent, the words show on screen) | ✅ recorded |
 | `vo_drv_stop_troops` | 0.135.2 | nothing (silent, the words show on screen) | ✅ recorded |
@@ -2415,3 +2571,159 @@ is still what plays for the old use, but the new weapon only sounds like it unti
 | `vo_drv_stop_troops` | voice | 3 s | ✅ vo_drv_stop_troops_01.mp3, vo_drv_stop_troops_02.mp3, vo_drv_stop_troops_03.mp3, vo_drv_stop_troops_04.mp3, vo_drv_stop_troops_05.mp3 | male US Army tank driver over intercom, firm, stopping the tank because there is no way round an obstacle: "Our own guys in the way. Stopping." |
 | `vo_drv_stop_animal` | voice | 3 s | ✅ vo_drv_stop_animal_01.mp3, vo_drv_stop_animal_02.mp3, vo_drv_stop_animal_03.mp3, vo_drv_stop_animal_04.mp3, vo_drv_stop_animal_05.mp3 | male US Army tank driver over intercom, firm, patient, stopping the tank because there is no way round an obstacle: "Animals all over, I can't get round them. Stopping." |
 | `vo_drv_stop_train` | voice | 3 s | ✅ vo_drv_stop_train_01.mp3, vo_drv_stop_train_02.mp3, vo_drv_stop_train_03.mp3, vo_drv_stop_train_04.mp3, vo_drv_stop_train_05.mp3 | male US Army tank driver over intercom, firm, alert, stopping the tank because there is no way round an obstacle: "Train coming through. Holding short of the line." |
+| `vo_brief_practice_s1` | voice | 2 s | placeholder | male narrator, a seasoned US Army officer giving a mission briefing over pictures of the ground, calm, low and measured, serious, documentary style: "Start here.", a quiet room |
+| `vo_brief_practice_s2` | voice | 14.5 s | placeholder | male narrator, a seasoned US Army officer giving a mission briefing over pictures of the ground, calm, low and measured, serious, documentary style: "Drive the course through the orange gates, up and over the earth berms and down through the hollows, and at the two firing points shoot the targets: vehicles with the main gun, infantry with the coax.", a quiet room |
+| `vo_brief_practice_s3` | voice | 2 s | placeholder | male narrator, a seasoned US Army officer giving a mission briefing over pictures of the ground, calm, low and measured, serious, documentary style: "Nobody shoots back.", a quiet room |
+| `vo_brief_range_s1` | voice | 2 s | placeholder | male narrator, a seasoned US Army officer giving a mission briefing over pictures of the ground, calm, low and measured, serious, documentary style: "Qualify on the range.", a quiet room |
+| `vo_brief_range_s2` | voice | 5 s | placeholder | male narrator, a seasoned US Army officer giving a mission briefing over pictures of the ground, calm, low and measured, serious, documentary style: "Ten targets from 700 to 2,400 metres, some of them moving.", a quiet room |
+| `vo_brief_range_s3` | voice | 3.5 s | placeholder | male narrator, a seasoned US Army officer giving a mission briefing over pictures of the ground, calm, low and measured, serious, documentary style: "Lase, fire, and watch the fall of shot.", a quiet room |
+| `vo_brief_fires_s1` | voice | 2.5 s | placeholder | male narrator, a seasoned US Army officer giving a mission briefing over pictures of the ground, calm, low and measured, serious, documentary style: "Learn to call for fire.", a quiet room |
+| `vo_brief_fires_s2` | voice | 13.5 s | placeholder | male narrator, a seasoned US Army officer giving a mission briefing over pictures of the ground, calm, low and measured, serious, documentary style: "From the commander's station, lase a target area and call in the Paladin guns (ARTY), the MLRS rockets, or an A-10, F-117 or Apache (AIR); or pick the spot on the PLATOON map.", a quiet room |
+| `vo_brief_fires_s3` | voice | 4.5 s | placeholder | male narrator, a seasoned US Army officer giving a mission briefing over pictures of the ground, calm, low and measured, serious, documentary style: "Use each of the five once and clear the range.", a quiet room |
+| `vo_brief_fires_s4` | voice | 3.5 s | placeholder | male narrator, a seasoned US Army officer giving a mission briefing over pictures of the ground, calm, low and measured, serious, documentary style: "Nobody shoots back, and everything reloads quickly here.", a quiet room |
+| `vo_brief_battle_s1` | voice | 5.5 s | placeholder | male narrator, a seasoned US Army officer giving a mission briefing over pictures of the ground, calm, low and measured, serious, documentary style: "Enemy armour is coming down the valley from the north in three waves.", a quiet room |
+| `vo_brief_battle_s2` | voice | 3.5 s | placeholder | male narrator, a seasoned US Army officer giving a mission briefing over pictures of the ground, calm, low and measured, serious, documentary style: "Meet it with the platoon and destroy it.", a quiet room |
+| `vo_brief_town_s1` | voice | 2 s | placeholder | male narrator, a seasoned US Army officer giving a mission briefing over pictures of the ground, calm, low and measured, serious, documentary style: "Clear the town.", a quiet room |
+| `vo_brief_town_s2` | voice | 6.5 s | placeholder | male narrator, a seasoned US Army officer giving a mission briefing over pictures of the ground, calm, low and measured, serious, documentary style: "Infantry with RPGs, technicals and fighting vehicles hold it, and there may be a tank.", a quiet room |
+| `vo_brief_town_s3` | voice | 4 s | placeholder | male narrator, a seasoned US Army officer giving a mission briefing over pictures of the ground, calm, low and measured, serious, documentary style: "Use HE and the machine guns on the infantry.", a quiet room |
+| `vo_brief_defend_s1` | voice | 4.5 s | placeholder | male narrator, a seasoned US Army officer giving a mission briefing over pictures of the ground, calm, low and measured, serious, documentary style: "Hold the ridge south of the town for five minutes.", a quiet room |
+| `vo_brief_defend_s2` | voice | 4.5 s | placeholder | male narrator, a seasoned US Army officer giving a mission briefing over pictures of the ground, calm, low and measured, serious, documentary style: "Do not let the enemy reach the base behind you.", a quiet room |
+| `vo_brief_free_s1` | voice | 2 s | placeholder | male narrator, a seasoned US Army officer giving a mission briefing over pictures of the ground, calm, low and measured, serious, documentary style: "No enemy, no clock.", a quiet room |
+| `vo_brief_free_s2` | voice | 5.5 s | placeholder | male narrator, a seasoned US Army officer giving a mission briefing over pictures of the ground, calm, low and measured, serious, documentary style: "Drive the Abrams anywhere, try every crew station, knock down a few walls.", a quiet room |
+| `vo_brief_ds_breach_when` | voice | 2 s | placeholder | male narrator, a seasoned US Army officer giving a mission briefing over pictures of the ground, calm, low and measured, serious, documentary style, setting the scene, slowly: "24 February 1991, G-Day.", a quiet room |
+| `vo_brief_ds_breach_s1` | voice | 3 s | placeholder | male narrator, a seasoned US Army officer giving a mission briefing over pictures of the ground, calm, low and measured, serious, documentary style: "The engineers have cut the berm.", a quiet room |
+| `vo_brief_ds_breach_s2` | voice | 7.5 s | placeholder | male narrator, a seasoned US Army officer giving a mission briefing over pictures of the ground, calm, low and measured, serious, documentary style: "Destroy the dug-in tanks and fighting vehicles behind it, then push north through the town to the objective.", a quiet room |
+| `vo_brief_ds_storm_when` | voice | 2 s | placeholder | male narrator, a seasoned US Army officer giving a mission briefing over pictures of the ground, calm, low and measured, serious, documentary style, setting the scene, slowly: "26 February 1991.", a quiet room |
+| `vo_brief_ds_storm_s1` | voice | 4 s | placeholder | male narrator, a seasoned US Army officer giving a mission briefing over pictures of the ground, calm, low and measured, serious, documentary style: "A Republican Guard brigade counterattacks out of a sandstorm.", a quiet room |
+| `vo_brief_ds_storm_s2` | voice | 8.5 s | placeholder | male narrator, a seasoned US Army officer giving a mission briefing over pictures of the ground, calm, low and measured, serious, documentary style: "You can barely see 400 m: use the thermal sight (THM), which sees through the dust, and hold the line.", a quiet room |
+| `vo_brief_ds_oilfield_when` | voice | 2 s | placeholder | male narrator, a seasoned US Army officer giving a mission briefing over pictures of the ground, calm, low and measured, serious, documentary style, setting the scene, slowly: "27 February 1991.", a quiet room |
+| `vo_brief_ds_oilfield_s1` | voice | 6 s | placeholder | male narrator, a seasoned US Army officer giving a mission briefing over pictures of the ground, calm, low and measured, serious, documentary style: "The retreating army has set the wells alight; the sky is black at noon.", a quiet room |
+| `vo_brief_ds_oilfield_s2` | voice | 4 s | placeholder | male narrator, a seasoned US Army officer giving a mission briefing over pictures of the ground, calm, low and measured, serious, documentary style: "Clear the Guard tanks hiding among the burning wellheads.", a quiet room |
+| `vo_brief_so_market_when` | voice | 2 s | placeholder | male narrator, a seasoned US Army officer giving a mission briefing over pictures of the ground, calm, low and measured, serious, documentary style, setting the scene, slowly: "Mogadishu, 3 October 1993.", a quiet room |
+| `vo_brief_so_market_s1` | voice | 7.5 s | placeholder | male narrator, a seasoned US Army officer giving a mission briefing over pictures of the ground, calm, low and measured, serious, documentary style: "Drive from the airfield compound into the city by the main road, through the market to the crossroads.", a quiet room |
+| `vo_brief_so_market_s2` | voice | 6.5 s | placeholder | male narrator, a seasoned US Army officer giving a mission briefing over pictures of the ground, calm, low and measured, serious, documentary style: "Gunmen on the rooftops, RPGs in the alleys, crowds in the street: watch your fire.", a quiet room |
+| `vo_brief_so_crash_s1` | voice | 5 s | placeholder | male narrator, a seasoned US Army officer giving a mission briefing over pictures of the ground, calm, low and measured, serious, documentary style: "A helicopter is down at the crossroads and the crew are pinned.", a quiet room |
+| `vo_brief_so_crash_s2` | voice | 6.5 s | placeholder | male narrator, a seasoned US Army officer giving a mission briefing over pictures of the ground, calm, low and measured, serious, documentary style: "Hold the ground round it for five minutes while the militia come from every street.", a quiet room |
+| `vo_brief_so_mile_when` | voice | 2 s | placeholder | male narrator, a seasoned US Army officer giving a mission briefing over pictures of the ground, calm, low and measured, serious, documentary style, setting the scene, slowly: "Morning, 4 October.", a quiet room |
+| `vo_brief_so_mile_s1` | voice | 8 s | placeholder | male narrator, a seasoned US Army officer giving a mission briefing over pictures of the ground, calm, low and measured, serious, documentary style: "Break out from the crash site and lead the column through the city to the safety of the stadium.", a quiet room |
+| `vo_brief_so_mile_s2` | voice | 3.5 s | placeholder | male narrator, a seasoned US Army officer giving a mission briefing over pictures of the ground, calm, low and measured, serious, documentary style: "Every rooftop on the way has a gunman.", a quiet room |
+| `vo_brief_yu_checkpoint_when` | voice | 2 s | placeholder | male narrator, a seasoned US Army officer giving a mission briefing over pictures of the ground, calm, low and measured, serious, documentary style, setting the scene, slowly: "Bosnia, 1996.", a quiet room |
+| `vo_brief_yu_checkpoint_s1` | voice | 6 s | placeholder | male narrator, a seasoned US Army officer giving a mission briefing over pictures of the ground, calm, low and measured, serious, documentary style: "Your section holds the checkpoint on the valley road; refugees are on the move.", a quiet room |
+| `vo_brief_yu_checkpoint_s2` | voice | 6.5 s | placeholder | male narrator, a seasoned US Army officer giving a mission briefing over pictures of the ground, calm, low and measured, serious, documentary style: "A militia that hasn't heard of the peace is coming down the valley with armour.", a quiet room |
+| `vo_brief_yu_checkpoint_s3` | voice | 2 s | placeholder | male narrator, a seasoned US Army officer giving a mission briefing over pictures of the ground, calm, low and measured, serious, documentary style: "Mind the civilians.", a quiet room |
+| `vo_brief_yu_convoy_when` | voice | 2 s | placeholder | male narrator, a seasoned US Army officer giving a mission briefing over pictures of the ground, calm, low and measured, serious, documentary style, setting the scene, slowly: "Bosnia, 1996.", a quiet room |
+| `vo_brief_yu_convoy_s1` | voice | 6 s | placeholder | male narrator, a seasoned US Army officer giving a mission briefing over pictures of the ground, calm, low and measured, serious, documentary style: "Escort the aid convoy (four white trucks) up the valley road to the village.", a quiet room |
+| `vo_brief_yu_convoy_s2` | voice | 3.5 s | placeholder | male narrator, a seasoned US Army officer giving a mission briefing over pictures of the ground, calm, low and measured, serious, documentary style: "Two of our armed Humvees go with it.", a quiet room |
+| `vo_brief_yu_convoy_s3` | voice | 5 s | placeholder | male narrator, a seasoned US Army officer giving a mission briefing over pictures of the ground, calm, low and measured, serious, documentary style: "Ambushes are likely; the trucks halt when armour is close ahead.", a quiet room |
+| `vo_brief_yu_convoy_s4` | voice | 2 s | placeholder | male narrator, a seasoned US Army officer giving a mission briefing over pictures of the ground, calm, low and measured, serious, documentary style: "Two must get through.", a quiet room |
+| `vo_brief_yu_village_when` | voice | 2 s | placeholder | male narrator, a seasoned US Army officer giving a mission briefing over pictures of the ground, calm, low and measured, serious, documentary style, setting the scene, slowly: "Kosovo, 1999.", a quiet room |
+| `vo_brief_yu_village_s1` | voice | 5 s | placeholder | male narrator, a seasoned US Army officer giving a mission briefing over pictures of the ground, calm, low and measured, serious, documentary style: "A paramilitary unit with armour holds the village and is burning it.", a quiet room |
+| `vo_brief_yu_village_s2` | voice | 4 s | placeholder | male narrator, a seasoned US Army officer giving a mission briefing over pictures of the ground, calm, low and measured, serious, documentary style: "Clear it, and spare the people still hiding there.", a quiet room |
+| `vo_brief_ca_steel_s1` | voice | 9 s | placeholder | male narrator, a seasoned US Army officer giving a mission briefing over pictures of the ground, calm, low and measured, serious, documentary style: "The Guard has dug a company of tanks in along a ridge, and you have only a few rounds for the gun.", a quiet room |
+| `vo_brief_ca_steel_s2` | voice | 8.5 s | placeholder | male narrator, a seasoned US Army officer giving a mission briefing over pictures of the ground, calm, low and measured, serious, documentary style: "Your battalion's 155 mm guns (Paladins, 'Steel') are the answer: lase them from the commander's station (CDR) and call in ARTY.", a quiet room |
+| `vo_brief_ca_steel_s3` | voice | 2 s | placeholder | male narrator, a seasoned US Army officer giving a mission briefing over pictures of the ground, calm, low and measured, serious, documentary style: "Artillery only.", a quiet room |
+| `vo_brief_ca_thunder_s1` | voice | 9 s | placeholder | male narrator, a seasoned US Army officer giving a mission briefing over pictures of the ground, calm, low and measured, serious, documentary style: "A whole Guard battalion is massing in the open, tanks and troop carriers nose to tail, waiting for the order to attack.", a quiet room |
+| `vo_brief_ca_thunder_s2` | voice | 7.5 s | placeholder | male narrator, a seasoned US Army officer giving a mission briefing over pictures of the ground, calm, low and measured, serious, documentary style: "A single MLRS salvo, a dozen rockets over a wide patch, can break it up before it moves.", a quiet room |
+| `vo_brief_ca_thunder_s3` | voice | 3 s | placeholder | male narrator, a seasoned US Army officer giving a mission briefing over pictures of the ground, calm, low and measured, serious, documentary style: "Call in ARTY (the rocket launcher).", a quiet room |
+| `vo_brief_ca_thunder_s4` | voice | 2 s | placeholder | male narrator, a seasoned US Army officer giving a mission briefing over pictures of the ground, calm, low and measured, serious, documentary style: "MLRS only.", a quiet room |
+| `vo_brief_ca_hawg_s1` | voice | 6 s | placeholder | male narrator, a seasoned US Army officer giving a mission briefing over pictures of the ground, calm, low and measured, serious, documentary style: "A counterattack, three waves of armour down the valley, and your platoon is thin.", a quiet room |
+| `vo_brief_ca_hawg_s2` | voice | 8.5 s | placeholder | male narrator, a seasoned US Army officer giving a mission briefing over pictures of the ground, calm, low and measured, serious, documentary style: "The A-10 is your answer: lase a target and call in AIR, and the Warthog walks its cannon through the column.", a quiet room |
+| `vo_brief_ca_hawg_s3` | voice | 4.5 s | placeholder | male narrator, a seasoned US Army officer giving a mission briefing over pictures of the ground, calm, low and measured, serious, documentary style: "Keep your laser on the spot as it comes in.", a quiet room |
+| `vo_brief_ca_hawg_s4` | voice | 2 s | placeholder | male narrator, a seasoned US Army officer giving a mission briefing over pictures of the ground, calm, low and measured, serious, documentary style: "A-10 only.", a quiet room |
+| `vo_brief_ca_ghost_when` | voice | 2 s | placeholder | male narrator, a seasoned US Army officer giving a mission briefing over pictures of the ground, calm, low and measured, serious, documentary style, setting the scene, slowly: "Night.", a quiet room |
+| `vo_brief_ca_ghost_s1` | voice | 7.5 s | placeholder | male narrator, a seasoned US Army officer giving a mission briefing over pictures of the ground, calm, low and measured, serious, documentary style: "An enemy command post, three command vehicles in a cluster in the town, is under tanks and guns.", a quiet room |
+| `vo_brief_ca_ghost_s2` | voice | 11.5 s | placeholder | male narrator, a seasoned US Army officer giving a mission briefing over pictures of the ground, calm, low and measured, serious, documentary style: "One F-117 can put a single 2,000 lb laser-guided bomb on it: lase the spot, call it in, and keep the laser on it till the bomb lands.", a quiet room |
+| `vo_brief_ca_ghost_s3` | voice | 2.5 s | placeholder | male narrator, a seasoned US Army officer giving a mission briefing over pictures of the ground, calm, low and measured, serious, documentary style: "Use the thermal sight (THM).", a quiet room |
+| `vo_brief_ca_ghost_s4` | voice | 2 s | placeholder | male narrator, a seasoned US Army officer giving a mission briefing over pictures of the ground, calm, low and measured, serious, documentary style: "F-117 only.", a quiet room |
+| `vo_brief_ca_longbow_s1` | voice | 5 s | placeholder | male narrator, a seasoned US Army officer giving a mission briefing over pictures of the ground, calm, low and measured, serious, documentary style: "Technicals and armour are pouring down the valley road into an ambush.", a quiet room |
+| `vo_brief_ca_longbow_s2` | voice | 12 s | placeholder | male narrator, a seasoned US Army officer giving a mission briefing over pictures of the ground, calm, low and measured, serious, documentary style: "Call in the Apache: it comes in, hovers off your laser spot for half a minute and finds its own targets, Hellfires for vehicles and the 30 mm for infantry.", a quiet room |
+| `vo_brief_ca_longbow_s3` | voice | 2 s | placeholder | male narrator, a seasoned US Army officer giving a mission briefing over pictures of the ground, calm, low and measured, serious, documentary style: "Apache only.", a quiet room |
+| `vo_brief_yu_bridge_when` | voice | 2 s | placeholder | male narrator, a seasoned US Army officer giving a mission briefing over pictures of the ground, calm, low and measured, serious, documentary style, setting the scene, slowly: "Bosnia.", a quiet room |
+| `vo_brief_yu_bridge_s1` | voice | 6.5 s | placeholder | male narrator, a seasoned US Army officer giving a mission briefing over pictures of the ground, calm, low and measured, serious, documentary style: "The old stone bridge north of the checkpoint is the only crossing for twenty kilometres.", a quiet room |
+| `vo_brief_yu_bridge_s2` | voice | 6 s | placeholder | male narrator, a seasoned US Army officer giving a mission briefing over pictures of the ground, calm, low and measured, serious, documentary style: "A militia with armour is coming down off the eastern hills to take it.", a quiet room |
+| `vo_brief_yu_bridge_s3` | voice | 5.5 s | placeholder | male narrator, a seasoned US Army officer giving a mission briefing over pictures of the ground, calm, low and measured, serious, documentary style: "Hold the west bank: if enemy armour gets across, the valley is open.", a quiet room |
+| `vo_brief_yu_demolition_when` | voice | 2 s | placeholder | male narrator, a seasoned US Army officer giving a mission briefing over pictures of the ground, calm, low and measured, serious, documentary style, setting the scene, slowly: "Bosnia.", a quiet room |
+| `vo_brief_yu_demolition_s1` | voice | 8 s | placeholder | male narrator, a seasoned US Army officer giving a mission briefing over pictures of the ground, calm, low and measured, serious, documentary style: "The militia is pulling back over the stone bridge, and their engineers have orders to blow it behind them.", a quiet room |
+| `vo_brief_yu_demolition_s2` | voice | 2.5 s | placeholder | male narrator, a seasoned US Army officer giving a mission briefing over pictures of the ground, calm, low and measured, serious, documentary style: "IFOR needs that bridge standing.", a quiet room |
+| `vo_brief_yu_demolition_s3` | voice | 11.5 s | placeholder | male narrator, a seasoned US Army officer giving a mission briefing over pictures of the ground, calm, low and measured, serious, documentary style: "Sapper teams will run out onto the spans with charges: kill them before the charge is set, or put an HE round on a charge once it is.", a quiet room |
+| `vo_brief_yu_demolition_s4` | voice | 2 s | placeholder | male narrator, a seasoned US Army officer giving a mission briefing over pictures of the ground, calm, low and measured, serious, documentary style: "Four teams are expected.", a quiet room |
+| `vo_brief_yu_demolition_s5` | voice | 2 s | placeholder | male narrator, a seasoned US Army officer giving a mission briefing over pictures of the ground, calm, low and measured, serious, documentary style: "Don't lose a span.", a quiet room |
+| `vo_brief_yu_crossing_when` | voice | 2 s | placeholder | male narrator, a seasoned US Army officer giving a mission briefing over pictures of the ground, calm, low and measured, serious, documentary style, setting the scene, slowly: "Bosnia.", a quiet room |
+| `vo_brief_yu_crossing_s1` | voice | 7.5 s | placeholder | male narrator, a seasoned US Army officer giving a mission briefing over pictures of the ground, calm, low and measured, serious, documentary style: "The militia blew the middle span of the lower bridge, and is dug in on the far bank.", a quiet room |
+| `vo_brief_yu_crossing_s2` | voice | 7.5 s | placeholder | male narrator, a seasoned US Army officer giving a mission briefing over pictures of the ground, calm, low and measured, serious, documentary style: "An AVLB bridge layer is coming up behind you to put a 24 m bridge across the gap.", a quiet room |
+| `vo_brief_yu_crossing_s3` | voice | 16 s | placeholder | male narrator, a seasoned US Army officer giving a mission briefing over pictures of the ground, calm, low and measured, serious, documentary style: "It has no gun and thin armour, and it has to drive out onto the bridge in full view: cover it, knock out whatever is shooting at it, and once the bridge is in, cross and clear the far bank.", a quiet room |
+| `vo_brief_yu_bridge2_s1` | voice | 7 s | placeholder | male narrator, a seasoned US Army officer giving a mission briefing over pictures of the ground, calm, low and measured, serious, documentary style: "The militia has swung south and is coming for the lower bridge, out of the western hills.", a quiet room |
+| `vo_brief_yu_bridge2_s2` | voice | 6 s | placeholder | male narrator, a seasoned US Army officer giving a mission briefing over pictures of the ground, calm, low and measured, serious, documentary style: "This time you have the guns (ARTY) and the A-10 and Apache to help.", a quiet room |
+| `vo_brief_yu_bridge2_s3` | voice | 3.5 s | placeholder | male narrator, a seasoned US Army officer giving a mission briefing over pictures of the ground, calm, low and measured, serious, documentary style: "Hold the east bank; don't let anything cross.", a quiet room |
+| `vo_brief_yu_pass_s1` | voice | 5 s | placeholder | male narrator, a seasoned US Army officer giving a mission briefing over pictures of the ground, calm, low and measured, serious, documentary style: "The valley road climbs to a narrow pass at its northern end.", a quiet room |
+| `vo_brief_yu_pass_s2` | voice | 8.5 s | placeholder | male narrator, a seasoned US Army officer giving a mission briefing over pictures of the ground, calm, low and measured, serious, documentary style: "A column is coming through it, armour, trucks and infantry, and the pass is the one place it can be stopped.", a quiet room |
+| `vo_brief_yu_pass_s3` | voice | 8.5 s | placeholder | male narrator, a seasoned US Army officer giving a mission briefing over pictures of the ground, calm, low and measured, serious, documentary style: "Hold the choke point at the head of the valley; if they break through to the south, it is over.", a quiet room |
+| `vo_brief_af_valley_when` | voice | 2 s | placeholder | male narrator, a seasoned US Army officer giving a mission briefing over pictures of the ground, calm, low and measured, serious, documentary style, setting the scene, slowly: "The Hindu Kush, 1987.", a quiet room |
+| `vo_brief_af_valley_s1` | voice | 7.5 s | placeholder | male narrator, a seasoned US Army officer giving a mission briefing over pictures of the ground, calm, low and measured, serious, documentary style: "A Soviet motor-rifle regiment is coming down the valley road with T-72s and BMPs and its infantry behind.", a quiet room |
+| `vo_brief_af_valley_s2` | voice | 5.5 s | placeholder | male narrator, a seasoned US Army officer giving a mission briefing over pictures of the ground, calm, low and measured, serious, documentary style: "Hold the valley floor from the rocks above the road and break them.", a quiet room |
+| `vo_brief_af_hind_s1` | voice | 2 s | placeholder | male narrator, a seasoned US Army officer giving a mission briefing over pictures of the ground, calm, low and measured, serious, documentary style: "The Hinds are out.", a quiet room |
+| `vo_brief_af_hind_s2` | voice | 11.5 s | placeholder | male narrator, a seasoned US Army officer giving a mission briefing over pictures of the ground, calm, low and measured, serious, documentary style: "Mi-24 gunships hunt tanks in this valley with rockets, a guided missile and a heavy machine gun, and they stand off a few hundred metres to do it.", a quiet room |
+| `vo_brief_af_hind_s3` | voice | 6 s | placeholder | male narrator, a seasoned US Army officer giving a mission briefing over pictures of the ground, calm, low and measured, serious, documentary style: "They are thinly armoured: one hit from the main gun brings a Hind down.", a quiet room |
+| `vo_brief_af_hind_s4` | voice | 2.5 s | placeholder | male narrator, a seasoned US Army officer giving a mission briefing over pictures of the ground, calm, low and measured, serious, documentary style: "Shoot down all of them.", a quiet room |
+| `vo_brief_af_pass_s1` | voice | 5.5 s | placeholder | male narrator, a seasoned US Army officer giving a mission briefing over pictures of the ground, calm, low and measured, serious, documentary style: "The valley narrows to a pass, and the Soviets must come through it.", a quiet room |
+| `vo_brief_af_pass_s2` | voice | 2 s | placeholder | male narrator, a seasoned US Army officer giving a mission briefing over pictures of the ground, calm, low and measured, serious, documentary style: "Hold the south end.", a quiet room |
+| `vo_brief_af_pass_s3` | voice | 7.5 s | placeholder | male narrator, a seasoned US Army officer giving a mission briefing over pictures of the ground, calm, low and measured, serious, documentary style: "Tanks and BMPs will come up the road with Hinds overhead: kill the gunships first, then the armour.", a quiet room |
+| `vo_brief_af_pass_s4` | voice | 2 s | placeholder | male narrator, a seasoned US Army officer giving a mission briefing over pictures of the ground, calm, low and measured, serious, documentary style: "Don't let anything through.", a quiet room |
+| `vo_brief_af_convoy_s1` | voice | 10 s | placeholder | male narrator, a seasoned US Army officer giving a mission briefing over pictures of the ground, calm, low and measured, serious, documentary style: "A Soviet supply convoy is coming down the valley road through the pass: six trucks, tanks and BMPs as escort, a pair of Hinds overhead.", a quiet room |
+| `vo_brief_af_convoy_s2` | voice | 3 s | placeholder | male narrator, a seasoned US Army officer giving a mission briefing over pictures of the ground, calm, low and measured, serious, documentary style: "Ambush it as it comes through.", a quiet room |
+| `vo_brief_af_convoy_s3` | voice | 3.5 s | placeholder | male narrator, a seasoned US Army officer giving a mission briefing over pictures of the ground, calm, low and measured, serious, documentary style: "Destroy every truck before any gets away south.", a quiet room |
+| `vo_brief_af_firebase_s1` | voice | 12 s | placeholder | male narrator, a seasoned US Army officer giving a mission briefing over pictures of the ground, calm, low and measured, serious, documentary style: "The Soviets hold the village at the centre of the valley as a firebase: dug-in tanks, BMPs, technicals and infantry on the roofs, and the Hinds are parked there.", a quiet room |
+| `vo_brief_af_firebase_s2` | voice | 6.5 s | placeholder | male narrator, a seasoned US Army officer giving a mission briefing over pictures of the ground, calm, low and measured, serious, documentary style: "Drive up the valley, break the firebase and shoot down the gunships when they lift.", a quiet room |
+| `vo_brief_af_firebase_s3` | voice | 2 s | placeholder | male narrator, a seasoned US Army officer giving a mission briefing over pictures of the ground, calm, low and measured, serious, documentary style: "Spare the villagers.", a quiet room |
+| `vo_brief_no_patrol_when` | voice | 3 s | placeholder | male narrator, a seasoned US Army officer giving a mission briefing over pictures of the ground, calm, low and measured, serious, documentary style, setting the scene, slowly: "Bosnia, 1996, an hour past midnight.", a quiet room |
+| `vo_brief_no_patrol_s1` | voice | 5 s | placeholder | male narrator, a seasoned US Army officer giving a mission briefing over pictures of the ground, calm, low and measured, serious, documentary style: "Lead the patrol up the valley road to the village without lights.", a quiet room |
+| `vo_brief_no_patrol_s2` | voice | 6.5 s | placeholder | male narrator, a seasoned US Army officer giving a mission briefing over pictures of the ground, calm, low and measured, serious, documentary style: "The road has traffic, lit up like a Christmas tree; the ambushes will not be.", a quiet room |
+| `vo_brief_no_patrol_s3` | voice | 8.5 s | placeholder | male narrator, a seasoned US Army officer giving a mission briefing over pictures of the ground, calm, low and measured, serious, documentary style: "Use the thermal and night sights, and call a FLARE from the commander's station over anything you cannot make out.", a quiet room |
+| `vo_brief_no_raid_when` | voice | 2 s | placeholder | male narrator, a seasoned US Army officer giving a mission briefing over pictures of the ground, calm, low and measured, serious, documentary style, setting the scene, slowly: "Iraq, 1991, night.", a quiet room |
+| `vo_brief_no_raid_s1` | voice | 8 s | placeholder | male narrator, a seasoned US Army officer giving a mission briefing over pictures of the ground, calm, low and measured, serious, documentary style: "An enemy fuel depot lies in the desert ahead: four tanker trucks under the guns of a tank company.", a quiet room |
+| `vo_brief_no_raid_s2` | voice | 4.5 s | placeholder | male narrator, a seasoned US Army officer giving a mission briefing over pictures of the ground, calm, low and measured, serious, documentary style: "Take out the tankers; each one burns like a torch.", a quiet room |
+| `vo_brief_no_raid_s3` | voice | 5.5 s | placeholder | male narrator, a seasoned US Army officer giving a mission briefing over pictures of the ground, calm, low and measured, serious, documentary style: "The enemy's night sights are poor, but a flare lights you up too.", a quiet room |
+| `vo_brief_no_blackout_when` | voice | 2.5 s | placeholder | male narrator, a seasoned US Army officer giving a mission briefing over pictures of the ground, calm, low and measured, serious, documentary style, setting the scene, slowly: "Mogadishu, a night in October.", a quiet room |
+| `vo_brief_no_blackout_s1` | voice | 5.5 s | placeholder | male narrator, a seasoned US Army officer giving a mission briefing over pictures of the ground, calm, low and measured, serious, documentary style: "The power is out, the streets are black, and the militia know them.", a quiet room |
+| `vo_brief_no_blackout_s2` | voice | 8 s | placeholder | male narrator, a seasoned US Army officer giving a mission briefing over pictures of the ground, calm, low and measured, serious, documentary style: "Drive to the crossroads through the dark city: rooftop gunmen, RPGs in the alleys, and crowds you cannot see.", a quiet room |
+| `vo_brief_no_blackout_s3` | voice | 4.5 s | placeholder | male narrator, a seasoned US Army officer giving a mission briefing over pictures of the ground, calm, low and measured, serious, documentary style: "A flare shows the street; so does a burning wreck.", a quiet room |
+| `vo_brief_sp_convoy_when` | voice | 2 s | placeholder | male narrator, a seasoned US Army officer giving a mission briefing over pictures of the ground, calm, low and measured, serious, documentary style, setting the scene, slowly: "Iraq, 1991.", a quiet room |
+| `vo_brief_sp_convoy_s1` | voice | 10 s | placeholder | male narrator, a seasoned US Army officer giving a mission briefing over pictures of the ground, calm, low and measured, serious, documentary style: "A supply column (four trucks, an armed Humvee at each end) has to get down the highway from east to west, past the town.", a quiet room |
+| `vo_brief_sp_convoy_s2` | voice | 5.5 s | placeholder | male narrator, a seasoned US Army officer giving a mission briefing over pictures of the ground, calm, low and measured, serious, documentary style: "It will not stop: halting in an ambush is how a column dies.", a quiet room |
+| `vo_brief_sp_convoy_s3` | voice | 4 s | placeholder | male narrator, a seasoned US Army officer giving a mission briefing over pictures of the ground, calm, low and measured, serious, documentary style: "Technicals and RPG teams are out in the dunes.", a quiet room |
+| `vo_brief_sp_convoy_s4` | voice | 4 s | placeholder | male narrator, a seasoned US Army officer giving a mission briefing over pictures of the ground, calm, low and measured, serious, documentary style: "Stay with it and kill what comes for it.", a quiet room |
+| `vo_brief_sp_convoy_s5` | voice | 2.5 s | placeholder | male narrator, a seasoned US Army officer giving a mission briefing over pictures of the ground, calm, low and measured, serious, documentary style: "Two trucks must get through.", a quiet room |
+| `vo_brief_sp_rescue_when` | voice | 2 s | placeholder | male narrator, a seasoned US Army officer giving a mission briefing over pictures of the ground, calm, low and measured, serious, documentary style, setting the scene, slowly: "Mogadishu, 1993.", a quiet room |
+| `vo_brief_sp_rescue_s1` | voice | 9.5 s | placeholder | male narrator, a seasoned US Army officer giving a mission briefing over pictures of the ground, calm, low and measured, serious, documentary style: "Four aid workers and the three UN soldiers guarding them are pinned down at the market crossroads, and the militia are closing in.", a quiet room |
+| `vo_brief_sp_rescue_s2` | voice | 8.5 s | placeholder | male narrator, a seasoned US Army officer giving a mission briefing over pictures of the ground, calm, low and measured, serious, documentary style: "Fight your way to them first; then the rescue column (two armed Humvees and a truck) comes in from the airfield.", a quiet room |
+| `vo_brief_sp_rescue_s3` | voice | 6.5 s | placeholder | male narrator, a seasoned US Army officer giving a mission briefing over pictures of the ground, calm, low and measured, serious, documentary style: "Keep the road open, cover them while they climb aboard, and see the truck home.", a quiet room |
+| `vo_brief_sp_rescue_s4` | voice | 3.5 s | placeholder | male narrator, a seasoned US Army officer giving a mission briefing over pictures of the ground, calm, low and measured, serious, documentary style: "At least four must come out alive.", a quiet room |
+| `vo_brief_sp_refinery_when` | voice | 2 s | placeholder | male narrator, a seasoned US Army officer giving a mission briefing over pictures of the ground, calm, low and measured, serious, documentary style, setting the scene, slowly: "Iraq, 1991.", a quiet room |
+| `vo_brief_sp_refinery_s1` | voice | 8.5 s | placeholder | male narrator, a seasoned US Army officer giving a mission briefing over pictures of the ground, calm, low and measured, serious, documentary style: "The enemy holds the oil refinery north-west of the town: tanks and BMPs among the storage tanks, technicals and infantry.", a quiet room |
+| `vo_brief_sp_refinery_s2` | voice | 2.5 s | placeholder | male narrator, a seasoned US Army officer giving a mission briefing over pictures of the ground, calm, low and measured, serious, documentary style: "The engineers need it working.", a quiet room |
+| `vo_brief_sp_refinery_s3` | voice | 8 s | placeholder | male narrator, a seasoned US Army officer giving a mission briefing over pictures of the ground, calm, low and measured, serious, documentary style: "Take it, but mind your fire: if three of the six storage tanks go up, the whole place burns.", a quiet room |
+| `vo_brief_sp_refinery_s4` | voice | 4 s | placeholder | male narrator, a seasoned US Army officer giving a mission briefing over pictures of the ground, calm, low and measured, serious, documentary style: "Then hold it, because they will want it back.", a quiet room |
+| `vo_brief_sp_patrol_when` | voice | 2 s | placeholder | male narrator, a seasoned US Army officer giving a mission briefing over pictures of the ground, calm, low and measured, serious, documentary style, setting the scene, slowly: "Kosovo, 1999.", a quiet room |
+| `vo_brief_sp_patrol_s1` | voice | 9 s | placeholder | male narrator, a seasoned US Army officer giving a mission briefing over pictures of the ground, calm, low and measured, serious, documentary style: "A KFOR foot patrol of eight is walking from the checkpoint up the valley road to the village square, showing the flag.", a quiet room |
+| `vo_brief_sp_patrol_s2` | voice | 8.5 s | placeholder | male narrator, a seasoned US Army officer giving a mission briefing over pictures of the ground, calm, low and measured, serious, documentary style: "Your tank is their overwatch: stay back, watch the slopes and the houses, and kill whatever opens up on them.", a quiet room |
+| `vo_brief_sp_patrol_s3` | voice | 4 s | placeholder | male narrator, a seasoned US Army officer giving a mission briefing over pictures of the ground, calm, low and measured, serious, documentary style: "The people in the village are not the enemy.", a quiet room |
+| `vo_brief_sp_patrol_s4` | voice | 4.5 s | placeholder | male narrator, a seasoned US Army officer giving a mission briefing over pictures of the ground, calm, low and measured, serious, documentary style: "At least four of the patrol must reach the square.", a quiet room |
+| `vo_brief_sp_dustoff_when` | voice | 2 s | placeholder | male narrator, a seasoned US Army officer giving a mission briefing over pictures of the ground, calm, low and measured, serious, documentary style, setting the scene, slowly: "Iraq, 1991.", a quiet room |
+| `vo_brief_sp_dustoff_s1` | voice | 6 s | placeholder | male narrator, a seasoned US Army officer giving a mission briefing over pictures of the ground, calm, low and measured, serious, documentary style: "SABRE 4 ran onto a mine out in the open desert and is burning.", a quiet room |
+| `vo_brief_sp_dustoff_s2` | voice | 7 s | placeholder | male narrator, a seasoned US Army officer giving a mission briefing over pictures of the ground, calm, low and measured, serious, documentary style: "Its crew got out, three of them badly hurt, and the enemy has seen the smoke.", a quiet room |
+| `vo_brief_sp_dustoff_s3` | voice | 3.5 s | placeholder | male narrator, a seasoned US Army officer giving a mission briefing over pictures of the ground, calm, low and measured, serious, documentary style: "A medevac helicopter is on its way.", a quiet room |
+| `vo_brief_sp_dustoff_s4` | voice | 13 s | placeholder | male narrator, a seasoned US Army officer giving a mission briefing over pictures of the ground, calm, low and measured, serious, documentary style: "Get to them, hold the ground round the wreck till it comes, then keep the landing zone clear while it sets down, its medics bring the wounded aboard, and it lifts off.", a quiet room |
+| `vo_brief_sp_dustoff_s5` | voice | 4.5 s | placeholder | male narrator, a seasoned US Army officer giving a mission briefing over pictures of the ground, calm, low and measured, serious, documentary style: "At least two of the wounded must be flown out.", a quiet room |
+| `vo_brief_ua_belt_when` | voice | 2 s | placeholder | male narrator, a seasoned US Army officer giving a mission briefing over pictures of the ground, calm, low and measured, serious, documentary style, setting the scene, slowly: "Southern Ukraine, summer 2023.", a quiet room |
+| `vo_brief_ua_belt_s1` | voice | 3.5 s | placeholder | male narrator, a seasoned US Army officer giving a mission briefing over pictures of the ground, calm, low and measured, serious, documentary style: "Your Ukrainian Abrams platoon leads the assault.", a quiet room |
+| `vo_brief_ua_belt_s2` | voice | 8.5 s | placeholder | male narrator, a seasoned US Army officer giving a mission briefing over pictures of the ground, calm, low and measured, serious, documentary style: "The engineers have cleared one lane up the road through the mine belt, and the fields either side are sown thick.", a quiet room |
+| `vo_brief_ua_belt_s3` | voice | 8.5 s | placeholder | male narrator, a seasoned US Army officer giving a mission briefing over pictures of the ground, calm, low and measured, serious, documentary style: "Stay in the lane, break the strongpoint at the crossroads, then take the village and hold it against the counterattack.", a quiet room |
+| `vo_brief_ua_treeline_when` | voice | 2 s | placeholder | male narrator, a seasoned US Army officer giving a mission briefing over pictures of the ground, calm, low and measured, serious, documentary style, setting the scene, slowly: "Eastern Ukraine, winter 2024.", a quiet room |
+| `vo_brief_ua_treeline_s1` | voice | 10 s | placeholder | male narrator, a seasoned US Army officer giving a mission briefing over pictures of the ground, calm, low and measured, serious, documentary style: "The village at the edge of the forest is the last before the town, and the few people left in it would not leave.", a quiet room |
+| `vo_brief_ua_treeline_s2` | voice | 7 s | placeholder | male narrator, a seasoned US Army officer giving a mission briefing over pictures of the ground, calm, low and measured, serious, documentary style: "Wave after wave of armour and infantry will come down the valley road out of the north.", a quiet room |
+| `vo_brief_ua_treeline_s3` | voice | 4 s | placeholder | male narrator, a seasoned US Army officer giving a mission briefing over pictures of the ground, calm, low and measured, serious, documentary style: "Hold the tree line; nothing gets into the village.", a quiet room |
+| `vo_brief_nato_border_when` | voice | 2.5 s | placeholder | male narrator, a seasoned US Army officer giving a mission briefing over pictures of the ground, calm, low and measured, serious, documentary style, setting the scene, slowly: "NATO's eastern flank, a what-if.", a quiet room |
+| `vo_brief_nato_border_s1` | voice | 7 s | placeholder | male narrator, a seasoned US Army officer giving a mission briefing over pictures of the ground, calm, low and measured, serious, documentary style: "The war has spilled over the border, and a column is coming for the river bridge.", a quiet room |
+| `vo_brief_nato_border_s2` | voice | 3 s | placeholder | male narrator, a seasoned US Army officer giving a mission briefing over pictures of the ground, calm, low and measured, serious, documentary style: "Refugees are still crossing it, westward.", a quiet room |
+| `vo_brief_nato_border_s3` | voice | 11.5 s | placeholder | male narrator, a seasoned US Army officer giving a mission briefing over pictures of the ground, calm, low and measured, serious, documentary style: "Your US platoon and an allied infantry section hold the west bank until the brigade comes up: let the refugees over, and let nothing with a gun across.", a quiet room |
+| `vo_brief_nato_border_s4` | voice | 3.5 s | placeholder | male narrator, a seasoned US Army officer giving a mission briefing over pictures of the ground, calm, low and measured, serious, documentary style: "The guns (ARTY) and the Apaches are yours.", a quiet room |
