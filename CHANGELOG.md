@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.136.1
+**Civilians speak up in Ukraine and Afghanistan.** 561 new voice recordings for the villagers:
+- Their small talk and replies, and angry shouts, in Ukrainian, Russian, Polish, Pashto and
+  Dari. They talk about children, cooking, flour and water, the clinic, a sister, the old
+  days, prayer.
+- Three more takes of each resupply radio call, so they repeat less.
+
 ## 0.136.0
 **The platoon's tanks drive with care too.** The other tanks of your platoon, and our other
 vehicles, now keep clear of the same things your own driver does:
