@@ -12,6 +12,7 @@ import { groundHeight, lineOfSight, bridgeLocal } from './terrain.js';
 import { Pather, PATH } from './pathing.js';
 import { AMMO, superElevation, flightTime } from './ballistics.js';
 import { hitBuilding } from './world.js';
+import { hazardsNear, WAIT_FOR } from './drivecalls.js';
 import { traction, markLife } from './ground.js';
 import { play } from './audio.js';
 import { moraleSlack } from './climate.js';
@@ -347,15 +348,26 @@ export class Unit {
     // feel ahead for what is in the way (buildings, barriers, boulders, a face too steep to climb)
     // and go round it: the way it is turning is kept for a moment so it doesn't dither
     const probe = 12 + Math.abs(st.speed) * 1.5, hw = this.spec.width * 0.6;
+    // ours also mind what the route planner doesn't know about: the poles and the street lights,
+    // the trees and wrecks, people, our own men, animals, a train (drivecalls.js), even on a route
+    const g = this.game, ai = this.ai;
+    const hz = this.side === 'blue' ? hazardsNear(g, st.x, st.z, probe + 8, this) : null;
+    const hazardAlong = (ang) => {
+      if (!hz) return null;
+      const h = st.heading + ang;
+      for (const f of [0.25, 0.4, 0.55, 0.7, 0.85, 1]) { const k = hz(st.x + Math.sin(h) * probe * f, st.z + Math.cos(h) * probe * f, hw); if (k) return k; }
+      return null;
+    };
     const clearAlong = (ang) => {
       const h = st.heading + ang;
-      for (const f of [0.4, 0.7, 1]) if (this.blockedAt(st.x + Math.sin(h) * probe * f, st.z + Math.cos(h) * probe * f, hw)) return false;
-      return true;
+      // (on a route the straight way is the planner's and clear of those; a swerve off it isn't)
+      if (!planned || ang !== 0) for (const f of [0.4, 0.7, 1]) if (this.blockedAt(st.x + Math.sin(h) * probe * f, st.z + Math.cos(h) * probe * f, hw)) return false;
+      return !hazardAlong(ang);
     };
-    const ai = this.ai;
     ai.dodgeT = Math.max(0, (ai.dodgeT || 0) - 1 / 30);
-    let caution = 1;
-    if (!planned && !clearAlong(0)) {
+    let caution = 1, hold = false;
+    const ahead = Math.abs(st.speed) > 0.3 || speed > 0 ? hazardAlong(0) : null;
+    if ((!planned || ahead) && !clearAlong(0)) {
       if (!ai.dodgeT) {
         // the side that is nearer the way we want to go, if it's clear
         const pref = Math.sign(wrap(want - st.heading)) || (Math.random() < 0.5 ? -1 : 1);
@@ -364,14 +376,23 @@ export class Unit {
           if (clearAlong(pref * ang)) { ai.dodge = pref * ang; break; }
           if (clearAlong(-pref * ang)) { ai.dodge = -pref * ang; break; }
         }
-        if (!ai.dodge) ai.dodge = pref * 1.7;
-        ai.dodgeT = 1;
+        if (!ai.dodge) {
+          // no way round: wait for people, animals or a train to go by; push past anything else
+          hold = !!ahead && WAIT_FOR.has(ahead);
+          ai.dodge = hold ? 0 : pref * 1.7;
+        }
+        ai.dodgeT = hold ? 0.3 : 1;
+        ai.holdFor = hold ? ahead : null;
       }
       want = st.heading + ai.dodge;
-      caution = 0.5;
-    } else if (!planned && ai.dodgeT > 0 && ai.dodge) {
-      // past it: keep the turn a moment longer so the hull's corner clears it
-      if (!clearAlong(wrap(want - st.heading))) want = st.heading + ai.dodge * 0.6;
+      caution = ai.holdFor ? 0 : 0.5;
+      hold = !!ai.holdFor;
+    } else {
+      ai.holdFor = null;
+      if (ai.dodgeT > 0 && ai.dodge) {
+        // past it: keep the turn a moment longer so the hull's corner clears it
+        if (!clearAlong(wrap(want - st.heading))) want = st.heading + ai.dodge * 0.6;
+      }
     }
     // keep clear of the others, wrecks too: look a few seconds ahead at where each is going, steer
     // away from a near miss and ease off behind one in front; meeting head on, both bear the same
@@ -404,7 +425,8 @@ export class Unit {
     // round in a U-turn (backing off, turning, if it runs into something on the way)
     const turnIn = this.spec.wheeled && Math.abs(err) > 1 ? Math.max(0.25, speed) * give * caution : 0;
     this.input.throttle = d < arrive ? 0 : Math.max(turnIn, speed * slow * caution * give * square * clamp(1 - Math.abs(err) / 1.4, 0, 1));
-    this.input.brake = d < arrive;
+    this.input.brake = d < arrive || hold;
+    if (hold) this.input.throttle = 0;
     return d;
   }
 
