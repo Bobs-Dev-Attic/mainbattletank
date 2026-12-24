@@ -37,3 +37,12 @@ describe('the briefing told over the fly-over', () => {
     expect(readTime(story)).toBeGreaterThan(4);
   });
 });
+
+describe('the narration recorded', () => {
+  it('keeps each sentence up for as long as it is said', () => {
+    const story = ['Short.', 'Also short.'];
+    const caps = captions(story, 60, [9, 0]);
+    expect(caps[0].t1 - caps[0].t0).toBeGreaterThan(caps[1].t1 - caps[1].t0);
+    expect(readTime(story, [9, 0])).toBeGreaterThanOrEqual(9.5);
+  });
+});

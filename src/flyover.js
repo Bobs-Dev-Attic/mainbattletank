@@ -7,6 +7,8 @@
 import * as THREE from 'three';
 import { groundHeight } from './terrain.js';
 import { liftClear } from './world.js';
+import { play, hasRecording, recordingLength, hushVoice } from './audio.js';
+import { narrationIds } from './narration.js';
 
 const FAR = 2200; // nothing further from the start than this is flown to
 const MERGE = 180;
@@ -169,16 +171,20 @@ export function briefParts(brief) {
   return { when, story: all, orders: orders.slice(0, 4) };
 }
 
-/** How long it takes to read the story (s). */
-export const readTime = (story) => story.reduce((a, t) => a + Math.max(2.4, t.length / READ_RATE), 0);
+/** How long a sentence is up (s): time to read it, or to hear it said (its recording's length,
+ *  `len`, when there is one) and a breath after. */
+const sayTime = (t, len = 0) => Math.max(2.4, t.length / READ_RATE, len ? len + 0.5 : 0);
+
+/** How long it takes to read (or hear) the story (s); lens: its recordings' lengths. */
+export const readTime = (story, lens = []) => story.reduce((a, t, i) => a + sayTime(t, lens[i]), 0);
 
 /** The captions along the flight of T s: [{ t0, t1, text }], one sentence after another from the
  *  end of the opening card, each given time for its length, finished a little before landing. */
-export function captions(story, T) {
-  const room = Math.max(1, T - OPENER - 1.2), need = readTime(story), k = room / Math.max(need, 1e-6);
+export function captions(story, T, lens = []) {
+  const room = Math.max(1, T - OPENER - 1.2), need = readTime(story, lens), k = room / Math.max(need, 1e-6);
   const out = [];
   let t = OPENER;
-  for (const text of story) { const d = Math.max(2.4, text.length / READ_RATE) * k; out.push({ t0: t, t1: t + d, text }); t += d; }
+  story.forEach((text, i) => { const d = sayTime(text, lens[i]) * k; out.push({ t0: t, t1: t + d, text }); t += d; });
   return out;
 }
 
@@ -245,18 +251,23 @@ export class Flyover {
     });
     // long enough to read the briefing by (a tap still skips it)
     const parts = briefParts(g.mission.brief || '');
-    const T = Math.min(48, Math.max(flightTime(L), OPENER + readTime(parts.story) + 1.5));
+    // the narration, where it's been recorded: each sentence up for as long as it's said
+    const ids = narrationIds(g.missionKey || '');
+    const voiced = ids.story.length === parts.story.length;
+    const lens = voiced ? ids.story.map((id) => (hasRecording(id) ? recordingLength(id) : 0)) : [];
+    const T = Math.min(60, Math.max(flightTime(L), OPENER + readTime(parts.story, lens) + 1.5));
     this.on = {
       w: 0, T, L, curve, lift: soft, marks, ease: easeTable(0.22, 0.4), eye, fwd: new THREE.Vector3(fx, 0, fz),
       start: new THREE.Vector3(o.x, gy(o.x, o.z) + 2, o.z), tank: new THREE.Vector3(P.x, ty + 2, P.z),
       near: 0.25, bank: 0, label: '', stop: null, title: (g.mission.name || '').toUpperCase(),
-      when: parts.when.toUpperCase(), orders: parts.orders, caps: captions(parts.story, T),
+      when: parts.when.toUpperCase(), orders: parts.orders, caps: captions(parts.story, T, lens),
+      voice: voiced ? ids : null, said: -1,
       card: true, caption: '', full: '', showOrders: false,
     };
     return true;
   }
 
-  skip() { this.end(); }
+  skip() { if (this.on && this.on.said > -1) hushVoice(); this.end(); }
 
   /** Hands over: we're in the commander's sight, looking where the tank is pointing. */
   end() {
@@ -310,6 +321,17 @@ export class Flyover {
     k.stop = next ? next.stop : null;
     k.label = next ? next.stop.label : 'YOUR PLATOON';
     const said = briefAt(k.caps, k.w);
+    // the narrator: the place and date over the title card, then each sentence as it comes up
+    if (k.voice) {
+      // (step 0 the dateline, at half a second; step i the i-th sentence, as its caption comes up)
+      const due = (j) => (j === 0 ? k.w >= 0.5 : k.w >= k.caps[j - 1].t0);
+      let id = null;
+      while (k.said < k.caps.length && due(k.said + 1)) {
+        k.said++;
+        id = k.said === 0 ? (k.when ? k.voice.when : null) : k.voice.story[k.said - 1];
+      }
+      if (id && hasRecording(id)) play(id); // (only the latest, if the flight jumped on)
+    }
     k.card = said.card; k.caption = said.caption; k.full = said.full; k.showOrders = said.orders;
     // (the turret roof and the sight's own housing out of the picture as the eye gets there)
     k.near = R < 1.5 ? 0.25 + (7 - 0.25) * (1 - R / 1.5) : 0.25;

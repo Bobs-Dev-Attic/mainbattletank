@@ -9,6 +9,7 @@
 // hiss and squelch, so a clean recording sounds right too.
 
 import { radioSounds, VOICES } from './callsigns.js';
+import { NARRATION, narrationIds } from './narration.js';
 
 export const SOUNDS = [
   // ---- the Abrams ----
@@ -1066,6 +1067,19 @@ export const BLOCKED_LINES = {
 };
 for (const [kind, [words, how]] of Object.entries(BLOCKED_LINES)) {
   SOUNDS.push({ id: `vo_drv_stop_${kind}`, sec: 3, voice: true, since: ['lamp', 'troops', 'animal', 'train'].includes(kind) ? '0.135.2' : '0.135.1', prompt: `male US Army tank driver over intercom, ${how}, stopping the tank because there is no way round an obstacle: "${words}"` });
+}
+
+// ---- 0.140.1: the fly-over's narration (flyover.js, narration.js): each mission's brief read
+// over the opening flight a sentence at a time, the place and date over the title card. One
+// narrator for them all; until a sentence is recorded it is only shown ----
+const NARRATOR = 'male narrator, a seasoned US Army officer giving a mission briefing over pictures of the ground, calm, low and measured, serious, documentary style';
+for (const [mission, n] of Object.entries(NARRATION)) {
+  const ids = narrationIds(mission);
+  // (a quote inside the words in single quotes, so the prompt keeps one pair of double ones)
+  const say = (t) => t.replace(/"/g, "'");
+  const sec = (t) => Math.max(2, Math.round((t.split(/\s+/).length / 2.6 + 0.6) * 2) / 2);
+  if (n.when) SOUNDS.push({ id: ids.when, sec: sec(n.when), voice: true, since: '0.140.1', prompt: `${NARRATOR}, setting the scene, slowly: "${say(n.when)}.", a quiet room` });
+  n.story.forEach((t, i) => SOUNDS.push({ id: ids.story[i], sec: sec(t), voice: true, since: '0.140.1', prompt: `${NARRATOR}: "${say(t)}", a quiet room` }));
 }
 
 export const SOUND_IDS = new Set(SOUNDS.map((s) => s.id));
