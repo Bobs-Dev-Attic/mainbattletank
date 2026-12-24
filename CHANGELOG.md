@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.136.3
+**Real birds and animals.** 255 new recordings replace the stand-in sounds:
+- Birds: the dawn chorus, blackbird, cuckoo, woodpecker, lark, partridge, doves and pigeons
+  (and their startled flapping), sparrows, bulbuls and gulls.
+- Farm and street animals: cows, donkeys, goats, sheep and lambs, chickens and the rooster, cats,
+  and dogs chasing, snarling and gnawing. Each has their calls, alarms and dying cries.
+- Crowds: chanting, jeering, roaring and grieving.
+Every sound in the game now has a real recording.
+
 ## 0.136.2
 **The driver and commander have their voices.** 100 new recordings:
 - All 15 of the driver's "no way round, stopping" lines.
