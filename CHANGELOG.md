@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.140.2
+**The driver speaks up.** When he steers round something in your way, the driver now says
+"Going round it" over the intercom in his own voice (five takes), instead of only showing it as
+text.
+
 ## 0.140.1
 **A voice for the fly-over.** Each mission's briefing is now set up to be spoken by a narrator
 during the opening fly-over: the place and date over the title card, then each sentence as its
