@@ -1,5 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { replayLength, replayAt, sightFov, flybyPoint, killerLabel, KillCam, REPLAY, SLOW, REWIND, nameOf, fitFov } from '../src/killcam.js';
+import { NPOSE } from '../src/infantry.js';
 
 describe('kill cam', () => {
   it('plays the last moment slowed', () => {
@@ -124,5 +125,38 @@ describe('what the replay records', () => {
     expect(us).toContain(near);
     expect(us).not.toContain(corner); // 3.4 km off on the diagonal
     expect(us).not.toContain(far);
+  });
+});
+
+describe('people on foot in the replay', () => {
+  const man = (x, z, o = {}) => ({ side: 'red', bones: {}, pose: new Float32Array(NPOSE).fill(o.p ?? 0), ey: 1.5, ...o,
+    model: { parent: {}, visible: true, position: { x, y: 0, z }, rotation: { x: 0, y: o.h ?? 0, z: 0 } } });
+  const P = { alive: true, st: { x: 0, z: 0 }, model: { root: { position: { x: 0, y: 0, z: 0 }, rotation: { x: 0, y: 0, z: 0 } } } };
+
+  it('records the armed men before the onlookers, only within reach', () => {
+    const rifle = man(900, 0), civ = man(50, 0, { civ: true }), far = man(1600, 0);
+    const kc = new KillCam({ player: P, time: 1, units: [P], soldiers: [civ, rifle, far], combat: { rounds: [] } });
+    kc.record(0.1);
+    expect(kc.frames[0].ss).toEqual([rifle, civ]);
+  });
+
+  it('plays back where a man was, which way he faced and how he stood', () => {
+    const s = man(10, 0);
+    const g = { player: P, time: 0, units: [P], soldiers: [s], combat: { rounds: [] } };
+    const kc = new KillCam(g);
+    kc.record(0.1);
+    s.model.position.x = 20; s.model.rotation.y = 1; s.pose.fill(0.6); g.time = 1;
+    kc.record(0.1);
+    const p = kc.soldierAt(s, 0.5);
+    expect(p[0]).toBeCloseTo(15);
+    expect(p[4]).toBeCloseTo(0.5);
+    expect(p[7]).toBeCloseTo(1.5); // his eyes above his feet
+    expect(p[8]).toBeCloseTo(0.3); // half way into the new stance
+  });
+
+  it('names a man by what he carries', () => {
+    expect(nameOf({ bones: {}, rpg: true })).toBe('RPG GUNNER');
+    expect(nameOf({ bones: {} })).toBe('RIFLEMAN');
+    expect(killerLabel({}, { bones: {}, rpg: true }, null, 120)).toBe('KILLED BY RPG GUNNER · 120 M');
   });
 });

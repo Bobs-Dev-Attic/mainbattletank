@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.139.0
+**Soldiers in the replay.** The kill cam now records the people on foot as well as the
+vehicles:
+- Infantry, RPG teams, machine gunners and civilians within 1.5 km of your tank are recorded,
+  up to 120 of them, armed ones first.
+- In the replay each one is where they were, facing the way they faced, and running, kneeling,
+  aiming or diving for cover as they did.
+- Knocked out by an RPG? The replay now plays from the gunner's own eyes, and names him:
+  "KILLED BY RPG GUNNER · 150 M".
+- Up to three more enemy soldiers get cameras of their own, RPG gunners first.
+
 ## 0.138.1
 **The replay sees further.** The kill cam now records every vehicle within 3 km of your tank
 (it was about 1.7 km). A long-range kill can be replayed from the shooter's sight, and enemies
