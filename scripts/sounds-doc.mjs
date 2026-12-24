@@ -1,9 +1,10 @@
 // Writes docs/SOUNDS.md from the list in src/sounds.js: every sound the game plays, the file
 // name it looks for, its length and a prompt for generating it (npm run sounds:doc). And
 // docs/placeholder-voices.csv: every spoken line still without a recording, with its words, the
-// voice, the language, the sound around it, a translation, and how long to say it in. And
-// docs/placeholder-sounds.csv: every sound effect still on its placeholder, with its length. The
-// sheets list only what is still to make: a recorded sound comes off, and an empty sheet goes.
+// voice, the language, the sound around it, a translation, how long to say it in, and the whole
+// prompt to paste into ComfyUI. And docs/placeholder-sounds.csv: every sound effect still on its
+// placeholder, with its length. The sheets list only what is still to make: a recorded sound comes
+// off, and an empty sheet goes.
 import { writeFileSync, readdirSync, readFileSync, existsSync, rmSync } from 'node:fs';
 import { SOUNDS, recordingsFor, CIV_LANGS } from '../src/sounds.js';
 
@@ -108,13 +109,19 @@ function voiceRow(s) {
   const sound = o ? o.Sound : m[3].replace(/\s*\([^)]*\)\s*/g, ' ').trim() || (/intercom/.test(voice) ? 'tank intercom' : '');
   return [s.id, voice, quote, o ? o.Language : lang, sound, o && o.Translation ? o.Translation : s.en || '', speak(quote, s.sec, lang)];
 }
+/** The whole prompt for a row, ready to paste into ComfyUI: the voice, the language when it isn't
+ *  English, the words in quotes, then the sound around them. */
+function voicePrompt([, voice, quote, lang, sound]) {
+  const speaking = lang && lang !== 'English' && !/speaking /.test(voice) ? `, speaking ${lang}` : '';
+  return `${voice}${speaking}: "${quote}"${sound ? `, ${sound}` : ''}`;
+}
 const lines = [];
 for (const s of SOUNDS) {
   if (!s.voice || have[s.id] || s.net) continue; // (the platoon net has its own sheet)
   const row = voiceRow(s);
-  if (row) lines.push(row.map(cell).join(','));
+  if (row) lines.push([...row, voicePrompt(row)].map(cell).join(','));
 }
-sheet(CSV, 'Id,Voice,Quote,Language,Sound,Translation,Seconds', lines);
+sheet(CSV, 'Id,Voice,Quote,Language,Sound,Translation,Seconds,Prompt', lines);
 console.log(`docs/placeholder-voices.csv: ${lines.length} lines without a recording`);
 
 // ---- docs/placeholder-sounds.csv ----
