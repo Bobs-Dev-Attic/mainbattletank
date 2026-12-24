@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.136.4
+**For the sound makers:** the sheet of voice lines still to record
+(`docs/placeholder-voices.csv`) now has a Prompt column with the whole prompt for each line,
+ready to paste into ComfyUI. It has the voice, the language, the words and the sound around them.
+The nine lines left are the driver's "Going round it." and the amazed "No way!" reply in Pashto,
+Dari, Russian, Ukrainian and Polish.
+
 ## 0.136.3
 **Real birds and animals.** 255 new recordings replace the stand-in sounds:
 - Birds: the dawn chorus, blackbird, cuckoo, woodpecker, lark, partridge, doves and pigeons
