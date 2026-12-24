@@ -862,57 +862,57 @@ is still what plays for the old use, but the new weapon only sounds like it unti
 | `crow_squabble` | 0.124.0 | nothing | ✅ recorded |
 | `crow_flock` | 0.124.0 | nothing | ✅ recorded |
 | `crow_alarm` | 0.124.0 | nothing | ✅ recorded |
-| `pigeon_flush` | 0.134.0 | nothing | needs a recording |
-| `gull_cry` | 0.134.0 | nothing | needs a recording |
-| `bulbul_song` | 0.134.0 | nothing | needs a recording |
-| `sparrow_chatter` | 0.134.0 | nothing | needs a recording |
-| `pigeon_coo` | 0.134.0 | nothing | needs a recording |
-| `dove_coo` | 0.134.0 | nothing | needs a recording |
-| `partridge_call` | 0.134.0 | nothing | needs a recording |
-| `lark_song` | 0.134.0 | nothing | needs a recording |
-| `woodpecker_drum` | 0.134.0 | nothing | needs a recording |
-| `cuckoo_call` | 0.134.0 | nothing | needs a recording |
-| `blackbird_song` | 0.134.0 | nothing | needs a recording |
-| `dawn_chorus` | 0.134.0 | nothing | needs a recording |
-| `crowd_grief` | 0.133.0 | nothing | needs a recording |
-| `crowd_jeer` | 0.133.0 | nothing | needs a recording |
-| `crowd_chant` | 0.133.0 | nothing | needs a recording |
-| `crowd_roar` | 0.133.0 | nothing | needs a recording |
-| `cat_dying` | 0.133.0 | nothing | needs a recording |
-| `cat_hiss` | 0.133.0 | nothing | needs a recording |
-| `cat_yowl` | 0.133.0 | nothing | needs a recording |
-| `cat_mew` | 0.133.0 | nothing | needs a recording |
-| `cat_meow` | 0.133.0 | nothing | needs a recording |
-| `chicken_dying` | 0.132.0 | nothing | needs a recording |
-| `chicken_squawk` | 0.132.0 | nothing | needs a recording |
-| `chicken_alert` | 0.132.0 | nothing | needs a recording |
-| `rooster_crow` | 0.132.0 | nothing | needs a recording |
-| `chicken_bawk` | 0.132.0 | nothing | needs a recording |
-| `chicken_cluck` | 0.132.0 | nothing | needs a recording |
-| `dog_dying` | 0.132.0 | nothing | needs a recording |
-| `dog_chase` | 0.132.0 | nothing | needs a recording |
-| `dog_snarl` | 0.132.0 | nothing | needs a recording |
-| `dog_gnaw` | 0.132.0 | nothing | needs a recording |
-| `donkey_dying` | 0.131.0 | nothing | needs a recording |
-| `donkey_alarm` | 0.131.0 | nothing | needs a recording |
-| `donkey_snort` | 0.131.0 | nothing | needs a recording |
-| `donkey_grunt` | 0.131.0 | nothing | needs a recording |
-| `donkey_bray` | 0.131.0 | nothing | needs a recording |
-| `cow_dying` | 0.131.0 | nothing | needs a recording |
-| `cow_bellow` | 0.131.0 | nothing | needs a recording |
-| `cow_snort` | 0.131.0 | nothing | needs a recording |
-| `cow_chew` | 0.131.0 | nothing | needs a recording |
-| `cow_low` | 0.131.0 | nothing | needs a recording |
-| `cow_calf` | 0.131.0 | nothing | needs a recording |
-| `sheep_dying` | 0.130.0 | nothing | needs a recording |
-| `sheep_alarm` | 0.130.0 | nothing | needs a recording |
-| `sheep_stamp` | 0.130.0 | nothing | needs a recording |
-| `sheep_flock` | 0.130.0 | nothing | needs a recording |
-| `sheep_lamb` | 0.130.0 | nothing | needs a recording |
-| `goat_dying` | 0.130.0 | nothing | needs a recording |
-| `goat_scream` | 0.130.0 | nothing | needs a recording |
-| `goat_snort` | 0.130.0 | nothing | needs a recording |
-| `goat_kid` | 0.130.0 | nothing | needs a recording |
+| `pigeon_flush` | 0.134.0 | nothing | ✅ recorded |
+| `gull_cry` | 0.134.0 | nothing | ✅ recorded |
+| `bulbul_song` | 0.134.0 | nothing | ✅ recorded |
+| `sparrow_chatter` | 0.134.0 | nothing | ✅ recorded |
+| `pigeon_coo` | 0.134.0 | nothing | ✅ recorded |
+| `dove_coo` | 0.134.0 | nothing | ✅ recorded |
+| `partridge_call` | 0.134.0 | nothing | ✅ recorded |
+| `lark_song` | 0.134.0 | nothing | ✅ recorded |
+| `woodpecker_drum` | 0.134.0 | nothing | ✅ recorded |
+| `cuckoo_call` | 0.134.0 | nothing | ✅ recorded |
+| `blackbird_song` | 0.134.0 | nothing | ✅ recorded |
+| `dawn_chorus` | 0.134.0 | nothing | ✅ recorded |
+| `crowd_grief` | 0.133.0 | nothing | ✅ recorded |
+| `crowd_jeer` | 0.133.0 | nothing | ✅ recorded |
+| `crowd_chant` | 0.133.0 | nothing | ✅ recorded |
+| `crowd_roar` | 0.133.0 | nothing | ✅ recorded |
+| `cat_dying` | 0.133.0 | nothing | ✅ recorded |
+| `cat_hiss` | 0.133.0 | nothing | ✅ recorded |
+| `cat_yowl` | 0.133.0 | nothing | ✅ recorded |
+| `cat_mew` | 0.133.0 | nothing | ✅ recorded |
+| `cat_meow` | 0.133.0 | nothing | ✅ recorded |
+| `chicken_dying` | 0.132.0 | nothing | ✅ recorded |
+| `chicken_squawk` | 0.132.0 | nothing | ✅ recorded |
+| `chicken_alert` | 0.132.0 | nothing | ✅ recorded |
+| `rooster_crow` | 0.132.0 | nothing | ✅ recorded |
+| `chicken_bawk` | 0.132.0 | nothing | ✅ recorded |
+| `chicken_cluck` | 0.132.0 | nothing | ✅ recorded |
+| `dog_dying` | 0.132.0 | nothing | ✅ recorded |
+| `dog_chase` | 0.132.0 | nothing | ✅ recorded |
+| `dog_snarl` | 0.132.0 | nothing | ✅ recorded |
+| `dog_gnaw` | 0.132.0 | nothing | ✅ recorded |
+| `donkey_dying` | 0.131.0 | nothing | ✅ recorded |
+| `donkey_alarm` | 0.131.0 | nothing | ✅ recorded |
+| `donkey_snort` | 0.131.0 | nothing | ✅ recorded |
+| `donkey_grunt` | 0.131.0 | nothing | ✅ recorded |
+| `donkey_bray` | 0.131.0 | nothing | ✅ recorded |
+| `cow_dying` | 0.131.0 | nothing | ✅ recorded |
+| `cow_bellow` | 0.131.0 | nothing | ✅ recorded |
+| `cow_snort` | 0.131.0 | nothing | ✅ recorded |
+| `cow_chew` | 0.131.0 | nothing | ✅ recorded |
+| `cow_low` | 0.131.0 | nothing | ✅ recorded |
+| `cow_calf` | 0.131.0 | nothing | ✅ recorded |
+| `sheep_dying` | 0.130.0 | nothing | ✅ recorded |
+| `sheep_alarm` | 0.130.0 | nothing | ✅ recorded |
+| `sheep_stamp` | 0.130.0 | nothing | ✅ recorded |
+| `sheep_flock` | 0.130.0 | nothing | ✅ recorded |
+| `sheep_lamb` | 0.130.0 | nothing | ✅ recorded |
+| `goat_dying` | 0.130.0 | nothing | ✅ recorded |
+| `goat_scream` | 0.130.0 | nothing | ✅ recorded |
+| `goat_snort` | 0.130.0 | nothing | ✅ recorded |
+| `goat_kid` | 0.130.0 | nothing | ✅ recorded |
 | `camel_run` | 0.125.0 | nothing | ✅ recorded |
 | `camel_bellow` | 0.125.0 | nothing | ✅ recorded |
 | `camel_snort` | 0.125.0 | nothing | ✅ recorded |
@@ -1478,57 +1478,57 @@ is still what plays for the old use, but the new weapon only sounds like it unti
 | `camel_snort` | one-shot | 1 s | ✅ camel_snort_01.mp3, camel_snort_02.mp3, camel_snort_03.mp3, camel_snort_04.mp3, camel_snort_05.mp3 | a camel lifting its head and snorting in alarm, a sharp blast of air through its nostrils and a short grunt, close, desert, outdoors |
 | `camel_bellow` | one-shot | 2.5 s | ✅ camel_bellow_01.mp3, camel_bellow_02.mp3, camel_bellow_03.mp3, camel_bellow_04.mp3, camel_bellow_05.mp3 | an alarmed camel bellowing as it lurches up and runs off, a loud deep roaring groan with a gurgle, outdoors, desert, about 20 metres away |
 | `camel_run` | one-shot | 3 s | ✅ camel_run_01.mp3, camel_run_02.mp3, camel_run_03.mp3, camel_run_04.mp3, camel_run_05.mp3 | a few camels running away across soft sand: muffled heavy padded footfalls in a loping rhythm, sand thrown up, no hooves, no voices, outdoors |
-| `goat_kid` | one-shot | 1 s | placeholder | a young goat kid bleating for its mother, a high thin wavering maa-aa, close, hillside, outdoors |
-| `goat_snort` | one-shot | 0.8 s | placeholder | a goat lifting its head and giving a sharp alarm snort, a short explosive sneeze through the nose, close, hillside, outdoors |
-| `goat_scream` | one-shot | 1.5 s | placeholder | a frightened goat screaming as the herd bolts, a loud harsh human-like yell, hooves clattering on stones, outdoors |
-| `goat_dying` | one-shot | 1.8 s | placeholder | a wounded goat crying out, a harsh broken bleat fading to a groan, a body falling on stony ground, outdoors, not gory |
-| `sheep_lamb` | one-shot | 1 s | placeholder | a lamb bleating for its mother, a high soft trembling baa, close, open hillside, outdoors |
-| `sheep_flock` | one-shot | 3 s | placeholder | a flock of sheep grazing on a hillside, many overlapping baas near and far, deep ewes and high lambs, a bell or two, outdoors, about 40 metres away |
-| `sheep_stamp` | one-shot | 0.8 s | placeholder | a ewe stamping a front hoof on hard ground in warning and giving a short snort, close, outdoors |
-| `sheep_alarm` | one-shot | 2 s | placeholder | a flock of sheep panicking and running: frightened bleating and a rush of many small hooves, outdoors |
-| `sheep_dying` | one-shot | 1.8 s | placeholder | a wounded sheep crying out, a weak choked bleat fading away, a body falling on grass, outdoors, not gory |
-| `cow_calf` | one-shot | 1.2 s | placeholder | a young calf bawling for its mother, a high hoarse maa, close, a field, outdoors |
-| `cow_low` | one-shot | 1.5 s | placeholder | a cow giving a soft short low moo with its mouth closed, a contented rumbling mm-mm, very close, grazing, outdoors |
-| `cow_chew` | one-shot | 2.5 s | placeholder | a cow tearing grass and chewing, the rip of grass stems and slow wet grinding, a breath through the nose, very close, quiet, outdoors |
-| `cow_snort` | one-shot | 1 s | placeholder | a cow lifting its head in alarm, a loud blowing snort and a hoof scuffing the ground, close, outdoors |
-| `cow_bellow` | one-shot | 2.5 s | placeholder | frightened cattle bellowing as the herd breaks into a run, loud panicked moos and heavy hooves thudding, outdoors |
-| `cow_dying` | one-shot | 2.5 s | placeholder | a wounded cow bellowing in pain, a long hoarse cry sinking to a groan, a heavy body falling, outdoors, not gory |
-| `donkey_bray` | one-shot | 3 s | placeholder | a donkey braying, a loud rasping hee-haw repeated several times, wheezing in and out, a village, outdoors, about 30 metres away |
-| `donkey_grunt` | one-shot | 1.2 s | placeholder | a donkey grazing, a soft grunt and a fluttering snort, a tail swishing, very close, quiet, outdoors |
-| `donkey_snort` | one-shot | 1 s | placeholder | a donkey raising its head and blowing a sharp snort of alarm, ears up, a hoof stamping, close, outdoors |
-| `donkey_alarm` | one-shot | 2 s | placeholder | a frightened donkey braying harshly as it trots away, a broken panicked hee-haw and quick hooves on hard ground, outdoors |
-| `donkey_dying` | one-shot | 2 s | placeholder | a wounded donkey crying out, a choked rasping bray that breaks off into a groan, a body falling, outdoors, not gory |
-| `dog_gnaw` | one-shot | 2.5 s | placeholder | a dog tearing at and gnawing a carcass, wet chewing, a bone cracking, low contented grunts, very close, outdoors, not gory |
-| `dog_snarl` | one-shot | 2 s | placeholder | two stray dogs snarling and snapping at each other over food, vicious growls, a sharp yelp, a brief scuffle, close, outdoors |
-| `dog_chase` | one-shot | 2.5 s | placeholder | a stray dog chasing a vehicle, frenzied rapid barking and yapping while running, paws on dirt, outdoors, moving past close |
-| `dog_dying` | one-shot | 1.5 s | placeholder | a wounded dog crying out, a sharp yelp breaking into a long fading whimper, outdoors, not gory |
-| `chicken_cluck` | one-shot | 1.5 s | placeholder | a few hens clucking contentedly as they peck about a dirt yard, soft bok-bok-bok, close, a village, outdoors |
-| `chicken_bawk` | one-shot | 2 s | placeholder | a hen giving its loud egg song, buk-buk-buk-bukAAWK, repeated, a village yard, outdoors, about 10 metres away |
-| `rooster_crow` | one-shot | 3 s | placeholder | a rooster crowing, a loud cock-a-doodle-doo, a village, outdoors, about 30 metres away, a little echo off walls |
-| `chicken_alert` | one-shot | 1.2 s | placeholder | hens giving a low worried warning call, a rapid tuk-tuk-tuk-tuk rising to a high note, close, outdoors |
-| `chicken_squawk` | one-shot | 2 s | placeholder | chickens scattering in panic, loud squawking and cackling, wings flapping hard, feathers flying, close, outdoors |
-| `chicken_dying` | one-shot | 1 s | placeholder | a chicken hit, one strangled squawk cut short and a flutter of wings, outdoors, not gory |
-| `cat_meow` | one-shot | 1.2 s | placeholder | a street cat meowing, a plaintive drawn-out miaow, once or twice, a quiet village lane, outdoors, close |
-| `cat_mew` | one-shot | 1 s | placeholder | a kitten mewing, thin high little mews, very close, outdoors |
-| `cat_yowl` | one-shot | 3 s | placeholder | two tomcats yowling at each other at night, a long eerie wailing caterwaul rising and falling, then a burst of spitting, a village at night, outdoors, about 20 metres away |
-| `cat_hiss` | one-shot | 1 s | placeholder | a frightened cat hissing and spitting, a sharp hiss and a low growl, then scrabbling claws as it bolts, close, outdoors |
-| `cat_dying` | one-shot | 1.2 s | placeholder | a cat hit, a short shrill screech cut off, outdoors, not gory |
-| `crowd_roar` | one-shot | 3 s | placeholder | an angry crowd surging forward, a rising roar of many voices, men shouting, whistles, running feet, a city street, outdoors |
-| `crowd_chant` | one-shot | 4 s | placeholder | a large angry crowd chanting a short slogan in unison, rhythmic, with clapping and fists, words indistinct (no recognisable language), a street, outdoors, about 20 metres away |
-| `crowd_jeer` | one-shot | 2.5 s | placeholder | a crowd jeering and whooping after a stone hits a tank, mocking cheers, shrill whistles, laughter, outdoors, close |
-| `crowd_grief` | one-shot | 4 s | placeholder | a crowd of villagers finding one of their own killed, women wailing and keening, men shouting in grief and fury, outdoors, about 20 metres away, no clear words |
-| `dawn_chorus` | loop | 8 s | placeholder | the dawn chorus at first light, many small songbirds singing at once from the trees and bushes near and far, bright trills and warbles, no traffic, outdoors, seamless loop |
-| `blackbird_song` | one-shot | 2.5 s | placeholder | a blackbird singing a rich, slow, fluting phrase from a treetop in a wood, about 30 metres away, outdoors, quiet |
-| `cuckoo_call` | one-shot | 1.5 s | placeholder | a cuckoo calling cu-coo once, soft and hollow, from woods across a valley, about 80 metres away, outdoors |
-| `woodpecker_drum` | one-shot | 1.5 s | placeholder | a woodpecker drumming on a dead branch, one fast hollow rattle of knocks, in a wood, about 40 metres away, outdoors |
-| `lark_song` | one-shot | 3 s | placeholder | a skylark singing high over open grassland, a long fast bubbling warble from up in the sky, outdoors, open country, quiet |
-| `partridge_call` | one-shot | 2 s | placeholder | a chukar partridge calling from rocky hillside, a run of loud chuck chuck chukar notes, echoing a little, outdoors, about 50 metres away |
-| `dove_coo` | one-shot | 2.5 s | placeholder | a dove cooing softly from a tree near some houses, a gentle three-note coo-COO-coo, warm still day, outdoors, about 20 metres away |
-| `pigeon_coo` | one-shot | 2 s | placeholder | a feral pigeon cooing on a rooftop, a low throaty burbling coo, a village, outdoors, close |
-| `sparrow_chatter` | one-shot | 2 s | placeholder | a gang of house sparrows chirping and chattering in a bush by a house, busy cheeps, a village, outdoors, close |
-| `bulbul_song` | one-shot | 2 s | placeholder | a common bulbul singing from a garden tree, a short cheerful liquid bubbling phrase, warm day, outdoors, about 20 metres away |
-| `gull_cry` | one-shot | 2 s | placeholder | seagulls crying over a beach, a few loud yelping kyow calls, a little surf behind, outdoors, about 40 metres away |
-| `pigeon_flush` | one-shot | 2 s | placeholder | a flock of pigeons bursting up off a roof in alarm, a loud clatter of many wings, then flapping away, a village, outdoors, about 30 metres away |
+| `goat_kid` | one-shot | 1 s | ✅ goat_kid_01.mp3, goat_kid_02.mp3, goat_kid_03.mp3, goat_kid_04.mp3, goat_kid_05.mp3 | a young goat kid bleating for its mother, a high thin wavering maa-aa, close, hillside, outdoors |
+| `goat_snort` | one-shot | 0.8 s | ✅ goat_snort_01.mp3, goat_snort_02.mp3, goat_snort_03.mp3, goat_snort_04.mp3, goat_snort_05.mp3 | a goat lifting its head and giving a sharp alarm snort, a short explosive sneeze through the nose, close, hillside, outdoors |
+| `goat_scream` | one-shot | 1.5 s | ✅ goat_scream_01.mp3, goat_scream_02.mp3, goat_scream_03.mp3, goat_scream_04.mp3, goat_scream_05.mp3 | a frightened goat screaming as the herd bolts, a loud harsh human-like yell, hooves clattering on stones, outdoors |
+| `goat_dying` | one-shot | 1.8 s | ✅ goat_dying_01.mp3, goat_dying_02.mp3, goat_dying_03.mp3, goat_dying_04.mp3, goat_dying_05.mp3 | a wounded goat crying out, a harsh broken bleat fading to a groan, a body falling on stony ground, outdoors, not gory |
+| `sheep_lamb` | one-shot | 1 s | ✅ sheep_lamb_01.mp3, sheep_lamb_02.mp3, sheep_lamb_03.mp3, sheep_lamb_04.mp3, sheep_lamb_05.mp3 | a lamb bleating for its mother, a high soft trembling baa, close, open hillside, outdoors |
+| `sheep_flock` | one-shot | 3 s | ✅ sheep_flock_01.mp3, sheep_flock_02.mp3, sheep_flock_03.mp3, sheep_flock_04.mp3, sheep_flock_05.mp3 | a flock of sheep grazing on a hillside, many overlapping baas near and far, deep ewes and high lambs, a bell or two, outdoors, about 40 metres away |
+| `sheep_stamp` | one-shot | 0.8 s | ✅ sheep_stamp_01.mp3, sheep_stamp_02.mp3, sheep_stamp_03.mp3, sheep_stamp_04.mp3, sheep_stamp_05.mp3 | a ewe stamping a front hoof on hard ground in warning and giving a short snort, close, outdoors |
+| `sheep_alarm` | one-shot | 2 s | ✅ sheep_alarm_01.mp3, sheep_alarm_02.mp3, sheep_alarm_03.mp3, sheep_alarm_04.mp3, sheep_alarm_05.mp3 | a flock of sheep panicking and running: frightened bleating and a rush of many small hooves, outdoors |
+| `sheep_dying` | one-shot | 1.8 s | ✅ sheep_dying_01.mp3, sheep_dying_02.mp3, sheep_dying_03.mp3, sheep_dying_04.mp3, sheep_dying_05.mp3 | a wounded sheep crying out, a weak choked bleat fading away, a body falling on grass, outdoors, not gory |
+| `cow_calf` | one-shot | 1.2 s | ✅ cow_calf_01.mp3, cow_calf_02.mp3, cow_calf_03.mp3, cow_calf_04.mp3, cow_calf_05.mp3 | a young calf bawling for its mother, a high hoarse maa, close, a field, outdoors |
+| `cow_low` | one-shot | 1.5 s | ✅ cow_low_01.mp3, cow_low_02.mp3, cow_low_03.mp3, cow_low_04.mp3, cow_low_05.mp3 | a cow giving a soft short low moo with its mouth closed, a contented rumbling mm-mm, very close, grazing, outdoors |
+| `cow_chew` | one-shot | 2.5 s | ✅ cow_chew_01.mp3, cow_chew_02.mp3, cow_chew_03.mp3, cow_chew_04.mp3, cow_chew_05.mp3 | a cow tearing grass and chewing, the rip of grass stems and slow wet grinding, a breath through the nose, very close, quiet, outdoors |
+| `cow_snort` | one-shot | 1 s | ✅ cow_snort_01.mp3, cow_snort_02.mp3, cow_snort_03.mp3, cow_snort_04.mp3, cow_snort_05.mp3 | a cow lifting its head in alarm, a loud blowing snort and a hoof scuffing the ground, close, outdoors |
+| `cow_bellow` | one-shot | 2.5 s | ✅ cow_bellow_01.mp3, cow_bellow_02.mp3, cow_bellow_03.mp3, cow_bellow_04.mp3, cow_bellow_05.mp3 | frightened cattle bellowing as the herd breaks into a run, loud panicked moos and heavy hooves thudding, outdoors |
+| `cow_dying` | one-shot | 2.5 s | ✅ cow_dying_01.mp3, cow_dying_02.mp3, cow_dying_03.mp3, cow_dying_04.mp3, cow_dying_05.mp3 | a wounded cow bellowing in pain, a long hoarse cry sinking to a groan, a heavy body falling, outdoors, not gory |
+| `donkey_bray` | one-shot | 3 s | ✅ donkey_bray_01.mp3, donkey_bray_02.mp3, donkey_bray_03.mp3, donkey_bray_04.mp3, donkey_bray_05.mp3 | a donkey braying, a loud rasping hee-haw repeated several times, wheezing in and out, a village, outdoors, about 30 metres away |
+| `donkey_grunt` | one-shot | 1.2 s | ✅ donkey_grunt_01.mp3, donkey_grunt_02.mp3, donkey_grunt_03.mp3, donkey_grunt_04.mp3, donkey_grunt_05.mp3 | a donkey grazing, a soft grunt and a fluttering snort, a tail swishing, very close, quiet, outdoors |
+| `donkey_snort` | one-shot | 1 s | ✅ donkey_snort_01.mp3, donkey_snort_02.mp3, donkey_snort_03.mp3, donkey_snort_04.mp3, donkey_snort_05.mp3 | a donkey raising its head and blowing a sharp snort of alarm, ears up, a hoof stamping, close, outdoors |
+| `donkey_alarm` | one-shot | 2 s | ✅ donkey_alarm_01.mp3, donkey_alarm_02.mp3, donkey_alarm_03.mp3, donkey_alarm_04.mp3, donkey_alarm_05.mp3 | a frightened donkey braying harshly as it trots away, a broken panicked hee-haw and quick hooves on hard ground, outdoors |
+| `donkey_dying` | one-shot | 2 s | ✅ donkey_dying_01.mp3, donkey_dying_02.mp3, donkey_dying_03.mp3, donkey_dying_04.mp3, donkey_dying_05.mp3 | a wounded donkey crying out, a choked rasping bray that breaks off into a groan, a body falling, outdoors, not gory |
+| `dog_gnaw` | one-shot | 2.5 s | ✅ dog_gnaw_01.mp3, dog_gnaw_02.mp3, dog_gnaw_03.mp3, dog_gnaw_04.mp3, dog_gnaw_05.mp3 | a dog tearing at and gnawing a carcass, wet chewing, a bone cracking, low contented grunts, very close, outdoors, not gory |
+| `dog_snarl` | one-shot | 2 s | ✅ dog_snarl_01.mp3, dog_snarl_02.mp3, dog_snarl_03.mp3, dog_snarl_04.mp3, dog_snarl_05.mp3 | two stray dogs snarling and snapping at each other over food, vicious growls, a sharp yelp, a brief scuffle, close, outdoors |
+| `dog_chase` | one-shot | 2.5 s | ✅ dog_chase_01.mp3, dog_chase_02.mp3, dog_chase_03.mp3, dog_chase_04.mp3, dog_chase_05.mp3 | a stray dog chasing a vehicle, frenzied rapid barking and yapping while running, paws on dirt, outdoors, moving past close |
+| `dog_dying` | one-shot | 1.5 s | ✅ dog_dying_01.mp3, dog_dying_02.mp3, dog_dying_03.mp3, dog_dying_04.mp3, dog_dying_05.mp3 | a wounded dog crying out, a sharp yelp breaking into a long fading whimper, outdoors, not gory |
+| `chicken_cluck` | one-shot | 1.5 s | ✅ chicken_cluck_01.mp3, chicken_cluck_02.mp3, chicken_cluck_03.mp3, chicken_cluck_04.mp3, chicken_cluck_05.mp3 | a few hens clucking contentedly as they peck about a dirt yard, soft bok-bok-bok, close, a village, outdoors |
+| `chicken_bawk` | one-shot | 2 s | ✅ chicken_bawk_01.mp3, chicken_bawk_02.mp3, chicken_bawk_03.mp3, chicken_bawk_04.mp3, chicken_bawk_05.mp3 | a hen giving its loud egg song, buk-buk-buk-bukAAWK, repeated, a village yard, outdoors, about 10 metres away |
+| `rooster_crow` | one-shot | 3 s | ✅ rooster_crow_01.mp3, rooster_crow_02.mp3, rooster_crow_03.mp3, rooster_crow_04.mp3, rooster_crow_05.mp3 | a rooster crowing, a loud cock-a-doodle-doo, a village, outdoors, about 30 metres away, a little echo off walls |
+| `chicken_alert` | one-shot | 1.2 s | ✅ chicken_alert_01.mp3, chicken_alert_02.mp3, chicken_alert_03.mp3, chicken_alert_04.mp3, chicken_alert_05.mp3 | hens giving a low worried warning call, a rapid tuk-tuk-tuk-tuk rising to a high note, close, outdoors |
+| `chicken_squawk` | one-shot | 2 s | ✅ chicken_squawk_01.mp3, chicken_squawk_02.mp3, chicken_squawk_03.mp3, chicken_squawk_04.mp3, chicken_squawk_05.mp3 | chickens scattering in panic, loud squawking and cackling, wings flapping hard, feathers flying, close, outdoors |
+| `chicken_dying` | one-shot | 1 s | ✅ chicken_dying_01.mp3, chicken_dying_02.mp3, chicken_dying_03.mp3, chicken_dying_04.mp3, chicken_dying_05.mp3 | a chicken hit, one strangled squawk cut short and a flutter of wings, outdoors, not gory |
+| `cat_meow` | one-shot | 1.2 s | ✅ cat_meow_01.mp3, cat_meow_02.mp3, cat_meow_03.mp3, cat_meow_04.mp3, cat_meow_05.mp3 | a street cat meowing, a plaintive drawn-out miaow, once or twice, a quiet village lane, outdoors, close |
+| `cat_mew` | one-shot | 1 s | ✅ cat_mew_01.mp3, cat_mew_02.mp3, cat_mew_03.mp3, cat_mew_04.mp3, cat_mew_05.mp3 | a kitten mewing, thin high little mews, very close, outdoors |
+| `cat_yowl` | one-shot | 3 s | ✅ cat_yowl_01.mp3, cat_yowl_02.mp3, cat_yowl_03.mp3, cat_yowl_04.mp3, cat_yowl_05.mp3 | two tomcats yowling at each other at night, a long eerie wailing caterwaul rising and falling, then a burst of spitting, a village at night, outdoors, about 20 metres away |
+| `cat_hiss` | one-shot | 1 s | ✅ cat_hiss_01.mp3, cat_hiss_02.mp3, cat_hiss_03.mp3, cat_hiss_04.mp3, cat_hiss_05.mp3 | a frightened cat hissing and spitting, a sharp hiss and a low growl, then scrabbling claws as it bolts, close, outdoors |
+| `cat_dying` | one-shot | 1.2 s | ✅ cat_dying_01.mp3, cat_dying_02.mp3, cat_dying_03.mp3, cat_dying_04.mp3, cat_dying_05.mp3 | a cat hit, a short shrill screech cut off, outdoors, not gory |
+| `crowd_roar` | one-shot | 3 s | ✅ crowd_roar_01.mp3, crowd_roar_02.mp3, crowd_roar_03.mp3, crowd_roar_04.mp3, crowd_roar_05.mp3 | an angry crowd surging forward, a rising roar of many voices, men shouting, whistles, running feet, a city street, outdoors |
+| `crowd_chant` | one-shot | 4 s | ✅ crowd_chant_01.mp3, crowd_chant_02.mp3, crowd_chant_03.mp3, crowd_chant_04.mp3, crowd_chant_05.mp3 | a large angry crowd chanting a short slogan in unison, rhythmic, with clapping and fists, words indistinct (no recognisable language), a street, outdoors, about 20 metres away |
+| `crowd_jeer` | one-shot | 2.5 s | ✅ crowd_jeer_01.mp3, crowd_jeer_02.mp3, crowd_jeer_03.mp3, crowd_jeer_04.mp3, crowd_jeer_05.mp3 | a crowd jeering and whooping after a stone hits a tank, mocking cheers, shrill whistles, laughter, outdoors, close |
+| `crowd_grief` | one-shot | 4 s | ✅ crowd_grief_01.mp3, crowd_grief_02.mp3, crowd_grief_03.mp3, crowd_grief_04.mp3, crowd_grief_05.mp3 | a crowd of villagers finding one of their own killed, women wailing and keening, men shouting in grief and fury, outdoors, about 20 metres away, no clear words |
+| `dawn_chorus` | loop | 8 s | ✅ dawn_chorus_01.mp3, dawn_chorus_02.mp3, dawn_chorus_03.mp3, dawn_chorus_04.mp3, dawn_chorus_05.mp3 | the dawn chorus at first light, many small songbirds singing at once from the trees and bushes near and far, bright trills and warbles, no traffic, outdoors, seamless loop |
+| `blackbird_song` | one-shot | 2.5 s | ✅ blackbird_song_01.mp3, blackbird_song_02.mp3, blackbird_song_03.mp3, blackbird_song_04.mp3, blackbird_song_05.mp3 | a blackbird singing a rich, slow, fluting phrase from a treetop in a wood, about 30 metres away, outdoors, quiet |
+| `cuckoo_call` | one-shot | 1.5 s | ✅ cuckoo_call_01.mp3, cuckoo_call_02.mp3, cuckoo_call_03.mp3, cuckoo_call_04.mp3, cuckoo_call_05.mp3 | a cuckoo calling cu-coo once, soft and hollow, from woods across a valley, about 80 metres away, outdoors |
+| `woodpecker_drum` | one-shot | 1.5 s | ✅ woodpecker_drum_01.mp3, woodpecker_drum_02.mp3, woodpecker_drum_03.mp3, woodpecker_drum_04.mp3, woodpecker_drum_05.mp3 | a woodpecker drumming on a dead branch, one fast hollow rattle of knocks, in a wood, about 40 metres away, outdoors |
+| `lark_song` | one-shot | 3 s | ✅ lark_song_01.mp3, lark_song_02.mp3, lark_song_03.mp3, lark_song_04.mp3, lark_song_05.mp3 | a skylark singing high over open grassland, a long fast bubbling warble from up in the sky, outdoors, open country, quiet |
+| `partridge_call` | one-shot | 2 s | ✅ partridge_call_01.mp3, partridge_call_02.mp3, partridge_call_03.mp3, partridge_call_04.mp3, partridge_call_05.mp3 | a chukar partridge calling from rocky hillside, a run of loud chuck chuck chukar notes, echoing a little, outdoors, about 50 metres away |
+| `dove_coo` | one-shot | 2.5 s | ✅ dove_coo_01.mp3, dove_coo_02.mp3, dove_coo_03.mp3, dove_coo_04.mp3, dove_coo_05.mp3 | a dove cooing softly from a tree near some houses, a gentle three-note coo-COO-coo, warm still day, outdoors, about 20 metres away |
+| `pigeon_coo` | one-shot | 2 s | ✅ pigeon_coo_01.mp3, pigeon_coo_02.mp3, pigeon_coo_03.mp3, pigeon_coo_04.mp3, pigeon_coo_05.mp3 | a feral pigeon cooing on a rooftop, a low throaty burbling coo, a village, outdoors, close |
+| `sparrow_chatter` | one-shot | 2 s | ✅ sparrow_chatter_01.mp3, sparrow_chatter_02.mp3, sparrow_chatter_03.mp3, sparrow_chatter_04.mp3, sparrow_chatter_05.mp3 | a gang of house sparrows chirping and chattering in a bush by a house, busy cheeps, a village, outdoors, close |
+| `bulbul_song` | one-shot | 2 s | ✅ bulbul_song_01.mp3, bulbul_song_02.mp3, bulbul_song_03.mp3, bulbul_song_04.mp3, bulbul_song_05.mp3 | a common bulbul singing from a garden tree, a short cheerful liquid bubbling phrase, warm day, outdoors, about 20 metres away |
+| `gull_cry` | one-shot | 2 s | ✅ gull_cry_01.mp3, gull_cry_02.mp3, gull_cry_03.mp3, gull_cry_04.mp3, gull_cry_05.mp3 | seagulls crying over a beach, a few loud yelping kyow calls, a little surf behind, outdoors, about 40 metres away |
+| `pigeon_flush` | one-shot | 2 s | ✅ pigeon_flush_01.mp3, pigeon_flush_02.mp3, pigeon_flush_03.mp3, pigeon_flush_04.mp3, pigeon_flush_05.mp3 | a flock of pigeons bursting up off a roof in alarm, a loud clatter of many wings, then flapping away, a village, outdoors, about 30 metres away |
 | `crow_alarm` | one-shot | 1.5 s | ✅ crow_alarm_01.mp3, crow_alarm_02.mp3, crow_alarm_03.mp3, crow_alarm_04.mp3, crow_alarm_05.mp3 | several carrion crows bursting up off the ground in alarm, a rapid volley of harsh cawing and a clatter of wingbeats, close, outdoors |
 | `crow_flock` | one-shot | 4 s | ✅ crow_flock_01.mp3, crow_flock_02.mp3, crow_flock_03.mp3, crow_flock_04.mp3, crow_flock_05.mp3 | a small flock of crows wheeling overhead, cawing back and forth to each other, harsh calls fading in and out, some distance away, outdoors, countryside |
 | `crow_squabble` | one-shot | 1.5 s | ✅ crow_squabble_01.mp3, crow_squabble_02.mp3, crow_squabble_03.mp3, crow_squabble_04.mp3, crow_squabble_05.mp3 | two crows squabbling on the ground, rattling croaks and a harsh caw, a quick flurry of wings and a hop, close, outdoors |
