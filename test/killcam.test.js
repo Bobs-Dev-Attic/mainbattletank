@@ -111,3 +111,18 @@ describe('camera names', () => {
     expect(fitFov(70, 200)).toBeLessThan(fitFov(70, 50));
   });
 });
+
+describe('what the replay records', () => {
+  it('writes down enemy vehicles up to 3 km from our tank, and none further', () => {
+    const at = (x, z) => ({ side: 'red', model: { root: { position: { x, y: 0, z }, rotation: { x: 0, y: 0, z: 0 } } } });
+    const P = { alive: true, st: { x: 0, z: 0 }, model: { root: { position: { x: 0, y: 0, z: 0 }, rotation: { x: 0, y: 0, z: 0 } } } };
+    const near = at(2900, 0), corner = at(2400, 2400), far = at(3100, 0);
+    const g = { player: P, time: 1, units: [P, near, corner, far], combat: { rounds: [] } };
+    const kc = new KillCam(g);
+    kc.record(0.1);
+    const us = kc.frames[0].us;
+    expect(us).toContain(near);
+    expect(us).not.toContain(corner); // 3.4 km off on the diagonal
+    expect(us).not.toContain(far);
+  });
+});

@@ -22,7 +22,7 @@ const STEP = 1 / 20, KEEP = 20;
 export const REPLAY = 5, SLOW_FROM = 0.8, SLOW = 0.3, FLYBY = 5;
 export const REWIND = 3; // how fast the rewind runs back (times real time)
 const MAX_ENEMY_CAMS = 5, MAX_FRIEND_CAMS = 4;
-const NEAR_TRACK = 1700; // vehicles further than this from our tank aren't written down
+const NEAR_TRACK = 3000; // vehicles further than this from our tank aren't written down (m)
 
 /** How long the replay of `span` seconds takes to watch: real time until the last SLOW_FROM
  *  seconds, which play at SLOW. */
@@ -90,7 +90,8 @@ export class KillCam {
     const us = [], poses = [];
     for (const u of this.models()) {
       const r = u.model.root;
-      if (Math.abs(r.position.x - px) > NEAR_TRACK || Math.abs(r.position.z - pz) > NEAR_TRACK) continue;
+      const dx = r.position.x - px, dz = r.position.z - pz;
+      if (dx * dx + dz * dz > NEAR_TRACK * NEAR_TRACK) continue;
       const m = u.model;
       us.push(u);
       poses.push(r.position.x, r.position.y, r.position.z, r.rotation.x, r.rotation.y, r.rotation.z,
@@ -139,7 +140,7 @@ export class KillCam {
     if (killer) cams.push({ kind: 'unit', unit: killer, label: `${killer.side === 'red' ? 'ENEMY' : 'FRIENDLY'}: ${nameOf(killer)}` });
     else if (src) cams.push({ kind: 'src', label: 'ANTI-TANK TEAM' });
     else cams.push({ kind: 'witness', label: 'WITNESS' });
-    const red = [...seen].filter((u) => u !== killer && u.side === 'red' && near(u) < 2500).sort((a, b) => near(a) - near(b)).slice(0, MAX_ENEMY_CAMS);
+    const red = [...seen].filter((u) => u !== killer && u.side === 'red' && near(u) <= NEAR_TRACK).sort((a, b) => near(a) - near(b)).slice(0, MAX_ENEMY_CAMS);
     for (const u of red) cams.push({ kind: 'unit', unit: u, label: `ENEMY: ${nameOf(u)}` });
     const blue = [...seen].filter((u) => u !== P && u !== killer && u.side === 'blue' && (u.kind === 'abrams' || u.kind === 'ifv' || u.kind === 'humvee'))
       .sort((a, b) => (b.kind === 'abrams') - (a.kind === 'abrams') || near(a) - near(b)).slice(0, MAX_FRIEND_CAMS);
