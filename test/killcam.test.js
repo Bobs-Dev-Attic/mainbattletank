@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { replayLength, replayAt, sightFov, flybyPoint, killerLabel, KillCam, REPLAY, SLOW } from '../src/killcam.js';
+import { replayLength, replayAt, sightFov, flybyPoint, killerLabel, KillCam, REPLAY, SLOW, REWIND, nameOf, fitFov } from '../src/killcam.js';
 
 describe('kill cam', () => {
   it('plays the last moment slowed', () => {
@@ -42,5 +42,72 @@ describe('kill cam', () => {
     // the heading takes the short way round (3 to -3 rad crosses pi, not zero)
     expect(Math.abs(Math.abs(p[4]) - Math.PI)).toBeLessThan(0.05);
     expect(kc.poseOf({}, 0.5)).toBeNull();
+  });
+});
+
+describe('the replay controls', () => {
+  // a kill cam part way through its automatic replay, twenty seconds on the record
+  const setUp = () => {
+    const kc = new KillCam({});
+    const u = {};
+    kc.frames = [0, 10, 20].map((t) => ({ t, us: [u], poses: new Float32Array(8), rounds: [], eye: null }));
+    kc.on = { phase: 'replay', w: 1, t0: 15, end: 20, span: 5, first: 0, cams: [{ kind: 'unit', label: 'A' }, { kind: 'orbit', label: 'B' }], cam: 0, manual: false, playing: true, rate: 1 };
+    return kc;
+  };
+
+  it('takes over from the automatic replay where it had got to', () => {
+    const kc = setUp();
+    kc.togglePlay(); // the first touch: manual, and this one pauses it
+    expect(kc.on.manual).toBe(true);
+    expect(kc.on.t).toBeCloseTo(16);
+    expect(kc.on.playing).toBe(false);
+    kc.tick(1);
+    expect(kc.on.t).toBeCloseTo(16); // paused: nothing moves
+  });
+
+  it('plays, rewinds, and starts again from the first moment on the record', () => {
+    const kc = setUp();
+    kc.restart();
+    expect(kc.on.t).toBe(0);
+    kc.tick(2);
+    expect(kc.on.t).toBeCloseTo(2);
+    kc.rewind();
+    kc.tick(0.5);
+    expect(kc.on.t).toBeCloseTo(2 - 0.5 * REWIND);
+    kc.tick(5); // can't run back past the start
+    expect(kc.on.t).toBe(0);
+    expect(kc.on.playing).toBe(false);
+  });
+
+  it('stops at the hit, sounds it, and plays from the start after', () => {
+    const kc = setUp();
+    let hits = 0; kc.onHit = () => hits++;
+    kc.restart(); kc.tick(25);
+    expect(kc.on.t).toBe(20);
+    expect(hits).toBe(1);
+    kc.togglePlay();
+    expect(kc.on.t).toBe(0);
+  });
+
+  it('plays slowed in slow motion', () => {
+    const kc = setUp();
+    kc.restart(); kc.toggleSlow(); kc.tick(1);
+    expect(kc.on.t).toBeCloseTo(SLOW);
+  });
+
+  it('steps through the cameras both ways, and ignores a tap to skip', () => {
+    const kc = setUp();
+    kc.nextCam(1); expect(kc.on.cam).toBe(1);
+    kc.nextCam(1); expect(kc.on.cam).toBe(0);
+    kc.nextCam(-1); expect(kc.on.cam).toBe(1);
+    kc.skip(); expect(kc.on.phase).toBe('replay');
+  });
+});
+
+describe('camera names', () => {
+  it('uses a call sign when there is one, else the type', () => {
+    expect(nameOf({ name: 'Viper 2' })).toBe('VIPER 2');
+    expect(nameOf({ spec: { name: 'T-72' } })).toBe('T-72');
+    expect(fitFov(70, 200)).toBeLessThan(fitFov(70, 50));
   });
 });

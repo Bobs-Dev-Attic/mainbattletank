@@ -836,6 +836,12 @@ export class Game {
 
   update(dt) {
     if (!this.running || this.paused) { this.render(); return; }
+    if (this.killcam.on && this.killcam.on.manual) {
+      // the battle waits while the replay is being watched with its controls (killcam.js)
+      this.controls.takeEvents();
+      this.killcam.tick(dt);
+      if (this.killcam.on) { this.cameraUpdate(dt); this.hud.update(dt); this.render(); return; }
+    }
     if (this.flyover.on) {
       // the battle waits while the bird flies
       this.controls.takeEvents();

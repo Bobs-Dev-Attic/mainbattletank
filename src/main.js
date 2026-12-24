@@ -187,6 +187,8 @@ async function startMission(k) {
 }
 function toMenu() {
   game.running = false;
+  if (game.killcam) game.killcam.clear();
+  $('replay').classList.add('hidden');
   game.paused = false;
   mode = 'menu';
   keepOn(false);
@@ -302,6 +304,12 @@ document.addEventListener('visibilitychange', () => { if (document.hidden) { pau
 // landscape (the Android app is locked to landscape by its manifest)
 // a tap during the opening fly-over skips it; during the kill cam it skips on to the pass round the wreck, or past it
 window.addEventListener('pointerdown', () => { if (game.flyover && game.flyover.on) game.flyover.skip(); else if (game.killcam && game.killcam.on) game.killcam.skip(); });
+// the replay's controls (killcam.js): a touch on them doesn't count as a tap to skip
+const RP = { restart: (k) => k.restart(), rewind: (k) => k.rewind(), play: (k) => k.togglePlay(), slow: (k) => k.toggleSlow(), prev: (k) => k.nextCam(-1), next: (k) => k.nextCam(1), done: (k) => { k.takeOver(); k.stop(); } };
+for (const b of document.querySelectorAll('#replay [data-rp]')) {
+  b.addEventListener('pointerdown', (e) => e.stopPropagation());
+  b.addEventListener('click', () => { if (game.killcam && game.killcam.on) RP[b.dataset.rp](game.killcam); });
+}
 window.addEventListener('pointerdown', () => {
   initAudio();
   if (!native) lockLandscape();

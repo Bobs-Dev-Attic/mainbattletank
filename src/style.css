@@ -179,3 +179,13 @@ body.menu #ver-tag { display: none; } /* the menu shows the version by the title
 @media (max-width: 799px) { #minimap { left: calc(156px + env(safe-area-inset-left)); width: 80px; height: 80px; bottom: 68px; } }
 /* short screens: a slimmer SMOKE button so it fits between THERMAL and the fire button */
 @media (max-height: 350px) { #hud #smoke-btn { bottom: 98px; padding: 5px 9px; } #hud #smoke-btn small { display: none; } #sight-btns { gap: 4px; } #hud #sight-btns button { padding: 5px 9px; } }
+/* the kill cam's replay controls: a row above the bottom bar */
+#replay { position: absolute; left: 0; right: 0; bottom: calc(9vh + 6px); display: flex; justify-content: center; align-items: center; gap: 8px; z-index: 6; pointer-events: none; }
+#replay.hidden { display: none; }
+#replay button { pointer-events: auto; background: #000000a0; color: #ecebdc; border: 1px solid #ffffff55; border-radius: 8px; font: bold 15px "Trebuchet MS", sans-serif; min-width: 44px; height: 40px; padding: 0 10px; }
+#replay button.on { border-color: #e8c45a; color: #ffe08a; background: #e8c45a33; }
+#replay .rp-cam { display: flex; align-items: center; gap: 4px; background: #000000a0; border: 1px solid #ffffff33; border-radius: 8px; padding: 0 2px; }
+#replay .rp-cam button { border: none; background: none; min-width: 40px; }
+#replay #rp-cam { pointer-events: none; color: #ffe08a; font: bold 12px monospace; letter-spacing: 1px; min-width: 190px; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 34vw; }
+#replay .rp-done { border-color: #e8c45a; color: #ffe08a; }
+@media (max-width: 700px) { #replay { gap: 4px; } #replay button { min-width: 38px; padding: 0 6px; font-size: 13px; } #replay #rp-cam { min-width: 120px; } }

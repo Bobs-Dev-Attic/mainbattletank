@@ -44,6 +44,7 @@ export class Hud {
     const s = c.station;
     const kc = g.killcam && g.killcam.on, fo = g.flyover && g.flyover.on;
     $('hud').classList.toggle('cine', !!kc || !!fo || !!g.after);
+    this.replayControls(kc);
     if (fo) this.flyCard(x, W, H, fo);
     else if (kc) this.killCard(x, W, H, kc);
     else if (s !== 'squad' && !g.after) {
@@ -246,6 +247,21 @@ export class Hud {
   }
 
   /** Over the kill cam: black bars top and bottom, what it is, who did it, and how to skip it. */
+  /** The replay's buttons (index.html, main.js): shown over the kill cam, kept up to date. */
+  replayControls(k) {
+    const el = $('replay');
+    if (!el) return;
+    el.classList.toggle('hidden', !k);
+    if (!k) return;
+    const playing = k.manual ? k.playing && k.rate > 0 : k.phase === 'replay';
+    const play = $('rp-play'), txt = playing ? '❚❚' : '▶';
+    if (play.textContent !== txt) play.textContent = txt;
+    $('rp-slow').classList.toggle('on', !!k.slow);
+    el.querySelector('[data-rp="rewind"]').classList.toggle('on', !!(k.manual && k.playing && k.rate < 0));
+    const cam = k.cams[k.cam].label;
+    if ($('rp-cam').textContent !== cam) $('rp-cam').textContent = cam;
+  }
+
   killCard(x, W, H, k) {
     const bar = Math.round(H * 0.09);
     x.fillStyle = '#000'; x.fillRect(0, 0, W, bar); x.fillRect(0, H - bar, W, bar);
@@ -257,9 +273,13 @@ export class Hud {
     x.fillStyle = '#e8e2d0'; x.font = `${Math.round(bar * 0.3)}px monospace`;
     x.fillText(k.label, W / 2, H - bar / 2);
     x.textAlign = 'right'; x.fillStyle = '#8a8478'; x.font = `${Math.round(bar * 0.24)}px monospace`;
-    x.fillText('TAP TO SKIP', W - 16, H - bar / 2);
+    if (k.manual) {
+      // where in the record: seconds before the hit
+      const to = k.end - k.t;
+      x.fillText(to > 0.05 ? `HIT IN ${to.toFixed(1)} S` : 'THE HIT', W - 16, bar / 2);
+    } else x.fillText('TAP TO SKIP', W - 16, H - bar / 2);
     // the hit: a white flash as the replay reaches it
-    const left = k.phase === 'replay' ? k.w - replayLength(k.span) : -1;
+    const left = k.manual ? (k.hitW !== undefined ? k.w - k.hitW : -1) : k.phase === 'replay' ? k.w - replayLength(k.span) : -1;
     if (left > -0.05 && left < 0.5) { x.fillStyle = `rgba(255,240,220,${(0.8 * (1 - Math.max(0, left) / 0.5)).toFixed(3)})`; x.fillRect(0, 0, W, H); }
   }
 
