@@ -1,17 +1,23 @@
-// The Mi-24 Hind: the Soviets' flying tank. It comes in low, stands off a few hundred metres and
-// works over our tanks with a salvo of S-8 rockets, an AT-6 guided missile and its heavy machine
-// gun, then breaks away and comes round again. It's a target like any vehicle (combat.js treats it
-// as one: the same box, the same damage), thinly armoured, and a hit from the main gun brings it
-// down; it falls burning and lands in a fireball. Missions place them with game.addHind().
+// The Mi-24 Hind: the Soviets' flying tank, with S-8 rocket pods, AT-6 guided missiles and a heavy
+// machine gun in the chin. It fights as gunship crews were taught (helitactics.js): in low and out
+// low, a pop-up from a battle position behind cover, diving runs with rockets, the wheel when it
+// has company, as a lead and wingman, from the flank, and away when it's hit. It's a target like
+// any vehicle (combat.js treats it as one: the same box, the same damage), thinly armoured, and a
+// hit from the main gun brings it down; it falls burning and lands in a fireball. Missions place
+// them with game.addHind().
 import * as THREE from 'three';
 import { groundHeight, lineOfSight } from './terrain.js';
 import { AMMO } from './ballistics.js';
 import { play } from './audio.js';
+import { chooseTactic, battlePosition, diveStart, wheelSlot, pairUp } from './helitactics.js';
 
 const SPEC = { name: 'Mi-24 Hind', width: 3.6, length: 17, height: 4.4, armor: { front: 0.03, side: 0.03, rear: 0.03, top: 0.03 }, hp: 260 };
 const wrap = (a) => Math.atan2(Math.sin(a), Math.cos(a));
 const rnd = Math.random;
 const GRAV = 9.81;
+const NOE = 10; // nap of the earth: metres off the ground, going in and coming out
+const EXPOSURE = 9; // the longest it hangs up in view at a battle position (s)
+const WHEEL_R = 1500; // the wheel's radius round the target (m)
 
 export class Hind {
   /** o: { heading, alt (m above the ground it flies at), name }. */
@@ -25,10 +31,9 @@ export class Hind {
     const h = o.heading ?? Math.PI;
     this.st = { x, z, y: groundHeight(x, z) + this.alt, heading: h, speed: 0, pitch: 0, roll: 0, yawRate: 0, mobility: 1, shake: 0 };
     this.v = { x: 0, z: 0 };
-    this.state = 'approach'; this.stateT = 0;
+    this.state = 'start'; this.stateT = 0; this.tactic = null; this.wantAlt = this.alt;
     this.target = null; this.scanT = rnd();
     this.salvo = 0; this.salvoT = 2 + rnd() * 3; this.msT = 6 + rnd() * 5; this.gunT = 1 + rnd() * 2; this.burst = 0; this.burstT = 0;
-    this.standoff = 520 + rnd() * 200;
     this.dest = null; this.side_ = rnd() < 0.5 ? -1 : 1;
     this.soundT = rnd() * 2; this.phase = rnd() * 6.28;
     this.kills = 0; this.inert = false; this.holdFire = false; this.firedAt = -99;
@@ -43,17 +48,21 @@ export class Hind {
     m.rotation.set(st.pitch, st.heading, st.roll, 'YXZ');
   }
 
-  /** Who it hunts: our tank (a little the more), then the others, whoever it can see. */
+  /** Who it hunts: our tank (a little the more), then the others, whoever it can see from where it
+   *  is or could see by rising to fire. A target once found it remembers for a while when it drops
+   *  out of sight (it knows where they are: it is hiding from them). */
   pickTarget() {
     const g = this.game, st = this.st;
-    let best = null, bs = 2300;
+    let best = null, bs = 3200;
+    const gy = groundHeight(st.x, st.z), up = Math.max(st.y, gy + 50);
     for (const u of g.units) {
       if (!u.alive || u.side !== 'blue' || u.convoy) continue;
       const d = Math.hypot(u.st.x - st.x, u.st.z - st.z);
       const score = d * (u === g.player ? 0.7 : 1);
-      if (score < bs && lineOfSight(st.x, st.y - 1, st.z, u.st.x, u.st.y + 1.8, u.st.z)) { best = u; bs = score; }
+      if (score < bs && lineOfSight(st.x, up - 1, st.z, u.st.x, u.st.y + 1.8, u.st.z)) { best = u; bs = score; }
     }
-    this.target = best;
+    if (best) { this.target = best; this.knownT = g.time; } else if (!this.target || !this.target.alive || g.time - (this.knownT ?? -99) > 40) this.target = null;
+    this.sees = !!(this.target && lineOfSight(st.x, st.y - 1, st.z, this.target.st.x, this.target.st.y + 1.8, this.target.st.z));
   }
 
   update(dt) {
@@ -65,36 +74,164 @@ export class Hind {
     if (this.soundT <= 0) { this.soundT = 3.6; play('hind_rotor', { at: st, ref: 150 }); }
     this.scanT -= dt;
     if (this.scanT <= 0) { this.scanT = 0.8 + rnd() * 0.5; this.pickTarget(); }
+    if ((this.pairT = (this.pairT ?? rnd()) - dt) <= 0) { this.pairT = 2; pairUp(g.hinds); }
     this.stateT += dt;
-    const T = this.target, P = g.player.alive ? g.player.st : null;
-    const goal = T ? T.st : P; // with nothing in sight, make for our tank
-    let want, speed, face;
-    if (!goal || this.holdFire) { this.hover(dt); return; }
-    const dx = goal.x - st.x, dz = goal.z - st.z, d = Math.hypot(dx, dz) || 1, toward = Math.atan2(dx, dz);
-    if (this.state === 'approach') {
-      speed = d > this.standoff + 150 ? 62 : Math.max(12, (d - this.standoff) * 0.4);
-      want = { x: Math.sin(toward) * speed, z: Math.cos(toward) * speed };
-      face = toward;
-      if (T && d < this.standoff + 60) { this.state = 'attack'; this.stateT = 0; this.attackFor = 8 + rnd() * 4; }
-    } else if (this.state === 'attack') {
-      // a slow sidestep as it fires, nose on the target
-      speed = 6;
-      want = { x: Math.cos(toward) * speed * this.side_, z: -Math.sin(toward) * speed * this.side_ };
-      face = toward;
-      if (!T || d > this.standoff + 400) { this.state = 'approach'; this.stateT = 0; }
-      else this.fire(dt, T, d);
-      if (this.stateT > this.attackFor && this.salvo === 0 && this.burst === 0) { this.state = 'break'; this.stateT = 0; this.side_ = -this.side_; this.standoff = 480 + rnd() * 260; }
-    } else { // break away, across and back, then round again
-      speed = 48;
-      const a = toward + this.side_ * 1.9;
-      want = { x: Math.sin(a) * speed, z: Math.cos(a) * speed };
-      face = Math.atan2(want.x, want.z);
-      if (this.stateT > 9) { this.state = 'approach'; this.stateT = 0; }
+    // hit: break away hard and low; badly hit, run for cover and lie low a while
+    if (this.hp < (this.hpLast ?? this.hp)) {
+      if (this.hp < this.maxHp * 0.45 && !this.withdrawn) this.go('withdraw');
+      else if (this.state !== 'withdraw' && this.state !== 'lie') this.go('evade');
     }
-    // never flying straight: a weave across its line (it's hard to hit)
-    const jink = Math.sin(g.time * 1.6 + this.phase) * (this.state === 'attack' ? 9 : 14), pa = Math.atan2(want.x, want.z) + Math.PI / 2;
-    this.fly(dt, { x: want.x + Math.sin(pa) * jink, z: want.z + Math.cos(pa) * jink }, face);
+    this.hpLast = this.hp;
+    const T = this.target && this.target.alive ? this.target : null, P = g.player.alive ? g.player.st : null;
+    if (this.holdFire || (!T && !P)) { this.hover(dt); return; }
+    const goal = T ? T.st : P; // with nothing found yet, make for where our tank is
+    const dx = goal.x - st.x, dz = goal.z - st.z, d = Math.hypot(dx, dz) || 1, toward = Math.atan2(dx, dz);
+    if (!this.tactic) { pairUp(g.hinds); this.plan(goal); }
+    // a wingman flies its lead's tactic (unless it's busy getting out of trouble)
+    const L = this.lead && this.lead.alive ? this.lead : null;
+    if (L && L.tactic && L.tactic !== this.tactic && !['evade', 'withdraw', 'lie'].includes(this.state) && !this.withdrawn) this.plan(goal);
+    let want = { x: 0, z: 0 }, face = toward, jink = 0;
+    const toPoint = (p, speed, slow = 300) => {
+      const ex = p.x - st.x, ez = p.z - st.z, e = Math.hypot(ex, ez) || 1, v = Math.min(speed, Math.max(3, e * speed / slow));
+      return { want: { x: ex / e * v, z: ez / e * v }, e };
+    };
+    const S = this.state;
+    if (S === 'transit') {
+      // nap of the earth to the next point
+      this.wantAlt = NOE;
+      const m = toPoint(this.to, 62);
+      want = m.want; face = m.e > 120 ? Math.atan2(want.x, want.z) : toward; jink = 6;
+      if (m.e < 45) this.go(this.next);
+    } else if (S === 'mask') {
+      // hovering behind cover, waiting to pop up (a wingman, for its lead to finish its run)
+      this.wantAlt = NOE - 3;
+      want = toPoint(this.to || st, 15, 60).want;
+      const L = this.lead && this.lead.alive ? this.lead : null;
+      const waitLead = this.tactic === 'dive' && L && L.tactic === 'dive' && L.state !== 'break' && L.state !== 'extend' && this.stateT < 25;
+      if (this.stateT > this.maskFor && !waitLead) {
+        this.go(this.tactic === 'popup' ? 'unmask' : 'climb');
+        this.msT = Math.min(this.msT, 0.8 + rnd()); this.popExtra = 0; // (the missile ready to go the moment it sees)
+      }
+    } else if (S === 'unmask') {
+      // rise only as far as needed to see the target, fire the missile, hold it on till it hits
+      if (!this.sees) this.popExtra = Math.min(14, (this.popExtra || 0) + dt * 3); // (a little higher till it sees)
+      this.wantAlt = (this.bp ? this.bp.pop : 30) + 3 + (this.popExtra || 0);
+      want = toPoint(this.to || st, 10, 40).want;
+      if (T) this.fire(dt, T, d, { missile: true, gun: d < 1100 });
+      if (this.guideUntil == null && this.firedMissile) this.guideUntil = this.stateT + d / AMMO.at6.v0 + 0.4;
+      const done = this.guideUntil != null && this.stateT > this.guideUntil;
+      if (done || this.stateT > EXPOSURE || !T) this.go('remask');
+    } else if (S === 'remask') {
+      this.wantAlt = NOE - 3;
+      want = toPoint(this.to || st, 10, 40).want;
+      if (this.stateT > 1.8) {
+        if (++this.pops >= 3 || !T) this.plan(goal);
+        else this.toBattlePosition(goal, true);
+      }
+    } else if (S === 'climb') {
+      // up out of the low ground, picking up speed, for the dive
+      this.wantAlt = 105;
+      want = toPoint(goal, 50, 1).want;
+      if (st.y - groundHeight(st.x, st.z) > 85 || d < 1900) { this.go('dive'); this.salvoT = Math.min(this.salvoT, 0.5); }
+    } else if (S === 'dive') {
+      // nose down at it: rocket salvos and the gun, then pull out and away
+      this.wantAlt = Math.max(22, Math.min(105, 25 + (d - 550) * 0.07));
+      want = toPoint(goal, 64, 1).want;
+      if (T) this.fire(dt, T, d, { rockets: d > 520 && d < 1700, gun: d < 1150, missile: d > 1500 });
+      if (d < 560 || this.stateT > 30) { this.go('break'); this.side_ = rnd() < 0.5 ? -1 : 1; this.lastBearing = Math.atan2(st.x - goal.x, st.z - goal.z); }
+    } else if (S === 'break') {
+      // a hard turn away, down into the low ground, flat out
+      this.wantAlt = NOE;
+      const a = toward + this.side_ * 2.1;
+      want = { x: Math.sin(a) * 70, z: Math.cos(a) * 70 }; face = a;
+      if (this.stateT > 6) this.go('extend');
+    } else if (S === 'extend') {
+      // running out, low, before turning to come again
+      this.wantAlt = NOE;
+      const a = toward + Math.PI + this.side_ * 0.5;
+      want = { x: Math.sin(a) * 62, z: Math.cos(a) * 62 }; face = a; jink = 10;
+      if (d > 2300 || this.stateT > 18) {
+        if (++this.runs >= 3) this.plan(goal);
+        else if (this.tactic === 'wheel') this.go('wheel');
+        else this.toDiveStart(goal);
+      }
+    } else if (S === 'wheel') {
+      // circling with the rest of the flight; each rolls in on its turn
+      const F = this.flight(), i = F.indexOf(this);
+      const slot = wheelSlot(goal.x, goal.z, WHEEL_R, i, F.length, g.time - (F[0].wheelT0 ?? g.time));
+      this.wantAlt = 85;
+      const m = toPoint(slot, 60, 200);
+      want = m.want; face = Math.atan2(want.x, want.z);
+      if (this.stateT > this.rollIn && m.e < 300) { this.go('dive'); this.salvoT = Math.min(this.salvoT, 0.5); this.rollIn = 14 + rnd() * 6; }
+    } else if (S === 'evade') {
+      // shot at: break across the line of fire, drop to the deck
+      const by = this.lastHitBy && this.lastHitBy.st ? this.lastHitBy.st : goal;
+      const away = Math.atan2(st.x - by.x, st.z - by.z) + this.side_ * 1.3;
+      this.wantAlt = NOE - 2;
+      want = { x: Math.sin(away) * 68, z: Math.cos(away) * 68 }; face = away; jink = 14;
+      if (this.stateT > 5) this.plan(goal);
+    } else if (S === 'withdraw') {
+      // badly hurt: out of their sight, fast and low
+      this.withdrawn = true;
+      const a = Math.atan2(st.x - goal.x, st.z - goal.z);
+      this.wantAlt = NOE - 3;
+      want = { x: Math.sin(a) * 66, z: Math.cos(a) * 66 }; face = a; jink = 10;
+      if (d > 2900 || this.stateT > 25) this.go('lie');
+    } else if (S === 'lie') {
+      // lying low behind cover, then back in, from a battle position (no more dives)
+      this.wantAlt = 4;
+      if (this.stateT > 30) { this.tactic = 'popup'; this.pops = 0; this.toBattlePosition(goal, false); }
+    } else this.plan(goal);
+    const pa = Math.atan2(want.x, want.z) + Math.PI / 2, wv = Math.sin(g.time * 1.6 + this.phase) * jink;
+    this.fly(dt, { x: want.x + Math.sin(pa) * wv, z: want.z + Math.cos(pa) * wv }, face);
     this.place();
+  }
+
+  /** Into a state, its clock started. */
+  go(state) { this.state = state; this.stateT = 0; this.guideUntil = null; this.firedMissile = false; }
+
+  /** The flight it's in: its lead first, then the wingman. */
+  flight() {
+    const L = this.lead && this.lead.alive ? this.lead : this;
+    return [L, ...(L.wing && L.wing.alive ? [L.wing] : [])];
+  }
+
+  /** A sortie's tactic: a wingman flies its lead's; a lead (or a lone one) picks one. */
+  plan(goal) {
+    const L = this.lead && this.lead.alive ? this.lead : null;
+    if (L && !L.tactic) L.plan(goal); // (the lead decides, the wingman follows)
+    this.tactic = L && L.tactic ? L.tactic : chooseTactic(rnd(), { pair: !!(this.wing && this.wing.alive) || !!L });
+    this.pops = 0; this.runs = 0;
+    if (this.tactic === 'popup') this.toBattlePosition(goal, false);
+    else if (this.tactic === 'dive') this.toDiveStart(goal);
+    else {
+      const F = this.flight();
+      if (F[0] === this) this.wheelT0 = this.game.time;
+      this.rollIn = 6 + F.indexOf(this) * 9 + rnd() * 3;
+      this.go('wheel');
+    }
+  }
+
+  /** To a battle position for a pop-up (near: the next one along, not far from this one). */
+  toBattlePosition(goal, near) {
+    const st = this.st, g = this.game, T = this.target;
+    const avoid = g.hinds.filter((h) => h !== this && h.alive && h.bp).map((h) => h.bp);
+    const bp = battlePosition(goal.x, goal.z, {
+      from: st, heading: T && T.st ? T.st.heading : 0, avoid, gh: groundHeight, los: lineOfSight,
+      min: near ? Math.max(1000, Math.hypot(goal.x - st.x, goal.z - st.z) - 250) : 1250, max: near ? Math.min(2150, Math.hypot(goal.x - st.x, goal.z - st.z) + 250) : 2100,
+    });
+    if (!bp) { this.tactic = 'dive'; this.toDiveStart(goal); return; }
+    this.bp = bp; this.to = bp; this.next = 'mask'; this.maskFor = 2 + rnd() * 4;
+    this.go('transit');
+  }
+
+  /** To a start point for a diving run (a wingman's off its lead's line, to come in from another side). */
+  toDiveStart(goal) {
+    const L = this.lead && this.lead.alive ? this.lead : null, T = this.target;
+    const last = L && L.ip ? L.ip.bearing + (rnd() < 0.5 ? -0.7 : 0.7) : this.lastBearing;
+    this.ip = diveStart(goal.x, goal.z, T && T.st ? T.st.heading : 0, last, rnd());
+    this.to = this.ip; this.next = 'mask'; this.maskFor = L ? 30 : 0.5 + rnd();
+    this.go('transit');
   }
 
   hover(dt) { this.fly(dt, { x: 0, z: 0 }, this.st.heading); this.place(); }
@@ -114,7 +251,9 @@ export class Hind {
     let gh = groundHeight(st.x, st.z);
     const L = Math.min(120, st.speed * 2.2);
     for (const k of [0.4, 0.8, 1]) gh = Math.max(gh, groundHeight(st.x + v.x / (st.speed || 1) * L * k, st.z + v.z / (st.speed || 1) * L * k));
-    st.y += (gh + this.alt + Math.sin(this.game.time * 0.9) * 1.5 - st.y) * Math.min(1, dt * 1.2);
+    const alt = this.wantAlt ?? this.alt, dy = gh + alt + Math.sin(this.game.time * 0.9) * 0.8 - st.y;
+    st.y += Math.max(-15 * dt, Math.min(12 * dt, dy * Math.min(1, dt * 1.5)));
+    if (st.y < gh + 2) st.y = gh + 2;
   }
 
   // ---------------------------------------------------------------------------------------------
@@ -141,7 +280,7 @@ export class Hind {
 
   /** The weapons: a salvo of rockets every few seconds, a guided missile now and then at a
    *  vehicle that's a way off, bursts from the machine gun. Only when it's pointing at the target. */
-  fire(dt, t, d) {
+  fire(dt, t, d, w = { rockets: true, missile: true, gun: true }) {
     const g = this.game, st = this.st;
     const on = Math.abs(wrap(Math.atan2(t.st.x - st.x, t.st.z - st.z) - st.heading)) < 0.25;
     if (!on) return;
@@ -151,12 +290,12 @@ export class Hind {
     if (this.salvo > 0) {
       this.salvoN = (this.salvoN || 0) - dt;
       if (this.salvoN <= 0) { this.salvoN = 0.07; this.salvo--; this.shoot(t, 's8', 0.022); }
-    } else if (this.salvoT <= 0 && d < 1300) {
+    } else if (w.rockets && this.salvoT <= 0 && d < 1700) {
       this.salvo = 8 + Math.floor(rnd() * 5); this.salvoT = 5 + rnd() * 3;
       play('hind_rockets', { at: this.muzzle(), ref: 120 });
     }
-    if (this.msT <= 0 && d > 350 && d < 1900) {
-      this.msT = 10 + rnd() * 5;
+    if (w.missile && this.msT <= 0 && d > 350 && d < 2250) {
+      this.msT = 9 + rnd() * 5; this.firedMissile = true;
       this.shoot(t, 'at6', 0.002);
       play('atgm_launch', { at: this.muzzle(), ref: 100 });
       if (t === g.player) { g.report('MISSILE LAUNCH! MISSILE LAUNCH! BREAK!', 'vo_hind_missile'); play('missile_warning', { vol: 0.8 }); }
@@ -168,7 +307,7 @@ export class Hind {
         this.shoot(t, 'e127', 0.014);
         if (this.burst % 3 === 0) play('enemy_mg', { at: this.muzzle(), ref: 80, vol: 0.8 });
       }
-    } else if (this.gunT <= 0 && d < 1100) { this.burst = 10 + Math.floor(rnd() * 8); this.gunT = 3 + rnd() * 2; }
+    } else if (w.gun && this.gunT <= 0 && d < 1100) { this.burst = 10 + Math.floor(rnd() * 8); this.gunT = 3 + rnd() * 2; }
   }
 
   // ---------------------------------------------------------------------------------------------
