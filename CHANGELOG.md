@@ -1,5 +1,22 @@
 # Changelog
 
+## 0.145.0
+**Rooftop gunmen fight smarter.** The gunmen on the roofs no longer stand in one spot bobbing up
+and down. Now:
+- **Back from the edge:** between shots they keep low and well back from the parapet, where you
+  can't see them from the street, and your crew can't pick them out either.
+- **Never twice from the same spot:** they crawl up to the edge to fire for a few seconds, then
+  pull back, and come up somewhere else next time, farther along or round the corner on the other
+  side of the roof. Fire at where you last saw one and the edge is likely empty.
+- **Rooftop RPGs wait for the good shot:** an RPG gunner stays hidden until your tank is close,
+  where he's firing down on its thin top armour, or it has its back to him. He'll take a worse
+  shot only after waiting a long time. He reloads out of sight.
+- **Volleys:** the rooftop gunmen of one group are a team, and their RPGs fire together.
+- **Heads down:** rounds striking round them send them back from the edge for longer.
+
+Fewer RPGs come at you from the roofs, but the ones that do are better aimed. Keep moving in
+town, and watch the rooftops ahead and behind.
+
 ## 0.144.0
 **Enemy infantry fight as squads.** Gunmen and soldiers on foot now use infantry battle tactics
 together, on top of what each man already did (taking cover, firing round corners, going to ground

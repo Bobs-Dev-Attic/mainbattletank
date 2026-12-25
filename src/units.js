@@ -309,6 +309,7 @@ export class Unit {
     // infantry, for the guns that suit them
     for (const s of g.soldiers) {
       if (!s.alive || s.side === this.side || s.civ || s.surrendered) continue;
+      if (s.perch && s.hiding) continue; // back from the roof's edge: not to be seen from the street
       const d = Math.hypot(s.x - st.x, s.z - st.z);
       if (d > Math.min(range, 1100) || !g.seen(s, d, this.side, Math.min(range, 1100))) continue;
       const score = d * (s.rpg ? 1.1 : 2.2);
