@@ -83,9 +83,13 @@ export function enemy(g, kind, x, z, route, h, o) {
 /** A squad of n: the first rpgs carry RPGs, the next o.mgs (if any) machine guns, the rest rifles. */
 export function squadOf(g, x, z, n, rpgs, o) {
   const out = [], mgs = (o && o.mgs) || 0;
+  // the squad they fight as (foottactics.js): irregulars break off sooner against armour
+  const squad = { members: out, side: (o && o.side) || 'red', irregular: ['militia', 'irregular'].includes(o && o.outfit) };
   for (let i = 0; i < n; i++) {
     const [px, pz] = clear(g, x, z, SCATTER.squad);
-    out.push(g.addSoldier(px, pz, i < rpgs, { ...o, mg: i >= rpgs && i < rpgs + mgs }));
+    const s = g.addSoldier(px, pz, i < rpgs, { ...o, mg: i >= rpgs && i < rpgs + mgs });
+    s.squad = squad;
+    out.push(s);
   }
   return out;
 }

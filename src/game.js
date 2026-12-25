@@ -30,6 +30,7 @@ import { Blaze } from './blaze.js';
 import { DustVeil } from './duststreaks.js';
 import { StormFX } from './stormfx.js';
 import { Sappers } from './sappers.js';
+import { FootTactics } from './foottactics.js';
 import { EnemyMorale, waveFlag } from './enemymorale.js';
 import { Avlbs } from './avlb.js';
 import { TownLife } from './townlife.js';
@@ -158,6 +159,7 @@ export class Game {
     this.bridgefx = new BridgeFX(this); this.bridgefx.setWorld(this.world);
     this.sappers = new Sappers(this);
     this.redMorale = new EnemyMorale(this);
+    this.footTactics = new FootTactics(this);
     this.avlbs = new Avlbs(this);
     this.bombcam = new BombCam(this);
     this.killcam = new KillCam(this);
@@ -617,6 +619,7 @@ export class Game {
     this.bridgefx.reset();
     this.sappers.reset();
     this.redMorale.reset();
+    this.footTactics.reset();
     this.avlbs.reset();
     this.egress.reset();
     this.net.reset(this.mission.callsign); // the platoon's call sign, before its tanks are named
@@ -884,6 +887,7 @@ export class Game {
     this.snakes.update(dt);
     for (const u of this.units) { u.update(dt); if (u.flag) waveFlag(u, this.time); }
     for (const h of this.hinds) h.update(dt);
+    this.footTactics.update(dt);
     for (const s of this.soldiers) s.update(dt);
     this.separate();
     for (const d of this.dogs) d.update(dt);

@@ -1,5 +1,25 @@
 # Changelog
 
+## 0.144.0
+**Enemy infantry fight as squads.** Gunmen and soldiers on foot now use infantry battle tactics
+together, on top of what each man already did (taking cover, firing round corners, going to ground
+under fire):
+- **Fire and movement:** in a firefight a squad splits in two. Half stays in cover and keeps you
+  under fire while the other half rushes forward a pair at a time, in short dashes from cover to
+  cover. Then the next pair goes.
+- **The machine gun covers:** it never moves with the rushes. It lies behind its gun and keeps
+  firing while the others move, and the men covering them come out to shoot more often.
+- **Tank hunting from the flank:** against your tank, the RPG team works its way round toward your
+  side and rear, closing into RPG range, where your armour is thinner and your gun isn't pointing.
+- **RPG volleys:** RPG gunners who can all hit the same vehicle wait a moment for each other and
+  fire together.
+- **Picking up the launcher:** when an RPG gunner falls, the nearest rifleman runs to him and
+  takes it.
+- **Breaking off:** a squad that has lost most of its men pulls back to cover farther off. So do
+  militia and irregulars who have no RPG left when a tank gets right on top of them.
+
+In the open they still die fast. In a town, watch your flanks.
+
 ## 0.143.0
 **Hinds fight like gunship crews.** Enemy helicopters now use the attack tactics they were trained
 in, instead of flying straight at you and hovering:
