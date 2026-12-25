@@ -1,5 +1,25 @@
 # Changelog
 
+## 0.143.0
+**Hinds fight like gunship crews.** Enemy helicopters now use the attack tactics they were trained
+in, instead of flying straight at you and hovering:
+- **Nap of the earth:** they fly in and out a few metres off the ground, down the low ground,
+  hidden by hills, trees and houses.
+- **Pop-up attacks:** a Hind hides behind a ridge a missile's range away. It rises only until it
+  can see you, fires a guided missile and guides it in, then drops back. It slides along to another
+  spot before it shows itself again, never twice from the same place, and never stays up for more
+  than a few seconds.
+- **Diving runs:** it climbs from out on your flank, dives in firing rocket salvos and the gun,
+  breaks away hard and low, then comes back from a different direction.
+- **The wheel:** a pair circles you and they dive in turn, so one is always firing.
+- **Pairs:** they fly as a lead and a wingman. The wingman takes its own position off to one
+  side, and makes its run while the lead is turning away.
+- **Flanks first:** they come at your sides and rear, away from your gun and front armour.
+- **When hit:** a Hind breaks hard and drops low. Badly hurt, it runs for cover and lies low for a
+  while, then comes back carefully.
+
+Watch the ridgelines, and the thermal sight for the heat of a rotor head rising over cover.
+
 ## 0.142.0
 **Custom battle.** A new CUSTOM BATTLE at the top of the mission list lets you build your own fight:
 - **Location and terrain:** the desert (open desert, the town, the refinery), Mogadishu (the
