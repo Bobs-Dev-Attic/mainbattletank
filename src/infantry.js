@@ -8,6 +8,7 @@
 // it leaves the ground (a hurdle, a dive, a blast) its centre flies ballistically and tumbles.
 import * as THREE from 'three';
 import { VOLLEY_WAIT } from './foottactics.js';
+import { edgeSpot, hideSpot, nextSlide, rpgGoodShot, aspectTo } from './rooftactics.js';
 import { makeSoldier, limbGeom, soldierGeom } from './models.js';
 import { PAINT } from './geom.js';
 import { groundHeight, lineOfSight } from './terrain.js';
@@ -479,22 +480,53 @@ export class Soldier {
   }
 
   /** A gunman on a roof: up over the parapet to shoot, down behind it when the fire comes. */
+  /** A gunman on a roof (rooftactics.js): hidden back from the edge, up to it to fire for a few
+   *  seconds, and back, coming up somewhere else each time; an RPG waits for a close shot down
+   *  on a vehicle or one with its back to him, or for the volley. */
   thinkPerch(dt) {
+    const g = this.game;
+    this.reload(dt);
     this.supp = Math.max(0, this.supp - dt * 0.6);
     this.flinch = Math.max(0, this.flinch - dt * 4);
     this.scanT -= dt;
     if (this.scanT <= 0) { this.scanT = 0.7; this.scan(); }
-    const t = this.target;
+    const t = this.target, b = this.perch.b;
     if (t) this.threat = { x: t.st.x, z: t.st.z };
-    this.exposeT -= dt;
-    if (this.exposeT <= 0) {
-      if (this.expose) { this.expose = false; this.exposeT = 1.5 + rnd() * 3 + this.supp; }
-      else if (this.supp < 2.5 && t) { this.expose = true; this.exposeT = 2.5 + rnd() * 3; this.fireT = Math.min(this.fireT, 0.5 + rnd() * 0.5); }
-      else this.exposeT = 0.8;
+    const R = (this.roof ||= { state: 'hide', t: 1 + rnd() * 3, slide: rnd() * 2 - 1, waited: 0, at: 0 });
+    const th = this.threat;
+    this.scoot = false;
+    R.t -= dt;
+    const goTo = (p) => { if (Math.hypot(p.x - this.x, p.z - this.z) > 0.35) { this.dest = p; this.gait = 'crouchRun'; } else this.dest = null; };
+    if (!th) {
+      // nothing yet: crouched back from the edge, watching
+      this.hiding = true; this.stance = 'crouch'; this.mode = 'incover'; this.dest = null;
+    } else if (R.state === 'hide') {
+      this.hiding = true; this.mode = 'incover'; this.stance = 'crouch';
+      goTo(hideSpot(b, th.x, th.z, R.slide, R.alt));
+      if (this.supp > 3) R.t = Math.max(R.t, 1.5 + this.supp * 0.6); // rounds cracking round: stay down
+      // (an RPG reloads back here, out of sight: up only with a round ready)
+      let ready = !!t && this.supp < 2.5 && (!this.rpg || this.fireT < 1.5);
+      if (ready && this.rpg) {
+        const d = Math.hypot(t.st.x - this.x, t.st.z - this.z);
+        if (d < 380) R.waited += dt;
+        const v = g.lastVolley, signal = v && v.target === t && g.time < v.t + 1 && d < 380;
+        ready = signal || (t.st.heading !== undefined ? rpgGoodShot(d, aspectTo(t.st.x, t.st.z, t.st.heading, this.x, this.z), R.waited) : d < 380);
+        if (signal) R.t = 0;
+      }
+      if (R.t <= 0) { if (ready) R.state = 'edge'; else R.t = 0.6; }
+    } else if (R.state === 'edge') {
+      // crawling up to the parapet, still out of sight
+      this.hiding = true; this.mode = 'incover'; this.stance = 'crouch';
+      goTo(edgeSpot(b, th.x, th.z, R.slide, R.alt));
+      if (!this.dest) { R.state = 'fire'; R.t = this.rpg ? 4 : this.mg ? 4 + rnd() * 2 : 2.5 + rnd() * 2.5; R.at = g.time; if (!this.rpg) this.fireT = Math.min(this.fireT, 0.4 + rnd() * 0.5); }
+      if (this.supp > 3.5) { R.state = 'hide'; R.t = 2 + this.supp * 0.5; }
+    } else {
+      // up at the edge and firing
+      this.hiding = false; this.mode = 'engage'; this.dest = null;
+      this.stance = t ? (this.rpg || this.kneels ? 'kneelAim' : 'aim') : 'crouch';
+      const fired = this.rpg && (this.shotAt ?? -99) > R.at && g.time - this.shotAt > 0.6;
+      if (R.t <= 0 || !t || this.supp > 3 || fired) { R.state = 'hide'; R.t = 2.5 + rnd() * 4 + this.supp; R.waited = 0; R.slide = nextSlide(R.slide, rnd()); R.alt = !R.alt && rnd() < 0.6; }
     }
-    this.stance = this.expose && t ? (this.rpg || this.kneels ? 'kneelAim' : 'aim') : 'crouch';
-    this.mode = this.expose ? 'engage' : 'incover';
-    this.dest = null;
     this.move(dt);
     this.shoot(dt);
   }
@@ -1096,7 +1128,14 @@ export class Soldier {
     this.setState(this.supp > 2 ? 'cower' : 'surrender', 0.4);
   }
 
+  /** An RPG gunner reloads in cover as well as with the launcher up (shoot() counts the time
+   *  he's aiming; this the rest). */
+  reload(dt) {
+    if (this.rpg && this.fireT > 0.5 && this.state !== 'aim' && this.state !== 'kneelAim') this.fireT -= dt;
+  }
+
   think(dt) {
+    this.reload(dt);
     this.supp = Math.max(0, this.supp - dt * (this.mode === 'incover' ? 0.8 : 0.5));
     this.flinch = Math.max(0, this.flinch - dt * 4);
     this.modeT += dt; this.jumpCd -= dt;
@@ -1176,7 +1215,7 @@ export class Soldier {
         if (this.exposeT <= 0) {
           if (this.expose) { this.expose = false; this.exposeT = (this.order && this.order.kind === 'cover' ? 0.8 : 1.5) + rnd() * 3 + this.supp; }
           // covering the others as they move, he's up more, and longer (the base of fire)
-          else if (this.supp < (this.order && this.order.kind === 'cover' ? 3.2 : 2) && t) { this.expose = true; this.exposeT = (this.order && this.order.kind === 'cover' ? 3.5 : 2) + rnd() * 3.5; this.fireT = Math.min(this.fireT, 0.6 + rnd() * 0.6); }
+          else if (this.supp < (this.order && this.order.kind === 'cover' ? 3.2 : 2) && t) { this.expose = true; this.exposeT = (this.order && this.order.kind === 'cover' ? 3.5 : 2) + rnd() * 3.5; if (!this.rpg) this.fireT = Math.min(this.fireT, 0.6 + rnd() * 0.6); }
           else this.exposeT = 0.8;
         }
         // step out past the corner to shoot, and back in
@@ -1278,8 +1317,8 @@ export class Soldier {
     if (v && v.target === t && g.time < v.t + 2.5) return false; // the volley's on: fire
     const mates = q.members.filter((o) => o !== this && o.alive && o.rpg && o.target === t && o.fireT < 4 && Math.hypot(t.st.x - o.x, t.st.z - o.z) < 380);
     if (!mates.length) return false;
-    q.volley = { t: g.time + VOLLEY_WAIT, target: t };
-    for (const o of mates) o.fireT = VOLLEY_WAIT + rnd() * 0.4;
+    q.volley = g.lastVolley = { t: g.time + VOLLEY_WAIT, target: t }; // (rooftop RPGs near by come up for it too)
+    for (const o of mates) o.fireT = Math.max(o.fireT, VOLLEY_WAIT + rnd() * 0.4);
     return true;
   }
 
@@ -1317,7 +1356,7 @@ export class Soldier {
       const foe = this.side === 'red' ? 'blue' : 'red', far = Math.min(this.mg ? 550 : 350, best ? bd * 0.8 : 1e9);
       let bs = null, bsd = far;
       for (const o of g.soldiers) {
-        if (!o.alive || o.side !== foe || o.inert) continue;
+        if (!o.alive || o.side !== foe || o.inert || (o.perch && o.hiding)) continue;
         const d = Math.hypot(o.x - this.x, o.z - this.z);
         if (d >= bsd) continue;
         // lying flat a long way off, or in smoke, he can't be made out
@@ -1509,7 +1548,7 @@ export class Soldier {
     const d = Math.hypot(t.st.x - this.x, t.st.z - this.z);
     if (this.rpg) {
       if (d < 380 && this.volley(t)) { this.fireT = VOLLEY_WAIT; return; }
-      if (d < 380) { g.fireRpg(this, t); this.fireT = 14 + rnd() * 8; this.scoot = rnd() < 0.7; this.flinch = 0.6; } else this.fireT = 2;
+      if (d < 380) { g.fireRpg(this, t); this.shotAt = g.time; this.fireT = 14 + rnd() * 8; this.scoot = rnd() < 0.7; this.flinch = 0.6; } else this.fireT = 2;
     } else if (this.mg) {
       // bursts of eight to fourteen, then a pause to lay the gun again
       const shaken = 1 + this.supp * 0.5 + (this.wound ? 0.8 : 0);

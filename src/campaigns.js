@@ -57,11 +57,15 @@ function street(g, x, z, r) {
 function roofGunmen(g, x, z, r, n, rpgShare, outfit, r0 = 0) {
   const roofs = g.world.buildings.filter((b) => b.alive && !b.wall && !b.tower && b.h > 2.8 && Math.hypot(b.x - x, b.z - z) < r && Math.hypot(b.x - x, b.z - z) >= r0);
   const out = [];
+  // one group (its RPGs fire their volleys together: infantry.js volley)
+  const squad = { members: out, side: 'red', roof: true, irregular: true };
   for (let i = 0; i < n && roofs.length; i++) {
     const b = roofs.splice(Math.floor(rnd() * roofs.length), 1)[0];
     const c = Math.cos(b.rot), s = Math.sin(b.rot);
     const lx = (rnd() - 0.5) * (b.hw * 2 - 1.4), lz = (rnd() - 0.5) * (b.hd * 2 - 1.4);
-    out.push(g.addSoldier(b.x + lx * c + lz * s, b.z - lx * s + lz * c, rnd() < rpgShare, { outfit, perch: b }));
+    const sd = g.addSoldier(b.x + lx * c + lz * s, b.z - lx * s + lz * c, rnd() < rpgShare, { outfit, perch: b });
+    sd.squad = squad;
+    out.push(sd);
   }
   return out;
 }
