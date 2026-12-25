@@ -1,5 +1,24 @@
 # Changelog
 
+## 0.142.0
+**Custom battle.** A new CUSTOM BATTLE at the top of the mission list lets you build your own fight:
+- **Location and terrain:** the desert (open desert, the town, the refinery), Mogadishu (the
+  airfield road, the city), the Balkans (the valley, the village, the river bridge, the mountain
+  pass) or Afghanistan (the valley, the pass).
+- **Weather, season and time of day:** any weather from clear to blizzard, any season, dawn to
+  night.
+- **The battle:** hold the line against waves, attack a dug-in enemy, or a meeting engagement where
+  you both advance.
+- **The enemy:** a tank army, motor rifles with their infantry, insurgents in technicals with RPG
+  teams, armour with Hind gunships, or everything. Choose light to overwhelming strength and 1 to
+  5 waves.
+- **Difficulty:** easy, normal, hard, or the new VETERAN, where hits hurt more and more of them come.
+- **Your side:** fight alone or with up to three wingmen. Choose the support (a recon drone,
+  artillery and air), civilians on the ground (watch your fire), minefields, and the crew station
+  you start at.
+
+RANDOM rolls up a battle for you. Your choices are kept for next time.
+
 ## 0.141.3
 **Narration, the best takes.** Three briefing lines now use only their cleanest takes:
 "A flare shows the street", the mine-belt line in Southern Ukraine, and the Bosnia convoy's

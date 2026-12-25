@@ -189,3 +189,12 @@ body.menu #ver-tag { display: none; } /* the menu shows the version by the title
 #replay #rp-cam { pointer-events: none; color: #ffe08a; font: bold 12px monospace; letter-spacing: 1px; min-width: 190px; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 34vw; }
 #replay .rp-done { border-color: #e8c45a; color: #ffe08a; }
 @media (max-width: 700px) { #replay { gap: 4px; } #replay button { min-width: 38px; padding: 0 6px; font-size: 13px; } #replay #rp-cam { min-width: 120px; } }
+
+/* the custom battle screen: one row of chips per choice, the note for what's chosen beneath */
+#custom { justify-content: flex-start; }
+.cb-rows { width: min(980px, 100%); display: grid; grid-template-columns: 1fr 1fr; gap: 8px 18px; }
+.cb-row h3 { margin: 4px 0 4px; font: 700 11px "Trebuchet MS", sans-serif; letter-spacing: 3px; color: #e8c45a; }
+.cb-row .small-note { min-height: 0; margin-top: 3px; }
+.cb-row.wide { grid-column: 1 / -1; }
+#cb-sum { max-width: 900px; text-align: center; }
+#custom > .row { position: sticky; bottom: -18px; padding: 8px 0 10px; width: 100%; justify-content: center; background: linear-gradient(#12140e00, #12140ef0 40%); }

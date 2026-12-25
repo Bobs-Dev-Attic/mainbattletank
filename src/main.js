@@ -15,6 +15,8 @@ import { settings, saveSettings, records, won } from './storage.js';
 import { initAudio, setVolume, suspendAudio, resumeAudio, recordingCount } from './audio.js';
 import { Showcase } from './showcase.js';
 import { SEASONS } from './seasons.js';
+import { CONDITIONS, TIMES } from './conditions.js';
+import { customOptions, customChoices, customMission } from './custom.js';
 import { currentBuild, latestRelease, downloadOnly, downloadAndInstall, installDownloaded, canSelfUpdate, updatesOffered, appVersion, installedSigner } from './updater.js';
 
 const $ = (id) => document.getElementById(id);
@@ -59,7 +61,7 @@ const game = new Game(renderer, world, controls);
 setVolume(S.volume);
 
 // --- screens -------------------------------------------------------------------------------
-const screens = ['menu', 'options', 'help', 'pause', 'debrief'];
+const screens = ['menu', 'custom', 'options', 'help', 'pause', 'debrief'];
 let optionsFrom = 'menu';
 function show(name) {
   for (const s of screens) $(s).classList.toggle('hidden', s !== name);
@@ -67,28 +69,6 @@ function show(name) {
   $('hud').classList.toggle('hidden', name !== null);
 }
 
-const CONDITIONS = [
-  ['briefed', 'AS BRIEFED', 'Each mission\'s own weather and light.'],
-  ['clear', 'CLEAR', 'A clear day, whatever the briefing said.'],
-  ['duststorm', 'DUST STORM', 'The wind up and dust blowing: you see half as far, and so do they.'],
-  ['sandstorm', 'SANDSTORM', 'A wall of sand: a few hundred metres at best. Use the thermal sight.'],
-  ['mist', 'MIST', 'A light morning haze, with banks of mist lying in the low ground: you see well on the ridges, less in the valleys.'],
-  ['fog', 'FOG', 'Thick fog: they loom out of it at close range. Use the thermal sight.'],
-  ['densefog', 'DENSE FOG', 'Visibility a few tens of metres, banks piled in the hollows: they are on you before you see them. Use the thermal sight.'],
-  ['freezingfog', 'FREEZING FOG', 'Fog that freezes to rime on everything: a white-grey world, cold, and under a hundred metres of view.'],
-  ['rain', 'RAIN', 'A wet grey day: the ground turns to mud and the tracks bog down; they see you a little less well.'],
-  ['drizzle', 'DRIZZLE', 'A fine, slow mist of rain: damp, a little hazy, and quiet.'],
-  ['downpour', 'DOWNPOUR', 'Heavy driving rain in long streaks: mud, a loud hull, and half the view.'],
-  ['sleet', 'SLEET', 'Rain and wet snow together, lying as slush: slippery, and you see a little less.'],
-  ['freezingrain', 'FREEZING RAIN', 'Rain that freezes where it lands: every surface glazed with ice, and the going very slippery.'],
-  ['hail', 'HAIL', 'Stones of ice among the rain, white on the ground: dark cloud and a hammering on the hull.'],
-  ['thunderstorm', 'THUNDERSTORM', 'Black cloud and lashing rain, lightning and thunder. The flashes show everything for an instant.'],
-  ['snow', 'SNOW', 'Snow falling and lying: white ground, slippery going, and your tracks show dark behind you.'],
-  ['flurries', 'FLURRIES', 'A few big flakes drifting down, nothing lying: you can see well.'],
-  ['wetsnow', 'HEAVY WET SNOW', 'Big flakes falling fast and sticking: slush underfoot, and a third of the view.'],
-  ['blizzard', 'BLIZZARD', 'Driving snow and a hundred metres of view. Use the thermal sight.'],
-  ['night', 'NIGHT', 'Moonlight and gun flashes. Your thermal sight sees as by day; theirs is far worse, until you fire.'],
-];
 function buildConditions() {
   const box = $('cond-chips'), cur = settings().conditions || 'briefed';
   box.innerHTML = '';
@@ -102,15 +82,6 @@ function buildConditions() {
   }
 }
 
-const TIMES = [
-  ['briefed', 'AS BRIEFED', 'Each mission at an hour that suits it, different every time: night raids in the small hours, dusk missions an hour before sunset, the rest any time from first light to late afternoon. The clock runs: an hour passes every four minutes.'],
-  ['dawn', 'DAWN', 'Starting in the dark before sunrise: the sky pales, the sun comes up red and the shadows run long.'],
-  ['morning', 'MORNING', 'A couple of hours after sunrise: low, raking light and long shadows.'],
-  ['noon', 'NOON', 'The sun high overhead: hard light and short shadows.'],
-  ['afternoon', 'AFTERNOON', 'Late afternoon, running on into sunset and dusk if the fight goes on.'],
-  ['dusk', 'DUSK', 'An hour before sunset: the light going gold and red, then dark. Use the thermal sight.'],
-  ['night', 'NIGHT', 'Starting late in the evening, dark until the small hours.'],
-];
 function buildTimes() {
   const box = $('tod-chips'), cur = settings().timeOfDay || 'briefed';
   box.innerHTML = '';
@@ -160,6 +131,15 @@ function buildMenu() {
     b.addEventListener('click', () => startMission(k));
     list.appendChild(b);
   };
+  head('CUSTOM BATTLE', 'Your own fight: choose the place, the ground, the weather, the enemy and the odds.');
+  {
+    const b = document.createElement('button');
+    b.className = 'mission';
+    const c = customChoices(settings().custom);
+    b.innerHTML = `<div><b>CUSTOM BATTLE</b><span>${customMission(c).brief}</span></div><em class="new">SET UP</em>`;
+    b.addEventListener('click', openCustom);
+    list.appendChild(b);
+  }
   head('TRAINING AND BATTLES');
   for (const k of MISSION_ORDER) entry(k);
   for (const c of CAMPAIGNS) {
@@ -176,6 +156,8 @@ let mode = 'menu'; // 'menu' | 'battle'
 let lastMission = 'practice';
 async function startMission(k) {
   initAudio();
+  // a custom battle is made afresh from its choices each time
+  if (k === 'custom') MISSIONS.custom = customMission(settings().custom);
   lastMission = k;
   game.setWorld(await worldFor(MISSIONS[k].theatre || 'desert'));
   showcase.hide();
@@ -244,6 +226,39 @@ $('help-btn').addEventListener('click', () => show('help'));
 $('help-back').addEventListener('click', () => show('menu'));
 $('options-btn').addEventListener('click', () => { optionsFrom = 'menu'; openOptions(); });
 $('pause-options').addEventListener('click', () => { optionsFrom = 'pause'; openOptions(); });
+
+// --- the custom battle ----------------------------------------------------------------------
+function openCustom() { buildCustom(); show('custom'); }
+function buildCustom() {
+  const c = customChoices(settings().custom), box = $('cb-rows');
+  box.innerHTML = '';
+  for (const o of customOptions(c.theatre)) {
+    const row = document.createElement('div');
+    row.className = 'cb-row' + (o.opts.length > 6 ? ' wide' : '');
+    row.innerHTML = `<h3>${o.label}</h3><div class="chips"></div><div class="small-note"></div>`;
+    for (const [v, label, note] of o.opts) {
+      const b = document.createElement('button');
+      b.textContent = label;
+      b.className = v === c[o.key] ? 'on' : '';
+      b.addEventListener('click', () => { saveSettings({ custom: customChoices({ ...c, [o.key]: v }) }); buildCustom(); });
+      row.querySelector('.chips').appendChild(b);
+      if (v === c[o.key]) row.querySelector('.small-note').textContent = note;
+    }
+    box.appendChild(row);
+  }
+  $('cb-sum').textContent = customMission(c).brief;
+}
+$('cb-back').addEventListener('click', () => { buildMenu(); show('menu'); });
+$('cb-go').addEventListener('click', () => startMission('custom'));
+$('cb-random').addEventListener('click', () => {
+  // a battle picked at random: the place first, then everything else to suit it
+  const pick = (a) => a[Math.floor(Math.random() * a.length)][0];
+  const theatre = pick(customOptions().find((o) => o.key === 'theatre').opts), c = { theatre };
+  for (const o of customOptions(theatre)) if (o.key !== 'theatre' && o.key !== 'difficulty' && o.key !== 'station') c[o.key] = pick(o.opts);
+  const now = customChoices(settings().custom);
+  saveSettings({ custom: customChoices({ ...c, difficulty: now.difficulty, station: now.station }) });
+  buildCustom();
+});
 
 // --- options -------------------------------------------------------------------------------
 const bool = [(v) => v === '1', (v) => (v ? '1' : '0')];
