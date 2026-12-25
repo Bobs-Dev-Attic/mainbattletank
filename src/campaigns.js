@@ -1542,3 +1542,6 @@ export const CAMPAIGN_MISSIONS = {
     marks: (g) => [{ x: g.bridge.x, z: g.bridge.z0, r: 50, label: 'THE BORDER BRIDGE', color: '#60c0ff' }],
   },
 };
+
+/** What a custom battle (custom.js) builds with. */
+export const KIT = { waves, street, roofGunmen, townsfolk, dogs, platoon, headTo, dist };

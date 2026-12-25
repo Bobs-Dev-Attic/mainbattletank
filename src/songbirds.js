@@ -25,7 +25,7 @@ export class Songbirds {
     const g = this.game, c = g.camera.position;
     if (this.flush && g.time >= this.flush.t) { const f = this.flush; this.flush = null; play('pigeon_flush', { at: f, ref: 30, vol: 0.6, rate: 0.9 + rnd() * 0.2 }); }
     if ((this.townT -= dt) <= 0) { this.townT = 2; this.town = this.nearHouses(c.x, c.z); }
-    const p = { ...o, town: this.town, sea: o.terrain === 'coast' && c.z < -430, season: settings().season };
+    const p = { ...o, town: this.town, sea: o.terrain === 'coast' && c.z < -430, season: g.seasonKey ?? settings().season };
     if ((this.callT -= dt) <= 0) {
       const gap = birdGap(p);
       this.callT = gap ?? 5;

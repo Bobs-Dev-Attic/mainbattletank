@@ -568,21 +568,25 @@ export class Game {
       lookYaw: 0, lookPitch: 0, orbitYaw: 0, orbitPitch: 0.28, orbitDist: 17,
       shake: 0, hurt: 0, designated: null, fcs: S.fcs,
     };
-    this.assistDmg = S.difficulty === 'easy' ? 0.5 : S.difficulty === 'hard' ? 1.25 : 1;
+    // a custom battle brings its own weather, hour, season and difficulty (custom.js)
+    const own = this.mission.custom || {};
+    this.difficulty = own.difficulty || S.difficulty;
+    this.assistDmg = { easy: 0.5, hard: 1.25, veteran: 1.6 }[this.difficulty] ?? 1;
     // the weather, and the fires already burning when we get there
     // the conditions: as the mission was briefed, or as chosen on the menu
-    const cond = settings().conditions || 'briefed', theatre = this.mission.theatre || 'desert';
+    const cond = own.conditions || settings().conditions || 'briefed', theatre = this.mission.theatre || 'desert';
     // (as briefed, the weather on the day varies a little: a clear day may come up overcast)
     const wk = cond === 'briefed' ? dayWeather(this.mission.weather || null, theatre, Math.random()) : cond === 'clear' ? null : cond;
     this.weather = wk ? WEATHER[wk] : null;
     // the hour the mission starts, and the light it gives (daylight.js); the clock runs from there
-    const tod = settings().timeOfDay || 'briefed', lat = latOf(theatre), dec = decOf(settings().season);
+    this.seasonKey = own.season || settings().season;
+    const tod = own.timeOfDay || settings().timeOfDay || 'briefed', lat = latOf(theatre), dec = decOf(this.seasonKey);
     const light = tod === 'briefed' ? lightOf(wk) : (wk === 'night' ? 'night' : tod);
     this.clock = { hour: startHour(light, sunTimes(lat, dec), Math.random()), lat, dec, t: 0 };
     this.daylight(true);
     if (this.world.streets) this.world.streets.setNight(this.night); // the street lights
     // the air: temperature and humidity, and what they do (climate.js)
-    this.season = seasonOf(settings().season);
+    this.season = seasonOf(this.seasonKey);
     this.climate = climateOf(this.world.T.climate, this.weather, this.season);
     this.sea = seasonGround(this.season, this.climate.temp);
     AIR.rho = this.climate.rho;
@@ -1268,7 +1272,7 @@ export class Game {
       key = c.loaded;
       c.loaded = null;
       if (c.stock[c.next] <= 0) { for (const k of ['sabot', 'heat', 'he']) if (c.stock[k] > 0) { c.next = k; break; } }
-      if (c.stock[c.next] > 0) { c.loadT = 5.2 * (settings().difficulty === 'easy' ? 0.7 : 1) * moraleSlack(this.morale); this.loadSound(c.loadT); }
+      if (c.stock[c.next] > 0) { c.loadT = 5.2 * (this.difficulty === 'easy' ? 0.7 : 1) * moraleSlack(this.morale); this.loadSound(c.loadT); }
       this.shots++;
       c.shake = 1;
       // the gunner names the round when there's a recording for it ("Sabot, on the way!")
