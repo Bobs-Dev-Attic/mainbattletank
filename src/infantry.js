@@ -7,7 +7,8 @@
 // function of a gait phase and the time, and the figure blends from one state into the next. When
 // it leaves the ground (a hurdle, a dive, a blast) its centre flies ballistically and tumbles.
 import * as THREE from 'three';
-import { makeSoldier, limbGeom } from './models.js';
+import { VOLLEY_WAIT } from './foottactics.js';
+import { makeSoldier, limbGeom, soldierGeom } from './models.js';
 import { PAINT } from './geom.js';
 import { groundHeight, lineOfSight } from './terrain.js';
 import { hitBuilding, inFootprint } from './world.js';
@@ -322,14 +323,14 @@ export function coverBehindRound(cx, cz, rad, tx, tz) {
 
 /** The nearest useful cover for soldier s from its threat, within maxR: { x, z, peekX, peekZ, h,
  *  tx, tz } or null. */
-function findCover(s, maxR, exclude) {
+function findCover(s, maxR, exclude, at = s) {
   const g = s.game, W = g.world;
   const th = s.threat || { x: s.x + Math.sin(s.heading) * 60, z: s.z + Math.cos(s.heading) * 60 };
   const dThreat = Math.hypot(s.x - th.x, s.z - th.z);
   let best = null, bestScore = Infinity;
   const consider = (c, h) => {
     if (!c) return;
-    const d = Math.hypot(c.x - s.x, c.z - s.z);
+    const d = Math.hypot(c.x - at.x, c.z - at.z);
     if (d > maxR) return;
     if (exclude && Math.hypot(c.x - exclude.x, c.z - exclude.z) < 2) return;
     // someone already there: shuffle along a little, or leave it
@@ -344,16 +345,16 @@ function findCover(s, maxR, exclude) {
     if (score < bestScore && !hitBuilding(W.buildings, c.x, c.z, 0.2)) { bestScore = score; best = { ...c, h }; }
   };
   for (const b of W.buildings) {
-    if (!b.alive || b.tower || Math.hypot(b.x - s.x, b.z - s.z) > maxR + b.hw + b.hd) continue;
-    consider(coverBehindBox(b, th.x, th.z, s.x, s.z), b.crumbled ? Math.min(b.h, 1.8) : b.h);
+    if (!b.alive || b.tower || Math.hypot(b.x - at.x, b.z - at.z) > maxR + b.hw + b.hd) continue;
+    consider(coverBehindBox(b, th.x, th.z, at.x, at.z), b.crumbled ? Math.min(b.h, 1.8) : b.h);
   }
-  for (const p of W.propsNear(s.x, s.z, maxR)) {
+  for (const p of W.propsNear(at.x, at.z, maxR)) {
     if (p.kind !== 'rock' || p.state === 'broken' || p.s < 0.85) continue;
     const c = coverBehindRound(p.x, p.z, p.s * 1.05, th.x, th.z);
     consider({ x: c.x, z: c.z, peekX: 0, peekZ: 0, ax: c.ax, az: c.az }, p.s * 0.65);
   }
   for (const u of g.units) {
-    if (u.alive || Math.hypot(u.st.x - s.x, u.st.z - s.z) > maxR + 4) continue;
+    if (u.alive || Math.hypot(u.st.x - at.x, u.st.z - at.z) > maxR + 4) continue;
     const r = u.spec.width * 0.55 + 0.5;
     const c = coverBehindRound(u.st.x, u.st.z, r, th.x, th.z);
     consider({ x: c.x, z: c.z, peekX: c.az * r * 0.9, peekZ: -c.ax * r * 0.9, ax: c.ax, az: c.az }, u.spec.height * 0.85);
@@ -394,7 +395,8 @@ export class Soldier {
     this.mg = !!o.mg && !this.rpg && !this.civ; // a machine gunner: long bursts, lying behind his gun
     this.burst = 0;
     this.hp = (rpg || this.mg ? 12 : 10) * (this.persona ? this.persona.hp : 1); this.alive = true;
-    const m = makeSoldier(this.rpg || (this.mg ? 'mg' : false), this.kind, Math.floor(rnd() * 8), this.persona && this.persona.age === 'elder');
+    this.look = Math.floor(rnd() * 8); this.grey = !!(this.persona && this.persona.age === 'elder');
+    const m = makeSoldier(this.rpg || (this.mg ? 'mg' : false), this.kind, this.look, this.grey);
     this.model = m.root; this.mesh = m.mesh; this.bones = m.bones;
     this.model.scale.set(this.size * this.girth, this.size, this.size * this.girth);
     game.world.scene.add(this.model);
@@ -1109,6 +1111,8 @@ export class Soldier {
     // falls back (and rallies in cover farther off, after a while)
     if (this.broken && (this.brokenT -= dt) <= 0) this.broken = false;
     if (!this.broken && this.supp > 6 && BREAKABLE.has(this.mode) && rnd() < dt * 0.4 && (this.wound || this.fallen() >= 2)) { this.fallBack(); return; }
+    // the squad's orders (foottactics.js): a rush forward, or a fallen comrade's launcher to take
+    if (this.order && this.order.kind !== 'cover' && !this.broken && this.mode !== 'down' && this.mode !== 'wounded' && this.followOrder()) { this.move(dt); this.shoot(dt); return; }
 
     switch (this.mode) {
       case 'idle':
@@ -1170,8 +1174,9 @@ export class Soldier {
         }
         this.exposeT -= dt;
         if (this.exposeT <= 0) {
-          if (this.expose) { this.expose = false; this.exposeT = 1.5 + rnd() * 3 + this.supp; }
-          else if (this.supp < 2 && t) { this.expose = true; this.exposeT = 2 + rnd() * 3.5; this.fireT = Math.min(this.fireT, 0.6 + rnd() * 0.6); }
+          if (this.expose) { this.expose = false; this.exposeT = (this.order && this.order.kind === 'cover' ? 0.8 : 1.5) + rnd() * 3 + this.supp; }
+          // covering the others as they move, he's up more, and longer (the base of fire)
+          else if (this.supp < (this.order && this.order.kind === 'cover' ? 3.2 : 2) && t) { this.expose = true; this.exposeT = (this.order && this.order.kind === 'cover' ? 3.5 : 2) + rnd() * 3.5; this.fireT = Math.min(this.fireT, 0.6 + rnd() * 0.6); }
           else this.exposeT = 0.8;
         }
         // step out past the corner to shoot, and back in
@@ -1231,6 +1236,51 @@ export class Soldier {
     }
     this.move(dt);
     this.shoot(dt);
+  }
+
+  /** Carry out the squad's order. 'bound': a rush to cover near the spot (or to the spot itself,
+   *  and down there), then the order's done. 'pickup': run to the fallen RPG gunner and take his
+   *  launcher. Returns true while the order has the soldier's legs. */
+  followOrder() {
+    const o = this.order;
+    if (o.kind === 'bound') {
+      this.order = null;
+      const c = findCover(this, 12, this.cover, o);
+      if (c) this.goCover(c);
+      else { this.cover = null; this.dest = { x: o.x, z: o.z }; this.setMode('tocover'); }
+      this.gait = 'run';
+      return false;
+    }
+    if (o.kind === 'pickup') {
+      const b = o.body;
+      if (b.launcherTaken || b.alive) { this.order = null; return false; }
+      if (Math.hypot(b.x - this.x, b.z - this.z) > 1.3) {
+        this.dest = { x: b.x, z: b.z }; this.gait = this.supp > 1 ? 'crouchRun' : 'run'; this.stance = 'stand'; this.cover = null;
+        if (this.mode !== 'tocover') this.setMode('tocover');
+        return true;
+      }
+      // the launcher passes from the dead man's hands to his
+      b.launcherTaken = true; b.mesh.geometry = soldierGeom(false, b.kind, b.look, b.grey);
+      this.rpg = true; this.mesh.geometry = soldierGeom(true, this.kind, this.look, this.grey);
+      this.fireT = 3 + rnd() * 2; this.order = null; this.dest = null;
+      this.seekCover();
+      return false;
+    }
+    return false;
+  }
+
+  /** An RPG volley: with others of his squad ready to fire at the same vehicle, the first to be
+   *  ready waits a moment for them, and they all fire together. True if he's to wait. */
+  volley(t) {
+    const q = this.squad, g = this.game;
+    if (!q || this.side !== 'red') return false;
+    const v = q.volley;
+    if (v && v.target === t && g.time < v.t + 2.5) return false; // the volley's on: fire
+    const mates = q.members.filter((o) => o !== this && o.alive && o.rpg && o.target === t && o.fireT < 4 && Math.hypot(t.st.x - o.x, t.st.z - o.z) < 380);
+    if (!mates.length) return false;
+    q.volley = { t: g.time + VOLLEY_WAIT, target: t };
+    for (const o of mates) o.fireT = VOLLEY_WAIT + rnd() * 0.4;
+    return true;
   }
 
   /** How many on his side have fallen within 20 m of him in the last half minute. */
@@ -1458,6 +1508,7 @@ export class Soldier {
     if (this.fireT > 0) return;
     const d = Math.hypot(t.st.x - this.x, t.st.z - this.z);
     if (this.rpg) {
+      if (d < 380 && this.volley(t)) { this.fireT = VOLLEY_WAIT; return; }
       if (d < 380) { g.fireRpg(this, t); this.fireT = 14 + rnd() * 8; this.scoot = rnd() < 0.7; this.flinch = 0.6; } else this.fireT = 2;
     } else if (this.mg) {
       // bursts of eight to fourteen, then a pause to lay the gun again

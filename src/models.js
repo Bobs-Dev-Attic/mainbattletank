@@ -726,7 +726,7 @@ function soldierParts(arm, o = outfitOf('army')) {
 }
 
 const soldierGeoms = {};
-function soldierGeom(rpg, kind = 'army', v = 0, grey = false) {
+export function soldierGeom(rpg, kind = 'army', v = 0, grey = false) {
   const k = `${kind}:${v}:${rpg === 'mg' ? 'mg' : rpg ? 'rpg' : 'rifle'}${grey ? ':grey' : ''}`;
   if (soldierGeoms[k]) return soldierGeoms[k];
   const p = new Parts();
