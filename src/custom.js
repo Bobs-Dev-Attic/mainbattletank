@@ -39,7 +39,7 @@ export const GROUNDS = {
 /** Who comes at you. Each wave's vehicles and infantry squads, by its size (1, 2, 3...). */
 export const FORCES = {
   armour: { name: 'TANK ARMY', note: 'Tanks, with a few fighting vehicles.', wave: (n) => ({ kinds: [...rep('enemyTank', n + 1), ...rep('ifv', Math.ceil(n / 2))], squads: 0 }) },
-  mech: { name: 'MOTOR RIFLES', note: 'Fighting vehicles and the infantry they carry, a few tanks behind.', wave: (n) => ({ kinds: [...rep('ifv', n + 1), ...rep('enemyTank', Math.floor(n / 2))], squads: Math.ceil(n / 2) }) },
+  mech: { name: 'MOTOR RIFLES', note: 'Fighting vehicles and the infantry they carry (out of the back short of your tanks), a few tanks behind.', wave: (n) => ({ kinds: [...rep('ifv', n + 1), ...rep('enemyTank', Math.floor(n / 2))], squads: 0 }) },
   insurgents: { name: 'INSURGENTS', note: 'Technicals with machine guns, cannon and recoilless rifles, and gunmen with RPGs.', wave: (n) => ({ kinds: rep('truck', n + 2).map((k, i) => `${k}:${['hmg', 'zu23', 'spg9'][i % 3]}`), squads: n }) },
   air: { name: 'ARMOUR AND GUNSHIPS', note: 'Tanks and fighting vehicles, with Hind gunships over them.', wave: (n) => ({ kinds: [...rep('enemyTank', n), ...rep('ifv', Math.ceil(n / 2))], squads: 0, hinds: 1 + Math.ceil(n / 2) }) },
   mixed: { name: 'EVERYTHING', note: 'Some of everything: tanks, fighting vehicles, technicals, infantry and the odd gunship.', wave: (n, i) => ({ kinds: [...rep('enemyTank', Math.ceil(n / 2) + 1), ...rep('ifv', Math.ceil(n / 2)), 'truck:zu23'], squads: Math.ceil(n / 2), hinds: Math.min(2, Math.floor(i / 2)) }) },

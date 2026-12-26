@@ -1,0 +1,92 @@
+// How the enemy's technicals and fighting vehicles fight (units.js uses these; the tanks have
+// theirs in redtactics.js).
+//
+// TECHNICALS (pickups with a DShK, a ZU-23 or an SPG-9 in the bed), the way militias in Chad,
+// Somalia, Libya and Syria used them against armour:
+//  • STAND OFF. A pickup's sheet steel stops nothing: it keeps out of a tank's easy range and
+//    fights from the edge of its own (the ZU-23 farthest, the recoilless rifle closest).
+//  • HIT AND RUN. It halts to fire only a few seconds (the SPG-9 one round), then drives off
+//    fast to another firing spot before the tank's gun comes round on it, the ground or a house
+//    hiding it if there is one near, and each move working it a little farther round the tank's
+//    flank, so a swarm of them ends up all round it.
+//  • THE GUN'S ON US. Its crew watches the tank's gun: laid on them, they swerve away at full
+//    speed, across the line of fire, where the gunner's lead is wrong.
+//
+// FIGHTING VEHICLES (BMPs) as Soviet-trained crews were taught:
+//  • THE TROOPS GET OUT before the vehicle gets close to tanks (or once it's hit): a squad drops
+//    off the back and fights on foot (foottactics.js), and the vehicle backs them with its gun.
+//  • BEHIND THE TANKS. With its own tanks in the fight, a BMP keeps back behind their line and
+//    fires past them; its thin armour has no business in front.
+//  • SHOOT, THEN MOVE. After a couple of bursts from one place it backs into a fold in the ground
+//    or slips to another firing position (as the tanks do).
+import { flankPoint } from './foottactics.js';
+
+/** m: the band a technical fights from against a tank, by its weapon: [near, far]. */
+export const STANDOFF = { hmg: [550, 880], zu23: [800, 1400], spg9: [300, 760] };
+/** s: how long it stays halted firing in one place (the SPG-9: its one round). */
+export const DWELL = { hmg: [4, 7], zu23: [5, 8], spg9: [2, 3] };
+export const LAID_ON = 0.04; // rad: a tank's gun this close to the bearing on it: it's laid on
+export const DISMOUNT_AT = 750; // m from enemy armour: the troops get out
+export const OVERWATCH = 120; // m behind its own tanks' line a BMP keeps
+
+const wrap = (a) => Math.atan2(Math.sin(a), Math.cos(a));
+
+export function standoff(variant) { return STANDOFF[variant] || STANDOFF.hmg; }
+
+/** Is a gun at (gx, gz), pointing gunYaw, laid on (x, z)? (Within LAID_ON, or a little more
+ *  close in, where a technical is wider than the angle.) */
+export function laidOn(gx, gz, gunYaw, x, z, tol = LAID_ON) {
+  const d = Math.hypot(x - gx, z - gz);
+  const t = Math.max(tol, Math.atan2(3, Math.max(1, d)));
+  return Math.abs(wrap(Math.atan2(x - gx, z - gz) - gunYaw)) < t;
+}
+
+/** The heading to swerve on, laid on from (gx, gz): square across the line of fire, on whichever
+ *  side is the smaller turn from the heading it's on now, and a little away from the gun. */
+export function breakHeading(x, z, heading, gx, gz) {
+  const away = Math.atan2(x - gx, z - gz);
+  const a = wrap(away + Math.PI * 0.4), b = wrap(away - Math.PI * 0.4);
+  return Math.abs(wrap(a - heading)) <= Math.abs(wrap(b - heading)) ? a : b;
+}
+
+/** Where a technical at (x, z) too close to a tank at (tx, tz) opens the range to: the middle of
+ *  its band, out along the line from the tank, swung a little round toward the tank's flank. */
+export function openRange(x, z, tank, variant) {
+  const [near, far] = standoff(variant);
+  return flankPoint(tank, { x, z }, (near + far) / 2, 0.35);
+}
+
+/** The next firing spot for a hit-and-run: in the band (nearer or farther by rnd 0..1), worked
+ *  a step farther round the target's flank (from (x, z), where it is now). */
+export function nextFiringSpot(x, z, target, variant, rnd, step = 0.4) {
+  const [near, far] = standoff(variant), d = Math.hypot(x - target.x, z - target.z);
+  const r = Math.max(near, Math.min(far, Math.max(near, Math.min(far, d)) * (0.9 + rnd * 0.2)));
+  return flankPoint(target, { x, z }, r, step);
+}
+
+/** How long to stay halted firing (s): rnd 0..1. */
+export function dwellFor(variant, rnd) {
+  const [a, b] = DWELL[variant] || DWELL.hmg;
+  return a + (b - a) * rnd;
+}
+
+/** Should a BMP's troops get out now? dFoe: to the nearest enemy armour (Infinity: none known);
+ *  hurt: its hp fraction; moving: its speed. */
+export function shouldDismount(dFoe, hurt, speed) {
+  return dFoe < DISMOUNT_AT || (hurt < 0.75 && dFoe < 1600) || (dFoe < 1100 && Math.abs(speed) < 0.5);
+}
+
+/** Is a BMP at (x, z) out in front of its own tanks' line toward the target (tx, tz)? tanks:
+ *  [{ x, z }] of its own side's tanks near it. */
+export function aheadOfTanks(x, z, tx, tz, tanks) {
+  if (!tanks.length) return false;
+  const d = Math.hypot(tx - x, tz - z);
+  const line = Math.min(...tanks.map((t) => Math.hypot(tx - t.x, tz - t.z)));
+  return d < line + OVERWATCH * 0.5;
+}
+
+/** The soldiers of a BMP's squad for a theatre: { outfit, n, rpgs, mgs }. */
+export function dismountSquad(theatre) {
+  const outfit = { mogadishu: 'militia', balkans: 'balkan', afghanistan: 'soviet' }[theatre];
+  return { outfit, n: 6, rpgs: 1, mgs: 1 };
+}

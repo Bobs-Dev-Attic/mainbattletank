@@ -72,8 +72,21 @@ export function clear(g, x, z, r = 30) {
 
 /** An enemy vehicle at its post near (x, z), placed a little differently each run, and turned a
  *  little off the heading it's given (h), or toward the first point of its route. */
+/** Is there a way out from (x, z) for a vehicle: clear of houses and walls for 24 m at least two
+ *  ways of eight? (Not shut in a walled yard, where it could never drive out.) */
+export function roomy(g, x, z) {
+  let n = 0;
+  for (let k = 0; k < 8 && n < 2; k++) {
+    const a = (k * Math.PI) / 4;
+    let ok = true;
+    for (let r = 3; r <= 24 && ok; r += 3) if (hitBuilding(g.world.buildings, x + Math.sin(a) * r, z + Math.cos(a) * r, 1.6)) ok = false;
+    if (ok) n++;
+  }
+  return n >= 2;
+}
+
 export function enemy(g, kind, x, z, route, h, o) {
-  const [px, pz] = scatter(g, x, z, SCATTER.enemy, 5, (gg, ax, az, r) => standable(gg, ax, az, r) || (!hitBuilding(gg.world.buildings, ax, az, 6) && waterLevel(ax, az) === null));
+  const [px, pz] = scatter(g, x, z, SCATTER.enemy, 5, (gg, ax, az, r) => (standable(gg, ax, az, r) || (!hitBuilding(gg.world.buildings, ax, az, 6) && waterLevel(ax, az) === null)) && roomy(gg, ax, az));
   const head = h != null ? h + (rnd() - 0.5) * 0.5 : route && route.length ? Math.atan2(route[0].x - px, route[0].z - pz) : Math.PI + (rnd() - 0.5) * 0.8;
   const u = g.addUnit(kind, 'red', px, pz, head, undefined, o);
   if (route) u.route = route.map((w) => ({ x: w.x + (rnd() - 0.5) * 60, z: w.z + (rnd() - 0.5) * 60, speed: w.speed }));
@@ -86,7 +99,7 @@ export function squadOf(g, x, z, n, rpgs, o) {
   // the squad they fight as (foottactics.js): irregulars break off sooner against armour
   const squad = { members: out, side: (o && o.side) || 'red', irregular: ['militia', 'irregular'].includes(o && o.outfit) };
   for (let i = 0; i < n; i++) {
-    const [px, pz] = clear(g, x, z, SCATTER.squad);
+    const [px, pz] = clear(g, x, z, (o && o.spread) || SCATTER.squad);
     const s = g.addSoldier(px, pz, i < rpgs, { ...o, mg: i >= rpgs && i < rpgs + mgs });
     s.squad = squad;
     out.push(s);

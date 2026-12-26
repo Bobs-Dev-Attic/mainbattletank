@@ -1,5 +1,34 @@
 # Changelog
 
+## 0.146.0
+**Technicals and fighting vehicles use tactics.** The enemy's tanks already fought like tank
+crews; now the rest of their vehicles do too.
+
+Technicals fight the way militias used them against armour:
+- **Stand off:** a pickup's sheet steel stops nothing, so a technical keeps out of a tank's easy
+  range when it's in sight, and fights from the edge of its own. The ZU-23 stays farthest, the
+  recoilless rifle comes closest.
+- **Hit and run:** a technical stops to fire for a few seconds (the recoilless rifle for one
+  round), then drives off flat out, weaving, to another firing spot. Each move works it a little
+  farther round your flank, so a group of them ends up all around you.
+- **The gun's on us:** a technical's crew watches your gun. Lay it on them and they swerve hard
+  across your line of fire, where your gunner's lead is wrong. Fire fast, or lead them.
+
+Fighting vehicles (BMPs) fight the way they were taught:
+- **The troops get out:** short of your tanks, or once it's been hit, a BMP stops and puts out a
+  squad of six (one with an RPG, one with a machine gun), who fight on foot as squads now do. Kill
+  the BMP before it gets close and you won't have to dig them out.
+- **Behind the tanks:** with its own tanks in the fight, a BMP keeps back behind their line and
+  fires past them.
+- **Shoot, then move:** after a couple of bursts from one place, it backs into a fold in the
+  ground or slips to another firing position, as the tanks do.
+
+Also:
+- Enemy vehicles now find their way through towns by the streets, instead of driving at the
+  houses and getting stuck on the edge of town.
+- Enemy vehicles are no longer placed inside walled yards, where they could never drive out.
+- In the custom battle, the motor rifles' infantry now ride in their BMPs and get out to fight.
+
 ## 0.145.0
 **Rooftop gunmen fight smarter.** The gunmen on the roofs no longer stand in one spot bobbing up
 and down. Now:
