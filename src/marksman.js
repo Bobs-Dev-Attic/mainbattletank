@@ -111,3 +111,28 @@ export function techAimSd(d, own, slack, corr, rock) {
 export function gunnerHitChance(dmg) {
   return Math.min(0.7, dmg / 60);
 }
+
+// ---------------------------------------------------------------------------------------------
+// An enemy IFV's cannon (the BMP-2's 2A42 30 mm: units.js ifvGun). Two belts on a dual feed,
+// armour-piercing for vehicles and high explosive for the rest, 160 and 340 rounds; a slow
+// rate (some 300 a minute) for aimed bursts of two to five at armour, the fast one (550) at
+// close soft targets. The gunner has a sight with a stadiametric scale and no rangefinder: his
+// range is a guess, worse at night and the farther off, so his first burst falls short or goes
+// over, and he corrects from where the tracer went (each burst at a target closer). His lay on
+// the target is good halted (a stabilized sight), poor on the move (an old stabilizer).
+
+export const IFV_GUN = {
+  ap: { key: 'e30', rounds: 160 }, he: { key: 'e30he', rounds: 340 },
+  slow: { rof: 5, burst: [2, 5], gap: [1.2, 2.4] }, fast: { rof: 9, burst: [4, 8], gap: [1, 2] },
+  fastWithin: 600, feed: 1.5, mount: 0.0025, climb: 0.0003,
+};
+
+/** The standard deviation of the gunner's range guess, as a fraction of the range. */
+export function rangeGuessSd(d, slack, corr = 1) {
+  return slack * corr * (0.05 + Math.min(0.1, d * 0.00003));
+}
+
+/** The standard deviation (rad, each way) of his lay on the target: halted, or on the move. */
+export function ifvLaySd(own, slack, corr = 1) {
+  return slack * corr * 0.0008 + Math.min(15, Math.abs(own)) * 0.0006 * Math.sqrt(slack);
+}

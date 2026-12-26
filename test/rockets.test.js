@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { salvoAimSd, salvoAim, rocketWalk, correct, aimSlack, ROCKET_SPREAD, GUN_SPREAD, gunAimSd, walkIn, TECH_GUNS, techAimSd, gunnerHitChance } from '../src/marksman.js';
+import { salvoAimSd, salvoAim, rocketWalk, correct, aimSlack, ROCKET_SPREAD, GUN_SPREAD, gunAimSd, walkIn, TECH_GUNS, techAimSd, gunnerHitChance, IFV_GUN, rangeGuessSd, ifvLaySd } from '../src/marksman.js';
 
 import { solveRocket } from '../src/hind.js';
 import { AMMO, stepRound } from '../src/ballistics.js';
@@ -80,5 +80,23 @@ describe('a technical\'s gun', () => {
   it('a bigger hit is likelier to get the man on the gun', () => {
     expect(gunnerHitChance(10)).toBeLessThan(gunnerHitChance(40));
     expect(gunnerHitChance(1000)).toBeLessThan(1);
+  });
+});
+
+describe('an enemy IFV\'s cannon', () => {
+  const n = aimSlack('normal');
+  it('two belts, armour-piercing the smaller; short slow bursts at armour, faster ones close in', () => {
+    expect(IFV_GUN.ap.rounds + IFV_GUN.he.rounds).toBe(500);
+    expect(IFV_GUN.ap.rounds).toBeLessThan(IFV_GUN.he.rounds);
+    expect(IFV_GUN.slow.burst[1]).toBeLessThanOrEqual(5);
+    expect(IFV_GUN.fast.rof).toBeGreaterThan(IFV_GUN.slow.rof);
+  });
+  it('the range is a guess: worse far off, better each burst', () => {
+    expect(rangeGuessSd(1500, n)).toBeGreaterThan(rangeGuessSd(500, n));
+    expect(rangeGuessSd(1000, n, correct(1))).toBeLessThan(rangeGuessSd(1000, n));
+    expect(rangeGuessSd(1000, n)).toBeLessThan(0.2);
+  });
+  it('a steady lay halted, a poor one on the move', () => {
+    expect(ifvLaySd(8, n)).toBeGreaterThan(ifvLaySd(0, n) * 3);
   });
 });

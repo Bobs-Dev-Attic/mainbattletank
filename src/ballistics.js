@@ -21,6 +21,8 @@ export const AMMO = {
   e125: { name: '125', long: '125 mm APFSDS', v0: 1700, k: 3e-5, pen: 0.9, dmg: 380, splash: 0, size: 125, tracer: '#c8ff9a' },
   e125he: { name: '125HE', long: '125 mm HE-FRAG', v0: 850, k: 1.6e-4, pen: 0.25, dmg: 260, splash: 12, size: 125, tracer: '#c8ff9a' },
   e30: { name: '30', long: '30 mm', v0: 970, k: 5e-4, pen: 0.14, dmg: 30, splash: 1.5, size: 30, tracer: '#b4ff7a', rof: 5 },
+  // the BMP-2's high-explosive belt: for men, trucks and the like (units.js ifvGun)
+  e30he: { name: '30 HE', long: '30 mm HE', v0: 960, k: 5.5e-4, pen: 0.02, dmg: 22, splash: 3, size: 30, tracer: '#b4ff7a', rof: 9 },
   // the Hind's YakB Gatling: some 70 rounds a second; each round traced stands for four (its dmg theirs)
   yakb: { name: 'YakB-12.7', long: 'YakB-12.7 12.7 mm', v0: 810, k: 7e-4, pen: 0.05, dmg: 30, splash: 0, size: 12.7, tracer: '#b4ff7a', rof: 18 },
   e127: { name: 'DShK', long: '12.7 mm', v0: 840, k: 7e-4, pen: 0.05, dmg: 10, splash: 0, size: 12.7, tracer: '#b4ff7a', rof: 9 },

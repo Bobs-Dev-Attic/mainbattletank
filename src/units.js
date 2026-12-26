@@ -18,7 +18,7 @@ import { play } from './audio.js';
 import { moraleSlack } from './climate.js';
 import { knownThreats, pickPosition, fireShare, flankPosition } from './tactics.js';
 import { angledHeading, needsTurn, boundingPhase, weaveOffset, weavePoint, defilade } from './redtactics.js';
-import { aimSlack, gunError, correct, TECH_GUNS, techAimSd, walkIn, gunnerHitChance } from './marksman.js';
+import { aimSlack, gunError, correct, TECH_GUNS, techAimSd, walkIn, gunnerHitChance, IFV_GUN, rangeGuessSd, ifvLaySd } from './marksman.js';
 
 const gauss = () => Math.sqrt(-2 * Math.log(1 - Math.random())) * Math.cos(2 * Math.PI * Math.random()); // (standard normal)
 import { standoff, laidOn, breakHeading, openRange, nextFiringSpot, dwellFor, shouldDismount, aheadOfTanks, atgmFor, missileShot } from './vehtactics.js';
@@ -1003,7 +1003,7 @@ export class Unit {
         // first round at a target the worst, each after it laid closer
         if (this.ai.corrFor !== t) { this.ai.corrFor = t; this.ai.corr = 1; }
         const cross = isSoldier ? 0 : Math.abs(t.st.speed || 0) * Math.abs(Math.sin((t.st.heading || 0) - sol.yaw));
-        e = this.techGunOf() ? 0 : gunError(sol.d, this.st.speed, cross, isSoldier, 0.8, aimSlack(this.game.difficulty), this.ai.corr); // (a technical's gun: techGun)
+        e = this.techGunOf() || this.ifvGunOn() ? 0 : gunError(sol.d, this.st.speed, cross, isSoldier, 0.8, aimSlack(this.game.difficulty), this.ai.corr); // (a technical's gun: techGun)
       } else {
         const skill = 0.75 * moraleSlack(this.game.morale ?? 0.75);
         e = skill * (0.0012 + sol.d * 0.0000009 + Math.abs(this.st.speed) * 0.0004 + (isSoldier ? 0.002 : 0));
@@ -1027,6 +1027,7 @@ export class Unit {
     }
     if (useMg) { this.game.fireMg(this, 'coax', dt, true); return; }
     if (this.techGunOf()) { this.techGun(dt, t, sol.d); return; }
+    if (this.ifvGunOn()) { this.ifvGun(dt, t, sol, tx, ty, tz, tvx, tvz); return; }
     if (arms.burst) {
       // bursts from an autocannon or a heavy machine gun
       if (this.burstLeft > 0) {
@@ -1080,6 +1081,53 @@ export class Unit {
     if (this.burstLeft <= 0) {
       G.readyAt = Math.max(G.readyAt, now + span(W.gap));
       this.ai.shots = (this.ai.shots || 0) + 1; this.ai.corr = correct(this.ai.corr);
+    }
+  }
+
+  /** Is this an enemy IFV, its cannon worked as the BMP-2's (marksman.js IFV_GUN)? */
+  ifvGunOn() {
+    return this.kind === 'ifv' && this.side === 'red';
+  }
+
+  /** The BMP-2's cannon: the belt for the target (a moment to switch the feed), short aimed
+   *  bursts at armour, longer fast ones at men close in; the range guessed and corrected burst
+   *  by burst; not while the gunner's flying a missile. (Each round's error goes on at the muzzle,
+   *  game.fireGun's u.shotOff, the turret laid on the true solution.) */
+  ifvGun(dt, t, sol, tx, ty, tz, tvx, tvz) {
+    const g = this.game, W = IFV_GUN, now = g.time, st = this.st;
+    const G = this.cg ||= { ap: W.ap.rounds, he: W.he.rounds, feed: null, readyAt: now + 0.5 + Math.random() };
+    if (this.atgm && this.atgm.flying) { this.burstLeft = 0; return; }
+    const armour = t.st && (t.kind === 'abrams' || t.kind === 'enemyTank' || t.kind === 'ifv' || t.kind === 'avlb');
+    let belt = armour ? 'ap' : 'he';
+    if (G[belt] <= 0) belt = belt === 'ap' ? 'he' : 'ap';
+    if (G[belt] <= 0) { this.burstLeft = 0; return; } // (out: only the missiles now)
+    if (G.feed !== belt) { if (G.feed) G.readyAt = Math.max(G.readyAt, now + W.feed); G.feed = belt; this.burstLeft = 0; }
+    const span = (r) => r[0] + Math.random() * (r[1] - r[0]);
+    const mode = !armour && sol.d < W.fastWithin ? W.fast : W.slow;
+    if (this.burstLeft <= 0) {
+      if (now < G.readyAt) return;
+      if (this.ai.corrFor !== t) { this.ai.corrFor = t; this.ai.corr = 1; }
+      const slack = aimSlack(g.difficulty) * (g.night ? 1.4 : 1), c = this.ai.corr;
+      // his guess at the range: aim as if it were there (the elevation for that range)
+      const k = gauss() * rangeGuessSd(sol.d, slack, c);
+      const est = this.solve(st.x + (tx - st.x) * (1 + k), ty, st.z + (tz - st.z) * (1 + k), tvx, tvz, W[belt].key);
+      const lay = ifvLaySd(st.speed, slack, c);
+      G.err = { y: gauss() * lay, p: gauss() * lay * 0.8 + (est.pitch - sol.pitch) };
+      G.mode = mode; G.k = 0;
+      this.burstLeft = Math.round(span(mode.burst)); this.burstT = 0;
+    }
+    this.burstT -= dt;
+    while (this.burstT <= 0 && this.burstLeft > 0 && G[belt] > 0) {
+      this.burstT += 1 / G.mode.rof;
+      this.shotOff = { y: G.err.y, p: G.err.p + W.climb * G.k++, spread: W.mount };
+      g.fireGun(this, W[belt].key);
+      this.shotOff = null;
+      this.burstLeft--; G[belt]--;
+    }
+    if (this.burstLeft <= 0 || G[belt] <= 0) {
+      this.burstLeft = 0;
+      G.readyAt = Math.max(G.readyAt, now + span(G.mode.gap));
+      this.ai.shots = (this.ai.shots || 0) + 1; this.ai.corr = correct(this.ai.corr); // (he saw where it went)
     }
   }
 
