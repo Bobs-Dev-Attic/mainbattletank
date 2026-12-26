@@ -26,7 +26,8 @@ export const AMMO = {
   spg9: { name: 'SPG-9', long: '73 mm recoilless', v0: 435, k: 1.5e-4, pen: 0.75, dmg: 320, splash: 4, size: 73, tracer: '#ffaa66', grav: 0.6 },
   // the Hind's: S-8 rockets, the AT-6 Spiral missile (it won't go through our front armour)
   s8: { name: 'S-8', long: 'S-8 80 mm rocket', v0: 520, k: 1.2e-4, pen: 0.5, dmg: 70, splash: 4, size: 80, tracer: '#ffcc88', grav: 0.15 },
-  at6: { name: 'AT-6', long: 'AT-6 Spiral', v0: 330, k: 0, pen: 1.2, dmg: 440, splash: 3, size: 100, tracer: '#ffe0a0', grav: 0 },
+  // (radio-command guided, like the BMPs': flown down the gunner's line of sight to the target)
+  at6: { name: 'AT-6', long: 'AT-6 Spiral', v0: 330, k: 0, pen: 1.2, dmg: 440, splash: 3, size: 100, tracer: '#ffe0a0', grav: 0, guided: 1.0, life: 10 },
   // the BMPs' wire-guided missiles (units.js, combat.js guide): slow, steered all the way in by the
   // gunner (guided: the most they turn, rad/s), a long time in the air (life, s); neither goes
   // through an Abrams' front

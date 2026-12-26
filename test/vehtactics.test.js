@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { standoff, laidOn, breakHeading, openRange, nextFiringSpot, dwellFor, shouldDismount, aheadOfTanks, dismountSquad, DISMOUNT_AT } from '../src/vehtactics.js';
+import { standoff, laidOn, breakHeading, openRange, nextFiringSpot, dwellFor, shouldDismount, aheadOfTanks, dismountSquad, DISMOUNT_AT, guideWander } from '../src/vehtactics.js';
 
 const wrap = (a) => Math.atan2(Math.sin(a), Math.cos(a));
 
@@ -107,5 +107,20 @@ describe('the BMP\'s guided missile', () => {
     expect(Math.atan2(n.x, n.z)).toBeCloseTo(0.05, 3);
     const m = steer(v, p, { x: 1, y: 0, z: 1000 }, 0.5, 0.1); // nearly dead ahead: straight on to it
     expect(Math.atan2(m.x, m.z)).toBeCloseTo(0.001, 4);
+  });
+});
+
+describe('the Hind\'s missile', () => {
+  it('is guided too, and lives long enough to reach out to its range', () => {
+    expect(AMMO.at6.guided).toBeGreaterThan(0);
+    expect(AMMO.at6.v0 * AMMO.at6.life).toBeGreaterThan(2250);
+    expect(AMMO.at6.pen).toBeLessThan(1.4); // still not through an Abrams' front
+  });
+});
+
+describe('a guided missile gunner\'s hand', () => {
+  it('wanders more the farther off, the Sagger most', () => {
+    for (const k of ['at3', 'at5', 'at6']) expect(guideWander(k, 2000)).toBeGreaterThan(guideWander(k, 500));
+    expect(guideWander('at3', 1500)).toBeGreaterThan(guideWander('at5', 1500));
   });
 });

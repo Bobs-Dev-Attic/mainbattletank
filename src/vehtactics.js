@@ -130,3 +130,11 @@ export function steer(v, p, aim, turn, dt) {
   nx /= l; ny /= l; nz /= l;
   return { x: nx * sp, y: ny * sp, z: nz * sp };
 }
+
+/** How far off the target (m, either way) a guided missile's gunner holds his cross on Hard, at
+ *  range d from where he fired: more the farther it is; the hand-flown Sagger worst. */
+export function guideWander(key, d) {
+  if (key === 'at3') return 0.4 + Math.min(1.6, d / 500);
+  if (key === 'at6') return 0.5 + d / 1500;
+  return 0.3 + d / 2500; // the Spandrel
+}

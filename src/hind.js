@@ -119,9 +119,11 @@ export class Hind {
       this.wantAlt = (this.bp ? this.bp.pop : 30) + 3 + (this.popExtra || 0);
       want = toPoint(this.to || st, 10, 40).want;
       if (T) this.fire(dt, T, d, { missile: true, gun: d < 1100 });
-      if (this.guideUntil == null && this.firedMissile) this.guideUntil = this.stateT + d / AMMO.at6.v0 + 0.4;
-      const done = this.guideUntil != null && this.stateT > this.guideUntil;
-      if (done || this.stateT > EXPOSURE || !T) this.go('remask');
+      // up till the missile is home (or gone wide), then straight back down
+      const M = this.missile, flying = !!(M && !M.guide.lost && g.combat.rounds.includes(M));
+      if (!flying) this.missile = null;
+      const done = this.firedMissile && !flying;
+      if (done || (this.stateT > EXPOSURE && !flying) || this.stateT > EXPOSURE + 8 || !T) this.go('remask');
     } else if (S === 'remask') {
       this.wantAlt = NOE - 3;
       want = toPoint(this.to || st, 10, 40).want;
@@ -189,7 +191,7 @@ export class Hind {
   }
 
   /** Into a state, its clock started. */
-  go(state) { this.state = state; this.stateT = 0; this.guideUntil = null; this.firedMissile = false; }
+  go(state) { this.state = state; this.stateT = 0; this.firedMissile = false; }
 
   /** The flight it's in: its lead first, then the wingman. */
   flight() {
@@ -275,8 +277,21 @@ export class Hind {
 
   shoot(t, key, spread) {
     const g = this.game, { p, dir } = this.aim(t, key);
-    g.combat.fire(this, key, p, dir, spread * aimSlack(g.difficulty)); // (marksman.js)
+    const r = g.combat.fire(this, key, p, dir, spread * aimSlack(g.difficulty)); // (marksman.js)
     g.effects.smallFlash(p, dir);
+    return r;
+  }
+
+  /** Can the gunner see (x, y, z) through his sight? It's in the chin turret, and looks ahead:
+   *  not round past the nose, nor through smoke, a crest or a house. (The guided missile's
+   *  guidance asks this: combat.js guide.) */
+  canSee(x, y, z) {
+    const g = this.game, st = this.st;
+    if (Math.abs(wrap(Math.atan2(x - st.x, z - st.z) - st.heading)) > 1.1) return false;
+    if (g.smoke && g.smoke.blocks(st.x, st.z, x, z)) return false;
+    if (!lineOfSight(st.x, st.y - 1.2, st.z, x, y, z)) return false;
+    const B = g.world && g.world.buildings;
+    return !(B && B.masks && B.masks({ x: st.x, y: st.y - 1.2, z: st.z }, { x, y, z }));
   }
 
   /** The weapons: a salvo of rockets every few seconds, a guided missile now and then at a
@@ -297,7 +312,12 @@ export class Hind {
     }
     if (w.missile && this.msT <= 0 && d > 350 && d < 2250) {
       this.msT = 9 + rnd() * 5; this.firedMissile = true;
-      this.shoot(t, 'at6', 0.002);
+      // the AT-6 is radio-command guided: the gunner holds the target in his sight and the
+      // missile flies down the line to it (combat.js guide), so the Hind holds still till it hits
+      const r = this.shoot(t, 'at6', 0.002);
+      r.guide = { by: this, target: t, at: g.time };
+      this.missile = r;
+      if (t !== g.player && t.side === 'blue' && t.st) t.missileIn = r; // (a wingman smokes, and turns on it)
       play('atgm_launch', { at: this.muzzle(), ref: 100 });
       if (t === g.player) { g.report('MISSILE LAUNCH! MISSILE LAUNCH! BREAK!', 'vo_hind_missile'); play('missile_warning', { vol: 0.8 }); }
     }

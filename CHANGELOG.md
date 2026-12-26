@@ -1,5 +1,20 @@
 # Changelog
 
+## 0.149.0
+**The Hind's missile is guided now.** The Hind's AT-6 Spiral used to fly straight at where the
+gunner aimed when he fired it. Now he flies it in, as the BMPs' missiles are flown: he keeps
+your tank in his sight and the missile follows, so driving off after launch won't shake it.
+- **The Hind stays up while it flies.** A Hind that fires from a hover stays in view until the
+  missile hits or goes wide, then drops back behind cover. That's several seconds hanging in
+  your sight at 1.5 to 2 km: shoot back.
+- **How to beat it:** break the gunner's line of sight (behind a crest or a house, or under
+  smoke), get his nose off you (his sight looks forward only), or hit the Hind. Any of those
+  and the missile goes wide, and you hear "MISSILE WENT WIDE!"
+- **Your wingmen** pop smoke toward a Hind that fires one at them, and turn their guns on it.
+- **Guided missiles wander a little.** Each gunner holds his cross on the target only so well,
+  less well the farther off it is. The hand-flown Sagger is the worst, and the difficulty
+  scales it.
+
 ## 0.148.0
 **The enemy's aim now depends on the difficulty, and it's worse on Normal.** Until now the
 difficulty only changed how much damage you take and how fast your loader works. The enemy's
