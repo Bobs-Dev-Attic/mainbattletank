@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { salvoAimSd, salvoAim, rocketWalk, correct, aimSlack, ROCKET_SPREAD, GUN_SPREAD, gunAimSd, walkIn, TECH_GUNS, techAimSd, gunnerHitChance, IFV_GUN, rangeGuessSd, ifvLaySd } from '../src/marksman.js';
+import { salvoAimSd, salvoAim, rocketWalk, correct, aimSlack, ROCKET_SPREAD, GUN_SPREAD, gunAimSd, walkIn, TECH_GUNS, techAimSd, gunnerHitChance, IFV_GUN, rangeGuessSd, ifvLaySd, TANK_GUN, tankLaySd, tankLeadSd, acquireTime, hitChance } from '../src/marksman.js';
 
 import { solveRocket } from '../src/hind.js';
 import { AMMO, stepRound } from '../src/ballistics.js';
@@ -98,5 +98,32 @@ describe('an enemy IFV\'s cannon', () => {
   });
   it('a steady lay halted, a poor one on the move', () => {
     expect(ifvLaySd(8, n)).toBeGreaterThan(ifvLaySd(0, n) * 3);
+  });
+});
+
+describe('an enemy tank\'s main gun', () => {
+  const n = aimSlack('normal'), h = aimSlack('hard');
+  // a normal draw: the chance it lands within w/2 of centre, by sd s (for a quick hit estimate)
+  const within = (half, s) => { const z = half / (s * Math.SQRT2); const t = 1 / (1 + 0.3275911 * z); return 1 - t * Math.exp(-z * z) * (0.254829592 + t * (-0.284496736 + t * (1.421413741 + t * (-1.453152027 + t * 1.061405429)))); };
+  const pHit = (d, slack) => { const s = tankLaySd(d, 0, slack) * d; return within(1.8, s) * within(1.15, s * 0.8); };
+  it('a 22-round carousel, then the racks by hand, slowly', () => {
+    expect(TANK_GUN.carousel.ap + TANK_GUN.carousel.he).toBe(22);
+    expect(TANK_GUN.byHand[0]).toBeGreaterThan(TANK_GUN.load[1] * 2);
+  });
+  it('a first round at a still tank: likelier than not at 1 km on Hard, seldom at 2 km on Normal', () => {
+    expect(pHit(1000, h)).toBeGreaterThan(0.55);
+    expect(pHit(1000, n)).toBeGreaterThan(0.35); expect(pHit(1000, n)).toBeLessThan(0.65);
+    expect(pHit(2000, n)).toBeLessThan(0.2);
+    expect(pHit(2000, h)).toBeGreaterThan(pHit(2000, n));
+    expect(hitChance(0, 1000)).toBe(1); // (the old helper still holds)
+  });
+  it('his lead on a crossing tank is a guess, worse for the slow HE than the dart', () => {
+    expect(tankLeadSd(10, 1700, n)).toBeGreaterThan(0.001);
+    expect(tankLeadSd(10, 850, n)).toBeGreaterThan(tankLeadSd(10, 1700, n));
+    expect(tankLeadSd(0, 1700, n)).toBe(0);
+  });
+  it('the move spoils his lay; a T-72 crew takes a while to get its first round off', () => {
+    expect(tankLaySd(1000, 8, n)).toBeGreaterThan(tankLaySd(1000, 0, n) * 2);
+    expect(acquireTime(n, 0)).toBeGreaterThan(4); expect(acquireTime(h, 1)).toBeLessThanOrEqual(8);
   });
 });

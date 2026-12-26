@@ -18,7 +18,7 @@ import { play } from './audio.js';
 import { moraleSlack } from './climate.js';
 import { knownThreats, pickPosition, fireShare, flankPosition } from './tactics.js';
 import { angledHeading, needsTurn, boundingPhase, weaveOffset, weavePoint, defilade } from './redtactics.js';
-import { aimSlack, gunError, correct, TECH_GUNS, techAimSd, walkIn, gunnerHitChance, IFV_GUN, rangeGuessSd, ifvLaySd } from './marksman.js';
+import { aimSlack, gunError, correct, TECH_GUNS, techAimSd, walkIn, gunnerHitChance, IFV_GUN, rangeGuessSd, ifvLaySd, TANK_GUN, tankLaySd, tankLeadSd, acquireTime } from './marksman.js';
 
 const gauss = () => Math.sqrt(-2 * Math.log(1 - Math.random())) * Math.cos(2 * Math.PI * Math.random()); // (standard normal)
 import { standoff, laidOn, breakHeading, openRange, nextFiringSpot, dwellFor, shouldDismount, aheadOfTanks, atgmFor, missileShot } from './vehtactics.js';
@@ -321,7 +321,10 @@ export class Unit {
       if (score < bestScore && this.canSee(s.cx, s.cy + 0.35, s.cz)) { best = s; bestScore = score; }
     }
     if (this.ai.forced && this.ai.forced.alive) best = this.ai.forced; // a designated target
-    if (best !== this.ai.target) { this.ai.target = best; this.ai.fireDelay = this.side === 'blue' ? 2.5 + Math.random() * 1.5 : 2 + Math.random() * 2.5; }
+    if (best !== this.ai.target) {
+      this.ai.target = best;
+      this.ai.fireDelay = this.side === 'blue' ? 2.5 + Math.random() * 1.5 : this.tankGunOn() ? acquireTime(aimSlack(g.difficulty)) : 2 + Math.random() * 2.5; // (a T-72 crew: marksman.js)
+    }
   }
 
   // ---------------------------------------------------------------------------------------------
@@ -1003,7 +1006,7 @@ export class Unit {
         // first round at a target the worst, each after it laid closer
         if (this.ai.corrFor !== t) { this.ai.corrFor = t; this.ai.corr = 1; }
         const cross = isSoldier ? 0 : Math.abs(t.st.speed || 0) * Math.abs(Math.sin((t.st.heading || 0) - sol.yaw));
-        e = this.techGunOf() || this.ifvGunOn() ? 0 : gunError(sol.d, this.st.speed, cross, isSoldier, 0.8, aimSlack(this.game.difficulty), this.ai.corr); // (a technical's gun: techGun)
+        e = this.techGunOf() || this.ifvGunOn() || this.tankGunOn() ? 0 : gunError(sol.d, this.st.speed, cross, isSoldier, 0.8, aimSlack(this.game.difficulty), this.ai.corr); // (a technical's gun: techGun)
       } else {
         const skill = 0.75 * moraleSlack(this.game.morale ?? 0.75);
         e = skill * (0.0012 + sol.d * 0.0000009 + Math.abs(this.st.speed) * 0.0004 + (isSoldier ? 0.002 : 0));
@@ -1028,6 +1031,7 @@ export class Unit {
     if (useMg) { this.game.fireMg(this, 'coax', dt, true); return; }
     if (this.techGunOf()) { this.techGun(dt, t, sol.d); return; }
     if (this.ifvGunOn()) { this.ifvGun(dt, t, sol, tx, ty, tz, tvx, tvz); return; }
+    if (this.tankGunOn()) { this.tankGun(t, sol, key, tx, ty, tz, tvx, tvz); return; }
     if (arms.burst) {
       // bursts from an autocannon or a heavy machine gun
       if (this.burstLeft > 0) {
@@ -1082,6 +1086,43 @@ export class Unit {
       G.readyAt = Math.max(G.readyAt, now + span(W.gap));
       this.ai.shots = (this.ai.shots || 0) + 1; this.ai.corr = correct(this.ai.corr);
     }
+  }
+
+  /** Is this an enemy tank, its gun worked as the T-72's (marksman.js TANK_GUN)? */
+  tankGunOn() {
+    return this.kind === 'enemyTank' && this.side === 'red';
+  }
+
+  /** The T-72's gun: fire the round in the breech (whichever it is) when laid, off by the lay and
+   *  the lead; then the autoloader brings up the next of the kind for the target, from the
+   *  carousel or, once that's empty, by hand from the racks. (this.reload is the loading time;
+   *  the error goes on at the muzzle, game.fireGun's u.shotOff.) */
+  tankGun(t, sol, want, tx, ty, tz, tvx, tvz) {
+    const g = this.game, W = TANK_GUN, st = this.st;
+    const G = this.tk ||= { car: { ...W.carousel }, racks: { ...W.racks }, loaded: 'ap', loading: null, last: 'ap' };
+    if (!G.loaded && G.loading && this.reload <= 0) { G.loaded = G.loading; G.loading = null; }
+    if (!G.loaded || this.reload > 0) return;
+    const kind = G.loaded, key = W.key[kind];
+    // the solution for the round he has, not the one he'd want
+    const s2 = key === want ? sol : this.solve(tx, ty, tz, tvx, tvz, key);
+    if (this.ai.corrFor !== t) { this.ai.corrFor = t; this.ai.corr = 1; }
+    const slack = aimSlack(g.difficulty) * (g.night ? 1.3 : 1);
+    const lay = tankLaySd(s2.d, st.speed, slack, this.ai.corr);
+    const cross = t.st ? Math.abs(t.st.speed || 0) * Math.abs(Math.sin((t.st.heading || 0) - s2.yaw)) : 0;
+    const lead = tankLeadSd(cross, AMMO[key].v0, slack);
+    this.shotOff = { y: gauss() * lay + gauss() * lead + wrap(s2.yaw - sol.yaw), p: gauss() * lay * 0.8 + (s2.pitch - sol.pitch), spread: W.spread[kind] };
+    g.fireGun(this, key);
+    this.shotOff = null;
+    G.loaded = null;
+    this.ai.shots = (this.ai.shots || 0) + 1; this.ai.corr = correct(this.ai.corr); this.ai.fireDelay = 0.5;
+    // the next: the kind for this target, from the carousel if it has one, else from the racks
+    const w = want === W.key.he ? 'he' : 'ap', o = w === 'ap' ? 'he' : 'ap';
+    const span = (r) => r[0] + Math.random() * (r[1] - r[0]);
+    const next = G.car[w] > 0 ? [w, 'car'] : G.car[o] > 0 && G.racks[w] <= 0 ? [o, 'car'] : G.racks[w] > 0 ? [w, 'racks'] : G.racks[o] > 0 ? [o, 'racks'] : null;
+    if (!next) return; // (nothing left)
+    const [k, from] = next;
+    if (from === 'car') { G.car[k]--; this.reload = span(W.load) + (k !== G.last ? span(W.turn) : 0); } else { G.racks[k]--; this.reload = span(W.byHand); }
+    G.loading = k; G.last = k;
   }
 
   /** Is this an enemy IFV, its cannon worked as the BMP-2's (marksman.js IFV_GUN)? */
