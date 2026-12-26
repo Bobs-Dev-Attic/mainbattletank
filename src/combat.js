@@ -10,7 +10,7 @@ import { play } from './audio.js';
 import { segSeg } from './infantry.js';
 import { hitBuildingSeg } from './world.js';
 import { crackReach, crackAmount } from './gunfire.js';
-import { steer } from './vehtactics.js';
+import { steer, guideWander } from './vehtactics.js';
 import { aimSlack } from './marksman.js';
 
 const tracerColors = {};
@@ -75,10 +75,12 @@ export class Combat {
    *  unguided, nosing down. It trails fire and smoke all the way. */
   guide(r, dt) {
     const g = this.game, G = r.guide, a = r.ammo, L = G.by, T = G.target;
+    if (G.x0 === undefined) { G.x0 = L.st.x; G.z0 = L.st.z; } // (where it was fired from)
     if ((r.trailT = (r.trailT || 0) - dt) <= 0) { r.trailT = 0.06; g.effects.trailAt(r.p.x, r.p.y, r.p.z, 0.15); }
     if (!G.lost && (G.checkT = (G.checkT || 0) - dt) <= 0) {
       G.checkT = 0.2;
-      const sees = L.alive && T.alive && !L.surrendered && L.canSee(T.st.x, T.st.y + 1.2, T.st.z);
+      // (he can guide on whatever he sees of it: a turret over a crest will do)
+      const sees = L.alive && T.alive && !L.surrendered && L.canSee(T.st.x, T.st.y + (T.spec ? T.spec.height * 0.85 : 1.6), T.st.z);
       G.blind = sees ? 0 : (G.blind || 0) + 0.2;
       // the launcher hit while he guides: his aim jerks off, often enough to lose it
       if (L.hitT !== undefined && L.hitT > G.at && !G.shaken) { G.shaken = true; if (Math.random() < 0.6) G.lost = 'hit'; }
@@ -88,8 +90,10 @@ export class Combat {
     if (G.lost) { r.v.y -= 2.5 * dt; return; }
     // on the line to the target: its middle (a Sagger, flown by hand, wanders about it)
     const d = Math.hypot(T.st.x - r.p.x, T.st.z - r.p.z);
-    const wob = (r.key === 'at3' ? Math.min(1.6, d / 500) : 0.3) * aimSlack(g.difficulty); // (the gunner's hand: marksman.js)
-    const aim = { x: T.st.x + Math.sin(r.age * 2.1) * wob, y: T.st.y + 1.2 + Math.sin(r.age * 2.9 + 1) * wob * 0.5, z: T.st.z + Math.cos(r.age * 1.7) * wob };
+    // the gunner's hand: he holds the cross on it only so well, the less so far off (the Sagger,
+    // flown by a thumb-stick, worst), and the difficulty scales it (marksman.js)
+    const wob = guideWander(r.key, Math.hypot(T.st.x - G.x0, T.st.z - G.z0)) * aimSlack(g.difficulty), ph = (G.ph ??= Math.random() * 6.3);
+    const aim = { x: T.st.x + Math.sin(r.age * 2.1 + ph) * wob, y: T.st.y + 1.2 + Math.sin(r.age * 2.9 + ph * 1.7) * wob * 0.5, z: T.st.z + Math.cos(r.age * 1.7 + ph) * wob };
     const v = steer(r.v, r.p, aim, a.guided * (d < 120 ? 2 : 1), dt);
     r.v.x = v.x; r.v.y = v.y; r.v.z = v.z;
   }
