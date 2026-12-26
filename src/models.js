@@ -538,6 +538,7 @@ export class IfvModel extends VehicleModel {
     gp.add(cyl(0.06, 0.06, 0.2, 6, 'z', { z: 2.3 }), C.black);
     this.addMesh(this.gun, gp);
     this.muzzle = anchor(this.gun, 0, 0, 2.45);
+    this.tube = anchor(this.turret, 0.3, 0.62, 0.5); // the missile's launch tube, its mouth
   }
 }
 

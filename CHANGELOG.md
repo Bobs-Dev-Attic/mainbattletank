@@ -1,5 +1,26 @@
 # Changelog
 
+## 0.147.0
+**BMPs fire guided anti-tank missiles.** Like the real ones, the enemy's fighting vehicles now
+carry four wire-guided missiles: the BMP-2's AT-5 Spandrel in Afghanistan, the BMP-1's AT-3 Sagger
+elsewhere.
+- Against a tank out past its cannon's reach (up to about 3 km), a BMP stops and fires a missile.
+  It also fires at other vehicles too far off for its cannon. You'll hear "MISSILE LAUNCH! BREAK!"
+- **They're slow, and the gunner steers them all the way in.** The BMP stays halted while its
+  gunner keeps you in his sight, so you have many seconds to answer. The Sagger wobbles about
+  as it's flown by hand. Each missile trails fire and smoke, so you can see it coming.
+- **How to beat one:**
+  - kill the BMP before the missile arrives;
+  - get out of its sight behind a crest or a house;
+  - fire smoke between you and the BMP;
+  - hit the BMP: its gunner often loses control.
+
+  If the missile goes wide, you'll see "MISSILE WENT WIDE!"
+- **Keep your front to them:** neither missile goes through an Abrams' front armour, though the
+  hit still hurts. Your side and rear are another matter.
+- Your wingmen react too: a wingman with a missile coming at him fires smoke toward the
+  launcher and turns his gun on it.
+
 ## 0.146.0
 **Technicals and fighting vehicles use tactics.** The enemy's tanks already fought like tank
 crews; now the rest of their vehicles do too.

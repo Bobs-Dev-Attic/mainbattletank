@@ -73,3 +73,39 @@ describe('fighting vehicle tactics', () => {
     expect(dismountSquad('mogadishu').outfit).toBe('militia');
   });
 });
+
+import { atgmFor, missileShot, steer } from '../src/vehtactics.js';
+import { AMMO } from '../src/ballistics.js';
+
+describe('the BMP\'s guided missile', () => {
+  it('is the Spandrel in Afghanistan, the Sagger elsewhere; neither goes through an Abrams\' front', () => {
+    expect(atgmFor('afghanistan').key).toBe('at5');
+    expect(atgmFor('desert').key).toBe('at3');
+    for (const k of ['at3', 'at5']) {
+      expect(AMMO[k].pen).toBeLessThan(1.4); // the Abrams' front
+      expect(AMMO[k].pen).toBeGreaterThan(0.65); // its side
+      expect(AMMO[k].guided).toBeGreaterThan(0);
+      // it lives long enough to fly its whole range
+      expect(AMMO[k].v0 * AMMO[k].life).toBeGreaterThan(atgmFor(k === 'at5' ? 'afghanistan' : 'desert').range);
+    }
+  });
+  it('fires at tanks in its band, halted, with a round ready', () => {
+    const A = { ...atgmFor('desert'), t: 0 };
+    expect(missileShot(A, 1500, true, 1600, 0)).toBe(true);
+    expect(missileShot(A, 1500, true, 1600, 5)).toBe(false); // on the move
+    expect(missileShot(A, 200, true, 1600, 0)).toBe(false); // too close to gather it
+    expect(missileShot(A, 4000, true, 1600, 0)).toBe(false); // out of reach
+    expect(missileShot(A, 900, false, 1600, 0)).toBe(false); // a truck in cannon range: the cannon
+    expect(missileShot(A, 2000, false, 1600, 0)).toBe(true); // …out of it: the missile
+    expect(missileShot({ ...A, t: 5 }, 1500, true, 1600, 0)).toBe(false); // reloading
+    expect(missileShot({ ...A, left: 0 }, 1500, true, 1600, 0)).toBe(false); // none left
+  });
+  it('steers toward the target no faster than its turn rate, keeping its speed', () => {
+    const v = { x: 0, y: 0, z: 100 }, p = { x: 0, y: 0, z: 0 };
+    const n = steer(v, p, { x: 100, y: 0, z: 0 }, 0.5, 0.1); // target square to the side
+    expect(Math.hypot(n.x, n.y, n.z)).toBeCloseTo(100, 6);
+    expect(Math.atan2(n.x, n.z)).toBeCloseTo(0.05, 3);
+    const m = steer(v, p, { x: 1, y: 0, z: 1000 }, 0.5, 0.1); // nearly dead ahead: straight on to it
+    expect(Math.atan2(m.x, m.z)).toBeCloseTo(0.001, 4);
+  });
+});

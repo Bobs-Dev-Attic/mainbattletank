@@ -18,7 +18,7 @@ import { play } from './audio.js';
 import { moraleSlack } from './climate.js';
 import { knownThreats, pickPosition, fireShare, flankPosition } from './tactics.js';
 import { angledHeading, needsTurn, boundingPhase, weaveOffset, weavePoint, defilade } from './redtactics.js';
-import { standoff, laidOn, breakHeading, openRange, nextFiringSpot, dwellFor, shouldDismount, aheadOfTanks } from './vehtactics.js';
+import { standoff, laidOn, breakHeading, openRange, nextFiringSpot, dwellFor, shouldDismount, aheadOfTanks, atgmFor, missileShot } from './vehtactics.js';
 
 let unitSerial = 0; // (each unit's number: which half of its group it bounds with, which way it angles)
 
@@ -74,6 +74,7 @@ export class Unit {
     this.hp = this.spec.hp; this.maxHp = this.spec.hp;
     this.alive = true; this.wreckHittable = false;
     this.arms = this.variant ? TECHNICALS[this.variant].arms : ARMS[kind] || ARMS.truck;
+    if (kind === 'ifv' && side === 'red') { this.atgm = atgmFor(game.mission && game.mission.theatre); this.atgm.t = 4 + Math.random() * 6; } // (vehtactics.js)
     this.reload = 0; this.burstLeft = 0; this.burstT = 0;
     this.mgT = 0;
     this.input = { throttle: 0, steer: 0, brake: false };
@@ -289,7 +290,7 @@ export class Unit {
   scan() {
     const g = this.game, st = this.st;
     let best = null, bestScore = Infinity;
-    const range = this.arms.range;
+    const range = this.atgm && this.atgm.left > 0 ? Math.max(this.arms.range, this.atgm.range) : this.arms.range;
     for (const u of g.units) {
       if (!u.alive || u.side === this.side || u.side === 'civ' || u.surrendered || u.inert && this.side === 'red') continue;
       const d = Math.hypot(u.st.x - st.x, u.st.z - st.z);
@@ -525,6 +526,19 @@ export class Unit {
     const anchor = this.dest || (ai.anchor ||= { x: this.st.x, z: this.st.z });
     if (this.dest) ai.anchor = null;
     const t = ai.target && ai.target.alive && ai.target.st ? ai.target : null;
+    // a missile coming in: smoke between us and its gunner (it blinds him, and the missile goes
+    // wide), and the gun onto him
+    const mi = this.missileIn;
+    if (mi && !mi.guide.lost && mi.guide.by.alive && g.combat.rounds.includes(mi)) {
+      const L = mi.guide.by;
+      this.missileIn = null;
+      if (this.canSee(L.st.x, L.st.y + 1.2, L.st.z)) { ai.target = L; ai.fireDelay = Math.min(ai.fireDelay, 1); }
+      if ((this.smokeLeft ??= 2) > 0 && g.time - (ai.smokeAt ?? -99) > 8 && Math.random() < 0.8) {
+        g.smoke.launch(this.st.x, this.st.z, Math.atan2(L.st.x - this.st.x, L.st.z - this.st.z));
+        this.smokeLeft--; ai.smokeAt = g.time;
+        g.net.wing(this, 'smoke');
+      }
+    } else if (mi) this.missileIn = null;
     // hurt and under fire: pop smoke between us and the enemy, and back away behind it
     if (t && !ai.pos && this.hp < this.maxHp * 0.55 && (this.smokeLeft ??= 2) > 0 && g.time - (ai.smokeAt ?? -99) > 25) {
       const bearing = Math.atan2(t.st.x - this.st.x, t.st.z - this.st.z);
@@ -719,6 +733,25 @@ export class Unit {
     return true;
   }
 
+  /** Fire the guided missile at t (vehtactics.js; combat.js guide flies it). */
+  launchMissile(t) {
+    const g = this.game, A = this.atgm, st = this.st;
+    const m = this.model.tube || this.model.muzzle;
+    m.updateWorldMatrix(true, false);
+    const p = new THREE.Vector3().setFromMatrixPosition(m.matrixWorld);
+    const dx = t.st.x - p.x, dz = t.st.z - p.z, h = Math.hypot(dx, dz) || 1;
+    const pitch = Math.atan2(t.st.y + 1.2 - p.y, h) + 0.04; // (a little up, clear of the ground ahead)
+    const dir = new THREE.Vector3((dx / h) * Math.cos(pitch), Math.sin(pitch), (dz / h) * Math.cos(pitch));
+    const r = g.combat.fire(this, A.key, p, dir, 0, true);
+    r.guide = { by: this, target: t, at: g.time };
+    A.left--; A.t = A.reload * (0.9 + Math.random() * 0.3); A.flying = r;
+    g.effects.smallFlash(p, dir);
+    for (let i = 0; i < 5; i++) g.effects.dust(st.x - dir.x * 4, st.y, st.z - dir.z * 4, -dir.x * 5, -dir.z * 5, 0.8); // the back blast
+    play('atgm_launch', { at: p, ref: 100 });
+    if (t === g.player) { g.report('MISSILE LAUNCH! MISSILE LAUNCH! BREAK!', 'vo_hind_missile'); play('missile_warning', { vol: 0.8 }); }
+    else if (t.side === 'blue') { t.missileIn = r; g.callContact('pc', st.x, st.z); }
+  }
+
   /** A fighting vehicle's troops get out short of the enemy's tanks, and it keeps back behind
    *  its own tanks' line (vehtactics.js). True when it has the wheel. */
   ifvTactics(dt, t) {
@@ -732,6 +765,19 @@ export class Unit {
       }
     }
     if (this.ai.dropT > 0) { this.ai.dropT -= dt; this.input.throttle = 0; this.input.steer = 0; this.input.brake = true; return true; }
+    // the missile: halt, fire, and hold still while the gunner flies it in
+    const A = this.atgm;
+    if (A) {
+      A.t -= dt;
+      if (A.flying && (A.flying.guide.lost || !g.combat.rounds.includes(A.flying))) A.flying = null;
+      if (A.flying) { this.input.throttle = 0; this.input.steer = 0; this.input.brake = true; return true; }
+      if (t && t.alive && t.st && !this.holdFire && t.side !== this.side) {
+        const d = Math.hypot(t.st.x - st.x, t.st.z - st.z), armour = t.kind === 'abrams' || t.kind === 'avlb';
+        if (missileShot(A, d, armour, this.arms.range, st.speed) && this.canSee(t.st.x, t.st.y + 1.2, t.st.z)) { this.launchMissile(t); return true; }
+        // a tank out past the cannon's reach, and a missile to spare: stop to take the shot
+        if (armour && A.left > 0 && d > this.arms.range * 0.8 && d < A.range && A.t < 3 && Math.abs(st.speed) > 0.3) { this.input.throttle = 0; this.input.steer = 0; this.input.brake = true; return true; }
+      }
+    }
     // with its own tanks in the fight, a BMP keeps behind their line and fires past them
     if (t && t.alive && t.st && !this.holdFire && !this.ai.pos && !this.ai.pop) {
       const tanks = [];
