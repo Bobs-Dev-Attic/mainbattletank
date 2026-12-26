@@ -27,6 +27,11 @@ export const AMMO = {
   // the Hind's: S-8 rockets, the AT-6 Spiral missile (it won't go through our front armour)
   s8: { name: 'S-8', long: 'S-8 80 mm rocket', v0: 520, k: 1.2e-4, pen: 0.5, dmg: 70, splash: 4, size: 80, tracer: '#ffcc88', grav: 0.15 },
   at6: { name: 'AT-6', long: 'AT-6 Spiral', v0: 330, k: 0, pen: 1.2, dmg: 440, splash: 3, size: 100, tracer: '#ffe0a0', grav: 0 },
+  // the BMPs' wire-guided missiles (units.js, combat.js guide): slow, steered all the way in by the
+  // gunner (guided: the most they turn, rad/s), a long time in the air (life, s); neither goes
+  // through an Abrams' front
+  at3: { name: 'AT-3', long: 'AT-3 Sagger', v0: 120, k: 0, pen: 0.8, dmg: 420, splash: 3, size: 125, tracer: '#ffd080', grav: 0, guided: 0.45, life: 26 },
+  at5: { name: 'AT-5', long: 'AT-5 Spandrel', v0: 200, k: 0, pen: 1.1, dmg: 460, splash: 3, size: 135, tracer: '#ffd890', grav: 0, guided: 0.8, life: 20 },
   // the Apache's
   hellfire: { name: 'HELLFIRE', long: 'AGM-114 Hellfire', v0: 425, k: 0, pen: 1.6, dmg: 900, splash: 5, size: 100, tracer: '#fff0c0', grav: 0 },
   m230: { name: '30MM', long: 'M230 30 mm HEDP', v0: 805, k: 6e-4, pen: 0.12, dmg: 40, splash: 2.5, size: 30, tracer: '#ffd27a', rof: 10 },

@@ -19,6 +19,11 @@
 //    fires past them; its thin armour has no business in front.
 //  • SHOOT, THEN MOVE. After a couple of bursts from one place it backs into a fold in the ground
 //    or slips to another firing position (as the tanks do).
+//  • THE MISSILE. Against tanks out past its cannon's reach it halts and fires its wire-guided
+//    anti-tank missile (the BMP-1's AT-3 Sagger, the BMP-2's AT-5 Spandrel), and its gunner flies
+//    it all the way in, keeping the target in his sight: a slow missile, many seconds in the air.
+//    Kill the BMP, get out of its sight, or blind it with smoke, and the missile goes wild; and it
+//    won't go through an Abrams' front armour, only the side or the back.
 import { flankPoint } from './foottactics.js';
 
 /** m: the band a technical fights from against a tank, by its weapon: [near, far]. */
@@ -89,4 +94,39 @@ export function aheadOfTanks(x, z, tx, tz, tanks) {
 export function dismountSquad(theatre) {
   const outfit = { mogadishu: 'militia', balkans: 'balkan', afghanistan: 'soviet' }[theatre];
   return { outfit, n: 6, rpgs: 1, mgs: 1 };
+}
+
+/** A BMP's guided missile for a theatre: { key (ballistics.js AMMO), left (rounds carried),
+ *  range (m), reload (s) }. The BMP-2's Spandrel in Afghanistan, the BMP-1's Sagger elsewhere. */
+export function atgmFor(theatre) {
+  return theatre === 'afghanistan'
+    ? { key: 'at5', left: 4, range: 3200, min: 300, reload: 16 }
+    : { key: 'at3', left: 4, range: 2800, min: 450, reload: 22 };
+}
+
+/** Should a BMP fire its missile at a vehicle d m off? A: its atgmFor (with t: reload left);
+ *  armour: is the target a tank (the missile is for tanks, the cannon for the rest, unless it's
+ *  out of the cannon's reach); gunRange: its cannon's; speed: its own. */
+export function missileShot(A, d, armour, gunRange, speed) {
+  if (!A || A.left <= 0 || A.t > 0 || Math.abs(speed) > 1.2) return false;
+  if (d < A.min || d > A.range) return false;
+  return armour || d > gunRange;
+}
+
+/** One step of command guidance: the velocity v of a missile at p turned toward aim, by no more
+ *  than turn rad/s, at its own speed. Returns the new { x, y, z }. */
+export function steer(v, p, aim, turn, dt) {
+  const sp = Math.hypot(v.x, v.y, v.z) || 1;
+  const ux = v.x / sp, uy = v.y / sp, uz = v.z / sp;
+  const dx = aim.x - p.x, dy = aim.y - p.y, dz = aim.z - p.z, d = Math.hypot(dx, dy, dz) || 1;
+  const wx = dx / d, wy = dy / d, wz = dz / d;
+  const ang = Math.acos(Math.max(-1, Math.min(1, ux * wx + uy * wy + uz * wz)));
+  if (ang < 1e-6) return { x: wx * sp, y: wy * sp, z: wz * sp };
+  // round the great circle from u toward w by at most turn·dt (slerp)
+  const k = Math.min(1, (turn * dt) / ang), sn = Math.sin(ang);
+  const a = sn < 1e-6 ? 1 - k : Math.sin((1 - k) * ang) / sn, b = sn < 1e-6 ? k : Math.sin(k * ang) / sn;
+  let nx = ux * a + wx * b, ny = uy * a + wy * b, nz = uz * a + wz * b;
+  const l = Math.hypot(nx, ny, nz) || 1;
+  nx /= l; ny /= l; nz /= l;
+  return { x: nx * sp, y: ny * sp, z: nz * sp };
 }

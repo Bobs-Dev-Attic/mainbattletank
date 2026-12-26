@@ -10,6 +10,7 @@ import { play } from './audio.js';
 import { segSeg } from './infantry.js';
 import { hitBuildingSeg } from './world.js';
 import { crackReach, crackAmount } from './gunfire.js';
+import { steer } from './vehtactics.js';
 
 const tracerColors = {};
 const tcol = (h) => (tracerColors[h] ||= new THREE.Color(h));
@@ -49,6 +50,7 @@ export class Combat {
       const r = this.rounds[i];
       const p0 = { x: r.p.x, y: r.p.y, z: r.p.z };
       // fast rounds: a few sub-steps so the arc stays true
+      if (r.guide) this.guide(r, dt);
       const sub = r.ammo.v0 > 600 ? 3 : 1;
       for (let s = 0; s < sub; s++) stepRound(r.p, r.v, r.ammo, dt / sub);
       r.age += dt;
@@ -56,7 +58,7 @@ export class Combat {
       if (hit) { this.rounds.splice(i, 1); this.arrive(r, hit); continue; }
       // cracking past soldiers pins them down
       if (r.side) this.nearMiss(r, p0);
-      if (r.age > 7 || r.p.y < -200) { this.rounds.splice(i, 1); continue; }
+      if (r.age > (r.ammo.life || 7) || r.p.y < -200) { this.rounds.splice(i, 1); continue; }
       // a near miss on the player's tank
       if (lp && r.side !== 'blue' && !r.passed && r.ammo.size >= 12) {
         const d = segPointDist(p0, r.p, lp.x, lp.y + 2, lp.z);
@@ -66,6 +68,31 @@ export class Combat {
   }
 
   /** The first thing on the segment a→b: { kind, t, unit?, building?, p, face? }. */
+  /** A wire-guided missile in flight (vehtactics.js): its gunner keeps the target in his sight and
+   *  steers the missile onto it, so long as he's alive and can see it. Lose sight for more than a
+   *  moment (smoke, a crest, a house, the launcher knocked out or hit) and the missile flies on
+   *  unguided, nosing down. It trails fire and smoke all the way. */
+  guide(r, dt) {
+    const g = this.game, G = r.guide, a = r.ammo, L = G.by, T = G.target;
+    if ((r.trailT = (r.trailT || 0) - dt) <= 0) { r.trailT = 0.06; g.effects.trailAt(r.p.x, r.p.y, r.p.z, 0.15); }
+    if (!G.lost && (G.checkT = (G.checkT || 0) - dt) <= 0) {
+      G.checkT = 0.2;
+      const sees = L.alive && T.alive && !L.surrendered && L.canSee(T.st.x, T.st.y + 1.2, T.st.z);
+      G.blind = sees ? 0 : (G.blind || 0) + 0.2;
+      // the launcher hit while he guides: his aim jerks off, often enough to lose it
+      if (L.hitT !== undefined && L.hitT > G.at && !G.shaken) { G.shaken = true; if (Math.random() < 0.6) G.lost = 'hit'; }
+      if (!G.lost && (!L.alive || G.blind > 0.7)) G.lost = !L.alive ? 'killed' : 'blind'; // (why: for the record)
+      if (G.lost && T === g.player && T.alive && g.msgs) { g.msgs.push({ text: 'MISSILE WENT WIDE!', t: 0 }); if (g.msgs.length > 4) g.msgs.shift(); }
+    }
+    if (G.lost) { r.v.y -= 2.5 * dt; return; }
+    // on the line to the target: its middle (a Sagger, flown by hand, wanders about it)
+    const d = Math.hypot(T.st.x - r.p.x, T.st.z - r.p.z);
+    const wob = r.key === 'at3' ? Math.min(1.6, d / 500) : 0.3;
+    const aim = { x: T.st.x + Math.sin(r.age * 2.1) * wob, y: T.st.y + 1.2 + Math.sin(r.age * 2.9 + 1) * wob * 0.5, z: T.st.z + Math.cos(r.age * 1.7) * wob };
+    const v = steer(r.v, r.p, aim, a.guided * (d < 120 ? 2 : 1), dt);
+    r.v.x = v.x; r.v.y = v.y; r.v.z = v.z;
+  }
+
   trace(r, a, b) {
     const g = this.game;
     let best = null;
