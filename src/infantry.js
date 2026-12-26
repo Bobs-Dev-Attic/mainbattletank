@@ -1375,7 +1375,7 @@ export class Soldier {
     for (const u of g.units) {
       if (!u.alive || u.side === this.side || u.side === 'civ' || u.surrendered || u.inert) continue;
       const d = Math.hypot(u.st.x - this.x, u.st.z - this.z);
-      if (d < bd && g.seen(u, d, this.side, reach) && lineOfSight(this.ex, this.ey, this.ez, u.st.x, u.st.y + 1.5, u.st.z) && !g.smoke.blocks(this.x, this.z, u.st.x, u.st.z)) { best = u; bd = d; }
+      if (d < bd && g.seen(u, d, this.side, reach) && lineOfSight(this.ex, this.ey, this.ez, u.st.x, u.st.y + 1.5, u.st.z) && !g.smoke.blocks(this.x, this.z, u.st.x, u.st.z) && this.clearTo(u.st.x, u.st.y + 1.5, u.st.z)) { best = u; bd = d; }
     }
     // an enemy soldier, for a rifle or a machine gun, if one is closer than the nearest vehicle
     // (ours on foot against theirs; an RPG is kept for vehicles)
@@ -1388,12 +1388,25 @@ export class Soldier {
         if (d >= bsd) continue;
         // lying flat a long way off, or in smoke, he can't be made out
         if (d > 120 && LYING.has(o.state)) continue;
-        if (g.smoke.blocks(this.x, this.z, o.x, o.z) || !lineOfSight(this.ex, this.ey, this.ez, o.x, o.cy + 0.3, o.z)) continue;
+        if (g.smoke.blocks(this.x, this.z, o.x, o.z) || !lineOfSight(this.ex, this.ey, this.ez, o.x, o.cy + 0.3, o.z) || !this.clearTo(o.x, o.cy + 0.3, o.z)) continue;
         bs = o; bsd = d;
       }
       if (bs) best = bs.mark;
     }
     this.target = best;
+  }
+
+  /** No house and no brick wall between him and (x, y, z)? Looked at from a standing man's eye,
+   *  over the low cover he's crouched behind (he comes up over it to fire), and from a couple of
+   *  paces out: a house he's in or right against, or the wall he's behind, doesn't count (a man at
+   *  a window; world.js buildings.masks). Hills and smoke are checked apart. */
+  clearTo(x, y, z) {
+    const g = this.game, B = g.world && g.world.buildings;
+    const a = { x: this.ex, y: Math.max(this.ey, groundHeight(this.x, this.z) + 1.6), z: this.ez }, b = { x, y, z };
+    if (B && B.masks && B.masks(a, b)) return false;
+    if (!g.phys) return true;
+    const l = Math.hypot(x - a.x, y - a.y, z - a.z) || 1, k = Math.min(0.5, 2.5 / l);
+    return !g.phys.castRay({ x: a.x + (x - a.x) * k, y: a.y + (y - a.y) * k, z: a.z + (z - a.z) * k }, b);
   }
 
   /** This soldier as something to aim at: { alive, st: { x, y, z } }, aimed at the chest. */
@@ -1593,6 +1606,8 @@ export class Soldier {
     } else if (this.mg) {
       // bursts of eight to fourteen, then a pause to lay the gun again
       const shaken = 1 + this.supp * 0.5 + (this.wound ? 0.8 : 0);
+      // (a house or a wall come between since he chose his target: he looks for another)
+      if (this.burst <= 0 && !this.clearTo(t.st.x, t.st.y + 1.5, t.st.z)) { this.target = null; this.fireT = 0.5; return; }
       if (this.burst <= 0) this.burst = 8 + Math.floor(rnd() * 7);
       g.fireRifle(this, t, 0.014 * shaken, true);
       this.flinch = Math.max(this.flinch, 0.08);
@@ -1600,6 +1615,7 @@ export class Soldier {
       this.fireT = this.burst > 0 ? 0.1 : (1.2 + rnd() * 1.6) * (1 + this.supp * 0.4) * (this.wound === 'arm' ? 2 : 1);
     } else {
       const shaken = 1 + this.supp * 0.7 + (this.wound ? 0.8 : 0);
+      if (!this.clearTo(t.st.x, t.st.y + 1.5, t.st.z)) { this.target = null; this.fireT = 0.5; return; }
       g.fireRifle(this, t, 0.01 * shaken);
       this.flinch = Math.max(this.flinch, 0.15);
       this.fireT = (0.22 + (rnd() < 0.2 ? 2.5 : 0)) * (1 + this.supp * 0.5) * (this.wound === 'arm' ? 2 : 1);
