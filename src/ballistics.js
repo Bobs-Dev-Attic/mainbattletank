@@ -24,7 +24,8 @@ export const AMMO = {
   // the Hind's YakB Gatling: some 70 rounds a second; each round traced stands for four (its dmg theirs)
   yakb: { name: 'YakB-12.7', long: 'YakB-12.7 12.7 mm', v0: 810, k: 7e-4, pen: 0.05, dmg: 30, splash: 0, size: 12.7, tracer: '#b4ff7a', rof: 18 },
   e127: { name: 'DShK', long: '12.7 mm', v0: 840, k: 7e-4, pen: 0.05, dmg: 10, splash: 0, size: 12.7, tracer: '#b4ff7a', rof: 9 },
-  e23: { name: 'ZU-23', long: 'twin 23 mm', v0: 970, k: 6e-4, pen: 0.1, dmg: 22, splash: 1.2, size: 23, tracer: '#b4ff7a', rof: 9 },
+  // (the ZU-23-2's two barrels, some 2,000 rounds a minute between them: each traced round stands for one from each)
+  e23: { name: 'ZU-23', long: 'twin 23 mm', v0: 970, k: 6e-4, pen: 0.1, dmg: 22, splash: 1.2, size: 23, tracer: '#b4ff7a', rof: 16 },
   spg9: { name: 'SPG-9', long: '73 mm recoilless', v0: 435, k: 1.5e-4, pen: 0.75, dmg: 320, splash: 4, size: 73, tracer: '#ffaa66', grav: 0.6 },
   // the Hind's: S-8 rockets, the AT-6 Spiral missile (it won't go through our front armour)
   s8: { name: 'S-8', long: 'S-8 80 mm rocket', v0: 520, k: 1.2e-4, pen: 0.5, dmg: 70, splash: 4, size: 80, tracer: '#ffcc88', grav: 0.15 },

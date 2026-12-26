@@ -18,7 +18,9 @@ import { play } from './audio.js';
 import { moraleSlack } from './climate.js';
 import { knownThreats, pickPosition, fireShare, flankPosition } from './tactics.js';
 import { angledHeading, needsTurn, boundingPhase, weaveOffset, weavePoint, defilade } from './redtactics.js';
-import { aimSlack, gunError, correct } from './marksman.js';
+import { aimSlack, gunError, correct, TECH_GUNS, techAimSd, walkIn, gunnerHitChance } from './marksman.js';
+
+const gauss = () => Math.sqrt(-2 * Math.log(1 - Math.random())) * Math.cos(2 * Math.PI * Math.random()); // (standard normal)
 import { standoff, laidOn, breakHeading, openRange, nextFiringSpot, dwellFor, shouldDismount, aheadOfTanks, atgmFor, missileShot } from './vehtactics.js';
 
 let unitSerial = 0; // (each unit's number: which half of its group it bounds with, which way it angles)
@@ -1001,7 +1003,7 @@ export class Unit {
         // first round at a target the worst, each after it laid closer
         if (this.ai.corrFor !== t) { this.ai.corrFor = t; this.ai.corr = 1; }
         const cross = isSoldier ? 0 : Math.abs(t.st.speed || 0) * Math.abs(Math.sin((t.st.heading || 0) - sol.yaw));
-        e = gunError(sol.d, this.st.speed, cross, isSoldier, 0.8, aimSlack(this.game.difficulty), this.ai.corr);
+        e = this.techGunOf() ? 0 : gunError(sol.d, this.st.speed, cross, isSoldier, 0.8, aimSlack(this.game.difficulty), this.ai.corr); // (a technical's gun: techGun)
       } else {
         const skill = 0.75 * moraleSlack(this.game.morale ?? 0.75);
         e = skill * (0.0012 + sol.d * 0.0000009 + Math.abs(this.st.speed) * 0.0004 + (isSoldier ? 0.002 : 0));
@@ -1024,6 +1026,7 @@ export class Unit {
       return;
     }
     if (useMg) { this.game.fireMg(this, 'coax', dt, true); return; }
+    if (this.techGunOf()) { this.techGun(dt, t, sol.d); return; }
     if (arms.burst) {
       // bursts from an autocannon or a heavy machine gun
       if (this.burstLeft > 0) {
@@ -1040,6 +1043,52 @@ export class Unit {
       this.reload = arms.reload * (0.9 + Math.random() * 0.3) * (this.side === 'blue' ? moraleSlack(this.game.morale ?? 0.75) : 1);
       this.ai.fireDelay = 0.5;
     }
+  }
+
+  /** The enemy technical's gun's ways (marksman.js TECH_GUNS), if this is one. */
+  techGunOf() {
+    return this.kind === 'truck' && this.side === 'red' ? TECH_GUNS[this.variant] || null : null;
+  }
+
+  /** A technical's gun: short bursts, off the mark at first and walked on, climbing as it fires;
+   *  a belt, then a reload; and silent while its gunner's down. (The turret is laid on the sight's
+   *  solution; the errors go on each round as it leaves: game.fireGun's u.shotOff.) */
+  techGun(dt, t, d) {
+    const g = this.game, W = this.techGunOf(), arms = this.arms, now = g.time;
+    const G = this.tg ||= { left: W.belt, readyAt: now + 0.5 + Math.random(), men: 2 };
+    if (G.downUntil) {
+      if (now < G.downUntil) { this.burstLeft = 0; return; }
+      G.downUntil = 0; // (another man's up on the gun)
+    }
+    const span = (r) => r[0] + Math.random() * (r[1] - r[0]);
+    if (this.burstLeft <= 0) {
+      if (now < G.readyAt) return;
+      if (this.ai.corrFor !== t) { this.ai.corrFor = t; this.ai.corr = 1; }
+      const sd = techAimSd(d, this.st.speed, aimSlack(g.difficulty), this.ai.corr, W.rock);
+      G.err = { y: gauss() * sd, p: gauss() * sd * 0.8 }; G.age = 0; G.k = 0;
+      this.burstLeft = Math.round(span(W.burst)); this.burstT = 0;
+    }
+    G.age += dt; this.burstT -= dt;
+    while (this.burstT <= 0 && this.burstLeft > 0) {
+      this.burstT += 1 / AMMO[arms.main].rof;
+      this.shotOff = { y: walkIn(G.err.y, G.age), p: walkIn(G.err.p, G.age) + W.climb * G.k++, spread: W.mount };
+      g.fireGun(this, arms.main);
+      this.shotOff = null;
+      this.burstLeft--; G.left -= W.traced;
+      if (G.left <= 0) { this.burstLeft = 0; G.left = W.belt; G.readyAt = now + span(W.reload); } // (a new belt: a while, stood up in the open)
+    }
+    if (this.burstLeft <= 0) {
+      G.readyAt = Math.max(G.readyAt, now + span(W.gap));
+      this.ai.shots = (this.ai.shots || 0) + 1; this.ai.corr = correct(this.ai.corr);
+    }
+  }
+
+  /** A hit on an enemy technical: the man on its gun may be hit (game.damageUnit). */
+  gunnerHit(dmg) {
+    if (!this.techGunOf() || !this.alive || Math.random() >= gunnerHitChance(dmg)) return;
+    const G = this.tg ||= { left: TECH_GUNS[this.variant].belt, readyAt: 0, men: 2 };
+    this.burstLeft = 0;
+    if (G.men > 0) { G.men--; G.downUntil = this.game.time + 6 + Math.random() * 6; } else G.downUntil = Infinity; // (no one left to man it)
   }
 
   pickAmmo(t) {

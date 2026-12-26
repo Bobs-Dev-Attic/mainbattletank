@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.151.0
+**The technicals' guns now fire the way a man in a pickup's bed fires them.** They used to put
+nearly every round of a 12-round burst on target, every couple of seconds, without end.
+- **Short bursts, then a belt change.** The DShK fires 4 to 12 rounds at a time from a 50-round
+  belt. The twin ZU-23 fires short bursts, now at its real rate of about 2,000 rounds a minute,
+  from a 50-round box per barrel. When the belt or boxes run dry, the gunner spends 12 to 30
+  seconds reloading, stood up in the open. That's your moment.
+- **Off the mark at first.** Each burst starts wide: more at range, on lower difficulty, and much
+  more when the truck is moving and its bed is pitching under him. He walks the tracer on, but a
+  DShK climbs as it fires. The gun also shakes on its mount, so the rounds spread.
+- **The gunner is exposed.** A hit on the truck can kill or wound the man on the gun. The gun goes
+  quiet until another man climbs up, and after two replacements there's no one left to man it.
+  Your coax and the .50 count for something against a technical now, even if the truck still runs.
+
 ## 0.150.0
 **The Hind's gun is now what the Mi-24 really carried: a four-barrel Gatling in a chin turret.**
 It used to be a slow single gun fixed to the nose, firing 9 rounds a second only when the pilot
