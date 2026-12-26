@@ -563,6 +563,8 @@ function makeSynth() {
   l = 0;
   synth.hind_rotor = render(4, (t) => { l = l * 0.88 + noise() * 0.12; const ph = (t * 3.6) % 1; return l * 3 * Math.exp(-ph * 7) + Math.sin(TAU * 380 * t) * 0.02 + l * 0.4; });
   l = 0;
+  // the Hind's Gatling: a ripping buzz at its rate of fire, some 70 rounds a second
+  synth.hind_gun = render(0.6, (t) => { l = l * 0.6 + noise() * 0.4; return l * (0.35 + 0.65 * Math.max(0, Math.sin(TAU * 68 * t))) * Math.min(1, t * 60) * Math.min(1, (0.6 - t) * 20); });
   synth.hind_rockets = render(3, (t) => { l = l * 0.7 + noise() * 0.3; return l * 1.2 * (t < 1.6 ? Math.min(1, t * 20) : Math.exp(-(t - 1.6) * 3)) * (0.7 + 0.3 * Math.sin(TAU * 55 * t)); });
   l = 0;
   synth.hind_crash = render(6, (t) => { l = l * 0.9 + noise() * 0.1; const whine = t < 1.5 ? Math.sin(TAU * (900 - 300 * t) * t) * 0.15 : 0; return whine + (t > 1.5 ? l * 7 * Math.exp(-(t - 1.5) * 1.3) * (0.6 + 0.4 * Math.abs(Math.sin(t * 25))) : 0); });

@@ -63,3 +63,24 @@ export function salvoAim(d, own, slack, corr, gauss) {
 export function rocketWalk(i, n) {
   return n > 1 ? (i / (n - 1) - 0.5) * 0.08 : 0;
 }
+
+// ---------------------------------------------------------------------------------------------
+// The Hind's chin gun (the Mi-24V's YakB-12.7, a four-barrel 12.7 mm Gatling in a turret under
+// the nose, worked by the gunner in the front seat: hind.js gunWork). He lays it with his sight
+// (which works out the lead and the drop), but each burst starts off his mark, more the farther
+// off, the faster the helicopter's going and on lower difficulty, and he walks the stream of
+// tracer onto the target over the next half second or so; the next burst at it starts better.
+// The gun shakes in its mount, so the stream has a spread of its own.
+
+/** The stream's own spread, as combat.fire's spread (sd about 0.58 of it): about 4.6 mils. */
+export const GUN_SPREAD = 0.008;
+
+/** The standard deviation (rad, each way) of where a burst starts off the gunner's mark. */
+export function gunAimSd(d, own, slack, corr = 1) {
+  return slack * corr * (0.004 + d * 0.000003 + Math.abs(own) * 0.0001);
+}
+
+/** A burst's error t seconds in: walked onto the mark, down to a quarter of where it began. */
+export function walkIn(e, t) {
+  return e * (0.25 + 0.75 * Math.exp(-t / 0.5));
+}

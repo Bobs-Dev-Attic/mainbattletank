@@ -202,6 +202,7 @@ export const SOUNDS = [
   { id: 'vo_pass_more', sec: 2.5, voice: true, since: '0.24.0', prompt: 'male soldier on military radio, urgent: "More vehicles behind them, coming up the pass!", radio filter' },
   // ---- 0.25.0: Afghanistan: the Hinds, and the missiles ----
   { id: 'hind_rotor', sec: 4, since: '0.25.0', was: 'heli_rotor', prompt: 'Soviet Mi-24 Hind attack helicopter flying low past, heavy slow rotor blade thump and a whining turbine, closer and louder than a distant Apache, outdoors' },
+  { id: 'hind_gun', sec: 0.6, since: '0.150.0', prompt: 'a four-barrel 12.7 mm Gatling machine gun in a helicopter\'s chin turret firing a burst a few hundred metres away, a fast ripping mechanical buzz, outdoors' },
   { id: 'hind_rockets', sec: 3, since: '0.25.0', was: 'rpg_launch', prompt: 'S-8 rocket pod on a helicopter firing a salvo of twenty unguided rockets, a ripping rolling whoosh of rocket motors, outdoors, close then fading' },
   { id: 'hind_crash', sec: 6, since: '0.25.0', was: 'explosion_big', prompt: 'a helicopter hit and crashing: a whining engine and failing rotor, then the tearing crash of the rotor blades striking the ground, a heavy impact and a burst of fire, debris scattering, outdoors, close' },
   { id: 'missile_warning', sec: 2, since: '0.25.0', prompt: 'tank missile launch warning alarm, a rapid urgent electronic beeping, intercom, short' },

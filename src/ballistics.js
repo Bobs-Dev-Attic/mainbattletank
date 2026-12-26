@@ -21,6 +21,8 @@ export const AMMO = {
   e125: { name: '125', long: '125 mm APFSDS', v0: 1700, k: 3e-5, pen: 0.9, dmg: 380, splash: 0, size: 125, tracer: '#c8ff9a' },
   e125he: { name: '125HE', long: '125 mm HE-FRAG', v0: 850, k: 1.6e-4, pen: 0.25, dmg: 260, splash: 12, size: 125, tracer: '#c8ff9a' },
   e30: { name: '30', long: '30 mm', v0: 970, k: 5e-4, pen: 0.14, dmg: 30, splash: 1.5, size: 30, tracer: '#b4ff7a', rof: 5 },
+  // the Hind's YakB Gatling: some 70 rounds a second; each round traced stands for four (its dmg theirs)
+  yakb: { name: 'YakB-12.7', long: 'YakB-12.7 12.7 mm', v0: 810, k: 7e-4, pen: 0.05, dmg: 30, splash: 0, size: 12.7, tracer: '#b4ff7a', rof: 18 },
   e127: { name: 'DShK', long: '12.7 mm', v0: 840, k: 7e-4, pen: 0.05, dmg: 10, splash: 0, size: 12.7, tracer: '#b4ff7a', rof: 9 },
   e23: { name: 'ZU-23', long: 'twin 23 mm', v0: 970, k: 6e-4, pen: 0.1, dmg: 22, splash: 1.2, size: 23, tracer: '#b4ff7a', rof: 9 },
   spg9: { name: 'SPG-9', long: '73 mm recoilless', v0: 435, k: 1.5e-4, pen: 0.75, dmg: 320, splash: 4, size: 73, tracer: '#ffaa66', grav: 0.6 },

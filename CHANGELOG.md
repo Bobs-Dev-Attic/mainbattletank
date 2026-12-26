@@ -1,5 +1,24 @@
 # Changelog
 
+## 0.150.0
+**The Hind's gun is now what the Mi-24 really carried: a four-barrel Gatling in a chin turret.**
+It used to be a slow single gun fixed to the nose, firing 9 rounds a second only when the pilot
+pointed the helicopter at you.
+- **A YakB-12.7 Gatling.** It fires about 4,000 rounds a minute in short ripping bursts, with
+  1,470 rounds aboard. The gun was known to jam if held on too long, so the gunner fires half a
+  second to a second and a half at a time. Now and then it jams anyway and stays silent a while.
+- **In a turret, worked by the gunner.** It swings 60° either side of the nose, from 20° up to
+  40° down, so a Hind can fire at you while it dives, breaks away or circles, not only head on.
+  You can see the turret and barrels turn. The turret takes a moment to swing round, so it
+  trails a fast-moving target.
+- **The gunner walks his fire onto you.** Each burst starts off the mark, worse the farther off,
+  the faster the Hind is flying and on lower difficulty. He walks the tracer onto the target over
+  the next half second, and his next burst at the same target starts closer.
+- **He picks targets the gun is good for.** Men in the open first, then light vehicles, out to
+  about 1,300 m. Tanks only inside about 850 m, to make the crew button up.
+- **A new sound** for the gun, a fast mechanical buzz. It's a synthesized placeholder for now;
+  its recording prompt is in docs/SOUNDS.md.
+
 ## 0.149.1
 **The Hinds' rockets now land the way a real rocket salvo does.** Each rocket used to scatter on
 its own in a wide circle, as if fired from a shotgun.
