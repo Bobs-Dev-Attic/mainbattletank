@@ -84,3 +84,30 @@ export function gunAimSd(d, own, slack, corr = 1) {
 export function walkIn(e, t) {
   return e * (0.25 + 0.75 * Math.exp(-t / 0.5));
 }
+
+// ---------------------------------------------------------------------------------------------
+// A technical's gun (units.js techGun): a DShK 12.7 mm on a pintle in a pickup's bed, or a twin
+// ZU-23-2 bolted down there, worked by a man standing up in the open. Short bursts, as he was
+// taught (and as the barrel and the truck allow); a belt of 50 for the DShK, and a box of 50
+// for each of the ZU's barrels, then a long pause while he reloads, standing up in the open. Each
+// burst starts off his mark, more the farther off, and much more if the truck is moving, its bed
+// pitching under him; he walks the tracer on, but the gun climbs as it fires. And he's exposed:
+// a hit on the truck can kill or wound him, and the gun is silent till another man climbs up.
+
+/** traced: rounds each traced one stands for; belt: rounds to a belt or box; reload, burst
+ *  (traced rounds), gap (s): [least, most]; mount: combat.fire's spread (the gun shaking on its
+ *  mount); climb: rad a round (it rises as it fires); rock: rad of error per m/s of the truck. */
+export const TECH_GUNS = {
+  hmg: { traced: 1, belt: 50, reload: [12, 18], burst: [4, 12], gap: [0.8, 2], mount: 0.007, climb: 0.0007, rock: 0.0015 },
+  zu23: { traced: 2, belt: 100, reload: [22, 32], burst: [5, 12], gap: [1.5, 3], mount: 0.005, climb: 0.0003, rock: 0.0012 },
+};
+
+/** The standard deviation (rad, each way) of where a technical's burst starts off the mark. */
+export function techAimSd(d, own, slack, corr, rock) {
+  return slack * corr * (0.005 + d * 0.000004) + Math.min(20, Math.abs(own)) * rock * Math.sqrt(slack);
+}
+
+/** The chance that a hit of dmg on a technical knocks out the man on its gun. */
+export function gunnerHitChance(dmg) {
+  return Math.min(0.7, dmg / 60);
+}

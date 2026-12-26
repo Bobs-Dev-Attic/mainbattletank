@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { salvoAimSd, salvoAim, rocketWalk, correct, aimSlack, ROCKET_SPREAD, GUN_SPREAD, gunAimSd, walkIn } from '../src/marksman.js';
+import { salvoAimSd, salvoAim, rocketWalk, correct, aimSlack, ROCKET_SPREAD, GUN_SPREAD, gunAimSd, walkIn, TECH_GUNS, techAimSd, gunnerHitChance } from '../src/marksman.js';
 
 import { solveRocket } from '../src/hind.js';
 import { AMMO, stepRound } from '../src/ballistics.js';
@@ -58,5 +58,27 @@ describe('the Hind\'s chin gun', () => {
   it('the stream spreads a few mils of its own', () => {
     expect(GUN_SPREAD * 0.58).toBeGreaterThan(0.003);
     expect(GUN_SPREAD * 0.58).toBeLessThan(0.007);
+  });
+});
+
+describe('a technical\'s gun', () => {
+  const n = aimSlack('normal');
+  it('a burst from a moving truck starts far wider than from a halted one', () => {
+    for (const k of ['hmg', 'zu23']) expect(techAimSd(600, 10, n, 1, TECH_GUNS[k].rock)).toBeGreaterThan(techAimSd(600, 0, n, 1, TECH_GUNS[k].rock) * 2);
+    expect(techAimSd(1000, 0, n, 1, 0.0009)).toBeGreaterThan(techAimSd(400, 0, n, 1, 0.0009));
+    expect(techAimSd(600, 0, aimSlack('easy'), 1, 0.0009)).toBeGreaterThan(techAimSd(600, 0, aimSlack('hard'), 1, 0.0009));
+  });
+  it('short bursts, a belt, then a long reload; the DShK climbs more than the heavy ZU mount', () => {
+    for (const k of ['hmg', 'zu23']) {
+      const W = TECH_GUNS[k];
+      expect(W.burst[1] * W.traced).toBeLessThan(W.belt);
+      expect(W.reload[0]).toBeGreaterThan(W.gap[1] * 3);
+    }
+    expect(TECH_GUNS.hmg.climb).toBeGreaterThan(TECH_GUNS.zu23.climb);
+    expect(TECH_GUNS.hmg.belt).toBe(50);
+  });
+  it('a bigger hit is likelier to get the man on the gun', () => {
+    expect(gunnerHitChance(10)).toBeLessThan(gunnerHitChance(40));
+    expect(gunnerHitChance(1000)).toBeLessThan(1);
   });
 });

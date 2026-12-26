@@ -1300,9 +1300,15 @@ export class Game {
     const a = AMMO[key];
     const { p, d } = u.muzzle();
     const big = a.size >= 85;
+    // a technical's gun: this round's error off the mark, and the gun's own shake (units.js techGun)
+    const off = u.shotOff;
+    if (off) {
+      const c = Math.cos(off.y), s = Math.sin(off.y), x = d.x * c + d.z * s, z = -d.x * s + d.z * c;
+      d.set(x, d.y + off.p, z).normalize();
+    }
     // a wingman opening up (main gun or coax) calls it on the platoon radio, and his target is marked
     if (!mine && u.side === 'blue' && this.squad && u.ai && u.ai.target && this.squad.members.includes(u)) this.squad.engaging(u, u.ai.target);
-    const spread = (big ? (mine ? 0.00012 : 0.0003) : 0.002) + (big ? u.gunBent || 0 : 0); // a tube knocked out of true throws wide
+    const spread = off ? off.spread : (big ? (mine ? 0.00012 : 0.0003) : 0.002) + (big ? u.gunBent || 0 : 0); // a tube knocked out of true throws wide
     const r = this.combat.fire(u, key, p, d, spread);
     if (mine) r.counts = true;
     if (big) {
@@ -1440,6 +1446,7 @@ export class Game {
     u.hp -= dmg;
     if (by) u.lastHitBy = by;
     if (dmg > 2) u.hitT = this.time;
+    if (dmg > 2 && u.gunnerHit) u.gunnerHit(dmg); // (a technical's gunner, stood up in the open)
     // a wingman hit but still going says so
     if (u.side === 'blue' && u !== this.player && u.kind === 'abrams' && u.hp > 0 && dmg > 2 && this.time - (u.hitSaid ?? -99) > 40) { u.hitSaid = this.time; this.net.wing(u, 'damaged', { drop: true }); }
     if (by === this.player) this.hits++;
