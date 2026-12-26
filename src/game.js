@@ -74,7 +74,8 @@ import { TurretClash } from './turretclash.js';
 import { BigBreak } from './bigbreak.js';
 import { Flyover } from './flyover.js';
 import { Hud } from './hud.js';
-import { MISSIONS } from './missions.js';
+import { MISSIONS, squadOf } from './missions.js';
+import { dismountSquad } from './vehtactics.js';
 import { AMMO, superElevation, flightTime, armourDamage } from './ballistics.js';
 import { groundHeight } from './terrain.js';
 import { killKind, killFx, wreckFx } from './wrecks.js';
@@ -267,6 +268,17 @@ export class Game {
   /** A supply point of our own, where a stopped tank is repaired and rearmed (allies.js). */
   addDepot(x, z, h, left) { const d = new Depot(this, x, z, h, left); this.depots.push(d); return d; }
   addHind(x, z, o) { const h = new Hind(this, x, z, o); this.hinds.push(h); return h; }
+  /** A fighting vehicle's squad gets out of the back and fights on foot (units.js ifvTactics). */
+  dismount(u) {
+    const n = this.soldiers.reduce((k, s) => k + (s.alive && s.side === u.side && !s.civ ? 1 : 0), 0);
+    if (n > 70) return null; // (enough on foot already)
+    const q = dismountSquad(this.mission.theatre || 'desert');
+    const h = u.st.heading, x = u.st.x - Math.sin(h) * 5, z = u.st.z - Math.cos(h) * 5;
+    const out = squadOf(this, x, z, q.n, q.rpgs, { outfit: q.outfit, mgs: q.mgs, side: u.side, spread: 3.5 }); // (out of the back doors)
+    if (u.side === 'red') this.callContact('troops', x, z);
+    return out;
+  }
+
   addSoldier(x, z, rpg, o) { const s = new Soldier(this, x, z, rpg, (o && o.side) || 'red', o); this.soldiers.push(s); return s; }
   addCivilian(x, z, o = {}) {
     const s = new Soldier(this, x, z, false, 'civ', { outfit: 'civ', ...o, civ: true });

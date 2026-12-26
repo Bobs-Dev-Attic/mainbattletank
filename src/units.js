@@ -18,6 +18,7 @@ import { play } from './audio.js';
 import { moraleSlack } from './climate.js';
 import { knownThreats, pickPosition, fireShare, flankPosition } from './tactics.js';
 import { angledHeading, needsTurn, boundingPhase, weaveOffset, weavePoint, defilade } from './redtactics.js';
+import { standoff, laidOn, breakHeading, openRange, nextFiringSpot, dwellFor, shouldDismount, aheadOfTanks } from './vehtactics.js';
 
 let unitSerial = 0; // (each unit's number: which half of its group it bounds with, which way it angles)
 
@@ -630,6 +631,119 @@ export class Unit {
     return true;
   }
 
+  /** Hung up on a corner, a wall, a wreck (no headway in two and a half seconds with the throttle
+   *  open): back off, turning, and plan the way afresh. True when it gave up. */
+  unstick() {
+    const g = this.game, ai = this.ai, st = this.st;
+    const mark = (ai.mark ||= { x: st.x, z: st.z, t: g.time });
+    if (this.input.throttle < 0.3 || Math.hypot(st.x - mark.x, st.z - mark.z) > 4) { mark.x = st.x; mark.z = st.z; mark.t = g.time; return false; }
+    if (g.time - mark.t < 2.5) return false;
+    mark.t = g.time; ai.backT = 2; ai.backSteer = Math.random() < 0.5 ? -1 : 1; ai.route = null; ai.planAt = -9; ai.lineT = 0;
+    return true;
+  }
+
+  /** The nearest of our tanks (an enemy's view: the blue side's) within r, or null; d with it. */
+  nearestTank(r) {
+    let best = null, bd = r;
+    for (const u of this.game.units) {
+      if (!u.alive || u.side === this.side || u.kind !== 'abrams' || !u.st) continue;
+      const d = Math.hypot(u.st.x - this.st.x, u.st.z - this.st.z);
+      if (d < bd) { bd = d; best = u; }
+    }
+    return best && { u: best, d: bd };
+  }
+
+  /** A technical's hit and run (vehtactics.js): stands off from the tanks, fires a few seconds
+   *  from a spot and drives on to the next, round their flank, and swerves when a tank's gun
+   *  comes onto it. True when it has the wheel (the route waits). */
+  vehTactics(dt, t) {
+    const g = this.game, ai = this.ai, st = this.st, v = this.variant;
+    const [near, far] = standoff(v);
+    const foe = this.nearestTank(far + 500);
+    const H = (ai.hr ||= { state: 'fire', t: 0, spot: null, breakT: 0, cool: 0, lookT: 0 });
+    H.cool -= dt; H.lookT -= dt;
+    if (!foe && !(t && t.alive && !this.holdFire)) { H.state = 'fire'; H.t = 0; return false; }
+    // the gun's on us: swerve away across the line of fire, flat out
+    if (H.lookT <= 0 && H.cool <= 0 && foe) {
+      H.lookT = 0.4;
+      const gw = gunWorld(foe.u.st);
+      H.seen = foe.d < 2400 && this.canSee(foe.u.st.x, foe.u.st.y + 2, foe.u.st.z); // (the tank could see us too)
+      if (H.seen && laidOn(foe.u.st.x, foe.u.st.z, gw.yaw, st.x, st.z)) {
+        H.state = 'break'; H.breakT = 2.5 + Math.random() * 1.5; H.cool = 9; H.head = breakHeading(st.x, st.z, st.heading, foe.u.st.x, foe.u.st.z);
+        H.spot = null;
+      }
+    }
+    if (H.state === 'break') {
+      H.breakT -= dt;
+      const bx = st.x + Math.sin(H.head) * 60, bz = st.z + Math.cos(H.head) * 60;
+      this.steerTo(bx, bz, 1, 2);
+      if (H.breakT <= 0) { H.state = g.time - (H.seenT ?? -99) < 12 ? 'move' : 'fire'; H.t = 0; H.spot = null; }
+      return true;
+    }
+    // in a fight now, or a few seconds ago: else it keeps to its route, which brings it on
+    if (t && t.alive && !this.holdFire) H.seenT = g.time;
+    const recent = g.time - (H.seenT ?? -99) < 12;
+    const tgt = foe ? foe.u.st : t && t.st ? t.st : t ? { x: t.x, z: t.z, heading: 0 } : null;
+    if (!tgt) return false;
+    const d = Math.hypot(tgt.x - st.x, tgt.z - st.z);
+    // too close to a tank, and in its sight: open the range, firing on the way (the guns don't
+    // stop for the drive); in among the houses, out of its sight, close in is where it wants to be
+    if (foe && foe.d < near * 0.85 && H.seen && H.state !== 'open') { H.state = 'open'; H.spot = openRange(st.x, st.z, foe.u.st, v); }
+    if (H.state === 'open' || H.state === 'move') {
+      // the next spot: in the band, round the flank; but somewhere it can stand (not in a house)
+      if (!H.spot || this.blockedAt(H.spot.x, H.spot.z, this.spec.width * 0.6)) {
+        let p = null;
+        for (let k = 0; k < 4 && !p; k++) {
+          const q = nextFiringSpot(st.x, st.z, { x: tgt.x, z: tgt.z, heading: tgt.heading ?? 0 }, v, Math.random(), 0.25 + k * 0.15);
+          if (!this.blockedAt(q.x, q.z, this.spec.width * 0.6)) p = q;
+        }
+        H.spot = p || { x: st.x + Math.sin(st.heading) * 40, z: st.z + Math.cos(st.heading) * 40 };
+        H.by = g.time + 25;
+      }
+      // flat out, by the streets in a town (pathing.js), and weaving across the open: the
+      // gunner's lead is never right
+      const go = this.nav(H.spot, dt), left = Math.hypot(go.goal.x - st.x, go.goal.z - st.z);
+      let gx = go.x, gz = go.z;
+      if (!go.through && left > 70) { ai.uid ??= unitSerial++; const q = weavePoint(st.x, st.z, gx, gz, weaveOffset(g.time * 1.6, ai.uid * 2.3) * 0.8, 50); gx = q.x; gz = q.z; }
+      this.steerTo(gx, gz, 0.95, go.through ? 0 : 8, !!go.through);
+      if (this.unstick()) H.spot = null;
+      if (left < 12 || g.time > H.by) { H.state = 'fire'; H.t = dwellFor(v, Math.random()); ai.shots = 0; H.spot = null; }
+      return true;
+    }
+    // firing from a halt, a few seconds (the recoilless rifle: its round), then off again
+    if (!recent || (d > far * 1.15 && !foe)) { H.t = 0; return false; } // nothing to fight: on along the route
+    H.t -= dt;
+    if (!(t && t.alive) && H.t > 1.2) H.t = 1.2; // nothing in sight from here: on to another spot
+    this.input.throttle = 0; this.input.steer = 0; this.input.brake = true;
+    if (H.t <= 0 || (v === 'spg9' && (ai.shots || 0) >= 1 && this.reload > 1)) { H.state = 'move'; H.spot = null; }
+    return true;
+  }
+
+  /** A fighting vehicle's troops get out short of the enemy's tanks, and it keeps back behind
+   *  its own tanks' line (vehtactics.js). True when it has the wheel. */
+  ifvTactics(dt, t) {
+    const g = this.game, st = this.st;
+    const foe = this.nearestTank(1700);
+    if (!this.dismounted && !this.inert && g.dismount) {
+      if (shouldDismount(foe ? foe.d : Infinity, this.hp / this.maxHp, st.speed) && (foe || this.hp < this.maxHp)) {
+        this.dismounted = true;
+        this.ai.dropT = 3.5; // halted while they get out
+        g.dismount(this);
+      }
+    }
+    if (this.ai.dropT > 0) { this.ai.dropT -= dt; this.input.throttle = 0; this.input.steer = 0; this.input.brake = true; return true; }
+    // with its own tanks in the fight, a BMP keeps behind their line and fires past them
+    if (t && t.alive && t.st && !this.holdFire && !this.ai.pos && !this.ai.pop) {
+      const tanks = [];
+      for (const u of g.units) if (u.alive && u.side === this.side && u.kind === 'enemyTank' && !u.retreat && Math.hypot(u.st.x - st.x, u.st.z - st.z) < 450) tanks.push(u.st);
+      if (aheadOfTanks(st.x, st.z, t.st.x, t.st.z, tanks)) {
+        this.input.throttle = 0; this.input.steer = 0; this.input.brake = true;
+        return true;
+      }
+    }
+    return false;
+  }
+
   think(dt) {
     // stuck against something it can't climb: back off, turning, then try again
     if (this.ai.press > 2) { this.ai.press = 0; this.ai.backT = 2.5; this.ai.backSteer = Math.random() < 0.5 ? -1 : 1; }
@@ -666,6 +780,10 @@ export class Unit {
       } else { this.input.throttle = 0; this.input.steer = 0; this.input.brake = true; this.ai.route = null; }
       return;
     }
+    // technicals fight hit and run; fighting vehicles put their troops out and keep behind the
+    // tanks (vehtactics.js)
+    if (this.kind === 'truck' && this.variant && !this.inert && this.vehTactics(dt, t)) return;
+    if (this.kind === 'ifv' && this.ifvTactics(dt, t)) return;
     // the enemy's tanks shoot and scoot too: after a couple of rounds from one place they slip to
     // another firing position (hull-down if the ground has one), then go on with the route
     // a badly hurt fighting vehicle screens itself with smoke too, and backs away behind it
@@ -682,7 +800,7 @@ export class Unit {
     }
     // pop-up firing (redtactics.js): back down into the fold behind, wait out the reload hidden,
     // come up again to shoot (the target is out of sight down there, so this goes first)
-    if (this.kind === 'enemyTank' && this.ai.pop) {
+    if ((this.kind === 'enemyTank' || this.kind === 'ifv') && this.ai.pop) {
       const ai = this.ai, P = ai.pop;
       if (!P.for.alive || this.game.time > P.until) ai.pop = null;
       else if (P.phase === 'back') {
@@ -698,7 +816,7 @@ export class Unit {
         return;
       }
     }
-    if (this.kind === 'enemyTank' && engaging && t.st) {
+    if ((this.kind === 'enemyTank' || this.kind === 'ifv') && engaging && t.st) {
       const ai = this.ai;
       ai.tacT = (ai.tacT || 0) - dt; ai.popCool = (ai.popCool || 0) - dt;
       ai.uid ??= unitSerial++;
@@ -733,7 +851,7 @@ export class Unit {
       // with company, a tank may swing wide to take the target from the flank, once; with three
       // or more, the flankers go round both sides (a pincer)
       const tanks = this.game.units.filter((u) => u.side === 'red' && u.alive && u.kind === 'enemyTank').length;
-      if (!this.flanked && (ai.shots || 0) >= 1 && ai.tacT <= 0 && tanks >= 2 && Math.random() < (tanks >= 3 ? 0.5 : 0.35)) {
+      if (this.kind === 'enemyTank' && !this.flanked && (ai.shots || 0) >= 1 && ai.tacT <= 0 && tanks >= 2 && Math.random() < (tanks >= 3 ? 0.5 : 0.35)) {
         this.flanked = true; ai.tacT = 10;
         const dx = this.st.x - t.st.x, dz = this.st.z - t.st.z, d = Math.hypot(dx, dz), a0 = Math.atan2(dx, dz) + (ai.uid % 2 ? 1 : -1) * 1.15, rr = Math.min(d, 380) * 0.9;
         const fx = t.st.x + Math.sin(a0) * rr, fz = t.st.z + Math.cos(a0) * rr;
@@ -772,14 +890,18 @@ export class Unit {
     if (this.route && this.routeI < this.route.length) {
       const w = this.route[this.routeI], st = this.st;
       // on the move in a fight (or just hit), armour weaves: the gunner's lead is never right
-      let gx = w.x, gz = w.z;
-      if ((this.kind === 'enemyTank' || this.kind === 'ifv') && (engaging || this.game.time - (this.hitT ?? -99) < 8)) {
+      // the way there by the streets, round the houses (pathing.js), not straight at it
+      const go = this.nav(w, dt);
+      if (go.wait) { this.input.throttle = 0; this.input.brake = true; this.face(Math.atan2(go.x - st.x, go.z - st.z)); return; } // (a bridge: one way at a time)
+      let gx = go.x, gz = go.z;
+      if (!go.through && (this.kind === 'enemyTank' || this.kind === 'ifv' || (this.kind === 'truck' && this.variant)) && (engaging || this.game.time - (this.hitT ?? -99) < 8)) {
         this.ai.uid ??= unitSerial++;
         const q = weavePoint(st.x, st.z, w.x, w.z, weaveOffset(this.game.time, this.ai.uid * 1.7));
         gx = q.x; gz = q.z;
       }
-      this.steerTo(gx, gz, w.speed ?? 0.55, 10);
-      if (Math.hypot(w.x - st.x, w.z - st.z) < 14) this.routeI++;
+      this.steerTo(gx, gz, w.speed ?? 0.55, go.through ? 0 : 10, !!go.through);
+      this.unstick();
+      if (Math.hypot(w.x - st.x, w.z - st.z) < 14 || Math.hypot(go.goal.x - st.x, go.goal.z - st.z) < 10) this.routeI++; // (or as near as it can stand)
     } else { this.input.throttle = 0; this.input.steer = 0; this.input.brake = true; }
   }
 
@@ -851,7 +973,7 @@ export class Unit {
       if (this.burstLeft > 0) {
         this.burstT -= dt;
         if (this.burstT <= 0) { this.burstT = 1 / AMMO[arms.main].rof; this.burstLeft--; this.game.fireGun(this, arms.main); }
-        if (this.burstLeft === 0) this.reload = arms.reload;
+        if (this.burstLeft === 0) { this.reload = arms.reload; if (this.side === 'red') this.ai.shots = (this.ai.shots || 0) + 1; }
       } else if (this.reload <= 0) this.burstLeft = arms.burst;
       return;
     }
