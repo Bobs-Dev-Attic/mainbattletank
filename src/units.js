@@ -18,6 +18,7 @@ import { play } from './audio.js';
 import { moraleSlack } from './climate.js';
 import { knownThreats, pickPosition, fireShare, flankPosition } from './tactics.js';
 import { angledHeading, needsTurn, boundingPhase, weaveOffset, weavePoint, defilade } from './redtactics.js';
+import { aimSlack, gunError, correct } from './marksman.js';
 import { standoff, laidOn, breakHeading, openRange, nextFiringSpot, dwellFor, shouldDismount, aheadOfTanks, atgmFor, missileShot } from './vehtactics.js';
 
 let unitSerial = 0; // (each unit's number: which half of its group it bounds with, which way it angles)
@@ -994,8 +995,17 @@ export class Unit {
     this.ai.errT -= dt;
     if (this.ai.errT <= 0) {
       this.ai.errT = 0.8 + Math.random();
-      const skill = this.side === 'blue' ? 0.75 * moraleSlack(this.game.morale ?? 0.75) : 0.8;
-      const e = skill * (0.0012 + sol.d * 0.0000009 + Math.abs(this.st.speed) * 0.0004 + (isSoldier ? 0.002 : 0));
+      let e;
+      if (this.side === 'red') {
+        // the enemy (marksman.js): worse at range, against a mover, on lower difficulty; and his
+        // first round at a target the worst, each after it laid closer
+        if (this.ai.corrFor !== t) { this.ai.corrFor = t; this.ai.corr = 1; }
+        const cross = isSoldier ? 0 : Math.abs(t.st.speed || 0) * Math.abs(Math.sin((t.st.heading || 0) - sol.yaw));
+        e = gunError(sol.d, this.st.speed, cross, isSoldier, 0.8, aimSlack(this.game.difficulty), this.ai.corr);
+      } else {
+        const skill = 0.75 * moraleSlack(this.game.morale ?? 0.75);
+        e = skill * (0.0012 + sol.d * 0.0000009 + Math.abs(this.st.speed) * 0.0004 + (isSoldier ? 0.002 : 0));
+      }
       this.ai.err.y = (Math.random() - 0.5) * 2 * e; this.ai.err.p = (Math.random() - 0.5) * 2 * e * 0.7;
     }
     this.st.aimYaw = sol.yaw + this.ai.err.y;
@@ -1019,13 +1029,14 @@ export class Unit {
       if (this.burstLeft > 0) {
         this.burstT -= dt;
         if (this.burstT <= 0) { this.burstT = 1 / AMMO[arms.main].rof; this.burstLeft--; this.game.fireGun(this, arms.main); }
-        if (this.burstLeft === 0) { this.reload = arms.reload; if (this.side === 'red') this.ai.shots = (this.ai.shots || 0) + 1; }
+        if (this.burstLeft === 0) { this.reload = arms.reload; if (this.side === 'red') { this.ai.shots = (this.ai.shots || 0) + 1; this.ai.corr = correct(this.ai.corr); this.ai.errT = 0; } }
       } else if (this.reload <= 0) this.burstLeft = arms.burst;
       return;
     }
     if (this.reload <= 0) {
       this.game.fireGun(this, key);
       this.ai.shots = (this.ai.shots || 0) + 1;
+      if (this.side === 'red') { this.ai.corr = correct(this.ai.corr); this.ai.errT = 0; } // (he saw where it went)
       this.reload = arms.reload * (0.9 + Math.random() * 0.3) * (this.side === 'blue' ? moraleSlack(this.game.morale ?? 0.75) : 1);
       this.ai.fireDelay = 0.5;
     }

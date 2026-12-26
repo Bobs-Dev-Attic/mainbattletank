@@ -11,6 +11,7 @@ import { segSeg } from './infantry.js';
 import { hitBuildingSeg } from './world.js';
 import { crackReach, crackAmount } from './gunfire.js';
 import { steer } from './vehtactics.js';
+import { aimSlack } from './marksman.js';
 
 const tracerColors = {};
 const tcol = (h) => (tracerColors[h] ||= new THREE.Color(h));
@@ -87,7 +88,7 @@ export class Combat {
     if (G.lost) { r.v.y -= 2.5 * dt; return; }
     // on the line to the target: its middle (a Sagger, flown by hand, wanders about it)
     const d = Math.hypot(T.st.x - r.p.x, T.st.z - r.p.z);
-    const wob = r.key === 'at3' ? Math.min(1.6, d / 500) : 0.3;
+    const wob = (r.key === 'at3' ? Math.min(1.6, d / 500) : 0.3) * aimSlack(g.difficulty); // (the gunner's hand: marksman.js)
     const aim = { x: T.st.x + Math.sin(r.age * 2.1) * wob, y: T.st.y + 1.2 + Math.sin(r.age * 2.9 + 1) * wob * 0.5, z: T.st.z + Math.cos(r.age * 1.7) * wob };
     const v = steer(r.v, r.p, aim, a.guided * (d < 120 ? 2 : 1), dt);
     r.v.x = v.x; r.v.y = v.y; r.v.z = v.z;

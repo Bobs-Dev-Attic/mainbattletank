@@ -9,6 +9,7 @@ import * as THREE from 'three';
 import { groundHeight, lineOfSight } from './terrain.js';
 import { AMMO } from './ballistics.js';
 import { play } from './audio.js';
+import { aimSlack } from './marksman.js';
 import { chooseTactic, battlePosition, diveStart, wheelSlot, pairUp } from './helitactics.js';
 
 const SPEC = { name: 'Mi-24 Hind', width: 3.6, length: 17, height: 4.4, armor: { front: 0.03, side: 0.03, rear: 0.03, top: 0.03 }, hp: 260 };
@@ -274,7 +275,7 @@ export class Hind {
 
   shoot(t, key, spread) {
     const g = this.game, { p, dir } = this.aim(t, key);
-    g.combat.fire(this, key, p, dir, spread);
+    g.combat.fire(this, key, p, dir, spread * aimSlack(g.difficulty)); // (marksman.js)
     g.effects.smallFlash(p, dir);
   }
 

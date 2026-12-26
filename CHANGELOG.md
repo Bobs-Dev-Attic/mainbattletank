@@ -1,5 +1,20 @@
 # Changelog
 
+## 0.148.0
+**The enemy's aim now depends on the difficulty, and it's worse on Normal.** Until now the
+difficulty only changed how much damage you take and how fast your loader works. The enemy's
+gunners were as sharp on Normal as on Hard: a tank of theirs inside a kilometre hit with nearly
+every first round, and leading a moving tank was no trouble for them.
+- **Difficulty sets their aim.** Hard keeps the old aim. Normal misses a good deal more, Easy
+  more still, Veteran less. It covers their tank and cannon gunners, RPGs, rifles, the Hinds'
+  rockets and missiles, and how steadily the BMPs' missiles are flown.
+- **First round, then the next one closer.** A gunner's first round at you is his worst. He
+  watches where it goes and lays the next one closer, so the longer you sit in one gunner's
+  sight, the surer he gets. On Normal at a kilometre, his first round hits about two times in
+  five, his third nearly always. Move, or kill him first.
+- **Moving targets are harder to hit.** The enemy's lead on a tank crossing his sight is now a
+  guess, so driving across his line of fire makes you much harder to hit, on any difficulty.
+
 ## 0.147.0
 **BMPs fire guided anti-tank missiles.** Like the real ones, the enemy's fighting vehicles now
 carry four wire-guided missiles: the BMP-2's AT-5 Spandrel in Afghanistan, the BMP-1's AT-3 Sagger
