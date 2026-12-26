@@ -76,6 +76,7 @@ import { Flyover } from './flyover.js';
 import { Hud } from './hud.js';
 import { MISSIONS, squadOf } from './missions.js';
 import { dismountSquad } from './vehtactics.js';
+import { aimSlack } from './marksman.js';
 import { AMMO, superElevation, flightTime, armourDamage } from './ballistics.js';
 import { groundHeight } from './terrain.js';
 import { killKind, killFx, wreckFx } from './wrecks.js';
@@ -1393,7 +1394,7 @@ export class Game {
     const pitch = Math.atan2(ty - p.y, d) + superElevation(AMMO.rpg, d) * 0.9;
     const yaw = Math.atan2(tx - s.x, tz - s.z);
     const dir = new THREE.Vector3(Math.sin(yaw) * Math.cos(pitch), Math.sin(pitch), Math.cos(yaw) * Math.cos(pitch));
-    this.combat.fire({ side: s.side, st: null }, 'rpg', p, dir, 0.012);
+    this.combat.fire({ side: s.side, st: null }, 'rpg', p, dir, 0.012 * (s.side === 'red' ? aimSlack(this.difficulty) : 1));
     if (s.side === 'red') this.callContact('rpg', s.x, s.z);
     this.effects.smallFlash(p, dir);
     for (let i = 0; i < 6; i++) this.effects.dust(s.x - dir.x * 2, s.y, s.z - dir.z * 2, -dir.x * 4, -dir.z * 4, 0.7);
@@ -1402,6 +1403,7 @@ export class Game {
 
   /** A rifle's shot, or (mg) one of a machine gun's burst: every fourth a tracer. */
   fireRifle(s, t, spread = 0.01, mg = false) {
+    if (s.side === 'red') spread *= Math.sqrt(aimSlack(this.difficulty)); // (marksman.js; a man's aim is more his own)
     const p = new THREE.Vector3(s.ex + Math.sin(s.heading) * 0.6, s.ey - 0.1, s.ez + Math.cos(s.heading) * 0.6);
     const dir = new THREE.Vector3(t.st.x - p.x, t.st.y + 1.5 - p.y, t.st.z - p.z).normalize();
     const tracer = mg && (s.burst % 4 === 0);
