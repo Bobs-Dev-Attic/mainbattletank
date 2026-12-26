@@ -136,3 +136,36 @@ export function rangeGuessSd(d, slack, corr = 1) {
 export function ifvLaySd(own, slack, corr = 1) {
   return slack * corr * 0.0008 + Math.min(15, Math.abs(own)) * 0.0006 * Math.sqrt(slack);
 }
+
+// ---------------------------------------------------------------------------------------------
+// An enemy tank's main gun (the T-72's 125 mm: units.js tankGun). An autoloader's carousel of 22
+// rounds, armour-piercing darts and high explosive, loaded in some 7 to 9 s, a few seconds more
+// when it has to turn the carousel round to the other kind; once that's empty, the rest from the
+// hull racks by hand, slowly. The round in the breech is the one fired, whatever the target. The
+// sight has a laser rangefinder, so the range is near enough; the error is in the lay, worse on
+// the move and at night (an infrared sight), and in the lead on a crossing target, which the
+// gunner puts on by eye from the reticle. His first round at a target is his worst; he sees
+// where it went and lays the next closer. Finding a target and getting a first round off takes
+// a T-72 crew longer than ours.
+
+export const TANK_GUN = {
+  carousel: { ap: 14, he: 8 }, racks: { ap: 10, he: 8 },
+  load: [6.5, 9], turn: [0, 4], byHand: [20, 30],
+  spread: { ap: 0.0003, he: 0.0008 }, key: { ap: 'e125', he: 'e125he' },
+};
+
+/** The standard deviation (rad, each way) of a T-72 gunner's lay on the target. */
+export function tankLaySd(d, own, slack, corr = 1) {
+  return slack * corr * (0.0006 + d * 0.0000002) + Math.min(15, Math.abs(own)) * 0.0004 * Math.sqrt(slack);
+}
+
+/** The standard deviation (rad) of his lead on a target crossing at cross m/s, for a round of
+ *  muzzle velocity v0: he puts it on by eye, some 30% off either way. */
+export function tankLeadSd(cross, v0, slack) {
+  return 0.3 * Math.min(20, Math.abs(cross)) / v0 * Math.sqrt(slack);
+}
+
+/** How long a T-72 crew takes from finding a target to its first round (s). */
+export function acquireTime(slack, r = Math.random()) {
+  return (4 + r * 4) * Math.sqrt(slack);
+}

@@ -1,5 +1,21 @@
 # Changelog
 
+## 0.153.0
+**The enemy's T-72s now fight with a T-72's gun.** Until now they loaded in a fixed time, with an
+endless supply of whatever round suited the target, and fired soon after spotting you.
+- **The autoloader and what it carries.** A 22-round carousel of armour-piercing darts and high
+  explosive, loaded in 7 to 9 seconds. It takes a few seconds more when the carousel has to turn
+  round to the other kind. The round in the breech is the one fired, so a T-72 loaded with HE for
+  a truck fires HE at you if you turn up first. Once the carousel is empty, the crew loads from
+  the hull racks by hand, at 20 to 30 seconds a round.
+- **Slower to fire first.** A T-72 crew takes 5 to 10 seconds from spotting you to its first
+  round on Normal, a little less on Hard and Veteran. That's longer than your crew needs.
+- **A laser rangefinder, but a lead by eye.** Its gunner gets the range right, but on a tank
+  crossing his sight he guesses the lead from his reticle, so a crossing tank is much harder to
+  hit. That's worse with the slower HE round. His lay is good halted, poor on the move, and worse
+  at night through his infrared sight. His first round at you is his worst, and he lays each
+  after it closer.
+
 ## 0.152.0
 **The BMPs' 30 mm cannons now work like the real BMP-2's.** They used to fire one kind of round
 in fixed five-round bursts, aimed as precisely as a tank's gun with its laser rangefinder.
