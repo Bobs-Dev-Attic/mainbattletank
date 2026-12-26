@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.151.1
+**The Hind's chin gun has its real sound.** Five recordings of the Gatling's ripping buzz replace
+the synthesized placeholder, one picked at random for each burst. Each one is cut, with a quick
+fade, when the burst ends, so a short burst sounds short. Every sound in the game now has a
+recording.
+
 ## 0.151.0
 **The technicals' guns now fire the way a man in a pickup's bed fires them.** They used to put
 nearly every round of a 12-round burst on target, every couple of seconds, without end.

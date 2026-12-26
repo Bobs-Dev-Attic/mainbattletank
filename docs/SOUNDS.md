@@ -1248,7 +1248,7 @@ is still what plays for the old use, but the new weapon only sounds like it unti
 | `missile_warning` | 0.25.0 | nothing | ✅ recorded |
 | `hind_crash` | 0.25.0 | `explosion_big` | ✅ recorded |
 | `hind_rockets` | 0.25.0 | `rpg_launch` | ✅ recorded |
-| `hind_gun` | 0.150.0 | nothing | needs a recording |
+| `hind_gun` | 0.150.0 | nothing | ✅ recorded |
 | `hind_rotor` | 0.25.0 | `heli_rotor` | ✅ recorded |
 | `vo_pass_more` | 0.24.0 | nothing (silent, the words show on screen) | ✅ recorded |
 | `vo_pass_contact` | 0.24.0 | nothing (silent, the words show on screen) | ✅ recorded |
@@ -1456,7 +1456,7 @@ is still what plays for the old use, but the new weapon only sounds like it unti
 | `vo_pass_contact` | voice | 3 s | ✅ vo_pass_contact_01.mp3, vo_pass_contact_02.mp3, vo_pass_contact_03.mp3, vo_pass_contact_04.mp3, vo_pass_contact_05.mp3 | male soldier on military radio, urgent: "Column in the pass! Hold the choke point!", radio filter |
 | `vo_pass_more` | voice | 2.5 s | ✅ vo_pass_more_01.mp3, vo_pass_more_02.mp3, vo_pass_more_03.mp3, vo_pass_more_04.mp3, vo_pass_more_05.mp3 | male soldier on military radio, urgent: "More vehicles behind them, coming up the pass!", radio filter |
 | `hind_rotor` | one-shot | 4 s | ✅ hind_rotor_01.mp3, hind_rotor_02.mp3, hind_rotor_03.mp3, hind_rotor_04.mp3, hind_rotor_05.mp3 | Soviet Mi-24 Hind attack helicopter flying low past, heavy slow rotor blade thump and a whining turbine, closer and louder than a distant Apache, outdoors |
-| `hind_gun` | one-shot | 0.6 s | placeholder | a four-barrel 12.7 mm Gatling machine gun in a helicopter's chin turret firing a burst a few hundred metres away, a fast ripping mechanical buzz, outdoors |
+| `hind_gun` | one-shot | 1.7 s | ✅ hind_gun_01.mp3, hind_gun_02.mp3, hind_gun_03.mp3, hind_gun_04.mp3, hind_gun_05.mp3 | a four-barrel 12.7 mm Gatling machine gun in a helicopter's chin turret firing a burst a few hundred metres away, a fast ripping mechanical buzz, outdoors |
 | `hind_rockets` | one-shot | 3 s | ✅ hind_rockets_01.mp3, hind_rockets_02.mp3, hind_rockets_03.mp3, hind_rockets_04.mp3, hind_rockets_05.mp3 | S-8 rocket pod on a helicopter firing a salvo of twenty unguided rockets, a ripping rolling whoosh of rocket motors, outdoors, close then fading |
 | `hind_crash` | one-shot | 6 s | ✅ hind_crash_01.mp3, hind_crash_02.mp3, hind_crash_03.mp3, hind_crash_04.mp3, hind_crash_05.mp3 | a helicopter hit and crashing: a whining engine and failing rotor, then the tearing crash of the rotor blades striking the ground, a heavy impact and a burst of fire, debris scattering, outdoors, close |
 | `missile_warning` | one-shot | 2 s | ✅ missile_warning_01.mp3, missile_warning_02.mp3, missile_warning_03.mp3, missile_warning_04.mp3, missile_warning_05.mp3 | tank missile launch warning alarm, a rapid urgent electronic beeping, intercom, short |

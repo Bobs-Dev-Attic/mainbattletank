@@ -399,7 +399,7 @@ export class Hind {
 
   gunWork(dt) {
     const g = this.game, st = this.st;
-    const G = this.gun ||= { yaw: 0, el: -0.1, ammo: 1470, burst: 0, wait: 1 + rnd() * 2, jam: 0, pickT: 0, t: null, sndT: 0 };
+    const G = this.gun ||= { yaw: 0, el: -0.1, ammo: 1470, burst: 0, wait: 1 + rnd() * 2, jam: 0, pickT: 0, t: null };
     G.wait -= dt; G.jam = Math.max(0, G.jam - dt);
     if ((G.pickT -= dt) <= 0) { G.pickT = 0.6; if (G.burst <= 0) G.t = this.gunTarget(); }
     const T = G.t && G.t.alive ? G.t : null;
@@ -421,11 +421,11 @@ export class Hind {
       if (G.for !== T) { G.for = T; G.corr = 1; }
       const sd = gunAimSd(d, st.speed, aimSlack(g.difficulty), G.corr);
       G.err = { yaw: gauss() * sd, el: gauss() * sd * 0.8 };
-      G.burst = 0.5 + rnd(); G.age = 0; G.shotT = 0; G.sndT = 0;
+      G.burst = 0.5 + rnd(); G.age = 0; G.shotT = 0;
+      play('hind_gun', { at: this.muzzle(), ref: 90, vol: 0.9, dur: G.burst + 0.06 }); // (the recording cut to the burst)
       if (T.side === 'blue' && T.st && T.kind) g.callContact?.('hind', st.x, st.z);
     }
-    G.burst -= dt; G.age += dt; G.shotT -= dt; G.sndT -= dt;
-    if (G.sndT <= 0) { G.sndT = 0.55; play('hind_gun', { at: this.muzzle(), ref: 90, vol: 0.9 }); }
+    G.burst -= dt; G.age += dt; G.shotT -= dt;
     while (G.shotT <= 0 && G.ammo > 0) {
       G.shotT += 1 / AMMO.yakb.rof; G.ammo -= 4;
       // where the barrels point (the turret lags a fast mover), off by what's left of the error
