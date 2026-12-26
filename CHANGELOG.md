@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.154.1
+**Riflemen and machine gunners no longer shoot through houses.** Like the RPG gunners before the
+last update, soldiers on foot could pick a target behind a building and empty their magazines
+into the wall in front of them.
+- Soldiers on both sides now pick only targets with no house or brick wall in the way.
+- If a target moves behind a building, a soldier stops shooting at it and looks for another.
+- A man crouched behind a low wall still counts as having a view over it, because he comes up
+  over it to fire. A man at a window or on a roof still fires out of his own building.
+
 ## 0.154.0
 **Enemy RPG gunners now fight like real RPG-7 gunners.** Until now they aimed at where a vehicle
 was rather than where it was going, so they almost never hit anything moving, and their rockets
