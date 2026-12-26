@@ -1,5 +1,26 @@
 # Changelog
 
+## 0.154.0
+**Enemy RPG gunners now fight like real RPG-7 gunners.** Until now they aimed at where a vehicle
+was rather than where it was going, so they almost never hit anything moving, and their rockets
+flew wild and never ran out.
+- **The rocket.** It leaves the launcher slowly, then its motor kicks in a few metres out and drives
+  it to nearly 300 m/s: 300 m takes about 1.2 seconds. A rocket that misses blows itself up in the
+  air some 900 m out.
+- **Aim by eye.** The gunner guesses the range with his sight's scale, so he's off by tens of
+  metres at 300 m. He leads a moving vehicle by eye, often half too much or too little, so a tank
+  on the move at 300 m is hard for him to hit. His hold is shakier under fire, when wounded, and
+  at night. On Normal he hits a tank standing broadside about two shots in three at 150 m and
+  about half the time at 300 m.
+- **Wind.** The rocket's fins turn it into a crosswind. A gunner allows for some of that, but in a
+  strong wind his rockets still go astray.
+- **A few rockets each.** A gunner carries two to four. Each reload takes 6 to 9 seconds, and he
+  lays the launcher down when he runs out. A man who picks up a dead gunner's launcher gets
+  whatever rockets he had left.
+- **No more rockets into walls.** Gunners no longer fire through houses and walls at a tank they
+  can't hit. A gunner with a building in the way holds his fire and looks for a clear spot close
+  by, or keeps moving round with his squad.
+
 ## 0.153.0
 **The enemy's T-72s now fight with a T-72's gun.** Until now they loaded in a fixed time, with an
 endless supply of whatever round suited the target, and fired soon after spotting you.

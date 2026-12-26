@@ -169,3 +169,43 @@ export function tankLeadSd(cross, v0, slack) {
 export function acquireTime(slack, r = Math.random()) {
   return (4 + r * 4) * Math.sqrt(slack);
 }
+
+// ---------------------------------------------------------------------------------------------
+// An RPG-7 gunner (game.js fireRpg). He guesses the range with his sight's stadia scale, sets the
+// sight for it, and leads a moving vehicle by eye from the lead marks, for a rocket that takes
+// over a second to go 300 m; the rocket's fins turn it INTO a crosswind as its motor burns, which
+// he allows for if he thinks of it. His hold wavers with the launcher on his shoulder, more under
+// fire or wounded. He carries a few rockets; when they are gone he lays the launcher down.
+
+export const RPG = { load: [2, 4], reload: [6, 9], lay: 0.0042, stadia: 0.12, lead: 0.5, windTurn: 0.0012, windKnow: 0.5, spread: 0.0006 };
+
+/** The sd (rad, each way) of his hold, by difficulty (slack), suppression and a wound. */
+export function rpgLaySd(slack, supp = 0, wounded = false) {
+  return slack * RPG.lay * (1 + 0.35 * Math.min(3, supp || 0)) * (wounded ? 1.6 : 1);
+}
+
+/** His guess at a range d by the stadia scale (normal draw z). */
+export function rpgRangeGuess(d, slack, z) {
+  return Math.max(30, d * (1 + z * RPG.stadia * Math.sqrt(slack)));
+}
+
+/** The factor on the true lead he gives (normal draw z): near one on average, half off. */
+export function rpgLeadFactor(slack, z) {
+  return Math.max(0, 1 + z * RPG.lead * Math.sqrt(slack));
+}
+
+/** The yaw (rad, +: towards the right of the line of fire) the rocket turns by in a crosswind of
+ *  cross m/s blowing towards the right, less what the gunner allows for (know: 0 none, 1 all). */
+export function rpgWindYaw(cross, know = 0) {
+  return -RPG.windTurn * cross * (1 - know);
+}
+
+/** How many rockets an RPG gunner carries, the one in the launcher counted. */
+export function rpgLoad(r = Math.random()) {
+  return RPG.load[0] + Math.floor(r * (RPG.load[1] - RPG.load[0] + 1));
+}
+
+/** A standard normal draw. */
+export function gaussN() {
+  return Math.sqrt(-2 * Math.log(1 - Math.random())) * Math.cos(2 * Math.PI * Math.random());
+}

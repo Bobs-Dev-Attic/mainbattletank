@@ -135,8 +135,9 @@ export class FootTactics {
       q.wave = 1 - (q.wave || 0);
       move.forEach((s, i) => {
         const far = Math.hypot(goal.x - s.x, goal.z - s.z) > (goal.r || 25);
-        // an RPG gunner out of range keeps closing whatever; the others go by pairs, in turn
-        const outOfRange = s.rpg && isVehicle(s.target) && Math.hypot(s.target.st.x - s.x, s.target.st.z - s.z) > 360;
+        // an RPG gunner out of range, or with a house in his rocket's way, keeps closing whatever;
+        // the others go by pairs, in turn
+        const outOfRange = s.rpg && isVehicle(s.target) && (Math.hypot(s.target.st.x - s.x, s.target.st.z - s.z) > 360 || (s.masked || 0) > 0);
         if (far && (i % 2 === q.wave || outOfRange) && s.supp < 4.5 && ['incover', 'engage', 'prone', 'idle'].includes(s.mode)) {
           const p = boundStep(s, goal, BOUND.len[0] + rnd() * (BOUND.len[1] - BOUND.len[0]));
           s.order = { kind: 'bound', x: p.x + (rnd() - 0.5) * 8, z: p.z + (rnd() - 0.5) * 8 };
