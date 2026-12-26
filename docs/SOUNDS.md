@@ -4,7 +4,7 @@ Every sound in the game is synthesized as a placeholder until a recording replac
 one, put a file named after its id in `public/sfx/`: `main_gun.mp3` (or `.ogg`, `.wav`, `.flac`,
 `.m4a`). For variety, give several takes as `main_gun_01.mp3`, `main_gun_02.mp3`…: each time the
 sound plays, one is picked at random. Rebuild (or restart `npm run dev`) and the game uses them;
-the menu says how many of the 1447 sounds are recordings.
+the menu says how many of the 1448 sounds are recordings.
 
 Making them in ComfyUI: the prompts below are starting points for a text-to-audio model (Stable
 Audio Open, for instance). Tips:
@@ -1248,6 +1248,7 @@ is still what plays for the old use, but the new weapon only sounds like it unti
 | `missile_warning` | 0.25.0 | nothing | ✅ recorded |
 | `hind_crash` | 0.25.0 | `explosion_big` | ✅ recorded |
 | `hind_rockets` | 0.25.0 | `rpg_launch` | ✅ recorded |
+| `hind_gun` | 0.150.0 | nothing | needs a recording |
 | `hind_rotor` | 0.25.0 | `heli_rotor` | ✅ recorded |
 | `vo_pass_more` | 0.24.0 | nothing (silent, the words show on screen) | ✅ recorded |
 | `vo_pass_contact` | 0.24.0 | nothing (silent, the words show on screen) | ✅ recorded |
@@ -1455,6 +1456,7 @@ is still what plays for the old use, but the new weapon only sounds like it unti
 | `vo_pass_contact` | voice | 3 s | ✅ vo_pass_contact_01.mp3, vo_pass_contact_02.mp3, vo_pass_contact_03.mp3, vo_pass_contact_04.mp3, vo_pass_contact_05.mp3 | male soldier on military radio, urgent: "Column in the pass! Hold the choke point!", radio filter |
 | `vo_pass_more` | voice | 2.5 s | ✅ vo_pass_more_01.mp3, vo_pass_more_02.mp3, vo_pass_more_03.mp3, vo_pass_more_04.mp3, vo_pass_more_05.mp3 | male soldier on military radio, urgent: "More vehicles behind them, coming up the pass!", radio filter |
 | `hind_rotor` | one-shot | 4 s | ✅ hind_rotor_01.mp3, hind_rotor_02.mp3, hind_rotor_03.mp3, hind_rotor_04.mp3, hind_rotor_05.mp3 | Soviet Mi-24 Hind attack helicopter flying low past, heavy slow rotor blade thump and a whining turbine, closer and louder than a distant Apache, outdoors |
+| `hind_gun` | one-shot | 0.6 s | placeholder | a four-barrel 12.7 mm Gatling machine gun in a helicopter's chin turret firing a burst a few hundred metres away, a fast ripping mechanical buzz, outdoors |
 | `hind_rockets` | one-shot | 3 s | ✅ hind_rockets_01.mp3, hind_rockets_02.mp3, hind_rockets_03.mp3, hind_rockets_04.mp3, hind_rockets_05.mp3 | S-8 rocket pod on a helicopter firing a salvo of twenty unguided rockets, a ripping rolling whoosh of rocket motors, outdoors, close then fading |
 | `hind_crash` | one-shot | 6 s | ✅ hind_crash_01.mp3, hind_crash_02.mp3, hind_crash_03.mp3, hind_crash_04.mp3, hind_crash_05.mp3 | a helicopter hit and crashing: a whining engine and failing rotor, then the tearing crash of the rotor blades striking the ground, a heavy impact and a burst of fire, debris scattering, outdoors, close |
 | `missile_warning` | one-shot | 2 s | ✅ missile_warning_01.mp3, missile_warning_02.mp3, missile_warning_03.mp3, missile_warning_04.mp3, missile_warning_05.mp3 | tank missile launch warning alarm, a rapid urgent electronic beeping, intercom, short |
@@ -2716,7 +2718,7 @@ is still what plays for the old use, but the new weapon only sounds like it unti
 | `vo_brief_sp_dustoff_s5` | voice | 4.5 s | ✅ vo_brief_sp_dustoff_s5_01.mp3, vo_brief_sp_dustoff_s5_02.mp3, vo_brief_sp_dustoff_s5_03.mp3 | male narrator, a seasoned US Army officer giving a mission briefing over pictures of the ground, calm, low and measured, serious, documentary style: "At least two of the wounded must be flown out.", a quiet room |
 | `vo_brief_ua_belt_when` | voice | 2 s | ✅ vo_brief_ua_belt_when_01.mp3, vo_brief_ua_belt_when_02.mp3, vo_brief_ua_belt_when_03.mp3 | male narrator, a seasoned US Army officer giving a mission briefing over pictures of the ground, calm, low and measured, serious, documentary style, setting the scene, slowly: "Southern Ukraine, summer 2023.", a quiet room |
 | `vo_brief_ua_belt_s1` | voice | 3.5 s | ✅ vo_brief_ua_belt_s1_01.mp3, vo_brief_ua_belt_s1_02.mp3, vo_brief_ua_belt_s1_03.mp3 | male narrator, a seasoned US Army officer giving a mission briefing over pictures of the ground, calm, low and measured, serious, documentary style: "Your Ukrainian Abrams platoon leads the assault.", a quiet room |
-| `vo_brief_ua_belt_s2` | voice | 8.5 s | ✅ vo_brief_ua_belt_s2_01.mp3, vo_brief_ua_belt_s2_02.mp3, vo_brief_ua_belt_s2_03.mp3 | male narrator, a seasoned US Army officer giving a mission briefing over pictures of the ground, calm, low and measured, serious, documentary style: "The engineers have cleared one lane up the road through the mine belt, and the fields either side are sown thick.", a quiet room |
+| `vo_brief_ua_belt_s2` | voice | 8.5 s | ✅ vo_brief_ua_belt_s2_01.mp3, vo_brief_ua_belt_s2_02.mp3 | male narrator, a seasoned US Army officer giving a mission briefing over pictures of the ground, calm, low and measured, serious, documentary style: "The engineers have cleared one lane up the road through the mine belt, and the fields either side are sown thick.", a quiet room |
 | `vo_brief_ua_belt_s3` | voice | 8.5 s | ✅ vo_brief_ua_belt_s3_01.mp3, vo_brief_ua_belt_s3_02.mp3, vo_brief_ua_belt_s3_03.mp3 | male narrator, a seasoned US Army officer giving a mission briefing over pictures of the ground, calm, low and measured, serious, documentary style: "Stay in the lane, break the strongpoint at the crossroads, then take the village and hold it against the counterattack.", a quiet room |
 | `vo_brief_ua_treeline_when` | voice | 2 s | ✅ vo_brief_ua_treeline_when_01.mp3, vo_brief_ua_treeline_when_02.mp3, vo_brief_ua_treeline_when_03.mp3 | male narrator, a seasoned US Army officer giving a mission briefing over pictures of the ground, calm, low and measured, serious, documentary style, setting the scene, slowly: "Eastern Ukraine, winter 2024.", a quiet room |
 | `vo_brief_ua_treeline_s1` | voice | 10 s | ✅ vo_brief_ua_treeline_s1_01.mp3, vo_brief_ua_treeline_s1_02.mp3, vo_brief_ua_treeline_s1_03.mp3 | male narrator, a seasoned US Army officer giving a mission briefing over pictures of the ground, calm, low and measured, serious, documentary style: "The village at the edge of the forest is the last before the town, and the few people left in it would not leave.", a quiet room |

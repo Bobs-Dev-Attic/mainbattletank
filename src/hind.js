@@ -9,7 +9,7 @@ import * as THREE from 'three';
 import { groundHeight, lineOfSight } from './terrain.js';
 import { AMMO, stepRound } from './ballistics.js';
 import { play } from './audio.js';
-import { aimSlack, correct, salvoAim, rocketWalk, ROCKET_SPREAD } from './marksman.js';
+import { aimSlack, correct, salvoAim, rocketWalk, ROCKET_SPREAD, GUN_SPREAD, gunAimSd, walkIn } from './marksman.js';
 import { chooseTactic, battlePosition, diveStart, wheelSlot, pairUp } from './helitactics.js';
 
 const SPEC = { name: 'Mi-24 Hind', width: 3.6, length: 17, height: 4.4, armor: { front: 0.03, side: 0.03, rear: 0.03, top: 0.03 }, hp: 260 };
@@ -106,6 +106,7 @@ export class Hind {
     this.hpLast = this.hp;
     const T = this.target && this.target.alive ? this.target : null, P = g.player.alive ? g.player.st : null;
     if (this.holdFire || (!T && !P)) { this.hover(dt); return; }
+    this.gunWork(dt); // (the gunner works his gun on his own, whatever the pilot's doing)
     const goal = T ? T.st : P; // with nothing found yet, make for where our tank is
     const dx = goal.x - st.x, dz = goal.z - st.z, d = Math.hypot(dx, dz) || 1, toward = Math.atan2(dx, dz);
     if (!this.tactic) { pairUp(g.hinds); this.plan(goal); }
@@ -366,14 +367,78 @@ export class Hind {
       play('atgm_launch', { at: this.muzzle(), ref: 100 });
       if (t === g.player) { g.report('MISSILE LAUNCH! MISSILE LAUNCH! BREAK!', 'vo_hind_missile'); play('missile_warning', { vol: 0.8 }); }
     }
-    if (this.burst > 0) {
-      this.burstT -= dt;
-      if (this.burstT <= 0) {
-        this.burstT = 1 / AMMO.e127.rof; this.burst--;
-        this.shoot(t, 'e127', 0.014);
-        if (this.burst % 3 === 0) play('enemy_mg', { at: this.muzzle(), ref: 80, vol: 0.8 });
-      }
-    } else if (w.gun && this.gunT <= 0 && d < 1100) { this.burst = 10 + Math.floor(rnd() * 8); this.gunT = 3 + rnd() * 2; }
+  }
+
+  // ---------------------------------------------------------------------------------------------
+  // The chin gun: a YakB-12.7 Gatling in a turret under the nose, 60° either side and 20° up to
+  // 40° down, the gunner slewing it after what he's chosen: men in the open, then light vehicles,
+  // then (closer in, to make them button up) tanks. Short bursts, as the gun was known to jam if
+  // held on; 1,470 rounds; and now and then it does jam, and stays jammed a while.
+
+  /** What the gunner would shoot at: the nearest worth it in his gun's arc and in sight. */
+  gunTarget() {
+    const g = this.game, st = this.st, slack = 1.05;
+    let best = null, bs = Infinity;
+    const consider = (u, y, w, max) => {
+      const d = Math.hypot(u.st.x - st.x, u.st.z - st.z);
+      if (d > max || d < 60 || d * w >= bs) return;
+      if (Math.abs(wrap(Math.atan2(u.st.x - st.x, u.st.z - st.z) - st.heading)) > slack) return;
+      const el = Math.atan2(u.st.y + y - (st.y - 1.2), d);
+      if (el < -0.7 || el > 0.35) return;
+      if (!lineOfSight(st.x, st.y - 1.2, st.z, u.st.x, u.st.y + y, u.st.z)) return;
+      best = u; bs = d * w;
+    };
+    for (const s of g.soldiers) if (s.alive && s.side === 'blue' && !s.inside) consider(s, 1, 0.6, 1300);
+    for (const u of g.units) {
+      if (!u.alive || u.side !== 'blue') continue;
+      const tank = u.kind === 'abrams';
+      consider(u, 1.5, tank ? 1.6 : 0.8, tank ? 850 : 1300);
+    }
+    return best;
+  }
+
+  gunWork(dt) {
+    const g = this.game, st = this.st;
+    const G = this.gun ||= { yaw: 0, el: -0.1, ammo: 1470, burst: 0, wait: 1 + rnd() * 2, jam: 0, pickT: 0, t: null, sndT: 0 };
+    G.wait -= dt; G.jam = Math.max(0, G.jam - dt);
+    if ((G.pickT -= dt) <= 0) { G.pickT = 0.6; if (G.burst <= 0) G.t = this.gunTarget(); }
+    const T = G.t && G.t.alive ? G.t : null;
+    // slew after the sight's solution (lead and drop), as fast as the turret goes
+    let wantYaw = 0, wantEl = -0.1;
+    if (T) {
+      const { dir } = this.aim(T, 'yakb');
+      wantYaw = Math.max(-1.05, Math.min(1.05, wrap(Math.atan2(dir.x, dir.z) - st.heading)));
+      wantEl = Math.max(-0.7, Math.min(0.35, Math.asin(dir.y)));
+    }
+    G.yaw += Math.max(-1.4 * dt, Math.min(1.4 * dt, wantYaw - G.yaw));
+    G.el += Math.max(-1 * dt, Math.min(1 * dt, wantEl - G.el));
+    const P = this.model.gun; if (P) { P.rotation.y = G.yaw; P.children[0].rotation.x = -G.el; }
+    if (!T || G.ammo <= 0) { G.burst = 0; return; }
+    const d = Math.hypot(T.st.x - st.x, T.st.z - st.z);
+    if (G.burst <= 0) {
+      // laid on and ready: a burst of half a second to a second and a half
+      if (G.wait > 0 || G.jam > 0 || Math.abs(wantYaw - G.yaw) > 0.03 || Math.abs(wantEl - G.el) > 0.03) return;
+      if (G.for !== T) { G.for = T; G.corr = 1; }
+      const sd = gunAimSd(d, st.speed, aimSlack(g.difficulty), G.corr);
+      G.err = { yaw: gauss() * sd, el: gauss() * sd * 0.8 };
+      G.burst = 0.5 + rnd(); G.age = 0; G.shotT = 0; G.sndT = 0;
+      if (T.side === 'blue' && T.st && T.kind) g.callContact?.('hind', st.x, st.z);
+    }
+    G.burst -= dt; G.age += dt; G.shotT -= dt; G.sndT -= dt;
+    if (G.sndT <= 0) { G.sndT = 0.55; play('hind_gun', { at: this.muzzle(), ref: 90, vol: 0.9 }); }
+    while (G.shotT <= 0 && G.ammo > 0) {
+      G.shotT += 1 / AMMO.yakb.rof; G.ammo -= 4;
+      // where the barrels point (the turret lags a fast mover), off by what's left of the error
+      const yaw = st.heading + G.yaw + walkIn(G.err.yaw, G.age), el = G.el + walkIn(G.err.el, G.age);
+      const dir = new THREE.Vector3(Math.sin(yaw) * Math.cos(el), Math.sin(el), Math.cos(yaw) * Math.cos(el));
+      const p = this.muzzle();
+      g.combat.fire(this, 'yakb', p, dir, GUN_SPREAD);
+      g.effects.smallFlash(p, dir);
+    }
+    if (G.burst <= 0) {
+      G.burst = 0; G.wait = 1.5 + rnd() * 2; G.corr = correct(G.corr);
+      if (rnd() < 0.03) G.jam = 20 + rnd() * 25; // (and the gunner works at it, in vain for a while)
+    }
   }
 
   // ---------------------------------------------------------------------------------------------
@@ -419,8 +484,11 @@ function heliModel(h) {
   box(0.9, 0.9, 1.6, 0, -0.45, 5.9, pale); // the nose with its sensor
   box(1.1, 0.8, 1.5, 0, 0.7, 5.0, glass); // the gunner's canopy
   box(1.1, 0.8, 1.3, 0, 1.05, 3.5, glass); // the pilot's, raised behind
-  box(0.4, 0.4, 1.6, 0, -1.1, 5.2, dark); // the chin turret and its gun
-  box(0.15, 0.15, 1.8, 0, -1.1, 6.8, dark);
+  // the chin turret and its four barrels, turning and dipping after what the gunner's laid it on
+  const gun = new THREE.Group(); gun.position.set(0, -1.1, 5.6); root.add(gun);
+  const cradle = new THREE.Group(); gun.add(cradle);
+  box(0.55, 0.5, 0.7, 0, 0, 0, dark, cradle);
+  for (const [bx, by] of [[0.07, 0.07], [-0.07, 0.07], [0.07, -0.07], [-0.07, -0.07]]) box(0.06, 0.06, 1.5, bx, by, 1.0, dark, cradle);
   for (const s of [1, -1]) {
     box(0.9, 0.9, 2.6, s * 0.95, 1.4, -1.0, mat); // the engine nacelles
     box(0.5, 0.5, 0.7, s * 0.95, 1.4, 0.7, dark); // the intakes
@@ -441,5 +509,5 @@ function heliModel(h) {
   const tail = new THREE.Group(); tail.position.set(0.35, 1.6, -10.8); root.add(tail);
   box(0.05, 2.2, 0.25, 0, 0, 0, dark, tail); box(0.05, 0.25, 2.2, 0, 0, 0, dark, tail);
   const turret = new THREE.Group(); turret.position.set(0, 0.5, 0); root.add(turret);
-  return { root, rotor, tail, turret, meshes: [], wreck: () => h.crash(), pose() {}, animate() {} };
+  return { root, rotor, tail, turret, gun, meshes: [], wreck: () => h.crash(), pose() {}, animate() {} };
 }
