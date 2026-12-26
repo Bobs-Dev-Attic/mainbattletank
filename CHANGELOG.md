@@ -1,5 +1,22 @@
 # Changelog
 
+## 0.152.0
+**The BMPs' 30 mm cannons now work like the real BMP-2's.** They used to fire one kind of round
+in fixed five-round bursts, aimed as precisely as a tank's gun with its laser rangefinder.
+- **Two belts on a dual feed.** Armour-piercing for vehicles (160 rounds) and high explosive for
+  men and trucks (340 rounds). Switching the feed takes the gunner a moment. A BMP that has used
+  up its rounds has only its missiles left.
+- **Short, slow bursts at armour.** Against armour the gunner fires 2 to 5 rounds at about 300 a
+  minute. Against men and soft vehicles close in, he fires longer bursts at about 550 a minute.
+- **He guesses the range.** The BMP-2's sight has a range scale but no laser rangefinder. His
+  first burst at a target often falls short or goes over, more so far off and at night. He
+  corrects from where the tracer went, so each burst lands closer. Sitting still in his sight
+  gets more dangerous by the burst.
+- **Steady halted, poor on the move.** Its old stabilizer keeps the sight on you while the BMP
+  sits still, but it's a poor shot on the move.
+- **No cannon while it flies a missile.** The same gunner guides the missiles, so the cannon is
+  quiet until the missile is home.
+
 ## 0.151.1
 **The Hind's chin gun has its real sound.** Five recordings of the Gatling's ripping buzz replace
 the synthesized placeholder, one picked at random for each burst. Each one is cut, with a quick
