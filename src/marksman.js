@@ -33,3 +33,33 @@ export function hitChance(e, d, w = 3.6, h = 2.3) {
   const px = sx <= w / 2 ? 1 : w / 2 / sx, py = sy <= h / 2 ? 1 : h / 2 / sy;
   return px * py;
 }
+
+// ---------------------------------------------------------------------------------------------
+// Unguided rockets (the Hind's S-8s). The pilot's sight works out the elevation for the range
+// (the rocket's drop and drag, and his own speed added to it: hind.js solveRocket), but a salvo
+// goes where he has the nose: one aiming error, shared by the whole ripple, worse the farther
+// off, the faster he's flying and on lower difficulty, the next salvo at the same target better
+// (he saw where it went). Each rocket strays on its own around that point, and the ripple walks
+// from short to long as the nose rises with each launch. Diving in shallow, an error in elevation
+// is a long one in range, so a salvo lands as a long, narrow beaten zone along the line of fire.
+// The errors are given in range (a fraction of it) and side to side (rad), not as elevation.
+
+/** A rocket's own dispersion: side to side (rad, sd) and in range (fraction, sd). */
+export const ROCKET_SPREAD = { yaw: 0.004, range: 0.025 };
+
+/** The standard deviations of a salvo's aiming error: { yaw (rad), range (fraction) }. */
+export function salvoAimSd(d, own, slack, corr = 1) {
+  const k = slack * corr;
+  return { yaw: k * (0.003 + d * 0.000002 + Math.abs(own) * 0.00004), range: k * (0.02 + Math.abs(own) * 0.0001) };
+}
+
+/** Draw a salvo's aiming error: { yaw (rad), range (fraction) }. gauss a standard normal source. */
+export function salvoAim(d, own, slack, corr, gauss) {
+  const sd = salvoAimSd(d, own, slack, corr);
+  return { yaw: gauss() * sd.yaw, range: gauss() * sd.range };
+}
+
+/** The walk of rocket i of n in a ripple (a fraction of the range): short to long. */
+export function rocketWalk(i, n) {
+  return n > 1 ? (i / (n - 1) - 0.5) * 0.08 : 0;
+}

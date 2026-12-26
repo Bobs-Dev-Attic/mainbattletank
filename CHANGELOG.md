@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.149.1
+**The Hinds' rockets now land the way a real rocket salvo does.** Each rocket used to scatter on
+its own in a wide circle, as if fired from a shotgun.
+- **One aim for the salvo.** The pilot aims a salvo by pointing the helicopter, so all its rockets
+  share one aiming error. That error grows with range, with his speed, and on lower difficulty.
+  His next salvo at the same target is better.
+- **A long, narrow strip.** A salvo walks from short to long during the ripple, and each rocket
+  strays a little on its own, more in range than to the side. The rockets land as a strip along
+  the line of fire, a few metres wide and up to a hundred long. Driving across a Hind's line of
+  fire takes you out of the strip faster than driving toward or away from it.
+- **The sight is accounted for.** Rockets fired in a fast dive used to go long, because the
+  helicopter's own speed was added to them and the aiming ignored it. The Hind's sight now allows
+  for its speed, the rocket's drop and its slowing in the air.
+
 ## 0.149.0
 **The Hind's missile is guided now.** The Hind's AT-6 Spiral used to fly straight at where the
 gunner aimed when he fired it. Now he flies it in, as the BMPs' missiles are flown: he keeps

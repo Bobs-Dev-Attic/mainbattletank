@@ -7,18 +7,39 @@
 // them with game.addHind().
 import * as THREE from 'three';
 import { groundHeight, lineOfSight } from './terrain.js';
-import { AMMO } from './ballistics.js';
+import { AMMO, stepRound } from './ballistics.js';
 import { play } from './audio.js';
-import { aimSlack } from './marksman.js';
+import { aimSlack, correct, salvoAim, rocketWalk, ROCKET_SPREAD } from './marksman.js';
 import { chooseTactic, battlePosition, diveStart, wheelSlot, pairUp } from './helitactics.js';
 
 const SPEC = { name: 'Mi-24 Hind', width: 3.6, length: 17, height: 4.4, armor: { front: 0.03, side: 0.03, rear: 0.03, top: 0.03 }, hp: 260 };
 const wrap = (a) => Math.atan2(Math.sin(a), Math.cos(a));
 const rnd = Math.random;
+const gauss = () => Math.sqrt(-2 * Math.log(1 - rnd())) * Math.cos(2 * Math.PI * rnd()); // (standard normal)
 const GRAV = 9.81;
 const NOE = 10; // nap of the earth: metres off the ground, going in and coming out
 const EXPOSURE = 9; // the longest it hangs up in view at a battle position (s)
 const WHEEL_R = 1500; // the wheel's radius round the target (m)
+
+
+/** The sight's solution for an unguided rocket: the elevation (rad) that brings it, fired from p
+ *  on bearing yaw with the helicopter's own velocity u added (as combat.fire does), down to
+ *  height y at horizontal range D, for its drag and drop (stepRound). el0 a first guess. */
+export function solveRocket(p, yaw, u, D, y, el0 = 0) {
+  const a = AMMO.s8, sx = Math.sin(yaw), cz = Math.cos(yaw);
+  const heightAt = (el) => {
+    const q = { x: p.x, y: p.y, z: p.z }, v = { x: sx * Math.cos(el) * a.v0 + u.x, y: Math.sin(el) * a.v0, z: cz * Math.cos(el) * a.v0 + u.z };
+    for (let t = 0; t < 12; t += 0.02) {
+      stepRound(q, v, a, 0.02);
+      const h = (q.x - p.x) * sx + (q.z - p.z) * cz;
+      if (h >= D) return q.y;
+    }
+    return -1e9;
+  };
+  let el = el0;
+  for (let k = 0; k < 4; k++) el += (y - heightAt(el)) / Math.max(50, D);
+  return Math.max(-1.2, Math.min(0.6, el));
+}
 
 export class Hind {
   /** o: { heading, alt (m above the ground it flies at), name }. */
@@ -275,6 +296,25 @@ export class Hind {
     return { p, dir };
   }
 
+  /** One rocket of the salvo: at the salvo's aim point (off by its aiming error), walked along
+   *  the line of fire with the ripple, straying on its own; the elevation from the sight's
+   *  solution for that range. */
+  rocket(t) {
+    const g = this.game, st = this.st, s = t.st, R = this.rk || { yaw: 0, range: 0, i: 0, n: 1 }, p = this.muzzle();
+    // where it'll be when the rockets get there (the sight leads a mover)
+    const tof = Math.hypot(s.x - p.x, s.z - p.z) / AMMO.s8.v0;
+    const ax = s.x + Math.sin(s.heading || 0) * (s.speed || 0) * tof, az = s.z + Math.cos(s.heading || 0) * (s.speed || 0) * tof;
+    const ay = s.y + (t.spec ? t.spec.height * 0.5 : 1);
+    const D = Math.hypot(ax - p.x, az - p.z);
+    const yaw = Math.atan2(ax - p.x, az - p.z) + R.yaw + gauss() * ROCKET_SPREAD.yaw;
+    const range = D * (1 + R.range + rocketWalk(R.i++, R.n) + gauss() * ROCKET_SPREAD.range);
+    const u = { x: Math.sin(st.heading) * st.speed, z: Math.cos(st.heading) * st.speed };
+    const el = solveRocket(p, yaw, u, range, ay, Math.atan2(ay - p.y, D));
+    const dir = new THREE.Vector3(Math.sin(yaw) * Math.cos(el), Math.sin(el), Math.cos(yaw) * Math.cos(el));
+    g.combat.fire(this, 's8', p, dir, 0);
+    g.effects.smallFlash(p, dir);
+  }
+
   shoot(t, key, spread) {
     const g = this.game, { p, dir } = this.aim(t, key);
     const r = g.combat.fire(this, key, p, dir, spread * aimSlack(g.difficulty)); // (marksman.js)
@@ -305,9 +345,14 @@ export class Hind {
     this.salvoT -= dt; this.msT -= dt; this.gunT -= dt;
     if (this.salvo > 0) {
       this.salvoN = (this.salvoN || 0) - dt;
-      if (this.salvoN <= 0) { this.salvoN = 0.07; this.salvo--; this.shoot(t, 's8', 0.022); }
+      if (this.salvoN <= 0) { this.salvoN = 0.07; this.salvo--; this.rocket(t); }
     } else if (w.rockets && this.salvoT <= 0 && d < 1700) {
       this.salvo = 8 + Math.floor(rnd() * 5); this.salvoT = 5 + rnd() * 3;
+      // where the pilot has the nose: one aiming error for the whole salvo (marksman.js), the
+      // next salvo at the same target laid better
+      if (this.rkFor !== t) { this.rkFor = t; this.rkCorr = 1; }
+      this.rk = { ...salvoAim(d, st.speed, aimSlack(g.difficulty), this.rkCorr, gauss), i: 0, n: this.salvo };
+      this.rkCorr = correct(this.rkCorr);
       play('hind_rockets', { at: this.muzzle(), ref: 120 });
     }
     if (w.missile && this.msT <= 0 && d > 350 && d < 2250) {
