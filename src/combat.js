@@ -53,13 +53,18 @@ export class Combat {
       // fast rounds: a few sub-steps so the arc stays true
       if (r.guide) this.guide(r, dt);
       const sub = r.ammo.v0 > 600 ? 3 : 1;
-      for (let s = 0; s < sub; s++) stepRound(r.p, r.v, r.ammo, dt / sub);
+      for (let s = 0; s < sub; s++) stepRound(r.p, r.v, r.ammo, dt / sub, r.age + s * dt / sub);
       r.age += dt;
       const hit = this.trace(r, p0, r.p);
       if (hit) { this.rounds.splice(i, 1); this.arrive(r, hit); continue; }
       // cracking past soldiers pins them down
       if (r.side) this.nearMiss(r, p0);
-      if (r.age > (r.ammo.life || 7) || r.p.y < -200) { this.rounds.splice(i, 1); continue; }
+      if (r.age > (r.ammo.life || 7) || r.p.y < -200) {
+        this.rounds.splice(i, 1);
+        // an RPG's rocket that has missed blows itself up in the air at the end of its flight
+        if (r.ammo.selfDestruct && r.p.y > -200) { const P = new THREE.Vector3(r.p.x, r.p.y, r.p.z); g.effects.explosion(P, 0.4); play('explosion_small', { at: P, ref: 40, vol: 0.7 }); }
+        continue;
+      }
       // a near miss on the player's tank
       if (lp && r.side !== 'blue' && !r.passed && r.ammo.size >= 12) {
         const d = segPointDist(p0, r.p, lp.x, lp.y + 2, lp.z);

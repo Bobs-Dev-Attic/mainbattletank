@@ -41,14 +41,21 @@ export const AMMO = {
   // the Apache's
   hellfire: { name: 'HELLFIRE', long: 'AGM-114 Hellfire', v0: 425, k: 0, pen: 1.6, dmg: 900, splash: 5, size: 100, tracer: '#fff0c0', grav: 0 },
   m230: { name: '30MM', long: 'M230 30 mm HEDP', v0: 805, k: 6e-4, pen: 0.12, dmg: 40, splash: 2.5, size: 30, tracer: '#ffd27a', rof: 10 },
-  rpg: { name: 'RPG', long: 'RPG', v0: 140, k: 2e-4, pen: 0.7, dmg: 300, splash: 3, size: 85, tracer: '#ffaa66', grav: 0.35 },
+  // (the PG-7V: thrown out of the tube at 115 m/s, its motor lights a few metres out and drives it
+  // to some 295 m/s; it blows itself up at some 4.3 s, about 920 m out)
+  rpg: { name: 'RPG', long: 'RPG', v0: 115, k: 7e-4, pen: 0.7, dmg: 300, splash: 3, size: 85, tracer: '#ffaa66', burn: [0.05, 0.55], thrust: 410, life: 4.3, selfDestruct: true },
   pk: { name: 'PK', long: 'PK 7.62 mm', v0: 825, k: 9e-4, pen: 0.015, dmg: 3, splash: 0, size: 7.62, tracer: '#ff8a50', rof: 11 },
   rifle: { name: 'rifle', long: 'rifle', v0: 715, k: 1e-3, pen: 0.01, dmg: 2, splash: 0, size: 7.62, tracer: null },
 };
 
 /** Advance a round one step: p, v are {x,y,z}. */
-export function stepRound(p, v, ammo, dt) {
+export function stepRound(p, v, ammo, dt, age = Infinity) {
   const s = Math.hypot(v.x, v.y, v.z);
+  // a rocket's motor, while it burns (ammo.burn: [from, to] s after launch): thrust along its flight
+  if (ammo.burn && age >= ammo.burn[0] && age < ammo.burn[1] && s > 0) {
+    const a = ammo.thrust * dt / s;
+    v.x += v.x * a; v.y += v.y * a; v.z += v.z * a;
+  }
   const d = ammo.k * AIR.rho * s;
   v.x -= v.x * d * dt;
   v.y -= (v.y * d + GRAV * (ammo.grav ?? 1)) * dt;
@@ -62,7 +69,7 @@ export function flyTo(ammo, ang, range, dt = 0.004) {
   const p = { x: 0, y: 0, z: 0 }, v = { x: 0, y: Math.sin(ang) * ammo.v0, z: Math.cos(ang) * ammo.v0 };
   let t = 0;
   while (p.z < range && t < 30) {
-    stepRound(p, v, ammo, dt);
+    stepRound(p, v, ammo, dt, t);
     t += dt;
     if (v.z <= 0) break;
   }

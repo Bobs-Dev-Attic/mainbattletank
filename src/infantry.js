@@ -9,10 +9,11 @@
 import * as THREE from 'three';
 import { VOLLEY_WAIT } from './foottactics.js';
 import { edgeSpot, hideSpot, nextSlide, rpgGoodShot, aspectTo } from './rooftactics.js';
+import { RPG, rpgLoad } from './marksman.js';
 import { makeSoldier, limbGeom, soldierGeom } from './models.js';
 import { PAINT } from './geom.js';
 import { groundHeight, lineOfSight } from './terrain.js';
-import { hitBuilding, inFootprint } from './world.js';
+import { hitBuilding, inFootprint, hitBuildingSeg } from './world.js';
 import { play, listenerAt } from './audio.js';
 import { footstep, stepHeard, STEPS } from './footsteps.js';
 import { markLife } from './ground.js';
@@ -1301,11 +1302,37 @@ export class Soldier {
       // the launcher passes from the dead man's hands to his
       b.launcherTaken = true; b.mesh.geometry = soldierGeom(false, b.kind, b.look, b.grey);
       this.rpg = true; this.mesh.geometry = soldierGeom(true, this.kind, this.look, this.grey);
+      this.rockets = b.rockets ?? rpgLoad(); // (what the dead man had left)
       this.fireT = 3 + rnd() * 2; this.order = null; this.dest = null;
       this.seekCover();
       return false;
     }
     return false;
+  }
+
+  /** Could a rocket fly from a to b ({x,y,z})? No house between (B.masks), none he's up against
+   *  (though one he's in, at a window, is fine), and no brick wall in the way (physics.js). */
+  rpgClear(a, b, B) {
+    if (B.masks(a, b)) return false;
+    const l = Math.hypot(b.x - a.x, b.y - a.y, b.z - a.z) || 1, k = Math.min(1, 8 / l);
+    const near = { x: a.x + (b.x - a.x) * k, y: a.y + (b.y - a.y) * k, z: a.z + (b.z - a.z) * k };
+    for (const bd of B.near(a.x, a.z, 8)) if (bd.alive && !inFootprint(bd, a.x, a.z, 0) && hitBuildingSeg(bd, a, near) !== null) return false;
+    return !(this.game.phys && this.game.phys.castRay(a, b));
+  }
+
+  /** Somewhere near by, out of any building, that a rocket could fly from to vehicle t without a
+   *  house in the way: to either side across the line to it, or a little towards it (null if none). */
+  firingSpot(t, B) {
+    const h = Math.atan2(t.st.x - this.x, t.st.z - this.z), fx = Math.sin(h), fz = Math.cos(h), rx = fz, rz = -fx;
+    const sg = rnd() < 0.5 ? 1 : -1;
+    for (const [side, fwd] of [[6, 0], [-6, 0], [12, 0], [-12, 0], [0, 8], [8, 8], [-8, 8], [18, 0], [-18, 0], [0, 16]]) {
+      const x = this.x + rx * side * sg + fx * fwd, z = this.z + rz * side * sg + fz * fwd, y = groundHeight(x, z);
+      if (B.near(x, z, 1).some((b) => b.alive && inFootprint(b, x, z, 1))) continue;
+      const e = { x, y: y + 1.2, z }, to = { x: t.st.x, y: t.st.y + 1.3, z: t.st.z };
+      if (!lineOfSight(e.x, e.y, e.z, to.x, to.y, to.z) || !this.rpgClear(e, to, B)) continue;
+      return { x, z };
+    }
+    return null;
   }
 
   /** An RPG volley: with others of his squad ready to fire at the same vehicle, the first to be
@@ -1548,7 +1575,21 @@ export class Soldier {
     const d = Math.hypot(t.st.x - this.x, t.st.z - this.z);
     if (this.rpg) {
       if (d < 380 && this.volley(t)) { this.fireT = VOLLEY_WAIT; return; }
-      if (d < 380) { g.fireRpg(this, t); this.shotAt = g.time; this.fireT = 14 + rnd() * 8; this.scoot = rnd() < 0.7; this.flinch = 0.6; } else this.fireT = 2;
+      // a house or a wall in the rocket's way: he holds his fire (his squad sends him on round it: foottactics.js)
+      const B = g.world && g.world.buildings;
+      if (d < 380 && B && B.masks && !this.rpgClear({ x: this.ex, y: this.ey - 0.05, z: this.ez }, { x: t.st.x, y: t.st.y + 1.3, z: t.st.z }, B)) {
+        this.fireT = 1.5; this.masked = (this.masked || 0) + 1;
+        if (this.masked >= 2 && !this.perch && (!this.order || this.order.kind === 'cover')) { const q = this.firingSpot(t, B); if (q) { this.cover = null; this.dest = q; this.setMode('tocover'); this.gait = 'crouchRun'; this.masked = 0; } }
+        return;
+      }
+      this.masked = 0;
+      if (d < 380) {
+        g.fireRpg(this, t); this.shotAt = g.time; this.scoot = rnd() < 0.7; this.flinch = 0.6;
+        // (marksman.js RPG) a few rockets, each loaded by hand; with none left he lays the launcher down
+        this.rockets = (this.rockets ?? rpgLoad()) - 1;
+        if (this.rockets > 0) this.fireT = RPG.reload[0] + rnd() * (RPG.reload[1] - RPG.reload[0]) + 5 + rnd() * 6;
+        else { this.rpg = false; this.mesh.geometry = soldierGeom(false, this.kind, this.look, this.grey); this.fireT = 3 + rnd() * 2; }
+      } else this.fireT = 2;
     } else if (this.mg) {
       // bursts of eight to fourteen, then a pause to lay the gun again
       const shaken = 1 + this.supp * 0.5 + (this.wound ? 0.8 : 0);

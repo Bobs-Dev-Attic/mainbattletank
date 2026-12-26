@@ -76,8 +76,8 @@ import { Flyover } from './flyover.js';
 import { Hud } from './hud.js';
 import { MISSIONS, squadOf } from './missions.js';
 import { dismountSquad } from './vehtactics.js';
-import { aimSlack } from './marksman.js';
-import { AMMO, superElevation, flightTime, armourDamage } from './ballistics.js';
+import { aimSlack, RPG, rpgLaySd, rpgRangeGuess, rpgLeadFactor, rpgWindYaw, gaussN } from './marksman.js';
+import { AMMO, superElevation, flightTime, armourDamage, flyTo } from './ballistics.js';
 import { groundHeight } from './terrain.js';
 import { killKind, killFx, wreckFx } from './wrecks.js';
 import { DANGER_LIFE } from './footpath.js';
@@ -1394,13 +1394,20 @@ export class Game {
   }
 
   fireRpg(s, t) {
-    const p = new THREE.Vector3(s.ex, s.ey - 0.05, s.ez);
-    const tx = t.st.x, ty = t.st.y + 1.3, tz = t.st.z;
-    const d = Math.hypot(tx - s.x, tz - s.z);
-    const pitch = Math.atan2(ty - p.y, d) + superElevation(AMMO.rpg, d) * 0.9;
-    const yaw = Math.atan2(tx - s.x, tz - s.z);
+    // (the gunner's aim: marksman.js RPG) the sight set for his guess at the range, a lead by eye
+    // for the rocket's flight at that range, an allowance (or none) for the wind, and his hold
+    const p = new THREE.Vector3(s.ex, s.ey - 0.05, s.ez), st = t.st, A = AMMO.rpg;
+    const slack = (s.side === 'red' ? aimSlack(this.difficulty) : 1) * (this.night && !(this.flares && this.flares.lit(st.x, st.z)) ? 1.3 : 1);
+    const d = Math.hypot(st.x - s.x, st.z - s.z), guess = rpgRangeGuess(d, slack, gaussN());
+    const elev = superElevation(A, guess), tof = flyTo(A, elev, guess).time, lf = rpgLeadFactor(slack, gaussN()) * tof;
+    const sp = st.speed || 0, tx = st.x + Math.sin(st.heading || 0) * sp * lf, ty = st.y + 1.3, tz = st.z + Math.cos(st.heading || 0) * sp * lf;
+    let yaw = Math.atan2(tx - s.x, tz - s.z);
+    const w = (this.weather && this.weather.wind) || [0, 0], cross = w[0] * Math.cos(yaw) - w[1] * Math.sin(yaw);
+    const lay = rpgLaySd(slack, s.supp, !!s.wound);
+    yaw += rpgWindYaw(cross, Math.min(1, Math.max(0, RPG.windKnow + gaussN() * 0.35))) + gaussN() * lay;
+    const pitch = Math.atan2(ty - p.y, Math.hypot(tx - s.x, tz - s.z)) + elev + gaussN() * lay * 0.8;
     const dir = new THREE.Vector3(Math.sin(yaw) * Math.cos(pitch), Math.sin(pitch), Math.cos(yaw) * Math.cos(pitch));
-    this.combat.fire({ side: s.side, st: null }, 'rpg', p, dir, 0.012 * (s.side === 'red' ? aimSlack(this.difficulty) : 1));
+    this.combat.fire({ side: s.side, st: null }, 'rpg', p, dir, RPG.spread);
     if (s.side === 'red') this.callContact('rpg', s.x, s.z);
     this.effects.smallFlash(p, dir);
     for (let i = 0; i < 6; i++) this.effects.dust(s.x - dir.x * 2, s.y, s.z - dir.z * 2, -dir.x * 4, -dir.z * 4, 0.7);
